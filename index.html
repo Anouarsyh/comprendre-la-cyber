@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://loccxaatirqjedreyatp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://loccxaatirqjedreyatp.supabase.co; worker-src 'self'; font-src 'self'; connect-src 'self' https://loccxaatirqjedreyatp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Comprendre la cyber</title>
 <meta name="claude:search" content="Site personnel en français de vulgarisation en cybersécurité : un blog d'articles et une boîte à outils interactive. On y lit des articles (vulnérabilités, GRC, phishing, injection de prompt dans les assistants IA, passkeys et MFA résistante au phishing, sauvegardes contre les rançongiciels, histoire du chiffrement, philosophie du risque, mots de passe), on remplit un registre et une matrice des risques, on injecte une faille fictive dans le cycle de gestion des vulnérabilités, on compare un mot de passe aux normes (NIST, OWASP, PCI DSS) et on le soumet à un labo de cassage local. Jeux pédagogiques (phishing, chaîne d'attaque, erreurs de configuration) et de détente (morpion, serpent, casse-code, mémoire). Disponible en français et en anglais, trois thèmes visuels (Nuit, Jour, Terminal).">
@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="diagnostic.css?v=202612152020">
 <link rel="stylesheet" href="game-ia.css?v=202612152020">
 <link rel="stylesheet" href="pro.css?v=202612152020">
+<link rel="stylesheet" href="retours.css?v=202612152020">
+<noscript><style>#boot{display:none}</style></noscript>
 <script src="theme.js?v=202612152020"></script>
 </head>
 <body>
@@ -62,7 +64,12 @@
   </div>
 </header>
 <div class="sheet" id="sheet" hidden></div>
-<main id="main" tabindex="-1"><p class="wrap" style="padding:80px 20px">Chargement…</p></main>
+<main id="main" tabindex="-1"><p class="wrap" id="boot" style="padding:80px 20px">Chargement…</p>
+<noscript><section class="wrap nojs">
+  <h1>Comprendre la cyber</h1>
+  <p>Comprendre la cyber est un site personnel de vulgarisation en cybersécurité : des articles, des outils interactifs et des jeux pour comprendre les risques, les vulnérabilités, le phishing et les mots de passe. Les outils et les jeux tournent dans votre navigateur et demandent JavaScript : activez-le pour parcourir le site.</p>
+  <p lang="en">Comprendre la cyber is a personal site that explains cybersecurity in plain words, with articles, interactive tools and games about risks, vulnerabilities, phishing and passwords. The tools and games run in your browser and need JavaScript: turn it on to browse the site.</p>
+</section></noscript></main>
 <footer class="foot" id="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong id="foot-name">Comprendre la cyber</strong><p id="foot-note">Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>

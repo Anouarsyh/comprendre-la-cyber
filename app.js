@@ -343,6 +343,45 @@ Object.assign(UI.en, {
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {navPro:'Services', fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
 Object.assign(UI.en, {navPro:'Services', fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
+/* Safety net (a view that fails to draw), publication dates, "new" badge and the visitor feedback links (GitHub issue, nothing sent by the site). */
+Object.assign(UI.fr, {
+  errK:'Erreur', errT:'Cette page n’a pas pu s’afficher', errL:'Un problème est survenu pendant l’affichage. Rechargez la page ; si le souci persiste, revenez à l’accueil.', errReload:'Recharger la page',
+  pubOn:'Publié le', newArt:'Nouveau',
+  fbQ:'Cette page vous a-t-elle aidé ?', fbYes:'Oui', fbNo:'Non, il manque quelque chose', fbNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.',
+  fbPage:'Page', fbLang:'Langue',
+  fbBodyYes:'Ce qui vous a aidé (facultatif) :', fbBodyNo:'Ce qui manque ou n’est pas clair :',
+  fbPrivate:'Ce message sera public : n’y mettez aucune donnée personnelle (nom, email, mot de passe, informations sur votre entreprise).',
+  topicBody:'Ce que vous aimeriez comprendre sur ce sujet (facultatif) :'
+});
+Object.assign(UI.en, {
+  errK:'Error', errT:'This page could not be displayed', errL:'Something went wrong while displaying it. Reload the page; if the problem persists, go back to the home page.', errReload:'Reload the page',
+  pubOn:'Published', newArt:'New',
+  fbQ:'Was this page helpful?', fbYes:'Yes', fbNo:'No, something is missing', fbNote:'Opens a public form on GitHub (account needed). This site sends nothing.',
+  fbPage:'Page', fbLang:'Language',
+  fbBodyYes:'What helped you (optional):', fbBodyNo:'What is missing or unclear:',
+  fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
+  topicBody:'What you would like to understand about this topic (optional):'
+});
+/* Publication date of an article (optional field pub: 'YYYY-MM-DD'); new for 30 days. */
+const pubDate = a => { const m = a && /^(\d{4})-(\d{2})-(\d{2})$/.exec(a.pub || ''); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? null : d; };
+const isNew = a => { const d = pubDate(a); if (!d) return false; const age = (Date.now() - d.getTime()) / 864e5; return age >= 0 && age < 30; };
+const newTag = a => isNew(a) ? `<span class="new-tag">${t('newArt')}</span>` : '';
+const pubLine = a => { const d = pubDate(a); return d ? `<span class="art-pub"><time datetime="${esc(a.pub)}">${t('pubOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'short', year:'numeric'}).format(d))}</time></span>` : ''; };
+/* Feedback without a tracker: a plain link to a pre-filled GitHub issue; the visitor sees and sends it there, or not.
+   Issue titles stay in French in both languages (« [Retour] … : utile / à améliorer », « [Sujet] … ») so they sort together on GitHub. */
+const ISSUES = 'https://github.com/Anouarsyh/comprendre-la-cyber/issues/new';
+const issueUrl = (title, body) => ISSUES + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+const pageUrl = h => location.origin + location.pathname + '#' + h;
+function feedback(h){
+  const x = item(h); if (!x) return '';
+  const body = q => `${t('fbPage')}${t('sep')}${pageUrl(h)}\n${t('fbLang')}${t('sep')}${LANG.toUpperCase()}\n\n${q}\n\n\n---\n${t('fbPrivate')}`;
+  const ln = (cls, lbl, tag, q) => `<a class="vf-btn ${cls}" href="${esc(issueUrl(`[Retour] ${x.t} : ${tag}`, body(q)))}" rel="noopener">${lbl}</a>`;
+  return `<aside class="wrap vf" aria-labelledby="vf-q"><div class="vf-in"><p class="vf-q" id="vf-q">${t('fbQ')}</p><div class="vf-links">${ln('vf-yes', t('fbYes'), 'utile', t('fbBodyYes'))}${ln('vf-no', t('fbNo'), 'à améliorer', t('fbBodyNo'))}</div><p class="vf-note">${t('fbNote')}</p></div></aside>`;
+}
+/* Shown instead of a view that throws while drawing, so the visitor is never left on a blank or half-built page. */
+function failView(){
+  return `<section class="wrap page-h oops" role="alert"><span class="kicker">${t('errK')}</span><h1>${t('errT')}</h1><p class="lead">${t('errL')}</p><div class="btns"><button type="button" class="btn glow" data-reload>${t('errReload')}</button><a class="btn alt" href="#accueil">${t('home')}</a></div></section>`;
+}
 /* Links between parts of the site: each article points to the tools and games that put it into practice. */
 const REL = {
   'cycle-vulnerabilites':['outil-vulns','jeu-attaque','outil-risques'],
@@ -487,7 +526,7 @@ Object.assign(ICONS, {
  'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>',
  'conseils':'<path d="M9 4h6M9.5 4V3h5v1M7 4H5.5v17h13V4H17"/><path d="m8.5 11 1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>'
 });
-const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
+const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 /* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
@@ -618,9 +657,9 @@ function home(){
   <div class="arcade">${G.map(g => toolCard(g, 'edu tagged')).join('')}</div>
   <div class="fun-band rv">${icon('jeux')}<div class="fb-t">${famTag('fun')}<h3><a href="#jeux-detente">${t('pause')}</a></h3><p>${t('pauseP')}</p></div><ul class="fb-list">${F.map(f => `<li><a href="#${f.id}">${svgi(f.id)}<span>${esc(f.t)}</span></a></li>`).join('')}</ul></div>
   </div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).filter(a => !['Cybersécurité','Cybersecurity','GRC'].includes(a.cat)).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).filter(a => !['Cybersécurité','Cybersecurity','GRC'].includes(a.cat)).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
   ${window.CY && CY.proBand ? CY.proBand() : ''}
-  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#a-propos">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
+  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#services">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
 }
 
 /* ---------- home terminal (fictional demo scan) ---------- */
@@ -660,7 +699,7 @@ function articles(){
   const cats = ['all', ...new Set(A.map(a => a.cat))];
   const list = A.filter(a => catF === 'all' || a.cat === catF);
   const f = catF === 'all' ? list[0] : null, rest = f ? list.slice(1) : list;
-  const feat = f ? `<a class="card art-card feat" href="#article-${f.slug}"><span class="cover"><img src="${esc(cover(f.slug))}" alt="" decoding="async"></span><span class="feat-b"><span class="kicker">${t('featured')} · ${esc(f.cat)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.chapo)}</p><span class="go">${t('read')} · ${minutes(f.corps)} ${t('min')}</span></span></a>` : '';
+  const feat = f ? `<a class="card art-card feat" href="#article-${f.slug}"><span class="cover"><img src="${esc(cover(f.slug))}" alt="" decoding="async"></span><span class="feat-b"><span class="kicker">${t('featured')} · ${esc(f.cat)}${newTag(f)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.chapo)}</p><span class="go">${t('read')} · ${minutes(f.corps)} ${t('min')}</span></span></a>` : '';
   return head(t('artK'), t('artT'), t('artL'), 'articles') +
   `<div class="wrap hub"><div class="list-h"><div class="chips" id="cats" role="group" aria-label="${t('artT')}">${cats.map(c => `<button type="button" class="${c === catF ? 'on' : ''}" aria-pressed="${c === catF}" data-c="${esc(c)}">${c === 'all' ? t('all') : esc(c)}</button>`).join('')}</div><p class="note">${t('artCount')(list.length)}</p></div>${feat}<div class="cards">${rest.map(card).join('')}</div></div>`;
 }
@@ -674,7 +713,7 @@ function article(slug){
   const a = A[i], x = EX(slug);
   return `<article class="art">${crumbs(a.titre)}
   <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
-  <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span><span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
+  <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span>${pubDate(a) ? `<span>·</span>${pubLine(a)}` : ''}<span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
   <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" decoding="async"></figure>
   ${x && x.pts ? `<div class="box essentials"><span class="kicker">${svgi('star')}${t('essentials')}</span><ol>${x.pts.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
   ${a.corps}
@@ -1221,10 +1260,17 @@ function render(keepScroll){
 function draw(keepScroll){
   const h = location.hash.slice(1) || 'accueil';
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : ROUTES[h] || [notFound];
-  main.innerHTML = r[0]() + (/^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-')) ? related(h) : '');
-  if (r[1]) r[1]();
+  const sub = /^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-'));
+  try {
+    main.innerHTML = r[0]() + (sub ? feedback(h) + related(h) : '');
+    if (r[1]) r[1]();
+  } catch(e){
+    console.error('[' + h + ']', e);
+    main.innerHTML = failView();
+    const rl = main.querySelector('[data-reload]'); if (rl) rl.addEventListener('click', () => location.reload());
+  }
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
-  if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){} });
+  if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
   const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
   document.querySelectorAll('.mainnav .nav-item > a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   setMenu(false);
@@ -1314,7 +1360,7 @@ new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-
 window.addEventListener('hashchange', render);
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, dur, COMMON, COVERS, hooks: [],
+  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, dur, COMMON, COVERS, issueUrl, hooks: [],
   get LANG(){ return LANG; },
   route(id, view, init){ ROUTES[id] = [view, init]; }
 };

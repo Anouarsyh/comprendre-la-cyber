@@ -1,0 +1,43 @@
+/* =========================================================
+   Lot 4 : filet anti-plantage, page sans JavaScript, dates et badge « Nouveau »,
+   retours visiteurs (liens vers une issue GitHub préremplie, rien n'est envoyé par le site).
+   Couleurs uniquement par les variables de style.css : fonctionne en Nuit, Jour et Terminal.
+   ========================================================= */
+
+/* ---------- badge « Nouveau » sur les cartes d'articles ---------- */
+.new-tag{display:inline-flex;align-items:center;margin-left:2px;padding:2px 8px;font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a2);background:color-mix(in srgb,var(--a2) 12%,transparent);border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:var(--r-pill);white-space:nowrap}
+:root[data-theme=terminal] .new-tag{border-radius:4px}
+
+/* ---------- date de publication dans la ligne d'infos d'un article ---------- */
+.art-pub time{color:inherit}
+
+/* ---------- « Cette page vous a-t-elle aidé ? » ---------- */
+.vf{margin-block:var(--s6) 0}
+.vf-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);max-width:740px;margin:0 auto;padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.vf-q{margin:0;font-weight:600;color:var(--ink)}
+.vf-links{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.vf-btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--line2);border-radius:var(--r-pill);color:var(--ink);background:transparent;text-decoration:none;font-size:14px;transition:background var(--dur1),border-color var(--dur1)}
+.vf-btn:hover{background:var(--panel);border-color:var(--a2);color:var(--ink)}
+.vf-btn:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.vf-note{flex-basis:100%;margin:0;font-size:var(--fs-xs);color:var(--faint)}
+:root[data-theme=terminal] .vf-in,:root[data-theme=terminal] .vf-btn{border-radius:6px}
+
+/* ---------- recherche sans résultat : « Proposer ce sujet » ---------- */
+.srch-prop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.srch-none .srch-prop{margin-top:12px}
+.srch-prop small{font-size:var(--fs-xs);color:var(--faint)}
+
+/* ---------- filet anti-plantage ---------- */
+.oops{padding-block:var(--s8)}
+.oops .btns{margin-top:var(--s5)}
+
+/* ---------- sans JavaScript ---------- */
+.nojs{padding-block:var(--s8);max-width:740px}
+.nojs p{color:var(--mute)}
+
+@media(prefers-reduced-motion:reduce){
+  .vf-btn{transition:none}
+}
+@media print{
+  .vf{display:none}
+}
