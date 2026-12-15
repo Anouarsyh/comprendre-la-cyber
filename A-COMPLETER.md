@@ -17,3 +17,14 @@ Tout se remplit dans le bloc `SITE` en haut du fichier `data.js`. Tant qu’une 
 À vérifier aussi : la liste des « Domaines » et des « Formats » dans la page À propos (fichier app.js, fonction `about`), pour qu'elle corresponde exactement à ce que tu proposes.
 
 Version anglaise : dans le même bloc `SITE`, les lignes qui finissent par `_en` (`titre_en`, `ville_en`, `experience_en`, `bio_en`, `tarif_en`, `nomSite_en`). Si une ligne `_en` reste vide, le site affiche le texte français à la place.
+
+## Base de données (facultatif)
+
+Le site marche sans. Pour activer les images en ligne et le classement public des jeux :
+
+1. Créer un compte gratuit sur supabase.com, puis un projet.
+2. SQL Editor : coller le contenu de `supabase/schema.sql`, puis Run.
+3. Project Settings > API : copier « Project URL » et la clé « anon public » dans `config.js`.
+4. Pour une image d'article : Storage > créer un dossier public `images`, y déposer l'image, puis ajouter une ligne dans la table `article_images` (slug de l'article + adresse publique de l'image).
+
+Ne jamais mettre la clé « service_role » dans `config.js` : elle donne tous les droits sur la base.

@@ -1,0 +1,224 @@
+/* =========================================================
+   Labo de cassage de mots de passe (pédagogique, 100 % local).
+   Le mot de passe testé ne quitte jamais la page : aucune requête réseau.
+   Étapes : 1) liste des mots de passe courants, 2) dictionnaire + règles
+   de transformation, 3) force brute dans un budget limité.
+   ========================================================= */
+{
+const {$, esc, head, svgi, store} = CY;
+const L = () => CY.LANG;
+const nf = n => Math.round(n).toLocaleString(L() === 'en' ? 'en-GB' : 'fr-FR');
+
+/* Mots de passe parmi les plus courants (listes publiques de fuites, top connu) */
+const TOP = ('123456 123456789 12345678 password motdepasse azerty azertyuiop qwerty qwertyuiop 111111 000000 123123 1234567 1234567890 12345 1234 abc123 admin administrateur ' +
+ 'password1 password123 iloveyou jetaime bonjour soleil marseille loulou doudou chouchou nicolas camille football foot 654321 666666 777777 121212 112233 123321 ' +
+ '159753 147258369 987654321 qwerty123 1q2w3e4r 1q2w3e azerty123 aaaaaa sunshine princess welcome letmein monkey dragon master shadow superman batman michael ' +
+ 'login passw0rd starwars hello hello123 freedom whatever trustno1 baseball charlie donald qazwsx zaq12wsx ashley bailey 123qwe 1qaz2wsx test test123 ' +
+ 'maroc morocco casablanca marrakech rabat agadir tanger fes raja wydad atlas allah bismillah mohamed mohammed ahmed youssef fatima amine salma 2024 2025 2026 ' +
+ 'changeme secret secret123 root toor user guest default motdepasse1 azerty1 soleil123 bonjour123 loveyou chocolat pokemon naruto minecraft').split(' ');
+window.LAB_LIST = TOP;
+/* Dictionnaire de base : mots courants FR/EN, prénoms, villes, mois, sport, clavier */
+const DICT = [...new Set((
+ 'amour bonheur chocolat cheval chien chat lapin tigre lion soleil lune etoile ciel mer plage ete hiver printemps automne maison voiture moto ' +
+ 'paris lyon marseille lille nice nantes toulouse bordeaux casablanca marrakech rabat fes tanger agadir meknes oujda tetouan maroc france espagne london ' +
+ 'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre lundi mardi mercredi jeudi vendredi samedi dimanche ' +
+ 'january february march april may june july august september october november december monday friday summer winter ' +
+ 'love lovely angel baby honey sugar happy smile dream music guitar piano rock metal party money gold silver diamond star moon sun sky ocean ' +
+ 'football soccer basket tennis rugby barca madrid real raja wydad juventus milan chelsea arsenal liverpool messi ronaldo zidane neymar mbappe ' +
+ 'mohamed ahmed youssef amine omar ali hassan karim mehdi said rachid hamza ayoub anas ilyas adam yassine fatima khadija salma sara sarah imane ' +
+ 'nadia leila yasmine meryem aya hiba nour lina ines jean pierre marie sophie julie thomas nicolas julien camille lucas emma louis hugo lea ' +
+ 'michael jessica jennifer daniel david robert james john ashley charlie thomas jordan hunter ranger killer master dragon shadow monkey tiger ' +
+ 'admin root user guest login welcome hello secret pass password motdepasse azerty qwerty clavier ordinateur internet google facebook instagram ' +
+ 'iloveyou jetaime bisous coeur ange princesse prince roi reine famille maman papa bebe enfant ecole travail bureau projet ' +
+ 'cyber hacker security securite reseau wifi linux windows apple samsung iphone android pokemon naruto goku minecraft fortnite zelda mario').split(' '), ...TOP.filter(w => /^[a-z]+$/.test(w)))];
+const LEET = {a:'@', e:'3', i:'1', o:'0', s:'$', t:'7'};
+const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+const leet = w => w.replace(/[aeiost]/g, c => LEET[c]);
+const YEAR = new Date().getFullYear();
+const q = x => CY.LANG === 'en' ? `“${x}”` : `« ${x} »`;
+
+const S = {
+ fr: {
+  K:'Boîte à outils', T:'Labo de cassage de mots de passe', Lead:'Voyez, pas à pas, comment un attaquant devine un mot de passe volé : d’abord les plus courants, puis un dictionnaire avec des règles de transformation, enfin la force brute. Tout se passe dans votre navigateur, rien n’est envoyé.',
+  warn:'Par précaution, testez un mot de passe qui ressemble au vôtre plutôt que le vrai. Ce labo ne vise aucun site ni aucun compte : il ne fait que comparer des essais à ce que vous tapez.',
+  label:'Mot de passe à tester', show:'Afficher', run:'Lancer l’attaque', stop:'Arrêter',
+  stages:[['Liste des mots de passe courants','Les attaquants commencent toujours par les mots de passe les plus répandus dans les fuites publiques.'],
+          ['Dictionnaire + règles','Des mots courants (prénoms, villes, clubs, mois…) transformés : majuscule, chiffres en fin, année, « leet speak » (a → @, e → 3…), point d’exclamation.'],
+          ['Force brute (budget limité)','Toutes les combinaisons possibles, des plus courtes aux plus longues. Ici, la démonstration s’arrête à 100 millions d’essais.']],
+  wait:'en attente', running:'en cours…', found:'trouvé', notFound:'pas trouvé', skipped:'non lancé', tries:'essais',
+  resFound:(st, rule, n, s) => `Trouvé à l’étape « ${st} »${rule ? `, avec la règle : ${rule}` : ''}, après ${n} essais en ${s} dans votre navigateur.`,
+  resSafe:n => `Pas trouvé après ${n} essais. Bon signe : ce mot de passe ne figure dans aucune des listes et règles testées, et il dépasse le budget de force brute de la démonstration.`,
+  speed:'Vitesse de votre navigateur', perSec:'essais par seconde',
+  estT:'Et avec du vrai matériel ?', estL:'Ordres de grandeur pour un attaquant équipé d’une carte graphique haut de gamme récente, selon la façon dont le site stocke les mots de passe. Plus l’algorithme est lent, mieux vous êtes protégé.',
+  estCols:['Stockage du mot de passe','Vitesse approximative','Temps pour le trouver'],
+  algos:[['MD5 (obsolète, sans sel)', 1.5e11, '150 milliards / s'], ['SHA-256 (rapide, déconseillé seul)', 2e10, '20 milliards / s'], ['bcrypt, coût 10 (recommandé)', 5e3, '5 000 / s']],
+  estNote:g => `Calcul fait pour ${g} essais nécessaires (${'{basis}'}). Chiffres arrondis, à prendre comme des ordres de grandeur.`,
+  basisFound:'le nombre d’essais réellement utilisés ci-dessus', basisEnt:'la moitié de toutes les combinaisons possibles pour sa longueur et ses types de caractères',
+  hashT:'Ce qu’un site stocke', hashL:'Un site sérieux ne garde pas votre mot de passe, mais son empreinte, calculée par une fonction à sens unique. Voici l’empreinte SHA-256 de ce que vous avez tapé :',
+  hashNote:'Sans « sel » (une valeur aléatoire propre à chaque compte), deux personnes ayant le même mot de passe ont la même empreinte, et les attaquants utilisent des tables précalculées. D’où les algorithmes lents et salés : bcrypt, scrypt ou Argon2.',
+  lessons:'À retenir', lessonsL:['Un mot connu + des chiffres + « ! » tombe en quelques secondes, même avec une majuscule.','Chaque caractère ajouté multiplie le travail de force brute.','Quatre ou cinq mots tirés au hasard battent un mot « compliqué » de 8 caractères.','La double authentification rend un mot de passe volé beaucoup moins utile.'],
+  rule:{plain:'mot tel quel', cap:'majuscule au début', up:'tout en majuscules', leet:'leet speak', capleet:'majuscule + leet speak', rev:'mot à l’envers', combo:'deux mots collés'},
+  suf:'suffixe', empty:'Tapez un mot de passe pour lancer le test.', back:'← Tous les outils', std:'Voir ce que disent les normes'
+ },
+ en: {
+  K:'Toolbox', T:'Password cracking lab', Lead:'See, step by step, how an attacker guesses a stolen password: first the most common ones, then a dictionary with transformation rules, and finally brute force. Everything runs in your browser; nothing is sent.',
+  warn:'To be safe, test a password that looks like yours rather than the real one. This lab targets no site or account: it only compares guesses with what you type.',
+  label:'Password to test', show:'Show', run:'Start the attack', stop:'Stop',
+  stages:[['Common password list','Attackers always start with the passwords that appear most often in public leaks.'],
+          ['Dictionary + rules','Common words (first names, cities, clubs, months…) transformed: capital letter, digits at the end, a year, “leet speak” (a → @, e → 3…), an exclamation mark.'],
+          ['Brute force (limited budget)','Every possible combination, from the shortest to the longest. Here the demo stops at 100 million guesses.']],
+  wait:'waiting', running:'running…', found:'found', notFound:'not found', skipped:'not run', tries:'guesses',
+  resFound:(st, rule, n, s) => `Found at the “${st}” step${rule ? `, with the rule: ${rule}` : ''}, after ${n} guesses in ${s} in your browser.`,
+  resSafe:n => `Not found after ${n} guesses. Good sign: this password is not in any of the lists and rules tested, and it goes beyond the demo’s brute-force budget.`,
+  speed:'Your browser’s speed', perSec:'guesses per second',
+  estT:'And with real hardware?', estL:'Orders of magnitude for an attacker with a recent high-end graphics card, depending on how the site stores passwords. The slower the algorithm, the better you are protected.',
+  estCols:['How the password is stored','Approximate speed','Time to find it'],
+  algos:[['MD5 (obsolete, unsalted)', 1.5e11, '150 billion / s'], ['SHA-256 (fast, not advised alone)', 2e10, '20 billion / s'], ['bcrypt, cost 10 (recommended)', 5e3, '5,000 / s']],
+  estNote:g => `Calculated for ${g} guesses needed ({basis}). Rounded figures, to read as orders of magnitude.`,
+  basisFound:'the number of guesses actually used above', basisEnt:'half of all possible combinations for its length and character types',
+  hashT:'What a site stores', hashL:'A serious site does not keep your password, only its fingerprint, computed by a one-way function. Here is the SHA-256 fingerprint of what you typed:',
+  hashNote:'Without a “salt” (a random value unique to each account), two people with the same password get the same fingerprint, and attackers use precomputed tables. Hence slow, salted algorithms: bcrypt, scrypt or Argon2.',
+  lessons:'Key points', lessonsL:['A known word + digits + “!” falls in seconds, even with a capital letter.','Every extra character multiplies the brute-force work.','Four or five randomly chosen words beat a “complicated” 8-character word.','Two-factor authentication makes a stolen password far less useful.'],
+  rule:{plain:'word as is', cap:'capital first letter', up:'all capitals', leet:'leet speak', capleet:'capital + leet speak', rev:'word reversed', combo:'two words joined'},
+  suf:'suffix', empty:'Type a password to start the test.', back:'← All tools', std:'See what the standards say'
+ }
+};
+const s = k => S[L()][k];
+
+function secs(x){
+  const w = CY.t('dur');
+  if (x < 1) return w.lt1;
+  if (x > 31557600 * 1.38e10) return w.univ;
+  const u = [31557600e9, 31557600e6, 31557600, 86400, 3600, 60, 1];
+  const k = u.findIndex(d => x >= d);
+  return CY.fmt(Math.round(x / u[k] * 10) / 10) + ' ' + w.u[k];
+}
+const ms = x => x < 1000 ? nf(x) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' s';
+
+function view(){
+  return head(s('K'), s('T'), s('Lead'), 'outil-labo') + `<div class="wrap" style="padding-bottom:56px"><p><a class="back" href="#outils">${s('back')}</a></p>
+  <div class="tool"><div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'Sunshine2024!' : 'Soleil2024!'}"></label>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="lb-show" style="width:22px;min-height:22px"> ${s('show')}</label>
+   <div class="btns" style="margin-top:14px"><button type="button" class="glowb" id="lb-run">${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
+   <p class="note" style="margin-top:14px">${s('warn')}</p></div>
+   <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div></div>
+  <div class="result lab-res" id="lb-res" aria-live="polite"><p style="margin:0">${s('empty')}</p></div>
+  <h2 style="margin-top:40px">${svgi('outil-labo')} ${s('estT')}</h2><p>${s('estL')}</p><div id="lb-est"></div>
+  <h2 style="margin-top:40px">${svgi('outil-mdp')} ${s('hashT')}</h2><p>${s('hashL')}</p><pre class="hash mono" id="lb-hash">…</pre><p class="note">${s('hashNote')}</p>
+  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-mdp">${s('std')}</a></div></div></div>`;
+}
+
+/* ---------- candidate generators (each yields [candidate, ruleLabel]) ---------- */
+function* genList(){ for (const w of TOP) yield [w, '']; }
+function suffixes(){
+  const out = ['', '!', '1', '12', '123', '1234', '12345', '?', '.', '@', '*', '01', '007', '!!', '123!'];
+  for (let y = 1950; y <= YEAR + 5; y++){ out.push(String(y)); out.push(y + '!'); out.push(String(y).slice(2)); }
+  for (let n = 0; n <= 99; n++){ out.push(String(n)); out.push(String(n).padStart(2, '0')); out.push(n + '!'); }
+  return [...new Set(out)];
+}
+function* genDict(){
+  const SUF = suffixes(), R = s('rule');
+  const forms = w => { const f = [[w, R.plain], [cap(w), R.cap], [w.toUpperCase(), R.up], [leet(w), R.leet], [cap(leet(w)), R.capleet], [[...w].reverse().join(''), R.rev]]; const seen = new Set(); return f.filter(([x]) => !seen.has(x) && seen.add(x)); };
+  for (const w of DICT) for (const [b, r] of forms(w)) for (const x of SUF) yield [b + x, x ? `${r} + ${s('suf')} ${q(x)}` : r];
+  const top = DICT.slice(0, 60);
+  for (const a of top) for (const b of top) if (a !== b) for (const [x, r] of [[a + b, R.combo], [cap(a) + cap(b), R.combo + ' + ' + R.cap]]) for (const y of ['', '1', '123', '!']) yield [x + y, y ? `${r} + ${s('suf')} ${y}` : r];
+}
+const SETS = [['0123456789', 'd'], ['abcdefghijklmnopqrstuvwxyz', 'l'], ['abcdefghijklmnopqrstuvwxyz0123456789', 'ld'],
+  ['abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', 'uld'], [Array.from({length: 94}, (_, i) => String.fromCharCode(33 + i)).join(''), 'all']];
+const BUDGET = 1e8;
+function masks(){
+  const m = [];
+  SETS.forEach(([cs, id]) => { for (let n = 1; n <= 10; n++){ const size = Math.pow(cs.length, n); if (size <= BUDGET * 2) m.push({cs, n, size, id}); } });
+  return m.sort((a, b) => a.size - b.size);
+}
+
+let RUN = null;
+function start(){
+  const pw = $('#lb-pw').value;
+  if (!pw){ $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`; return; }
+  if (RUN) RUN.stop = true;
+  const R = RUN = {pw, stop: false, total: 0, t0: performance.now(), stage: 0, found: null};
+  [0, 1, 2].forEach(i => { $('#lb-st' + i).textContent = s('wait'); $('#lb-st' + i).className = 'pill c0'; $('#lb-bar' + i).style.width = '0'; $('#lb-n' + i).textContent = '0 ' + s('tries'); });
+  $('#lb-run').disabled = true; $('#lb-stop').disabled = false;
+  $('#lb-res').innerHTML = `<p style="margin:0">${s('running')}</p>`;
+  hash(pw);
+  runGen(R, 0, genList(), TOP.length, () => runGen(R, 1, genDict(), estDict(), () => runBrute(R)));
+}
+function estDict(){ return DICT.length * 6 * suffixes().length * 0.85 + 60 * 59 * 8; }
+function mark(i, cls, txt){ const p = $('#lb-st' + i); if (p){ p.className = 'pill ' + cls; p.textContent = txt; } }
+function runGen(R, i, it, approx, next){
+  let n = 0; mark(i, 'c2', s('running'));
+  const step = () => {
+    if (R.stop || !document.body.contains($('#lb-steps'))) return;
+    const end = performance.now() + 30;
+    while (performance.now() < end){
+      for (let k = 0; k < 2000; k++){
+        const r = it.next(); if (r.done){ finishStage(R, i, n, false); return next(); }
+        n++; R.total++;
+        if (r.value[0] === R.pw){ finishStage(R, i, n, true); return done(R, i, r.value[1]); }
+      }
+    }
+    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / approx * 100) + '%';
+    setTimeout(step, 0);
+  };
+  step();
+}
+function finishStage(R, i, n, ok){ $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = '100%'; mark(i, ok ? 'c4' : 'c1', ok ? s('found') : s('notFound')); }
+function runBrute(R){
+  const M = masks(), i = 2; let mi = 0, n = 0, idx = null, cur = null;
+  mark(i, 'c2', s('running'));
+  const target = R.pw;
+  const step = () => {
+    if (R.stop || !document.body.contains($('#lb-steps'))) return;
+    const end = performance.now() + 40;
+    while (performance.now() < end){
+      if (!cur){
+        if (mi >= M.length || n >= BUDGET){ finishStage(R, i, n, false); return done(R, -1); }
+        cur = M[mi++]; idx = new Array(cur.n - 1).fill(0);
+      }
+      const cs = cur.cs, L1 = cs.length;
+      for (let rep = 0; rep < 200; rep++){
+        let prefix = ''; for (let k = 0; k < idx.length; k++) prefix += cs[idx[k]];
+        for (let c = 0; c < L1; c++){ n++; if (prefix + cs[c] === target){ R.total += n; finishStage(R, i, n, true); const lbl = {d: '0-9', l: 'a-z', ld: 'a-z 0-9', uld: 'a-z A-Z 0-9', all: '94'}[cur.id]; return done(R, i, `${cur.n} × [${lbl}]`); } }
+        let k = idx.length - 1; while (k >= 0 && ++idx[k] === L1){ idx[k] = 0; k--; }
+        if (k < 0){ cur = null; break; }
+        if (n >= BUDGET) break;
+      }
+      if (n >= BUDGET){ finishStage(R, i, n, false); R.total += n; return done(R, -1); }
+    }
+    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / BUDGET * 100) + '%';
+    setTimeout(step, 0);
+  };
+  step();
+}
+function entropyGuesses(pw){
+  let pool = 0; if (/[a-z]/.test(pw)) pool += 26; if (/[A-Z]/.test(pw)) pool += 26; if (/[0-9]/.test(pw)) pool += 10; if (/[^a-zA-Z0-9]/.test(pw)) pool += 33;
+  return Math.pow(pool || 1, [...pw].length) / 2;
+}
+function done(R, i, rule){
+  RUN = null; $('#lb-run').disabled = false; $('#lb-stop').disabled = true;
+  const el = performance.now() - R.t0, sp = R.total / Math.max(el / 1000, 0.001);
+  for (let k = i + 1; k < 3 && i >= 0; k++) mark(k, 'c0', s('skipped'));
+  const found = i >= 0;
+  $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
+  const G = found ? R.total : entropyGuesses(R.pw);
+  const cols = s('estCols');
+  $('#lb-est').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${s('algos').map(([n, v, lbl]) => { const x = G / v; return `<tr><td>${n}</td><td class="mono">${lbl}</td><td><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${secs(x)}</span></td></tr>`; }).join('')}</tbody></table><p class="note">${s('estNote')(G > 1e15 ? '≈ 10^' + Math.round(Math.log10(G)) : nf(G)).replace('{basis}', found ? s('basisFound') : s('basisEnt'))}</p>`;
+}
+function hash(pw){
+  const el = $('#lb-hash'); if (!el) return;
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)){ el.textContent = '—'; return; }
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw)).then(b => { if (document.body.contains(el)) el.textContent = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }).catch(() => { el.textContent = '—'; });
+}
+function init(){
+  $('#lb-run').addEventListener('click', start);
+  $('#lb-stop').addEventListener('click', () => { if (RUN){ RUN.stop = true; RUN = null; } $('#lb-run').disabled = false; $('#lb-stop').disabled = true; });
+  $('#lb-show').addEventListener('change', e => { $('#lb-pw').type = e.target.checked ? 'text' : 'password'; });
+  $('#lb-pw').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+  hash($('#lb-pw').value);
+  done({total: 0, t0: performance.now(), pw: $('#lb-pw').value}, -2);
+  $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`;
+}
+CY.route('outil-labo', view, init);
+CY.hooks.push(h => { if (h !== 'outil-labo' && RUN){ RUN.stop = true; RUN = null; } });
+}

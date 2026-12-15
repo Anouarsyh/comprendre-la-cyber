@@ -139,11 +139,91 @@ const UI = {
  }
 };
 const t = k => UI[LANG][k];
+/* ---------- phase 6 strings: themes, games, articles, vuln sandbox, standards ---------- */
+Object.assign(UI.fr, {
+  themes:[['dark','Nuit','Sombre, violet et cyan'],['light','Jour','Clair et lumineux'],['terminal','Terminal','Vert phosphore, façon console']], themeLbl:'Thème',
+  gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Divertissement', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
+  fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
+  funBadge:'Détente', eduBadge:'Pédagogique', pause:'Pause détente', pauseP:'Morpion, serpent, casse-code et mémoire, pour souffler entre deux lectures.', pauseGo:'Voir les jeux',
+  essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article',
+  injT:'Bac à sable : injecter une vulnérabilité', injL:'Créez une faille fictive et regardez-la traverser les six étapes du cycle, de sa découverte à sa clôture. Tout reste dans votre navigateur.',
+  injPreset:'Exemple de départ', injPresets:[['', 'Faille vierge'], ['sql','Injection SQL sur un portail client'], ['log','Composant de journalisation vulnérable'], ['tls','Ancienne version de TLS sur une imprimante']],
+  injName:'Nom de la faille', injId:'Identifiant (fictif)', injAsset:'Actif touché', injDesc:'Description', injBtn:'Injecter dans le cycle', injReset:'Vider les failles injectées',
+  injAdded:'Faille ajoutée à la file de traitement ci-dessous.', injBadge:'injectée', injDue:'à corriger avant le', injEmpty:'Remplissez au moins le nom de la faille.',
+  injWalk:(v, r, due) => [
+    `L’actif « ${v.asset} » est déjà dans l’inventaire, avec un responsable. Sans cela, la faille n’aurait été rattachée à personne.`,
+    `La faille ${v.id} est remontée par le scan hebdomadaire ou un bulletin d’éditeur : CVSS ${v.cvss}, ${v.explL.toLowerCase()}.`,
+    `Score de contexte ${v.score} : priorité P${r.p}. L’exposition (${v.expoL.toLowerCase()}) et la criticité de l’actif (${v.critL.toLowerCase()}) comptent autant que le CVSS.`,
+    `Un ticket est ouvert pour le responsable de l’actif. Correctif ${r.d}, soit avant le ${due}. Si c’est impossible, une mesure de contournement ou une acceptation formelle du risque est documentée.`,
+    `Une fois le correctif posé, on rescanne l’actif. La faille n’est clôturée que si le nouveau scan ne la retrouve plus.`,
+    `Le délai réel est comparé au délai cible dans le tableau de bord mensuel. Un retard est expliqué et remonté à la direction.`
+  ],
+  stdT:'Ce que disent les normes', stdL:'Les exigences de longueur et de contenu viennent de référentiels publics. Voici où se situe le mot de passe saisi.',
+  stdCols:['Référentiel','Exigence','Votre mot de passe'],
+  stdRows:[
+    ['NIST SP 800-63B (rév. 4)','Au moins 15 caractères si le mot de passe est le seul facteur','len15'],
+    ['NIST SP 800-63B (rév. 4)','Au moins 8 caractères s’il est combiné à une double authentification','len8'],
+    ['NIST SP 800-63B (rév. 4)','Absent des listes de mots de passe courants ou déjà divulgués','nolist'],
+    ['OWASP ASVS 4.0.3 (V2.1.1)','Au moins 12 caractères','len12'],
+    ['PCI DSS v4.0 (exigence 8.3.6)','Au moins 12 caractères, avec des lettres et des chiffres','pci']
+  ],
+  stdOk:'conforme', stdKo:'non conforme',
+  stdNotes:[
+    '<strong>NIST SP 800-63B</strong> (États-Unis) : ne plus imposer de mélange de types de caractères, ne plus forcer un changement périodique sans raison, accepter au moins 64 caractères et vérifier chaque nouveau mot de passe contre une liste de mots de passe compromis.',
+    '<strong>OWASP ASVS</strong> : le standard de vérification des applications web, utilisé pour auditer un formulaire de connexion. Il reprend la logique du NIST : la longueur avant la complexité.',
+    '<strong>PCI DSS</strong> : obligatoire pour qui traite des cartes bancaires. Il demande aussi de changer le mot de passe tous les 90 jours quand c’est le seul facteur d’authentification.',
+    '<strong>ISO/IEC 27002:2022</strong> (mesure 5.17) et <strong>ANSSI</strong> (France) : pas de longueur imposée dans la norme ISO, mais une politique de gestion des secrets ; l’ANSSI raisonne en entropie et recommande la double authentification.'
+  ],
+  labT:'Ouvrir le labo de cassage', labLink:'Tester la résistance de ce mot de passe au labo'
+});
+Object.assign(UI.en, {
+  themes:[['dark','Night','Dark, violet and cyan'],['light','Day','Light and bright'],['terminal','Terminal','Phosphor green, console style']], themeLbl:'Theme',
+  gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
+  fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
+  funBadge:'Fun', eduBadge:'Educational', pause:'Take a break', pauseP:'Tic-tac-toe, snake, code breaker and memory, for a breather between two reads.', pauseGo:'See the games',
+  essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration',
+  injT:'Sandbox: inject a vulnerability', injL:'Create a fictional flaw and watch it go through the six steps of the lifecycle, from discovery to closure. Everything stays in your browser.',
+  injPreset:'Starting example', injPresets:[['', 'Blank flaw'], ['sql','SQL injection on a customer portal'], ['log','Vulnerable logging component'], ['tls','Old TLS version on a printer']],
+  injName:'Flaw name', injId:'Identifier (fictional)', injAsset:'Affected asset', injDesc:'Description', injBtn:'Inject into the lifecycle', injReset:'Clear injected flaws',
+  injAdded:'Flaw added to the remediation queue below.', injBadge:'injected', injDue:'fix before', injEmpty:'Fill in at least the flaw name.',
+  injWalk:(v, r, due) => [
+    `The asset “${v.asset}” is already in the inventory, with an owner. Without that, nobody would be responsible for the flaw.`,
+    `Flaw ${v.id} is reported by the weekly scan or a vendor advisory: CVSS ${v.cvss}, ${v.explL.toLowerCase()}.`,
+    `Context score ${v.score}: priority P${r.p}. Exposure (${v.expoL.toLowerCase()}) and asset criticality (${v.critL.toLowerCase()}) matter as much as CVSS.`,
+    `A ticket is opened for the asset owner. Fix ${r.d}, so before ${due}. If that is impossible, a workaround or a formal risk acceptance is documented.`,
+    `Once the fix is in, the asset is rescanned. The flaw is only closed when the new scan no longer finds it.`,
+    `The actual delay is compared with the target in the monthly dashboard. Any delay is explained and escalated to management.`
+  ],
+  stdT:'What the standards say', stdL:'Length and content requirements come from public frameworks. Here is where the password you typed stands.',
+  stdCols:['Framework','Requirement','Your password'],
+  stdRows:[
+    ['NIST SP 800-63B (rev. 4)','At least 15 characters when the password is the only factor','len15'],
+    ['NIST SP 800-63B (rev. 4)','At least 8 characters when combined with two-factor authentication','len8'],
+    ['NIST SP 800-63B (rev. 4)','Not on lists of common or already leaked passwords','nolist'],
+    ['OWASP ASVS 4.0.3 (V2.1.1)','At least 12 characters','len12'],
+    ['PCI DSS v4.0 (requirement 8.3.6)','At least 12 characters, with letters and digits','pci']
+  ],
+  stdOk:'meets it', stdKo:'falls short',
+  stdNotes:[
+    '<strong>NIST SP 800-63B</strong> (United States): stop imposing character-type mixes, stop forcing periodic changes without a reason, accept at least 64 characters and check every new password against a list of compromised passwords.',
+    '<strong>OWASP ASVS</strong>: the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity.',
+    '<strong>PCI DSS</strong>: mandatory for anyone handling payment cards. It also requires a password change every 90 days when the password is the only authentication factor.',
+    '<strong>ISO/IEC 27002:2022</strong> (control 5.17) and <strong>ANSSI</strong> (France): the ISO standard sets no length, but asks for a policy on managing secrets; ANSSI reasons in entropy and recommends two-factor authentication.'
+  ],
+  labT:'Open the cracking lab', labLink:'Test this password in the cracking lab'
+});
+UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
+UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
+
 const fmt = n => n.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', {maximumFractionDigits:1});
 const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 200));
 const auteur = () => SITE.nom ? esc(SITE.nom) : t('author');
 const TOOLS = () => t('tools').map(([id, tt, d]) => ({id, t:tt, d}));
 const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
+const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
+const COVERS = {};
+const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
+const EX = slug => (typeof EXTRAS !== 'undefined' && EXTRAS[LANG] && EXTRAS[LANG][slug]) || null;
 
 /* ---------- static chrome (header, footer) ---------- */
 function chrome(){
@@ -158,6 +238,7 @@ function chrome(){
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
   $('#theme').setAttribute('aria-label', t('theme'));
+  if (typeof drawThemes === 'function') drawThemes();
   $('#lang').setAttribute('aria-label', t('langLbl'));
   document.querySelectorAll('#lang button').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
@@ -174,12 +255,38 @@ const ICONS = {
  'outil-vulns':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="3"/>',
  'outil-mdp':'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>',
  'jeu-phishing':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/><path d="M17 15.5h.01"/>',
- 'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>'
+ 'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>',
+ 'outil-labo':'<path d="M9 3h6M10 3v6L4.5 18.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+ 'jeu-morpion':'<path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+ 'jeu-serpent':'<path d="M4 18c0-3 2-4 4-4s4 1 4-2-2-3-2-5a3 3 0 0 1 6 0"/><circle cx="17.5" cy="7" r=".6"/><rect x="16" y="15" width="4" height="4" rx="1"/>',
+ 'jeu-code':'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/><path d="M18 10v4"/>',
+ 'jeu-memoire':'<rect x="3" y="4" width="8" height="10" rx="1.5"/><rect x="13" y="10" width="8" height="10" rx="1.5"/><path d="M7 8v2M17 14v2"/>',
+ 'articles':'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
+ 'outils':'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ 'jeux':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
+ 'a-propos':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',
+ 'contact':'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/>',
+ 'cycle-vulnerabilites':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+ 'grc-en-5-minutes':'<path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>',
+ 'reperer-phishing':'<path d="M14 3v9a3 3 0 1 1-6 0v-1"/><path d="m6 12 2-2 2 2"/>',
+ 'histoire-chiffrement':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/>',
+ 'risque-incertitude':'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01"/>',
+ 'mots-de-passe-longs':'<path d="M3 12h3l2-3 3 6 2-4 2 2h6"/>',
+ 'comprendre':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ 'debloquer':'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
+ 'avancer':'<path d="M4 12h14M13 6l6 6-6 6"/>',
+ 'email':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+ 'linkedin':'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+ 'github':'<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.7 5.6 3 5.6 3a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+ 'inject':'<path d="m18 2 4 4M7.5 20.5 3 22l1.5-4.5L16 6l2 2zM14 8l2 2"/>',
+ 'norme':'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>',
+ 'star':'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
 };
 const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>` : '';
-const card = a => `<a class="card" href="#article-${a.slug}"><span class="kicker">${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
+const svgi = id => ICONS[id] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>` : '';
+const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
 const toolCard = (x, cls = '') => `<a class="card ${cls}" href="#${x.id}">${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
-const head = (k, tt, l) => `<div class="wrap page-h"><span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
+const head = (k, tt, l, ic) => `<div class="wrap page-h">${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
 
 function ring(active){
   const C = D().CYCLE, n = C.length, cx = 200, cy = 200, r1 = 112, r2 = 184, gap = 2;
@@ -192,19 +299,19 @@ function ring(active){
     const [lx,ly] = pt((r1 + r2) / 2, (a0 + a1) / 2);
     lbls += `<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
   });
-  return `<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" fill="#22d3ee"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
+  return `<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" style="fill:var(--a2)"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
 }
 
 /* ---------- pages ---------- */
 function home(){
-  const A = D().ARTICLES, T = TOOLS(), G = GAMES();
+  const A = D().ARTICLES, T = TOOLS(), G = GAMES(), F = FUN();
   const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
   return `<section class="hero"><div class="wrap hero-g"><div>
   <a class="badge fade-up" href="#jeu-attaque"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
   <h1 class="fade-up d1">${t('heroA')}<br><em class="grad">${t('heroB')}</em></h1>
   <p class="lead fade-up d2">${t('heroLead')}</p>
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
-  <div class="stats fade-up d4"><div><b>${A.length}</b><span>${t('stA')}</span></div><div><b>${T.length}</b><span>${t('stT')}</span></div><div><b>${G.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
+  <div class="stats fade-up d4"><div><b>${A.length}</b><span>${t('stA')}</span></div><div><b>${T.length}</b><span>${t('stT')}</span></div><div><b>${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
   </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2)}</a></div></section>
   <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
   <section class="band panel rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
@@ -213,6 +320,8 @@ function home(){
     <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>${t('term')[11]}</span></div><div class="term-b" id="term"></div></div><span class="go">${t('openSim')}</span></a>
    <a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(T[0].t)}</h3><p>${esc(T[0].d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">${t('open')}</span></a>
    <a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(T[2].t)}</h3><p>${esc(T[2].d)}</p><span class="go">${t('open')}</span></a>
+   ${toolCard(T[3], 'w3')}
+   <a class="card w3 fun" href="#jeux">${icon('jeux')}<h3>${t('pause')}</h3><p>${t('pauseP')}</p><div class="fun-row" aria-hidden="true">${F.map(f => svgi(f.id)).join('')}</div><span class="go">${t('pauseGo')}</span></a>
    ${G.map(g => toolCard(g, 'w3')).join('')}
   </div></div></section>
   <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><div class="cards">${A.slice(3).map(card).join('')}</div></div></section>
@@ -255,7 +364,7 @@ function articles(){
   const A = D().ARTICLES;
   const cats = ['all', ...new Set(A.map(a => a.cat))];
   const list = A.filter(a => catF === 'all' || a.cat === catF);
-  return head(t('artK'), t('artT'), t('artL')) +
+  return head(t('artK'), t('artT'), t('artL'), 'articles') +
   `<div class="wrap" style="padding-bottom:48px"><div class="chips" id="cats">${cats.map(c => `<button class="${c === catF ? 'on' : ''}" data-c="${esc(c)}">${c === 'all' ? t('all') : esc(c)}</button>`).join('')}</div><div class="cards">${list.map(card).join('')}</div></div>`;
 }
 function initArticles(){
@@ -265,20 +374,24 @@ function initArticles(){
 function article(slug){
   const A = D().ARTICLES, i = A.findIndex(a => a.slug === slug);
   if (i < 0) return notFound();
-  const a = A[i], nx = A[(i + 1) % A.length];
+  const a = A[i], nx = A[(i + 1) % A.length], x = EX(slug);
   return `<article class="art"><p class="crumb fade-up"><a href="#articles">${t('artT')}</a> / ${esc(a.cat)}</p>
   <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
-  <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span><span>·</span><span>${esc(a.cat)}</span></div>
+  <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span><span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
+  <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" decoding="async"></figure>
+  ${x && x.pts ? `<div class="box essentials"><span class="kicker">${svgi('star')}${t('essentials')}</span><ol>${x.pts.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
   ${a.corps}
   ${a.outil ? `<div class="box"><span class="kicker">${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
-  <p class="crumb" style="padding-top:8px">${t('next')}</p><a class="card" href="#article-${nx.slug}"><span class="kicker">${esc(nx.cat)}</span><h3>${esc(nx.titre)}</h3><span class="go">${t('read')}</span></a></article>`;
+  ${x && x.src ? `<div class="box sources"><span class="kicker">${svgi('norme')}${t('sources')}</span><ul>${x.src.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
+  <p class="crumb" style="padding-top:8px">${t('next')}</p><a class="card next-card" href="#article-${nx.slug}"><span class="cover sm"><img src="${esc(cover(nx.slug))}" alt="" loading="lazy"></span><span><span class="kicker">${esc(nx.cat)}</span><h3>${esc(nx.titre)}</h3><span class="go">${t('read')}</span></span></a></article>`;
 }
 
 function outils(){
-  return head(t('toolsK'), t('toolsT'), t('toolsL')) + `<div class="wrap" style="padding-bottom:48px"><div class="cards">${TOOLS().map(x => toolCard(x)).join('')}</div></div>`;
+  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap" style="padding-bottom:48px"><div class="cards">${TOOLS().map(x => toolCard(x)).join('')}</div></div>`;
 }
 function jeux(){
-  return head(t('gamesK'), t('gamesT'), t('gamesL')) + `<div class="wrap" style="padding-bottom:48px"><div class="cards">${GAMES().map(x => toolCard(x)).join('')}</div></div>`;
+  const sec = (k, ttl, l, list, b) => `<div class="sec-h" style="margin-top:8px"><div><span class="kicker">${b}</span><h2>${ttl}</h2><p class="lead">${l}</p></div></div><div class="cards">${list.map(x => toolCard(x, k)).join('')}</div>`;
+  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap" style="padding-bottom:48px">${sec('edu', t('gEdu'), t('gEduL'), GAMES(), t('eduBadge'))}<div style="height:28px"></div>${sec('fun', t('gFun'), t('gFunL'), FUN(), t('funBadge'))}</div>`;
 }
 
 /* ---------- tool: risk register ---------- */
@@ -396,7 +509,7 @@ function prio(v){
 let stage = 2;
 function viewVulns(){
   const sel = (id, key, v) => `<select id="${id}">${Object.entries(t(key)).map(([k, x]) => `<option value="${k}"${k === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
-  return head(t('vK'), t('vT'), t('vL')) +
+  return head(t('vK'), t('vT'), t('vL'), 'outil-vulns') +
   `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div id="ring-box">${ring(stage)}</div><div class="panelbox" id="stage" aria-live="polite"></div></div>
   <h2 style="margin-top:40px">${t('vCalc')}</h2>
   <div class="tool"><div class="panelbox form" id="pf">
@@ -405,6 +518,19 @@ function viewVulns(){
    <label>${t('vExpo')}${sel('v-expo', 'EXPO', 'internet')}</label>
    <label>${t('vCrit')}${sel('v-crit', 'CRIT', 'important')}</label>
   </div><div><div class="result" id="v-res" aria-live="polite"></div><p class="note" style="margin-top:10px">${t('vPolicy')}</p></div></div>
+  <h2 style="margin-top:40px">${svgi('inject')} ${t('injT')}</h2><p>${t('injL')}</p>
+  <div class="tool"><div class="panelbox form" id="inj">
+   <label class="full">${t('injPreset')}<select id="i-pre">${t('injPresets').map(([k, x]) => `<option value="${k}">${x}</option>`).join('')}</select></label>
+   <label class="full">${t('injName')}<input id="i-name" maxlength="90"></label>
+   <label>${t('injId')}<input id="i-id" maxlength="24"></label>
+   <label>${t('injAsset')}<input id="i-asset" maxlength="60"></label>
+   <label>${t('vCvss')}<input id="i-cvss" type="number" min="0" max="10" step="0.1" value="7.5"></label>
+   <label>${t('vExpl')}${sel('i-expl', 'EXPL', 'public')}</label>
+   <label>${t('vExpo')}${sel('i-expo', 'EXPO', 'internet')}</label>
+   <label>${t('vCrit')}${sel('i-crit', 'CRIT', 'important')}</label>
+   <label class="full">${t('injDesc')}<textarea id="i-desc" rows="3" maxlength="400"></textarea></label>
+   <div class="btns full"><button type="button" class="glowb" id="i-go">${t('injBtn')}</button><button type="button" class="alt" id="i-clear">${t('injReset')}</button></div>
+  </div><div class="panelbox walk" id="i-walk" aria-live="polite"></div></div>
   <h2 style="margin-top:40px">${t('vQueue')}</h2><p>${t('vQueueP')}</p><div id="backlog"></div></div>`;
 }
 function drawStage(){
@@ -417,11 +543,38 @@ function drawPrio(){
   const r = prio(v);
   $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${t('vPrio')} ${r.p}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>`;
 }
+const IK = 'cyber-vulns-injectees';
+const PRESETS = {
+ fr: {sql:{name:'Injection SQL dans le formulaire de connexion', asset:'Portail clients', cvss:9.8, expl:'public', expo:'internet', crit:'critique', desc:'Le champ « identifiant » est inséré tel quel dans la requête SQL : un attaquant peut lire ou modifier la base clients.'},
+      log:{name:'Composant de journalisation vulnérable', asset:'Serveur d’applications interne', cvss:9.0, expl:'actif', expo:'interne', crit:'important', desc:'Une version ancienne de la bibliothèque de journalisation permet d’exécuter du code à distance via un message piégé.'},
+      tls:{name:'Ancienne version de TLS activée', asset:'Imprimante du 2e étage', cvss:5.3, expl:'aucun', expo:'interne', crit:'standard', desc:'L’interface d’administration accepte encore TLS 1.0, ce qui affaiblit le chiffrement des échanges.'}},
+ en: {sql:{name:'SQL injection in the login form', asset:'Customer portal', cvss:9.8, expl:'public', expo:'internet', crit:'critique', desc:'The “username” field is inserted as is into the SQL query: an attacker can read or change the customer database.'},
+      log:{name:'Vulnerable logging component', asset:'Internal application server', cvss:9.0, expl:'actif', expo:'interne', crit:'important', desc:'An old version of the logging library lets a crafted message run code remotely.'},
+      tls:{name:'Old TLS version still enabled', asset:'Second-floor printer', cvss:5.3, expl:'aucun', expo:'interne', crit:'standard', desc:'The admin interface still accepts TLS 1.0, which weakens the encryption of the exchanges.'}}
+};
+const DUEDAYS = [0, 7, 30, 90, 180];
+const dueDate = (p, from) => new Date((from || Date.now()) + DUEDAYS[p] * 864e5).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'});
+function applyPreset(k){
+  const v = PRESETS[LANG][k];
+  $('#i-name').value = v ? v.name : ''; $('#i-asset').value = v ? v.asset : ''; $('#i-desc').value = v ? v.desc : '';
+  $('#i-id').value = 'DEMO-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+  if (v){ $('#i-cvss').value = v.cvss; $('#i-expl').value = v.expl; $('#i-expo').value = v.expo; $('#i-crit').value = v.crit; }
+}
+function drawWalk(v){
+  const el = $('#i-walk'); if (!el) return;
+  if (!v){ el.innerHTML = `<span class="kicker">${t('injT')}</span><p class="muted">${t('injL')}</p>`; return; }
+  const r = prio(v), C = D().CYCLE, due = dueDate(r.p, v.at);
+  const vv = {...v, score: fmt(r.s), explL: t('EXPL')[v.expl], expoL: t('EXPO')[v.expo], critL: t('CRIT')[v.crit]};
+  el.innerHTML = `<div class="walk-h"><span class="pill ${r.c}">P${r.p}</span><strong>${esc(v.name)}</strong><span class="mono note">${esc(v.id)}</span></div>${v.desc ? `<p class="note">${esc(v.desc)}</p>` : ''}
+  <ol class="steps">${t('injWalk')({...vv, asset: esc(v.asset || '?'), id: esc(v.id)}, r, due).map((x, k) => `<li style="--d:${k * 120}ms"><b>0${k + 1} · ${esc(C[k].nom)}</b><span>${x}</span></li>`).join('')}</ol>
+  <p class="note">${t('injAdded')}</p>`;
+  $('#ring-box').innerHTML = ring(2);
+}
 function drawBacklog(){
-  const B = D().BACKLOG, cols = t('vCols');
+  const B = [...D().BACKLOG, ...store.get(IK, [])], cols = t('vCols');
   const byCvss = [...B].sort((a, b) => b.cvss - a.cvss).map(x => x.id);
   const rows = B.map(x => ({...x, r: prio(x)})).sort((a, b) => a.r.p - b.r.p || b.r.s - a.r.s);
-  $('#backlog').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.nom)}</td><td>${fmt(x.cvss)}</td><td>${t('EXPL')[x.expl]} · ${t('EXPO')[x.expo]} · ${t('vAsset')} ${t('CRIT')[x.crit].toLowerCase()}</td><td><span class="pill ${x.r.c}">P${x.r.p} · ${x.r.d}</span></td><td>${byCvss.indexOf(x.id) + 1}</td></tr>`).join('')}</tbody></table><p class="note">${t('vFict')}</p>`;
+  $('#backlog').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.nom)}${x.inj ? ` <span class="pill c0">${t('injBadge')}</span><br><span class="note">${t('injDue')} ${dueDate(x.r.p, x.at)}</span>` : ''}</td><td>${fmt(x.cvss)}</td><td>${t('EXPL')[x.expl]} · ${t('EXPO')[x.expo]} · ${t('vAsset')} ${t('CRIT')[x.crit].toLowerCase()}</td><td><span class="pill ${x.r.c}">P${x.r.p} · ${x.r.d}</span></td><td>${byCvss.indexOf(x.id) + 1}</td></tr>`).join('')}</tbody></table><p class="note">${t('vFict')}</p>`;
 }
 function initVulns(){
   $('#ring-box').addEventListener('click', e => { const p = e.target.closest('[data-i]'); if (p){ stage = +p.dataset.i; drawStage(); } });
@@ -433,7 +586,18 @@ function initVulns(){
     drawStage();
   });
   $('#pf').addEventListener('input', drawPrio);
-  drawStage(); drawPrio(); drawBacklog();
+  $('#i-pre').addEventListener('change', e => applyPreset(e.target.value));
+  $('#i-go').addEventListener('click', () => {
+    const name = $('#i-name').value.trim();
+    if (!name){ $('#i-walk').innerHTML = `<p>${t('injEmpty')}</p>`; $('#i-name').focus(); return; }
+    const v = {id: $('#i-id').value.trim() || 'DEMO', nom: name, name, asset: $('#i-asset').value.trim(), desc: $('#i-desc').value.trim(),
+      cvss: Math.min(10, Math.max(0, +$('#i-cvss').value || 0)), expl: $('#i-expl').value, expo: $('#i-expo').value, crit: $('#i-crit').value, inj: true, at: Date.now()};
+    const L = store.get(IK, []); L.push(v); store.set(IK, L.slice(-20));
+    drawWalk(v); drawBacklog();
+  });
+  $('#i-clear').addEventListener('click', () => { store.set(IK, []); drawWalk(null); drawBacklog(); });
+  applyPreset('sql'); $('#i-pre').value = 'sql';
+  drawStage(); drawPrio(); drawBacklog(); drawWalk(null);
 }
 
 /* ---------- tool: password ---------- */
@@ -448,9 +612,13 @@ function dur(bits){
   return fmt(Math.round(s / u[k] * 10) / 10) + ' ' + w.u[k];
 }
 function viewPwd(){
-  return head(t('pK'), t('pT'), t('pL')) +
+  return head(t('pK'), t('pT'), t('pL'), 'outil-mdp') +
   `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="pw-show" style="width:22px;min-height:22px"> ${t('pShow')}</label><div class="result" id="pw-res" aria-live="polite"></div></div>
-  <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div></div>`;
+  <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div>
+  <h2 style="margin-top:40px">${svgi('norme')} ${t('stdT')}</h2><p>${t('stdL')}</p>
+  <div id="pw-std"></div>
+  <div class="std-notes">${t('stdNotes').map(n => `<p>${n}</p>`).join('')}</div>
+  <div class="btns"><a class="btn glow" href="#outil-labo">${t('labLink')} <span class="arrow">→</span></a></div></div>`;
 }
 function drawPwd(){
   const v = $('#pw').value;
@@ -468,6 +636,10 @@ function drawPwd(){
   const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
   $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}</div></div><div>${t('pTime')} <span class="pill ${c}">${dur(bits)}</span></div>${warn ? `<p style="margin:0;flex-basis:100%">${warn}</p>` : ''}` : `<p style="margin:0">${t('pType')}</p>`;
   const all = [...t('refs').map((n, k) => [n, REFBITS[k]]), [t('pYou'), bits]];
+  const inList = COMMON.includes(v.toLowerCase()) || (window.LAB_LIST && LAB_LIST.includes(v.toLowerCase()));
+  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !inList, len12: len >= 12, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
+  const cols = t('stdCols');
+  if ($('#pw-std')) $('#pw-std').innerHTML = `<table class="stack std"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t('stdRows').map(([n, r, k]) => `<tr><td><strong>${n}</strong></td><td>${r}</td><td><span class="pill ${ok[k] ? 'c1' : 'c4'}">${ok[k] ? '✓ ' + t('stdOk') : '✗ ' + t('stdKo')}</span></td></tr>`).join('')}</tbody></table>`;
   $('#pw-bars').innerHTML = all.map(([n, b], k) => `<div class="bar${k === all.length - 1 ? ' you' : ''}"><span>${n}</span><div class="tr"><div class="fill" style="width:${Math.min(100, b / 128 * 100)}%"></div></div><span>${Math.round(b)} bits</span></div>`).join('');
 }
 function initPwd(){
@@ -554,11 +726,11 @@ function about(){
   const certs = SITE.certifications.length ? `<h3>${t('certs')}</h3><ul>${SITE.certifications.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
   const side = (SITE.photo ? `<div class="photo"><img src="${esc(SITE.photo)}" alt="${t('photoOf')} ${esc(SITE.nom)}"></div>` : '') + (facts.length ? `<p class="small" style="margin-top:14px">${facts.map(f => `<strong>${f[0]}${t('sep').trimEnd()}</strong> ${esc(f[1])}`).join('<br>')}</p>` : '') + certs;
   const bio = S('bio'), tarif = S('tarif');
-  return head(t('abK'), SITE.nom ? esc(SITE.nom) : t('abK'), S('titre') ? esc(S('titre')) : '') +
+  return head(t('abK'), SITE.nom ? esc(SITE.nom) : t('abK'), S('titre') ? esc(S('titre')) : '', 'a-propos') +
   `<div class="wrap" style="padding-bottom:48px"><div class="${side ? 'about' : ''}">${side ? `<div>${side}</div>` : ''}
   <div>${bio ? `<p class="lead">${esc(bio)}</p>` : ''}
   <h2>${t('abHow')}</h2>
-  <div class="three">${t('abThree').map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+  <div class="three">${t('abThree').map(([h, p], k) => `<div>${icon(['comprendre','debloquer','avancer'][k])}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
   <h2 style="margin-top:36px">${t('abDom')}</h2>
   <ul>${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul>
   <h2>${t('abFmt')}</h2>
@@ -569,8 +741,8 @@ function about(){
 }
 function contact(){
   const items = [['Email', SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ''], ['LinkedIn', SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">${esc(SITE.linkedin)}</a>` : ''], ['GitHub', SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">${esc(SITE.github)}</a>` : '']].filter(x => x[1]);
-  return head(t('coK'), t('coT'), t('coL')) +
-  `<div class="wrap" style="padding-bottom:56px">${items.length ? `<div class="three">${items.map(x => `<div class="panelbox"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
+  return head(t('coK'), t('coT'), t('coL'), 'contact') +
+  `<div class="wrap" style="padding-bottom:56px">${items.length ? `<div class="three">${items.map(x => `<div class="panelbox">${icon(x[0].toLowerCase())}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
   <div class="box"><h3>${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
 }
 const notFound = () => head(t('nfK'), t('nfT'), '') + `<div class="wrap" style="padding-bottom:48px"><a class="btn" href="#accueil">${t('home')}</a></div>`;
@@ -589,6 +761,7 @@ function render(keepScroll){
   main.innerHTML = r[0]();
   if (r[1]) r[1]();
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
+  if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){} });
   const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
   document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + sec));
   if (h !== last && keepScroll !== true) window.scrollTo(0, 0);
@@ -610,14 +783,29 @@ function readProgress(){
   bar.style.width = Math.min(100, Math.max(0, (scrollY - art.offsetTop + 80) / Math.max(1, max - art.offsetTop + 80) * 100)) + '%';
 }
 addEventListener('scroll', readProgress, {passive:true});
-$('#theme').addEventListener('click', () => {
-  const th = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+const TH_COLOR = {dark:'#06080d', light:'#f6f7fb', terminal:'#020a05'};
+function setTheme(th){
+  if (!TH_COLOR[th]) th = 'dark';
   document.documentElement.dataset.theme = th;
   try { localStorage.setItem('cyber-theme', th); } catch(e){}
-  document.querySelector('meta[name=theme-color]').content = th === 'light' ? '#f6f7fb' : '#06080d';
-});
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = TH_COLOR[th];
+  drawThemes();
+}
+function drawThemes(){
+  const cur = document.documentElement.dataset.theme || 'dark', box = $('#th-menu'); if (!box) return;
+  box.innerHTML = t('themes').map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-th="${k}" class="${k === cur ? 'on' : ''}"><i class="sw sw-${k}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+}
+$('#theme').addEventListener('click', e => { e.stopPropagation(); const o = $('#th-menu').classList.toggle('open'); $('#theme').setAttribute('aria-expanded', o); });
+$('#th-menu').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; setTheme(b.dataset.th); $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); });
+document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.th-wrap')){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#th-menu').classList.remove('open'); });
 new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-l])').forEach(c => { const tb = c.closest('table'); c.dataset.l = tb.rows[0].cells[c.cellIndex]?.textContent || ''; })).observe(main, {childList:true, subtree:true});
 window.addEventListener('hashchange', render);
-chrome();
-render();
+/* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
+window.CY = {
+  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, dur, COMMON, COVERS, hooks: [],
+  get LANG(){ return LANG; },
+  route(id, view, init){ ROUTES[id] = [view, init]; }
+};
+document.addEventListener('DOMContentLoaded', () => { chrome(); render(); });
 }
