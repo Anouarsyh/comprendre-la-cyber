@@ -367,6 +367,14 @@ const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-
 const svgi = id => ICONS[id] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>` : '';
 const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire']);
+/* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-entetes','Security headers checker','Paste your site’s HTTP headers: a grade from A+ to F and advice for each protection. Nothing is sent.']);
+UI.fr.toolGroups.push(['Sécuriser un site web','Les réglages qui demandent au navigateur de protéger vos visiteurs.',['outil-entetes']]);
+UI.en.toolGroups.push(['Securing a website','The settings that ask the browser to protect your visitors.',['outil-entetes']]);
+REL['cycle-vulnerabilites'].splice(1, 0, 'outil-entetes');
+ICONS['outil-entetes'] = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 13h5M7 16.5h3"/><path d="m14 15 1.8 1.8L19 13.5"/>';
+PICS.add('outil-entetes');
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');

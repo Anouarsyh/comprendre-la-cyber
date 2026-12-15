@@ -14,6 +14,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
+- `sectest.js` : l’analyseur d’en-têtes de sécurité (il lit seulement les en-têtes collés, aucune requête réseau) ; son test se lance avec `node tests/sectest.test.mjs`
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
 - `404.html` : la page affichée par GitHub Pages pour une adresse qui n'existe pas (elle pointe vers `/comprendre-la-cyber/` : à changer si le dépôt est renommé ou si le site passe sur un nom de domaine à toi)
