@@ -4,6 +4,24 @@
    ========================================================= */
 const EXTRAS = {
  fr: {
+  'fraude-president-deepfake': {
+   pts: ['Une voix ou un visage peuvent désormais être imités : les reconnaître ne prouve plus l’identité de l’interlocuteur.',
+         'La parade n’est pas de repérer le faux, mais de vérifier par un canal connu à l’avance : rappel sur le numéro de l’annuaire, double validation, mot de code.',
+         'Si le virement est parti, chaque minute compte : banque d’abord, preuves conservées, plainte au plus vite.'],
+   src: ['Gartner, « Gartner Survey Finds 41% of CISOs Reported At Least One Social Engineering Incident Involving a Deepfake in the Past 12 Months », communiqué du 22 septembre 2026.',
+         'FBI, Internet Crime Complaint Center (IC3), « 2025 IC3 Annual Report », publié en avril 2026.',
+         'Cybermalveillance.gouv.fr, rapport d’activité 2025 « Au cœur de l’action cyber 2025 » et communiqué du 26 mars 2026 sur les tendances de la menace.',
+         'Cybermalveillance.gouv.fr, fiche réflexe « La fraude au virement bancaire (FOVI) ou au faux ordre de virement » (mise à jour du 14 octobre 2026).']
+  },
+  'compte-pirate-premiere-heure': {
+   pts: ['Agir depuis un appareil sain, puis reprendre la main et changer le mot de passe partout où il servait.',
+         'Fermer les portes laissées par l’attaquant : sessions ouvertes, adresse et numéro de récupération, règles de transfert de la messagerie.',
+         'Activer une double authentification résistante au phishing, prévenir ses contacts, garder les preuves et signaler (17Cyber, plainte).'],
+   src: ['Cybermalveillance.gouv.fr, fiche réflexe « Piratage de compte, que faire ? » (mise à jour du 5 novembre 2026).',
+         'Cybermalveillance.gouv.fr, rapport d’activité 2025 « Au cœur de l’action cyber 2025 » (mars 2026).',
+         'Gouvernement, « 17Cyber, guichet unique pour les victimes de cybermalveillance », info.gouv.fr (18 décembre 2024).',
+         'Gendarmerie nationale, « 17Cyber, le réflexe cyber pour tous », Gendinfo (2 avril 2026).']
+  },
   'cycle-vulnerabilites': {
    pts: ['On ne protège que ce qu’on connaît : tout commence par un inventaire à jour des actifs et de leurs responsables.',
          'La note CVSS ne suffit pas : l’exploitation réelle, l’exposition et la criticité de l’actif décident de la vraie priorité.',
@@ -82,6 +100,25 @@ const EXTRAS = {
   }
  },
  en: {
+
+  'fraude-president-deepfake': {
+   pts: ['A voice or a face can now be imitated: recognising them no longer proves who you are talking to.',
+         'The defence isn’t spotting the fake but checking through a channel known in advance: calling back the directory number, two-person approval, a code word.',
+         'If the money has gone, every minute counts: bank first, keep the evidence, report it as soon as possible.'],
+   src: ['Gartner, “Gartner Survey Finds 41% of CISOs Reported At Least One Social Engineering Incident Involving a Deepfake in the Past 12 Months”, press release, 22 September 2026.',
+         'FBI Internet Crime Complaint Center (IC3), “2025 IC3 Annual Report”, published April 2026.',
+         'Cybermalveillance.gouv.fr, 2025 activity report and press release of 26 March 2026 on threat trends (in French).',
+         'Cybermalveillance.gouv.fr, checklist on transfer fraud (FOVI), updated 14 October 2026 (in French).']
+  },
+  'compte-pirate-premiere-heure': {
+   pts: ['Act from a clean device, then take back control and change the password everywhere it was used.',
+         'Close the doors the attacker left open: active sessions, recovery email and phone number, email forwarding rules.',
+         'Turn on phishing-resistant two-step verification, warn your contacts, keep the evidence and report it (17Cyber, police).'],
+   src: ['Cybermalveillance.gouv.fr, “Piratage de compte, que faire ?” checklist, updated 5 November 2026 (in French).',
+         'Cybermalveillance.gouv.fr, 2025 activity report (March 2026, in French).',
+         'French government, “17Cyber, guichet unique pour les victimes de cybermalveillance”, info.gouv.fr, 18 December 2024 (in French).',
+         'Gendarmerie nationale, “17Cyber, le réflexe cyber pour tous”, Gendinfo, 2 April 2026 (in French).']
+  },
   'cycle-vulnerabilites': {
    pts: ['You can only protect what you know about: everything starts with an up-to-date inventory of assets and their owners.',
          'The CVSS score is not enough: real-world exploitation, exposure and asset criticality decide the true priority.',

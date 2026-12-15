@@ -384,6 +384,8 @@ function failView(){
 }
 /* Links between parts of the site: each article points to the tools and games that put it into practice. */
 const REL = {
+  'fraude-president-deepfake':['jeu-phishing','jeu-attaque','outil-diagnostic'],
+  'compte-pirate-premiere-heure':['outil-mdp','outil-labo','jeu-phishing'],
   'cycle-vulnerabilites':['outil-vulns','jeu-attaque','outil-risques'],
   'grc-en-5-minutes':['outil-risques','jeu-config','outil-vulns','jeu-attaque'],
   'reperer-phishing':['jeu-phishing','jeu-attaque','outil-mdp'],
