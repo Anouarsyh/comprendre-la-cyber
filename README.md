@@ -14,7 +14,9 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
-- `config.js`, `db.js`, `supabase/schema.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
+- `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
+- `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
+- `404.html` : la page affichée par GitHub Pages pour une adresse qui n'existe pas (elle pointe vers `/comprendre-la-cyber/` : à changer si le dépôt est renommé ou si le site passe sur un nom de domaine à toi)
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels
 
 ## Mettre le site en ligne sur GitHub Pages
@@ -43,9 +45,27 @@ Deux niveaux, tous deux gratuits :
 
 Pour brancher Supabase : suis les 4 étapes en haut du fichier `config.js`. Le fichier `supabase/schema.sql` crée les tables `article_images` et `scores` avec leurs règles de sécurité (lecture publique ; les visiteurs peuvent seulement ajouter un score, jamais modifier ni supprimer).
 
+Ensuite, lance `supabase/protection.sql` de la même façon. Il protège la table des scores sans rien changer au site :
+- **contrôles :** pseudo de 1 à 20 caractères sans lien ni symbole, et un score possible pour chaque jeu ;
+- **limite de rythme :** 2 scores par minute pour un même pseudo dans un même jeu, 20 par minute pour tout le site ;
+- **nettoyage automatique chaque nuit :** scores de plus de 90 jours supprimés, puis seulement les 100 meilleurs gardés par jeu (il faut activer l'extension pg_cron dans Database > Extensions avant de lancer le script).
+
+Le fichier se termine par les lignes qui annulent tout, si besoin.
+
 ### Supprimer des données
 
 - **À la main :** Supabase > Table Editor > table `scores`, coche les lignes, puis Delete.
 - **En SQL :** le fichier `supabase/nettoyage.sql` donne des requêtes prêtes : voir la place utilisée, supprimer les scores d'un pseudo ou de plus de 90 jours, ne garder que les 20 meilleurs par jeu, et le faire automatiquement chaque nuit.
 
 Un score prend environ 100 octets : même 100 000 scores restent loin des 500 Mo de l'offre gratuite. Ce qui remplit vite un compte gratuit, ce sont les images : garde-les sous 300 Ko chacune (format JPG ou WebP).
+
+## Sécurité du site
+
+`index.html` déclare une politique de sécurité du contenu (CSP, balise `<meta http-equiv="Content-Security-Policy">`). Elle n'autorise que les fichiers du site lui-même, plus la base Supabase du projet pour les données et les images. Aucun script écrit directement dans le HTML ne s'exécute : tout le code est dans des fichiers `.js`.
+
+Si tu ajoutes une ressource venue d'ailleurs, ajoute son adresse dans la bonne règle, sinon le navigateur la bloque :
+- une image hébergée ailleurs : `img-src` ;
+- un autre service appelé par le code : `connect-src` ;
+- si tu changes de projet Supabase, remplace son adresse dans `connect-src`.
+
+GitHub Pages ne permet pas d'envoyer des en-têtes de sécurité : la balise est la seule façon de poser cette politique. La règle `frame-ancestors` (interdire l'affichage du site dans un cadre) ne fonctionne qu'en en-tête, elle n'est donc pas posée.

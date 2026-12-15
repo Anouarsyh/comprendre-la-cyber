@@ -229,6 +229,7 @@ Object.assign(UI.fr, {
     ['Je pilote la sécurité', 'Gouvernance, risques et conformité, et leurs limites.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
+  nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
   featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact'
 });
 Object.assign(UI.en, {
@@ -244,6 +245,7 @@ Object.assign(UI.en, {
     ['I steer security', 'Governance, risk and compliance, and their limits.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
+  nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
   featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact'
 });
 /* Links between parts of the site: each article points to the tools and games that put it into practice. */
@@ -389,7 +391,7 @@ function ring(active, still){
     const [x0,y0] = pt(r2,a0), [x1,y1] = pt(r2,a1), [x2,y2] = pt(r1,a1), [x3,y3] = pt(r1,a0);
     segs += `<path class="seg${i === active ? ' on' : ''}" data-i="${i}"${still ? '' : ` tabindex="0" role="button" aria-pressed="${i === active}" aria-label="${i + 1}. ${esc(s.nom)}"`} d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z"><title>${esc(s.nom)}</title></path>`;
     const [lx,ly] = pt((r1 + r2) / 2, (a0 + a1) / 2);
-    lbls += `<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
+    lbls += `<text class="lbl${i === active ? ' on' : ''}" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
   });
   return `<svg class="ring" viewBox="0 0 400 400" role="${still ? 'img' : 'group'}" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" style="fill:var(--a2)"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
 }
@@ -850,7 +852,7 @@ function contact(){
   `<div class="wrap" style="padding-bottom:56px">${items.length ? `<div class="three">${items.map(x => `<div class="panelbox">${icon(x[0].toLowerCase())}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
   <div class="box"><h3>${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
 }
-const notFound = () => head(t('nfK'), t('nfT'), '') + `<div class="wrap" style="padding-bottom:48px"><a class="btn" href="#accueil">${t('home')}</a></div>`;
+const notFound = () => head(t('nfK'), t('nfT'), t('nfL')) + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
 
 /* ---------- links between parts: related content and previous / next ---------- */
 function related(h){
@@ -928,7 +930,7 @@ function readProgress(){
   bar.style.width = Math.min(100, Math.max(0, (scrollY - art.offsetTop + 80) / Math.max(1, max - art.offsetTop + 80) * 100)) + '%';
 }
 addEventListener('scroll', readProgress, {passive:true});
-const TH_COLOR = {dark:'#06080d', light:'#f6f7fb', terminal:'#020a05'};
+const TH_COLOR = {dark:'#05070c', light:'#f7f7fa', terminal:'#020a05'};
 function setTheme(th){
   if (!TH_COLOR[th]) th = 'dark';
   document.documentElement.dataset.theme = th;

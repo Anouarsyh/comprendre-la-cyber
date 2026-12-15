@@ -15,7 +15,7 @@
 /* 2. Jetons */
 :root{
   --bg:#05070c; --bg2:#0a0d16; --bg3:#0f1320;
-  --ink:#eef1f7; --mute:#9aa3b6; --faint:#667086;
+  --ink:#eef1f7; --mute:#9aa3b6; --faint:#7c8599;
   --card:rgba(255,255,255,.028); --card2:rgba(255,255,255,.055);
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
   --panel:rgba(255,255,255,.035);
@@ -45,12 +45,12 @@
 }
 :root[data-theme=light]{
   --bg:#f7f7fa; --bg2:#eef0f5; --bg3:#ffffff;
-  --ink:#0b1020; --mute:#4f586c; --faint:#7d869a;
+  --ink:#0b1020; --mute:#4f586c; --faint:#636c80;
   --card:rgba(255,255,255,.82); --card2:#fff;
   --line:rgba(11,16,32,.09); --line2:rgba(11,16,32,.17);
   --panel:rgba(11,16,32,.035);
-  --a1:#5b47f0; --a2:#0784a6;
-  --red:#e11d48; --slate:#075985; --amber:#b45309; --green:#047857;
+  --a1:#5b47f0; --a2:#06718f;
+  --red:#c8103c; --slate:#075985; --amber:#b45309; --green:#047857;
   --c1:rgba(5,150,105,.12); --c1t:#047857;
   --c2:rgba(217,119,6,.14); --c2t:#92400e;
   --c3:rgba(234,88,12,.15); --c3t:#9a3412;
@@ -351,7 +351,7 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 .ring .lbl{fill:var(--ink);font:600 13px var(--sans);pointer-events:none}
 :root[data-theme=light] .ring .seg{fill:color-mix(in srgb,var(--a1) 14%,#fff)}
 :root[data-theme=light] .ring .seg:nth-child(2n){fill:color-mix(in srgb,var(--a2) 12%,#fff)}
-:root[data-theme=light] .ring .seg.on .lbl{fill:#fff}
+:root[data-theme=light] .ring .lbl.on{fill:#fff}
 .ring .mid{fill:var(--ink);font:400 24px var(--serif);font-style:italic}
 .ring .mid2{fill:var(--faint);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .ring .orbit{fill:none;stroke:var(--line2);stroke-dasharray:2 6}
@@ -416,7 +416,7 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 .pager b{font-weight:550;font-size:15.5px;line-height:1.35}
 .pager .nx{text-align:right;grid-column:2}
 @media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:auto}}
-.back{display:none}
+a.back{display:none}
 .art .crumbs{padding-top:var(--s6);margin-bottom:0}
 
 /* pied de page en colonnes */
@@ -476,7 +476,7 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
    ========================================================= */
 :root[data-theme=terminal]{
   --bg:#020a05; --bg2:#04110a;
-  --ink:#d6ffe2; --mute:#7fc49a; --faint:#4f8a66;
+  --ink:#d6ffe2; --mute:#7fc49a; --faint:#5a9873;
   --card:rgba(34,197,94,.04); --card2:rgba(34,197,94,.08);
   --line:rgba(74,222,128,.14); --line2:rgba(74,222,128,.26);
   --panel:rgba(34,197,94,.05);
@@ -653,3 +653,17 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:
   .lang button{padding:4px 8px}
 }
 @media(max-width:350px){#site-name{display:none}}
+
+/* contraste : texte foncé sur les boutons en dégradé du thème Nuit (le cyan clair ne porte pas un texte blanc) */
+:root[data-theme=dark] :is(.btn.glow,.btn.glow:hover,button.glowb,button.glowb:hover,.badge b,.mc .back),:root[data-theme=dark] .steps li::before{color:#070a14}
+:root[data-theme=terminal] :is(.btn.glow:hover,button.glowb:hover,.badge b,.mc .back),:root[data-theme=terminal] .steps li::before{color:#03140a}
+
+/* page introuvable */
+.nf{padding-block:var(--s8) var(--s9);position:relative}
+.nf-code{position:absolute;right:var(--gut);top:var(--s6);margin:0;font-size:clamp(96px,18vw,220px)!important;font-weight:700;line-height:1;letter-spacing:-.06em!important;color:transparent;-webkit-text-stroke:1px var(--line2);pointer-events:none;user-select:none}
+.nf h1{max-width:16ch;position:relative}
+.nf .lead.small{font-size:var(--fs-s);margin-top:-.5em}
+.nf-links{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s3)}
+.nf-links a{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color var(--dur2),transform var(--dur2) var(--ease)}
+.nf-links a:hover{border-color:var(--line2);transform:translateY(-2px);color:var(--ink)}
+.nf-links small{color:var(--mute);font-size:13px}
