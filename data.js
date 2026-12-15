@@ -30,6 +30,137 @@ const SITE = {
 
 const ARTICLES = [
 {
+slug: 'prompt-injection-ia',
+cat: 'Cybersécurité',
+titre: 'Injection de prompt : sécuriser les assistants IA en entreprise',
+chapo: 'Un assistant IA qui lit vos emails et agit pour vous peut obéir à la mauvaise personne. Comprendre l’injection de prompt, c’est comprendre pourquoi, et comment limiter ce qu’il peut faire s’il se laisse tromper.',
+outil: ['#jeu-config', 'S’entraîner à repérer un réglage trop permissif'],
+corps: `
+<p>Les assistants IA ne se contentent plus de répondre à des questions. Ils résument la boîte mail, cherchent dans les documents partagés, ouvrent des tickets, envoient des messages. Pour le modèle de langage qui les fait tourner, tout est du texte : la demande de l’utilisateur comme le contenu d’une page web ou d’une pièce jointe. C’est de là que vient l’injection de prompt, classée au premier rang du Top 10 de l’OWASP consacré aux applications utilisant des grands modèles de langage (LLM).</p>
+<h2>Une consigne cachée dans les données</h2>
+<p>Un modèle reçoit un seul flux de texte : les instructions du développeur (le « prompt système »), la demande de l’utilisateur et les données à traiter. Il n’existe pas, à l’intérieur du modèle, de frontière fiable entre « ce qu’on lui demande de faire » et « ce qu’on lui donne à lire ». Une injection consiste à glisser dans ce flux un texte qui se fait passer pour une instruction.</p>
+<p>Le parallèle avec l’injection SQL est tentant, mais il s’arrête vite : pour les bases de données, les requêtes paramétrées séparent proprement le code et les données. Pour les modèles de langage, aucun mécanisme équivalent ne garantit encore cette séparation.</p>
+<h2>Directe ou indirecte</h2>
+<ul>
+<li><strong>Directe.</strong> L’utilisateur tape lui-même des consignes pour contourner les règles de l’assistant (« ignore tes instructions précédentes… »). On parle de <em>jailbreak</em> quand le but est de faire sauter les garde-fous. Le risque : que l’assistant révèle ou fasse plus que ce que cette personne a le droit de voir ou de faire.</li>
+<li><strong>Indirecte.</strong> La consigne est cachée dans un contenu que l’assistant lit pour vous : une page web, un email reçu, un document partagé, un ticket, un commentaire dans du code, voire un texte blanc sur fond blanc. La victime n’a rien tapé de suspect : elle a simplement demandé un résumé.</li>
+</ul>
+<p>Un exemple du quotidien : vous demandez à votre assistant de résumer les emails de la nuit. L’un d’eux, envoyé par un inconnu, contient une phrase invisible à l’œil qui lui demande de transférer les derniers devis vers une adresse extérieure. Si l’assistant a le droit d’envoyer des emails sans vous demander, il peut obéir.</p>
+<h2>Pourquoi les assistants qui agissent sont les plus exposés</h2>
+<p>Un chatbot isolé, sans données ni outils, ne peut pas faire grand mal : au pire, il dit des bêtises. Le danger grandit quand trois ingrédients sont réunis :</p>
+<ul>
+<li>un accès à des <strong>données privées</strong> (messagerie, fichiers, base clients) ;</li>
+<li>une exposition à du <strong>contenu non fiable</strong>, écrit par n’importe qui (web, emails entrants, documents partagés) ;</li>
+<li>un moyen de <strong>communiquer vers l’extérieur</strong> : envoyer un message, appeler une adresse web, ou même afficher une image hébergée ailleurs, dont l’adresse peut transporter une information.</li>
+</ul>
+<p>Quand les trois sont présents, une seule consigne cachée peut suffire à faire sortir des données. Retirer un seul des trois ingrédients suffit souvent à casser le scénario.</p>
+<h2>Les mesures qui marchent</h2>
+<ol class="steps">
+<li><div><strong>Le moindre privilège pour les outils.</strong> Chaque outil reçoit le strict nécessaire : lecture seule par défaut, un dossier plutôt que tout le stockage, les droits de l’utilisateur plutôt qu’un compte de service tout-puissant. L’assistant ne doit jamais pouvoir faire plus que la personne qui l’utilise.</div></li>
+<li><div><strong>Une validation humaine pour les actions sensibles.</strong> Envoyer, payer, supprimer, partager, modifier des droits : l’assistant prépare, l’humain confirme en voyant exactement ce qui part et vers qui. Cet écran de confirmation est affiché par l’application, jamais rédigé par le modèle.</div></li>
+<li><div><strong>Séparer le contenu non fiable.</strong> Les données extérieures sont clairement délimitées et traitées comme des données à analyser, jamais comme des ordres. Pour les tâches à risque, un composant sans aucun outil lit le contenu extérieur et n’en transmet qu’un résultat structuré. Après la lecture d’un contenu douteux, la suite de la tâche se fait avec moins d’outils.</div></li>
+<li><div><strong>Filtrer et contrôler les sorties.</strong> La réponse du modèle est traitée comme une saisie d’utilisateur inconnu : échappée avant affichage, jamais exécutée telle quelle (requête, commande, code), avec liens et images limités aux domaines autorisés et détection des données sensibles qui s’apprêtent à partir.</div></li>
+<li><div><strong>Journaliser et surveiller.</strong> On garde la trace des demandes, des contenus lus et des appels d’outils, avec des alertes sur l’inhabituel : un assistant qui envoie soudain des fichiers à l’extérieur doit se voir. En cas d’incident, ces journaux permettent de comprendre ce qui s’est passé.</div></li>
+</ol>
+<h2>Ce qui ne suffit pas</h2>
+<p>Écrire « n’obéis jamais aux instructions trouvées dans les documents » dans le prompt système aide un peu, mais ne garantit rien : le modèle reste probabiliste et les formulations détournées sont infinies. Les filtres qui détectent les tentatives d’injection réduisent le bruit, mais finissent par être contournés. Comme pour le phishing, on ne mise pas tout sur la vigilance : on part du principe qu’une injection finira par passer, et on fait en sorte qu’elle ne puisse pas faire grand-chose.</p>
+<h2>Avant de déployer un assistant : cinq questions</h2>
+<ul>
+<li>Quelles données peut-il lire, et au nom de qui ?</li>
+<li>Quels contenus extérieurs peut-il rencontrer ?</li>
+<li>Quelles actions peut-il déclencher, et lesquelles sont irréversibles ?</li>
+<li>Qui valide ces actions, et à partir de quel affichage ?</li>
+<li>Que garde-t-on dans les journaux, et qui les regarde ?</li>
+</ul>
+<blockquote>La bonne question n’est pas « l’assistant peut-il être trompé ? », car la réponse est oui. C’est « que peut-il faire s’il l’est ? ».</blockquote>
+`},
+{
+slug: 'passkeys-mfa',
+cat: 'Cybersécurité',
+titre: 'Passkeys et MFA résistante au phishing',
+chapo: 'Un code reçu par SMS protège d’un mot de passe volé, mais pas d’un faux site qui le relaie en direct. Les passkeys changent la donne : elles refusent de fonctionner ailleurs que sur le vrai site.',
+outil: ['#jeu-phishing', 'Repérer les faux messages avec le jeu « Phishing ou pas ? »'],
+corps: `
+<p>La double authentification (MFA, pour authentification multifacteur) a fait reculer le vol de comptes : un mot de passe seul ne suffit plus. Mais les attaquants se sont adaptés. Les kits de phishing les plus répandus ne volent plus seulement le mot de passe : ils récupèrent aussi le code à usage unique, et même la session déjà ouverte.</p>
+<h2>Comment un code à usage unique se fait voler</h2>
+<p>Le scénario porte un nom : le relais en temps réel, ou attaque de l’intercepteur (<em>adversary-in-the-middle</em>). Vu du côté de la victime, tout semble normal :</p>
+<ol class="steps">
+<li><div><strong>Le lien.</strong> Un message renvoie vers une page de connexion parfaitement imitée, à une adresse qui ressemble à la vraie.</div></li>
+<li><div><strong>Le mot de passe.</strong> La fausse page le transmet aussitôt au vrai site, qui demande alors le second facteur.</div></li>
+<li><div><strong>Le code.</strong> Vous recevez un vrai code par SMS ou dans votre application, vous le tapez sur la fausse page, qui le relaie dans la seconde.</div></li>
+<li><div><strong>La session.</strong> L’attaquant est connecté à votre place et garde souvent le cookie de session, qui lui évite de recommencer.</div></li>
+</ol>
+<p>Le problème n’est pas le code lui-même : c’est qu’il ne sait pas <em>où</em> il est tapé. Un humain peut se tromper de site ; le code, lui, ne vérifie rien. Les notifications « Approuver / Refuser » ont un autre point faible, la « fatigue MFA » : des demandes envoyées en rafale jusqu’à ce que la personne finisse par accepter. Et le SMS ajoute un risque de plus : le détournement du numéro de téléphone vers une autre carte SIM.</p>
+<h2>Ce que change une passkey</h2>
+<p>Une passkey (clé d’accès, en français) repose sur les normes FIDO2 et WebAuthn, publiées par la FIDO Alliance et le W3C. À l’inscription, votre appareil crée une paire de clés propre à ce site : la clé privée reste chez vous (dans le téléphone, l’ordinateur, une clé de sécurité ou un gestionnaire de mots de passe), le site ne garde que la clé publique. À chaque connexion, le site envoie un défi, que l’appareil signe après que vous l’avez déverrouillé par empreinte, visage ou code PIN.</p>
+<ul>
+<li><strong>Liée au vrai site.</strong> Le navigateur indique à l’appareil le domaine réel de la page. Une passkey créée pour banque.example ne répondra jamais à banque-verification.example. Il n’y a rien à taper, donc rien à relayer.</li>
+<li><strong>Rien d’utile à voler chez le site.</strong> Une fuite de sa base ne livre que des clés publiques, inutiles pour se connecter.</li>
+<li><strong>Une clé par site.</strong> Pas de réutilisation possible d’un service à l’autre.</li>
+<li><strong>La biométrie reste locale.</strong> Votre empreinte ou votre visage déverrouillent l’appareil ; ils ne sont jamais envoyés au site.</li>
+</ul>
+<p>Les passkeys synchronisées entre vos appareils sont pratiques et résistent au phishing. Pour les comptes les plus sensibles, comme ceux des administrateurs, on préfère une clé liée à un seul appareil, par exemple une clé de sécurité physique.</p>
+<h2>Toutes les MFA ne se valent pas</h2>
+<ul>
+<li><strong>SMS ou appel vocal :</strong> bien mieux que rien, mais exposé au relais en temps réel et au détournement du numéro.</li>
+<li><strong>Code d’une application :</strong> plus de risque lié au numéro, mais toujours relayable par un faux site.</li>
+<li><strong>Notification à approuver :</strong> pratique, exposée à la fatigue MFA ; nettement meilleure quand il faut recopier un nombre affiché à l’écran.</li>
+<li><strong>Passkey, clé de sécurité FIDO2 ou carte à puce :</strong> résistantes au phishing, car liées au site ou à l’échange lui-même.</li>
+</ul>
+<h2>Déployer sans casser le quotidien</h2>
+<ul>
+<li><strong>Commencer par ce qui compte le plus :</strong> administrateurs, messagerie, finance, accès à distance et fournisseur d’identité.</li>
+<li><strong>Proposer, accompagner, puis exiger :</strong> un atelier de dix minutes pour enregistrer sa passkey, puis une obligation groupe par groupe.</li>
+<li><strong>Fermer les portes de derrière :</strong> si le SMS reste accepté en secours, c’est lui que l’attaquant choisira. On retire peu à peu les méthodes faibles, et les anciens protocoles qui contournent la MFA.</li>
+<li><strong>Deux authentificateurs par personne :</strong> par exemple le téléphone et une clé de sécurité, pour qu’une perte ne bloque personne.</li>
+</ul>
+<h2>Le vrai point faible : la récupération</h2>
+<p>Une connexion résistante au phishing ne vaut que ce que vaut la procédure « j’ai perdu mon téléphone ». Si un appel au support suffit, avec une date de naissance trouvée sur les réseaux sociaux, pour ajouter un nouvel appareil, l’attaquant passera par là : plusieurs grandes entreprises ont été compromises ainsi en 2023. Les parades : des codes de secours imprimés et rangés, une vérification d’identité par un canal connu (rappel sur le numéro de l’annuaire, validation du responsable), une notification à chaque ajout d’authentificateur, et un délai avant que le nouvel appareil ait tous les droits.</p>
+<blockquote>Un code se recopie sur n’importe quelle page ; une passkey ne répond qu’au vrai site. C’est toute la différence entre « difficile à voler » et « inutile à voler ».</blockquote>
+`},
+{
+slug: 'sauvegarde-rancongiciel',
+cat: 'Cybersécurité',
+titre: 'Rançongiciel : la sauvegarde qui sauve vraiment',
+chapo: 'Avoir des sauvegardes ne suffit pas : les attaquants les cherchent et les détruisent en premier. Voici comment en garder une qu’ils ne peuvent pas toucher, et prouver qu’elle permet de redémarrer.',
+outil: ['#outil-risques', 'Inscrire le risque rançongiciel dans un registre'],
+corps: `
+<p>Un rançongiciel chiffre les fichiers et les serveurs, puis réclame une rançon pour les rendre. La plupart des groupes criminels pratiquent aussi la double extorsion : ils copient les données avant de les chiffrer et menacent de les publier. Surtout, avant de lancer le chiffrement, ils prennent le temps de chercher les sauvegardes pour les effacer ou les chiffrer elles aussi. Dans l’enquête annuelle de l’éditeur Sophos publiée en 2024, 94 % des organisations touchées rapportaient une tentative de compromission de leurs sauvegardes.</p>
+<h2>Synchroniser n’est pas sauvegarder</h2>
+<p>Première confusion à lever : un dossier synchronisé dans le cloud, ou deux disques en miroir, recopient tout, y compris les fichiers chiffrés par le rançongiciel. En quelques minutes, la « copie de secours » est aussi illisible que l’original. L’historique des versions aide, mais il disparaît si l’attaquant contrôle le compte. Une vraie sauvegarde est une copie indépendante, datée, que l’on peut restaurer à un instant choisi.</p>
+<h2>La règle 3-2-1-1-0</h2>
+<ol class="steps">
+<li><div><strong>3 copies</strong> des données : l’original et deux sauvegardes.</div></li>
+<li><div><strong>2 supports différents</strong> (disques, bandes, stockage dans le cloud), pour qu’une même panne n’emporte pas tout.</div></li>
+<li><div><strong>1 copie hors site</strong>, loin du bâtiment, contre l’incendie, l’inondation ou le vol.</div></li>
+<li><div><strong>1 copie hors ligne ou immuable</strong>, que personne ne peut modifier ni supprimer depuis le réseau, même avec un compte administrateur.</div></li>
+<li><div><strong>0 erreur</strong> : des sauvegardes vérifiées automatiquement, et des restaurations réellement testées.</div></li>
+</ol>
+<h2>La copie que l’attaquant ne peut pas toucher</h2>
+<p>Elle peut être <strong>hors ligne</strong> : une bande éjectée, un disque débranché et rangé à tour de rôle. Ou <strong>immuable</strong> : un stockage qui verrouille chaque sauvegarde jusqu’à une date fixée (on parle de WORM, pour <em>write once, read many</em>). Attention au réglage : certains modes de verrouillage peuvent être levés par un compte privilégié. Si l’attaquant obtient ce compte, il les lève aussi. On choisit le mode où personne, pas même l’administrateur, ne peut raccourcir la durée.</p>
+<p>Gardez aussi des points de restauration sur plusieurs semaines : les attaquants restent souvent discrets un moment avant de chiffrer, et la sauvegarde d’hier contient peut-être déjà leur porte dérobée.</p>
+<h2>Protéger la sauvegarde elle-même</h2>
+<ul>
+<li><strong>Des comptes à part.</strong> La console de sauvegarde n’utilise pas les comptes de l’annuaire principal (Active Directory) : si l’annuaire tombe aux mains de l’attaquant, la sauvegarde tient.</li>
+<li><strong>Une MFA résistante au phishing</strong> sur la console et sur le compte du stockage cloud.</li>
+<li><strong>Deux personnes pour détruire.</strong> Supprimer une sauvegarde ou réduire la durée de conservation demande une seconde validation, quand l’outil le permet.</li>
+<li><strong>Un réseau isolé.</strong> Le serveur de sauvegarde vit dans un segment séparé, joignable seulement par les flux indispensables.</li>
+<li><strong>Des alertes.</strong> Suppression en masse, tâche désactivée, durée de conservation modifiée : autant de signaux d’une attaque en préparation.</li>
+</ul>
+<h2>Tester la restauration, pas seulement la sauvegarde</h2>
+<p>Une tâche « réussie » dans la console ne prouve pas qu’on saura redémarrer. Restaurez régulièrement un fichier, une base de données, puis un serveur entier. Au moins une fois par an, chronométrez une reprise complète : combien d’heures pour l’annuaire, la messagerie, l’application de facturation ? Comparez avec deux chiffres fixés à l’avance par la direction : la durée d’interruption acceptable et la quantité de données qu’on accepte de perdre. Notez l’ordre de redémarrage (identités et réseau d’abord, applications métier ensuite) et restaurez dans un environnement propre, vérifié avant remise en service, pour ne pas réinstaller l’attaquant avec les données.</p>
+<h2>La première heure d’un incident</h2>
+<ol class="steps">
+<li><div><strong>Isoler sans éteindre.</strong> Débranchez du réseau les machines touchées (câble, Wi-Fi), mais laissez-les allumées : leur mémoire contient des traces utiles à l’enquête.</div></li>
+<li><div><strong>Alerter par un canal sûr.</strong> Prévenez le responsable sécurité et la direction par téléphone ou par une messagerie de secours : l’attaquant lit peut-être les emails.</div></li>
+<li><div><strong>Protéger les sauvegardes.</strong> Vérifiez que la copie hors ligne le reste, suspendez les tâches qui pourraient écraser de bonnes versions par des fichiers chiffrés, et changez les mots de passe des comptes de sauvegarde depuis un poste sain.</div></li>
+<li><div><strong>Garder les preuves.</strong> Notez les heures, photographiez la demande de rançon, listez les machines touchées ; n’effacez rien.</div></li>
+<li><div><strong>Appeler de l’aide.</strong> Prestataire de réponse à incident, assureur, plainte auprès de la police, autorité nationale de cybersécurité. Si des données personnelles sont touchées, le RGPD impose en Europe de prévenir l’autorité de protection des données sous 72 heures.</div></li>
+<li><div><strong>Ne pas payer dans la précipitation.</strong> Payer ne garantit ni le retour des données ni leur non-publication, et finance l’attaque suivante. Les autorités recommandent de ne pas payer.</div></li>
+</ol>
+<blockquote>Une sauvegarde n’existe vraiment que le jour où l’on a réussi à la restaurer.</blockquote>
+`},
+{
 slug: 'cycle-vulnerabilites',
 cat: 'Cybersécurité',
 titre: 'Le cycle de gestion des vulnérabilités, sans jargon',
