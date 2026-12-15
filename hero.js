@@ -312,6 +312,8 @@ function Scene(host){
     if (dead) return;
     if (want()){ if (!raf){ last = performance.now(); raf = requestAnimationFrame(frame); } }
     else if (raf){ cancelAnimationFrame(raf); raf = 0; }
+    /* pendant que la scène tourne, les halos flous du fond cessent de dériver (deux animations coûteuses à la fois ralentissent les machines modestes) */
+    document.documentElement.classList.toggle('hero-live', want());
   }
   function onMove(e){
     if (!FINE.matches || RM.matches) return;
@@ -331,6 +333,7 @@ function Scene(host){
   function destroy(){
     if (dead) return; dead = true;
     if (raf) cancelAnimationFrame(raf); raf = 0;
+    document.documentElement.classList.remove('hero-live');
     if (io) io.disconnect(); if (ro) ro.disconnect();
     removeEventListener('pointermove', onMove);
     document.documentElement.removeEventListener('pointerleave', onLeave);

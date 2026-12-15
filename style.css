@@ -990,7 +990,8 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .trust{list-style:none;margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;font:500 12px/1.4 var(--mono);letter-spacing:.02em;color:var(--mute)}
 .trust li{display:inline-flex;align-items:center;gap:8px}
 .trust li::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;flex:none;border-radius:50%;font-size:10px;color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
-.hero-scene{position:relative;width:100%;max-width:640px;aspect-ratio:1/1;justify-self:center;isolation:isolate}
+/* couche et peinture isolées : le canvas animé ne force pas à repeindre le reste de la page (ni le flou de l’en-tête) */
+.hero-scene{position:relative;width:100%;max-width:640px;aspect-ratio:1/1;justify-self:center;isolation:isolate;contain:layout paint;will-change:transform}
 .hero-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
 .hs-hud,.hs-foot{position:absolute;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .hs-hud{top:2%;pointer-events:none}
@@ -1111,3 +1112,4 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 /* la carte « big » du bento héritait de la classe générique .big (gros score) : on lui rend la typographie des cartes */
 .bento .card.big{font:var(--fs-m)/1.65 var(--sans);letter-spacing:normal}
 .home-hero .badge b{flex:none}
+.hero-live .bg-glow{animation-play-state:paused}
