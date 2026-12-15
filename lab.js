@@ -8,6 +8,8 @@
 const {$, esc, head, svgi, store} = CY;
 const L = () => CY.LANG;
 const nf = n => Math.round(n).toLocaleString(L() === 'en' ? 'en-GB' : 'fr-FR');
+/* Same version as this script (?v=… in index.html), so a new lab.js never runs with an old worker from the cache. */
+const VER = (() => { try { return new URL(document.currentScript.src).search; } catch(e){ return ''; } })();
 
 /* Mots de passe parmi les plus courants (listes publiques de fuites, top connu) */
 const TOP = ('123456 123456789 12345678 password motdepasse azerty azertyuiop qwerty qwertyuiop 111111 000000 123123 1234567 1234567890 12345 1234 abc123 admin administrateur ' +
@@ -165,7 +167,7 @@ function prog(R){
    order as the generators above, so the worker finds the same password after the same number of guesses. */
 function runWorker(R){
   if (typeof Worker !== 'function') return false;
-  let w; try { w = new Worker('lab-worker.js'); } catch(e){ return false; }
+  let w; try { w = new Worker('lab-worker.js' + VER); } catch(e){ return false; }
   const Rl = s('rule'), bases = DICT.flatMap(x => forms(x, Rl)), co = combos(Rl), suf = suffixes(), M = masks();
   const size = [TOP.length, bases.length * suf.length + co.length * CSUF.length, BUDGET];
   R.worker = w;

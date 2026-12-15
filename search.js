@@ -13,14 +13,16 @@ const TX = {
     close:'Fermer la recherche', results:'Résultats', sugg:'Suggestions',
     count:n => n === 1 ? '1 résultat' : `${n} résultats`,
     none:q => `Aucun résultat pour « ${q} ».`, noneHint:'Vérifiez l’orthographe, essayez un mot plus court, ou parcourez les rubriques :',
-    hint:'↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', rubrics:['Articles','Outils','Jeux']
+    hint:'↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', rubrics:['Articles','Outils','Jeux'],
+    propose:'Proposer ce sujet', proposeNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.'
   },
   en: {
     btn:'Search the site', title:'Search the site', field:'Search for an article, a tool or a game', ph:'Phishing, password, risk…',
     close:'Close search', results:'Results', sugg:'Suggestions',
     count:n => n === 1 ? '1 result' : `${n} results`,
     none:q => `No results for “${q}”.`, noneHint:'Check the spelling, try a shorter word, or browse the sections:',
-    hint:'↑ ↓ to choose · Enter to open · Esc to close', rubrics:['Articles','Tools','Games']
+    hint:'↑ ↓ to choose · Enter to open · Esc to close', rubrics:['Articles','Tools','Games'],
+    propose:'Suggest this topic', proposeNote:'Opens a public form on GitHub (account needed). This site sends nothing.'
   }
 };
 const s = k => TX[L()][k];
@@ -178,13 +180,20 @@ function update(){
   none.hidden = !empty;
   if (empty){
     const R = s('rubrics');
-    none.innerHTML = `<p class="srch-none-t">${esc(s('none')(v))}</p><p>${s('noneHint')}</p><p class="srch-rub">${['articles','outils','jeux'].map((k, i) => `<a href="#${k}">${R[i]}</a>`).join('')}</p>`;
+    none.innerHTML = `<p class="srch-none-t">${esc(s('none')(v))}</p><p>${s('noneHint')}</p><p class="srch-rub">${['articles','outils','jeux'].map((k, i) => `<a href="#${k}">${R[i]}</a>`).join('')}</p>${topic(v)}`;
   }
   q.setAttribute('aria-expanded', String(!empty && shown.length > 0));
   select(W.length && shown.length ? 0 : -1, true);
   /* The live region speaks once the person pauses typing, not at every key. */
   clearTimeout(stTimer);
   stTimer = setTimeout(() => { const st = $d('#srch-st'); if (!st) return; st.textContent = !W.length ? '' : empty ? s('none')(v) : s('count')(shown.length); st.classList.toggle('vh', empty); }, 350);
+}
+/* No result: offer to suggest the topic as a pre-filled GitHub issue (a plain link; nothing is sent by the site). */
+function topic(v){
+  if (typeof CY.issueUrl !== 'function') return '';
+  const q = v.slice(0, 120), t = CY.t;
+  const body = `${q}\n\n${t('topicBody')}\n\n\n---\n${t('fbLang')}${t('sep')}${L().toUpperCase()}\n${t('fbPrivate')}`;
+  return `<p class="srch-prop"><a class="vf-btn" href="${esc(CY.issueUrl('[Sujet] ' + q, body))}" rel="noopener">${esc(s('propose'))}</a><small>${esc(s('proposeNote'))}</small></p>`;
 }
 function select(i, scroll){
   const q = $d('#srch-q'), opts = [...dlg.querySelectorAll('[role=option]')];
