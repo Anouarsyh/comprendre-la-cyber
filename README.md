@@ -2,7 +2,7 @@
 
 Site statique (HTML, CSS, JavaScript), sans étape de compilation, publié avec GitHub Pages : https://anouarsyh.github.io/comprendre-la-cyber/
 
-Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour et Terminal. Le site est en français et en anglais : le bouton FR / EN en haut change la langue. Les deux choix sont retenus.
+Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour et Terminal, plus « Auto (système) » qui suit le réglage clair ou sombre de l'appareil (Nuit par défaut). Le site est en français et en anglais : le bouton FR / EN en haut change la langue. Les deux choix sont retenus.
 
 - `index.html` : la structure commune (menu, pied de page, lien d'évitement pour le clavier)
 - `style.css` : l'apparence et les trois thèmes (jetons de couleurs, d'espacements et de mouvement en tête de fichier, puis un composant par section)
@@ -16,6 +16,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
+- `images/og.png` : l'image affichée quand un lien du site est partagé (1200 × 630) ; `images/favicon.svg`, `images/favicon-32.png` et `images/apple-touch-icon.png` : les icônes d'onglet et d'écran d'accueil. Les images PNG se refont depuis leurs sources dans `tools/og/` avec `node tools/og/render.mjs` (mode d'emploi en tête du script)
 - `404.html` : la page affichée par GitHub Pages pour une adresse qui n'existe pas (elle pointe vers `/comprendre-la-cyber/` : à changer si le dépôt est renommé ou si le site passe sur un nom de domaine à toi)
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels
 
