@@ -9,11 +9,11 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `data.js` : tes informations (bloc SITE) et tous les contenus en français (articles, cycle, jeux pédagogiques)
 - `data-en.js` : les mêmes contenus en anglais
 - `extras.js` : pour chaque article, « L'essentiel en 3 points » et les sources (français et anglais)
-- `images/` : l'image de couverture de chaque article (`<slug>.svg`, remplaçable par un .jpg ou .png du même nom en changeant l'extension dans `app.js`, fonction `cover`)
+- `images/` : l'illustration de chaque article, outil et jeu (dessins originaux en SVG) (`<id>.svg` ; une image d'article est remplaçable par un .jpg ou .png du même nom en changeant l'extension dans `app.js`, fonction `cover`)
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
-- `config.js`, `db.js`, `supabase/schema.sql` : la base de données gratuite, facultative (voir plus bas)
+- `config.js`, `db.js`, `supabase/schema.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels
 
 ## Mettre le site en ligne sur GitHub Pages
@@ -39,3 +39,10 @@ Deux niveaux, tous deux gratuits :
 2. **Avec Supabase** (base PostgreSQL hébergée, offre gratuite) : images des articles stockées en ligne et modifiables sans toucher au code, classement public des meilleurs scores des jeux. Limites de l'offre gratuite au moment de l'écriture : 500 Mo de base, 1 Go de stockage de fichiers, 2 projets ; un projet sans activité pendant une semaine est mis en pause (on le relance d'un clic). Vérifie les chiffres à jour sur leur page de tarifs.
 
 Pour brancher Supabase : suis les 4 étapes en haut du fichier `config.js`. Le fichier `supabase/schema.sql` crée les tables `article_images` et `scores` avec leurs règles de sécurité (lecture publique ; les visiteurs peuvent seulement ajouter un score, jamais modifier ni supprimer).
+
+### Supprimer des données
+
+- **À la main :** Supabase > Table Editor > table `scores`, coche les lignes, puis Delete.
+- **En SQL :** le fichier `supabase/nettoyage.sql` donne des requêtes prêtes : voir la place utilisée, supprimer les scores d'un pseudo ou de plus de 90 jours, ne garder que les 20 meilleurs par jeu, et le faire automatiquement chaque nuit.
+
+Un score prend environ 100 octets : même 100 000 scores restent loin des 500 Mo de l'offre gratuite. Ce qui remplit vite un compte gratuit, ce sont les images : garde-les sous 300 Ko chacune (format JPG ou WebP).

@@ -285,8 +285,13 @@ const ICONS = {
 const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>` : '';
 const svgi = id => ICONS[id] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>` : '';
 const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
-const toolCard = (x, cls = '') => `<a class="card ${cls}" href="#${x.id}">${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
-const head = (k, tt, l, ic) => `<div class="wrap page-h">${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
+const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire']);
+const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
+const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
+const head = (k, tt, l, ic) => {
+  const txt = `${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}`;
+  return PICS.has(ic) ? `<div class="wrap page-h has-pic"><div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${txt}</div>`;
+};
 
 function ring(active){
   const C = D().CYCLE, n = C.length, cx = 200, cy = 200, r1 = 112, r2 = 184, gap = 2;
@@ -424,7 +429,7 @@ const edited = v => store.set(RKE, v);
 
 function viewRisks(){
   const opt = sel => [1,2,3,4,5].map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
-  return head(t('rK'), t('rT'), t('rL')) +
+  return head(t('rK'), t('rT'), t('rL'), 'outil-risques') +
   `<div class="wrap" style="padding-bottom:48px"><div class="tool">
   <form class="panelbox form" id="rf"><h3 class="full" id="rf-t">${t('rNew')}</h3>
    <label class="full">${t('rName')}<input id="r-nom" required placeholder="${t('rPh')}"></label>
@@ -651,7 +656,7 @@ function initPwd(){
 /* ---------- game: phishing ---------- */
 let pIdx = 0, pScore = 0, pDone = false;
 function viewPhish(){
-  return head(t('phK'), t('phT'), t('phL')) + `<div class="wrap" style="padding-bottom:48px" id="pg"></div>`;
+  return head(t('phK'), t('phT'), t('phL'), 'jeu-phishing') + `<div class="wrap" style="padding-bottom:48px" id="pg"></div>`;
 }
 function drawPhish(){
   const P = D().PHISH, g = $('#pg');
@@ -686,7 +691,7 @@ function initPhish(){
 /* ---------- game: attack chain ---------- */
 let cIdx = 0, cPicks = [];
 function viewChain(){
-  return head(t('chK'), t('chT'), t('chL')) + `<div class="wrap" style="padding-bottom:48px" id="cg"></div>`;
+  return head(t('chK'), t('chT'), t('chL'), 'jeu-attaque') + `<div class="wrap" style="padding-bottom:48px" id="cg"></div>`;
 }
 function drawChain(){
   const C = D().CHAIN;
