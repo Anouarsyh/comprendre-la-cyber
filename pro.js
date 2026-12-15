@@ -1,0 +1,487 @@
+/* =========================================================
+   Services pour les professionnels, mentions légales et confidentialité.
+   - #services : offres, déroulé, engagements, questions fréquentes ;
+   - #contact : formulaire « Demande de devis » qui prépare un email (lien mailto:),
+     affiché seulement si une adresse est renseignée dans SITE.email (data.js) ;
+   - #mentions-legales et #confidentialite : décrivent le fonctionnement réel du site.
+   Rien n’est envoyé ni enregistré par ce module : pas de requête réseau, pas de stockage
+   (sauf l’effacement, à la demande, des réglages gardés dans ce navigateur).
+   Les champs personnels (nom, ville, email, tarif) sont masqués tant qu’ils sont vides.
+   ========================================================= */
+(function(){
+'use strict';
+if (typeof window === 'undefined' || !window.CY) return;
+const {esc, head, icon, svgi, ICONS, UI} = CY;
+const $ = s => document.querySelector(s);
+const L = () => CY.LANG;
+const S = k => CY.S(k);
+const SITE_ = () => (typeof SITE !== 'undefined' ? SITE : {});
+/* typographie française : espace insécable avant « : » et dans les guillemets, espace fine avant « ; ! ? » */
+const typo = x => x.replace(/ :/g, ' :').replace(/ ([;!?])/g, ' $1').replace(/« /g, '« ').replace(/ »/g, ' »');
+const deep = v => typeof v === 'string' ? typo(v) : typeof v === 'function' ? (...a) => deep(v(...a)) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
+const okMail = e => /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(e || ''));
+const email = () => okMail(SITE_().email) ? SITE_().email : '';
+const MSG_MIN = 20, MSG_MAX = 1500;
+const UPDATED = {fr: '15 décembre 2026', en: '15 December 2026'};
+
+/* ---------- icônes (24 × 24, trait seul, même épaisseur et mêmes bouts arrondis que les autres) ---------- */
+Object.assign(ICONS, {
+  'services': '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A2.5 2.5 0 0 1 11.5 3h1A2.5 2.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/><path d="M12 11v3"/>',
+  'mentions-legales': '<path d="M13.5 21H6a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 6 3h8l4.5 4.5V11"/><path d="M14 3v4.5h4.5"/><path d="M8 9h3M8 12.5h5M8 16h2.5"/><circle cx="17.5" cy="15.5" r="3"/><path d="m16 18.2-.6 2.8 2.1-1 2.1 1-.6-2.8"/>',
+  'confidentialite': '<path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10V5.6z"/><rect x="9" y="11" width="6" height="5" rx="1.2"/><path d="M10.3 11V9.7a1.7 1.7 0 0 1 3.4 0V11"/>',
+  'pro-check': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  'pro-plain': '<path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12.5h4"/>',
+  'pro-neutral': '<path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+  'pro-notrack': '<path d="m3 3 18 18"/><path d="M10.6 6.1Q11.3 6 12 6c5 0 8.5 4 9.5 6-.4.9-1.3 2.2-2.6 3.4M6.6 7.6C4.6 8.9 3.1 10.8 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  'pro-local': '<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m9.5 10.5 2 2 3.5-3.5"/>'
+});
+
+/* ---------- textes ---------- */
+const TX = {
+ fr: {
+  K: 'Services pour les professionnels', crumb: 'Services',
+  T: 'La sécurité, sans la complexité',
+  lead: 'Une offre indépendante et concrète pour les TPE, PME, associations et équipes informatiques : faire le point, prioriser, formaliser ses risques, former son équipe. Une seule personne s’occupe de votre demande, du premier échange à la restitution.',
+  by: 'Par',
+  chips: ['Aucun produit à vendre', 'Pratique avant tout', 'Vos données au strict minimum', 'En langage clair'],
+  chipsLbl: 'Principes',
+  offersK: 'Les offres', offersT: 'Des offres simples, pour <em>avancer</em>',
+  offersL: 'Chaque offre s’appuie sur un outil gratuit du site : essayez-le d’abord en autonomie, puis faites-vous accompagner si vous voulez aller plus loin.',
+  who: 'Pour qui', get: 'Ce que vous obtenez', fmt: 'Format type', tryTool: 'Essayer gratuitement :', talk: 'Parler de ce besoin', eduGames: 'les jeux pédagogiques',
+  offers: [
+   {id: 'diag', ic: 'outil-diagnostic', to: 'outil-diagnostic', t: 'Diagnostic de maturité NIST CSF 2.0',
+    d: 'Savoir où vous en êtes, fonction par fonction, et par quoi commencer.',
+    who: 'Dirigeants et responsables informatiques qui veulent une image fidèle de leur sécurité, sans lancer un audit lourd.',
+    get: ['Un état des lieux sur les six fonctions du CSF 2.0, de « Gouverner » à « Rétablir ».', 'Un niveau par fonction, avec ce qui le justifie.', 'Trois à cinq priorités, classées selon leur effet sur le risque.', 'Une feuille de route courte, réaliste pour votre équipe.'],
+    fmt: 'Quelques entretiens courts en visio, puis une restitution commentée.'},
+   {id: 'vulns', ic: 'outil-vulns', to: 'outil-vulns', t: 'Priorisation des vulnérabilités',
+    d: 'Transformer des rapports de scan interminables en une liste d’actions claire.',
+    who: 'Équipes qui reçoivent des centaines d’alertes de scan et ne savent pas par où commencer.',
+    get: ['Une méthode de tri adaptée à votre contexte : exploitation, exposition, criticité, et pas seulement le score CVSS.', 'Votre file actuelle triée, avec des délais cibles.', 'Des règles écrites : qui corrige quoi, dans quel délai, et comment accepter un risque.', 'Quelques indicateurs simples pour suivre les progrès.'],
+    fmt: 'Un atelier de travail sur vos exports de scan (anonymisés si vous le préférez), puis une note de méthode.'},
+   {id: 'risques', ic: 'outil-risques', to: 'outil-risques', t: 'Analyse de risques et registre',
+    d: 'Formaliser ce qui peut mal tourner, et décider quoi traiter en premier.',
+    who: 'Structures qui doivent formaliser leurs risques : demande d’un client, d’un assureur, préparation à l’ISO 27001, ou simple besoin d’y voir clair.',
+    get: ['Un registre des risques lisible : actif, scénario, probabilité, impact, responsable.', 'Une matrice qui montre où concentrer l’effort.', 'Un plan de traitement (réduire, transférer, éviter, accepter) avec un responsable par action.', 'Un modèle réutilisable pour la mise à jour, dans un format ouvert.'],
+    fmt: 'Des ateliers courts avec les personnes qui connaissent vos activités, puis un registre livré sous forme de tableur.'},
+   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Sensibilisation des équipes',
+    d: 'Phishing, mots de passe, IA : les bons réflexes, sans jargon ni culpabilisation.',
+    who: 'Petites équipes, avec ou sans service informatique, qui veulent des réflexes partagés.',
+    get: ['Un atelier interactif construit à partir de vos outils et de vos usages.', 'Repérer et signaler un phishing, avec des exemples fictifs proches de votre quotidien.', 'Mots de passe, gestionnaire, double authentification et passkeys.', 'IA au travail : ce qu’on peut confier à un assistant, et ce qu’on garde pour soi.'],
+    fmt: 'Un atelier en petit groupe, en visio, suivi d’un mémo d’une page à garder sous la main.'},
+   {id: 'web', ic: 'outil-entetes', to: 'outil-entetes', t: 'Durcissement web : en-têtes de sécurité',
+    d: 'Demander au navigateur de protéger vos visiteurs, réglage par réglage.',
+    who: 'Responsables d’un site vitrine ou d’une application web.',
+    get: ['Une relecture de vos en-têtes de sécurité : CSP, HSTS, cookies, cadres, référent.', 'Une configuration proposée, prête à copier, à déployer progressivement.', 'Des priorités expliquées, en commençant par ce qui protège le plus.', 'Une vérification une fois les réglages en place.'],
+    fmt: 'À distance, à partir des en-têtes que vous me transmettez. Aucun test intrusif.'}
+  ],
+  stepsK: 'Méthode', stepsT: 'Comment ça <em>se passe</em>',
+  stepsL: 'Quatre étapes, toujours les mêmes, pour savoir à chaque moment où on en est.',
+  steps: [
+   ['Premier échange', 'Un échange court pour comprendre votre contexte et ce qui vous bloque. Vous repartez au moins avec une première piste.'],
+   ['Cadrage', 'Objectifs, périmètre, calendrier et liste des informations utiles, limitée au strict nécessaire. Une proposition écrite, claire, avant de commencer.'],
+   ['Réalisation', 'Ateliers, analyse et préparation des livrables, avec des points d’étape courts. Pas de surprise en fin de parcours.'],
+   ['Restitution', 'Des livrables en langage clair, présentés et commentés, avec un plan d’action que votre équipe peut suivre seule.']
+  ],
+  engK: 'Engagements', engT: 'Ce sur quoi je <em>m’engage</em>',
+  eng: [
+   ['confidentialite', 'Confidentialité dès la conception', 'Je ne demande que les informations utiles, jamais vos mots de passe ni d’accès administrateur. Ce site n’a ni cookie ni traceur, et ses outils fonctionnent dans votre navigateur.'],
+   ['outil-mdp', 'Confidentialité des échanges', 'Ce que vous partagez sert uniquement à votre demande : ni revendu, ni réutilisé, et supprimé sur simple demande. Besoin d’un engagement écrit ? Dites-le dès le premier échange.'],
+   ['pro-plain', 'Des livrables en langage clair', 'Des documents lisibles par une personne non spécialiste, dans des formats ouverts que vous gardez et que vous pouvez modifier.'],
+   ['pro-neutral', 'Indépendance', 'Aucun produit ni abonnement à vendre : les recommandations partent de votre besoin, pas d’un catalogue d’éditeur.']
+  ],
+  faqK: 'Questions fréquentes', faqT: 'Avant de <em>se lancer</em>',
+  faq: [
+   ['À qui s’adressent ces services ?', 'Aux petites et moyennes structures, associations, indépendants et équipes informatiques qui n’ont pas de spécialiste de la sécurité à temps plein, ou qui veulent un regard extérieur sur un point précis.'],
+   ['Faut-il des connaissances techniques ?', 'Non. Les échanges et les livrables sont pensés pour être compris par une personne non spécialiste. Quand un terme technique est utile, il est expliqué.'],
+   ['Quelles informations faut-il me transmettre ?', 'Le strict nécessaire, défini ensemble pendant le cadrage. Je ne demande jamais de mot de passe ni d’accès administrateur. Les exports peuvent être anonymisés avant l’envoi.'],
+   ['Est-ce un audit ou une certification ?', 'Non. Ces services vous aident à faire le point et à décider quoi faire ; ils ne délivrent pas de certification. Ils peuvent en revanche vous aider à préparer un audit ou une démarche ISO 27001.'],
+   ['Les outils gratuits du site ne suffisent-ils pas ?', 'Ils sont un bon point de départ, et c’est pour ça qu’ils existent. Un accompagnement ajoute votre contexte : vos priorités, vos contraintes, et un second regard sur ce que les outils ne peuvent pas voir.'],
+   ['Comment se passent les échanges ?', 'Principalement en visio et par email. D’autres modalités peuvent se discuter lors du premier échange.']
+  ],
+  ctaK: 'Contact', ctaT: 'Un besoin, une <em>question</em> ?',
+  ctaP: 'Décrivez votre contexte en quelques lignes : je vous réponds avec une première piste et la façon la plus simple de travailler ensemble.',
+  ctaBtn: 'Décrire mon besoin', ctaAbout: 'En savoir plus sur moi',
+  // accueil
+  bandK: 'Pour les professionnels', bandT: 'Des services clairs pour sécuriser votre activité',
+  bandP: 'Diagnostic NIST CSF 2.0, priorisation des vulnérabilités, analyse de risques, sensibilisation : des offres concrètes, indépendantes et respectueuses de vos données.',
+  bandBtn: 'Découvrir les services',
+  // demande de devis
+  qT: 'Demande de devis',
+  qL: 'Préparez votre demande ici : votre logiciel de messagerie s’ouvre avec un email prérempli, que vous relisez puis envoyez vous-même.',
+  qNeed: 'Type de besoin', qPick: 'Choisir…', qOther: 'Autre, ou je ne sais pas encore',
+  qSize: 'Taille de votre organisation',
+  qSizes: ['Non précisée', '1 personne', '2 à 10 personnes', '11 à 50 personnes', '51 à 250 personnes', 'Plus de 250 personnes'],
+  qMsg: 'Votre message', qMsgPh: 'Votre contexte, ce que vous voulez obtenir, votre délai…',
+  qCount: n => `${n} / ${MSG_MAX} caractères (${MSG_MIN} au minimum)`,
+  qSend: 'Préparer l’email',
+  qPriv: 'Rien n’est envoyé ni enregistré par ce site : le formulaire construit un lien « mailto: » dans votre navigateur et ouvre votre messagerie. Ni cookie, ni stockage, ni requête réseau.',
+  qErrNeed: 'Choisissez un type de besoin.', qErrShort: `Votre message est trop court : ${MSG_MIN} caractères au minimum.`, qErrLong: `Votre message est trop long : ${MSG_MAX} caractères au maximum.`,
+  qOk: 'Votre messagerie devrait s’ouvrir avec l’email prérempli. Si rien ne se passe, utilisez ce lien ou écrivez directement à',
+  qOpen: 'Ouvrir l’email prérempli',
+  qSubj: 'Demande de devis', qBodyNeed: 'Type de besoin', qBodySize: 'Taille de l’organisation', qBodyFrom: 'Envoyé depuis la page Contact du site',
+  // pages légales
+  legalK: 'Informations légales', updated: 'Dernière mise à jour :',
+  note: 'Ces pages décrivent le fonctionnement réel du site à la date indiquée. Elles sont données à titre d’information : le propriétaire du site les vérifie et les complète au besoin.',
+  pubNone: 'Éditeur : le propriétaire du site (coordonnées sur la page <a href="#contact">Contact</a> lorsqu’elles sont renseignées).',
+  pubName: 'Éditeur et responsable de la publication :', pubCity: 'Ville :', pubMail: 'Email :',
+  mT: 'Mentions légales', mL: 'Qui publie ce site, qui l’héberge, et ce qu’il faut savoir pour l’utiliser.',
+  mSec: [
+   ['Éditeur', '@pub'],
+   ['Hébergement', '<p>Ce site est un site statique (fichiers HTML, CSS et JavaScript, sans serveur applicatif) hébergé par <strong>GitHub Pages</strong>, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. GitHub stocke les fichiers du site et les transmet aux visiteurs. Selon sa propre politique de confidentialité, GitHub peut enregistrer l’adresse IP des visiteurs à des fins de sécurité ; l’éditeur n’a pas accès à ces journaux.</p><p>Le classement public des jeux, facultatif, est stocké dans une base de données <strong>Supabase</strong> (Supabase, Inc.), qui peut aussi héberger certaines images d’articles.</p>'],
+   ['Propriété intellectuelle', '<p>Les textes, illustrations, outils et jeux de ce site sont des créations originales. Sauf mention contraire, leur reproduction demande l’accord de l’éditeur. Les polices Inter, Instrument Serif et JetBrains Mono sont hébergées sur le site et distribuées sous licence SIL Open Font License 1.1. Les référentiels et marques cités (NIST, OWASP, PCI DSS, ISO, etc.) appartiennent à leurs titulaires.</p>'],
+   ['Contenus et responsabilité', '<p>Les contenus ont une visée pédagogique. Les exemples cités (entreprises, adresses, failles « DEMO-… ») sont fictifs. Les outils donnent des indications générales : ils ne remplacent ni un audit ni un avis adapté à votre situation. Les liens vers d’autres sites sont proposés pour aller plus loin ; ces sites ont leurs propres conditions et leurs propres règles de confidentialité.</p>'],
+   ['Données personnelles', '<p>Le site ne dépose aucun cookie et n’utilise aucun traceur. Le détail figure dans la <a href="#confidentialite">politique de confidentialité</a>.</p>']
+  ],
+  pT: 'Politique de confidentialité', pL: 'En bref : pas de cookie, pas de traceur, pas de mesure d’audience. Vos réglages et vos résultats restent dans votre navigateur.',
+  pSum: [['Aucun cookie', 'Le site n’en dépose aucun, ni pour lui ni pour un tiers.'], ['Aucun traceur', 'Pas de mesure d’audience, de publicité ni de bouton de réseau social.'], ['Tout reste chez vous', 'Les outils tournent dans votre navigateur ; vos réglages et vos résultats aussi.'], ['Classement facultatif', 'Seulement si vous publiez un score : un pseudo, un score, un jeu, une date.']],
+  pSumLbl: 'En résumé',
+  pSec: [
+   ['Responsable', '@pub'],
+   ['Ce que le site ne fait pas', '<ul><li>Aucun cookie, aucun outil de mesure d’audience, aucune publicité.</li><li>Aucun script, police ou image chargé depuis un service tiers : tout est servi par le site lui-même, et une politique de sécurité du contenu (CSP) bloque le reste.</li><li>Aucun compte à créer, aucune inscription.</li><li>Ce que vous tapez dans les outils (mot de passe testé, en-têtes collés, etc.) est traité dans votre navigateur et n’est jamais envoyé.</li></ul>'],
+   ['Ce qui reste dans votre navigateur', '<p>Le site utilise le stockage local de votre navigateur (localStorage) uniquement pour vos préférences et vos propres résultats. Ces données ne quittent pas votre appareil et ne sont pas lisibles par l’éditeur. Elles restent jusqu’à ce que vous les effaciez, avec le bouton ci-dessous ou dans les réglages de votre navigateur.</p>@keys'],
+   ['Classement public des jeux (facultatif)', '<p>À la fin des jeux Serpent de données, Casse-code et Mémoire, vous pouvez publier votre score. Seulement si vous le choisissez, le site envoie à la base Supabase : le <strong>pseudo</strong> que vous saisissez (1 à 20 caractères, affiché publiquement), le <strong>score</strong> et le <strong>jeu</strong> ; la base ajoute la <strong>date</strong>. Rien d’autre : ni email, ni compte. Choisissez un pseudo qui ne permet pas de vous identifier.</p><p>Conservation : la configuration de la base prévoit un nettoyage automatique chaque nuit ; les scores de plus de 90 jours sont supprimés, et seuls les 100 meilleurs scores de chaque jeu sont gardés. Base légale : votre choix de publier.</p>'],
+   ['Connexions techniques', '<p>Pour afficher le site, votre navigateur se connecte à GitHub Pages ; pour lire le classement et certaines images, il peut aussi se connecter à la base Supabase du site. Comme tout serveur, ces services reçoivent l’adresse IP de la connexion et des informations techniques (navigateur, page demandée). GitHub indique conserver l’adresse IP des visiteurs de GitHub Pages pour des raisons de sécurité. Le site lui-même n’exploite pas ces données. Pour en savoir plus : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">déclaration de confidentialité de GitHub</a>, <a href="https://supabase.com/privacy" rel="noopener noreferrer">politique de confidentialité de Supabase</a>.</p>'],
+   ['Contact par email', '<p>Lorsqu’une adresse est indiquée sur la page Contact et que vous écrivez, votre message et votre adresse servent uniquement à vous répondre : ils ne sont ni revendus ni utilisés pour de la prospection. Le formulaire de demande de devis n’envoie rien lui-même : il prépare un email dans votre messagerie, que vous envoyez si vous le souhaitez.</p>'],
+   ['Vos droits', '@rights'],
+   ['Modifications', '@upd']
+  ],
+  rights: '<p>Vous pouvez demander l’accès à des données vous concernant, leur rectification ou leur suppression, et vous opposer à leur traitement. Vous pouvez aussi saisir l’autorité de protection des données de votre pays (en France, la CNIL).</p>',
+  rightsMail: m => `<p><strong>Classement :</strong> un score publié ne peut pas être supprimé depuis le site. Écrivez à <a href="mailto:${m}">${m}</a> en indiquant le jeu, le pseudo et la date approximative : l’entrée sera supprimée.</p>`,
+  rightsNoMail: '<p><strong>Classement :</strong> un score publié ne peut pas être supprimé depuis le site. La demande se fait par email, à l’adresse de la page <a href="#contact">Contact</a> lorsqu’elle est renseignée ; dans tous les cas, les scores sont effacés automatiquement après 90 jours.</p>',
+  rightsLocal: '<p><strong>Stockage local :</strong> vous l’effacez vous-même, à tout moment, avec le bouton ci-dessus.</p>',
+  upd: d => `<p>Cette politique peut évoluer avec le site. Dernière mise à jour : ${d}.</p>`,
+  kCols: ['Clé', 'À quoi elle sert', 'Dans ce navigateur'], kYes: 'présente', kNo: 'absente',
+  keys: {
+   'cyber-theme': 'Thème choisi (Nuit, Jour, Terminal ou Auto).',
+   'cyber-lang': 'Langue choisie (français ou anglais).',
+   'cyber-risques-v1': 'Votre registre des risques (outil « Registre et matrice des risques »).',
+   'cyber-risques-modifie': 'Indique que vous avez modifié le registre d’exemple.',
+   'cyber-vulns-injectees': 'Les failles fictives injectées dans le bac à sable des vulnérabilités.',
+   'cyber-diag': 'Vos réponses à l’auto-diagnostic NIST CSF 2.0, et le nom d’organisation si vous l’avez saisi.',
+   'cyber-morpion': 'Vos victoires, nuls et défaites au morpion.',
+   'cyber-serpent': 'Votre record au Serpent de données.',
+   'cyber-cassecode': 'Votre record au Casse-code.',
+   'cyber-memoire': 'Votre record à Mémoire sécurité.',
+   'cyber-config-record': 'Votre record à « Trouvez l’erreur de configuration ».',
+   'cyber-ia-record': 'Votre record à « Assistant IA : sûr ou piégé ? ».'
+  },
+  kOther: 'Autre réglage du site.',
+  kClear: 'Effacer les données de ce site dans ce navigateur', kConfirm: 'Confirmer l’effacement', kCancel: 'Annuler',
+  kAsk: 'Thème, langue, registre des risques, réponses au diagnostic et records seront effacés de ce navigateur.',
+  kDone: n => n ? `C’est fait : ${n} élément${n > 1 ? 's' : ''} effacé${n > 1 ? 's' : ''}.` : 'Il n’y avait rien à effacer.',
+  kNone: 'Ce navigateur ne garde actuellement aucune donnée de ce site.',
+  kCount: n => `Ce navigateur garde actuellement ${n} élément${n > 1 ? 's' : ''} de ce site.`,
+  pageT: {services: 'Services pour les professionnels', mentions: 'Mentions légales', privacy: 'Confidentialité'}
+ },
+ en: {
+  K: 'Services for professionals', crumb: 'Services',
+  T: 'Security, without the complexity',
+  lead: 'An independent, practical offer for small businesses, non-profits and IT teams: take stock, prioritise, put your risks on paper, train your team. One person handles your request, from the first conversation to the final debrief.',
+  by: 'By',
+  chips: ['No product to sell', 'Practical first', 'Your data kept to a minimum', 'In plain language'],
+  chipsLbl: 'Principles',
+  offersK: 'Offers', offersT: 'Simple offers to help you <em>move forward</em>',
+  offersL: 'Each offer builds on a free tool on this site: try it on your own first, then get support if you want to go further.',
+  who: 'Who it’s for', get: 'What you get', fmt: 'Typical format', tryTool: 'Try it free:', talk: 'Talk about this need', eduGames: 'the educational games',
+  offers: [
+   {id: 'diag', ic: 'outil-diagnostic', to: 'outil-diagnostic', t: 'NIST CSF 2.0 maturity assessment',
+    d: 'Know where you stand, function by function, and where to start.',
+    who: 'Managers and IT leads who want an accurate picture of their security without launching a heavy audit.',
+    get: ['A review across the six CSF 2.0 functions, from “Govern” to “Recover”.', 'A level for each function, with what supports it.', 'Three to five priorities, ranked by how much they reduce risk.', 'A short roadmap your team can realistically follow.'],
+    fmt: 'A few short video calls, then a walkthrough of the results.'},
+   {id: 'vulns', ic: 'outil-vulns', to: 'outil-vulns', t: 'Vulnerability prioritisation',
+    d: 'Turn endless scan reports into a clear list of actions.',
+    who: 'Teams receiving hundreds of scan findings and unsure where to start.',
+    get: ['A triage method suited to your context: exploitation, exposure, criticality, not just the CVSS score.', 'Your current backlog sorted, with target timelines.', 'Written rules: who fixes what, by when, and how a risk is accepted.', 'A few simple metrics to track progress.'],
+    fmt: 'A working session on your scan exports (anonymised if you prefer), then a short method note.'},
+   {id: 'risques', ic: 'outil-risques', to: 'outil-risques', t: 'Risk analysis and register',
+    d: 'Write down what can go wrong, and decide what to tackle first.',
+    who: 'Organisations that need to formalise their risks: a client or insurer request, ISO 27001 preparation, or simply wanting a clear view.',
+    get: ['A readable risk register: asset, scenario, likelihood, impact, owner.', 'A matrix showing where to focus effort.', 'A treatment plan (reduce, transfer, avoid, accept) with an owner for each action.', 'A reusable template for updates, in an open format.'],
+    fmt: 'Short workshops with the people who know your activities, then a register delivered as a spreadsheet.'},
+   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Team awareness',
+    d: 'Phishing, passwords, AI: the right reflexes, without jargon or blame.',
+    who: 'Small teams, with or without an IT department, who want shared habits.',
+    get: ['An interactive workshop built around your tools and the way you work.', 'Spotting and reporting phishing, with fictional examples close to your daily life.', 'Passwords, password managers, two-factor authentication and passkeys.', 'AI at work: what you can hand to an assistant, and what you keep to yourself.'],
+    fmt: 'A small-group video workshop, followed by a one-page memo to keep at hand.'},
+   {id: 'web', ic: 'outil-entetes', to: 'outil-entetes', t: 'Web hardening: security headers',
+    d: 'Ask the browser to protect your visitors, one setting at a time.',
+    who: 'People in charge of a company website or a web application.',
+    get: ['A review of your security headers: CSP, HSTS, cookies, framing, referrer.', 'A proposed configuration, ready to copy and roll out gradually.', 'Priorities explained, starting with what protects most.', 'A check once the settings are live.'],
+    fmt: 'Remote, based on the headers you send me. No intrusive testing.'}
+  ],
+  stepsK: 'Method', stepsT: 'How it <em>works</em>',
+  stepsL: 'Four steps, always the same, so you always know where things stand.',
+  steps: [
+   ['First conversation', 'A short call to understand your context and what is blocking you. You leave with at least a first lead.'],
+   ['Scoping', 'Goals, scope, timeline and the information needed, kept to the strict minimum. A clear written proposal before anything starts.'],
+   ['Delivery', 'Workshops, analysis and deliverables, with short check-ins along the way. No surprises at the end.'],
+   ['Debrief', 'Plain-language deliverables, presented and explained, with an action plan your team can follow on its own.']
+  ],
+  engK: 'Commitments', engT: 'What I <em>commit to</em>',
+  eng: [
+   ['confidentialite', 'Privacy by design', 'I only ask for the information that is useful, never your passwords or admin access. This site has no cookies or trackers, and its tools run in your browser.'],
+   ['outil-mdp', 'Confidential exchanges', 'What you share is used only for your request: never sold, never reused, and deleted on request. Need a written commitment? Say so in the first conversation.'],
+   ['pro-plain', 'Plain-language deliverables', 'Documents a non-specialist can read, in open formats that you keep and can edit.'],
+   ['pro-neutral', 'Independence', 'No product or subscription to sell: recommendations start from your needs, not from a vendor’s catalogue.']
+  ],
+  faqK: 'FAQ', faqT: 'Before you <em>get started</em>',
+  faq: [
+   ['Who are these services for?', 'Small and medium-sized organisations, non-profits, freelancers and IT teams without a full-time security specialist, or who want an outside view on a specific issue.'],
+   ['Do I need technical knowledge?', 'No. Conversations and deliverables are designed to be understood by non-specialists. When a technical term is useful, it is explained.'],
+   ['What information will you need?', 'The strict minimum, agreed together during scoping. I never ask for passwords or admin access. Exports can be anonymised before you send them.'],
+   ['Is this an audit or a certification?', 'No. These services help you take stock and decide what to do; they do not issue any certification. They can, however, help you prepare for an audit or an ISO 27001 project.'],
+   ['Aren’t the site’s free tools enough?', 'They are a good starting point, which is why they exist. Support adds your context: your priorities, your constraints, and a second look at what the tools cannot see.'],
+   ['How do we work together?', 'Mostly by video call and email. Other arrangements can be discussed during the first conversation.']
+  ],
+  ctaK: 'Contact', ctaT: 'A need, a <em>question</em>?',
+  ctaP: 'Describe your context in a few lines: I’ll reply with a first lead and the simplest way to work together.',
+  ctaBtn: 'Describe my need', ctaAbout: 'More about me',
+  bandK: 'For professionals', bandT: 'Clear services to secure your business',
+  bandP: 'NIST CSF 2.0 assessment, vulnerability prioritisation, risk analysis, awareness: practical, independent offers that respect your data.',
+  bandBtn: 'Explore the services',
+  qT: 'Request a quote',
+  qL: 'Prepare your request here: your email app opens with a pre-filled email that you review and send yourself.',
+  qNeed: 'Type of need', qPick: 'Choose…', qOther: 'Something else, or not sure yet',
+  qSize: 'Size of your organisation',
+  qSizes: ['Not specified', '1 person', '2 to 10 people', '11 to 50 people', '51 to 250 people', 'More than 250 people'],
+  qMsg: 'Your message', qMsgPh: 'Your context, what you want to achieve, your timeline…',
+  qCount: n => `${n} / ${MSG_MAX} characters (at least ${MSG_MIN})`,
+  qSend: 'Prepare the email',
+  qPriv: 'Nothing is sent or stored by this site: the form builds a “mailto:” link in your browser and opens your email app. No cookies, no storage, no network request.',
+  qErrNeed: 'Choose a type of need.', qErrShort: `Your message is too short: at least ${MSG_MIN} characters.`, qErrLong: `Your message is too long: at most ${MSG_MAX} characters.`,
+  qOk: 'Your email app should open with the pre-filled email. If nothing happens, use this link or write directly to',
+  qOpen: 'Open the pre-filled email',
+  qSubj: 'Quote request', qBodyNeed: 'Type of need', qBodySize: 'Organisation size', qBodyFrom: 'Sent from the Contact page of',
+  legalK: 'Legal information', updated: 'Last updated:',
+  note: 'These pages describe how the site actually works on the date shown. They are provided for information: the site owner checks and completes them as needed.',
+  pubNone: 'Publisher: the site owner (contact details on the <a href="#contact">Contact</a> page when provided).',
+  pubName: 'Publisher and editor in charge:', pubCity: 'City:', pubMail: 'Email:',
+  mT: 'Legal notice', mL: 'Who publishes this site, who hosts it, and what to know when using it.',
+  mSec: [
+   ['Publisher', '@pub'],
+   ['Hosting', '<p>This is a static site (HTML, CSS and JavaScript files, no application server) hosted by <strong>GitHub Pages</strong>, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. GitHub stores the site’s files and serves them to visitors. According to its own privacy policy, GitHub may log visitors’ IP addresses for security purposes; the publisher has no access to these logs.</p><p>The optional public game leaderboard is stored in a <strong>Supabase</strong> database (Supabase, Inc.), which may also host some article images.</p>'],
+   ['Intellectual property', '<p>The texts, illustrations, tools and games on this site are original works. Unless stated otherwise, reproducing them requires the publisher’s permission. The Inter, Instrument Serif and JetBrains Mono fonts are hosted on the site and distributed under the SIL Open Font License 1.1. The frameworks and trademarks mentioned (NIST, OWASP, PCI DSS, ISO, etc.) belong to their owners.</p>'],
+   ['Content and liability', '<p>The content is educational. The examples given (companies, addresses, “DEMO-…” flaws) are fictional. The tools give general guidance: they replace neither an audit nor advice tailored to your situation. Links to other sites are offered for further reading; those sites have their own terms and privacy rules.</p>'],
+   ['Personal data', '<p>The site sets no cookies and uses no trackers. Details are in the <a href="#confidentialite">privacy policy</a>.</p>']
+  ],
+  pT: 'Privacy policy', pL: 'In short: no cookies, no trackers, no analytics. Your settings and results stay in your browser.',
+  pSum: [['No cookies', 'The site sets none, neither for itself nor for anyone else.'], ['No trackers', 'No analytics, no advertising, no social media buttons.'], ['Everything stays with you', 'The tools run in your browser, and so do your settings and results.'], ['Optional leaderboard', 'Only if you publish a score: a nickname, a score, a game, a date.']],
+  pSumLbl: 'In short',
+  pSec: [
+   ['Controller', '@pub'],
+   ['What the site does not do', '<ul><li>No cookies, no analytics, no advertising.</li><li>No script, font or image loaded from a third-party service: everything is served by the site itself, and a Content Security Policy (CSP) blocks the rest.</li><li>No account to create, no sign-up.</li><li>What you type into the tools (a password being tested, pasted headers, etc.) is processed in your browser and never sent.</li></ul>'],
+   ['What stays in your browser', '<p>The site uses your browser’s local storage (localStorage) only for your preferences and your own results. This data never leaves your device and cannot be read by the publisher. It stays until you clear it, with the button below or in your browser settings.</p>@keys'],
+   ['Public game leaderboard (optional)', '<p>At the end of the Data snake, Code breaker and Security memory games, you can publish your score. Only if you choose to, the site sends to the Supabase database: the <strong>nickname</strong> you type (1 to 20 characters, shown publicly), the <strong>score</strong> and the <strong>game</strong>; the database adds the <strong>date</strong>. Nothing else: no email, no account. Choose a nickname that does not identify you.</p><p>Retention: the database is set up for an automatic clean-up every night; scores older than 90 days are deleted, and only the top 100 scores per game are kept. Legal basis: your choice to publish.</p>'],
+   ['Technical connections', '<p>To display the site, your browser connects to GitHub Pages; to read the leaderboard and some images, it may also connect to the site’s Supabase database. Like any server, these services receive the connection’s IP address and technical details (browser, page requested). GitHub states that it keeps the IP addresses of GitHub Pages visitors for security reasons. The site itself makes no use of this data. To learn more: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub’s privacy statement</a>, <a href="https://supabase.com/privacy" rel="noopener noreferrer">Supabase’s privacy policy</a>.</p>'],
+   ['Contact by email', '<p>When an address is shown on the Contact page and you write, your message and address are used only to reply to you: they are never sold or used for marketing. The quote request form sends nothing itself: it prepares an email in your email app, which you send if you wish.</p>'],
+   ['Your rights', '@rights'],
+   ['Changes', '@upd']
+  ],
+  rights: '<p>You can ask to access, correct or delete data about you, and object to its processing. You can also contact the data protection authority in your country (in France, the CNIL).</p>',
+  rightsMail: m => `<p><strong>Leaderboard:</strong> a published score cannot be deleted from the site. Write to <a href="mailto:${m}">${m}</a> with the game, the nickname and the approximate date: the entry will be removed.</p>`,
+  rightsNoMail: '<p><strong>Leaderboard:</strong> a published score cannot be deleted from the site. Requests are made by email, to the address on the <a href="#contact">Contact</a> page when one is provided; in any case, scores are deleted automatically after 90 days.</p>',
+  rightsLocal: '<p><strong>Local storage:</strong> you clear it yourself, at any time, with the button above.</p>',
+  upd: d => `<p>This policy may change along with the site. Last updated: ${d}.</p>`,
+  kCols: ['Key', 'What it is for', 'In this browser'], kYes: 'present', kNo: 'absent',
+  keys: {
+   'cyber-theme': 'Chosen theme (Night, Day, Terminal or Auto).',
+   'cyber-lang': 'Chosen language (French or English).',
+   'cyber-risques-v1': 'Your risk register (“Risk register and matrix” tool).',
+   'cyber-risques-modifie': 'Records that you edited the example register.',
+   'cyber-vulns-injectees': 'The fictional flaws injected into the vulnerability sandbox.',
+   'cyber-diag': 'Your answers to the NIST CSF 2.0 self-assessment, and the organisation name if you typed one.',
+   'cyber-morpion': 'Your tic-tac-toe wins, draws and losses.',
+   'cyber-serpent': 'Your Data snake record.',
+   'cyber-cassecode': 'Your Code breaker record.',
+   'cyber-memoire': 'Your Security memory record.',
+   'cyber-config-record': 'Your “Spot the misconfiguration” record.',
+   'cyber-ia-record': 'Your “AI assistant: safe or trapped?” record.'
+  },
+  kOther: 'Another site setting.',
+  kClear: 'Clear this site’s data from this browser', kConfirm: 'Confirm clearing', kCancel: 'Cancel',
+  kAsk: 'Theme, language, risk register, self-assessment answers and records will be cleared from this browser.',
+  kDone: n => n ? `Done: ${n} item${n > 1 ? 's' : ''} cleared.` : 'There was nothing to clear.',
+  kNone: 'This browser currently keeps no data from this site.',
+  kCount: n => `This browser currently keeps ${n} item${n > 1 ? 's' : ''} from this site.`,
+  pageT: {services: 'Services for professionals', mentions: 'Legal notice', privacy: 'Privacy'}
+ }
+};
+const CACHE = {};
+const tx = k => { const l = L(); CACHE[l] = CACHE[l] || (l === 'fr' ? deep(TX.fr) : TX.en); return CACHE[l][k]; };
+
+/* libellé du type « Page » dans la recherche */
+UI.fr.typ.page = 'Page'; UI.en.typ.page = 'Page';
+
+/* ---------- pièces communes ---------- */
+const toolName = id => { const x = (CY.t('tools') || []).find(r => r[0] === id); return x ? x[1] : tx('eduGames'); };
+const secH = (k, tt, l, id) => `<div class="sec-h"><div><span class="kicker">${k}</span><h2 id="${id}">${tt}</h2>${l ? `<p class="lead">${l}</p>` : ''}</div></div>`;
+const crumbFix = (html, name) => html.replace(/(<span aria-current="page">)[^<]*(<\/span>)/, `$1${esc(name)}$2`);
+const tarif = () => S('tarif');
+
+/* ---------- #services ---------- */
+let pendingNeed = '';
+function services(){
+  const nom = SITE_().nom, price = tarif();
+  const top = crumbFix(head(tx('K'), tx('T'), tx('lead') + (nom ? ` <span class="pro-by">${tx('by')} ${esc(nom)}.</span>` : ''), 'services'), tx('crumb'));
+  const offers = tx('offers').map((o, k) => `<article class="pro-offer" aria-labelledby="po-${o.id}">
+    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p></header>
+    <dl class="po-b"><div><dt>${tx('who')}</dt><dd>${esc(o.who)}</dd></div>
+    <div><dt>${tx('get')}</dt><dd><ul class="po-get">${o.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></dd></div>
+    <div><dt>${tx('fmt')}</dt><dd>${esc(o.fmt)}</dd></div></dl>
+    <footer class="po-f"><a class="po-tool" href="#${o.to}"><small>${tx('tryTool')}</small> <span>${svgi(o.to === 'jeux-pedagogiques' ? 'fam-edu' : o.to)}${esc(toolName(o.to))}&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a><a class="btn alt po-talk" href="#contact" data-need="${o.id}" aria-describedby="po-${o.id}">${tx('talk')}</a></footer>
+  </article>`).join('');
+  return top + `<div class="wrap pro">
+  <ul class="pro-chips fade-up d3" aria-label="${tx('chipsLbl')}">${tx('chips').map((c, k) => `<li>${svgi(['pro-neutral', 'pro-local', 'confidentialite', 'pro-plain'][k])}${c}</li>`).join('')}</ul>
+  <section class="pro-sec" aria-labelledby="pro-of">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div></section>
+  <section class="pro-sec" aria-labelledby="pro-st">${secH(tx('stepsK'), tx('stepsT'), tx('stepsL'), 'pro-st')}
+   <ol class="pro-steps rv">${tx('steps').map(([h, p], k) => `<li style="--i:${k}"><span class="ps-dot" aria-hidden="true">${k + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
+  <section class="pro-sec" aria-labelledby="pro-en">${secH(tx('engK'), tx('engT'), '', 'pro-en')}
+   <ul class="pro-eng">${tx('eng').map(([ic, h, p]) => `<li>${icon(ic)}<h3>${h}</h3><p>${p}</p></li>`).join('')}</ul></section>
+  <section class="pro-sec" aria-labelledby="pro-fq">${secH(tx('faqK'), tx('faqT'), '', 'pro-fq')}
+   <div class="pro-faq">${tx('faq').map(([q, a]) => `<details><summary><span>${q}</span></summary><div class="pf-a"><p>${a}</p></div></details>`).join('')}</div></section>
+  <div class="cta pro-cta rv"><span class="kicker">${tx('ctaK')}</span><h2>${tx('ctaT')}</h2><p>${tx('ctaP')}</p>${price ? `<p class="pro-price"><strong>${CY.t('price')}</strong> ${esc(price)}</p>` : ''}<div class="btns"><a class="btn glow" href="#contact">${tx('ctaBtn')} <span class="arrow">→</span></a><a class="btn alt" href="#a-propos">${tx('ctaAbout')}</a></div></div>
+  </div>`;
+}
+function initServices(){
+  const m = $('#main');
+  m.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { pendingNeed = a.dataset.need; }));
+  m.querySelectorAll('.pro-cta .btn.glow').forEach(a => a.addEventListener('click', () => { pendingNeed = ''; }));
+}
+
+/* ---------- accueil : bandeau compact (appelé par home() dans app.js) ---------- */
+CY.proBand = () => `<section class="band pro-band-s" aria-labelledby="pro-band-h"><div class="wrap"><div class="pro-band rv">
+  ${icon('services')}<div class="pb-t"><span class="kicker">${tx('bandK')}</span><h2 id="pro-band-h">${tx('bandT')}</h2><p>${tx('bandP')}</p>
+  <ul class="pb-list">${tx('offers').map(o => `<li>${svgi(o.ic)}${esc(o.t)}</li>`).join('')}</ul></div>
+  <a class="btn glow pb-go" href="#services">${tx('bandBtn')} <span class="arrow">→</span></a></div></div></section>`;
+
+/* ---------- #contact : demande de devis (seulement si SITE.email est renseigné) ---------- */
+const baseContact = CY.ROUTES.contact && CY.ROUTES.contact[0];
+function quoteForm(){
+  const m = email(); if (!m) return '';
+  const opts = tx('offers').map(o => `<option value="${o.id}">${esc(o.t)}</option>`).join('') + `<option value="autre">${tx('qOther')}</option>`;
+  return `<section class="wrap pro-quote-w" aria-labelledby="q-h"><form class="pro-quote" id="q-form" novalidate>
+   <div class="pq-head">${icon('email')}<div><h2 id="q-h">${tx('qT')}</h2><p class="muted">${tx('qL')}</p></div></div>
+   <div class="form">
+    <label>${tx('qNeed')}<select id="q-need" required aria-describedby="q-err"><option value="">${tx('qPick')}</option>${opts}</select></label>
+    <label>${tx('qSize')}<select id="q-size">${tx('qSizes').map((s, k) => `<option value="${k}">${s}</option>`).join('')}</select></label>
+    <label class="full">${tx('qMsg')}<textarea id="q-msg" rows="6" maxlength="${MSG_MAX}" required placeholder="${esc(tx('qMsgPh'))}" aria-describedby="q-count q-err"></textarea></label>
+   </div>
+   <p class="note pq-count" id="q-count">${tx('qCount')(0)}</p>
+   <p class="pq-err" id="q-err" role="alert"></p>
+   <div class="btns"><button type="submit" class="glowb" id="q-go">${tx('qSend')} <span class="arrow" aria-hidden="true">→</span></button></div>
+   <p class="pq-priv">${svgi('confidentialite')}<span>${tx('qPriv')}</span></p>
+   <div class="pq-ok" id="q-ok" hidden></div>
+  </form></section>`;
+}
+/* Construit le lien mailto: : sujet et corps encodés (RFC 6068, retours à la ligne en %0D%0A). */
+function mailto(to, need, size, msg){
+  const subj = `${tx('qSubj')} : ${need}`.replace(/ :/, L() === 'fr' ? ' :' : ':');
+  const body = [`${tx('qBodyNeed')}${L() === 'fr' ? ' : ' : ': '}${need}`, `${tx('qBodySize')}${L() === 'fr' ? ' : ' : ': '}${size}`, '', msg.replace(/\r?\n/g, '\r\n'), '', '--', `${tx('qBodyFrom')} ${S('nomSite')}`].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+CY.proMailto = mailto;
+function initQuote(){
+  const f = $('#q-form'); if (!f) return;
+  const need = $('#q-need'), size = $('#q-size'), msg = $('#q-msg'), err = $('#q-err'), cnt = $('#q-count'), ok = $('#q-ok');
+  if (pendingNeed && need.querySelector(`option[value="${pendingNeed}"]`)) need.value = pendingNeed;
+  pendingNeed = '';
+  const count = () => { cnt.textContent = tx('qCount')(msg.value.trim().length); };
+  msg.addEventListener('input', () => { count(); if (msg.getAttribute('aria-invalid')) check(false); });
+  need.addEventListener('change', () => { if (need.getAttribute('aria-invalid')) check(false); });
+  function check(focus){
+    const n = msg.value.trim().length, e = [];
+    need.toggleAttribute('aria-invalid', !need.value); if (!need.value) e.push([need, tx('qErrNeed')]);
+    const bad = n < MSG_MIN ? tx('qErrShort') : n > MSG_MAX ? tx('qErrLong') : '';
+    msg.toggleAttribute('aria-invalid', !!bad); if (bad) e.push([msg, bad]);
+    [need, msg].forEach(x => { if (x.hasAttribute('aria-invalid')) x.setAttribute('aria-invalid', 'true'); });
+    err.textContent = e.map(x => x[1]).join(' ');
+    if (e.length && focus) e[0][0].focus();
+    return !e.length;
+  }
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (!check(true)){ ok.hidden = true; return; }
+    const to = email(); if (!to) return;
+    const o = tx('offers').find(x => x.id === need.value), nd = o ? o.t : tx('qOther');
+    const url = mailto(to, nd, tx('qSizes')[+size.value] || tx('qSizes')[0], msg.value.trim().slice(0, MSG_MAX));
+    ok.innerHTML = `<p>${tx('qOk')} <a href="mailto:${esc(to)}">${esc(to)}</a>.</p><a class="btn alt" id="q-link" href="${esc(url)}">${svgi('email')} ${tx('qOpen')}</a>`;
+    ok.hidden = false;
+    location.href = url;
+  });
+  count();
+}
+if (baseContact) CY.route('contact', () => baseContact() + quoteForm(), initQuote);
+
+/* ---------- pages légales ---------- */
+function publisher(){
+  const s = SITE_(), m = email(), city = S('ville');
+  if (!s.nom) return `<p>${tx('pubNone')}</p>`;
+  return `<p><strong>${tx('pubName')}</strong> ${esc(s.nom)}</p>${city ? `<p>${tx('pubCity')} ${esc(city)}</p>` : ''}${m ? `<p>${tx('pubMail')} <a href="mailto:${esc(m)}">${esc(m)}</a></p>` : ''}`;
+}
+const PREFIX = 'cyber-';
+const siteKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith(PREFIX)) out.push(k); } } catch(e){} return out; };
+function keysTable(){
+  const K = tx('keys'), have = siteKeys(), extra = have.filter(k => !K[k]).sort(), cols = tx('kCols');
+  const row = (k, d) => `<tr><td><code>${esc(k)}</code></td><td>${esc(d)}</td><td><span class="pk-st ${have.includes(k) ? 'on' : ''}">${have.includes(k) ? tx('kYes') : tx('kNo')}</span></td></tr>`;
+  return `<div class="pk" id="pk"><div class="scroll-x"><table class="pk-t stack"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${Object.entries(K).map(([k, d]) => row(k, d)).join('')}${extra.map(k => row(k, tx('kOther'))).join('')}</tbody></table></div>
+   <p class="pk-n" id="pk-n" role="status">${have.length ? tx('kCount')(have.length) : tx('kNone')}</p>
+   <div class="btns pk-b" id="pk-b"><button type="button" class="alt" id="pk-clear"${have.length ? '' : ' disabled'}>${tx('kClear')}</button></div></div>`;
+}
+function legalPage(kind){
+  const priv = kind === 'privacy', secs = tx(priv ? 'pSec' : 'mSec'), m = email();
+  const fill = h => h === '@pub' ? publisher() : h === '@keys' ? keysTable() : h === '@upd' ? tx('upd')(UPDATED[L()]) : h === '@rights' ? tx('rights') + (m ? tx('rightsMail')(esc(m)) : tx('rightsNoMail')) + tx('rightsLocal') : h.replace('@keys', keysTable());
+  const top = head(tx('legalK'), tx(priv ? 'pT' : 'mT'), tx(priv ? 'pL' : 'mL'), priv ? 'confidentialite' : 'mentions-legales');
+  const toc = secs.map(([h], i) => `<li><a href="#${priv ? 'confidentialite' : 'mentions-legales'}" data-to="lg-${i}">${h}</a></li>`).join('');
+  return top + `<div class="wrap legal">
+   <p class="lg-upd mono fade-up d3">${tx('updated')} <time datetime="2026-12-15">${UPDATED[L()]}</time></p>
+   ${priv ? `<ul class="lg-sum" aria-label="${tx('pSumLbl')}">${tx('pSum').map(([h, p], k) => `<li>${icon(['confidentialite', 'pro-notrack', 'pro-local', 'jeux'][k])}<h2 class="lg-sum-h">${h}</h2><p>${p}</p></li>`).join('')}</ul>` : ''}
+   <div class="lg-g"><nav class="lg-toc" aria-label="${tx(priv ? 'pT' : 'mT')}"><ol>${toc}</ol></nav>
+   <div class="lg-body">${secs.map(([h, b], i) => `<section class="lg-s" aria-labelledby="lg-${i}"><h2 id="lg-${i}" tabindex="-1"><span class="lg-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${h}</h2>${fill(b)}</section>`).join('')}
+   <p class="note lg-note">${svgi('mentions-legales')}<span>${tx('note')}</span></p></div></div>
+   </div>`;
+}
+function initLegal(){
+  const m = $('#main');
+  /* sommaire : les ancres # sont réservées au routeur, on fait défiler jusqu’à la section sans changer l’adresse */
+  m.querySelectorAll('.lg-toc a[data-to]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const h = document.getElementById(a.dataset.to); if (!h) return;
+    h.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    h.focus({preventScroll: true});
+  }));
+  const btn = $('#pk-clear'); if (!btn) return;
+  let armed = false;
+  const box = $('#pk-b'), note = $('#pk-n');
+  btn.addEventListener('click', () => {
+    if (!armed){
+      armed = true;
+      box.innerHTML = `<p class="pk-ask" id="pk-ask">${tx('kAsk')}</p><button type="button" class="danger" id="pk-yes" aria-describedby="pk-ask">${tx('kConfirm')}</button><button type="button" class="alt" id="pk-no">${tx('kCancel')}</button>`;
+      $('#pk-yes').focus();
+      $('#pk-no').addEventListener('click', () => { CY.render(true); setTimeout(() => { const b = $('#pk-clear'); if (b) b.focus(); }, 0); });
+      $('#pk-yes').addEventListener('click', () => {
+        const keys = siteKeys();
+        keys.forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+        const n = keys.length;
+        CY.render(true);
+        setTimeout(() => { const p = $('#pk-n'); if (p){ p.textContent = tx('kDone')(n); p.focus(); } }, 0);
+      });
+    }
+  });
+  if (note) note.tabIndex = -1;
+}
+CY.route('services', services, initServices);
+CY.route('mentions-legales', () => legalPage('mentions'), initLegal);
+CY.route('confidentialite', () => legalPage('privacy'), initLegal);
+
+/* ---------- recherche : les trois pages, avec leur texte ---------- */
+CY.PAGES = () => {
+  const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
+  return [
+    ['services', P.services, tx('lead'), [tx('offersL'), ...tx('offers').map(o => [o.t, o.d, o.who, ...o.get, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
+    ['mentions-legales', P.mentions, tx('mL'), tx('mSec').map(([h, b]) => h + ' ' + strip(b)).join(' ')],
+    ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
+  ];
+};
+})();
