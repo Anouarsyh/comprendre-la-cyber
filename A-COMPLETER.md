@@ -16,6 +16,8 @@ Tout se remplit dans le bloc `SITE` en haut du fichier `data.js`. Tant qu’une 
 
 À vérifier aussi : la liste des « Domaines » et des « Formats » dans la page À propos (fichier app.js, fonction `about`), pour qu'elle corresponde exactement à ce que tu proposes.
 
+À relire aussi : la page « Services » (offres, formats, engagements, questions fréquentes) et les pages « Mentions légales » et « Confidentialité », toutes dans `pro.js`. Elles décrivent le fonctionnement réel du site au 15 décembre 2026 (hébergement GitHub Pages, aucun cookie, stockage local, classement Supabase) : vérifie-les et complète-les si besoin (par exemple si tu ajoutes un service tiers). L’éditeur affiché vient de `nom`, `ville` et `email`.
+
 Version anglaise : dans le même bloc `SITE`, les lignes qui finissent par `_en` (`titre_en`, `ville_en`, `experience_en`, `bio_en`, `tarif_en`, `nomSite_en`). Si une ligne `_en` reste vide, le site affiche le texte français à la place.
 
 ## Base de données (facultatif)
