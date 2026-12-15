@@ -215,6 +215,47 @@ Object.assign(UI.en, {
 UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
 UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
 
+/* ---------- v2 strings: navigation, breadcrumbs, related content, paths ---------- */
+Object.assign(UI.fr, {
+  skip:'Aller au contenu', navLbl:'Menu principal', footLbl:'Plan du site', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil', menu:'Menu', menuClose:'Fermer le menu',
+  stA:'articles sourcés', st0:'traceur',
+  megaA:'Comprendre la sécurité, de la technique à la culture.', megaT:'Des outils pour pratiquer, entièrement dans votre navigateur.', megaG:'S’entraîner aux bons réflexes, ou simplement souffler.',
+  seeAll:'Tout voir', related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
+  prevItem:'Précédent', nextItem:'Suivant', inRubric:{outils:'Les outils', jeux:'Les jeux'},
+  pathK:'Parcours', pathT:'Par où <em>commencer</em> ?', pathL:'Trois parcours selon votre situation. Chacun relie un article, un outil et un jeu.',
+  paths:[
+    ['Je découvre', 'Les bons réflexes du quotidien, sans prérequis.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
+    ['Je protège mon entreprise', 'Comprendre comment une attaque se déroule et où l’arrêter.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
+    ['Je pilote la sécurité', 'Gouvernance, risques et conformité, et leurs limites.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
+  ],
+  toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
+  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact'
+});
+Object.assign(UI.en, {
+  skip:'Skip to content', navLbl:'Main menu', footLbl:'Site map', crumbLbl:'Breadcrumb', crumbHome:'Home', menu:'Menu', menuClose:'Close the menu',
+  stA:'sourced articles', st0:'trackers',
+  megaA:'Understanding security, from technology to culture.', megaT:'Tools to practise with, entirely in your browser.', megaG:'Train the right reflexes, or simply take a break.',
+  seeAll:'See all', related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
+  prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
+  pathK:'Paths', pathT:'Where to <em>start</em>?', pathL:'Three paths depending on your situation. Each one links an article, a tool and a game.',
+  paths:[
+    ['I’m getting started', 'Everyday good habits, no prior knowledge needed.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
+    ['I protect my business', 'How an attack unfolds, and where to stop it.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
+    ['I steer security', 'Governance, risk and compliance, and their limits.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
+  ],
+  toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
+  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact'
+});
+/* Links between parts of the site: each article points to the tools and games that put it into practice. */
+const REL = {
+  'cycle-vulnerabilites':['outil-vulns','jeu-attaque','outil-risques'],
+  'grc-en-5-minutes':['outil-risques','outil-vulns','jeu-attaque'],
+  'reperer-phishing':['jeu-phishing','jeu-attaque','outil-mdp'],
+  'histoire-chiffrement':['outil-mdp','outil-labo','jeu-code'],
+  'risque-incertitude':['outil-risques','outil-vulns'],
+  'mots-de-passe-longs':['outil-mdp','outil-labo','jeu-code']
+};
+
 const fmt = n => n.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', {maximumFractionDigits:1});
 const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 200));
 const auteur = () => SITE.nom ? esc(SITE.nom) : t('author');
@@ -225,23 +266,61 @@ const COVERS = {};
 const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
 const EX = slug => (typeof EXTRAS !== 'undefined' && EXTRAS[LANG] && EXTRAS[LANG][slug]) || null;
 
-/* ---------- static chrome (header, footer) ---------- */
+/* ---------- static chrome (header, menus, footer) ---------- */
+/* Every page, tool, game and article as one list item, so menus, paths and related blocks share one source. */
+function item(id){
+  if (id.startsWith('article-')){
+    const a = D().ARTICLES.find(x => x.slug === id.slice(8)); if (!a) return null;
+    return {id, href:'#' + id, type:'article', t:a.titre, d:a.chapo, sub:a.cat, ic:a.slug, rub:'articles'};
+  }
+  const x = [...TOOLS(), ...GAMES(), ...FUN()].find(y => y.id === id); if (!x) return null;
+  const tool = id.startsWith('outil');
+  return {id, href:'#' + id, type: tool ? 'tool' : 'game', t:x.t, d:x.d, sub: t('typ')[tool ? 'tool' : 'game'], ic:id, rub: tool ? 'outils' : 'jeux'};
+}
+const RUBRICS = () => [
+  ['articles', t('nav')[0], t('megaA'), D().ARTICLES.map(a => 'article-' + a.slug)],
+  ['outils', t('nav')[1], t('megaT'), TOOLS().map(x => x.id)],
+  ['jeux', t('nav')[2], t('megaG'), [...GAMES(), ...FUN()].map(x => x.id)]
+];
 function chrome(){
   document.documentElement.lang = LANG;
-  const name = S('nomSite');
+  const name = S('nomSite'), R = RUBRICS(), nav = t('nav');
   document.title = name;
   $('#site-name').textContent = name;
   $('#foot-name').textContent = SITE.nom ? name + ' · ' + SITE.nom : name;
-  document.querySelectorAll('.top nav a').forEach((a, i) => a.textContent = t('nav')[i]);
-  document.querySelectorAll('.foot nav a').forEach((a, i) => a.textContent = t('nav')[i]);
+  $('#skip').textContent = t('skip');
+  const li = id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></a></li>` : ''; };
+  const nv = $('#mainnav');
+  nv.setAttribute('aria-label', t('navLbl'));
+  nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div><ul>${ids.map(li).join('')}</ul></div></div></div>`).join('') +
+    `<div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
+  nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a><ul>${ids.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul></div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
+  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2><ul>${ids.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul></div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li></ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
   $('#theme').setAttribute('aria-label', t('theme'));
+  $('#th-menu').setAttribute('aria-label', t('themeLbl'));
+  setMenu($('#menu-btn').getAttribute('aria-expanded') === 'true');
   if (typeof drawThemes === 'function') drawThemes();
   $('#lang').setAttribute('aria-label', t('langLbl'));
   document.querySelectorAll('#lang button').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
+/* mobile menu sheet */
+function setMenu(open){
+  const b = $('#menu-btn'), sh = $('#sheet');
+  b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? t('menuClose') : t('menu'));
+  sh.hidden = !open; document.body.classList.toggle('sheet-open', open);
+}
+$('#menu-btn').addEventListener('click', () => { const open = $('#menu-btn').getAttribute('aria-expanded') !== 'true'; setMenu(open); if (open){ const f = $('#sheet a'); if (f) f.focus(); } });
+$('#sheet').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false); $('#menu-btn').focus(); } });
+/* skip link and back-to-top: these targets are not routes, so they are handled here instead of by the hash router */
+$('#skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
+$('#to-top').addEventListener('click', e => { e.preventDefault(); scrollTo({top:0, behavior: calm() ? 'auto' : 'smooth'}); $('#main').focus({preventScroll:true}); });
+addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), {passive:true});
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#year').textContent = new Date().getFullYear();
 $('#lang').addEventListener('click', e => {
   const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LANG) return;
@@ -288,23 +367,31 @@ const card = a => `<a class="card art-card" href="#article-${a.slug}"><span clas
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire']);
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
+const plain = h => String(h).replace(/<[^>]+>/g, '');
+function crumbs(here){
+  const h = location.hash.slice(1) || 'accueil', parts = [['#accueil', t('crumbHome')]];
+  const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
+  if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
+  if (h === 'accueil') return '';
+  return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol></nav>`;
+}
 const head = (k, tt, l, ic) => {
   const txt = `${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}`;
-  return PICS.has(ic) ? `<div class="wrap page-h has-pic"><div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${txt}</div>`;
+  return PICS.has(ic) ? `<div class="wrap page-h has-pic">${crumbs(tt)}<div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${crumbs(tt)}${txt}</div>`;
 };
 
-function ring(active){
+function ring(active, still){
   const C = D().CYCLE, n = C.length, cx = 200, cy = 200, r1 = 112, r2 = 184, gap = 2;
   const pt = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
   let segs = '', lbls = '';
   C.forEach((s, i) => {
     const a0 = -90 + i * 360 / n + gap, a1 = -90 + (i + 1) * 360 / n - gap;
     const [x0,y0] = pt(r2,a0), [x1,y1] = pt(r2,a1), [x2,y2] = pt(r1,a1), [x3,y3] = pt(r1,a0);
-    segs += `<path class="seg${i === active ? ' on' : ''}" data-i="${i}" d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z"><title>${esc(s.nom)}</title></path>`;
+    segs += `<path class="seg${i === active ? ' on' : ''}" data-i="${i}"${still ? '' : ` tabindex="0" role="button" aria-pressed="${i === active}" aria-label="${i + 1}. ${esc(s.nom)}"`} d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z"><title>${esc(s.nom)}</title></path>`;
     const [lx,ly] = pt((r1 + r2) / 2, (a0 + a1) / 2);
     lbls += `<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
   });
-  return `<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" style="fill:var(--a2)"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
+  return `<svg class="ring" viewBox="0 0 400 400" role="${still ? 'img' : 'group'}" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" style="fill:var(--a2)"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
 }
 
 /* ---------- pages ---------- */
@@ -316,10 +403,11 @@ function home(){
   <h1 class="fade-up d1">${t('heroA')}<br><em class="grad">${t('heroB')}</em></h1>
   <p class="lead fade-up d2">${t('heroLead')}</p>
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
-  <div class="stats fade-up d4"><div><b>${A.length}</b><span>${t('stA')}</span></div><div><b>${T.length}</b><span>${t('stT')}</span></div><div><b>${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
-  </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2)}</a></div></section>
-  <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
-  <section class="band panel rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
+  <div class="stats fade-up d4"><div><b data-n="${A.length}">${A.length}</b><span>${t('stA')}</span></div><div><b data-n="${T.length}">${T.length}</b><span>${t('stT')}</span></div><div><b data-n="${G.length + F.length}">${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
+  </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2, true)}</a></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path"><span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${t('typ')[x.type]}</span><span>${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
   <div class="bento">
    <a class="card big" href="#outil-vulns">${icon('outil-vulns')}<h3>${esc(T[1].t)}</h3><p>${esc(T[1].d)}</p>
     <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>${t('term')[11]}</span></div><div class="term-b" id="term"></div></div><span class="go">${t('openSim')}</span></a>
@@ -329,8 +417,8 @@ function home(){
    <a class="card w3 fun" href="#jeux">${icon('jeux')}<h3>${t('pause')}</h3><p>${t('pauseP')}</p><div class="fun-row" aria-hidden="true">${F.map(f => svgi(f.id)).join('')}</div><span class="go">${t('pauseGo')}</span></a>
    ${G.map(g => toolCard(g, 'w3')).join('')}
   </div></div></section>
-  <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><div class="cards">${A.slice(3).map(card).join('')}</div></div></section>
-  <section class="band rv"><div class="wrap"><div class="cta"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#a-propos">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
+  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><div class="cards">${A.slice(3).map(card).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#a-propos">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
 }
 
 /* ---------- home terminal (fictional demo scan) ---------- */
@@ -369,18 +457,20 @@ function articles(){
   const A = D().ARTICLES;
   const cats = ['all', ...new Set(A.map(a => a.cat))];
   const list = A.filter(a => catF === 'all' || a.cat === catF);
+  const f = catF === 'all' ? list[0] : null, rest = f ? list.slice(1) : list;
+  const feat = f ? `<a class="card art-card feat" href="#article-${f.slug}"><span class="cover"><img src="${esc(cover(f.slug))}" alt="" decoding="async"></span><span class="feat-b"><span class="kicker">${t('featured')} · ${esc(f.cat)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.chapo)}</p><span class="go">${t('read')} · ${minutes(f.corps)} ${t('min')}</span></span></a>` : '';
   return head(t('artK'), t('artT'), t('artL'), 'articles') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="chips" id="cats">${cats.map(c => `<button class="${c === catF ? 'on' : ''}" data-c="${esc(c)}">${c === 'all' ? t('all') : esc(c)}</button>`).join('')}</div><div class="cards">${list.map(card).join('')}</div></div>`;
+  `<div class="wrap hub"><div class="list-h"><div class="chips" id="cats" role="group" aria-label="${t('artT')}">${cats.map(c => `<button type="button" class="${c === catF ? 'on' : ''}" aria-pressed="${c === catF}" data-c="${esc(c)}">${c === 'all' ? t('all') : esc(c)}</button>`).join('')}</div><p class="note">${t('artCount')(list.length)}</p></div>${feat}<div class="cards">${rest.map(card).join('')}</div></div>`;
 }
 function initArticles(){
-  $('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; catF = b.dataset.c; render(); });
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; catF = b.dataset.c; render(true); const nb = $(`#cats [data-c="${CSS.escape(catF)}"]`); if (nb) nb.focus(); });
 }
 
 function article(slug){
   const A = D().ARTICLES, i = A.findIndex(a => a.slug === slug);
   if (i < 0) return notFound();
-  const a = A[i], nx = A[(i + 1) % A.length], x = EX(slug);
-  return `<article class="art"><p class="crumb fade-up"><a href="#articles">${t('artT')}</a> / ${esc(a.cat)}</p>
+  const a = A[i], x = EX(slug);
+  return `<article class="art">${crumbs(a.titre)}
   <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
   <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span><span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
   <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" decoding="async"></figure>
@@ -388,15 +478,16 @@ function article(slug){
   ${a.corps}
   ${a.outil ? `<div class="box"><span class="kicker">${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
   ${x && x.src ? `<div class="box sources"><span class="kicker">${svgi('norme')}${t('sources')}</span><ul>${x.src.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
-  <p class="crumb" style="padding-top:8px">${t('next')}</p><a class="card next-card" href="#article-${nx.slug}"><span class="cover sm"><img src="${esc(cover(nx.slug))}" alt="" loading="lazy"></span><span><span class="kicker">${esc(nx.cat)}</span><h3>${esc(nx.titre)}</h3><span class="go">${t('read')}</span></span></a></article>`;
+  </article>`;
 }
 
+const hubGroup = (k, n, d, cards) => `<section class="hub-g" aria-labelledby="hg${k}"><div class="hub-h"><span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
 function outils(){
-  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap" style="padding-bottom:48px"><div class="cards">${TOOLS().map(x => toolCard(x)).join('')}</div></div>`;
+  const T = TOOLS();
+  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''))).join('')}</div>`;
 }
 function jeux(){
-  const sec = (k, ttl, l, list, b) => `<div class="sec-h" style="margin-top:8px"><div><span class="kicker">${b}</span><h2>${ttl}</h2><p class="lead">${l}</p></div></div><div class="cards">${list.map(x => toolCard(x, k)).join('')}</div>`;
-  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap" style="padding-bottom:48px">${sec('edu', t('gEdu'), t('gEduL'), GAMES(), t('eduBadge'))}<div style="height:28px"></div>${sec('fun', t('gFun'), t('gFunL'), FUN(), t('funBadge'))}</div>`;
+  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''))}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''))}</div>`;
 }
 
 /* ---------- tool: risk register ---------- */
@@ -583,6 +674,15 @@ function drawBacklog(){
 }
 function initVulns(){
   $('#ring-box').addEventListener('click', e => { const p = e.target.closest('[data-i]'); if (p){ stage = +p.dataset.i; drawStage(); } });
+  $('#ring-box').addEventListener('keydown', e => {
+    const p = e.target.closest('[data-i]'); if (!p) return;
+    const n = D().CYCLE.length, k = e.key;
+    if (k === 'Enter' || k === ' ') stage = +p.dataset.i;
+    else if (k === 'ArrowRight' || k === 'ArrowDown') stage = (+p.dataset.i + 1) % n;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') stage = (+p.dataset.i + n - 1) % n;
+    else return;
+    e.preventDefault(); drawStage(); $(`#ring-box [data-i="${stage}"]`).focus();
+  });
   $('#stage').addEventListener('click', e => {
     const n = D().CYCLE.length;
     if (e.target.id === 'st-next') stage = (stage + 1) % n;
@@ -752,6 +852,21 @@ function contact(){
 }
 const notFound = () => head(t('nfK'), t('nfT'), '') + `<div class="wrap" style="padding-bottom:48px"><a class="btn" href="#accueil">${t('home')}</a></div>`;
 
+/* ---------- links between parts: related content and previous / next ---------- */
+function related(h){
+  const x = item(h); if (!x) return '';
+  const R = RUBRICS(), list = R.find(r => r[0] === x.rub)[3], i = list.indexOf(h);
+  let rel;
+  if (x.type === 'article') rel = REL[h.slice(8)] || [];
+  else rel = [...Object.keys(REL).filter(s => REL[s].includes(h)).map(s => 'article-' + s), ...Object.values(REL).flat().filter(id => id !== h && Object.keys(REL).some(s => REL[s].includes(h) && REL[s].includes(id)))];
+  rel = [...new Set(rel)].filter(id => id !== h).slice(0, 3).map(item).filter(Boolean);
+  if (rel.length < 3) rel.push(...list.filter(id => id !== h && !rel.some(r => r.id === id)).slice(0, 3 - rel.length).map(item));
+  const pv = item(list[(i + list.length - 1) % list.length]), nx = item(list[(i + 1) % list.length]);
+  return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${x.rub}">${x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
+  <div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${t('typ')[r.type]}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${r.type === 'article' ? t('read') : t('open')}</span></a>`).join('')}</div>
+  <nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextItem')} →</small><b>${esc(nx.t)}</b></a></nav></section>`;
+}
+
 /* ---------- router ---------- */
 const ROUTES = {
   'accueil': [home], 'articles': [articles, initArticles], 'outils': [outils], 'jeux': [jeux],
@@ -759,22 +874,47 @@ const ROUTES = {
   'jeu-phishing': [viewPhish, initPhish], 'jeu-attaque': [viewChain, initChain],
   'a-propos': [about], 'contact': [contact]
 };
-let last = '';
+let last = '', first = true;
 function render(keepScroll){
+  const go = () => draw(keepScroll);
+  if (!first && keepScroll !== true && document.startViewTransition && !calm()) document.startViewTransition(go);
+  else go();
+}
+function draw(keepScroll){
   const h = location.hash.slice(1) || 'accueil';
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : ROUTES[h] || [notFound];
-  main.innerHTML = r[0]();
+  main.innerHTML = r[0]() + (/^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-')) ? related(h) : '');
   if (r[1]) r[1]();
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){} });
   const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
-  document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + sec));
-  if (h !== last && keepScroll !== true) window.scrollTo(0, 0);
-  last = h;
-  reveal(); runTerm(); readProgress();
+  document.querySelectorAll('.mainnav .nav-item > a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  setMenu(false);
+  const h1 = main.querySelector('h1'), name = S('nomSite');
+  document.title = h === 'accueil' || !h1 ? name : plain(h1.innerHTML).replace(/\s+/g, ' ').trim() + ' · ' + name;
+  if (h !== last && keepScroll !== true){
+    window.scrollTo(0, 0);
+    if (!first && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
+  }
+  last = h; first = false;
+  stagger(); reveal(); runTerm(); readProgress(); countUp();
+}
+/* Section headers and card grids appear in sequence as they scroll into view. */
+function stagger(){
+  main.querySelectorAll('.sec-h, .hub-g, .related .cards, .pager').forEach(el => el.classList.add('rv'));
+  main.querySelectorAll('.cards, .bento, .paths').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
+}
+function countUp(){
+  if (calm()) return;
+  main.querySelectorAll('.stats b[data-n]').forEach(b => {
+    const n = +b.dataset.n; if (!n) return;
+    const t0 = performance.now(), d = 1100;
+    const step = now => { const p = Math.min(1, (now - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1 && document.body.contains(b)) requestAnimationFrame(step); };
+    b.textContent = '0'; requestAnimationFrame(step);
+  });
 }
 /* ---------- polish: reveal, spotlight, reading bar, theme ---------- */
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
 function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 document.addEventListener('pointermove', e => {
   const c = e.target.closest && e.target.closest('.card'); if (!c) return;
@@ -800,10 +940,20 @@ function drawThemes(){
   const cur = document.documentElement.dataset.theme || 'dark', box = $('#th-menu'); if (!box) return;
   box.innerHTML = t('themes').map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-th="${k}" class="${k === cur ? 'on' : ''}"><i class="sw sw-${k}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
 }
-$('#theme').addEventListener('click', e => { e.stopPropagation(); const o = $('#th-menu').classList.toggle('open'); $('#theme').setAttribute('aria-expanded', o); });
-$('#th-menu').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; setTheme(b.dataset.th); $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); });
+function thClose(back){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); if (back) $('#theme').focus(); }
+$('#theme').addEventListener('click', e => { e.stopPropagation(); const o = $('#th-menu').classList.toggle('open'); $('#theme').setAttribute('aria-expanded', o); if (o) ($('#th-menu [aria-checked=true]') || $('#th-menu button')).focus(); });
+$('#th-menu').addEventListener('keydown', e => {
+  const B = [...$('#th-menu').querySelectorAll('button')], i = B.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); B[(i + 1) % B.length].focus(); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); B[(i + B.length - 1) % B.length].focus(); }
+  else if (e.key === 'Home'){ e.preventDefault(); B[0].focus(); }
+  else if (e.key === 'End'){ e.preventDefault(); B[B.length - 1].focus(); }
+  else if (e.key === 'Escape'){ e.stopPropagation(); thClose(true); }
+  else if (e.key === 'Tab') thClose(false);
+});
+$('#th-menu').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; setTheme(b.dataset.th); thClose(true); });
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.th-wrap')){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#th-menu').classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#th-menu').classList.contains('open')) thClose(true); });
 new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-l])').forEach(c => { const tb = c.closest('table'); c.dataset.l = tb.rows[0].cells[c.cellIndex]?.textContent || ''; })).observe(main, {childList:true, subtree:true});
 window.addEventListener('hashchange', render);
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */

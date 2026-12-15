@@ -4,8 +4,9 @@ Site statique (HTML, CSS, JavaScript), sans étape de compilation, publié avec 
 
 Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour et Terminal. Le site est en français et en anglais : le bouton FR / EN en haut change la langue. Les deux choix sont retenus.
 
-- `index.html` : la structure commune (menu, pied de page)
-- `style.css` : l'apparence et les trois thèmes
+- `index.html` : la structure commune (menu, pied de page, lien d'évitement pour le clavier)
+- `style.css` : l'apparence et les trois thèmes (jetons de couleurs, d'espacements et de mouvement en tête de fichier, puis un composant par section)
+- `fonts/` : les polices (Inter, Instrument Serif, JetBrains Mono), hébergées sur le site pour qu'aucune requête ne parte vers un service tiers ; leurs licences libres sont dans `fonts/LICENCES.txt`
 - `data.js` : tes informations (bloc SITE) et tous les contenus en français (articles, cycle, jeux pédagogiques)
 - `data-en.js` : les mêmes contenus en anglais
 - `extras.js` : pour chaque article, « L'essentiel en 3 points » et les sources (français et anglais)
@@ -29,6 +30,8 @@ Astuce : le fichier `.nojekyll` est caché sur certains ordinateurs. S'il ne par
 ## Ajouter un article
 
 Dans `data.js`, copie un bloc de la liste `ARTICLES`, change `slug` (sans espaces ni accents), `cat`, `titre`, `chapo` et `corps`. Fais pareil dans `data-en.js` (liste `EN.ARTICLES`) avec le texte anglais et le même `slug`.
+
+Le nouvel article apparaît tout seul dans le menu, le pied de page et la rubrique. Pour le relier à des outils et des jeux (bloc « Pour aller plus loin »), ajoute une ligne dans `REL` dans `app.js`. Les trois parcours de l'accueil se règlent dans `paths`, dans le même fichier.
 
 
 ## Base de données gratuite (facultative)
