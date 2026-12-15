@@ -222,7 +222,7 @@ Object.assign(UI.fr, {
   themes:[['dark','Nuit','Sombre, violet et cyan'],['light','Jour','Clair et lumineux'],['terminal','Terminal','Vert phosphore, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Divertissement', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
-  funBadge:'Détente', eduBadge:'Pédagogique', pause:'Pause détente', pauseP:'Morpion, serpent, casse-code et mémoire, pour souffler entre deux lectures.', pauseGo:'Voir les jeux',
+  funBadge:'Détente', eduBadge:'Pédagogique', pause:'Pause détente', pauseP:'Morpion, serpent, casse-code, mémoire, câblage, roue de César et bits, pour souffler entre deux lectures.', pauseGo:'Voir les jeux',
   essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article',
   injT:'Bac à sable : injecter une vulnérabilité', injL:'Créez une faille fictive et regardez-la traverser les six étapes du cycle, de sa découverte à sa clôture. Tout reste dans votre navigateur.',
   injPreset:'Exemple de départ', injPresets:[['', 'Faille vierge'], ['sql','Injection SQL sur un portail client'], ['log','Composant de journalisation vulnérable'], ['tls','Ancienne version de TLS sur une imprimante']],
@@ -258,7 +258,7 @@ Object.assign(UI.en, {
   themes:[['dark','Night','Dark, violet and cyan'],['light','Day','Light and bright'],['terminal','Terminal','Phosphor green, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
-  funBadge:'Fun', eduBadge:'Educational', pause:'Take a break', pauseP:'Tic-tac-toe, snake, code breaker and memory, for a breather between two reads.', pauseGo:'See the games',
+  funBadge:'Fun', eduBadge:'Educational', pause:'Take a break', pauseP:'Tic-tac-toe, snake, code breaker, memory, cabling, Caesar wheel and bits, for a breather between two reads.', pauseGo:'See the games',
   essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration',
   injT:'Sandbox: inject a vulnerability', injL:'Create a fictional flaw and watch it go through the six steps of the lifecycle, from discovery to closure. Everything stays in your browser.',
   injPreset:'Starting example', injPresets:[['', 'Blank flaw'], ['sql','SQL injection on a customer portal'], ['log','Vulnerable logging component'], ['tls','Old TLS version on a printer']],
@@ -569,6 +569,17 @@ UI.en.games.push(['jeu-ia','AI assistant: safe or trapped?','An AI assistant rea
 REL['reperer-phishing'].push('jeu-ia');
 ICONS['jeu-ia'] = '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/><path d="m12 8.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>';
 PICS.add('jeu-ia');
+/* Jeux de détente « Câblage réseau », « Roue de César » et « Bits à bits » (code et textes dans game-cablage.js, game-cesar.js, game-bits.js) : listes, icônes et images */
+UI.fr.fun.push(['jeu-cablage','Câblage réseau','Tournez les câbles pour relier chaque appareil au routeur. Une grille toujours soluble, de 4 × 4 à 6 × 6.'],
+ ['jeu-cesar','Roue de César','Tournez la roue de chiffrement jusqu’à ce que le conseil de sécurité devienne lisible. Moins de tours, plus de points.'],
+ ['jeu-bits','Bits à bits','Basculez huit interrupteurs pour écrire un nombre en binaire. En mode Zen, sans chrono, ou en 60 secondes chrono.']);
+UI.en.fun.push(['jeu-cablage','Patch the network','Turn the cables to connect every device to the router. A grid that can always be solved, from 4 × 4 to 6 × 6.'],
+ ['jeu-cesar','Caesar wheel','Turn the cipher wheel until the security tip reads clearly. Fewer turns, more points.'],
+ ['jeu-bits','Bit by bit','Flip eight switches to write a number in binary. Relax in Zen mode or race a 60-second clock.']);
+ICONS['jeu-cablage'] = '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>';
+ICONS['jeu-cesar'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m10.5 1.5 1.5 1.5 1.5-1.5"/>';
+ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><circle cx="18.25" cy="7.75" r="1.5"/><rect x="2.5" y="13" width="19" height="6.5" rx="3.25"/><circle cx="5.75" cy="16.25" r="1.5"/>';
+['jeu-cablage', 'jeu-cesar', 'jeu-bits'].forEach(id => PICS.add(id));
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');

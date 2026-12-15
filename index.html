@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://loccxaatirqjedreyatp.supabase.co; worker-src 'self'; font-src 'self'; connect-src 'self' https://loccxaatirqjedreyatp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Comprendre la cyber</title>
-<meta name="claude:search" content="Site personnel en français de vulgarisation en cybersécurité : un blog d'articles et une boîte à outils interactive. On y lit des articles (vulnérabilités, GRC, phishing, injection de prompt dans les assistants IA, passkeys et MFA résistante au phishing, sauvegardes contre les rançongiciels, histoire du chiffrement, philosophie du risque, mots de passe), on remplit un registre et une matrice des risques, on injecte une faille fictive dans le cycle de gestion des vulnérabilités, on compare un mot de passe aux normes (NIST, OWASP, PCI DSS) et on le soumet à un labo de cassage local. Jeux pédagogiques (phishing, chaîne d'attaque, erreurs de configuration) et de détente (morpion, serpent, casse-code, mémoire). Disponible en français et en anglais, trois thèmes visuels (Nuit, Jour, Terminal).">
+<meta name="claude:search" content="Site personnel en français de vulgarisation en cybersécurité : un blog d'articles et une boîte à outils interactive. On y lit des articles (vulnérabilités, GRC, phishing, injection de prompt dans les assistants IA, passkeys et MFA résistante au phishing, sauvegardes contre les rançongiciels, histoire du chiffrement, philosophie du risque, mots de passe), on remplit un registre et une matrice des risques, on injecte une faille fictive dans le cycle de gestion des vulnérabilités, on compare un mot de passe aux normes (NIST, OWASP, PCI DSS) et on le soumet à un labo de cassage local. Jeux pédagogiques (phishing, chaîne d'attaque, erreurs de configuration) et de détente (morpion, serpent, casse-code, mémoire, câblage réseau, roue de César, bits à bits). Disponible en français et en anglais, trois thèmes visuels (Nuit, Jour, Terminal).">
 <meta name="description" content="Articles, outils interactifs et jeux pour comprendre la cybersécurité : gestion des risques et des vulnérabilités, phishing, mots de passe. En français et en anglais.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comprendre la cyber">
@@ -27,13 +27,16 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612152339">
-<link rel="stylesheet" href="diagnostic.css?v=202612152339">
-<link rel="stylesheet" href="game-ia.css?v=202612152339">
-<link rel="stylesheet" href="pro.css?v=202612152339">
-<link rel="stylesheet" href="retours.css?v=202612152339">
+<link rel="stylesheet" href="style.css?v=202612152352">
+<link rel="stylesheet" href="diagnostic.css?v=202612152352">
+<link rel="stylesheet" href="game-ia.css?v=202612152352">
+<link rel="stylesheet" href="game-cablage.css?v=202612152352">
+<link rel="stylesheet" href="game-cesar.css?v=202612152352">
+<link rel="stylesheet" href="game-bits.css?v=202612152352">
+<link rel="stylesheet" href="pro.css?v=202612152352">
+<link rel="stylesheet" href="retours.css?v=202612152352">
 <noscript><style>#boot{display:none}</style></noscript>
-<script src="theme.js?v=202612152339"></script>
+<script src="theme.js?v=202612152352"></script>
 </head>
 <body>
 <a class="skip" id="skip" href="#main">Aller au contenu</a>
@@ -77,21 +80,24 @@
   </div>
   <div class="wrap foot-base"><span class="mono">© <span id="year"></span> · <span id="foot-base">Fait à la main, sans traceur ni cookie</span></span><nav class="foot-legal mono" id="foot-legal" aria-label="Informations légales"><a href="#mentions-legales">Mentions légales</a><a href="#confidentialite">Confidentialité</a></nav><a href="#accueil" class="mono" id="to-top">Haut de page ↑</a></div>
 </footer>
-<script src="data.js?v=202612152339"></script>
-<script src="data-en.js?v=202612152339"></script>
-<script src="extras.js?v=202612152339"></script>
-<script src="config.js?v=202612152339"></script>
-<script src="app.js?v=202612152339"></script>
-<script src="games.js?v=202612152339"></script>
-<script src="game-config.js?v=202612152339"></script>
-<script src="game-ia.js?v=202612152339"></script>
-<script src="lab.js?v=202612152339"></script>
-<script src="db.js?v=202612152339"></script>
-<script src="sectest.js?v=202612152339"></script>
-<script src="diagnostic.js?v=202612152339"></script>
-<script src="pro.js?v=202612152339"></script>
-<script src="search.js?v=202612152339"></script>
-<script src="article.js?v=202612152339"></script>
-<script src="hero.js?v=202612152339"></script>
+<script src="data.js?v=202612152352"></script>
+<script src="data-en.js?v=202612152352"></script>
+<script src="extras.js?v=202612152352"></script>
+<script src="config.js?v=202612152352"></script>
+<script src="app.js?v=202612152352"></script>
+<script src="games.js?v=202612152352"></script>
+<script src="game-config.js?v=202612152352"></script>
+<script src="game-ia.js?v=202612152352"></script>
+<script src="game-cablage.js?v=202612152352"></script>
+<script src="game-cesar.js?v=202612152352"></script>
+<script src="game-bits.js?v=202612152352"></script>
+<script src="lab.js?v=202612152352"></script>
+<script src="db.js?v=202612152352"></script>
+<script src="sectest.js?v=202612152352"></script>
+<script src="diagnostic.js?v=202612152352"></script>
+<script src="pro.js?v=202612152352"></script>
+<script src="search.js?v=202612152352"></script>
+<script src="article.js?v=202612152352"></script>
+<script src="hero.js?v=202612152352"></script>
 </body>
 </html>

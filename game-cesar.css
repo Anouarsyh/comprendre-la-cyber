@@ -1,0 +1,80 @@
+/* =========================================================
+   Jeu de détente « Roue de César » (game-cesar.js)
+   Uniquement des jetons de thème : Nuit, Jour et Terminal suivent.
+   ========================================================= */
+.cz-game{max-width:760px}
+
+/* tableau de score : quatre cases qui tiennent sur 360 px */
+.cz-top{margin-bottom:16px;flex-wrap:nowrap}
+.cz-top > div{min-width:0;padding:10px 6px}
+.cz-top b{font-size:clamp(19px,5vw,26px)}
+
+/* messages chiffré et lu */
+.cz-board{display:grid;gap:4px;transition:border-color var(--dur2) var(--ease),box-shadow var(--dur2) var(--ease)}
+.cz-board.ok{border-color:color-mix(in srgb,var(--green) 60%,var(--line2));box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--green) 35%,transparent) inset}
+.cz-lbl{margin:0;font:600 11.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cz-ct{margin:0 0 12px;font:500 15px/1.6 var(--mono);color:var(--faint);overflow-wrap:anywhere;letter-spacing:.04em}
+.cz-pt{margin:0;min-height:2.9em;font:650 clamp(18px,3.4vw,24px)/1.45 var(--mono);letter-spacing:.05em;color:var(--ink);overflow-wrap:anywhere}
+.cz-board.ok .cz-pt{color:var(--green)}
+
+/* la roue */
+.cz-ctl{display:grid;justify-items:center;gap:10px;margin:22px 0 6px}
+.cz-wheel{width:min(300px,100%);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.cz-wheel.grab{cursor:grabbing}
+.cz-wheel:focus-visible{outline:2px solid var(--a2);outline-offset:6px}
+.cz-svg{display:block;width:100%;height:100%;overflow:visible}
+.cz-o{fill:var(--card);stroke:var(--line2);stroke-width:1.2}
+.cz-band{fill:none;stroke:var(--panel);stroke-width:32}
+.cz-i{fill:color-mix(in srgb,var(--a1) 10%,var(--bg2));stroke:color-mix(in srgb,var(--a1) 45%,var(--line2));stroke-width:1.2}
+.cz-tick{fill:none;stroke:var(--line);stroke-width:1}
+.cz-win{fill:color-mix(in srgb,var(--a2) 14%,transparent);stroke:color-mix(in srgb,var(--a2) 55%,transparent);stroke-width:1}
+.cz-ptr{fill:var(--a2)}
+.cz-lo,.cz-li{font:600 15px var(--mono)}
+.cz-lo{fill:var(--mute)}
+.cz-li{fill:var(--ink)}
+.cz-lo.hl,.cz-li.hl{fill:var(--amber);font-weight:800}
+.cz-inner{transform-box:view-box;transform-origin:0 0;transition:transform var(--dur2) var(--ease-out)}
+.cz-hub{fill:var(--bg2);stroke:var(--line2);stroke-width:1}
+.cz-k{font:700 40px var(--mono);fill:var(--ink)}
+.cz-kl{font:600 9.5px var(--mono);letter-spacing:.12em;fill:var(--mute)}
+
+/* boutons ◀ ▶ : grandes cibles tactiles */
+.cz-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.cz-row .cz-turn{flex:none;width:56px;height:56px;min-height:56px;padding:0;font-size:20px;justify-content:center}
+.cz-shift{margin:0;min-width:9.5em;text-align:center;font:600 15px var(--mono);color:var(--ink)}
+.cz-legend{margin:0;text-align:center}
+
+/* actions */
+.cz-game button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.cz-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cz-act > *{min-height:48px}
+.cz-res{margin:12px 0 0}
+.cz-res button{min-height:48px}
+#cz-msg[data-k=miss]{color:var(--c4t)}
+#cz-msg[data-k=hint]{color:var(--c2t)}
+
+/* fin de manche */
+.cz-end h2{margin:0 0 6px}
+.cz-end h2:focus{outline:none}
+.cz-big{font-size:clamp(19px,2.6vw,23px);font-weight:600;margin:0 0 4px}
+.cz-new{color:var(--green)}
+.cz-list{list-style:none;margin:14px 0;padding:0;display:grid;gap:6px}
+.cz-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:500 13.5px/1.5 var(--mono)}
+.cz-list li span{overflow-wrap:anywhere}
+.cz-list li b{flex:none;color:var(--green)}
+.cz-edu{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--a1);background:var(--panel);border-radius:4px 12px 12px 4px}
+
+/* thèmes : Jour garde un contraste net, Terminal des angles vifs */
+:root[data-theme=light] .cz-i{fill:color-mix(in srgb,var(--a1) 7%,#fff)}
+:root[data-theme=light] .cz-hub{fill:#fff}
+:root[data-theme=terminal] :is(.cz-list li,.cz-edu){border-radius:6px}
+:root[data-theme=terminal] .cz-lo.hl,:root[data-theme=terminal] .cz-li.hl{fill:var(--a3)}
+
+@media (max-width:420px){
+  .cz-row{gap:10px}
+  .cz-shift{min-width:0;flex:1;font-size:14px}
+  .cz-act > *{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cz-inner,.cz-board{transition:none}
+}
