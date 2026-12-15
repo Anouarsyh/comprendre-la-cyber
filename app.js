@@ -19,10 +19,10 @@ const UI = {
   nav:['Articles','Outils','Jeux','À propos','Contact'], footNote:'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', footBase:'Fait à la main, sans traceur ni cookie', top:'Haut de page ↑', theme:'Changer de thème', langLbl:'Langue', loading:'Chargement…',
   sep:' : ', author:'l’auteur', by:'Par', read:'Lire', min:'min', minRead:'min de lecture', open:'Ouvrir', all:'Tous',
   badge:'Nouveau', badgeT:'Simulation : arrêtez la chaîne d’attaque',
-  heroA:'La cybersécurité,', heroB:'enfin claire.', heroLead:'Articles, outils interactifs et petits jeux pour comprendre la sécurité informatique, la gestion des risques et des vulnérabilités, sans jargon inutile.',
-  readArt:'Lire les articles', tryTools:'Essayer les outils', stA:'articles de fond', stT:'outils interactifs', stG:'jeux et simulations', st0:'donnée envoyée', ringOpen:'Ouvrir le cycle de gestion des vulnérabilités',
-  blog:'Le blog', latest:'Derniers <em>articles</em>', allArt:'Tous les articles', lab:'Laboratoire', toolsSim:'Outils et <em>simulations</em>', labLead:'Tout tourne dans votre navigateur. Rien n’est envoyé, rien n’est enregistré ailleurs que chez vous.', openSim:'Ouvrir la simulation',
-  culture:'Culture', beyond:'Au-delà de la <em>technique</em>', beyondLead:'Histoire, philosophie et science éclairent aussi la sécurité.',
+  heroA:'La cybersécurité,', heroB:'en toute clarté.', heroLead:'Des articles qui vont droit au but, des outils à essayer dans votre navigateur et des jeux pour aiguiser vos réflexes. Comprenez comment naissent les attaques, et comment les arrêter.',
+  readArt:'Explorer les articles', tryTools:'Essayer les outils', stA:'articles de fond', stT:'outils interactifs', stG:'jeux et simulations', st0:'donnée envoyée', ringOpen:'Ouvrir le cycle de gestion des vulnérabilités',
+  blog:'Le blog', latest:'Les articles <em>à la une</em>', allArt:'Tous les articles', lab:'Laboratoire', toolsSim:'Des outils pour <em>pratiquer</em>', labLead:'Manipulez, testez, cassez : tout tourne dans votre navigateur. Rien n’est envoyé, rien n’est enregistré ailleurs que chez vous.', openSim:'Ouvrir la simulation',
+  culture:'Culture', beyond:'Au-delà de la <em>technique</em>', beyondLead:'La sécurité a aussi son histoire, sa philosophie et ses mathématiques. Quelques détours pour la voir autrement.',
   coach:'Accompagnement', stuck:'Un sujet vous <em>bloque</em> ?', stuckP:'Politique de sécurité, analyse de risques, priorisation de vulnérabilités, usage de l’IA : je vous aide à comprendre, à débloquer la situation et à avancer avec un plan clair.', howHelp:'Comment je peux aider', contactMe:'Me contacter',
   artK:'Blog', artT:'Articles', artL:'Cybersécurité, GRC, et quelques détours par l’histoire, la philosophie et la science.',
   tryIt:'À essayer', practice:'Passez à la pratique', next:'Article suivant',
@@ -122,10 +122,10 @@ const UI = {
   nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Switch theme', langLbl:'Language', loading:'Loading…',
   sep:': ', author:'the author', by:'By', read:'Read', min:'min', minRead:'min read', open:'Open', all:'All',
   badge:'New', badgeT:'Simulation: stop the attack chain',
-  heroA:'Cybersecurity,', heroB:'made clear.', heroLead:'Articles, interactive tools and small games to understand information security, risk management and vulnerability management, without needless jargon.',
-  readArt:'Read the articles', tryTools:'Try the tools', stA:'in-depth articles', stT:'interactive tools', stG:'games and simulations', st0:'data sent', ringOpen:'Open the vulnerability management lifecycle',
-  blog:'The blog', latest:'Latest <em>articles</em>', allArt:'All articles', lab:'Lab', toolsSim:'Tools and <em>simulations</em>', labLead:'Everything runs in your browser. Nothing is sent, nothing is stored anywhere but on your device.', openSim:'Open the simulation',
-  culture:'Culture', beyond:'Beyond <em>technology</em>', beyondLead:'History, philosophy and science shed light on security too.',
+  heroA:'Cybersecurity,', heroB:'without the fog.', heroLead:'Straight-talking articles, hands-on tools that run in your browser and games that sharpen your instincts. See how attacks happen, and how to stop them.',
+  readArt:'Explore the articles', tryTools:'Try the tools', stA:'in-depth articles', stT:'interactive tools', stG:'games and simulations', st0:'data sent', ringOpen:'Open the vulnerability management lifecycle',
+  blog:'The blog', latest:'Featured <em>reads</em>', allArt:'All articles', lab:'Lab', toolsSim:'Tools to get <em>hands-on</em>', labLead:'Tinker, test, break things: everything runs in your browser. Nothing is sent, nothing is stored anywhere but on your device.', openSim:'Open the simulation',
+  culture:'Culture', beyond:'Beyond the <em>tech</em>', beyondLead:'Security has a history, a philosophy and some beautiful maths of its own. A few detours to see it differently.',
   coach:'Support', stuck:'Stuck on a <em>topic</em>?', stuckP:'Security policy, risk analysis, vulnerability prioritisation, use of AI: I help you understand, get unstuck and move forward with a clear plan.', howHelp:'How I can help', contactMe:'Contact me',
   artK:'Blog', artT:'Articles', artL:'Cybersecurity, GRC, and a few detours through history, philosophy and science.',
   tryIt:'Try it', practice:'Put it into practice', next:'Next article',
@@ -300,11 +300,11 @@ UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit confi
 UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
 Object.assign(UI.fr, {
   gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'},
-  badgeT:'Jeu pédagogique : trouvez l’erreur de configuration'
+  badgeT:'Repérez la ligne de configuration qui laisse la porte ouverte'
 });
 Object.assign(UI.en, {
   gEdu:'Educational', gFun:'Just for fun', funBadge:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'},
-  badgeT:'Educational game: spot the misconfiguration'
+  badgeT:'Spot the config line that leaves the door open'
 });
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content, paths ---------- */
@@ -314,11 +314,11 @@ Object.assign(UI.fr, {
   megaA:'Comprendre la sécurité, de la technique à la culture.', megaT:'Des outils pour pratiquer, entièrement dans votre navigateur.', megaG:'S’entraîner aux bons réflexes, ou simplement souffler.',
   seeAll:'Tout voir', related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
   prevItem:'Précédent', nextItem:'Suivant', inRubric:{outils:'Les outils', jeux:'Les jeux'},
-  pathK:'Parcours', pathT:'Par où <em>commencer</em> ?', pathL:'Trois parcours selon votre situation. Chacun relie un article, un outil et un jeu.',
+  pathK:'Parcours', pathT:'Par où <em>commencer</em> ?', pathL:'Trois points de départ selon votre situation, chacun en trois étapes à suivre dans l’ordre.',
   paths:[
-    ['Je découvre', 'Les bons réflexes du quotidien, sans prérequis.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
-    ['Je protège mon entreprise', 'Comprendre comment une attaque se déroule et où l’arrêter.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
-    ['Je pilote la sécurité', 'Gouvernance, risques et conformité, et leurs limites.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
+    ['Je débute', 'Les bons réflexes du quotidien, sans aucun prérequis.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
+    ['Je protège une entreprise', 'Voir comment une attaque se déroule, et où l’arrêter.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
+    ['Je pilote la sécurité', 'Gouvernance, risques et conformité, sans oublier leurs angles morts.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
@@ -330,11 +330,11 @@ Object.assign(UI.en, {
   megaA:'Understanding security, from technology to culture.', megaT:'Tools to practise with, entirely in your browser.', megaG:'Train the right reflexes, or simply take a break.',
   seeAll:'See all', related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
   prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
-  pathK:'Paths', pathT:'Where to <em>start</em>?', pathL:'Three paths depending on your situation. Each one links an article, a tool and a game.',
+  pathK:'Paths', pathT:'Not sure where to <em>start</em>?', pathL:'Three starting points depending on where you are, each one three steps to take in order.',
   paths:[
-    ['I’m getting started', 'Everyday good habits, no prior knowledge needed.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
-    ['I protect my business', 'How an attack unfolds, and where to stop it.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
-    ['I steer security', 'Governance, risk and compliance, and their limits.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
+    ['I’m new to this', 'Everyday habits that matter, no background needed.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
+    ['I protect a business', 'See how an attack unfolds, and where to stop it.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
+    ['I lead on security', 'Governance, risk and compliance, and where they fall short.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
@@ -526,29 +526,64 @@ function ring(active, still){
 }
 
 /* ---------- pages ---------- */
+/* === Accueil : textes propres à la page d’accueil (scène animée, piliers, jeux) === */
+Object.assign(UI.fr, {
+  trust:['Aucun traceur, aucun cookie', 'Des outils qui tournent dans votre navigateur', 'En français et en anglais'],
+  sceneAlt:'Illustration animée : un réseau mondial de machines échange des signaux. Quand l’une d’elles est repérée comme menace, une couche de défense l’isole avant qu’elle n’atteigne le reste du réseau.',
+  sceneTag:'réseau de démonstration', sceneCount:'Menaces contenues :', sceneLeg:['Signal', 'Menace repérée', 'Isolée'], sceneLink:'Voir le cycle des vulnérabilités',
+  pilH:'Ce que vous trouverez ici',
+  pil:[
+    ['Lire', 'Des articles courts et sourcés pour saisir l’essentiel, sans prérequis.', 'Parcourir les articles'],
+    ['Essayer', 'Des outils pour manipuler les notions : risques, failles, mots de passe, en-têtes.', 'Ouvrir la boîte à outils'],
+    ['Jouer', 'Des jeux pour s’entraîner aux bons réflexes, et d’autres pour souffler.', 'Choisir un jeu']
+  ],
+  hgK:'Jeux', hgT:'Apprendre en <em>jouant</em>', hgL:'Quelques minutes suffisent pour s’entraîner à repérer un piège, arrêter une attaque ou corriger un réglage risqué.', hgAll:'Tous les jeux'
+});
+Object.assign(UI.en, {
+  trust:['No trackers, no cookies', 'Tools that run in your browser', 'In English and French'],
+  sceneAlt:'Animated illustration: a worldwide network of machines exchanges signals. When one of them is flagged as a threat, a defence layer isolates it before it can reach the rest of the network.',
+  sceneTag:'demo network', sceneCount:'Threats contained:', sceneLeg:['Signal', 'Threat flagged', 'Contained'], sceneLink:'See the vulnerability lifecycle',
+  pilH:'What you’ll find here',
+  pil:[
+    ['Read', 'Short, sourced articles that get to the heart of a topic, no background needed.', 'Browse the articles'],
+    ['Try', 'Tools to get hands-on with risk, vulnerabilities, passwords and security headers.', 'Open the toolbox'],
+    ['Play', 'Games that train sharp security reflexes, and a few just to unwind.', 'Pick a game']
+  ],
+  hgK:'Games', hgT:'Learn by <em>playing</em>', hgL:'A few minutes is all it takes to practise spotting a scam, stopping an attack or fixing a risky setting.', hgAll:'All games'
+});
+/* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 function home(){
   const A = D().ARTICLES, T = TOOLS(), G = GAMES(), F = FUN();
+  const tl = id => T.find(x => x.id === id), main3 = ['outil-vulns','outil-risques','outil-mdp'];
   const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
-  return `<section class="hero"><div class="wrap hero-g"><div>
+  const nums = [A.length, T.length, G.length + F.length], lbl = [t('stA'), t('stT'), t('stG')], hrefs = ['#articles','#outils','#jeux'];
+  const leg = t('sceneLeg'), v = tl('outil-vulns'), r = tl('outil-risques'), m = tl('outil-mdp');
+  return `<section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt">
   <a class="badge fade-up" href="#jeu-config"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
-  <h1 class="fade-up d1">${t('heroA')}<br><em class="grad">${t('heroB')}</em></h1>
-  <p class="lead fade-up d2">${t('heroLead')}</p>
+  <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln ln2"><em class="grad">${t('heroB')}</em></span></h1>
+  <p class="lead fade-up d3">${t('heroLead')}</p>
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
-  <div class="stats fade-up d4"><div><b data-n="${A.length}">${A.length}</b><span>${t('stA')}</span></div><div><b data-n="${T.length}">${T.length}</b><span>${t('stT')}</span></div><div><b data-n="${G.length + F.length}">${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
-  </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2, true)}</a></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
-  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
-  <div class="bento">
-   <a class="card big" href="#outil-vulns">${icon('outil-vulns')}<h3>${esc(T[1].t)}</h3><p>${esc(T[1].d)}</p>
-    <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>${t('term')[11]}</span></div><div class="term-b" id="term"></div></div><span class="go">${t('openSim')}</span></a>
-   <a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(T[0].t)}</h3><p>${esc(T[0].d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">${t('open')}</span></a>
-   <a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(T[2].t)}</h3><p>${esc(T[2].d)}</p><span class="go">${t('open')}</span></a>
-   ${toolCard(T[3], 'w3')}
-   <a class="card w3 fun" href="#jeux-detente">${icon('jeux')}${famTag('fun')}<h3>${t('pause')}</h3><p>${t('pauseP')}</p><div class="fun-row" aria-hidden="true">${F.map(f => svgi(f.id)).join('')}</div><span class="go">${t('pauseGo')}</span></a>
-   ${G.map(g => toolCard(g, 'edu tagged')).join('')}
+  <ul class="trust fade-up d4">${t('trust').map(x => `<li>${x}</li>`).join('')}</ul>
+  </div><div class="hero-scene fade-up d2" id="hero-scene"><canvas aria-hidden="true"></canvas><p class="sr">${t('sceneAlt')}</p>
+   <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
+   <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
-  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><div class="cards">${A.slice(3).map(card).join('')}</div></div></section>
+  <section class="pillars-band" aria-labelledby="pil-h"><div class="wrap"><h2 class="sr" id="pil-h">${t('pilH')}</h2><div class="pillars">${t('pil').map(([vb, d, l], k) => `<a class="pillar" href="${hrefs[k]}"><span class="pl-top">${icon(['articles','outils','jeux'][k])}<span class="pl-n"><b data-count="${nums[k]}">${nums[k]}</b><small>${lbl[k]}</small></span></span><h3>${vb}</h3><p>${d}</p><span class="pl-go">${l} <span class="arrow">→</span></span></a>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n" aria-hidden="true">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="latest">${A.slice(0,3).map(card).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div><a class="more" href="#outils">${t('inRubric').outils} <span class="arrow">→</span></a></div>
+  <div class="bento">
+   ${v ? `<a class="card big" href="#outil-vulns">${icon('outil-vulns')}<h3>${esc(v.t)}</h3><p>${esc(v.d)}</p>
+    <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>${t('term')[11]}</span></div><div class="term-b" id="term"></div></div><span class="go">${t('openSim')}</span></a>` : ''}
+   ${r ? `<a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">${t('open')}</span></a>` : ''}
+   ${m ? `<a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><span class="go">${t('open')}</span></a>` : ''}
+   ${T.filter(x => !main3.includes(x.id)).map(x => toolCard(x, 'w3')).join('')}
+  </div></div></section>
+  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('hgK')}</span><h2>${t('hgT')}</h2><p class="lead">${t('hgL')}</p></div><a class="more" href="#jeux">${t('hgAll')} <span class="arrow">→</span></a></div>
+  <div class="arcade">${G.map(g => toolCard(g, 'edu tagged')).join('')}</div>
+  <div class="fun-band rv">${icon('jeux')}<div class="fb-t">${famTag('fun')}<h3><a href="#jeux-detente">${t('pause')}</a></h3><p>${t('pauseP')}</p></div><ul class="fb-list">${F.map(f => `<li><a href="#${f.id}">${svgi(f.id)}<span>${esc(f.t)}</span></a></li>`).join('')}</ul></div>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
   <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#a-propos">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
 }
 
