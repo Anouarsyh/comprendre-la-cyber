@@ -49,6 +49,27 @@ const UI = {
   EXPO:{internet:'Exposée sur Internet', interne:'Réseau interne', isole:'Isolée'},
   CRIT:{critique:'Critique', important:'Important', standard:'Standard'},
   EXPL:{aucun:'Aucun exploit connu', public:'Exploit public', actif:'Exploitée activement'},
+  // vulns, au-delà du score CVSS (données fictives)
+  bcT:'Au-delà du score CVSS', bcL:'Six failles fictives, quatre façons de les classer. Changez de méthode : la même file se réordonne, et chaque vue montre ce qu’elle voit… ou ce qu’elle manque.',
+  bcTabs:'Méthode de tri', bcViews:[['cvss','Par CVSS seul'],['epss','Par probabilité d’exploitation'],['kev','Catalogue des failles exploitées d’abord'],['combo','Combinaison recommandée']],
+  bcWhy:{
+    cvss:'Le CVSS mesure la gravité technique d’une faille, pas la menace réelle. Ici, la mieux notée dort sur un module interne inutilisé, tandis que trois failles déjà exploitées attendent derrière elle.',
+    epss:'La probabilité d’exploitation fait remonter ce que les attaquants visent vraiment en ce moment. Mais c’est une moyenne mondiale qui ignore votre contexte : DEMO-2026-0006, peu probable « en général », est pourtant exploitée.',
+    kev:'Commencer par les failles dont l’exploitation est prouvée est un excellent réflexe. Mais le catalogue ne connaît que ce qui a déjà été observé, et ne dit rien de l’exposition ni de l’importance de vos actifs.',
+    combo:'Ordre retenu : d’abord les failles exploitées activement, puis la probabilité d’exploitation, l’exposition sur Internet et la criticité de l’actif ; le CVSS ne sert qu’à départager. C’est un exemple de règle, à adapter à votre politique.'
+  },
+  bcNames:{'DEMO-2026-0001':'Débordement de mémoire dans un module de messagerie interne inutilisé','DEMO-2026-0002':'Contournement d’authentification sur la passerelle d’accès à distance','DEMO-2026-0003':'Injection de commandes dans l’interface d’administration du pare-feu','DEMO-2026-0004':'Exécution de code via le lecteur de documents des postes','DEMO-2026-0005':'Script intersite (XSS) sur le site vitrine','DEMO-2026-0006':'Élévation de privilèges sur le serveur de fichiers'},
+  bcProb:p => `Probabilité d’exploitation ${p} %`, bcKev:'exploitée activement', bcCrit:c => `Actif ${c.toLowerCase()}`,
+  bcMove:d => d > 0 ? ['▲ ' + d, `${d} place${d > 1 ? 's' : ''} plus haut qu’avec le CVSS seul`] : d < 0 ? ['▼ ' + -d, `${-d} place${d < -1 ? 's' : ''} plus bas qu’avec le CVSS seul`] : ['=', 'même rang qu’avec le CVSS seul'],
+  bcRank:n => `Rang ${n}`,
+  bcExplT:'Comprendre les signaux',
+  bcExpl:[
+    ['CVSS', 'Le <em>Common Vulnerability Scoring System</em>, tenu par le FIRST (le forum international des équipes de réponse aux incidents), note de 0 à 10 la gravité technique d’une faille : comment on l’atteint, s’il faut des droits ou un clic de l’utilisateur, ce qu’elle permet. Le score de base ne sait pas si la faille est exploitée, ni ce que vaut l’actif touché.'],
+    ['Probabilité d’exploitation (type EPSS)', 'L’EPSS (<em>Exploit Prediction Scoring System</em>), publié lui aussi par le FIRST, estime chaque jour la probabilité qu’une faille fasse l’objet de tentatives d’exploitation dans les 30 jours. C’est une prévision statistique, pas une certitude : 5 % n’est pas zéro.'],
+    ['Catalogue des failles exploitées', 'Il recense les failles dont l’exploitation réelle est prouvée. Le plus connu, le catalogue KEV (<em>Known Exploited Vulnerabilities</em>), est publié par l’agence américaine CISA ; les administrations fédérales américaines doivent corriger ces failles dans des délais imposés.'],
+    ['CVSS 3.1 ou 4.0 ?', 'La version 4.0, publiée fin 2023, garde l’échelle de 0 à 10 mais affine les critères : elle ajoute les « conditions d’attaque » (ce qui doit être vrai chez la cible), distingue le système vulnérable des systèmes touchés par rebond, et demande d’indiquer les groupes de critères utilisés (CVSS-B pour la base seule, CVSS-BT avec la menace, CVSS-BTE avec l’environnement). Un 8,1 en 3.1 et un 8,1 en 4.0 ne se comparent donc pas directement.']
+  ],
+  bcFict:'Toutes les données de cette section sont fictives (identifiants DEMO-…) : aucune donnée réelle n’est chargée et la page ne contacte aucun service.',
   // password
   pK:'Outil', pT:'Force d’un mot de passe', pL:'Tapez un mot de passe pour voir son entropie et le temps moyen pour le deviner. Le calcul se fait dans votre navigateur : rien n’est envoyé ni enregistré.',
   pLabel:'Mot de passe à tester', pShow:'Afficher', pCmp:'Comparaison', pHyp:'Hypothèse : un attaquant hors ligne qui teste 10 milliards de combinaisons par seconde. La formule suppose un tirage au hasard : un mot de passe inventé par un humain est souvent bien plus faible.', pReadMore:'Lire l’explication',
@@ -56,6 +77,24 @@ const UI = {
   pInfo:(l,p)=>`${l} caractères, alphabet de ${p} symboles`, pTime:'Temps moyen pour le deviner :', pType:'Tapez un mot de passe.', pYou:'Votre mot de passe',
   refs:['8 caractères aléatoires','12 minuscules aléatoires','4 mots Diceware','6 mots Diceware','16 caractères aléatoires'],
   dur:{lt1:'moins d’une seconde', univ:'plus que l’âge de l’univers', u:['milliards d’années','millions d’années','ans','jours','heures','minutes','secondes']},
+  // password, motifs repérés localement (rien n’est envoyé)
+  pfT:'Ce que l’analyse a repéré', pfNone:'Aucun motif courant repéré. La liste intégrée reste courte : un vrai outil de cassage en compte des millions.', pfRaw:b => `sans les motifs : ${b} bits`,
+  pfSev:{high:'Élevée', med:'Moyenne', low:'Faible', ok:'Bon point'}, pfSevLbl:'Gravité',
+  pf:{
+    commonSub:w => `C’est « ${w} », un mot de passe très courant, à peine déguisé par des substitutions : les outils de cassage testent ces variantes en premier.`,
+    word:w => `Contient « ${w} », un mot très courant : les dictionnaires des attaquants l’essaient en premier.`,
+    site:w => `Contient « ${w} », un mot lié à ce site ou à son sujet : c’est l’un des premiers essais d’un attaquant qui vise un site précis.`,
+    leetWord:w => `« ${w} » ressemble à un mot ordinaire déguisé : les outils de cassage disposent de dictionnaires de centaines de milliers de mots et appliquent ces substitutions automatiquement.`,
+    subs:l => `Substitutions courantes (${l}) : elles font partie des règles de base de tout outil de cassage et n’ajoutent presque rien.`,
+    walk:w => `« ${w} » suit les touches du clavier (AZERTY ou QWERTY) : ces suites sont dans toutes les listes.`,
+    repeat:w => `« ${w} » répète le même caractère ou le même bloc : c’est presque gratuit à deviner.`,
+    seq:w => `« ${w} » est une suite (alphabet ou chiffres, à l’endroit ou à l’envers).`,
+    year:w => `« ${w} » ressemble à une année (naissance, mariage, année en cours) : il n’y en a qu’une centaine à essayer.`,
+    date:w => `« ${w} » ressemble à une date : quelques dizaines de milliers de possibilités, et souvent une date facile à trouver sur vous.`,
+    digits:'Des lettres puis des chiffres à la fin : un schéma très prévisible.',
+    phrase:n => `Structure de phrase de passe (${n} mots) : si les mots sont tirés au hasard, chacun ajoute environ 13 bits. L’estimation retient ce cas, plus prudent que le simple comptage des caractères.`
+  },
+  pfTip:'Plutôt qu’un mot déguisé, choisissez une phrase de passe : 5 ou 6 mots tirés au hasard (avec des dés ou un gestionnaire de mots de passe), sans citation ni paroles de chanson, séparés par des espaces ou des tirets. Elle est longue, facile à retenir, et un gestionnaire peut s’occuper de tous les autres comptes.',
   // phishing
   phK:'Jeu', phT:'Phishing ou pas ?', phL:'Lisez chaque email et décidez : légitime ou phishing ? Les entreprises et adresses sont fictives.',
   phPerfect:'Sans faute. Vos réflexes sont solides.', phGood:'Très bien. Relisez les explications des emails manqués.', phLow:'Les fraudeurs sont doués : relisez l’article sur le phishing et rejouez.',
@@ -111,12 +150,51 @@ const UI = {
   EXPO:{internet:'Exposed to the Internet', interne:'Internal network', isole:'Isolated'},
   CRIT:{critique:'Critical', important:'Important', standard:'Standard'},
   EXPL:{aucun:'No known exploit', public:'Public exploit', actif:'Actively exploited'},
+  // vulns, beyond the CVSS score (fictional data)
+  bcT:'Beyond the CVSS score', bcL:'Six fictional flaws, four ways to rank them. Switch methods: the same queue reorders, and each view shows what it sees… or what it misses.',
+  bcTabs:'Sorting method', bcViews:[['cvss','By CVSS alone'],['epss','By exploitation probability'],['kev','Known-exploited catalogue first'],['combo','Recommended combination']],
+  bcWhy:{
+    cvss:'CVSS measures how technically severe a flaw is, not the real threat. Here the top-rated flaw sits on an unused internal module, while three flaws that are already being exploited wait behind it.',
+    epss:'Exploitation probability brings up what attackers are really going after right now. But it is a worldwide average that ignores your context: DEMO-2026-0006 looks unlikely “in general”, yet it is being exploited.',
+    kev:'Starting with flaws whose exploitation is proven is an excellent habit. But the catalogue only knows what has already been seen, and says nothing about exposure or how important your assets are.',
+    combo:'Order used: actively exploited flaws first, then exploitation probability, exposure to the Internet and asset criticality; CVSS only breaks ties. This is a sample rule, to adapt to your own policy.'
+  },
+  bcNames:{'DEMO-2026-0001':'Memory overflow in an unused internal messaging module','DEMO-2026-0002':'Authentication bypass on the remote access gateway','DEMO-2026-0003':'Command injection in the firewall admin interface','DEMO-2026-0004':'Code execution through the workstations’ document reader','DEMO-2026-0005':'Cross-site scripting (XSS) on the public website','DEMO-2026-0006':'Privilege escalation on the file server'},
+  bcProb:p => `Exploitation probability ${p}%`, bcKev:'actively exploited', bcCrit:c => `${c} asset`,
+  bcMove:d => d > 0 ? ['▲ ' + d, `${d} place${d > 1 ? 's' : ''} higher than with CVSS alone`] : d < 0 ? ['▼ ' + -d, `${-d} place${d < -1 ? 's' : ''} lower than with CVSS alone`] : ['=', 'same rank as with CVSS alone'],
+  bcRank:n => `Rank ${n}`,
+  bcExplT:'Understanding the signals',
+  bcExpl:[
+    ['CVSS', 'The <em>Common Vulnerability Scoring System</em>, maintained by FIRST (the international Forum of Incident Response and Security Teams), rates the technical severity of a flaw from 0 to 10: how it is reached, whether it needs privileges or a user click, what it allows. The base score does not know whether the flaw is exploited, or what the affected asset is worth.'],
+    ['Exploitation probability (EPSS style)', 'EPSS (<em>Exploit Prediction Scoring System</em>), also published by FIRST, estimates every day the probability that a flaw will see exploitation attempts in the next 30 days. It is a statistical forecast, not a certainty: 5% is not zero.'],
+    ['Known-exploited catalogue', 'It lists flaws whose real-world exploitation is proven. The best known, the KEV catalogue (<em>Known Exploited Vulnerabilities</em>), is published by the US agency CISA; US federal agencies must fix those flaws within set deadlines.'],
+    ['CVSS 3.1 or 4.0?', 'Version 4.0, published in late 2023, keeps the 0 to 10 scale but refines the criteria: it adds “attack requirements” (what must be true on the target), separates the vulnerable system from the systems hit in a knock-on effect, and asks you to state which metric groups were used (CVSS-B for the base alone, CVSS-BT with threat, CVSS-BTE with environment). So an 8.1 in 3.1 and an 8.1 in 4.0 are not directly comparable.']
+  ],
+  bcFict:'All data in this section is fictional (DEMO-… identifiers): no real data is loaded and the page contacts no service.',
   pK:'Tool', pT:'Password strength', pL:'Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.',
   pLabel:'Password to test', pShow:'Show', pCmp:'Comparison', pHyp:'Assumption: an offline attacker testing 10 billion combinations per second. The formula assumes a random draw: a password invented by a human is often much weaker.', pReadMore:'Read the explanation',
   pCommon:'This password is among the most common: it would be guessed instantly.', pWord:'It contains a very common word: cracking software will try it first, so its real strength is lower.', pPattern:'A word followed by digits and a symbol: a very predictable pattern.',
   pInfo:(l,p)=>`${l} characters, alphabet of ${p} symbols`, pTime:'Average time to guess it:', pType:'Type a password.', pYou:'Your password',
   refs:['8 random characters','12 random lowercase letters','4 Diceware words','6 Diceware words','16 random characters'],
   dur:{lt1:'less than a second', univ:'longer than the age of the universe', u:['billion years','million years','years','days','hours','minutes','seconds']},
+  // password, patterns found locally (nothing is sent)
+  pfT:'What the analysis found', pfNone:'No common pattern found. The built-in list is short: a real cracking tool has millions of entries.', pfRaw:b => `without patterns: ${b} bits`,
+  pfSev:{high:'High', med:'Medium', low:'Low', ok:'Good sign'}, pfSevLbl:'Severity',
+  pf:{
+    commonSub:w => `This is “${w}”, a very common password, barely disguised by substitutions: cracking tools try these variants first.`,
+    word:w => `Contains “${w}”, a very common word: attackers’ dictionaries try it first.`,
+    site:w => `Contains “${w}”, a word linked to this site or its topic: one of the first guesses of an attacker targeting a specific site.`,
+    leetWord:w => `“${w}” looks like an ordinary word in disguise: cracking tools have dictionaries of hundreds of thousands of words and apply these substitutions automatically.`,
+    subs:l => `Common substitutions (${l}): they are among the basic rules of every cracking tool and add almost nothing.`,
+    walk:w => `“${w}” follows the keys of the keyboard (AZERTY or QWERTY): such runs are on every list.`,
+    repeat:w => `“${w}” repeats the same character or block: it is almost free to guess.`,
+    seq:w => `“${w}” is a sequence (letters or digits, forwards or backwards).`,
+    year:w => `“${w}” looks like a year (birth, wedding, current year): there are only about a hundred to try.`,
+    date:w => `“${w}” looks like a date: a few tens of thousands of possibilities, and often a date that is easy to find about you.`,
+    digits:'Letters then digits at the end: a very predictable pattern.',
+    phrase:n => `Passphrase structure (${n} words): if the words are picked at random, each one adds about 13 bits. The estimate uses this case, which is more cautious than simply counting characters.`
+  },
+  pfTip:'Rather than a disguised word, choose a passphrase: 5 or 6 words picked at random (with dice or a password manager), no quotes or song lyrics, separated by spaces or hyphens. It is long and easy to remember, and a password manager can take care of all your other accounts.',
   phK:'Game', phT:'Phishing or not?', phL:'Read each email and decide: legitimate or phishing? The companies and addresses are fictional.',
   phPerfect:'Flawless. Your reflexes are solid.', phGood:'Very good. Reread the explanations for the emails you missed.', phLow:'Fraudsters are skilled: reread the phishing article and play again.',
   again:'Play again', readArticle:'Read the article', phOf:(a,b,s)=>`Email ${a} of ${b} · score ${s}`, from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
@@ -637,7 +715,7 @@ function viewVulns(){
    <label class="full">${t('injDesc')}<textarea id="i-desc" rows="3" maxlength="400"></textarea></label>
    <div class="btns full"><button type="button" class="glowb" id="i-go">${t('injBtn')}</button><button type="button" class="alt" id="i-clear">${t('injReset')}</button></div>
   </div><div class="panelbox walk" id="i-walk" aria-live="polite"></div></div>
-  <h2 style="margin-top:40px">${t('vQueue')}</h2><p>${t('vQueueP')}</p><div id="backlog"></div></div>`;
+  <h2 style="margin-top:40px">${t('vQueue')}</h2><p>${t('vQueueP')}</p><div id="backlog"></div>${viewBeyond()}</div>`;
 }
 function drawStage(){
   const C = D().CYCLE, s = C[stage];
@@ -712,7 +790,61 @@ function initVulns(){
   });
   $('#i-clear').addEventListener('click', () => { store.set(IK, []); drawWalk(null); drawBacklog(); });
   applyPreset('sql'); $('#i-pre').value = 'sql';
-  drawStage(); drawPrio(); drawBacklog(); drawWalk(null);
+  drawStage(); drawPrio(); drawBacklog(); drawWalk(null); initBeyond();
+}
+
+/* ---------- vulns: beyond the CVSS score. Fictional queue, nothing is fetched. ---------- */
+const BC = [
+  {id:'DEMO-2026-0001', cvss:9.8, epss:0.4, kev:false, expo:'interne', crit:'standard'},
+  {id:'DEMO-2026-0002', cvss:8.1, epss:94.2, kev:true, expo:'internet', crit:'critique'},
+  {id:'DEMO-2026-0003', cvss:7.2, epss:61.5, kev:true, expo:'internet', crit:'important'},
+  {id:'DEMO-2026-0004', cvss:8.8, epss:12.3, kev:false, expo:'interne', crit:'important'},
+  {id:'DEMO-2026-0005', cvss:6.1, epss:21, kev:false, expo:'internet', crit:'standard'},
+  {id:'DEMO-2026-0006', cvss:7.8, epss:2.7, kev:true, expo:'interne', crit:'critique'}
+];
+/* Sample combined rule: proven exploitation first, then probability bands, exposure and asset criticality; CVSS only breaks ties. */
+const bcScore = v => (v.kev ? 3 : 0) + (v.epss >= 50 ? 2 : v.epss >= 10 ? 1 : 0) + (v.expo === 'internet' ? 1 : 0) + (v.crit === 'critique' ? 1 : 0) + v.cvss / 10;
+const BCSORT = {cvss:(a, b) => b.cvss - a.cvss, epss:(a, b) => b.epss - a.epss, kev:(a, b) => b.kev - a.kev || b.cvss - a.cvss, combo:(a, b) => bcScore(b) - bcScore(a)};
+const BCKEYS = {cvss:['cvss'], epss:['epss'], kev:['kev', 'cvss'], combo:['kev', 'epss', 'expo', 'crit']};
+let bcView = 'cvss';
+function viewBeyond(){
+  return `<section class="bc" aria-labelledby="bc-h"><h2 id="bc-h">${svgi('outil-vulns')} ${t('bcT')}</h2><p>${t('bcL')}</p>
+  <div class="bc-tabs" role="tablist" aria-label="${t('bcTabs')}">${t('bcViews').map(([k, n]) => `<button type="button" role="tab" id="bc-tab-${k}" data-v="${k}" aria-controls="bc-panel" aria-selected="${k === bcView}" tabindex="${k === bcView ? 0 : -1}">${n}</button>`).join('')}</div>
+  <div class="panelbox bc-panel" id="bc-panel" role="tabpanel" tabindex="0" aria-labelledby="bc-tab-${bcView}"><p class="bc-why" id="bc-why" aria-live="polite"></p><ol class="bc-list" id="bc-list">${BC.map(v => `<li class="bc-row" data-id="${v.id}"></li>`).join('')}</ol></div>
+  <p class="note">${t('bcFict')}</p>
+  <div class="box bc-explain"><span class="kicker">${t('bcExplT')}</span><dl class="bc-dl">${t('bcExpl').map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div></section>`;
+}
+function drawBeyond(animate){
+  const list = $('#bc-list'); if (!list) return;
+  const rows = [...list.children], before = new Map(rows.map(li => [li, li.getBoundingClientRect().top]));
+  const order = [...BC].sort(BCSORT[bcView]), byCvss = [...BC].sort(BCSORT.cvss).map(v => v.id), on = BCKEYS[bcView];
+  const tag = (k, x, cls = '') => `<span class="bc-tag${cls}${on.includes(k) ? ' on' : ''}">${x}</span>`;
+  order.forEach((v, i) => {
+    const li = list.querySelector(`[data-id="${v.id}"]`), [mv, mvL] = t('bcMove')(byCvss.indexOf(v.id) - i);
+    li.innerHTML = `<span class="bc-rank" aria-hidden="true">${i + 1}</span><div class="bc-main"><span class="vp-sr">${t('bcRank')(i + 1)}. </span><span class="mono bc-id">${v.id}</span><b>${esc(t('bcNames')[v.id])}</b><div class="bc-tags">${tag('cvss', 'CVSS ' + fmt(v.cvss))}${tag('epss', t('bcProb')(fmt(v.epss)))}${v.kev ? tag('kev', t('bcKev'), ' kev') : ''}${tag('expo', t('EXPO')[v.expo])}${tag('crit', t('bcCrit')(t('CRIT')[v.crit]))}</div></div>` +
+      (bcView === 'cvss' ? '' : `<span class="bc-move"><span aria-hidden="true">${mv}</span><span class="vp-sr">${mvL}</span></span>`);
+    list.appendChild(li);
+  });
+  $('#bc-why').textContent = t('bcWhy')[bcView];
+  $('#bc-panel').setAttribute('aria-labelledby', 'bc-tab-' + bcView);
+  document.querySelectorAll('.bc-tabs [role=tab]').forEach(b => { const sel = b.dataset.v === bcView; b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1; });
+  if (!animate || calm()) return;
+  /* FLIP: start each row where it was, then let it glide to its new place */
+  rows.forEach(li => { const d = before.get(li) - li.getBoundingClientRect().top; if (d){ li.style.transition = 'none'; li.style.transform = `translateY(${d}px)`; } });
+  void list.offsetHeight;
+  rows.forEach(li => { if (li.style.transform){ li.style.transition = ''; li.style.transform = ''; } });
+}
+function initBeyond(){
+  const tl = $('.bc-tabs'); if (!tl) return;
+  const pick = b => { if (b && b.dataset.v !== bcView){ bcView = b.dataset.v; drawBeyond(true); } };
+  tl.addEventListener('click', e => pick(e.target.closest('[role=tab]')));
+  tl.addEventListener('keydown', e => {
+    const B = [...tl.querySelectorAll('[role=tab]')], i = B.indexOf(document.activeElement); if (i < 0) return;
+    const j = {ArrowRight: (i + 1) % B.length, ArrowLeft: (i + B.length - 1) % B.length, Home: 0, End: B.length - 1}[e.key];
+    if (j === undefined) return;
+    e.preventDefault(); B[j].focus(); pick(B[j]);
+  });
+  drawBeyond(false);
 }
 
 /* ---------- tool: password ---------- */
@@ -726,9 +858,92 @@ function dur(bits){
   const k = u.findIndex(d => s >= d);
   return fmt(Math.round(s / u[k] * 10) / 10) + ' ' + w.u[k];
 }
+/* Local pattern detection: nothing leaves the page. Each match stands for the characters it covers at a much smaller
+   guessing cost, in bits; the cheapest cover of the whole password gives the estimate (a simplified form of what
+   serious estimators do). The built-in lists are deliberately short. */
+const PW_WORDS = ('motdepasse azerty soleil bonjour password iloveyou admin welcome football jetaime chouchou doudou loulou amour coucou bisous ' +
+ 'chocolat princesse princess bienvenue nicolas camille marseille paris france maroc casablanca marrakech liverpool chelsea arsenal barcelona ' +
+ 'dragon monkey master shadow sunshine letmein superman batman starwars pokemon naruto minecraft freedom whatever hello secret summer winter ' +
+ 'love angel baby flower cheval chien lapin tigre maison famille bonheur liberte sophie thomas michael jordan hunter charlie internet ' +
+ 'ordinateur utilisateur user root guest login test changeme default').split(' ');
+const PW_SUB = {'@':'a', '4':'a', '0':'o', '1':'il', '3':'e', '5':'s', '$':'s', '7':'t'};
+const PW_KEYS = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'azertyuiop', 'qsdfghjklm', 'wxcvbn', '1qaz2wsx3edc4rfv5tgb6yhn7ujm8ik9ol0p', '1aqw2zsx3edc4rfv5tgb6yhn7uj8ik9ol0pm'];
+const PW_YEAR = /^(19[4-9]\d|20[0-3]\d)$/;
+const pwFold = c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || c;
+function pwAnalyse(v){
+  const ch = [...v].slice(0, 128), n = ch.length, lc = ch.map(c => pwFold(c)[0]), low = lc.join('');
+  let pool = 0;
+  if (/[a-z]/.test(v)) pool += 26;
+  if (/[A-Z]/.test(v)) pool += 26;
+  if (/[0-9]/.test(v)) pool += 10;
+  if (/[^a-zA-Z0-9]/.test(v)) pool += 33;
+  const cb = pool ? Math.log2(pool) : 0, raw = [...v].length * cb;
+  const lists = [...COMMON, ...(window.LAB_LIST || []), ...PW_WORDS];
+  const common = new Set(lists), words = [...new Set(lists.filter(w => /^[a-z]{4,}$/.test(w)))], wb = Math.log2(words.length);
+  const site = [...new Set(['cyber', 'securite', 'security', 'hacker', 'hacking', ...[SITE.nomSite, SITE.nomSite_en].join(' ').split(/\s+/).map(w => pwFold(w).replace(/[^a-z]/g, '')).filter(w => w.length >= 4)])];
+  const M = [], up = k => ch[k] !== ch[k].toLowerCase();
+  const add = (i, j, cost, kind, w, sev, subs) => M.push({i, j, cost, kind, w, sev, subs: subs || []});
+  const caps = (i, j) => { let u = 0; for (let k = i; k < j; k++) if (up(k)) u++; return !u ? 0 : u === j - i || (u === 1 && up(i)) ? 1 : u; };
+  /* a word, letter by letter, allowing the usual substitutions; returns the substitutions used, or null */
+  const at = (w, i) => { if (i + w.length > n) return null; const subs = []; for (let k = 0; k < w.length; k++){ const c = lc[i + k]; if (c === w[k]) continue; if (PW_SUB[c] && PW_SUB[c].includes(w[k])) subs.push(ch[i + k] + '→' + w[k]); else return null; } return subs; };
+  const cls = c => /[0-9]/.test(c) ? 1 : /[a-z]/.test(c) ? 2 : 0;
+  for (let i = 0; i < n; i++){
+    for (const w of words){ const sb = at(w, i); if (sb) add(i, i + w.length, wb + sb.length + caps(i, i + w.length), 'word', w, 'high', sb); }
+    for (const w of site){ const sb = at(w, i); if (sb) add(i, i + w.length, 3 + sb.length + caps(i, i + w.length), 'site', w, 'high', sb); }
+    for (let j = i + 4; j <= n; j++){ const x = low.slice(i, j); if (/[a-z]/.test(x) && PW_KEYS.some(r => r.includes(x) || [...r].reverse().join('').includes(x))) add(i, j, 5 + (j - i - 4) / 2, 'walk', ch.slice(i, j).join(''), 'high'); }
+    let j = i + 1; while (j < n && lc[j] === lc[i]) j++;
+    if (j - i >= 3) add(i, j, cb + Math.log2(j - i), 'repeat', ch.slice(i, j).join(''), 'med');
+    for (let b = 2; b <= 8 && i + 2 * b <= n; b++){ const blk = low.slice(i, i + b); let k = 1; while (low.slice(i + k * b, i + (k + 1) * b) === blk) k++; if (k >= 2 && !/^(.)\1+$/.test(blk)) add(i, i + k * b, b * cb + Math.log2(k) + 1, 'repeat', ch.slice(i, i + k * b).join(''), 'med'); }
+    if (i + 2 < n && cls(lc[i]) && cls(lc[i]) === cls(lc[i + 1])){
+      const d = lc[i + 1].charCodeAt(0) - lc[i].charCodeAt(0);
+      if (d === 1 || d === -1){ let e = i + 1; while (e + 1 < n && cls(lc[e + 1]) === cls(lc[i]) && lc[e + 1].charCodeAt(0) - lc[e].charCodeAt(0) === d) e++; if (e - i >= 2) add(i, e + 1, 4 + Math.log2(e - i + 1), 'seq', ch.slice(i, e + 1).join(''), 'med'); }
+    }
+    if (PW_YEAR.test(low.slice(i, i + 4))) add(i, i + 4, Math.log2(100), 'year', low.slice(i, i + 4), 'med');
+  }
+  /* dates: 12/05/1998, 12-05-98, 120598, 12051998, 19980512 */
+  const okD = (d, m) => d >= 1 && d <= 31 && m >= 1 && m <= 12, okY = y => y.length === 2 || PW_YEAR.test(y);
+  [[/(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})(?!\d)/y, 0], [/(\d{2})(\d{2})(\d{4}|\d{2})/y, 0], [/(\d{4})(\d{2})(\d{2})/y, 1]].forEach(([re, ymd]) => {
+    for (let i = 0; i < n; i++){
+      re.lastIndex = i; const m = re.exec(low); if (!m) continue;
+      const [a, b, c] = [m[1], m[2], m[3]];
+      if (ymd ? okY(a) && (okD(+c, +b) || okD(+b, +c)) : okY(c) && (okD(+a, +b) || okD(+b, +a))) add(i, i + m[0].length, Math.log2(31 * 12 * 100), 'date', m[0], 'high');
+    }
+  });
+  /* a word missing from the short list but shaped like one, disguised by substitutions (Tr0ub4dor) */
+  const wl = k => /[a-z]/.test(lc[k]) || (PW_SUB[lc[k]] && !/[0-9]/.test(lc[k + 1] || '') && !/[0-9]/.test(lc[k - 1] || ''));
+  for (let i = 0; i < n; i++){
+    if (!wl(i) || (i > 0 && wl(i - 1))) continue;
+    let j = i; while (j < n && wl(j)) j++;
+    const subs = [], plain = lc.slice(i, j).map((c, k) => { if (/[a-z]/.test(c)) return c; subs.push(ch[i + k] + '→' + PW_SUB[c][0]); return PW_SUB[c][0]; }).join('');
+    const vw = (plain.match(/[aeiouy]/g) || []).length / plain.length;
+    if (subs.length && plain.length >= 5 && vw >= .25 && vw <= .65 && !/[^aeiouy]{4}/.test(plain)) add(i, j, 17 + subs.length + caps(i, j), 'leetWord', plain, 'med', subs);
+  }
+  /* cheapest cover of the password, then the matches it used */
+  const best = [0], from = [null];
+  for (let j = 1; j <= n; j++){
+    best[j] = best[j - 1] + cb; from[j] = null;
+    for (const m of M) if (m.j === j && best[m.i] + m.cost < best[j]){ best[j] = best[m.i] + m.cost; from[j] = m; }
+  }
+  const used = []; for (let j = n; j > 0;){ const m = from[j]; if (m){ used.unshift(m); j = m.i; } else j--; }
+  const exact = common.has(v.toLowerCase());
+  let bits = Math.min(raw, best[n]), listed = exact, disguised = '';
+  const F = [], pf = t('pf'), push = (sev, x) => { if (!F.some(f => f.x === x)) F.push({sev, x}); }, subs = [];
+  if (listed){ bits = Math.min(bits, 10); push('high', t('pCommon')); }
+  else for (const w of common){ const sb = w.length === n ? at(w, 0) : null; if (sb && sb.length){ listed = true; disguised = w; subs.push(...sb); bits = Math.min(bits, 10 + sb.length + caps(0, n)); push('high', pf.commonSub(w)); break; } }
+  const tok = v.trim().split(/[\s\-_.]+/), phrase = tok.length >= 4 && tok.every(w => /^\p{L}{3,}$/u.test(w));
+  if (phrase) bits = Math.min(bits, tok.length * Math.log2(7776));
+  used.forEach(m => { subs.push(...m.subs); if (!(phrase && m.kind === 'word') && m.w !== disguised && !(exact && m.kind === 'word' && m.j - m.i === n)) push(m.sev, pf[m.kind](esc(m.w))); });
+  if (/^[A-Za-z]+[0-9]+[^A-Za-z0-9]$/.test(v)) push('med', t('pPattern'));
+  else if (/^[A-Za-z]+[0-9]+$/.test(v)) push('med', pf.digits);
+  if (subs.length) push('low', pf.subs(esc([...new Set(subs)].join(', '))));
+  if (phrase) push('ok', pf.phrase(tok.length));
+  const rank = {high:0, med:1, low:2, ok:3};
+  return {bits, raw, pool, listed, finds: F.sort((a, b) => rank[a.sev] - rank[b.sev])};
+}
 function viewPwd(){
   return head(t('pK'), t('pT'), t('pL'), 'outil-mdp') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="pw-show" style="width:22px;min-height:22px"> ${t('pShow')}</label><div class="result" id="pw-res" aria-live="polite"></div></div>
+  `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="pw-show" style="width:22px;min-height:22px"> ${t('pShow')}</label><div class="result" id="pw-res" aria-live="polite"></div>
+  <div class="pw-finds" id="pw-finds"></div><p class="pw-tip">${t('pfTip')}</p></div>
   <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div>
   <h2 style="margin-top:40px">${svgi('norme')} ${t('stdT')}</h2><p>${t('stdL')}</p>
   <div id="pw-std"></div>
@@ -736,23 +951,14 @@ function viewPwd(){
   <div class="btns"><a class="btn glow" href="#outil-labo">${t('labLink')} <span class="arrow">→</span></a></div></div>`;
 }
 function drawPwd(){
-  const v = $('#pw').value;
-  let pool = 0;
-  if (/[a-z]/.test(v)) pool += 26;
-  if (/[A-Z]/.test(v)) pool += 26;
-  if (/[0-9]/.test(v)) pool += 10;
-  if (/[^a-zA-Z0-9]/.test(v)) pool += 33;
-  const len = [...v].length;
-  let bits = pool ? len * Math.log2(pool) : 0, warn = '';
-  const base = v.toLowerCase().replace(/[^a-z]/g, '');
-  if (COMMON.includes(v.toLowerCase())){ bits = Math.min(bits, 10); warn = t('pCommon'); }
-  else if (base.length >= 4 && COMMON.some(c => base.includes(c.replace(/[^a-z]/g, '')) && c.replace(/[^a-z]/g, '').length >= 4)) warn = t('pWord');
-  else if (/^[A-Za-z]+[0-9]+[^A-Za-z0-9]?$/.test(v)) warn = t('pPattern');
+  const v = $('#pw').value, len = [...v].length;
+  const {bits, raw, pool, listed, finds} = pwAnalyse(v);
   const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
-  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}</div></div><div>${t('pTime')} <span class="pill ${c}">${dur(bits)}</span></div>${warn ? `<p style="margin:0;flex-basis:100%">${warn}</p>` : ''}` : `<p style="margin:0">${t('pType')}</p>`;
+  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div>${t('pTime')} <span class="pill ${c}">${dur(bits)}</span></div>` : `<p style="margin:0">${t('pType')}</p>`;
+  const sevC = {high:'c4', med:'c3', low:'c2', ok:'c1'};
+  $('#pw-finds').innerHTML = len ? `<h3>${t('pfT')}</h3>${finds.length ? `<ul>${finds.map(f => `<li><span class="pill ${sevC[f.sev]}"><span class="vp-sr">${t('pfSevLbl')}${t('sep')}</span>${t('pfSev')[f.sev]}</span><span>${f.x}</span></li>`).join('')}</ul>` : `<p class="note">${t('pfNone')}</p>`}` : '';
   const all = [...t('refs').map((n, k) => [n, REFBITS[k]]), [t('pYou'), bits]];
-  const inList = COMMON.includes(v.toLowerCase()) || (window.LAB_LIST && LAB_LIST.includes(v.toLowerCase()));
-  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !inList, len12: len >= 12, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
+  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !listed, len12: len >= 12, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
   const cols = t('stdCols');
   if ($('#pw-std')) $('#pw-std').innerHTML = `<table class="stack std"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t('stdRows').map(([n, r, k]) => `<tr><td><strong>${n}</strong></td><td>${r}</td><td><span class="pill ${ok[k] ? 'c1' : 'c4'}">${ok[k] ? '✓ ' + t('stdOk') : '✗ ' + t('stdKo')}</span></td></tr>`).join('')}</tbody></table>`;
   $('#pw-bars').innerHTML = all.map(([n, b], k) => `<div class="bar${k === all.length - 1 ? ' you' : ''}"><span>${n}</span><div class="tr"><div class="fill" style="width:${Math.min(100, b / 128 * 100)}%"></div></div><span>${Math.round(b)} bits</span></div>`).join('');

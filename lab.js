@@ -58,7 +58,9 @@ const S = {
   hashNote:'Sans « sel » (une valeur aléatoire propre à chaque compte), deux personnes ayant le même mot de passe ont la même empreinte, et les attaquants utilisent des tables précalculées. D’où les algorithmes lents et salés : bcrypt, scrypt ou Argon2.',
   lessons:'À retenir', lessonsL:['Un mot connu + des chiffres + « ! » tombe en quelques secondes, même avec une majuscule.','Chaque caractère ajouté multiplie le travail de force brute.','Quatre ou cinq mots tirés au hasard battent un mot « compliqué » de 8 caractères.','La double authentification rend un mot de passe volé beaucoup moins utile.'],
   rule:{plain:'mot tel quel', cap:'majuscule au début', up:'tout en majuscules', leet:'leet speak', capleet:'majuscule + leet speak', rev:'mot à l’envers', combo:'deux mots collés'},
-  suf:'suffixe', empty:'Tapez un mot de passe pour lancer le test.', back:'← Tous les outils', std:'Voir ce que disent les normes'
+  suf:'suffixe', empty:'Tapez un mot de passe pour lancer le test.', back:'← Tous les outils', std:'Voir ce que disent les normes',
+  pTries:'Essais', pTime:'Temps écoulé', pStrat:'Stratégie en cours', stopped:'arrêté',
+  resStop:(n, t) => `Attaque arrêtée après ${n} essais en ${t}. Le mot de passe n’avait pas été trouvé jusque-là.`
  },
  en: {
   K:'Toolbox', T:'Password cracking lab', Lead:'See, step by step, how an attacker guesses a stolen password: first the most common ones, then a dictionary with transformation rules, and finally brute force. Everything runs in your browser; nothing is sent.',
@@ -80,7 +82,9 @@ const S = {
   hashNote:'Without a “salt” (a random value unique to each account), two people with the same password get the same fingerprint, and attackers use precomputed tables. Hence slow, salted algorithms: bcrypt, scrypt or Argon2.',
   lessons:'Key points', lessonsL:['A known word + digits + “!” falls in seconds, even with a capital letter.','Every extra character multiplies the brute-force work.','Four or five randomly chosen words beat a “complicated” 8-character word.','Two-factor authentication makes a stolen password far less useful.'],
   rule:{plain:'word as is', cap:'capital first letter', up:'all capitals', leet:'leet speak', capleet:'capital + leet speak', rev:'word reversed', combo:'two words joined'},
-  suf:'suffix', empty:'Type a password to start the test.', back:'← All tools', std:'See what the standards say'
+  suf:'suffix', empty:'Type a password to start the test.', back:'← All tools', std:'See what the standards say',
+  pTries:'Guesses', pTime:'Elapsed time', pStrat:'Current strategy', stopped:'stopped',
+  resStop:(n, t) => `Attack stopped after ${n} guesses in ${t}. The password had not been found by then.`
  }
 };
 const s = k => S[L()][k];
@@ -100,6 +104,7 @@ function view(){
   <div class="tool"><div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'Sunshine2024!' : 'Soleil2024!'}"></label>
    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="lb-show" style="width:22px;min-height:22px"> ${s('show')}</label>
    <div class="btns" style="margin-top:14px"><button type="button" class="glowb" id="lb-run">${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
+   <dl class="lab-prog" id="lb-prog"><div><dt>${s('pTries')}</dt><dd id="lb-pn">0</dd></div><div><dt>${s('pTime')}</dt><dd id="lb-pt">0 ms</dd></div><div><dt>${s('pStrat')}</dt><dd id="lb-ps">—</dd></div></dl>
    <p class="note" style="margin-top:14px">${s('warn')}</p></div>
    <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div></div>
   <div class="result lab-res" id="lb-res" aria-live="polite"><p style="margin:0">${s('empty')}</p></div>
@@ -116,16 +121,20 @@ function suffixes(){
   for (let n = 0; n <= 99; n++){ out.push(String(n)); out.push(String(n).padStart(2, '0')); out.push(n + '!'); }
   return [...new Set(out)];
 }
+const forms = (w, R) => { const f = [[w, R.plain], [cap(w), R.cap], [w.toUpperCase(), R.up], [leet(w), R.leet], [cap(leet(w)), R.capleet], [[...w].reverse().join(''), R.rev]]; const seen = new Set(); return f.filter(([x]) => !seen.has(x) && seen.add(x)); };
+function combos(R){ const top = DICT.slice(0, 60), out = []; for (const a of top) for (const b of top) if (a !== b) out.push([a + b, R.combo], [cap(a) + cap(b), R.combo + ' + ' + R.cap]); return out; }
+const CSUF = ['', '1', '123', '!'];
+const dictLabel = (r, x) => x ? `${r} + ${s('suf')} ${q(x)}` : r;
+const comboLabel = (r, y) => y ? `${r} + ${s('suf')} ${y}` : r;
 function* genDict(){
   const SUF = suffixes(), R = s('rule');
-  const forms = w => { const f = [[w, R.plain], [cap(w), R.cap], [w.toUpperCase(), R.up], [leet(w), R.leet], [cap(leet(w)), R.capleet], [[...w].reverse().join(''), R.rev]]; const seen = new Set(); return f.filter(([x]) => !seen.has(x) && seen.add(x)); };
-  for (const w of DICT) for (const [b, r] of forms(w)) for (const x of SUF) yield [b + x, x ? `${r} + ${s('suf')} ${q(x)}` : r];
-  const top = DICT.slice(0, 60);
-  for (const a of top) for (const b of top) if (a !== b) for (const [x, r] of [[a + b, R.combo], [cap(a) + cap(b), R.combo + ' + ' + R.cap]]) for (const y of ['', '1', '123', '!']) yield [x + y, y ? `${r} + ${s('suf')} ${y}` : r];
+  for (const w of DICT) for (const [b, r] of forms(w, R)) for (const x of SUF) yield [b + x, dictLabel(r, x)];
+  for (const [x, r] of combos(R)) for (const y of CSUF) yield [x + y, comboLabel(r, y)];
 }
 const SETS = [['0123456789', 'd'], ['abcdefghijklmnopqrstuvwxyz', 'l'], ['abcdefghijklmnopqrstuvwxyz0123456789', 'ld'],
   ['abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', 'uld'], [Array.from({length: 94}, (_, i) => String.fromCharCode(33 + i)).join(''), 'all']];
 const BUDGET = 1e8;
+const bruteLabel = m => `${m.n} × [${{d: '0-9', l: 'a-z', ld: 'a-z 0-9', uld: 'a-z A-Z 0-9', all: '94'}[m.id]}]`;
 function masks(){
   const m = [];
   SETS.forEach(([cs, id]) => { for (let n = 1; n <= 10; n++){ const size = Math.pow(cs.length, n); if (size <= BUDGET * 2) m.push({cs, n, size, id}); } });
@@ -136,18 +145,66 @@ let RUN = null;
 function start(){
   const pw = $('#lb-pw').value;
   if (!pw){ $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`; return; }
-  if (RUN) RUN.stop = true;
-  const R = RUN = {pw, stop: false, total: 0, t0: performance.now(), stage: 0, found: null};
+  stopRun(false);
+  const R = RUN = {pw, stop: false, total: 0, shown: 0, t0: performance.now(), stage: 0, found: null, box: $('#lb-steps')};
   [0, 1, 2].forEach(i => { $('#lb-st' + i).textContent = s('wait'); $('#lb-st' + i).className = 'pill c0'; $('#lb-bar' + i).style.width = '0'; $('#lb-n' + i).textContent = '0 ' + s('tries'); });
   $('#lb-run').disabled = true; $('#lb-stop').disabled = false;
   $('#lb-res').innerHTML = `<p style="margin:0">${s('running')}</p>`;
   hash(pw);
-  runGen(R, 0, genList(), TOP.length, () => runGen(R, 1, genDict(), estDict(), () => runBrute(R)));
+  /* a main-thread ticker: it keeps counting while the work runs elsewhere, so the page stays visibly alive */
+  R.timer = setInterval(() => prog(R), 100); prog(R);
+  if (!runWorker(R)) runLocal(R);
+}
+/* fallback when Web Workers are unavailable: the original main-thread code, in small slices */
+function runLocal(R){ runGen(R, 0, genList(), TOP.length, () => runGen(R, 1, genDict(), estDict(), () => runBrute(R))); }
+function prog(R){
+  if (!document.body.contains(R.box)) return;
+  $('#lb-pn').textContent = nf(R.shown); $('#lb-pt').textContent = ms(performance.now() - R.t0); $('#lb-ps').textContent = s('stages')[R.stage][0];
+}
+/* Heavy work in lab-worker.js (same-origin file, allowed by the CSP). The candidates are prepared here, in the same
+   order as the generators above, so the worker finds the same password after the same number of guesses. */
+function runWorker(R){
+  if (typeof Worker !== 'function') return false;
+  let w; try { w = new Worker('lab-worker.js'); } catch(e){ return false; }
+  const Rl = s('rule'), bases = DICT.flatMap(x => forms(x, Rl)), co = combos(Rl), suf = suffixes(), M = masks();
+  const size = [TOP.length, bases.length * suf.length + co.length * CSUF.length, BUDGET];
+  R.worker = w;
+  w.onmessage = e => {
+    const m = e.data; if (RUN !== R) return;
+    R.heard = true; R.stage = m.stage; R.shown = m.total;
+    if (m.t === 'p'){
+      if (R.marked !== m.stage){ R.marked = m.stage; mark(m.stage, 'c2', s('running')); }
+      $('#lb-n' + m.stage).textContent = nf(m.n) + ' ' + s('tries'); $('#lb-bar' + m.stage).style.width = Math.min(99, m.n / size[m.stage] * 100) + '%';
+    } else if (m.t === 's') finishStage(R, m.stage, m.n, false);
+    else if (m.t === 'd'){
+      R.total = m.total; finishStage(R, m.stage, m.n, !!m.hit);
+      const h = m.hit;
+      if (!h) return done(R, -1);
+      done(R, m.stage, h.k === 'l' ? '' : h.k === 'd' ? dictLabel(bases[h.b][1], suf[h.x]) : h.k === 'c' ? comboLabel(co[h.c][1], CSUF[h.y]) : bruteLabel(M[h.m]));
+    }
+  };
+  w.onerror = e => {
+    if (e.preventDefault) e.preventDefault();
+    w.terminate(); R.worker = null;
+    if (RUN === R){ R.total = 0; R.shown = 0; runLocal(R); }
+  };
+  w.postMessage({pw: R.pw, top: TOP, bases: bases.map(b => b[0]), suf, combos: co.map(c => c[0]), csuf: CSUF, masks: M.map(x => ({cs: x.cs, n: x.n})), budget: BUDGET});
+  return true;
+}
+/* Stop: terminate the worker (or end the main-thread slices) and say where the attack stood. */
+function stopRun(ui){
+  const R = RUN; if (!R) return;
+  R.stop = true; RUN = null; clearInterval(R.timer);
+  if (R.worker){ R.worker.terminate(); R.worker = null; }
+  if (!ui || !document.body.contains(R.box)) return;
+  prog(R); mark(R.stage, 'c0', s('stopped'));
+  $('#lb-run').disabled = false; $('#lb-stop').disabled = true; $('#lb-run').focus();
+  $('#lb-res').innerHTML = `<p style="margin:0">${s('resStop')(nf(R.shown), ms(performance.now() - R.t0))}</p>`;
 }
 function estDict(){ return DICT.length * 6 * suffixes().length * 0.85 + 60 * 59 * 8; }
 function mark(i, cls, txt){ const p = $('#lb-st' + i); if (p){ p.className = 'pill ' + cls; p.textContent = txt; } }
 function runGen(R, i, it, approx, next){
-  let n = 0; mark(i, 'c2', s('running'));
+  let n = 0; mark(i, 'c2', s('running')); R.stage = i;
   const step = () => {
     if (R.stop || !document.body.contains($('#lb-steps'))) return;
     const end = performance.now() + 30;
@@ -158,7 +215,7 @@ function runGen(R, i, it, approx, next){
         if (r.value[0] === R.pw){ finishStage(R, i, n, true); return done(R, i, r.value[1]); }
       }
     }
-    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / approx * 100) + '%';
+    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / approx * 100) + '%'; R.shown = R.total;
     setTimeout(step, 0);
   };
   step();
@@ -166,7 +223,7 @@ function runGen(R, i, it, approx, next){
 function finishStage(R, i, n, ok){ $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = '100%'; mark(i, ok ? 'c4' : 'c1', ok ? s('found') : s('notFound')); }
 function runBrute(R){
   const M = masks(), i = 2; let mi = 0, n = 0, idx = null, cur = null;
-  mark(i, 'c2', s('running'));
+  mark(i, 'c2', s('running')); R.stage = i;
   const target = R.pw;
   const step = () => {
     if (R.stop || !document.body.contains($('#lb-steps'))) return;
@@ -179,14 +236,14 @@ function runBrute(R){
       const cs = cur.cs, L1 = cs.length;
       for (let rep = 0; rep < 200; rep++){
         let prefix = ''; for (let k = 0; k < idx.length; k++) prefix += cs[idx[k]];
-        for (let c = 0; c < L1; c++){ n++; if (prefix + cs[c] === target){ R.total += n; finishStage(R, i, n, true); const lbl = {d: '0-9', l: 'a-z', ld: 'a-z 0-9', uld: 'a-z A-Z 0-9', all: '94'}[cur.id]; return done(R, i, `${cur.n} × [${lbl}]`); } }
+        for (let c = 0; c < L1; c++){ n++; if (prefix + cs[c] === target){ R.total += n; finishStage(R, i, n, true); return done(R, i, bruteLabel(cur)); } }
         let k = idx.length - 1; while (k >= 0 && ++idx[k] === L1){ idx[k] = 0; k--; }
         if (k < 0){ cur = null; break; }
         if (n >= BUDGET) break;
       }
       if (n >= BUDGET){ finishStage(R, i, n, false); R.total += n; return done(R, -1); }
     }
-    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / BUDGET * 100) + '%';
+    $('#lb-n' + i).textContent = nf(n) + ' ' + s('tries'); $('#lb-bar' + i).style.width = Math.min(99, n / BUDGET * 100) + '%'; R.shown = R.total + n;
     setTimeout(step, 0);
   };
   step();
@@ -197,6 +254,8 @@ function entropyGuesses(pw){
 }
 function done(R, i, rule){
   RUN = null; $('#lb-run').disabled = false; $('#lb-stop').disabled = true;
+  if (R.timer){ clearInterval(R.timer); R.shown = R.total; prog(R); }
+  if (R.worker){ R.worker.terminate(); R.worker = null; }
   const el = performance.now() - R.t0, sp = R.total / Math.max(el / 1000, 0.001);
   for (let k = i + 1; k < 3 && i >= 0; k++) mark(k, 'c0', s('skipped'));
   const found = i >= 0;
@@ -212,7 +271,8 @@ function hash(pw){
 }
 function init(){
   $('#lb-run').addEventListener('click', start);
-  $('#lb-stop').addEventListener('click', () => { if (RUN){ RUN.stop = true; RUN = null; } $('#lb-run').disabled = false; $('#lb-stop').disabled = true; });
+  stopRun(false);
+  $('#lb-stop').addEventListener('click', () => { if (RUN) stopRun(true); else { $('#lb-run').disabled = false; $('#lb-stop').disabled = true; } });
   $('#lb-show').addEventListener('change', e => { $('#lb-pw').type = e.target.checked ? 'text' : 'password'; });
   $('#lb-pw').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
   hash($('#lb-pw').value);
@@ -220,5 +280,5 @@ function init(){
   $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`;
 }
 CY.route('outil-labo', view, init);
-CY.hooks.push(h => { if (h !== 'outil-labo' && RUN){ RUN.stop = true; RUN = null; } });
+CY.hooks.push(h => { if (RUN && (h !== 'outil-labo' || !document.body.contains(RUN.box))) stopRun(false); });
 }
