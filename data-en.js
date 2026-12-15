@@ -8,7 +8,88 @@ const EN = {};
 
 EN.ARTICLES = [
 {
+slug: 'fraude-president-deepfake',
+pub: '2026-12-15',
+cat: 'Cybersecurity',
+titre: 'CEO fraud in the deepfake era',
+chapo: 'A familiar voice on the phone, a known face on a video call, an urgent and confidential transfer. Don’t try to be a fake detector: the defence is a check that no imitation can pass.',
+outil: ['#jeu-phishing', 'Practise spotting rigged requests with “Phishing or not?”'],
+corps: `
+<p>The scenario is an old one: a fake executive contacts an accountant or a finance manager and asks for an urgent, confidential transfer to an unfamiliar account. France’s national victim-assistance service, Cybermalveillance.gouv.fr, calls it the “CEO scam”: a variant of fake transfer order fraud, which also impersonates a supplier who has “changed banks” or an employee who wants their salary paid elsewhere. What has changed is the toolkit. With generative AI, imitating a voice or animating a face live during a video call has become easy to come by. “I recognised their voice” no longer proves anything.</p>
+<h2>What the numbers say</h2>
+<p>In September 2026, the research firm Gartner published a survey of 297 chief information security officers (CISOs), carried out between March and May. Over the previous twelve months, 41% reported at least one social engineering incident involving a deepfake during an employee audio call, and 36% during a video call. Email is still the main channel: 79% had dealt with a phishing or business email compromise incident.</p>
+<p>In the United States, the FBI’s Internet Crime Complaint Center (IC3) recorded 24,768 complaints about business email compromise (BEC), the family of scams that CEO fraud belongs to, in its 2025 report, with more than $3 billion in reported losses. For the first time, the report includes a section on AI: more than 22,000 complaints mentioned it. In France, the 2025 activity report of Cybermalveillance.gouv.fr ranks transfer fraud as the third threat for businesses and non-profits, with 13.5% of requests for assistance.</p>
+<h2>Why “spot the fake” isn’t enough</h2>
+<p>People are often told to look for flaws: a slightly metallic voice, a frozen gaze, lips out of sync. These clues exist, but they fade with every new generation of tools, and a poor connection is enough to hide them, or to make them appear in a perfectly real caller. Above all, the scam doesn’t rely on the quality of the imitation. It relies on pressure: urgency (“before 4 pm”), secrecy (“don’t tell anyone, it’s a confidential acquisition”), authority (“I’m the one asking”), flattery (“I’m counting on you”). Those levers already worked with a plain email.</p>
+<p>That is also Gartner’s first recommendation: move beyond training that teaches people to “spot the fake”, and make verification the normal response to any high-stakes request, whatever the channel.</p>
+<h2>Verify through a trusted channel</h2>
+<p>The principle fits in one sentence: never verify a request using the means that the request itself provides. The number on your screen, the video call link, the address replying to the email: the fraudster can control all of them. Use a channel you already knew beforehand.</p>
+<ol class="steps">
+<li><div><strong>Hang up and call back.</strong> Call the person back on the number in the company directory or the one saved in your phone, never the one that just appeared or that is given in the message.</div></li>
+<li><div><strong>Approve in pairs.</strong> No unusual transfer without a second person who approves it on their side. Cybermalveillance.gouv.fr recommends an internal verification and approval procedure with “no exceptions”: not even the CEO can ask for it to be skipped.</div></li>
+<li><div><strong>Agree on a code word.</strong> A word or a question known only to a few people, chosen in person and never written in an email. If the caller doesn’t know it, the conversation ends there.</div></li>
+<li><div><strong>Check every change of bank details.</strong> A supplier announcing a new account is checked by calling them back on the number in the contract or on past invoices, before any payment.</div></li>
+<li><div><strong>Give yourself the right to slow down.</strong> Put it in writing that no emergency justifies bypassing the procedure, and that nobody will ever be blamed for checking.</div></li>
+</ol>
+<p>These rules require no technical skills. They work just as well against a flawless deepfake as against a clumsy email, because they don’t depend on your ability to recognise the imitation.</p>
+<h2>Laying the groundwork</h2>
+<ul>
+<li><strong>Less public information.</strong> Limit what your website and social media say about who can order or carry out a transfer: it is the first thing fraudsters look for.</li>
+<li><strong>Well-protected mailboxes.</strong> A hacked mailbox makes the fraud very convincing, since the message then comes from the real address. Use a unique password and two-step verification, ideally phishing-resistant.</li>
+<li><strong>Drills.</strong> A fake call “from the director”, planned with management, tests the procedure without tricking anyone. You measure whether the check happened, not who fell for it.</li>
+<li><strong>The same reflex at home.</strong> The “loved one in distress” scam (“I’ve had an accident, send me money”) pulls the same levers. A family code word and a call back on the usual number defuse it.</li>
+</ul>
+<h2>If the money has already gone</h2>
+<p>Time is against you: the sooner the bank knows, the better the chances of stopping the funds.</p>
+<ol class="steps">
+<li><div><strong>Call the bank immediately</strong> and ask for the funds to be returned; alert accounting to stop any transfer still pending.</div></li>
+<li><div><strong>List the transactions</strong> already made, in progress or scheduled, and block the fraudulent bank details in the company’s software.</div></li>
+<li><div><strong>Keep the evidence:</strong> numbers, messages, emails, transfer orders, invoices.</div></li>
+<li><div><strong>Report it to the police as soon as possible:</strong> a quick complaint improves the chances of getting the money back. In France, the 17Cyber online service helps identify the incident and points victims in the right direction.</div></li>
+</ol>
+<p>The money isn’t always lost. In the United States, the IC3’s Recovery Asset Team reports having frozen $679 million in 2025.</p>
+<blockquote>Don’t try to work out whether the voice is real. Ask whether the request went through the procedure.</blockquote>
+`},
+{
+slug: 'compte-pirate-premiere-heure',
+pub: '2026-12-15',
+cat: 'Cybersecurity',
+titre: 'Hacked account: what to do in the first hour',
+chapo: 'Password rejected, messages sent in your name, an unknown sign-in: in the minutes that follow, the order of your steps matters as much as the steps themselves.',
+outil: ['#outil-mdp', 'Test the strength of your new password'],
+corps: `
+<p>A password that no longer works, messages sent in your name, a sign-in alert from a city you’ve never been to: your account has been hacked. It is one of the most common forms of cybercrime. In its 2025 activity report, France’s national victim-assistance service, Cybermalveillance.gouv.fr, ranks it as the top threat for businesses and non-profits (21% of assistance requests) and for local authorities (20.1%), and the second for individuals, with more than 11% of requests. Email, social media, online shopping or a work tool: the starting point is often a password stolen through phishing, guessed, or taken from a breach of another site where it was also used.</p>
+<p>Here is what to do, in order. These steps follow the “Account hacking” checklist published by Cybermalveillance.gouv.fr, grouped here into eight steps.</p>
+<h2>First of all: a clean device</h2>
+<p>If your password was stolen by spyware installed on your computer, changing it from that same computer amounts to handing it over a second time. At the slightest doubt (an attachment you opened, software you recently installed, odd behaviour), do everything from another up-to-date device: your phone, or the computer of someone you trust. You can deal with the suspicious device afterwards.</p>
+<h2>Eight steps for the first hour</h2>
+<ol class="steps">
+<li><div><strong>Take back control.</strong> If you can still sign in, do it right away. If not, use the service’s “forgot password” or “hacked account” procedure, by opening its app or typing its address yourself, never through a link you received. Report the hack to the service: it can lock the account and help you recover it.</div></li>
+<li><div><strong>Change the password.</strong> Make it long and unique; a password manager makes it easy to have a different one for every site. Also change it everywhere you used the same one: the attacker will try it elsewhere.</div></li>
+<li><div><strong>Sign out every session.</strong> An attacker who is already signed in may stay signed in after the password change. In the security settings, open the list of active devices and sessions, take a screenshot, then choose “sign out everywhere” or remove the devices you don’t know. Also remove any connected apps you don’t recognise.</div></li>
+<li><div><strong>Check what the attacker may have changed.</strong> Recovery phone number and email address: remove any you don’t know, or the attacker will take the account back through “forgot password”. For an email account, look at automatic forwarding rules and filters: a rule that copies your emails to an unknown address, or makes some of them disappear, lets the attacker keep reading in silence.</div></li>
+<li><div><strong>Turn on phishing-resistant two-step verification.</strong> A passkey or a security key is the best option: it only answers the real site. Failing that, an authenticator app is better than a text message, which is itself far better than nothing. Write down the backup codes and keep them somewhere safe.</div></li>
+<li><div><strong>Warn your contacts.</strong> A hacked account is often used to trick your friends, family or colleagues: a fake call for help, a link to a fake site, a request for money. Warn them through another channel, and ask them to ignore recent messages sent in your name.</div></li>
+<li><div><strong>Keep the evidence.</strong> Screenshots of sign-in alerts, unknown sessions, forwarding rules, messages sent or orders placed, with the date and time. Take them before deleting anything: you’ll need them for the police report, the bank or the insurer.</div></li>
+<li><div><strong>Report it.</strong> If payment details were saved, tell your bank and keep an eye on your accounts. File a report with the police, especially in cases of identity theft, blackmail or financial loss. For businesses in Europe, if personal data was exposed and there is a risk to the people concerned, the breach must be reported to the data protection authority (the CNIL in France) within 72 hours.</div></li>
+</ol>
+<h2>In France: where to turn</h2>
+<ul>
+<li><strong>17Cyber.</strong> The online help desk launched at the end of 2024 by the Ministry of the Interior and Cybermalveillance.gouv.fr, free and open day and night, for individuals as well as businesses, non-profits and local authorities. An online diagnostic identifies the type of attack and gives tailored advice; when the situation calls for it, a police officer or gendarme takes over by chat.</li>
+<li><strong>Cybermalveillance.gouv.fr.</strong> The national victim-assistance service publishes detailed checklists (hacked account, hacked mailbox, hacked social media) and the list of victim helplines.</li>
+</ul>
+<h2>After the first hour</h2>
+<p>Once you have the account back, take stock: posts or orders made in your name (delete or cancel them after taking screenshots), sign-in history, other accounts that shared the same password or the same recovery address. Have the suspicious device scanned or reinstalled. Then look for the cause: a booby-trapped email, a reused password, a code given over the phone to a fake adviser. That is the door to close so it doesn’t happen again.</p>
+<ul>
+<li><strong>A strong email account</strong>, because it is used to recover all your other accounts: protect it first.</li>
+<li><strong>Sign-in alerts turned on</strong>, so you hear about the next attempt straight away.</li>
+<li><strong>Never pass on a code</strong> by message or over the phone: a genuine service will not ask you for it.</li>
+</ul>
+<blockquote>In the first hour, you’re not looking for the culprit: you’re closing doors, in order, starting with the ones the attacker could reopen.</blockquote>
+`},
+{
 slug: 'prompt-injection-ia',
+pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'Prompt injection: securing AI assistants at work',
 chapo: 'An AI assistant that reads your email and acts on your behalf can end up obeying the wrong person. Understanding prompt injection means understanding why, and how to limit what the assistant can do when it gets fooled.',
@@ -54,6 +135,7 @@ corps: `
 `},
 {
 slug: 'passkeys-mfa',
+pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'Passkeys and phishing-resistant MFA',
 chapo: 'A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.',
@@ -98,6 +180,7 @@ corps: `
 `},
 {
 slug: 'sauvegarde-rancongiciel',
+pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'Ransomware: the backup that actually saves you',
 chapo: 'Having backups is not enough: attackers look for them and destroy them first. Here is how to keep one they can’t touch, and prove that it gets you back up and running.',

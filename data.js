@@ -30,7 +30,88 @@ const SITE = {
 
 const ARTICLES = [
 {
+slug: 'fraude-president-deepfake',
+pub: '2026-12-15',
+cat: 'Cybersécurité',
+titre: 'Fraude au président à l’heure des deepfakes',
+chapo: 'Une voix familière au téléphone, un visage connu en visioconférence, un virement urgent et confidentiel. Inutile de jouer au détecteur de faux : la parade, c’est une vérification que l’imitation ne peut pas passer.',
+outil: ['#jeu-phishing', 'S’entraîner à repérer les demandes piégées avec « Phishing ou pas ? »'],
+corps: `
+<p>Le scénario est ancien : un faux dirigeant contacte un comptable ou un responsable financier et réclame un virement urgent et confidentiel vers un compte inconnu. Cybermalveillance.gouv.fr l’appelle « arnaque au président » : c’est une variante de la fraude au faux ordre de virement (FOVI), qui imite aussi un fournisseur qui « change de banque » ou un salarié qui veut recevoir sa paie ailleurs. Ce qui change, c’est l’outil. Avec l’IA générative, imiter une voix ou animer un visage en direct pendant une visioconférence est devenu accessible. « J’ai reconnu sa voix » ne prouve plus rien.</p>
+<h2>Ce que disent les chiffres</h2>
+<p>En septembre 2026, le cabinet Gartner a publié une enquête menée de mars à mai auprès de 297 responsables de la sécurité des systèmes d’information (RSSI). Sur les douze mois précédents, 41 % déclaraient au moins un incident d’ingénierie sociale impliquant un deepfake lors d’un appel audio avec un employé, et 36 % lors d’un appel vidéo. L’email reste le premier canal : 79 % avaient connu un incident de phishing ou de compromission de messagerie professionnelle.</p>
+<p>Aux États-Unis, le rapport 2025 du centre de plaintes du FBI (IC3) recense 24 768 plaintes pour compromission de messagerie professionnelle (BEC, pour <em>business email compromise</em>), la famille d’escroqueries dont fait partie la fraude au président, pour plus de 3 milliards de dollars de pertes déclarées. Pour la première fois, ce rapport consacre une partie à l’IA : plus de 22 000 plaintes y faisaient référence. En France, le rapport d’activité 2025 de Cybermalveillance.gouv.fr place la fraude au virement au troisième rang des menaces pour les entreprises et associations, avec 13,5 % des demandes d’assistance.</p>
+<h2>Pourquoi « repérer le faux » ne suffit pas</h2>
+<p>On conseille souvent de guetter les défauts : une voix un peu métallique, un regard figé, des lèvres décalées. Ces indices existent, mais ils s’effacent à chaque nouvelle génération d’outils, et une mauvaise connexion suffit à les masquer, ou à en faire apparaître chez un interlocuteur bien réel. Surtout, l’arnaque ne repose pas sur la qualité de l’imitation. Elle repose sur la pression : l’urgence (« avant 16 heures »), le secret (« n’en parlez à personne, c’est une acquisition confidentielle »), l’autorité (« c’est moi qui vous le demande »), la flatterie (« je compte sur vous »). Ces ressorts fonctionnaient déjà avec un simple email.</p>
+<p>C’est aussi la première recommandation de Gartner : dépasser les formations qui apprennent à « repérer le faux », et faire de la vérification la réponse normale à toute demande à fort enjeu, quel que soit le canal.</p>
+<h2>Vérifier par un canal de confiance</h2>
+<p>Le principe tient en une phrase : on ne vérifie jamais une demande avec les moyens fournis par cette demande. Le numéro qui s’affiche, le lien de la visioconférence, l’adresse qui répond à l’email : l’escroc peut tout contrôler. On passe par un canal que l’on connaissait avant.</p>
+<ol class="steps">
+<li><div><strong>Raccrocher et rappeler.</strong> Rappelez la personne sur le numéro de l’annuaire interne ou celui enregistré dans votre téléphone, jamais sur celui qui vient de s’afficher ou qui figure dans le message.</div></li>
+<li><div><strong>Valider à deux.</strong> Pas de virement inhabituel sans une seconde personne qui le valide de son côté. Cybermalveillance.gouv.fr recommande une procédure de vérification et de validation hiérarchique « non dérogeable » : même le dirigeant ne peut pas demander qu’on la saute.</div></li>
+<li><div><strong>Convenir d’un mot de code.</strong> Un mot ou une question connus de quelques personnes seulement, choisis de vive voix et jamais écrits dans un email. Si l’interlocuteur ne le connaît pas, la conversation s’arrête là.</div></li>
+<li><div><strong>Contrôler tout changement de coordonnées bancaires.</strong> Un fournisseur qui annonce un nouveau compte se vérifie en le rappelant sur le numéro du contrat ou des anciennes factures, avant tout paiement.</div></li>
+<li><div><strong>Se donner le droit de ralentir.</strong> Écrivez noir sur blanc qu’aucune urgence ne justifie de contourner la procédure, et que personne ne se verra reprocher d’avoir vérifié.</div></li>
+</ol>
+<p>Ces règles ne demandent aucune compétence technique. Elles fonctionnent aussi bien contre un deepfake parfait que contre un email maladroit, parce qu’elles ne dépendent pas de votre capacité à reconnaître l’imitation.</p>
+<h2>Préparer le terrain</h2>
+<ul>
+<li><strong>Moins d’informations publiques.</strong> Limitez ce que le site et les réseaux sociaux disent de qui peut ordonner ou exécuter un virement : c’est la première chose que l’escroc cherche.</li>
+<li><strong>Des messageries bien protégées.</strong> Une boîte mail piratée rend la fraude très crédible, puisque le message part alors de la vraie adresse. Mot de passe unique et double authentification, idéalement résistante au phishing.</li>
+<li><strong>Des exercices.</strong> Un faux appel « du directeur », prévu avec la direction, permet de tester la procédure sans piéger personne. On mesure si la vérification a eu lieu, pas qui s’est fait avoir.</li>
+<li><strong>Le même réflexe à la maison.</strong> L’arnaque au proche en détresse (« j’ai eu un accident, envoie-moi de l’argent ») joue sur les mêmes ressorts. Un mot de code familial et un rappel sur le numéro habituel la désamorcent.</li>
+</ul>
+<h2>Si le virement est parti</h2>
+<p>Le temps joue contre vous : plus la banque est prévenue tôt, plus il y a de chances de bloquer les fonds.</p>
+<ol class="steps">
+<li><div><strong>Appeler la banque immédiatement</strong> et demander le retour des fonds ; prévenir la comptabilité pour arrêter tout virement encore en attente.</div></li>
+<li><div><strong>Recenser les opérations</strong> déjà faites, en cours ou programmées, et bloquer les coordonnées bancaires frauduleuses dans les logiciels de l’entreprise.</div></li>
+<li><div><strong>Garder les preuves :</strong> numéros, messages, emails, ordres de virement, factures.</div></li>
+<li><div><strong>Porter plainte au plus vite</strong> auprès de la police ou de la gendarmerie : une plainte rapide améliore les chances de récupérer l’argent. En France, le service en ligne 17Cyber aide à identifier l’incident et oriente les victimes.</div></li>
+</ol>
+<p>L’argent n’est pas toujours perdu. Aux États-Unis, l’équipe de récupération des fonds de l’IC3 indique avoir fait geler 679 millions de dollars en 2025.</p>
+<blockquote>Ne cherchez pas à savoir si la voix est vraie. Demandez-vous si la demande est passée par la procédure.</blockquote>
+`},
+{
+slug: 'compte-pirate-premiere-heure',
+pub: '2026-12-15',
+cat: 'Cybersécurité',
+titre: 'Compte piraté : que faire dans la première heure',
+chapo: 'Mot de passe refusé, messages envoyés en votre nom, connexion inconnue : dans les minutes qui suivent, l’ordre des gestes compte autant que les gestes eux-mêmes.',
+outil: ['#outil-mdp', 'Tester la force de votre nouveau mot de passe'],
+corps: `
+<p>Un mot de passe qui ne fonctionne plus, des messages envoyés en votre nom, une alerte de connexion depuis une ville inconnue : votre compte est piraté. C’est l’une des cybermalveillances les plus fréquentes. Dans son rapport d’activité 2025, Cybermalveillance.gouv.fr en fait la première menace pour les entreprises et associations (21 % des parcours d’assistance) comme pour les collectivités (20,1 %), et la deuxième pour les particuliers, avec plus de 11 % des demandes. Messagerie, réseau social, site marchand ou outil professionnel : le point de départ est souvent un mot de passe volé par phishing, deviné, ou récupéré dans la fuite d’un autre site où il servait aussi.</p>
+<p>Voici les gestes à faire, dans l’ordre. Ils reprennent la fiche réflexe « Piratage de compte » de Cybermalveillance.gouv.fr, regroupée ici en huit étapes.</p>
+<h2>Avant tout : un appareil sain</h2>
+<p>Si le mot de passe a été volé par un logiciel espion installé sur votre ordinateur, le changer depuis ce même ordinateur revient à le donner une seconde fois. Au moindre doute (pièce jointe ouverte, logiciel installé récemment, comportement étrange), faites les manipulations depuis un autre appareil à jour : votre téléphone, ou l’ordinateur d’un proche de confiance. Vous vous occuperez de l’appareil suspect ensuite.</p>
+<h2>Les huit gestes de la première heure</h2>
+<ol class="steps">
+<li><div><strong>Reprendre la main.</strong> Si vous pouvez encore vous connecter, faites-le tout de suite. Sinon, utilisez la procédure « mot de passe oublié » ou « compte piraté » du service, en ouvrant son application ou en tapant son adresse vous-même, jamais par un lien reçu. Signalez le piratage au service : il peut bloquer le compte et vous aider à le récupérer.</div></li>
+<li><div><strong>Changer le mot de passe.</strong> Choisissez-le long et unique ; un gestionnaire de mots de passe aide à en avoir un différent par site. Changez-le aussi partout où vous utilisiez le même : l’attaquant va l’essayer ailleurs.</div></li>
+<li><div><strong>Déconnecter toutes les sessions.</strong> Un attaquant déjà connecté peut le rester après le changement de mot de passe. Dans les réglages de sécurité, ouvrez la liste des appareils et des sessions actives, faites une capture d’écran, puis choisissez « se déconnecter partout » ou retirez les appareils inconnus. Retirez aussi les applications autorisées que vous ne reconnaissez pas.</div></li>
+<li><div><strong>Vérifier ce que l’attaquant a pu changer.</strong> Numéro de téléphone et adresse de récupération : supprimez ceux que vous ne connaissez pas, sinon il reprendra le compte par « mot de passe oublié ». Pour une messagerie, regardez les règles de transfert automatique et les filtres : une règle qui recopie vos emails vers une adresse inconnue, ou qui en fait disparaître certains, lui permet de continuer à lire en silence.</div></li>
+<li><div><strong>Activer une double authentification résistante au phishing.</strong> Une passkey ou une clé de sécurité est la meilleure option : elle ne répond que sur le vrai site. À défaut, une application d’authentification vaut mieux qu’un SMS, qui vaut lui-même bien mieux que rien. Notez les codes de secours et rangez-les en lieu sûr.</div></li>
+<li><div><strong>Prévenir vos contacts.</strong> Un compte piraté sert souvent à piéger vos proches ou vos collègues : faux appel à l’aide, lien vers un faux site, demande d’argent. Prévenez-les par un autre canal, et demandez-leur d’ignorer les messages récents envoyés en votre nom.</div></li>
+<li><div><strong>Garder les preuves.</strong> Captures d’écran des alertes de connexion, des sessions inconnues, des règles de transfert, des messages envoyés ou des commandes passées, avec la date et l’heure. Faites-les avant de supprimer quoi que ce soit : elles serviront pour la plainte, la banque ou l’assureur.</div></li>
+<li><div><strong>Signaler.</strong> Si des moyens de paiement étaient enregistrés, prévenez votre banque et surveillez vos comptes. Portez plainte auprès de la police ou de la gendarmerie, surtout en cas d’usurpation d’identité, de chantage ou de perte d’argent. Côté professionnel, si des données personnelles ont été exposées et qu’il existe un risque pour les personnes, la violation doit être notifiée à la CNIL sous 72 heures.</div></li>
+</ol>
+<h2>En France : vers qui se tourner</h2>
+<ul>
+<li><strong>17Cyber.</strong> Le guichet en ligne lancé fin 2024 par le ministère de l’Intérieur et Cybermalveillance.gouv.fr, gratuit et ouvert jour et nuit, pour les particuliers comme pour les entreprises, associations et collectivités. Un diagnostic en ligne identifie le type d’attaque et donne des conseils adaptés ; quand la situation le demande, un policier ou un gendarme prend le relais par tchat.</li>
+<li><strong>Cybermalveillance.gouv.fr.</strong> Le dispositif national d’assistance aux victimes publie des fiches réflexes détaillées (piratage de compte, de messagerie, de réseau social) et la liste des numéros d’aide aux victimes.</li>
+</ul>
+<h2>Après la première heure</h2>
+<p>Une fois le compte récupéré, faites le tour : publications ou commandes faites en votre nom (à supprimer ou annuler après capture), historique des connexions, autres comptes qui partageaient le même mot de passe ou la même adresse de récupération. Faites analyser ou réinstaller l’appareil suspect. Puis cherchez la cause : un email piégé, un mot de passe réutilisé, un code donné au téléphone à un faux conseiller. C’est elle qu’il faut fermer pour que cela ne recommence pas.</p>
+<ul>
+<li><strong>Une adresse email solide</strong>, car elle sert à récupérer tous les autres comptes : c’est elle qu’on protège en premier.</li>
+<li><strong>Des alertes de connexion activées</strong>, pour être prévenu dès la prochaine tentative.</li>
+<li><strong>Jamais de code transmis</strong> par message ou par téléphone : un vrai service ne vous le demandera pas.</li>
+</ul>
+<blockquote>Dans la première heure, on ne cherche pas le coupable : on ferme les portes, dans l’ordre, en commençant par celles que l’attaquant pourrait rouvrir.</blockquote>
+`},
+{
 slug: 'prompt-injection-ia',
+pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Injection de prompt : sécuriser les assistants IA en entreprise',
 chapo: 'Un assistant IA qui lit vos emails et agit pour vous peut obéir à la mauvaise personne. Comprendre l’injection de prompt, c’est comprendre pourquoi, et comment limiter ce qu’il peut faire s’il se laisse tromper.',
@@ -76,6 +157,7 @@ corps: `
 `},
 {
 slug: 'passkeys-mfa',
+pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Passkeys et MFA résistante au phishing',
 chapo: 'Un code reçu par SMS protège d’un mot de passe volé, mais pas d’un faux site qui le relaie en direct. Les passkeys changent la donne : elles refusent de fonctionner ailleurs que sur le vrai site.',
@@ -120,6 +202,7 @@ corps: `
 `},
 {
 slug: 'sauvegarde-rancongiciel',
+pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Rançongiciel : la sauvegarde qui sauve vraiment',
 chapo: 'Avoir des sauvegardes ne suffit pas : les attaquants les cherchent et les détruisent en premier. Voici comment en garder une qu’ils ne peuvent pas toucher, et prouver qu’elle permet de redémarrer.',
