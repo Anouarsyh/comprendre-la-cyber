@@ -52,6 +52,33 @@ const EXTRAS = {
    src: ['NIST SP 800-63B, révision 4 (2025) : recommandations sur l’authentification et le cycle de vie des mots de passe.',
          'OWASP Application Security Verification Standard (ASVS), chapitre consacré à l’authentification.',
          'ANSSI, recommandations relatives à l’authentification multifacteur et aux mots de passe (2021).']
+  },
+  'prompt-injection-ia': {
+   pts: ['Pour un modèle de langage, consignes et données sont le même texte : une instruction cachée dans un email ou une page web peut être suivie.',
+         'Le risque grimpe quand un assistant réunit données privées, contenu extérieur et moyen d’envoyer ou d’agir.',
+         'On ne peut pas empêcher toute injection : on limite ce que l’assistant peut faire (moindre privilège, validation humaine, sorties filtrées, journaux).'],
+   src: ['OWASP, « Top 10 for LLM Applications » (édition 2025) : l’injection de prompt y figure au premier rang.',
+         'NIST AI 100-2 E2025, « Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations » (2025).',
+         'ANSSI, « Recommandations de sécurité pour un système d’IA générative » (2024).',
+         'NCSC britannique, CISA et partenaires, « Guidelines for Secure AI System Development » (2023).']
+  },
+  'passkeys-mfa': {
+   pts: ['Un code reçu par SMS ou dans une application peut être relayé en direct par un faux site : la MFA classique n’arrête pas le phishing moderne.',
+         'Une passkey est liée au domaine du vrai site : sur une imitation, elle ne répond tout simplement pas.',
+         'La sécurité d’un compte se joue aussi à la récupération : deux authentificateurs, et un support qui vérifie vraiment l’identité.'],
+   src: ['W3C, recommandation « Web Authentication » (WebAuthn), et spécifications FIDO2 de la FIDO Alliance.',
+         'CISA, « Implementing Phishing-Resistant MFA » (2022).',
+         'NIST SP 800-63B, révision 4 (2025) : authentificateurs résistants au phishing et passkeys synchronisées.',
+         'ANSSI, recommandations relatives à l’authentification multifacteur et aux mots de passe (2021).']
+  },
+  'sauvegarde-rancongiciel': {
+   pts: ['Les attaquants cherchent les sauvegardes avant de chiffrer : il faut au moins une copie hors ligne ou immuable.',
+         'La règle 3-2-1-1-0 résume l’essentiel : trois copies, deux supports, une hors site, une intouchable, zéro erreur à la restauration.',
+         'Seule une restauration testée et chronométrée prouve qu’on saura redémarrer.'],
+   src: ['ANSSI et ministère de la Justice, « Attaques par rançongiciels, tous concernés : comment les anticiper et réagir en cas d’incident ? » (2020).',
+         'CISA et MS-ISAC, « #StopRansomware Guide » (mise à jour de 2023).',
+         'NIST IR 8374, « Ransomware Risk Management: A Cybersecurity Framework Profile » (2022).',
+         'Sophos, « The State of Ransomware 2024 » : enquête annuelle auprès d’organisations touchées.']
   }
  },
  en: {
@@ -103,6 +130,33 @@ const EXTRAS = {
    src: ['NIST SP 800-63B, revision 4 (2025): guidance on authentication and the password lifecycle.',
          'OWASP Application Security Verification Standard (ASVS), authentication chapter.',
          'ANSSI (France), recommendations on multi-factor authentication and passwords (2021).']
+  },
+  'prompt-injection-ia': {
+   pts: ['To a language model, instructions and data are the same text: an instruction hidden in an email or a web page may be followed.',
+         'The risk climbs when an assistant combines private data, outside content and a way to send or act.',
+         'You can’t prevent every injection: you limit what the assistant can do (least privilege, human approval, filtered outputs, logs).'],
+   src: ['OWASP, “Top 10 for LLM Applications” (2025 edition): prompt injection ranks first.',
+         'NIST AI 100-2 E2025, “Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations” (2025).',
+         'ANSSI (French national cybersecurity agency), “Security recommendations for a generative AI system” (2024).',
+         'UK NCSC, CISA and partners, “Guidelines for Secure AI System Development” (2023).']
+  },
+  'passkeys-mfa': {
+   pts: ['A code received by text or in an app can be relayed in real time by a fake site: classic MFA doesn’t stop modern phishing.',
+         'A passkey is bound to the real site’s domain: on a look-alike, it simply doesn’t answer.',
+         'Account security also depends on recovery: two authenticators, and a help desk that really checks identity.'],
+   src: ['W3C “Web Authentication” (WebAuthn) Recommendation, and the FIDO Alliance’s FIDO2 specifications.',
+         'CISA, “Implementing Phishing-Resistant MFA” (2022).',
+         'NIST SP 800-63B, revision 4 (2025): phishing-resistant authenticators and synced passkeys.',
+         'ANSSI, recommendations on multi-factor authentication and passwords (2021).']
+  },
+  'sauvegarde-rancongiciel': {
+   pts: ['Attackers look for backups before they encrypt: you need at least one offline or immutable copy.',
+         'The 3-2-1-1-0 rule sums it up: three copies, two media, one off site, one untouchable, zero restore errors.',
+         'Only a tested, timed restore proves you will be able to restart.'],
+   src: ['ANSSI and the French Ministry of Justice, “Ransomware attacks, all concerned: how to prevent them and respond to an incident” (2020).',
+         'CISA and MS-ISAC, “#StopRansomware Guide” (2023 update).',
+         'NIST IR 8374, “Ransomware Risk Management: A Cybersecurity Framework Profile” (2022).',
+         'Sophos, “The State of Ransomware 2024”: annual survey of organizations hit by ransomware.']
   }
  }
 };
