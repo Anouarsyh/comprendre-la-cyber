@@ -10,7 +10,7 @@ const EXTRAS = {
          'Une faille n’est fermée que lorsqu’un nouveau scan prouve qu’elle a disparu, et le délai réel se mesure chaque mois.'],
    src: ['NIST SP 800-40 rév. 4 (2022) : guide de planification de la gestion des correctifs en entreprise.',
          'FIRST, spécification CVSS v4.0 (2023) : comment se calcule la note de gravité.',
-         'CISA, catalogue « Known Exploited Vulnerabilities » : les failles exploitées en ce moment.',
+         'CISA, catalogue « Known Exploited Vulnerabilities » (KEV) : les failles dont l’exploitation est avérée.',
          'FIRST, modèle EPSS : la probabilité qu’une faille soit exploitée dans les 30 jours.']
   },
   'grc-en-5-minutes': {
@@ -49,8 +49,8 @@ const EXTRAS = {
    pts: ['La longueur bat la complexité : chaque caractère ajouté multiplie l’effort de l’attaquant.',
          'Une phrase de passe de plusieurs mots au hasard est à la fois solide et facile à retenir.',
          'Un gestionnaire de mots de passe et la double authentification font plus que n’importe quelle règle de composition.'],
-   src: ['NIST SP 800-63B : recommandations sur l’authentification et le cycle de vie des mots de passe.',
-         'OWASP Application Security Verification Standard, chapitre V2 (authentification).',
+   src: ['NIST SP 800-63B, révision 4 (2025) : recommandations sur l’authentification et le cycle de vie des mots de passe.',
+         'OWASP Application Security Verification Standard (ASVS), chapitre consacré à l’authentification.',
          'ANSSI, recommandations relatives à l’authentification multifacteur et aux mots de passe (2021).']
   }
  },
@@ -58,22 +58,22 @@ const EXTRAS = {
   'cycle-vulnerabilites': {
    pts: ['You can only protect what you know about: everything starts with an up-to-date inventory of assets and their owners.',
          'The CVSS score is not enough: real-world exploitation, exposure and asset criticality decide the true priority.',
-         'A flaw is only closed when a new scan proves it is gone, and the actual delay is measured every month.'],
+         'A flaw is only closed once a new scan proves it is gone, and real fix times are measured every month.'],
    src: ['NIST SP 800-40 rev. 4 (2022): guide to enterprise patch management planning.',
          'FIRST, CVSS v4.0 specification (2023): how the severity score is calculated.',
-         'CISA Known Exploited Vulnerabilities catalogue: flaws being exploited right now.',
+         'CISA Known Exploited Vulnerabilities (KEV) catalog: flaws with confirmed exploitation in the wild.',
          'FIRST EPSS model: the probability that a flaw is exploited within 30 days.']
   },
   'grc-en-5-minutes': {
    pts: ['Governance sets direction and responsibilities, risk management chooses where to act, compliance proves you do what you say.',
          'A risk is described by a scenario, a likelihood, an impact and an owner, not by a feeling.',
-         'Frameworks (ISO 27001, NIST CSF) are maps: you adapt them to your size, you do not copy them.'],
+         'Frameworks (ISO 27001, NIST CSF) are maps: you adapt them to your size rather than copying them word for word.'],
    src: ['ISO/IEC 27001:2022: requirements for an information security management system.',
          'ISO/IEC 27005:2022: guidance on managing information security risks.',
          'NIST Cybersecurity Framework 2.0 (2024): the “Govern” function joins the five original functions.']
   },
   'reperer-phishing': {
-   pts: ['A phishing email almost always plays on urgency, fear or the lure of a gain.',
+   pts: ['A phishing email almost always plays on urgency, fear or the promise of a reward.',
          'The sender’s real address and where the link really goes matter more than the logo and layout.',
          'When in doubt, check through another channel you know, and report the message rather than quietly deleting it.'],
    src: ['Cybermalveillance.gouv.fr (France): phishing quick guide.',
@@ -86,12 +86,12 @@ const EXTRAS = {
          'The next step is already here: algorithms designed to resist future quantum computers.'],
    src: ['Simon Singh, “The Code Book” (1999).',
          'Whitfield Diffie and Martin Hellman, “New Directions in Cryptography” (1976).',
-         'NIST FIPS 203, 204 and 205 (2024): the first standardised post-quantum algorithms.']
+         'NIST FIPS 203, 204 and 205 (2024): the first standardized post-quantum algorithms.']
   },
   'risque-incertitude': {
    pts: ['Risk can be calculated when the probabilities are known; uncertainty cannot be put into numbers.',
          'Rare, extreme events often outweigh everything a probability table had planned for.',
-         'Faced with uncertainty, bet on the ability to absorb the blow and recover: backups, continuity plans, margins.'],
+         'Faced with uncertainty, invest in the ability to absorb a blow and recover: backups, continuity plans, spare capacity.'],
    src: ['Frank Knight, “Risk, Uncertainty and Profit” (1921).',
          'Nassim Nicholas Taleb, “The Black Swan” (2007).',
          'ISO 31000:2018: risk management guidelines.']
@@ -100,8 +100,8 @@ const EXTRAS = {
    pts: ['Length beats complexity: every extra character multiplies the attacker’s effort.',
          'A passphrase of several random words is both strong and easy to remember.',
          'A password manager and two-factor authentication do more than any composition rule.'],
-   src: ['NIST SP 800-63B: guidance on authentication and the password lifecycle.',
-         'OWASP Application Security Verification Standard, chapter V2 (authentication).',
+   src: ['NIST SP 800-63B, revision 4 (2025): guidance on authentication and the password lifecycle.',
+         'OWASP Application Security Verification Standard (ASVS), authentication chapter.',
          'ANSSI (France), recommendations on multi-factor authentication and passwords (2021).']
   }
  }
