@@ -115,6 +115,9 @@ const S = {
   sumT: 'Synthèse', best: (n, s) => `Fonction la plus avancée : ${n} (${s} sur 100).`, worst: (n, s) => `Fonction à renforcer en premier : ${n} (${s} sur 100).`,
   missing: l => `Sans réponse pour l’instant : ${l}.`, naCount: n => `${n} question${n > 1 ? 's' : ''} marquée${n > 1 ? 's' : ''} « Sans objet », retirée${n > 1 ? 's' : ''} du calcul.`,
   keepT: 'Garder une trace', keepL: 'Le fichier JSON et le rapport sont produits dans cette page, sans rien envoyer.',
+  nextT: 'Et après ?', nextP: 'Ce score est un point de départ. Un regard extérieur ajoute votre contexte : quelles priorités traiter en premier, et avec quelles ressources.',
+  nextPriv: 'Ces liens ouvrent d’autres pages du site : aucune réponse ni aucun score n’est transmis.',
+  nextSvc: 'Voir l’offre de diagnostic', nextContact: 'Prendre contact',
   json: 'Exporter en JSON', print: 'Imprimer le rapport', jsonDone: f => `Fichier ${f} prêt : il est enregistré par votre navigateur.`,
   howT: 'Comment le score est calculé',
   how: ['Chaque réponse vaut de 0 à 4 points. « Sans objet » et les questions sans réponse sont retirés du calcul.',
@@ -216,6 +219,9 @@ const S = {
   sumT: 'Summary', best: (n, s) => `Most advanced function: ${n} (${s} out of 100).`, worst: (n, s) => `Function to strengthen first: ${n} (${s} out of 100).`,
   missing: l => `No answers yet: ${l}.`, naCount: n => `${n} question${n > 1 ? 's' : ''} marked “Not applicable”, left out of the score.`,
   keepT: 'Keep a record', keepL: 'The JSON file and the report are produced in this page, without sending anything.',
+  nextT: 'What next?', nextP: 'This score is a starting point. An outside view adds your context: which priorities to tackle first, and with what resources.',
+  nextPriv: 'These links open other pages of the site: no answer or score is passed on.',
+  nextSvc: 'See the assessment offer', nextContact: 'Get in touch',
   json: 'Export as JSON', print: 'Print the report', jsonDone: f => `File ${f} ready: your browser saves it.`,
   howT: 'How the score is calculated',
   how: ['Each answer is worth 0 to 4 points. “Not applicable” and unanswered questions are left out of the score.',
@@ -375,6 +381,8 @@ function view(){
     <div class="panelbox"><h3>${esc(s('sumT'))}</h3><div id="dg-sum"></div></div>
     <div class="panelbox"><h3>${esc(s('keepT'))}</h3><p class="note">${esc(s('keepL'))}</p><div class="btns"><button type="button" class="glowb" id="dg-json">${esc(s('json'))}</button><button type="button" class="alt" id="dg-print">${esc(s('print'))}</button></div><p class="note" id="dg-file" role="status" aria-live="polite"></p></div>
    </div>
+   <aside class="dg-next" aria-labelledby="dg-next-h"><div><h3 id="dg-next-h">${esc(s('nextT'))}</h3><p>${esc(s('nextP'))}</p><p class="note">${esc(s('nextPriv'))}</p></div>
+    <div class="btns"><a class="btn glow" href="#services">${esc(s('nextSvc'))} <span class="arrow" aria-hidden="true">→</span></a><a class="btn alt" href="#contact" id="dg-next-contact">${esc(s('nextContact'))}</a></div></aside>
    <details class="dg-how"><summary>${esc(s('howT'))}</summary><div class="dg-how-b"><ul>${s('how').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
   </section>
   <div class="box"><span class="kicker">${esc(s('lessons'))}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-risques">${esc(s('risks'))}</a><a class="btn alt" href="#article-grc-en-5-minutes">${esc(s('grc'))}</a></div></div>
@@ -524,6 +532,8 @@ function init(){
   });
   $('#dg-json').addEventListener('click', download);
   $('#dg-print').addEventListener('click', () => { buildReport(); window.print(); });
+  /* « Prendre contact » : seul le type de besoin est présélectionné dans le formulaire, aucune donnée du diagnostic ne suit */
+  $('#dg-next-contact').addEventListener('click', () => { if (CY.proNeed) CY.proNeed('diag'); });
 }
 CY.route('outil-diagnostic', view, init);
 })();
