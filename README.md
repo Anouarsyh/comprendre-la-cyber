@@ -13,6 +13,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `images/` : l'illustration de chaque article, outil et jeu (dessins originaux en SVG) (`<id>.svg` ; une image d'article est remplaçable par un .jpg ou .png du même nom en changeant l'extension dans `app.js`, fonction `cover`)
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
+- `game-config.js` : le jeu pédagogique « Trouvez l’erreur de configuration » (huit configurations fictives, record gardé dans le navigateur)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
