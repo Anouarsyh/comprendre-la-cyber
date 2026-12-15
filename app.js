@@ -505,7 +505,7 @@ ICONS['outil-diagnostic'] = '<path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z
 PICS.add('outil-diagnostic');
 /* Articles « injection de prompt », « passkeys » et « sauvegarde contre les rançongiciels » : liens dans les deux sens et icônes */
 Object.assign(REL, {
-  'prompt-injection-ia':['jeu-config','article-reperer-phishing','jeu-attaque'],
+  'prompt-injection-ia':['jeu-ia','jeu-config','article-reperer-phishing','jeu-attaque'],
   'passkeys-mfa':['jeu-phishing','article-mots-de-passe-longs','outil-mdp'],
   'sauvegarde-rancongiciel':['outil-risques','jeu-attaque','article-risque-incertitude']
 });
@@ -518,6 +518,12 @@ Object.assign(ICONS, {
  'passkeys-mfa':'<path d="M5 9.5a8 8 0 0 1 14 0"/><path d="M7.4 19.5a11 11 0 0 1-1-4.6 5.6 5.6 0 0 1 11.2 0v.6"/><path d="M10.2 21a13 13 0 0 1-1-5.9 2.8 2.8 0 0 1 5.6 0c0 1.7.2 3.3.8 4.9"/><path d="M12 15v.6c0 1.9.3 3.6 1 5.2"/>',
  'sauvegarde-rancongiciel':'<ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v12c0 1.4 2.9 2.5 6.5 2.5M16.5 5.5v4M3.5 11.5c0 1.4 2.9 2.5 6.5 2.5"/><path d="M21 17a3.8 3.8 0 1 1-1.1-2.7"/><path d="M20.3 12.3v2.2h-2.2"/>'
 });
+/* Jeu pédagogique « Assistant IA : sûr ou piégé ? » (code et textes dans game-ia.js, styles dans game-ia.css) : listes, liens, icône et image */
+UI.fr.games.push(['jeu-ia','Assistant IA : sûr ou piégé ?','Un assistant IA lit des emails et des pages, puis propose d’agir. Autorisez, bloquez ou demandez à l’humain : huit scénarios expliqués.']);
+UI.en.games.push(['jeu-ia','AI assistant: safe or trapped?','An AI assistant reads emails and pages, then proposes to act. Allow, block or ask the human: eight scenarios, each explained.']);
+REL['reperer-phishing'].push('jeu-ia');
+ICONS['jeu-ia'] = '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/><path d="m12 8.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>';
+PICS.add('jeu-ia');
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
