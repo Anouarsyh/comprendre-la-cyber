@@ -13,8 +13,8 @@ const SITE = {
   experience: '',      // ex : 8 ans en sécurité des systèmes d'information
   certifications: [],  // ex : ['ISO 27001 Lead Implementer', 'CompTIA Security+']
   bio: '',             // 2 ou 3 phrases sur ton parcours
-  email: '',           // adresse de contact publique
-  linkedin: '',        // lien complet vers ton profil LinkedIn
+  email: 'anouar.sayah03@gmail.com',           // adresse de contact publique
+  linkedin: 'https://www.linkedin.com/in/sayahanouar/',        // lien complet vers ton profil LinkedIn
   github: '',          // lien complet vers ton profil GitHub
   tarif: '',           // ex : 'Session d’une heure : 10 $'
 
