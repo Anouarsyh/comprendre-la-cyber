@@ -13,6 +13,7 @@ const auteur = () => SITE.nom ? esc(SITE.nom) : 'l’auteur';
 document.title = SITE.nomSite;
 $('#site-name').textContent = SITE.nomSite;
 $('#foot-name').textContent = SITE.nom ? SITE.nomSite + ' · ' + SITE.nom : SITE.nomSite;
+$('#year').textContent = new Date().getFullYear();
 
 const TOOLS = [
  {id:'outil-risques', t:'Registre et matrice des risques', d:'Notez vos risques, évaluez-les et voyez-les se placer sur une matrice 5 × 5.'},
@@ -25,9 +26,17 @@ const GAMES = [
 ];
 
 /* ---------- shared pieces ---------- */
+const ICONS = {
+ 'outil-risques':'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/>',
+ 'outil-vulns':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="3"/>',
+ 'outil-mdp':'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>',
+ 'jeu-phishing':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/><path d="M17 15.5h.01"/>',
+ 'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>'
+};
+const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>` : '';
 const card = a => `<a class="card" href="#article-${a.slug}"><span class="kicker">${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">Lire · ${minutes(a.corps)} min</span></a>`;
-const toolCard = t => `<a class="card" href="#${t.id}"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><span class="go">Ouvrir</span></a>`;
-const head = (k, t, l) => `<div class="wrap page-h"><span class="kicker">${k}</span><h1>${t}</h1>${l ? `<p class="lead">${l}</p>` : ''}</div>`;
+const toolCard = (t, cls = '') => `<a class="card ${cls}" href="#${t.id}">${icon(t.id)}<h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><span class="go">Ouvrir</span></a>`;
+const head = (k, t, l) => `<div class="wrap page-h"><span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${t}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
 
 function ring(active){
   const n = CYCLE.length, cx = 200, cy = 200, r1 = 112, r2 = 184, gap = 2;
@@ -38,22 +47,60 @@ function ring(active){
     const [x0,y0] = pt(r2,a0), [x1,y1] = pt(r2,a1), [x2,y2] = pt(r1,a1), [x3,y3] = pt(r1,a0);
     segs += `<path class="seg${i === active ? ' on' : ''}" data-i="${i}" d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z"><title>${esc(s.nom)}</title></path>`;
     const [lx,ly] = pt((r1 + r2) / 2, (a0 + a1) / 2);
-    lbls += `<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="12">${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
+    lbls += `<text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
   });
-  return `<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="Cycle de gestion des vulnérabilités en six étapes">${segs}${lbls}<text class="mid" x="200" y="190" text-anchor="middle">Gestion des</text><text class="mid" x="200" y="214" text-anchor="middle">vulnérabilités</text><text class="mid2" x="200" y="240" text-anchor="middle">une boucle continue</text></svg>`;
+  return `<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="Cycle de gestion des vulnérabilités en six étapes"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" fill="#22d3ee"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">Gestion des</text><text class="mid" x="200" y="220" text-anchor="middle">vulnérabilités</text><text class="mid2" x="200" y="246" text-anchor="middle">une boucle continue</text></svg>`;
 }
 
 /* ---------- pages ---------- */
 function home(){
+  const nT = TOOLS.length, nG = GAMES.length;
+  const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
   return `<section class="hero"><div class="wrap hero-g"><div>
-  <h1>La cybersécurité, expliquée clairement.</h1>
-  <p class="lead">Articles, outils interactifs et petits jeux pour comprendre la sécurité informatique, la gestion des risques et des vulnérabilités, sans jargon inutile.</p>
-  <div class="btns"><a class="btn" href="#articles">Lire les articles</a><a class="btn alt" href="#outils">Essayer les outils</a></div>
-  </div><a class="hero-art" href="#outil-vulns" aria-label="Ouvrir le cycle de gestion des vulnérabilités">${ring(2)}</a></div></section>
-  <section class="band"><div class="wrap"><h2>Derniers articles</h2><div class="cards">${ARTICLES.slice(0,3).map(card).join('')}</div><a href="#articles">Voir tous les articles</a></div></section>
-  <section class="band panel"><div class="wrap"><h2>Outils et simulations</h2><div class="cards">${TOOLS.map(toolCard).join('')}${GAMES.map(toolCard).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><h2>Au-delà de la technique</h2><p class="lead">Histoire, philosophie et science éclairent aussi la sécurité.</p><div class="cards">${ARTICLES.slice(3).map(card).join('')}</div></div></section>
-  <section class="band ink"><div class="wrap"><h2>Un sujet vous bloque ?</h2><p style="max-width:60ch">Politique de sécurité, analyse de risques, priorisation de vulnérabilités, usage de l’IA : je vous aide à comprendre, à débloquer la situation et à avancer avec un plan clair.</p><div class="btns"><a class="btn alt" href="#a-propos">Comment je peux aider</a></div></div></section>`;
+  <a class="badge fade-up" href="#jeu-attaque"><b>Nouveau</b>Simulation : arrêtez la chaîne d’attaque <span class="arrow">→</span></a>
+  <h1 class="fade-up d1">La cybersécurité,<br><em class="grad">enfin claire.</em></h1>
+  <p class="lead fade-up d2">Articles, outils interactifs et petits jeux pour comprendre la sécurité informatique, la gestion des risques et des vulnérabilités, sans jargon inutile.</p>
+  <div class="btns fade-up d3"><a class="btn glow" href="#articles">Lire les articles <span class="arrow">→</span></a><a class="btn alt" href="#outils">Essayer les outils</a></div>
+  <div class="stats fade-up d4"><div><b>${ARTICLES.length}</b><span>articles de fond</span></div><div><b>${nT}</b><span>outils interactifs</span></div><div><b>${nG}</b><span>jeux et simulations</span></div><div><b>0</b><span>donnée envoyée</span></div></div>
+  </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="Ouvrir le cycle de gestion des vulnérabilités">${ring(2)}</a></div></section>
+  <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">Le blog</span><h2>Derniers <em>articles</em></h2></div><a class="more" href="#articles">Tous les articles <span class="arrow">→</span></a></div><div class="cards">${ARTICLES.slice(0,3).map(card).join('')}</div></div></section>
+  <section class="band panel rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">Laboratoire</span><h2>Outils et <em>simulations</em></h2><p class="lead">Tout tourne dans votre navigateur. Rien n’est envoyé, rien n’est enregistré ailleurs que chez vous.</p></div></div>
+  <div class="bento">
+   <a class="card big" href="#outil-vulns">${icon('outil-vulns')}<h3>${esc(TOOLS[1].t)}</h3><p>${esc(TOOLS[1].d)}</p>
+    <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>scan · réseau-demo</span></div><div class="term-b" id="term"></div></div><span class="go">Ouvrir la simulation</span></a>
+   <a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(TOOLS[0].t)}</h3><p>${esc(TOOLS[0].d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">Ouvrir</span></a>
+   <a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(TOOLS[2].t)}</h3><p>${esc(TOOLS[2].d)}</p><span class="go">Ouvrir</span></a>
+   ${GAMES.map(g => toolCard(g, 'w3')).join('')}
+  </div></div></section>
+  <section class="band rv"><div class="wrap"><div class="sec-h"><div><span class="kicker">Culture</span><h2>Au-delà de la <em>technique</em></h2><p class="lead">Histoire, philosophie et science éclairent aussi la sécurité.</p></div></div><div class="cards">${ARTICLES.slice(3).map(card).join('')}</div></div></section>
+  <section class="band rv"><div class="wrap"><div class="cta"><span class="kicker">Accompagnement</span><h2>Un sujet vous <em>bloque</em> ?</h2><p>Politique de sécurité, analyse de risques, priorisation de vulnérabilités, usage de l’IA : je vous aide à comprendre, à débloquer la situation et à avancer avec un plan clair.</p><div class="btns"><a class="btn glow" href="#a-propos">Comment je peux aider <span class="arrow">→</span></a><a class="btn alt" href="#contact">Me contacter</a></div></div></div></section>`;
+}
+
+/* ---------- home terminal (fictional demo scan) ---------- */
+const TERM = [
+ ['<span class="pr">$</span> <span class="hi">inventaire --réseau demo</span>', 500],
+ ['  42 actifs trouvés · 3 sans responsable', 700],
+ ['<span class="pr">$</span> <span class="hi">scan --vulnérabilités</span>', 500],
+ ['  <span class="ko">● CRITIQUE</span>  passerelle VPN   exploit actif · Internet', 650],
+ ['  <span class="wa">● ÉLEVÉ</span>     serveur web      exploit public', 650],
+ ['  <span class="ok">● FAIBLE</span>    poste de test    isolé', 650],
+ ['<span class="pr">$</span> <span class="hi">prioriser --contexte</span>', 500],
+ ['  <span class="ok">✓</span> P1 sous 7 jours : passerelle VPN', 2600]
+];
+let termTimer = null;
+function runTerm(){
+  clearTimeout(termTimer);
+  const el = $('#term'); if (!el) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.innerHTML = TERM.map(l => l[0]).join('\n'); return; }
+  let k = 0, out = [];
+  const step = () => {
+    if (!document.body.contains(el)) return;
+    if (k >= TERM.length){ k = 0; out = []; }
+    out.push(TERM[k][0]);
+    el.innerHTML = out.join('\n') + ' <span class="cur"></span>';
+    termTimer = setTimeout(step, TERM[k++][1]);
+  };
+  step();
 }
 
 let catF = 'Tous';
@@ -71,12 +118,12 @@ function article(slug){
   const i = ARTICLES.findIndex(a => a.slug === slug);
   if (i < 0) return notFound();
   const a = ARTICLES[i], nx = ARTICLES[(i + 1) % ARTICLES.length];
-  return `<article class="art"><p style="padding-top:28px" class="small"><a href="#articles">Articles</a> · ${esc(a.cat)}</p>
-  <h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p>
-  <div class="meta">Par ${auteur()} · ${minutes(a.corps)} min de lecture</div>
+  return `<article class="art"><p class="crumb fade-up"><a href="#articles">Articles</a> / ${esc(a.cat)}</p>
+  <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
+  <div class="meta"><span>Par ${auteur()}</span><span>·</span><span>${minutes(a.corps)} min de lecture</span><span>·</span><span>${esc(a.cat)}</span></div>
   ${a.corps}
-  ${a.outil ? `<div class="box"><h3>À essayer</h3><a class="btn" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
-  <p class="small muted">Article suivant</p><a class="card" href="#article-${nx.slug}"><span class="kicker">${esc(nx.cat)}</span><h3>${esc(nx.titre)}</h3></a></article>`;
+  ${a.outil ? `<div class="box"><span class="kicker">À essayer</span><h3>Passez à la pratique</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
+  <p class="crumb" style="padding-top:8px">Article suivant</p><a class="card" href="#article-${nx.slug}"><span class="kicker">${esc(nx.cat)}</span><h3>${esc(nx.titre)}</h3><span class="go">Lire</span></a></article>`;
 }
 
 function outils(){
@@ -346,7 +393,7 @@ function about(){
   <h2>Formats</h2>
   <ul><li>Session individuelle en visio, pour répondre à vos questions ou débloquer un point précis.</li><li>Accompagnement sur un projet, sur quelques semaines.</li><li>Atelier de sensibilisation pour une petite équipe.</li></ul>
   ${SITE.tarif ? `<p><strong>Tarif :</strong> ${esc(SITE.tarif)}</p>` : ''}
-  <div class="btns"><a class="btn" href="#contact">Me contacter</a></div>
+  <div class="btns"><a class="btn glow" href="#contact">Me contacter <span class="arrow">→</span></a></div>
   <p class="note" style="margin-top:20px">Les contenus de ce site sont personnels et ne représentent aucune organisation.</p></div></div></div>`;
 }
 function contact(){
@@ -375,7 +422,29 @@ function render(){
   document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + sec));
   if (h !== last) window.scrollTo(0, 0);
   last = h;
+  reveal(); runTerm(); readProgress();
 }
+/* ---------- polish: reveal, spotlight, reading bar, theme ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
+function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, {passive:true});
+function readProgress(){
+  const bar = $('#readbar'), art = document.querySelector('.art');
+  if (!art){ bar.style.width = '0'; return; }
+  const max = art.offsetTop + art.offsetHeight - innerHeight;
+  bar.style.width = Math.min(100, Math.max(0, (scrollY - art.offsetTop + 80) / Math.max(1, max - art.offsetTop + 80) * 100)) + '%';
+}
+addEventListener('scroll', readProgress, {passive:true});
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('cyber-theme', t); } catch(e){}
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f6f7fb' : '#06080d';
+});
 new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-l])').forEach(c => { const t = c.closest('table'); c.dataset.l = t.rows[0].cells[c.cellIndex]?.textContent || ''; })).observe(main, {childList:true, subtree:true});
 window.addEventListener('hashchange', render);
 render();

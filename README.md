@@ -1,6 +1,8 @@
 # Comprendre la cyber
 
-Site statique (HTML, CSS, JavaScript), sans étape de compilation, prêt pour GitHub Pages.
+Site statique (HTML, CSS, JavaScript), sans étape de compilation, publié avec GitHub Pages : https://anouarsyh.github.io/comprendre-la-cyber/
+
+Design sombre par défaut, avec un bouton en haut à droite pour passer au thème clair.
 
 - `index.html` : la structure commune (menu, pied de page)
 - `style.css` : l'apparence
