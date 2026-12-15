@@ -1113,3 +1113,6 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .bento .card.big{font:var(--fs-m)/1.65 var(--sans);letter-spacing:normal}
 .home-hero .badge b{flex:none}
 .hero-live .bg-glow{animation-play-state:paused}
+/* les listes de l’accueil ne prennent pas le retrait des listes de texte (.wrap ul) */
+.wrap :is(ul.trust,ul.hs-leg,ul.fb-list,ol.essays){padding-left:0}
+.wrap ul.hs-leg{padding-left:14px}
