@@ -308,7 +308,7 @@ function chrome(){
   $('#skip').textContent = t('skip');
   const li = id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></a></li>` : ''; };
   /* a rubric with families (games) shows one labelled sub-group per family, educational first */
-  const fams = (r, ul, pre, hd = 'div') => r[4] ? r[4].map(([f, n, to, ids]) => `<div class="fam-g fam-${f}" role="group" aria-labelledby="${pre}-${f}"><${hd} class="fam-h"><a id="${pre}-${f}" href="#${to}">${svgi('fam-' + f)}${esc(n)}</a></${hd}>${ul(ids)}</div>`).join('') : ul(r[3]);
+  const fams = (r, ul, pre, hd = 'div') => r[4] ? `<div class="fams">${r[4].map(([f, n, to, ids]) => `<div class="fam-g fam-${f}" role="group" aria-labelledby="${pre}-${f}"><${hd} class="fam-h"><a id="${pre}-${f}" href="#${to}">${svgi('fam-' + f)}${esc(n)}</a></${hd}>${ul(ids)}</div>`).join('')}</div>` : ul(r[3]);
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
   nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
@@ -890,12 +890,8 @@ function related(h){
   if (x.type === 'article') rel = REL[h.slice(8)] || [];
   else rel = [...Object.keys(REL).filter(s => REL[s].includes(h)).map(s => 'article-' + s), ...Object.values(REL).flat().filter(id => id !== h && Object.keys(REL).some(s => REL[s].includes(h) && REL[s].includes(id)))];
   rel = [...new Set(rel)].filter(id => id !== h);
-  /* a game stays in its family: no game of the other family, and at least one game of its own when there is one */
-  if (F){
-    rel = rel.filter(id => !id.startsWith('jeu-') || list.includes(id));
-    const mates = list.filter(id => id !== h), far = mates.filter(id => id !== list[(i + 1) % n] && id !== list[(i + n - 1) % n]);
-    if (mates.length && !rel.slice(0, 3).some(id => list.includes(id))) rel.splice(2, 0, far[0] || mates[0]);
-  }
+  /* a game stays in its family: no game of the other family; free slots are filled from its own family below */
+  if (F) rel = rel.filter(id => !id.startsWith('jeu-') || list.includes(id));
   rel = rel.slice(0, 3).map(item).filter(Boolean);
   if (rel.length < 3) rel.push(...list.filter(id => id !== h && !rel.some(r => r.id === id)).slice(0, 3 - rel.length).map(item));
   const pv = item(list[(i + n - 1) % n]), nx = item(list[(i + 1) % n]);

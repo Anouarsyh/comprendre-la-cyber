@@ -191,7 +191,7 @@ function draw(focus){
     const m = score === n ? g('perfect') : score >= 6 ? g('good') : g('low');
     box.innerHTML = `<div class="result"><div class="big">${score} / ${n}</div><div>${m}${newBest ? `<br><strong>${g('newBest')}</strong>` : ''}<br><span class="muted small">${g('best')}${sep()}${b} / ${n}</span></div></div>
     <h2 class="cfg-sum-h" id="cfg-sum" tabindex="-1">${g('sumT')}</h2>
-    <ol class="cfg-sum">${Rs.map((r, i) => { const ok = picks[i] === r.k; return `<li class="${ok ? 'ok' : 'ko'}"><span class="cfg-st">${ok ? '✓' : '✗'} ${ok ? g('okL') : g('koL')}</span><b>${esc(r.t)}</b><code>${esc(r.l[r.k])}</code><span class="small muted">${esc(r.fix)}</span></li>`; }).join('')}</ol>
+    <ol class="cfg-sum">${Rs.map((r, i) => { const ok = picks[i] === r.k; return `<li class="${ok ? 'ok' : 'ko'}"><span class="cfg-st">${ok ? '✓' : '✗'} ${ok ? g('okL') : g('koL')}</span><b>${esc(r.t)}</b><code>${esc(r.l[r.k].replace(/\s{2,}/g, ' '))}</code><span class="small muted">${esc(r.fix)}</span></li>`; }).join('')}</ol>
     <div class="btns" style="margin-top:16px"><button type="button" id="cfg-again">${g('again')}</button><a class="btn alt" href="#article-grc-en-5-minutes">${g('more')}</a></div>`;
     if (focus) $('#cfg-sum').focus();
     return;
@@ -224,7 +224,7 @@ function init(){
     if (e.target.closest('#cfg-again')){ idx = 0; picks = []; newBest = false; draw(true); return; }
     if (e.target.closest('#cfg-next')){
       idx++;
-      if (idx >= R().length){ const s = picks.filter((p, i) => p === R()[i].k).length, b = best(); newBest = b == null || s > b; if (newBest) store.set(BK, s); }
+      if (idx >= R().length){ const s = picks.filter((p, i) => p === R()[i].k).length, b = best(); newBest = b != null && s > b; if (b == null || s > b) store.set(BK, s); }
       draw(true); return;
     }
     const b = e.target.closest('.cfg-line'); if (!b || b.disabled || picks.length > idx) return;
