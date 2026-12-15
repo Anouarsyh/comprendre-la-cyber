@@ -13,6 +13,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `images/` : l'illustration de chaque article, outil et jeu (dessins originaux en SVG) (`<id>.svg` ; une image d'article est remplaçable par un .jpg ou .png du même nom en changeant l'extension dans `app.js`, fonction `cover`)
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
+- `game-config.js` : le jeu pédagogique « Trouvez l’erreur de configuration » (huit configurations fictives, record gardé dans le navigateur)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
 - `sectest.js` : l’analyseur d’en-têtes de sécurité (il lit seulement les en-têtes collés, aucune requête réseau) ; son test se lance avec `node tests/sectest.test.mjs`
 - `search.js` : la recherche rapide sur tout le site (bouton loupe, touche « / », Ctrl+K ou Cmd+K) ; l'index est construit dans le navigateur à partir des contenus, rien n'est envoyé

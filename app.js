@@ -295,6 +295,17 @@ Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l�
 Object.assign(UI.en, { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] });
 UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
 UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
+/* Two families of games: educational (learn a security reflex) and just for fun. Every menu, badge and pager uses them. */
+UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit configurations fictives, une ligne dangereuse dans chacune : repérez-la et découvrez le bon réglage.']);
+UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
+Object.assign(UI.fr, {
+  gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'},
+  badgeT:'Jeu pédagogique : trouvez l’erreur de configuration'
+});
+Object.assign(UI.en, {
+  gEdu:'Educational', gFun:'Just for fun', funBadge:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'},
+  badgeT:'Educational game: spot the misconfiguration'
+});
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content, paths ---------- */
 Object.assign(UI.fr, {
@@ -332,10 +343,10 @@ Object.assign(UI.en, {
 /* Links between parts of the site: each article points to the tools and games that put it into practice. */
 const REL = {
   'cycle-vulnerabilites':['outil-vulns','jeu-attaque','outil-risques'],
-  'grc-en-5-minutes':['outil-risques','outil-vulns','jeu-attaque'],
+  'grc-en-5-minutes':['outil-risques','jeu-config','outil-vulns','jeu-attaque'],
   'reperer-phishing':['jeu-phishing','jeu-attaque','outil-mdp'],
   'histoire-chiffrement':['outil-mdp','outil-labo','jeu-code'],
-  'risque-incertitude':['outil-risques','outil-vulns'],
+  'risque-incertitude':['outil-risques','outil-vulns','jeu-config'],
   'mots-de-passe-longs':['outil-mdp','outil-labo','jeu-code']
 };
 
@@ -345,6 +356,10 @@ const auteur = () => SITE.nom ? esc(SITE.nom) : t('author');
 const TOOLS = () => t('tools').map(([id, tt, d]) => ({id, t:tt, d}));
 const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
 const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
+/* game families: [key, name, hub anchor route, game ids] */
+const FAMS = () => [['edu', t('gEdu'), 'jeux-pedagogiques', GAMES().map(x => x.id)], ['fun', t('gFun'), 'jeux-detente', FUN().map(x => x.id)]];
+const famOf = id => (FAMS().find(F => F[3].includes(id)) || [''])[0];
+const famTag = f => f ? `<span class="fam-badge fam-${f}">${svgi('fam-' + f)}${t('famLbl')[f]}</span>` : '';
 const COVERS = {};
 const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
 const EX = slug => (typeof EXTRAS !== 'undefined' && EXTRAS[LANG] && EXTRAS[LANG][slug]) || null;
@@ -358,12 +373,12 @@ function item(id){
   }
   const x = [...TOOLS(), ...GAMES(), ...FUN()].find(y => y.id === id); if (!x) return null;
   const tool = id.startsWith('outil');
-  return {id, href:'#' + id, type: tool ? 'tool' : 'game', t:x.t, d:x.d, sub: t('typ')[tool ? 'tool' : 'game'], ic:id, rub: tool ? 'outils' : 'jeux'};
+  return {id, href:'#' + id, type: tool ? 'tool' : 'game', fam: famOf(id), t:x.t, d:x.d, sub: t('typ')[tool ? 'tool' : 'game'], ic:id, rub: tool ? 'outils' : 'jeux'};
 }
 const RUBRICS = () => [
   ['articles', t('nav')[0], t('megaA'), D().ARTICLES.map(a => 'article-' + a.slug)],
   ['outils', t('nav')[1], t('megaT'), TOOLS().map(x => x.id)],
-  ['jeux', t('nav')[2], t('megaG'), [...GAMES(), ...FUN()].map(x => x.id)]
+  ['jeux', t('nav')[2], t('megaG'), [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
 function chrome(){
   document.documentElement.lang = LANG;
@@ -373,13 +388,15 @@ function chrome(){
   $('#foot-name').textContent = SITE.nom ? name + ' · ' + SITE.nom : name;
   $('#skip').textContent = t('skip');
   const li = id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></a></li>` : ''; };
+  /* a rubric with families (games) shows one labelled sub-group per family, educational first */
+  const fams = (r, ul, pre, hd = 'div') => r[4] ? `<div class="fams">${r[4].map(([f, n, to, ids]) => `<div class="fam-g fam-${f}" role="group" aria-labelledby="${pre}-${f}"><${hd} class="fam-h"><a id="${pre}-${f}" href="#${to}">${svgi('fam-' + f)}${esc(n)}</a></${hd}>${ul(ids)}</div>`).join('')}</div>` : ul(r[3]);
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
-  nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div><ul>${ids.map(li).join('')}</ul></div></div></div>`).join('') +
+  nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
     `<div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a><ul>${ids.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul></div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
-  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2><ul>${ids.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul></div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li></ul></div></nav>`;
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
+  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li></ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
@@ -423,6 +440,9 @@ const ICONS = {
  'jeu-serpent':'<path d="M4 18c0-3 2-4 4-4s4 1 4-2-2-3-2-5a3 3 0 0 1 6 0"/><circle cx="17.5" cy="7" r=".6"/><rect x="16" y="15" width="4" height="4" rx="1"/>',
  'jeu-code':'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/><path d="M18 10v4"/>',
  'jeu-memoire':'<rect x="3" y="4" width="8" height="10" rx="1.5"/><rect x="13" y="10" width="8" height="10" rx="1.5"/><path d="M7 8v2M17 14v2"/>',
+ 'jeu-config':'<path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l4 4v3"/><path d="M8 8h5M8 12h3M8 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19 18 2.5 2.5"/>',
+ 'fam-edu':'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2.5 2.2 9.5 2.2 12 0v-5"/><path d="M22 9v5"/>',
+ 'fam-fun':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.9 2 5.1 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
  'articles':'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
  'outils':'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
  'jeux':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
@@ -464,7 +484,7 @@ Object.assign(ICONS, {
  'conseils':'<path d="M9 4h6M9.5 4V3h5v1M7 4H5.5v17h13V4H17"/><path d="m8.5 11 1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>'
 });
 const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
-const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire']);
+const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 /* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-entetes','Security headers checker','Paste your site’s HTTP headers: a grade from A+ to F and advice for each protection. Nothing is sent.']);
@@ -474,17 +494,20 @@ REL['cycle-vulnerabilites'].splice(1, 0, 'outil-entetes');
 ICONS['outil-entetes'] = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 13h5M7 16.5h3"/><path d="m14 15 1.8 1.8L19 13.5"/>';
 PICS.add('outil-entetes');
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
-const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
+const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
 function crumbs(here){
   const h = location.hash.slice(1) || 'accueil', parts = [['#accueil', t('crumbHome')]];
   const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
   if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
+  const F = rub === 2 && FAMS().find(x => x[3].includes(h));
+  if (F) parts.push(['#' + F[2], F[1]]);
   if (h === 'accueil') return '';
   return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol></nav>`;
 }
 const head = (k, tt, l, ic) => {
-  const txt = `${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}`;
+  const f = ic ? famOf(ic) : '';
+  const txt = `${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}${f ? `<span class="kicker fam-badge fam-${f} fade-up">${svgi('fam-' + f)}${t('famLbl')[f]}</span>` : `<span class="kicker fade-up">${k}</span>`}<h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}`;
   return PICS.has(ic) ? `<div class="wrap page-h has-pic">${crumbs(tt)}<div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${crumbs(tt)}${txt}</div>`;
 };
 
@@ -507,13 +530,13 @@ function home(){
   const A = D().ARTICLES, T = TOOLS(), G = GAMES(), F = FUN();
   const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
   return `<section class="hero"><div class="wrap hero-g"><div>
-  <a class="badge fade-up" href="#jeu-attaque"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
+  <a class="badge fade-up" href="#jeu-config"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
   <h1 class="fade-up d1">${t('heroA')}<br><em class="grad">${t('heroB')}</em></h1>
   <p class="lead fade-up d2">${t('heroLead')}</p>
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
   <div class="stats fade-up d4"><div><b data-n="${A.length}">${A.length}</b><span>${t('stA')}</span></div><div><b data-n="${T.length}">${T.length}</b><span>${t('stT')}</span></div><div><b data-n="${G.length + F.length}">${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
   </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2, true)}</a></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
   <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
   <div class="bento">
@@ -522,8 +545,8 @@ function home(){
    <a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(T[0].t)}</h3><p>${esc(T[0].d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">${t('open')}</span></a>
    <a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(T[2].t)}</h3><p>${esc(T[2].d)}</p><span class="go">${t('open')}</span></a>
    ${toolCard(T[3], 'w3')}
-   <a class="card w3 fun" href="#jeux">${icon('jeux')}<h3>${t('pause')}</h3><p>${t('pauseP')}</p><div class="fun-row" aria-hidden="true">${F.map(f => svgi(f.id)).join('')}</div><span class="go">${t('pauseGo')}</span></a>
-   ${G.map(g => toolCard(g, 'w3')).join('')}
+   <a class="card w3 fun" href="#jeux-detente">${icon('jeux')}${famTag('fun')}<h3>${t('pause')}</h3><p>${t('pauseP')}</p><div class="fun-row" aria-hidden="true">${F.map(f => svgi(f.id)).join('')}</div><span class="go">${t('pauseGo')}</span></a>
+   ${G.map(g => toolCard(g, 'edu tagged')).join('')}
   </div></div></section>
   <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><div class="cards">${A.slice(3).map(card).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#a-propos">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
@@ -589,14 +612,19 @@ function article(slug){
   </article>`;
 }
 
-const hubGroup = (k, n, d, cards, ic) => `<section class="hub-g" aria-labelledby="hg${k}"><div class="hub-h">${ic ? icon(ic) : ''}<span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
+const hubGroup = (k, n, d, cards, ic, f) => `<section class="hub-g${f ? ' fam-' + f : ''}"${f ? ` id="g-${f}"` : ''} aria-labelledby="hg${k}"><div class="hub-h">${ic ? icon(ic) : ''}<span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${f ? `<span class="fam-mark">${svgi('fam-' + f)}</span>` : ''}${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
 function outils(){
   const T = TOOLS();
   return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''), ['grp-risques','grp-acces'][k])).join('')}</div>`;
 }
 function jeux(){
-  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''), 'grp-edu')}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''), 'grp-fun')}</div>`;
+  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''), undefined, 'edu')}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''), undefined, 'fun')}</div>`;
 }
+/* #jeux-pedagogiques and #jeux-detente show the games hub opened at that family (the hash router has no in-page anchors) */
+const toFam = f => () => setTimeout(() => {
+  const g = document.getElementById('g-' + f), h2 = g && g.querySelector('h2'); if (!g) return;
+  g.classList.add('in'); g.scrollIntoView({block:'start'}); h2.tabIndex = -1; h2.focus({preventScroll:true});
+}, 0);
 
 /* ---------- tool: risk register ---------- */
 /* Saved risks keep their own text; only the sample set is translated. */
@@ -1091,21 +1119,24 @@ const notFound = () => head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div
 /* ---------- links between parts: related content and previous / next ---------- */
 function related(h){
   const x = item(h); if (!x) return '';
-  const R = RUBRICS(), list = R.find(r => r[0] === x.rub)[3], i = list.indexOf(h);
+  const R = RUBRICS(), F = x.fam && FAMS().find(r => r[0] === x.fam), list = F ? F[3] : R.find(r => r[0] === x.rub)[3], i = list.indexOf(h), n = list.length;
   let rel;
   if (x.type === 'article') rel = REL[h.slice(8)] || [];
   else rel = [...Object.keys(REL).filter(s => REL[s].includes(h)).map(s => 'article-' + s), ...Object.values(REL).flat().filter(id => id !== h && Object.keys(REL).some(s => REL[s].includes(h) && REL[s].includes(id)))];
-  rel = [...new Set(rel)].filter(id => id !== h).slice(0, 3).map(item).filter(Boolean);
+  rel = [...new Set(rel)].filter(id => id !== h);
+  /* a game stays in its family: no game of the other family; free slots are filled from its own family below */
+  if (F) rel = rel.filter(id => !id.startsWith('jeu-') || list.includes(id));
+  rel = rel.slice(0, 3).map(item).filter(Boolean);
   if (rel.length < 3) rel.push(...list.filter(id => id !== h && !rel.some(r => r.id === id)).slice(0, 3 - rel.length).map(item));
-  const pv = item(list[(i + list.length - 1) % list.length]), nx = item(list[(i + 1) % list.length]);
-  return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${x.rub}">${x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
-  <div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${t('typ')[r.type]}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${r.type === 'article' ? t('read') : t('open')}</span></a>`).join('')}</div>
+  const pv = item(list[(i + n - 1) % n]), nx = item(list[(i + 1) % n]);
+  return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${F ? F[2] : x.rub}">${F ? t('inFam')[F[0]] : x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
+  <div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${r.fam ? t('famLbl')[r.fam] : t('typ')[r.type]}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${r.type === 'article' ? t('read') : t('open')}</span></a>`).join('')}</div>
   <nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextItem')} →</small><b>${esc(nx.t)}</b></a></nav></section>`;
 }
 
 /* ---------- router ---------- */
 const ROUTES = {
-  'accueil': [home], 'articles': [articles, initArticles], 'outils': [outils], 'jeux': [jeux],
+  'accueil': [home], 'articles': [articles, initArticles], 'outils': [outils], 'jeux': [jeux], 'jeux-pedagogiques': [jeux, toFam('edu')], 'jeux-detente': [jeux, toFam('fun')],
   'outil-risques': [viewRisks, initRisks], 'outil-vulns': [viewVulns, initVulns], 'outil-mdp': [viewPwd, initPwd],
   'jeu-phishing': [viewPhish, initPhish], 'jeu-attaque': [viewChain, initChain],
   'a-propos': [about], 'contact': [contact]
