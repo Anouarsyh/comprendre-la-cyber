@@ -120,6 +120,13 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
 .dg-how-b{padding:0 18px 14px}
 .dg-how-b ul{margin:0;padding-left:20px;color:var(--mute);font-size:14.5px}
 .dg-how-b li + li{margin-top:6px}
+.dg-next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;margin:20px 0 0;padding:clamp(18px,3vw,26px);border:1px solid var(--line2);border-left:3px solid var(--a2);border-radius:var(--r);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 8%,transparent),transparent 55%),var(--card)}
+.dg-next h3{font-size:18px;margin:0 0 6px}
+.dg-next p{margin:0;color:var(--mute);max-width:62ch}
+.dg-next .note{margin-top:8px;font-size:13px}
+.dg-next .btns{margin:0;flex-wrap:wrap}
+.dg-next .btn:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+@media(max-width:760px){.dg-next{grid-template-columns:minmax(0,1fr)}.dg-next .btns .btn{flex:1 1 auto;justify-content:center;text-align:center}}
 .dg-report{display:none}
 
 @media(max-width:1080px){
