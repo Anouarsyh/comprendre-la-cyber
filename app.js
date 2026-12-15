@@ -212,6 +212,9 @@ Object.assign(UI.en, {
   ],
   labT:'Open the cracking lab', labLink:'Test this password in the cracking lab'
 });
+/* === Thèmes et icônes : chaînes === */
+Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l’appareil (${now} en ce moment)`] });
+Object.assign(UI.en, { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] });
 UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
 UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
 
@@ -294,7 +297,7 @@ function chrome(){
   const li = id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></a></li>` : ''; };
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
-  nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div><ul>${ids.map(li).join('')}</ul></div></div></div>`).join('') +
+  nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div><ul>${ids.map(li).join('')}</ul></div></div></div>`).join('') +
     `<div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
   $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a><ul>${ids.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul></div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
@@ -365,6 +368,23 @@ const ICONS = {
 };
 const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>` : '';
 const svgi = id => ICONS[id] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>` : '';
+/* === Thèmes et icônes : icônes complémentaires (24 × 24, trait seul, même épaisseur et mêmes bouts arrondis que les autres) === */
+Object.assign(ICONS, {
+ 'essayer':'<path d="m5 4 6.5 16 2.3-6.7L20.5 11z"/><path d="m14 14 5.5 5.5"/>',
+ 'decouvrir':'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ 'entreprise':'<path d="M4 21V6l7-3v18M11 9h8v12M3 21h18"/><path d="M7 8v.01M7 12v.01M7 16v.01M15 13v.01M15 17v.01"/>',
+ 'pilotage':'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.5-5.5"/><path d="M6.5 11.5 5 10.5M12 8.5V7M17.5 11.5l1.5-1"/>',
+ 'grp-risques':'<path d="M10.3 4.2 2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
+ /* Le dessin d'origine (un petit crochet) était presque invisible à côté des autres : même idée, à la même échelle */
+ 'reperer-phishing':'<circle cx="15" cy="4" r="1.5"/><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"/><path d="m3.8 14 2.2-2.2 2.2 2.2"/>',
+ 'grp-acces':'<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3M13.5 9.5l2 2"/>',
+ 'grp-edu':'<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.5 8 2.5 11 0V11M21.5 9v5"/>',
+ 'grp-fun':'<path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.8 1 .8 2-.2 3.5M12 3.5c-.8 1 .8 2-.2 3.5"/>',
+ 'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
+ 'domaines':'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+ 'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>',
+ 'conseils':'<path d="M9 4h6M9.5 4V3h5v1M7 4H5.5v17h13V4H17"/><path d="m8.5 11 1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>'
+});
 const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire']);
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
@@ -407,7 +427,7 @@ function home(){
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
   <div class="stats fade-up d4"><div><b data-n="${A.length}">${A.length}</b><span>${t('stA')}</span></div><div><b data-n="${T.length}">${T.length}</b><span>${t('stT')}</span></div><div><b data-n="${G.length + F.length}">${G.length + F.length}</b><span>${t('stG')}</span></div><div><b>0</b><span>${t('st0')}</span></div></div>
   </div><a class="hero-art fade-up d2" href="#outil-vulns" aria-label="${t('ringOpen')}">${ring(2, true)}</a></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path"><span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${t('typ')[x.type]}</span><span>${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
   <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="cards">${A.slice(0,3).map(card).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div></div>
   <div class="bento">
@@ -478,18 +498,18 @@ function article(slug){
   <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" decoding="async"></figure>
   ${x && x.pts ? `<div class="box essentials"><span class="kicker">${svgi('star')}${t('essentials')}</span><ol>${x.pts.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
   ${a.corps}
-  ${a.outil ? `<div class="box"><span class="kicker">${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
+  ${a.outil ? `<div class="box"><span class="kicker">${svgi('essayer')}${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
   ${x && x.src ? `<div class="box sources"><span class="kicker">${svgi('norme')}${t('sources')}</span><ul>${x.src.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
   </article>`;
 }
 
-const hubGroup = (k, n, d, cards) => `<section class="hub-g" aria-labelledby="hg${k}"><div class="hub-h"><span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
+const hubGroup = (k, n, d, cards, ic) => `<section class="hub-g" aria-labelledby="hg${k}"><div class="hub-h">${ic ? icon(ic) : ''}<span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
 function outils(){
   const T = TOOLS();
-  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''))).join('')}</div>`;
+  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''), ['grp-risques','grp-acces'][k])).join('')}</div>`;
 }
 function jeux(){
-  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''))}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''))}</div>`;
+  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''), 'grp-edu')}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''), 'grp-fun')}</div>`;
 }
 
 /* ---------- tool: risk register ---------- */
@@ -838,9 +858,9 @@ function about(){
   <div>${bio ? `<p class="lead">${esc(bio)}</p>` : ''}
   <h2>${t('abHow')}</h2>
   <div class="three">${t('abThree').map(([h, p], k) => `<div>${icon(['comprendre','debloquer','avancer'][k])}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
-  <h2 style="margin-top:36px">${t('abDom')}</h2>
+  <h2 style="margin-top:36px">${svgi('domaines')} ${t('abDom')}</h2>
   <ul>${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul>
-  <h2>${t('abFmt')}</h2>
+  <h2>${svgi('formats')} ${t('abFmt')}</h2>
   <ul>${t('abFmtL').map(x => `<li>${x}</li>`).join('')}</ul>
   ${tarif ? `<p><strong>${t('price')}</strong> ${esc(tarif)}</p>` : ''}
   <div class="btns"><a class="btn glow" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></div>
@@ -850,9 +870,9 @@ function contact(){
   const items = [['Email', SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ''], ['LinkedIn', SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">${esc(SITE.linkedin)}</a>` : ''], ['GitHub', SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">${esc(SITE.github)}</a>` : '']].filter(x => x[1]);
   return head(t('coK'), t('coT'), t('coL'), 'contact') +
   `<div class="wrap" style="padding-bottom:56px">${items.length ? `<div class="three">${items.map(x => `<div class="panelbox">${icon(x[0].toLowerCase())}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
-  <div class="box"><h3>${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
+  <div class="box"><h3>${svgi('conseils')} ${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
 }
-const notFound = () => head(t('nfK'), t('nfT'), t('nfL')) + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
+const notFound = () => head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
 
 /* ---------- links between parts: related content and previous / next ---------- */
 function related(h){
@@ -931,16 +951,34 @@ function readProgress(){
 }
 addEventListener('scroll', readProgress, {passive:true});
 const TH_COLOR = {dark:'#05070c', light:'#f7f7fa', terminal:'#020a05'};
-function setTheme(th){
-  if (!TH_COLOR[th]) th = 'dark';
+/* Theme preference: dark, light, terminal, or auto (follows the device: light → light, anything else → dark).
+   The preference is stored raw in cyber-theme (theme.js reads it before first paint); the resolved theme goes in data-theme. */
+const lightQ = matchMedia('(prefers-color-scheme: light)');
+const thOk = v => v === 'auto' || !!TH_COLOR[v];
+let thPref = (() => { try { const v = localStorage.getItem('cyber-theme'); return thOk(v) ? v : document.documentElement.dataset.theme || 'dark'; } catch(e){ return document.documentElement.dataset.theme || 'dark'; } })();
+const thResolve = p => p === 'auto' ? (lightQ.matches ? 'light' : 'dark') : p;
+function applyTheme(){
+  const th = thResolve(thPref);
   document.documentElement.dataset.theme = th;
-  try { localStorage.setItem('cyber-theme', th); } catch(e){}
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = TH_COLOR[th];
   drawThemes();
 }
+function setTheme(th){
+  if (!thOk(th)) th = 'dark';
+  thPref = th;
+  try { localStorage.setItem('cyber-theme', th); } catch(e){}
+  applyTheme();
+}
+const thLive = () => thPref === 'auto' ? applyTheme() : drawThemes();
+if (lightQ.addEventListener) lightQ.addEventListener('change', thLive); else if (lightQ.addListener) lightQ.addListener(thLive);
+addEventListener('storage', e => { if (e.key === 'cyber-theme' && thOk(e.newValue)){ thPref = e.newValue; applyTheme(); } });
 function drawThemes(){
-  const cur = document.documentElement.dataset.theme || 'dark', box = $('#th-menu'); if (!box) return;
-  box.innerHTML = t('themes').map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-th="${k}" class="${k === cur ? 'on' : ''}"><i class="sw sw-${k}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  const box = $('#th-menu'); if (!box) return;
+  const list = t('themes'), now = list.find(x => x[0] === thResolve('auto')), auto = t('thAuto');
+  const open = box.contains(document.activeElement) ? document.activeElement.dataset.th : null;
+  box.setAttribute('role', 'menu');
+  box.innerHTML = [...list, ['auto', auto[0], auto[1](now ? now[1] : '')]].map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === thPref}" data-th="${k}" class="${k === thPref ? 'on' : ''}"><i class="sw sw-${k}" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  if (open){ const b = box.querySelector(`[data-th="${open}"]`); if (b) b.focus(); }
 }
 function thClose(back){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); if (back) $('#theme').focus(); }
 $('#theme').addEventListener('click', e => { e.stopPropagation(); const o = $('#th-menu').classList.toggle('open'); $('#theme').setAttribute('aria-expanded', o); if (o) ($('#th-menu [aria-checked=true]') || $('#th-menu button')).focus(); });

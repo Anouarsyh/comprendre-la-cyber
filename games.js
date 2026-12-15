@@ -19,6 +19,7 @@ const T = {
   tip:'Astuce : c’est le principe d’une attaque par force brute guidée par des indices. Un vrai système ne doit jamais dire « presque ».',
   oK:'Divertissement', oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
   moves:'Coups', time:'Temps', done:(m, s) => `Terminé en ${m} coups et ${s} secondes !`,
+  dirs:['Haut','Gauche','Droite','Bas'], hidden:n => `Carte ${n}, face cachée`,
   names:{'outil-mdp':'Cadenas','jeu-attaque':'Bouclier','email':'Email','inject':'Seringue','norme':'Norme','star':'Étoile','histoire-chiffrement':'Chiffrement','jeu-code':'Code PIN'}
  },
  en: {
@@ -34,6 +35,7 @@ const T = {
   tip:'Tip: this is how a brute-force attack guided by clues works. A real system should never say “almost”.',
   oK:'Just for fun', oT:'Security memory', oL:'Turn over two cards at a time to find the pairs of symbols. Fewer moves, better score.',
   moves:'Moves', time:'Time', done:(m, s) => `Finished in ${m} moves and ${s} seconds!`,
+  dirs:['Up','Left','Right','Down'], hidden:n => `Card ${n}, face down`,
   names:{'outil-mdp':'Padlock','jeu-attaque':'Shield','email':'Email','inject':'Syringe','norme':'Standard','star':'Star','histoire-chiffrement':'Cipher','jeu-code':'PIN code'}
  }
 };
@@ -122,7 +124,7 @@ let SN = null;
 function viewSerpent(){
   return page('sK', 'sT', 'sL', 'jeu-serpent', `<div class="snake-box"><div class="snake-top"><span>${g('score')} <b id="s-sc">0</b></span><span>${g('best')} <b id="s-best">${store.get(SK, 0)}</b></span><button type="button" class="alt" id="s-go">${g('start')}</button></div>
   <div class="snake-stage"><canvas id="snake" width="400" height="400" aria-label="${g('sT')}"></canvas><div class="snake-over" id="s-over"></div></div>
-  <div class="pad" aria-hidden="false"><button type="button" data-d="0,-1" aria-label="↑">↑</button><button type="button" data-d="-1,0" aria-label="←">←</button><button type="button" data-d="1,0" aria-label="→">→</button><button type="button" data-d="0,1" aria-label="↓">↓</button></div>
+  <div class="pad" aria-hidden="false"><button type="button" data-d="0,-1" aria-label="${g('dirs')[0]}"><span aria-hidden="true">↑</span></button><button type="button" data-d="-1,0" aria-label="${g('dirs')[1]}"><span aria-hidden="true">←</span></button><button type="button" data-d="1,0" aria-label="${g('dirs')[2]}"><span aria-hidden="true">→</span></button><button type="button" data-d="0,1" aria-label="${g('dirs')[3]}"><span aria-hidden="true">↓</span></button></div>
   <p class="note">${g('keys')}</p></div><div id="g-board"></div>`);
 }
 const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
@@ -230,7 +232,7 @@ function viewMemo(){
 }
 function newO(){
   O = {cards: [...SYM, ...SYM].sort(() => Math.random() - 0.5), open: [], done: new Set(), moves: 0, t0: 0, lock: false};
-  $('#memo').innerHTML = O.cards.map((k, i) => `<button type="button" class="mc" data-i="${i}" aria-label="?"><span class="f back">?</span><span class="f face">${svgi(k)}<small>${esc(g('names')[k])}</small></span></button>`).join('');
+  $('#memo').innerHTML = O.cards.map((k, i) => `<button type="button" class="mc" data-i="${i}" aria-label="${g('hidden')(i + 1)}"><span class="f back" aria-hidden="true">?</span><span class="f face">${svgi(k)}<small>${esc(g('names')[k])}</small></span></button>`).join('');
   $('#o-mv').textContent = 0; $('#o-tm').textContent = '0 s'; $('#o-msg').textContent = '';
   clockO();
 }
@@ -247,7 +249,7 @@ function initMemo(){
     const [a, c] = O.open;
     if (O.cards[a] === O.cards[c]){ O.done.add(a); O.done.add(c); O.open = []; document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => x.classList.add('ok'));
       if (O.done.size === O.cards.length){ const s = Math.round((Date.now() - O.t0) / 1000); $('#o-msg').textContent = g('done')(O.moves, s); const best = store.get(OK_, null); if (!best || O.moves < best) store.set(OK_, O.moves); board('memoire', O.moves, g('moves').toLowerCase()); } }
-    else { O.lock = true; setTimeout(() => { document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', '?'); }); O.open = []; O.lock = false; }, 800); }
+    else { O.lock = true; setTimeout(() => { document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', g('hidden')(+x.dataset.i + 1)); }); O.open = []; O.lock = false; }, 800); }
   });
   newO(); board('memoire', null, '');
 }
