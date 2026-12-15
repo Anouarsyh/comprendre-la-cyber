@@ -8,7 +8,7 @@ const L = () => CY.LANG;
 const T = {
  fr: {
   back:'← Tous les jeux', best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
-  pub:'Publier mon score', pseudo:'Pseudo (affiché publiquement)', board:'Meilleurs scores publiés', sent:'Score publié, merci !', fail:'La base de données ne répond pas pour le moment.', noBoard:'Pas encore de score publié.',
+  pub:'Publier mon score', pseudo:'Pseudo (affiché publiquement)', board:'Meilleurs scores publiés', sent:'Score publié, merci !', fail:'La base de données ne répond pas pour le moment.', refused:'Score refusé : le pseudo accepte lettres, chiffres, espace, _ . \' - et aucun lien.', slow:'Trop d’envois d’un coup : réessayez dans une minute.', noBoard:'Pas encore de score publié.',
   mK:'Divertissement', mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
   lv:'Niveau', lvs:[['facile','Facile'],['moyen','Moyen'],['dur','Imbattable']], first:'Qui commence ?', firsts:[['moi','Moi'],['cpu','La machine']],
   yourTurn:'À vous de jouer (vous êtes ✕).', cpuTurn:'La machine réfléchit…', win:'Bravo, vous avez gagné !', lose:'La machine gagne cette fois.', tie:'Match nul.',
@@ -23,7 +23,7 @@ const T = {
  },
  en: {
   back:'← All games', best:'Best', score:'Score', again:'Play again', start:'Start', you:'You', cpu:'Machine', draw:'Draws',
-  pub:'Publish my score', pseudo:'Nickname (shown publicly)', board:'Top published scores', sent:'Score published, thanks!', fail:'The database is not responding right now.', noBoard:'No published score yet.',
+  pub:'Publish my score', pseudo:'Nickname (shown publicly)', board:'Top published scores', sent:'Score published, thanks!', fail:'The database is not responding right now.', refused:'Score refused: nicknames take letters, digits, space, _ . \' - and no links.', slow:'Too many scores at once: try again in a minute.', noBoard:'No published score yet.',
   mK:'Just for fun', mT:'Tic-tac-toe against the machine', mL:'Line up three symbols before the machine does. On “Unbeatable”, it calculates every possible move: the best you can do is a draw.',
   lv:'Level', lvs:[['facile','Easy'],['moyen','Medium'],['dur','Unbeatable']], first:'Who starts?', firsts:[['moi','Me'],['cpu','The machine']],
   yourTurn:'Your move (you are ✕).', cpuTurn:'The machine is thinking…', win:'Well done, you won!', lose:'The machine wins this time.', tie:'It’s a draw.',
@@ -54,7 +54,7 @@ function board(game, score, unit){
   const f = $('#g-pub');
   if (f) f.addEventListener('submit', e => { e.preventDefault(); const p = $('#g-ps').value.trim(); if (!p) return;
     f.querySelector('button').disabled = true;
-    CY.db.add(game, p, score).then(() => { $('#g-msg').textContent = g('sent'); f.remove(); fill(); }).catch(() => { $('#g-msg').textContent = g('fail'); f.querySelector('button').disabled = false; }); });
+    CY.db.add(game, p, score).then(() => { $('#g-msg').textContent = g('sent'); f.remove(); fill(); }).catch(err => { const st = String(err && err.message); $('#g-msg').textContent = g(st === '429' ? 'slow' : st === '400' ? 'refused' : 'fail'); f.querySelector('button').disabled = false; }); });
 }
 
 /* =================== Morpion =================== */

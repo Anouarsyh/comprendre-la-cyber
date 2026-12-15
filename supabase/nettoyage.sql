@@ -26,6 +26,8 @@ using (
 where s.id = r.id and r.rang > 20;
 
 -- 5. (Facultatif) Faire le nettoyage 4 automatiquement chaque nuit à 3 h.
+--    Plus simple : le fichier protection.sql programme déjà un nettoyage chaque nuit
+--    (90 jours, 100 meilleurs par jeu) sous le même nom, qui remplace celui-ci.
 --    Il faut d'abord activer l'extension pg_cron : Database > Extensions > pg_cron.
 -- select cron.schedule('nettoyage-scores', '0 3 * * *', $$
 --   delete from public.scores s using (
