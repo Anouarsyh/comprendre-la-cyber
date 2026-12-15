@@ -56,6 +56,7 @@ function build(){
   });
   (U.tools || []).forEach(([id, tt, d]) => out.push({id, type:'tool', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
   [...(U.games || []), ...(U.fun || [])].forEach(([id, tt, d]) => out.push({id, type:'game', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
+  (CY.PAGES ? CY.PAGES() : []).forEach(([id, tt, d, b]) => out.push({id, type:'page', t:tt, d, b:plainText(b), k:''}));
   out.forEach((x, i) => { x.o = i; x.ft = fold(x.t); x.fd = fold(x.d); x.fb = fold(x.b); x.fk = fold(x.k); });
   IDX = out; idxLang = L();
 }

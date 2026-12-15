@@ -18,6 +18,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
 - `sectest.js` : l’analyseur d’en-têtes de sécurité (il lit seulement les en-têtes collés, aucune requête réseau) ; son test se lance avec `node tests/sectest.test.mjs`
 - `diagnostic.js` et `diagnostic.css` : l’auto-diagnostic NIST CSF 2.0 (vingt questions, score par fonction, radar et trois priorités) ; les réponses restent dans le navigateur (clé `cyber-diag`), l’export JSON et le rapport imprimable sont produits dans la page, sans requête réseau
+- `pro.js` et `pro.css` : la page « Services » pour les professionnels (offres, déroulé, engagements, questions fréquentes), le bandeau de l’accueil, le formulaire « Demande de devis » de la page Contact (il prépare un email avec un lien mailto:, rien n’est envoyé ni enregistré ; il n’apparaît que si `email` est rempli dans `data.js`) et les pages « Mentions légales » et « Confidentialité ». Le tarif, le nom et l’email ne s’affichent que s’ils sont renseignés
 - `search.js` : la recherche rapide sur tout le site (bouton loupe, touche « / », Ctrl+K ou Cmd+K) ; l'index est construit dans le navigateur à partir des contenus, rien n'est envoyé
 - `article.js` : les compléments des pages d'articles (temps de lecture, sommaire construit à partir des intertitres, boutons « Copier le lien » et « Partager » sans service tiers)
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
