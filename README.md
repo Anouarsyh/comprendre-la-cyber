@@ -14,6 +14,8 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `app.js` : les pages, les outils (risques, vulnérabilités avec bac à sable, mot de passe et normes) et les jeux pédagogiques
 - `games.js` : les jeux de détente (morpion, serpent de données, casse-code, mémoire)
 - `lab.js` : le labo de cassage de mots de passe (tout en local)
+- `search.js` : la recherche rapide sur tout le site (bouton loupe, touche « / », Ctrl+K ou Cmd+K) ; l'index est construit dans le navigateur à partir des contenus, rien n'est envoyé
+- `article.js` : les compléments des pages d'articles (temps de lecture, sommaire construit à partir des intertitres, boutons « Copier le lien » et « Partager » sans service tiers)
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
 - `404.html` : la page affichée par GitHub Pages pour une adresse qui n'existe pas (elle pointe vers `/comprendre-la-cyber/` : à changer si le dépôt est renommé ou si le site passe sur un nom de domaine à toi)

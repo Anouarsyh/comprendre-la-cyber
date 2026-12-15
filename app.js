@@ -259,7 +259,7 @@ const REL = {
 };
 
 const fmt = n => n.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', {maximumFractionDigits:1});
-const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 200));
+const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 220));
 const auteur = () => SITE.nom ? esc(SITE.nom) : t('author');
 const TOOLS = () => t('tools').map(([id, tt, d]) => ({id, t:tt, d}));
 const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
