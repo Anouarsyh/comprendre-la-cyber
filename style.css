@@ -660,7 +660,8 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:
 .ph-pic img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.page-h.has-pic{grid-template-columns:minmax(0,1fr)}.ph-pic{order:-1;max-height:200px}}
 /* les illustrations suivent le thème */
-:root[data-theme=terminal] .cover img,:root[data-theme=terminal] .art-cover img,:root[data-theme=terminal] .ph-pic img{filter:hue-rotate(-110deg) saturate(1.1)}
+/* Terminal : les illustrations passent en monochrome phosphore (niveaux de gris teintés en vert) au lieu d’une rotation de teinte qui dénaturait la palette */
+:root[data-theme=terminal] .cover img,:root[data-theme=terminal] .art-cover img,:root[data-theme=terminal] .ph-pic img{filter:grayscale(1) sepia(1) hue-rotate(78deg) saturate(2.4) brightness(.92) contrast(1.08)}
 :root[data-theme=light] .cover,:root[data-theme=light] .art-cover,:root[data-theme=light] .ph-pic{border-color:rgba(11,16,32,.14)}
 
 /* jetons manquants du thème Terminal */
