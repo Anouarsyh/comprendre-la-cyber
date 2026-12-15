@@ -2,11 +2,12 @@
 
 Site statique (HTML, CSS, JavaScript), sans étape de compilation, publié avec GitHub Pages : https://anouarsyh.github.io/comprendre-la-cyber/
 
-Design sombre par défaut, avec un bouton en haut à droite pour passer au thème clair.
+Design sombre par défaut, avec un bouton en haut à droite pour passer au thème clair. Le site est en français et en anglais : le bouton FR / EN en haut change la langue, et le choix est retenu.
 
 - `index.html` : la structure commune (menu, pied de page)
 - `style.css` : l'apparence
-- `data.js` : tes informations (bloc SITE) et tous les contenus (articles, cycle, jeux)
+- `data.js` : tes informations (bloc SITE) et tous les contenus en français (articles, cycle, jeux)
+- `data-en.js` : les mêmes contenus en anglais
 - `app.js` : les pages, les outils et les jeux
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels
 
@@ -22,4 +23,4 @@ Astuce : le fichier `.nojekyll` est caché sur certains ordinateurs. S'il ne par
 
 ## Ajouter un article
 
-Dans `data.js`, copie un bloc de la liste `ARTICLES`, change `slug` (sans espaces ni accents), `cat`, `titre`, `chapo` et `corps`.
+Dans `data.js`, copie un bloc de la liste `ARTICLES`, change `slug` (sans espaces ni accents), `cat`, `titre`, `chapo` et `corps`. Fais pareil dans `data-en.js` (liste `EN.ARTICLES`) avec le texte anglais et le même `slug`.

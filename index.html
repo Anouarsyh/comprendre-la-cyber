@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprendre la cyber</title>
-<meta name="claude:search" content="Site personnel en français de vulgarisation en cybersécurité : un blog d'articles et une boîte à outils interactive. On y lit des articles (vulnérabilités, GRC, phishing, histoire du chiffrement, philosophie du risque, mots de passe), on remplit un registre et une matrice des risques, on explore le cycle de gestion des vulnérabilités et on joue à repérer le phishing ou à arrêter une chaîne d'attaque. Design sombre façon console, grille lumineuse, cartes en verre et dégradé violet-cyan, thème clair disponible.">
+<meta name="claude:search" content="Site personnel en français de vulgarisation en cybersécurité : un blog d'articles et une boîte à outils interactive. On y lit des articles (vulnérabilités, GRC, phishing, histoire du chiffrement, philosophie du risque, mots de passe), on remplit un registre et une matrice des risques, on explore le cycle de gestion des vulnérabilités et on joue à repérer le phishing ou à arrêter une chaîne d'attaque. Disponible en français et en anglais. Design sombre façon console, grille lumineuse, cartes en verre et dégradé violet-cyan, thème clair disponible.">
 <meta name="description" content="Articles, outils et simulations pour comprendre la cybersécurité, la gestion des risques et des vulnérabilités.">
 <meta name="theme-color" content="#06080d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='url(%23g)'/%3E%3Cpath d='m11 16 3.5 3.5L21.5 12' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -30,6 +30,7 @@
       <a href="#a-propos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="lang" id="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="en" lang="en">EN</button></div>
     <button type="button" class="theme" id="theme" aria-label="Changer de thème">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -39,12 +40,13 @@
 <main id="main"><p class="wrap" style="padding:80px 20px">Chargement…</p></main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand"><strong id="foot-name">Comprendre la cyber</strong><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <div class="foot-brand"><strong id="foot-name">Comprendre la cyber</strong><p id="foot-note">Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
     <nav aria-label="Pied de page"><a href="#articles">Articles</a><a href="#outils">Outils</a><a href="#jeux">Jeux</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></nav>
   </div>
-  <div class="wrap foot-base"><span class="mono">© <span id="year"></span> · Fait à la main, sans traceur ni cookie</span><a href="#accueil" class="mono">Haut de page ↑</a></div>
+  <div class="wrap foot-base"><span class="mono">© <span id="year"></span> · <span id="foot-base">Fait à la main, sans traceur ni cookie</span></span><a href="#accueil" class="mono" id="to-top">Haut de page ↑</a></div>
 </footer>
 <script src="data.js"></script>
+<script src="data-en.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

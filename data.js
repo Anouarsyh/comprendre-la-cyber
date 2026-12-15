@@ -1,5 +1,6 @@
 /* =========================================================
    TES INFORMATIONS : remplis ce bloc, tout le site se met à jour.
+   Les textes anglais des articles, outils et jeux sont dans data-en.js.
    Laisse '' (vide) tant que tu n'as pas l'information :
    la ligne est alors masquée sur le site.
    ========================================================= */
@@ -16,6 +17,15 @@ const SITE = {
   linkedin: '',        // lien complet vers ton profil LinkedIn
   github: '',          // lien complet vers ton profil GitHub
   tarif: '',           // ex : 'Session d’une heure : 10 $'
+
+  // Version anglaise (affichée quand le visiteur choisit EN).
+  // Laisse vide pour reprendre le texte français.
+  nomSite_en: 'Understanding Cyber', // nom du site en anglais
+  titre_en: '',        // ex : Cybersecurity and GRC consultant
+  ville_en: '',        // ex : Casablanca, Morocco
+  experience_en: '',   // ex : 8 years in information security
+  bio_en: '',          // 2 ou 3 phrases en anglais
+  tarif_en: '',        // ex : 'One-hour session: $10'
 };
 
 const ARTICLES = [

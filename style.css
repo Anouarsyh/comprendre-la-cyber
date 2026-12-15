@@ -323,3 +323,10 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 :root[data-theme=light] .ring .seg.on,:root[data-theme=light] .ring .seg:hover{fill:url(#ringgrad)}
+
+/* language switch */
+.lang{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.lang button{min-height:32px;padding:4px 11px;border-radius:999px;background:transparent;color:var(--mute);font:500 12px var(--mono);letter-spacing:.06em;border:0}
+.lang button:hover{color:var(--ink);transform:none;box-shadow:none}
+.lang button.on{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.lang{margin-left:auto}.lang + .theme{margin-left:0}}
