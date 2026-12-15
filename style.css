@@ -894,3 +894,14 @@ html.srch-on{overflow:hidden}
   .sources a[href^="http"]::after{content:" (" attr(href) ")";font:9pt var(--mono);word-break:break-all}
   .art .i{display:none}
 }
+/* === Thèmes et icônes === */
+/* Menu des thèmes : contenu aligné à gauche (le style général des boutons le centrait, d’où un décalage selon la longueur du texte) ;
+   choix « Auto (système) » : moitié Nuit, moitié Jour */
+.th-menu button{justify-content:flex-start}
+.sw-auto{background:linear-gradient(135deg,#8b7bff,#22d3ee) center/14px 14px no-repeat,linear-gradient(135deg,#06080d 50%,#f6f7fb 50%)}
+/* Icônes des parcours de l'accueil, des groupes des rubriques et des intertitres */
+.path > .ico + .path-n{position:absolute;top:var(--s5);right:var(--s5)}
+.path li a .i{color:var(--a2);margin-right:7px}
+.hub-h .ico{margin-bottom:14px}
+h3 .i{color:var(--a2);width:.95em;height:.95em}
+.mega-lead .kicker .i{margin-right:6px}

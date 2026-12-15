@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Source de l'image de partage images/og.png (1200 × 630), affichée quand un lien du site est partagé.
+     Pour la refaire après une modification : node tools/og/render.mjs (voir l'en-tête de ce script). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Image de partage · Comprendre la cyber</title>
+<style>
+@font-face{font-family:"Inter";src:url(../../fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(../../fonts/instrument-serif-latin-italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url(../../fonts/jetbrains-mono-latin-var.woff2) format("woff2");font-weight:100 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden;background:#05070c}
+.og{position:relative;width:1200px;height:630px;overflow:hidden;color:#eef1f7;font-family:Inter,system-ui,sans-serif;
+  background:
+    radial-gradient(560px 420px at 8% -6%,rgba(139,123,255,.30),transparent 70%),
+    radial-gradient(620px 460px at 96% 108%,rgba(34,211,238,.20),transparent 70%),
+    #05070c}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(900px 560px at 30% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(900px 560px at 30% 40%,#000 30%,transparent 80%)}
+.bar{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#8b7bff,#22d3ee)}
+.txt{position:absolute;left:80px;top:70px;width:700px}
+.brand{display:flex;align-items:center;gap:16px;font:500 17px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9aa3b6}
+.brand svg{width:56px;height:56px}
+h1{margin-top:40px;font-weight:650;font-size:86px;line-height:1;letter-spacing:-.045em}
+h1 em{display:inline-block;margin-top:2px;font:italic 400 108px "Instrument Serif",serif;letter-spacing:-.02em;background:linear-gradient(135deg,#8b7bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+p{margin-top:26px;font-size:29px;line-height:1.35;color:#c4cad8;max-width:600px;letter-spacing:-.01em}
+.foot{position:absolute;left:80px;bottom:56px;display:flex;gap:14px;font:500 17px "JetBrains Mono",monospace;color:#7c8599;letter-spacing:.04em}
+.foot b{font-weight:500;color:#eef1f7;padding:6px 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px}
+.ring{position:absolute;right:-70px;top:50%;width:500px;height:500px;transform:translateY(-50%)}
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="grid"></div>
+  <div class="bar"></div>
+  <svg class="ring" viewBox="-250 -250 500 500" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#8b7bff" stop-opacity=".35"/><stop offset="1" stop-color="#8b7bff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle r="240" fill="url(#glow)"/>
+    <circle r="236" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 7"/>
+    <g fill="#141a2e" stroke="rgba(34,211,238,.28)" stroke-width="1.2">
+      <path d="M7.5 -195.9A196 196 0 0 1 165.9 -104.4L99.9 -62.9A118 118 0 0 0 4.5 -117.9Z"/>
+      <path d="M173.4 -91.4A196 196 0 0 1 173.4 91.4L104.4 55.0A118 118 0 0 0 104.4 -55.0Z" fill="#1b2140"/>
+      <path d="M165.9 104.4A196 196 0 0 1 7.5 195.9L4.5 117.9A118 118 0 0 0 99.9 62.9Z" fill="url(#g)" stroke="none"/>
+      <path d="M-7.5 195.9A196 196 0 0 1 -165.9 104.4L-99.9 62.9A118 118 0 0 0 -4.5 117.9Z" fill="#1b2140"/>
+      <path d="M-173.4 91.4A196 196 0 0 1 -173.4 -91.4L-104.4 -55.0A118 118 0 0 0 -104.4 55.0Z"/>
+      <path d="M-165.9 -104.4A196 196 0 0 1 -7.5 -195.9L-4.5 -117.9A118 118 0 0 0 -99.9 -62.9Z" fill="#1b2140"/>
+    </g>
+    <circle cx="0" cy="-236" r="5" fill="#22d3ee"/>
+    <circle r="104" fill="none" stroke="rgba(255,255,255,.10)"/>
+    <g transform="translate(-44 -44) scale(2.75)">
+      <path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#g)"/>
+      <path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#m)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Cybersécurité · Français · English</div>
+    <h1>Comprendre la<br><em>cyber</em></h1>
+    <p>Articles, outils et jeux pour comprendre la&nbsp;cybersécurité</p>
+  </div>
+  <div class="foot"><b>Articles</b><b>Outils</b><b>Jeux</b></div>
+</div>
+</body>
+</html>
