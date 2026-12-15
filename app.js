@@ -493,6 +493,16 @@ UI.en.toolGroups.push(['Securing a website','The settings that ask the browser t
 REL['cycle-vulnerabilites'].splice(1, 0, 'outil-entetes');
 ICONS['outil-entetes'] = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 13h5M7 16.5h3"/><path d="m14 15 1.8 1.8L19 13.5"/>';
 PICS.add('outil-entetes');
+/* Outil « Auto-diagnostic NIST CSF 2.0 » (code et textes dans diagnostic.js, styles dans diagnostic.css) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-diagnostic','Auto-diagnostic NIST CSF 2.0','Vingt questions sur les six fonctions du NIST CSF 2.0 : un score, un radar et vos trois priorités. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-diagnostic','NIST CSF 2.0 self-assessment','Twenty questions across the six NIST CSF 2.0 functions: a score, a radar chart and your top three priorities. Nothing is sent.']);
+[[UI.fr, 'Piloter la sécurité', 'Faire le point sur ses pratiques et décider par où commencer.'], [UI.en, 'Managing security', 'Take stock of your practices and decide where to start.']].forEach(([U, n, d]) => {
+  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, [], 'pilotage']), U.toolGroups[U.toolGroups.length - 1]);
+  g[2].push('outil-diagnostic');
+});
+REL['grc-en-5-minutes'].splice(1, 0, 'outil-diagnostic');
+ICONS['outil-diagnostic'] = '<path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5l4 2.6-1 5.2-4.6 1.6-2.2-4.6z"/>';
+PICS.add('outil-diagnostic');
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
@@ -650,7 +660,7 @@ function article(slug){
 const hubGroup = (k, n, d, cards, ic, f) => `<section class="hub-g${f ? ' fam-' + f : ''}"${f ? ` id="g-${f}"` : ''} aria-labelledby="hg${k}"><div class="hub-h">${ic ? icon(ic) : ''}<span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${f ? `<span class="fam-mark">${svgi('fam-' + f)}</span>` : ''}${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
 function outils(){
   const T = TOOLS();
-  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''), ['grp-risques','grp-acces'][k])).join('')}</div>`;
+  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids, ic], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''), ic || ['grp-risques','grp-acces'][k])).join('')}</div>`;
 }
 function jeux(){
   return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''), undefined, 'edu')}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''), undefined, 'fun')}</div>`;
