@@ -565,6 +565,14 @@ REL['grc-en-5-minutes'].splice(2, 0, 'article-sauvegarde-rancongiciel');
 REL['qui-garde-les-gardiens'] = ['outil-diagnostic', 'jeu-config', 'article-fraude-president-deepfake'];
 REL['risque-incertitude'].push('article-qui-garde-les-gardiens');
 ICONS['qui-garde-les-gardiens'] = '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
+/* Article « Répondre au questionnaire sécurité d'un client ou d'un assureur » : contenus liés, et icônes des articles qui n'en avaient pas */
+REL['questionnaire-securite-client-assureur'] = ['outil-diagnostic', 'outil-risques', 'article-grc-en-5-minutes', 'article-sauvegarde-rancongiciel'];
+REL['grc-en-5-minutes'].push('article-questionnaire-securite-client-assureur');
+Object.assign(ICONS, {
+ 'questionnaire-securite-client-assureur':'<path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v12A2.5 2.5 0 0 0 6.5 21H12"/><path d="M16 4h1.5A2.5 2.5 0 0 1 20 6.5V10"/><rect x="8" y="2.5" width="8" height="3.5" rx="1"/><path d="M8 11h6M8 15h3"/><path d="M18 13l3.5 1.4v2.4c0 2-1.4 3.4-3.5 4.2-2.1-.8-3.5-2.2-3.5-4.2v-2.4z"/>',
+ 'fraude-president-deepfake':'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.6-6 7-6 1 0 1.9.2 2.7.5"/><path d="m18 13 4 7h-8z"/><path d="M18 15.8v1.6M18 18.9v.01"/>',
+ 'compte-pirate-premiere-heure':'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M9.5 2.5h5M12 2.5V6"/>'
+});
 /* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
