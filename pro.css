@@ -1,5 +1,5 @@
 /* =========================================================
-   Services pour apprendre la cyber, demande de devis,
+   Services pour les professionnels, demande de devis,
    mentions légales et confidentialité (pages de pro.js).
    Uniquement des jetons de thème : Nuit, Jour et Terminal suivent seuls.
    ========================================================= */
@@ -100,7 +100,7 @@
 .pro-cta{margin-top:var(--s8)}
 .pro-price{color:var(--ink)!important}
 
-/* ---------- accueil : bandeau « Services » ---------- */
+/* ---------- accueil : bandeau « Pour les professionnels » ---------- */
 .pro-band-s{padding-bottom:0}
 .pro-band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s5) var(--s6);padding:clamp(22px,3.4vw,34px);border:1px solid var(--line2);border-radius:var(--r-xl);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 10%,transparent),transparent 45%),var(--card);box-shadow:var(--shadow)}
 .pro-band > .ico{margin:0;width:54px;height:54px;border-radius:15px}
@@ -465,16 +465,3 @@
 .mega-lead .link-arrow + .link-arrow{margin-top:8px}
 .pp-tool-h{margin:0 0 4px;font-size:17px;font-weight:650;color:var(--ink)}
 .po-up .pp-tool{margin:0 0 22px}
-
-/* ---------- en-tête mobile : accès direct aux Services ---------- */
-.hd-svc{display:none;flex:none;align-items:center;min-height:40px;padding:4px 14px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--a2) 55%,var(--line));background:var(--card);color:var(--ink);font-weight:550;font-size:14px;text-decoration:none;white-space:nowrap}
-.hd-svc:hover{background:var(--card2)}
-.hd-svc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:960px){
-  .top-in > .hd-svc{display:inline-flex;margin-left:auto}
-  .top-in > .hd-svc + .srch-btn{margin-left:0}
-  .top-in > .hd-svc + .lang{margin-left:0}
-}
-@media(max-width:480px){.hd-svc{padding:4px 10px;font-size:12.5px;min-height:36px}}
-@media(max-width:420px){.top-in{gap:4px}.lang button{padding:4px 6px}.top-in > .srch-btn,.top-in > .th-wrap .theme,.top-in > .menu-btn{width:36px;height:36px;min-height:36px}}
-@media(max-width:600px){#site-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.top-in > .logo{flex:none}}

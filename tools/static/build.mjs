@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Pages statiques pour le référencement : une page par article, outil et jeu (FR et EN),
-   la page Services, un sommaire par langue, sitemap.xml et deux flux Atom.
+   un sommaire par langue, sitemap.xml et deux flux Atom.
    Le site reste une application à une seule page : ces fichiers en sont une copie lisible
    sans JavaScript, avec leur propre titre, description et aperçu pour les partages.
 
@@ -33,12 +33,12 @@ const T = {
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif : il se joue dans votre navigateur.',
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
-        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', svcLead: 'Apprendre la cyber', pp: 'Premier point cyber', ppLead: 'Offre de lancement' },
+        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
-        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', svcLead: 'Learn cybersecurity', pp: 'First cyber check-up', ppLead: 'Launch offer' }
+        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', }
 };
 
 /* ---------- rendu de l'application dans jsdom, une fois par langue ---------- */
@@ -147,9 +147,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
   <div class="wrap top-in">
     <a class="logo" href="${spa('accueil')}">${MARK}<span>${t.site}</span></a>
     <nav class="mainnav st-nav" aria-label="${t.nav}">
-      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a class="st-pro" href="${depth === 2 ? '../' : ''}services/">${t.services}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
+      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
     </nav>
-    <a class="st-svc" href="${depth === 2 ? '../' : ''}services/">${t.services}</a>
     <a class="st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a>
   </div>
 </header>
@@ -159,7 +158,7 @@ ${body}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>${t.site}</strong><p>${t.note}</p></div>
-    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}services/">${t.services}</a><a href="${depth === 2 ? '../' : ''}premier-point/">${t.pp}</a><a href="${spa('contact')}">${t.contact}</a>${LI ? `<a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a>` : ''}</nav>
+    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('contact')}">${t.contact}</a>${LI ? `<a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a>` : ''}</nav>
   </div>
   <div class="wrap foot-base"><span class="mono">${t.base}</span><nav class="foot-legal mono" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
@@ -178,9 +177,7 @@ const slugs = app.w.eval('ARTICLES.map(a => [a.slug, a.pub || ""])');
 const ids = [
   ...slugs.map(([s]) => 'article-' + s),
   ...Object.keys(R).filter(r => r.startsWith('outil-')),
-  ...Object.keys(R).filter(r => r.startsWith('jeu-')),
-  'services',
-  'premier-point'
+  ...Object.keys(R).filter(r => r.startsWith('jeu-'))
 ];
 const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
 const kind = id => id.startsWith('article-') ? 'art' : id.startsWith('outil-') ? 'tool' : id.startsWith('jeu-') ? 'game' : 'page';
@@ -243,8 +240,7 @@ for (const lang of LANGS) {
   const body = `<div class="wrap page-h"><div><span class="kicker">${t.site}</span><h1>${t.all}</h1><p class="lead">${t.allLead}</p></div></div>
 ${group('articles', 'art', t.art, t.read)}
 ${group('outils', 'tool', t.tool, t.open)}
-${group('jeux', 'game', t.game, t.open)}
-<section class="wrap st-group" aria-labelledby="g-services"><h2 id="g-services">${t.services}</h2><div class="cards"><a class="card rel-card" href="services/"><span class="rel-t">${t.svcLead}</span><h3>${esc(pages.get('services')[lang].h1)}</h3><p>${esc(clip(pages.get('services')[lang].desc, 180))}</p><span class="go">${t.open}</span></a><a class="card rel-card" href="premier-point/"><span class="rel-t">${t.ppLead}</span><h3>${esc(pages.get('premier-point')[lang].h1)}</h3><p>${esc(clip(pages.get('premier-point')[lang].desc, 180))}</p><span class="go">${t.open}</span></a></div></section>`;
+${group('jeux', 'game', t.game, t.open)}`;
   const canonical = `${BASE}${lang}/`, alt = `${BASE}${lang === 'fr' ? 'en' : 'fr'}/`;
   write(path.join(ROOT, lang, 'index.html'), page({ lang, depth: 1, id: '', title: `${t.all} · ${t.site}`, desc: t.allLead, body, ld: null, alt, canonical }));
 }
