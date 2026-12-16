@@ -523,6 +523,126 @@ const TX = {
   pageT: {services: 'Services for professionals', mentions: 'Legal notice', privacy: 'Privacy'}
  }
 };
+/* ---------- prix de départ, profil, délai de réponse, exemple de livrable (16 déc.) ---------- */
+const NB = ' ';
+Object.assign(TX.fr, {
+  delay: 'Réponse sous 24 à 48\u00a0h ouvrées',
+  from: 'À partir de',
+  eur: n => `${n}${NB}€`,
+  priceNote: 'Prix indicatifs en euros, pensés pour les particuliers, TPE et PME. Le tarif final est confirmé par un devis gratuit avant tout travail. Aucun paiement en ligne.',
+  learnP: [[60, 'la séance d’une heure'], [250, 'les cinq séances d’une heure'], [250, 'la séance de deux heures, jusqu’à dix personnes']],
+  helpP: [90, 'la session de travail d’une heure, avec sa réponse écrite'],
+  offerP: {diag: 490, vulns: 590, risques: 690, sensib: 290, web: 190, mail: 290, incident: 390},
+  upP: {email: [290, 190], plan: [290, 390]},
+  me: {K: 'Qui vous accompagne', T: 'Le métier derrière <em>ces services</em>',
+   role: 'Ingénieur en cybersécurité, spécialiste de la gestion des vulnérabilités',
+   sub: 'Lead d’un centre d’opérations vulnérabilités (VOC)',
+   voc: 'Un VOC (Vulnerability Operations Center) est l’équipe qui organise la détection des failles, décide lesquelles corriger en premier et suit leur correction avec les équipes concernées.',
+   p: 'C’est cette méthode que je vous transmets, adaptée à votre taille et à votre niveau : partir de ce qui est réellement exploité et exposé, décider vite, et garder une trace claire de ce qui reste à faire.',
+   pts: [
+    ['outil-vulns', 'Des priorités fondées sur le risque réel', 'Ce qui est exploité et exposé à Internet passe avant le score affiché par un scanner.'],
+    ['pro-plain', 'Des explications sans jargon', 'Chaque recommandation dit quoi faire, dans quel ordre et pourquoi, pour une personne non spécialiste.'],
+    ['pro-fast', 'Réponse sous 24 à 48\u00a0h ouvrées', 'Chaque email reçoit un premier retour : une piste, une proposition de rendez-vous ou la bonne ressource.']
+   ],
+   note: 'Ces services sont personnels et ne représentent aucune organisation.'},
+  ex: {K: 'Exemple de livrable', T: 'À quoi ressemble <em>un rapport</em>',
+   L: 'Un extrait du livrable « Priorisation des vulnérabilités », pour voir concrètement ce que vous recevez. Tout est inventé : l’entreprise, les systèmes et les chiffres.',
+   stamp: 'Exemple fictif',
+   docT: 'Priorisation des vulnérabilités : synthèse',
+   ctx: 'Entreprise fictive de 30 personnes (négoce), un scan externe et un scan interne.',
+   kpis: [['412', 'alertes reçues des scanners'], ['9', 'actions retenues'], ['3', 'à traiter sous 7 jours']],
+   tblCap: 'Extrait : 5 actions sur 9, de la plus urgente à la moins urgente',
+   cols: ['Priorité', 'Constat', 'Pourquoi maintenant', 'Action recommandée', 'Délai'],
+   rows: [
+    ['P1', 'Passerelle VPN exposée sur Internet, dans une version vulnérable', 'La faille est exploitée activement : elle figure au catalogue KEV de la CISA', 'Appliquer le correctif de l’éditeur, puis relire les journaux de connexion des 30 derniers jours', '48 h'],
+    ['P1', 'Quatre comptes de messagerie sans double authentification, dont celui de la comptabilité', 'Cible classique de la fraude au virement', 'Activer la double authentification sur tous les comptes', '7 jours'],
+    ['P1', 'Sauvegardes du serveur de fichiers modifiables depuis les postes de travail', 'Un rançongiciel chiffrerait aussi les sauvegardes', 'Garder une copie hors ligne ou non modifiable, puis tester une restauration', '7 jours'],
+    ['P2', 'Serveur de fichiers dont le système n’est plus maintenu par l’éditeur', 'Plus aucun correctif de sécurité ne sera publié', 'Planifier la migration ; en attendant, limiter son accès aux seuls postes qui en ont besoin', '30 jours'],
+    ['P3', '318 alertes de faible gravité sur des services internes', 'Services non exposés à Internet, failles non exploitées à ce jour', 'Les traiter avec les mises à jour habituelles et les revoir chaque trimestre', '90 jours']
+   ],
+   whyT: 'Pourquoi le score seul ne suffit pas',
+   why: 'Une faille notée 9,8 sur un serveur interne isolé peut attendre davantage qu’une faille notée 7,5 qui est exploitée activement sur un équipement exposé à Internet. Le rapport classe donc selon l’exploitation, l’exposition et l’importance du système, et pas seulement selon le score CVSS.',
+   kT: 'Suivi proposé',
+   kL: ['Part des actions P1 terminées dans le délai', 'Nombre de systèmes qui ne reçoivent plus de correctifs', 'Délai moyen entre la détection et la correction'],
+   foot: 'Exemple fictif : l’entreprise, les systèmes et les chiffres sont inventés pour illustrer le format. Les vrais rapports restent confidentiels et ne sont jamais publiés.',
+   btn: 'Recevoir ce type de rapport', see: 'Voir un exemple de rapport'},
+  faqPlus: [
+   ['Combien coûtent les services ?', 'Chaque service affiche un prix « à partir de », pensé pour les particuliers, TPE et PME : par exemple 60\u00a0€ pour une session d’une heure, ou 90\u00a0€ pour une session de travail sur votre sujet avec sa réponse écrite. Le tarif final dépend de votre contexte et il est confirmé par un devis gratuit, avant tout travail. Il n’y a aucun paiement en ligne.'],
+   ['Sous quel délai répondez-vous ?', 'Sous 24 à 48\u00a0h ouvrées après réception de votre email, avec une première piste ou une proposition de rendez-vous.']
+  ]
+});
+Object.assign(TX.en, {
+  delay: 'Reply within one to two business days',
+  from: 'From',
+  eur: n => `€${n}`,
+  priceNote: 'Indicative prices in euros, designed for individuals and small businesses. The final price is confirmed by a free quote before any work starts. No online payment.',
+  learnP: [[60, 'per one-hour session'], [250, 'for five one-hour sessions'], [250, 'per two-hour session, up to ten people']],
+  helpP: [90, 'for a one-hour working session and its written answer'],
+  offerP: {diag: 490, vulns: 590, risques: 690, sensib: 290, web: 190, mail: 290, incident: 390},
+  upP: {email: [290, 190], plan: [290, 390]},
+  me: {K: 'Who you work with', T: 'The job behind <em>these services</em>',
+   role: 'Cybersecurity engineer, specialised in vulnerability management',
+   sub: 'Lead of a vulnerability operations centre (VOC)',
+   voc: 'A VOC (Vulnerability Operations Center) is the team that organises how vulnerabilities are found, decides which ones to fix first and follows up on the fixes with the teams involved.',
+   p: 'That is the method I pass on to you, fitted to your size and level: start from what is actually exploited and exposed, decide quickly, and keep a clear record of what is left to do.',
+   pts: [
+    ['outil-vulns', 'Priorities based on real risk', 'What is exploited and exposed to the internet comes before the score a scanner shows.'],
+    ['pro-plain', 'Explanations without jargon', 'Every recommendation says what to do, in what order and why, for a non-specialist.'],
+    ['pro-fast', 'Reply within one to two business days', 'Every email gets a first answer: a lead, a meeting proposal or the right resource.']
+   ],
+   note: 'These services are personal and do not represent any organisation.'},
+  ex: {K: 'Sample deliverable', T: 'What <em>a report</em> looks like',
+   L: 'An excerpt from the “Vulnerability prioritisation” deliverable, so you can see exactly what you receive. Everything is made up: the company, the systems and the figures.',
+   stamp: 'Fictional example',
+   docT: 'Vulnerability prioritisation: summary',
+   ctx: 'Fictional 30-person company (wholesale trade), one external and one internal scan.',
+   kpis: [['412', 'alerts from the scanners'], ['9', 'actions selected'], ['3', 'to handle within 7 days']],
+   tblCap: 'Excerpt: 5 actions out of 9, from most to least urgent',
+   cols: ['Priority', 'Finding', 'Why now', 'Recommended action', 'Deadline'],
+   rows: [
+    ['P1', 'VPN gateway exposed to the internet, running a vulnerable version', 'The flaw is actively exploited: it is listed in the CISA KEV catalogue', 'Apply the vendor patch, then review the last 30 days of connection logs', '48 h'],
+    ['P1', 'Four email accounts without two-factor authentication, including the accounting team’s', 'A classic target for payment fraud', 'Turn on two-factor authentication for every account', '7 days'],
+    ['P1', 'File server backups can be modified from the workstations', 'Ransomware would encrypt the backups too', 'Keep an offline or immutable copy, then test a restore', '7 days'],
+    ['P2', 'File server running an operating system the vendor no longer supports', 'No more security patches will be released', 'Plan the migration; meanwhile, limit access to the workstations that need it', '30 days'],
+    ['P3', '318 low-severity alerts on internal services', 'Services not internet-facing, flaws not exploited so far', 'Handle them with the usual updates and review them every quarter', '90 days']
+   ],
+   whyT: 'Why the score alone is not enough',
+   why: 'A flaw rated 9.8 on an isolated internal server can wait longer than a flaw rated 7.5 that is actively exploited on internet-facing equipment. The report therefore ranks by exploitation, exposure and how important the system is, not just by the CVSS score.',
+   kT: 'Suggested tracking',
+   kL: ['Share of P1 actions completed on time', 'Number of systems that no longer get patches', 'Average time from detection to fix'],
+   foot: 'Fictional example: the company, the systems and the figures are made up to show the format. Real reports stay confidential and are never published.',
+   btn: 'Get this kind of report', see: 'See a sample report'},
+  faqPlus: [
+   ['How much do the services cost?', 'Each service shows a “from” price designed for individuals and small businesses: for example €60 for a one-hour session, or €90 for a working session on your topic with its written answer. The final price depends on your context and is confirmed by a free quote before any work starts. There is no online payment.'],
+   ['How quickly do you reply?', 'Within one to two business days after receiving your email, with a first lead or a meeting proposal.']
+  ]
+});
+TX.fr.faq.splice(1, 0, ...TX.fr.faqPlus); TX.en.faq.splice(1, 0, ...TX.en.faqPlus);
+
+ICONS['pro-fast'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+{ const F = TX.fr, E = TX.en, e = n => n + NB + '€';
+  F.fam.L = 'Apprendre le domaine, vous faire aider sur une question précise, ou aller plus loin après un outil gratuit. Chaque demande commence par un email court ; chaque service affiche un prix de départ, confirmé par un devis gratuit avant tout travail.';
+  E.fam.L = 'Learn the field, get help on a specific question, or go further after one of the free tools. Every request starts with a short email; each service shows a starting price, confirmed by a free quote before any work starts.';
+  F.learn.note = F.learn.note.replace('Le format et le tarif sont convenus par email avant la première séance.', 'Le format et le tarif final sont confirmés par email avant la première séance.');
+  E.learn.note = E.learn.note.replace('The format and the fee are agreed by email before the first session.', 'The format and the final fee are confirmed by email before the first session.');
+  F.go.art[1] = `Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions, à partir de ${e(60)}. Ou un accompagnement sur votre propre cas, à partir de ${e(90)}.`;
+  F.go.tool[1] = `L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas (à partir de ${e(90)}) ou vous expliquer la démarche en session (à partir de ${e(60)}).`;
+  F.go.game[1] = `Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. À partir de ${e(60)}.`;
+  F.go.fun[1] = `Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. À partir de ${e(60)} la séance.`;
+  E.go.art[1] = 'A one-hour video session to go over this topic at your level, with your questions, from €60. Or support on your own case, from €90.';
+  E.go.tool[1] = 'The tool stays free. To go further, I can help you on your own case (from €90) or walk you through the approach in a session (from €60).';
+  E.go.game[1] = 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. From €60.';
+  E.go.fun[1] = 'Video sessions to get started or improve, at your level, alone or with your team. From €60 per session.';
+  F.go.priv += ' ' + F.delay + '.'; E.go.priv += ' ' + E.delay + '.';
+  F.up.lead = 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés, chacun avec un prix de départ et un devis gratuit selon votre contexte.';
+  E.up.lead = 'The tool stays free and complete. If you would rather have support, two services are available, each with a starting price and a free quote for your context.';
+  F.bandP = `Des sessions pour apprendre la cyber à votre niveau dès ${e(60)}, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.`;
+  E.bandP = 'Sessions to learn cybersecurity at your level from €60, support on your specific questions, and services on quote built on the site’s free tools.';
+  F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(60)}, ${F.delay.toLowerCase()}.`;
+  E.nav.lead = 'Learn cybersecurity, get help, or go further after a free tool. Sessions from €60, reply within one to two business days.';
+  F.ctaP += ' ' + F.delay + '.'; E.ctaP += ' ' + E.delay + '.';
+  F.qL += ' ' + F.delay + '.'; E.qL += ' ' + E.delay + '.';
+}
 const CACHE = {};
 const tx = k => { const l = L(); CACHE[l] = CACHE[l] || (l === 'fr' ? deep(TX.fr) : TX.en); return CACHE[l][k]; };
 
@@ -534,10 +654,12 @@ const toolName = id => { const x = (CY.t('tools') || []).find(r => r[0] === id);
 const secH = (k, tt, l, id) => `<div class="sec-h"><div><span class="kicker">${k}</span><h2 id="${id}">${tt}</h2>${l ? `<p class="lead">${l}</p>` : ''}</div></div>`;
 const crumbFix = (html, name) => html.replace(/(<span aria-current="page">)[^<]*(<\/span>)/, `$1${esc(name)}$2`);
 const tarif = () => S('tarif');
+const priceTag = (n, unit) => n ? `<p class="pr-tag"><span>${tx('from')}</span> <b>${tx('eur')(n)}</b>${unit ? ` <small>${esc(unit)}</small>` : ''}</p>` : '';
+const priceNote = () => `<p class="note pr-note">${svgi('mentions-legales')}<span>${esc(tx('priceNote'))}</span></p>`;
 
 /* ---------- #services ---------- */
 let pendingNeed = '', pendingSec = '';
-const SEC = {learn: 'sv-learn', help: 'sv-help', offers: 'sv-offers'};
+const SEC = {learn: 'sv-learn', help: 'sv-help', offers: 'sv-offers', ex: 'sv-ex', me: 'sv-me'};
 const needBtn = (need, label, cls) => email()
   ? `<a class="btn ${cls}" href="#contact" data-need="${need}">${label} <span class="arrow" aria-hidden="true">→</span></a>`
   : `<a class="btn ${cls}" href="#contact">${label} <span class="arrow" aria-hidden="true">→</span></a>`;
@@ -552,7 +674,7 @@ function learnSec(){
    <h3 class="pl-sub">${X.whoT}</h3>
    <ul class="pl-who">${X.who.map(([ic, h, d]) => `<li>${icon(ic)}<h4>${esc(h)}</h4><p>${esc(d)}</p></li>`).join('')}</ul>
    <h3 class="pl-sub">${X.fmtT}</h3>
-   <ol class="pl-fmt">${X.fmts.map(([tag, h, d]) => `<li><span class="pl-tag mono">${esc(tag)}</span><h4>${esc(h)}</h4><p>${esc(d)}</p></li>`).join('')}</ol>
+   <ol class="pl-fmt">${X.fmts.map(([tag, h, d], k) => `<li><span class="pl-tag mono">${esc(tag)}</span><h4>${esc(h)}</h4><p>${esc(d)}</p>${priceTag(...tx('learnP')[k])}</li>`).join('')}</ol>${priceNote()}
    <div class="pl-foot"><div><h3 class="pl-sub">${X.getT}</h3><ul class="po-get">${X.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></div>
    <div class="pl-act">${needBtn('formation', X.btn, 'glow')}<p class="note">${svgi('mentions-legales')}<span>${esc(X.note)}</span></p></div></div></section>`;
 }
@@ -561,26 +683,48 @@ function helpSec(){
   return `<section class="pro-sec pro-help" id="${SEC.help}" aria-labelledby="pro-hp" tabindex="-1">${secH(X.K, X.T, X.L, 'pro-hp')}
    <div class="ph-g"><div><h3 class="pl-sub">${X.exT}</h3><ul class="ph-ex">${X.ex.map(([ic, d]) => `<li>${svgi(ic)}<span>${esc(d)}</span></li>`).join('')}</ul></div>
    <div><h3 class="pl-sub">${X.howT}</h3><ol class="ph-how">${X.how.map(([h, d], k) => `<li><span class="ps-dot" aria-hidden="true">${k + 1}</span><div><h4>${esc(h)}</h4><p>${esc(d)}</p></div></li>`).join('')}</ol>
-   <div class="btns">${needBtn('accomp', X.btn, 'glow')}</div></div></div></section>`;
+   ${priceTag(...tx('helpP'))}<div class="btns">${needBtn('accomp', X.btn, 'glow')}</div></div></div></section>`;
+}
+function exSec(){
+  const X = tx('ex');
+  return `<section class="pro-sec pro-ex" id="${SEC.ex}" aria-labelledby="pro-ex" tabindex="-1">${secH(X.K, X.T, X.L, 'pro-ex')}
+   <article class="ex-doc" aria-labelledby="ex-dt"><span class="ex-stamp">${esc(X.stamp)}</span>
+    <header class="ex-h">${icon('outil-vulns')}<div><h3 id="ex-dt">${esc(X.docT)}</h3><p class="muted">${esc(X.ctx)}</p></div></header>
+    <ul class="ex-kpi">${X.kpis.map(([n, l]) => `<li><b class="mono">${n}</b><span>${esc(l)}</span></li>`).join('')}</ul>
+    <div class="ex-tw" role="region" aria-labelledby="ex-cap" tabindex="0"><table class="ex-t" role="table"><caption id="ex-cap">${esc(X.tblCap)}</caption>
+     <thead role="rowgroup"><tr role="row">${X.cols.map(c => `<th scope="col" role="columnheader">${esc(c)}</th>`).join('')}</tr></thead>
+     <tbody role="rowgroup">${X.rows.map(([p, ...r]) => `<tr role="row"><th scope="row" role="rowheader"><span class="ex-p ex-${p.toLowerCase()}">${p}</span></th>${r.map((c, i) => `<td role="cell" data-l="${esc(X.cols[i + 1])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="ex-g"><div class="ex-why"><h4>${esc(X.whyT)}</h4><p>${esc(X.why)}</p></div>
+     <div><h4>${esc(X.kT)}</h4><ul class="po-get">${X.kL.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></div></div>
+    <p class="note ex-foot">${svgi('mentions-legales')}<span>${esc(X.foot)}</span></p>
+   </article>
+   <div class="btns ex-b">${needBtn('vulns', X.btn, 'glow')}</div></section>`;
+}
+function meSec(){
+  const X = tx('me');
+  return `<section class="pro-sec pro-me" id="${SEC.me}" aria-labelledby="pro-me" tabindex="-1">${secH(X.K, X.T, '', 'pro-me')}
+   <div class="me-g"><div class="me-card">${icon('outil-vulns')}<p class="me-role">${esc(X.role)}</p><p class="me-sub">${esc(X.sub)}</p><p class="me-voc">${esc(X.voc)}</p><p>${esc(X.p)}</p><p class="note">${esc(X.note)}</p></div>
+   <ul class="me-pts">${X.pts.map(([ic, h, d]) => `<li>${svgi(ic)}<div><h3>${esc(h)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ul></div></section>`;
 }
 function services(){
   const nom = SITE_().nom, price = tarif(), mail = email(), reach = hasContact(), aboutOk = !!(nom || S('bio'));
   const top = crumbFix(head(tx('K'), tx('T'), tx('lead') + (nom ? ` <span class="pro-by">${tx('by')} ${esc(nom)}.</span>` : ''), 'services'), tx('crumb'));
   const offers = tx('offers').map((o, k) => `<article class="pro-offer" aria-labelledby="po-${o.id}">
-    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p></header>
+    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p>${priceTag(tx('offerP')[o.id])}</header>
     <dl class="po-b"><div class="po-pb"><dt>${tx('pb')}</dt><dd>${esc(o.pb)}</dd></div>
     <div><dt>${tx('who')}</dt><dd>${esc(o.who)}</dd></div>
     <div><dt>${tx('get')}</dt><dd><ul class="po-get">${o.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></dd></div>
     <div class="po-res"><dt>${tx('res')}</dt><dd>${esc(o.res)}</dd></div>
-    <div><dt>${tx('fmt')}</dt><dd>${esc(o.fmt)}</dd></div></dl>
+    <div><dt>${tx('fmt')}</dt><dd>${esc(o.fmt)}</dd></div></dl>${o.id === 'vulns' ? `<p class="po-ex"><a href="#services" data-to="${SEC.ex}">${svgi('outil-vulns')}<span>${tx('ex').see}</span> <span class="arrow" aria-hidden="true">↓</span></a></p>` : ''}
     <footer class="po-f"><a class="po-tool" href="#${o.to}"><small>${tx('tryTool')}</small> <span>${svgi(o.to === 'jeux-pedagogiques' ? 'fam-edu' : o.to)}${esc(toolName(o.to))}&nbsp;<span class="arrow" aria-hidden="true">→</span></span></a>${mail
       ? `<a class="btn alt po-talk" href="#contact" data-need="${o.id}" aria-describedby="po-${o.id}">${tx('talk')}</a>`
       : `<a class="btn alt po-talk" href="#${o.to}" aria-describedby="po-${o.id}">${tx('talkFree')}</a>`}</footer>
   </article>`).join('');
   return top + `<div class="wrap pro">
-  <ul class="pro-chips fade-up d3" aria-label="${tx('chipsLbl')}">${tx('chips').map((c, k) => `<li>${svgi(['pro-neutral', 'pro-local', 'confidentialite', 'pro-plain'][k])}${c}</li>`).join('')}</ul>
+  <ul class="pro-chips fade-up d3" aria-label="${tx('chipsLbl')}">${[...tx('chips'), tx('delay')].map((c, k) => `<li${k === 4 ? ' class="pc-fast"' : ''}>${svgi(['pro-neutral', 'pro-local', 'confidentialite', 'pro-plain', 'pro-fast'][k])}${c}</li>`).join('')}</ul>
   ${famNav()}${learnSec()}${helpSec()}
-  <section class="pro-sec" id="${SEC.offers}" aria-labelledby="pro-of" tabindex="-1">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div></section>
+  <section class="pro-sec" id="${SEC.offers}" aria-labelledby="pro-of" tabindex="-1">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div>${priceNote()}</section>
+  ${exSec()}${meSec()}
   <section class="pro-sec" aria-labelledby="pro-st">${secH(tx('stepsK'), tx('stepsT'), tx('stepsL'), 'pro-st')}
    <ol class="pro-steps rv">${tx('steps').map(([h, p], k) => `<li style="--i:${k}"><span class="ps-dot" aria-hidden="true">${k + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
   <section class="pro-sec" aria-labelledby="pro-en">${secH(tx('engK'), tx('engT'), '', 'pro-en')}
@@ -601,7 +745,7 @@ function initServices(){
   const m = $('#main');
   m.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { pendingNeed = a.dataset.need; }));
   /* les ancres # sont réservées au routeur : on fait défiler jusqu’à la famille sans changer l’adresse */
-  m.querySelectorAll('.pro-fam [data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goSec(a.dataset.to, true); }));
+  m.querySelectorAll('.pro-fam [data-to], .po-ex [data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goSec(a.dataset.to, true); }));
   if (pendingSec){ const id = SEC[pendingSec]; pendingSec = ''; if (id) setTimeout(() => goSec(id, false), 0); }
   m.querySelectorAll('.pro-cta .btn.glow').forEach(a => a.addEventListener('click', () => { pendingNeed = ''; }));
 }
@@ -626,7 +770,7 @@ CY.proOffer = kind => {
   const m = email(), id = 'up-' + kind;
   return `<section class="po-up" id="${id}" data-kind="${kind}" aria-labelledby="${id}-h">
    <div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
-   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${m
+   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k])}${m
      ? `<a class="btn ${k ? 'alt' : 'glow'} po-up-go" href="#contact" data-k="${k}" aria-describedby="${id}-priv">${U.btn} <span class="arrow" aria-hidden="true">→</span></a>`
      : `<a class="btn ${k ? 'alt' : 'glow'}" href="#contact" data-need="${O.need}">${U.contact} <span class="arrow" aria-hidden="true">→</span></a>`}</li>`).join('')}</ul>
    ${m ? `<label class="po-up-inc"><input type="checkbox" id="${id}-inc" disabled aria-describedby="${id}-nores"><span>${O.inc}</span></label><p class="note po-up-nores" id="${id}-nores">${U.noRes}</p>` : ''}
@@ -705,7 +849,7 @@ function contactView(){
     gh ? ['github', 'GitHub', `<a href="${esc(gh)}" rel="noopener noreferrer" aria-label="${esc(tx('ghOpen'))}">${esc(bare(gh))}</a>`] : null
   ].filter(Boolean);
   return head(t('coK'), t('coT'), items.length ? t('coL') : '', 'contact') +
-  `<div class="wrap pro-contact">${items.length ? `<div class="three">${items.map(([ic, h, b]) => `<div class="panelbox">${icon(ic)}<h3>${h}</h3><div class="pc-v">${b}</div></div>`).join('')}</div>` : freeStart()}
+  `<div class="wrap pro-contact">${items.length ? `<p class="pc-delay">${svgi('pro-fast')}<span>${tx('delay')}</span></p><div class="three">${items.map(([ic, h, b]) => `<div class="panelbox">${icon(ic)}<h3>${h}</h3><div class="pc-v">${b}</div></div>`).join('')}</div>` : freeStart()}
   <div class="box"><h3>${svgi('conseils')} ${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
 }
 function quoteForm(){
@@ -872,7 +1016,7 @@ CY.hooks.push(() => {
 CY.PAGES = () => {
   const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
   return [
-    ['services', P.services, tx('lead'), [tx('fam').L, ...tx('fam').items.map(f => f.t + ' ' + f.d), tx('learn').L, ...tx('learn').who.map(x => x[1] + ' ' + x[2]), ...tx('learn').fmts.map(x => x[1] + ' ' + x[2]), tx('learn').note, tx('help').L, ...tx('help').ex.map(x => x[1]), tx('offersL'), ...tx('offers').map(o => [o.t, o.d, o.pb, o.who, ...o.get, o.res, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
+    ['services', P.services, tx('lead'), [tx('fam').L, ...tx('fam').items.map(f => f.t + ' ' + f.d), tx('learn').L, ...tx('learn').who.map(x => x[1] + ' ' + x[2]), ...tx('learn').fmts.map(x => x[1] + ' ' + x[2]), tx('learn').note, tx('help').L, ...tx('help').ex.map(x => x[1]), tx('offersL'), tx('priceNote'), tx('delay'), tx('ex').L, tx('ex').docT, ...tx('ex').rows.flat(), tx('ex').why, tx('me').role, tx('me').sub, tx('me').voc, tx('me').p, ...tx('offers').map(o => [o.t, o.d, o.pb, o.who, ...o.get, o.res, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
     ['mentions-legales', P.mentions, tx('mL'), tx('mSec').map(([h, b]) => h + ' ' + strip(b)).join(' ')],
     ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
   ];
