@@ -381,7 +381,7 @@ function view(){
     <div class="panelbox"><h3>${esc(s('sumT'))}</h3><div id="dg-sum"></div></div>
     <div class="panelbox"><h3>${esc(s('keepT'))}</h3><p class="note">${esc(s('keepL'))}</p><div class="btns"><button type="button" class="glowb" id="dg-json">${esc(s('json'))}</button><button type="button" class="alt" id="dg-print">${esc(s('print'))}</button></div><p class="note" id="dg-file" role="status" aria-live="polite"></p></div>
    </div>
-   <aside class="dg-next" aria-labelledby="dg-next-h"><div><h3 id="dg-next-h">${esc(s('nextT'))}</h3><p>${esc(s('nextP'))}</p><p class="note">${esc(s('nextPriv'))}</p></div>
+   ${window.CY && CY.ppBox ? CY.ppBox() : ''}<aside class="dg-next" aria-labelledby="dg-next-h"><div><h3 id="dg-next-h">${esc(s('nextT'))}</h3><p>${esc(s('nextP'))}</p><p class="note">${esc(s('nextPriv'))}</p></div>
     <div class="btns"><a class="btn glow" href="#services">${esc(s('nextSvc'))} <span class="arrow" aria-hidden="true">→</span></a><a class="btn alt" href="#contact" id="dg-next-contact">${esc(s('nextContact'))}</a></div></aside>
    <details class="dg-how"><summary>${esc(s('howT'))}</summary><div class="dg-how-b"><ul>${s('how').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
   </section>

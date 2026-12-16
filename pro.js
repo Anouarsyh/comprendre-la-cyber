@@ -642,7 +642,7 @@ ICONS['pro-fast'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
   E.bandP = 'Sessions to learn cybersecurity at your level from $10 excl. tax, support on your specific questions, and services on quote built on the site’s free tools.';
   F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(10)}, ${F.delay.toLowerCase()}.`;
   E.nav.lead = 'Learn cybersecurity, get help, or go further after a free tool. Sessions from $10 excl. tax, reply within one to two business days.';
-  F.ctaP += ' ' + F.delay + '.'; E.ctaP += ' ' + E.delay + '.';
+  F.ctaP += ' Ni mot de passe ni accès administrateur. ' + F.delay + '.'; E.ctaP += ' No passwords, no admin access. ' + E.delay + '.';
   F.qL += ' ' + F.delay + '.'; E.qL += ' ' + E.delay + '.';
 }
 const CACHE = {};
@@ -656,7 +656,7 @@ const toolName = id => { const x = (CY.t('tools') || []).find(r => r[0] === id);
 const secH = (k, tt, l, id) => `<div class="sec-h"><div><span class="kicker">${k}</span><h2 id="${id}">${tt}</h2>${l ? `<p class="lead">${l}</p>` : ''}</div></div>`;
 const crumbFix = (html, name) => html.replace(/(<span aria-current="page">)[^<]*(<\/span>)/, `$1${esc(name)}$2`);
 const tarif = () => S('tarif');
-const priceTag = (n, unit) => n ? `<p class="pr-tag"><span>${tx('from')}</span> <b>${tx('eur')(n)}</b>${unit ? ` <small>${esc(unit)}</small>` : ''}</p>` : '';
+const priceTag = (n, unit) => n ? `<p class="pr-tag"><span>${tx('from')}</span>${NB}<b>${tx('eur')(n)}</b>${unit ? ` <small>${esc(unit)}</small>` : ''}</p>` : '';
 const priceNote = () => `<p class="note pr-note">${svgi('mentions-legales')}<span>${esc(tx('priceNote'))}</span></p>`;
 
 /* ---------- #services ---------- */
@@ -724,7 +724,7 @@ function services(){
   </article>`).join('');
   return top + `<div class="wrap pro">
   <ul class="pro-chips fade-up d3" aria-label="${tx('chipsLbl')}">${[...tx('chips'), tx('delay')].map((c, k) => `<li${k === 4 ? ' class="pc-fast"' : ''}>${svgi(['pro-neutral', 'pro-local', 'confidentialite', 'pro-plain', 'pro-fast'][k])}${c}</li>`).join('')}</ul>
-  ${famNav()}${learnSec()}${helpSec()}
+  ${ppBand()}${famNav()}${learnSec()}${helpSec()}
   <section class="pro-sec" id="${SEC.offers}" aria-labelledby="pro-of" tabindex="-1">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div>${priceNote()}</section>
   ${exSec()}${meSec()}
   <section class="pro-sec" aria-labelledby="pro-st">${secH(tx('stepsK'), tx('stepsT'), tx('stepsL'), 'pro-st')}
@@ -771,7 +771,7 @@ CY.proOffer = kind => {
   const U = tx('up'), O = U[kind]; if (!O) return '';
   const m = email(), id = 'up-' + kind;
   return `<section class="po-up" id="${id}" data-kind="${kind}" aria-labelledby="${id}-h">
-   <div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
+   ${CY.ppBox(true)}<div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
    <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k], (tx('upP')[kind] || [])[k] ? tx('hrs')(tx('upP')[kind][k] / 10) : '')}${m
      ? `<a class="btn ${k ? 'alt' : 'glow'} po-up-go" href="#contact" data-k="${k}" aria-describedby="${id}-priv">${U.btn} <span class="arrow" aria-hidden="true">→</span></a>`
      : `<a class="btn ${k ? 'alt' : 'glow'}" href="#contact" data-need="${O.need}">${U.contact} <span class="arrow" aria-hidden="true">→</span></a>`}</li>`).join('')}</ul>
@@ -784,7 +784,8 @@ CY.proOffer = kind => {
 CY.proOfferBind = (root, get) => {
   const box = root && root.querySelector('.po-up'); if (!box) return;
   const kind = box.dataset.kind, inc = box.querySelector('input[type=checkbox]'), nores = box.querySelector('.po-up-nores');
-  const sync = () => { if (!inc) return; const has = !!get(); inc.disabled = !has; if (!has) inc.checked = false; if (nores) nores.hidden = has; };
+  const pt = box.querySelector('.pp-tool');
+  const sync = () => { const has = !!get(); if (pt) pt.hidden = !has; if (!inc) return; inc.disabled = !has; if (!has) inc.checked = false; if (nores) nores.hidden = has; };
   box._sync = sync; sync();
   box.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { pendingNeed = a.dataset.need; }));
   box.querySelectorAll('.po-up-go').forEach(a => a.addEventListener('click', ev => {
@@ -799,7 +800,7 @@ CY.proOfferSync = root => { const box = (root || document).querySelector('.po-up
 CY.proBand = () => `<section class="band pro-band-s" aria-labelledby="pro-band-h"><div class="wrap"><div class="pro-band rv">
   ${icon('services')}<div class="pb-t"><span class="kicker">${tx('bandK')}</span><h2 id="pro-band-h">${tx('bandT')}</h2><p>${tx('bandP')}</p>
   <ul class="pb-list pb-fam">${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div>
-  <a class="btn glow pb-go" href="#services">${tx('bandBtn')} <span class="arrow">→</span></a></div></div></section>`;
+  <div class="pb-acts"><a class="btn glow pb-go" href="#services">${tx('bandBtn')} <span class="arrow">→</span></a>${ppBtn('alt')}</div></div></div></section>`;
 
 /* ---------- email affiché au clic ----------
    L’adresse n’est jamais écrite dans le HTML de la page : le bouton l’assemble au clic
@@ -851,7 +852,7 @@ function contactView(){
     gh ? ['github', 'GitHub', `<a href="${esc(gh)}" rel="noopener noreferrer" aria-label="${esc(tx('ghOpen'))}">${esc(bare(gh))}</a>`] : null
   ].filter(Boolean);
   return head(t('coK'), t('coT'), items.length ? t('coL') : '', 'contact') +
-  `<div class="wrap pro-contact">${items.length ? `<p class="pc-delay">${svgi('pro-fast')}<span>${tx('delay')}</span></p><div class="three">${items.map(([ic, h, b]) => `<div class="panelbox">${icon(ic)}<h3>${h}</h3><div class="pc-v">${b}</div></div>`).join('')}</div>` : freeStart()}
+  `<div class="wrap pro-contact">${items.length ? `<p class="pc-delay">${svgi('pro-fast')}<span>${pp('safe')} ${tx('delay')}.</span></p><div class="three">${items.map(([ic, h, b]) => `<div class="panelbox">${icon(ic)}<h3>${h}</h3><div class="pc-v">${b}</div></div>`).join('')}</div>` : freeStart()}
   <div class="box"><h3>${svgi('conseils')} ${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
 }
 function quoteForm(){
@@ -974,11 +975,11 @@ CY.route('confidentialite', () => legalPage('privacy'), initLegal);
 
 /* ---------- menu principal : « Services » avec ses trois familles (appelé par chrome() dans app.js) ---------- */
 CY.proNav = () => { const N = tx('nav');
-  return `<div class="nav-item nav-pro"><a href="#services">${CY.t('navPro')}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi('services')}${CY.t('navPro')}</span><p>${N.lead}</p><a class="link-arrow" href="#contact" tabindex="-1">${N.quote} <span class="arrow">→</span></a></div>
+  return `<div class="nav-item nav-pro"><a href="#services">${CY.t('navPro')}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi('services')}${CY.t('navPro')}</span><p>${N.lead}</p><a class="link-arrow" href="#premier-point" tabindex="-1">${pp('book')} <span class="arrow">→</span></a><a class="link-arrow" href="#contact" tabindex="-1">${N.quote} <span class="arrow">→</span></a></div>
    <ul>${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div></div></div>`; };
 
 /* ---------- menu mobile : bloc « Services » placé en tête (appelé par chrome() dans app.js) ---------- */
-CY.proSheet = () => `<div class="sheet-g sheet-svc"><a class="sheet-h sheet-pro" href="#services">${CY.t('navPro')} <span class="arrow">→</span></a><p class="ss-lead">${tx('nav').lead}</p>
+CY.proSheet = () => `<div class="sheet-g sheet-svc"><a class="sheet-h sheet-pro" href="#services">${CY.t('navPro')} <span class="arrow">→</span></a><p class="ss-lead">${tx('nav').lead}</p><a class="ss-pp" href="#premier-point">${svgi('pro-fast')}<span>${pp('book')}</span> <span class="arrow">→</span></a>
    <ul>${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div>`;
 
 /* ---------- encadré « Formation et accompagnement » sous chaque article, outil et jeu
@@ -1014,12 +1015,129 @@ CY.hooks.push(() => {
   });
 });
 
-/* ---------- recherche : les trois pages, avec leur texte ---------- */
+
+/* ---------- #premier-point : offre d'appel « Premier point cyber » (45 min, à partir de 8 $ HT)
+   Le bouton prépare un email (mailto:) au clic ; rien n'est envoyé ni enregistré par le site. ---------- */
+const PPX = {
+ fr: {K: 'Offre de lancement', T: 'Premier point cyber', crumb: 'Premier point cyber',
+  lead: '45\u00a0minutes pour savoir où vous en êtes et par quoi commencer.',
+  sub: 'Une séance en visio, à votre niveau et sans jargon. Vous repartez avec un document court et des priorités claires.',
+  price: 8, unit: 'la séance de 45\u00a0minutes en visio',
+  launch: 'Offre de lancement, réservée aux dix premières demandes. Au-delà, le prix est confirmé sur devis, sur la base des prix de la page Services.',
+  pNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Prix hors taxes, en dollars américains. Aucun paiement en ligne.',
+  safe: 'Ni mot de passe ni accès administrateur.',
+  colsK: 'Deux formules', colsT: 'Choisissez votre formule', lookT: 'Ce qu’on regarde ensemble', delivT: 'Ce que vous recevez',
+  cols: [
+   {id: 'part', ic: 'pro-local', t: 'Pour un particulier', who: 'Vous voulez protéger vos comptes, vos appareils et vos proches, sans devenir spécialiste.',
+    look: ['Vos comptes importants : messagerie, banque, réseaux sociaux', 'Mots de passe, double authentification et sauvegardes', 'Les arnaques qui vous visent le plus', 'Les appareils de la maison'],
+    deliv: 'Un plan sur quatre semaines, tenu sur une page : une action simple par semaine.', btn: 'Réserver pour moi', v: 'particulier'},
+   {id: 'tpe', ic: 'services', t: 'Pour une TPE ou une PME', who: 'Vous dirigez ou gérez une petite structure et vous voulez savoir par où commencer.',
+    look: ['La messagerie et la fraude au virement', 'Les sauvegardes et la reprise après un incident', 'Les accès, les comptes partagés et les départs', 'Ce que vos clients ou votre assureur vous demandent'],
+    deliv: 'Une note d’une à deux pages avec vos trois priorités, classées selon le risque.', btn: 'Réserver pour ma structure', v: 'TPE ou PME'}
+  ],
+  howK: 'Déroulé', howT: 'Avant, pendant, après',
+  how: [['Avant', 'Vous m’écrivez quelques lignes : votre objectif, votre échéance et vos créneaux préférés. Aucune donnée sensible.'],
+   ['Pendant', '45\u00a0minutes en visio : on fait le tour de votre situation avec vos mots, puis on classe ce qui compte vraiment.'],
+   ['Après', 'Vous recevez votre document par email, avec les prochaines étapes. Vous choisissez librement la suite.']],
+  notT: 'Ce qui n’est pas inclus',
+  not: ['Pas d’audit technique ni de test sur vos systèmes', 'Pas d’accès à vos ordinateurs, à vos comptes ou à vos serveurs', 'Pas de correction pendant la séance : elle peut faire l’objet d’une offre sur devis', 'Aucune certification ni garantie de conformité'],
+  faqK: 'Questions', faqT: 'Questions fréquentes',
+  faq: [['Que se passe-t-il après les 45\u00a0minutes ?', 'Vous recevez votre document par email. Vous pouvez appliquer les priorités par vous-même, revenir pour une session d’une heure, ou demander un devis pour l’une des offres. Rien ne vous engage.'],
+   ['Faut-il préparer quelque chose ?', 'Seulement quelques lignes par email : votre objectif, votre échéance et vos créneaux. Ne joignez ni mot de passe, ni capture d’écran avec des données personnelles.'],
+   ['Comment se passe le paiement ?', 'Il n’y a aucun paiement en ligne. Le prix final est confirmé sur le devis, envoyé par email avant la séance.']],
+  book: 'Réserver un Premier point cyber', back: 'Voir tous les services',
+  subj: 'Premier point cyber', bV: 'Formule', bGoal: 'Mon objectif', bDue: 'Mon échéance', bSlots: 'Créneaux préférés (soir, week-end, autre)', bFrom: 'Envoyé depuis la page « Premier point cyber »,',
+  priv: 'Le bouton ouvre votre messagerie avec un email prérempli. Rien n’est envoyé ni enregistré par le site.',
+  bandK: 'Nouveau', bandT: 'Premier point cyber', bandP: '45\u00a0minutes en visio pour savoir où vous en êtes et par quoi commencer, avec un document court à la clé.',
+  toolH: 'Besoin d’aide pour lire ce résultat ?', toolP: 'Relisons-le ensemble en 45\u00a0minutes.', toolGo: 'Voir le Premier point cyber'},
+ en: {K: 'Launch offer', T: 'First cyber check-up', crumb: 'First cyber check-up',
+  lead: '45 minutes to see where you stand and where to start.',
+  sub: 'A video session at your level, without jargon. You leave with a short document and clear priorities.',
+  price: 8, unit: 'per 45-minute video session',
+  launch: 'Launch offer for the first ten requests. After that, the price is confirmed on a quote, based on the prices on the Services page.',
+  pNote: 'Indicative prices; the final price is confirmed on the quote. Prices exclude tax and are in US dollars. No online payment.',
+  safe: 'No passwords, no admin access.',
+  colsK: 'Two options', colsT: 'Pick your option', lookT: 'What we look at together', delivT: 'What you receive',
+  cols: [
+   {id: 'part', ic: 'pro-local', t: 'For individuals', who: 'You want to protect your accounts, your devices and your family without becoming an expert.',
+    look: ['Your key accounts: email, banking, social media', 'Passwords, two-factor authentication and backups', 'The scams most likely to target you', 'The devices at home'],
+    deliv: 'A four-week plan on one page: one simple action per week.', btn: 'Book for myself', v: 'individual'},
+   {id: 'tpe', ic: 'services', t: 'For small businesses', who: 'You run or manage a small organisation and want to know where to start.',
+    look: ['Email and payment fraud', 'Backups and recovery after an incident', 'Access, shared accounts and leavers', 'What your clients or your insurer ask of you'],
+    deliv: 'A one- to two-page note with your three priorities, ranked by risk.', btn: 'Book for my business', v: 'small business'}
+  ],
+  howK: 'How it works', howT: 'Before, during, after',
+  how: [['Before', 'Write me a few lines: your goal, your deadline and your preferred time slots. No sensitive data.'],
+   ['During', '45 minutes by video: we go over your situation in your own words, then sort out what really matters.'],
+   ['After', 'You receive your document by email, with the next steps. What comes next is up to you.']],
+  notT: 'What is not included',
+  not: ['No technical audit or testing of your systems', 'No access to your computers, accounts or servers', 'No fixes during the session: they can be covered by an offer on quote', 'No certification or compliance guarantee'],
+  faqK: 'Questions', faqT: 'Frequently asked questions',
+  faq: [['What happens after the 45 minutes?', 'You receive your document by email. You can apply the priorities on your own, come back for a one-hour session, or ask for a quote on one of the offers. Nothing commits you.'],
+   ['Do I need to prepare anything?', 'Just a few lines by email: your goal, your deadline and your time slots. Do not attach passwords or screenshots with personal data.'],
+   ['How does payment work?', 'There is no online payment. The final price is confirmed on the quote, sent by email before the session.']],
+  book: 'Book a First cyber check-up', back: 'See all services',
+  subj: 'First cyber check-up', bV: 'Option', bGoal: 'My goal', bDue: 'My deadline', bSlots: 'Preferred time slots (evening, weekend, other)', bFrom: 'Sent from the “First cyber check-up” page,',
+  priv: 'The button opens your email app with a prefilled message. Nothing is sent or stored by the site.',
+  bandK: 'New', bandT: 'First cyber check-up', bandP: '45 minutes by video to see where you stand and where to start, with a short document to take away.',
+  toolH: 'Need help reading this result?', toolP: 'Let’s go through it together in 45 minutes.', toolGo: 'See the First cyber check-up'}
+};
+let PPC = {};
+const pp = k => { const l = L(); PPC[l] = PPC[l] || (l === 'fr' ? deep(PPX.fr) : PPX.en); return PPC[l][k]; };
+const ppFrom = () => `${tx('from')}${NB}${tx('eur')(pp('price'))}`;
+function ppMail(to, v){
+  const fr = L() === 'fr', c = fr ? ' : ' : ': ';
+  const body = [`${pp('bV')}${c}${v}`, '', `${pp('bGoal')}${c}`, '', '', `${pp('bDue')}${c}`, '', `${pp('bSlots')}${c}`, '', '', '--', `${pp('bFrom')} ${S('nomSite')}`].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(pp('subj') + c + v)}&body=${encodeURIComponent(body)}`;
+}
+const ppBtn = (cls, label) => `<a class="btn ${cls} pp-book" href="#premier-point">${label || pp('book')} <span class="arrow" aria-hidden="true">→</span></a>`;
+const ppSafe = () => `<p class="pp-safe">${svgi('confidentialite')}<span>${pp('safe')} ${tx('delay')}.</span></p>`;
+function premierPoint(){
+  const m = email();
+  const top = crumbFix(head(pp('K'), pp('T'), pp('lead'), 'services'), pp('crumb'));
+  const cols = pp('cols').map(c => `<article class="pp-col" aria-labelledby="pp-${c.id}">
+    <header>${icon(c.ic)}<h3 id="pp-${c.id}">${esc(c.t)}</h3><p>${esc(c.who)}</p></header>
+    <h4>${pp('lookT')}</h4><ul class="po-get">${c.look.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul>
+    <h4>${pp('delivT')}</h4><p class="pp-deliv">${svgi('outil-diagnostic')}<span>${esc(c.deliv)}</span></p>
+    ${priceTag(pp('price'), pp('unit'))}
+    <div class="btns">${m ? `<a class="btn glow pp-go" href="#contact" data-v="${esc(c.v)}">${esc(c.btn)} <span class="arrow" aria-hidden="true">→</span></a>` : `<a class="btn glow" href="#contact">${esc(c.btn)} <span class="arrow" aria-hidden="true">→</span></a>`}</div>
+   </article>`).join('');
+  return top + `<div class="wrap pro pp">
+  <div class="pp-hero fade-up d3"><p class="pp-sub">${esc(pp('sub'))}</p>
+   <div class="pp-price">${priceTag(pp('price'), pp('unit'))}<p class="pp-launch">${svgi('pro-fast')}<span>${esc(pp('launch'))}</span></p></div>
+   ${ppSafe()}</div>
+  <section class="pro-sec" aria-labelledby="pp-c">${secH(pp('colsK'), pp('colsT'), '', 'pp-c')}<div class="pp-cols">${cols}</div>
+   <p class="note pr-note">${svgi('mentions-legales')}<span>${esc(pp('pNote'))}</span></p>${m ? `<p class="note pp-priv">${svgi('confidentialite')}<span>${esc(pp('priv'))}</span></p>` : ''}</section>
+  <section class="pro-sec" aria-labelledby="pp-h">${secH(pp('howK'), pp('howT'), '', 'pp-h')}
+   <ol class="pro-steps rv">${pp('how').map(([h, p], k) => `<li style="--i:${k}"><span class="ps-dot" aria-hidden="true">${k + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></section>
+  <section class="pro-sec pp-not" aria-labelledby="pp-n"><h2 id="pp-n" class="pl-sub">${pp('notT')}</h2><ul>${pp('not').map(x => `<li>${svgi('pro-neutral')}<span>${esc(x)}</span></li>`).join('')}</ul></section>
+  <section class="pro-sec" aria-labelledby="pp-f">${secH(pp('faqK'), pp('faqT'), '', 'pp-f')}
+   <div class="pro-faq">${pp('faq').map(([q, a]) => `<details><summary><span>${q}</span></summary><div class="pf-a"><p>${a}</p></div></details>`).join('')}</div></section>
+  <div class="btns pp-end"><a class="btn alt" href="#services">${pp('back')} <span class="arrow" aria-hidden="true">→</span></a></div>
+  </div>`;
+}
+function initPremierPoint(){
+  $('#main').querySelectorAll('.pp-go').forEach(a => a.addEventListener('click', ev => {
+    const to = email(); if (!to) return;
+    ev.preventDefault();
+    location.href = ppMail(to, a.dataset.v);
+  }));
+}
+CY.route('premier-point', premierPoint, initPremierPoint);
+/* encadré court sous un résultat d'outil (diagnostic, email, plan) */
+CY.ppBox = hide => `<aside class="pp-tool" aria-label="${esc(pp('T'))}"${hide ? ' hidden' : ''}><div>${icon('pro-fast')}<div><p class="pp-tool-h">${pp('toolH')}</p><p>${pp('toolP')} <b>${esc(ppFrom())}</b></p></div></div>${ppBtn('alt', pp('toolGo'))}</aside>`;
+/* bandeau en haut de la page Services */
+const ppBand = () => `<aside class="pp-band" aria-labelledby="pp-band-h"><div class="pb-t"><span class="kicker">${pp('bandK')}</span><h2 id="pp-band-h">${pp('bandT')}</h2><p>${pp('bandP')} <b>${esc(ppFrom())}</b></p></div>${ppBtn('glow')}</aside>`;
+CY.ppLabel = () => pp('book');
+CY.ppTitle = () => pp('T');
+
+/* ---------- recherche : les pages, avec leur texte ---------- */
 CY.PAGES = () => {
   const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
   return [
     ['services', P.services, tx('lead'), [tx('fam').L, ...tx('fam').items.map(f => f.t + ' ' + f.d), tx('learn').L, ...tx('learn').who.map(x => x[1] + ' ' + x[2]), ...tx('learn').fmts.map(x => x[1] + ' ' + x[2]), tx('learn').note, tx('help').L, ...tx('help').ex.map(x => x[1]), tx('offersL'), tx('priceNote'), tx('delay'), tx('ex').L, tx('ex').docT, ...tx('ex').rows.flat(), tx('ex').why, tx('me').role, tx('me').sub, tx('me').voc, tx('me').p, ...tx('offers').map(o => [o.t, o.d, o.pb, o.who, ...o.get, o.res, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
     ['mentions-legales', P.mentions, tx('mL'), tx('mSec').map(([h, b]) => h + ' ' + strip(b)).join(' ')],
+    ['premier-point', pp('T'), pp('lead'), [pp('sub'), pp('launch'), ...pp('cols').map(c => [c.t, c.who, ...c.look, c.deliv].join(' ')), ...pp('how').flat(), ...pp('not'), ...pp('faq').flat()].join(' ')],
     ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
   ];
 };

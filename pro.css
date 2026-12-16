@@ -423,3 +423,45 @@
   .ex-t td::before{content:attr(data-l);display:block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
   .ex-t td:last-child{white-space:normal}
 }
+
+/* ---------- Premier point cyber : page, bandeau Services, encadré sous les outils (16 déc.) ---------- */
+.pb-acts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.pp-hero{display:grid;gap:14px;margin:0 0 var(--s6);padding:clamp(20px,3vw,28px);border:1px solid var(--line2);border-left:3px solid var(--a2);border-radius:var(--r-l);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 9%,transparent),transparent 55%),var(--card)}
+.pp-sub{margin:0;font-size:17px;color:var(--ink);max-width:62ch}
+.pp-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.pp-price .pr-tag{margin:0}
+.pp-price .pr-tag b{font-size:26px}
+.pp-launch,.pp-safe,.pp-deliv{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:14px;color:var(--mute)}
+.pp-launch .i,.pp-safe .i,.pp-deliv .i,.pp-not .i,.ss-pp .i{width:17px;height:17px;flex:none;margin-top:2px;fill:none;stroke:var(--a2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pp-safe{font-weight:500;color:var(--ink)}
+.pp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+.pp-col{display:flex;flex-direction:column;gap:6px;padding:26px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);box-shadow:var(--shadow)}
+.pp-col header .ico{margin:0 0 12px}
+.pp-col h3{margin:0 0 6px;font-size:20px}
+.pp-col header p{margin:0;color:var(--mute)}
+.pp-col h4{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
+.pp-deliv{color:var(--ink);font-size:15px}
+.pp-col .btns{margin-top:auto;padding-top:16px}
+.pp-priv{margin-top:10px}
+.pp-not ul{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.pp-not li{display:flex;align-items:flex-start;gap:8px;color:var(--mute)}
+.pp-end{margin-top:var(--s7)}
+.pp-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 28px;margin:var(--s6) 0 0;padding:clamp(20px,3vw,28px);border:1px solid color-mix(in srgb,var(--a2) 45%,var(--line2));border-radius:var(--r-l);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 12%,transparent),transparent 60%),var(--card)}
+.pp-band .pb-t h2{font-size:clamp(20px,2.2vw,26px)}
+.pp-band b,.pp-tool b{color:var(--ink);white-space:nowrap}
+.pp-book{white-space:nowrap}
+.pp-tool{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 24px;margin:28px 0 0;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--a2) 55%,var(--line2));border-radius:var(--r-l);background:var(--card)}
+.pp-tool > div{display:flex;align-items:flex-start;gap:14px}
+.pp-tool .ico{margin:0;flex:none}
+.pp-tool h3{margin:0 0 4px;font-size:17px}
+.pp-tool p{margin:0;color:var(--mute)}
+.ss-pp{display:flex;align-items:center;gap:8px;margin:8px 0 6px;font-weight:600;color:var(--a2)}
+@media(max-width:860px){
+  .pp-cols,.pp-not ul{grid-template-columns:minmax(0,1fr)}
+  .pp-band,.pp-tool{grid-template-columns:minmax(0,1fr)}
+  .pp-book{white-space:normal;justify-self:start}
+  .pb-acts{flex-direction:row;flex-wrap:wrap}
+}
+.mega-lead .link-arrow + .link-arrow{margin-top:8px}
+.pp-tool-h{margin:0 0 4px;font-size:17px;font-weight:650;color:var(--ink)}
+.po-up .pp-tool{margin:0 0 22px}
