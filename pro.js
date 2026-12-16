@@ -528,12 +528,13 @@ const NB = ' ';
 Object.assign(TX.fr, {
   delay: 'Réponse sous 24 à 48\u00a0h ouvrées',
   from: 'À partir de',
-  eur: n => `${n}${NB}€`,
-  priceNote: 'Prix indicatifs en euros, pensés pour les particuliers, TPE et PME. Le tarif final est confirmé par un devis gratuit avant tout travail. Aucun paiement en ligne.',
-  learnP: [[60, 'la séance d’une heure'], [250, 'les cinq séances d’une heure'], [250, 'la séance de deux heures, jusqu’à dix personnes']],
-  helpP: [90, 'la session de travail d’une heure, avec sa réponse écrite'],
-  offerP: {diag: 490, vulns: 590, risques: 690, sensib: 290, web: 190, mail: 290, incident: 390},
-  upP: {email: [290, 190], plan: [290, 390]},
+  eur: n => `${n}${NB}$${NB}HT`,
+  hrs: h => `environ ${String(h).replace('.', ',')}${NB}h de travail`,
+  priceNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Les prix sont hors taxes, en dollars américains, et pensés pour les particuliers, TPE et PME, débutants ou de niveau intermédiaire : un tarif de base de 10 à 12\u00a0$ de l’heure, multiplié par le temps estimé pour chaque service. Le devis est gratuit et précède tout travail. Aucun paiement en ligne.',
+  learnP: [[10, 'la séance d’une heure'], [50, 'les cinq séances d’une heure'], [30, 'la séance de deux heures, jusqu’à dix personnes, préparation comprise']],
+  helpP: [15, 'la session de travail d’une heure, avec sa réponse écrite'],
+  offerP: {diag: 50, vulns: 60, risques: 70, sensib: 30, web: 20, mail: 30, incident: 40},
+  upP: {email: [30, 20], plan: [30, 40]},
   me: {K: 'Qui vous accompagne', T: 'Le métier derrière <em>ces services</em>',
    role: 'Ingénieur en cybersécurité, spécialiste de la gestion des vulnérabilités',
    sub: 'Lead d’un centre d’opérations vulnérabilités (VOC)',
@@ -567,19 +568,20 @@ Object.assign(TX.fr, {
    foot: 'Exemple fictif : l’entreprise, les systèmes et les chiffres sont inventés pour illustrer le format. Les vrais rapports restent confidentiels et ne sont jamais publiés.',
    btn: 'Recevoir ce type de rapport', see: 'Voir un exemple de rapport'},
   faqPlus: [
-   ['Combien coûtent les services ?', 'Chaque service affiche un prix « à partir de », pensé pour les particuliers, TPE et PME : par exemple 60\u00a0€ pour une session d’une heure, ou 90\u00a0€ pour une session de travail sur votre sujet avec sa réponse écrite. Le tarif final dépend de votre contexte et il est confirmé par un devis gratuit, avant tout travail. Il n’y a aucun paiement en ligne.'],
+   ['Combien coûtent les services ?', 'Chaque service affiche un prix hors taxes « à partir de », pensé pour les particuliers, TPE et PME : le calcul part d’un tarif de base de 10 à 12\u00a0$\u00a0HT de l’heure, multiplié par le temps estimé. Par exemple 10\u00a0$\u00a0HT pour une session d’une heure, ou 15\u00a0$\u00a0HT pour une session de travail sur votre sujet avec sa réponse écrite. Le tarif final dépend de votre contexte et il est confirmé par un devis gratuit, avant tout travail. Il n’y a aucun paiement en ligne.'],
    ['Sous quel délai répondez-vous ?', 'Sous 24 à 48\u00a0h ouvrées après réception de votre email, avec une première piste ou une proposition de rendez-vous.']
   ]
 });
 Object.assign(TX.en, {
   delay: 'Reply within one to two business days',
   from: 'From',
-  eur: n => `€${n}`,
-  priceNote: 'Indicative prices in euros, designed for individuals and small businesses. The final price is confirmed by a free quote before any work starts. No online payment.',
-  learnP: [[60, 'per one-hour session'], [250, 'for five one-hour sessions'], [250, 'per two-hour session, up to ten people']],
-  helpP: [90, 'for a one-hour working session and its written answer'],
-  offerP: {diag: 490, vulns: 590, risques: 690, sensib: 290, web: 190, mail: 290, incident: 390},
-  upP: {email: [290, 190], plan: [290, 390]},
+  eur: n => `$${n} excl. tax`,
+  hrs: h => `about ${h} hour${h === 1 ? '' : 's'} of work`,
+  priceNote: 'Indicative prices; the final price is confirmed on the quote. Prices exclude tax, are in US dollars, and are designed for individuals and small businesses, beginners or intermediate: a base rate of $10 to $12 an hour, multiplied by the estimated time for each service. The quote is free and comes before any work. No online payment.',
+  learnP: [[10, 'per one-hour session'], [50, 'for five one-hour sessions'], [30, 'per two-hour session, up to ten people, preparation included']],
+  helpP: [15, 'for a one-hour working session and its written answer'],
+  offerP: {diag: 50, vulns: 60, risques: 70, sensib: 30, web: 20, mail: 30, incident: 40},
+  upP: {email: [30, 20], plan: [30, 40]},
   me: {K: 'Who you work with', T: 'The job behind <em>these services</em>',
    role: 'Cybersecurity engineer, specialised in vulnerability management',
    sub: 'Lead of a vulnerability operations centre (VOC)',
@@ -613,33 +615,33 @@ Object.assign(TX.en, {
    foot: 'Fictional example: the company, the systems and the figures are made up to show the format. Real reports stay confidential and are never published.',
    btn: 'Get this kind of report', see: 'See a sample report'},
   faqPlus: [
-   ['How much do the services cost?', 'Each service shows a “from” price designed for individuals and small businesses: for example €60 for a one-hour session, or €90 for a working session on your topic with its written answer. The final price depends on your context and is confirmed by a free quote before any work starts. There is no online payment.'],
+   ['How much do the services cost?', 'Each service shows a “from” price excluding tax, designed for individuals and small businesses: it starts from a base rate of $10 to $12 an hour, multiplied by the estimated time. For example $10 excl. tax for a one-hour session, or $15 excl. tax for a working session on your topic with its written answer. The final price depends on your context and is confirmed by a free quote before any work starts. There is no online payment.'],
    ['How quickly do you reply?', 'Within one to two business days after receiving your email, with a first lead or a meeting proposal.']
   ]
 });
 TX.fr.faq.splice(1, 0, ...TX.fr.faqPlus); TX.en.faq.splice(1, 0, ...TX.en.faqPlus);
 
 ICONS['pro-fast'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
-{ const F = TX.fr, E = TX.en, e = n => n + NB + '€';
+{ const F = TX.fr, E = TX.en, e = n => n + NB + '$' + NB + 'HT';
   F.fam.L = 'Apprendre le domaine, vous faire aider sur une question précise, ou aller plus loin après un outil gratuit. Chaque demande commence par un email court ; chaque service affiche un prix de départ, confirmé par un devis gratuit avant tout travail.';
   E.fam.L = 'Learn the field, get help on a specific question, or go further after one of the free tools. Every request starts with a short email; each service shows a starting price, confirmed by a free quote before any work starts.';
   F.learn.note = F.learn.note.replace('Le format et le tarif sont convenus par email avant la première séance.', 'Le format et le tarif final sont confirmés par email avant la première séance.');
   E.learn.note = E.learn.note.replace('The format and the fee are agreed by email before the first session.', 'The format and the final fee are confirmed by email before the first session.');
-  F.go.art[1] = `Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions, à partir de ${e(60)}. Ou un accompagnement sur votre propre cas, à partir de ${e(90)}.`;
-  F.go.tool[1] = `L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas (à partir de ${e(90)}) ou vous expliquer la démarche en session (à partir de ${e(60)}).`;
-  F.go.game[1] = `Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. À partir de ${e(60)}.`;
-  F.go.fun[1] = `Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. À partir de ${e(60)} la séance.`;
-  E.go.art[1] = 'A one-hour video session to go over this topic at your level, with your questions, from €60. Or support on your own case, from €90.';
-  E.go.tool[1] = 'The tool stays free. To go further, I can help you on your own case (from €90) or walk you through the approach in a session (from €60).';
-  E.go.game[1] = 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. From €60.';
-  E.go.fun[1] = 'Video sessions to get started or improve, at your level, alone or with your team. From €60 per session.';
+  F.go.art[1] = `Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions, à partir de ${e(10)}. Ou un accompagnement sur votre propre cas, à partir de ${e(15)}.`;
+  F.go.tool[1] = `L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas (à partir de ${e(15)}) ou vous expliquer la démarche en session (à partir de ${e(10)}).`;
+  F.go.game[1] = `Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. À partir de ${e(10)}.`;
+  F.go.fun[1] = `Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. À partir de ${e(10)} la séance.`;
+  E.go.art[1] = 'A one-hour video session to go over this topic at your level, with your questions, from $10 excl. tax. Or support on your own case, from $15 excl. tax.';
+  E.go.tool[1] = 'The tool stays free. To go further, I can help you on your own case (from $15 excl. tax) or walk you through the approach in a session (from $10 excl. tax).';
+  E.go.game[1] = 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. From $10 excl. tax.';
+  E.go.fun[1] = 'Video sessions to get started or improve, at your level, alone or with your team. From $10 excl. tax per session.';
   F.go.priv += ' ' + F.delay + '.'; E.go.priv += ' ' + E.delay + '.';
   F.up.lead = 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés, chacun avec un prix de départ et un devis gratuit selon votre contexte.';
   E.up.lead = 'The tool stays free and complete. If you would rather have support, two services are available, each with a starting price and a free quote for your context.';
-  F.bandP = `Des sessions pour apprendre la cyber à votre niveau dès ${e(60)}, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.`;
-  E.bandP = 'Sessions to learn cybersecurity at your level from €60, support on your specific questions, and services on quote built on the site’s free tools.';
-  F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(60)}, ${F.delay.toLowerCase()}.`;
-  E.nav.lead = 'Learn cybersecurity, get help, or go further after a free tool. Sessions from €60, reply within one to two business days.';
+  F.bandP = `Des sessions pour apprendre la cyber à votre niveau dès ${e(10)}, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.`;
+  E.bandP = 'Sessions to learn cybersecurity at your level from $10 excl. tax, support on your specific questions, and services on quote built on the site’s free tools.';
+  F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(10)}, ${F.delay.toLowerCase()}.`;
+  E.nav.lead = 'Learn cybersecurity, get help, or go further after a free tool. Sessions from $10 excl. tax, reply within one to two business days.';
   F.ctaP += ' ' + F.delay + '.'; E.ctaP += ' ' + E.delay + '.';
   F.qL += ' ' + F.delay + '.'; E.qL += ' ' + E.delay + '.';
 }
@@ -710,7 +712,7 @@ function services(){
   const nom = SITE_().nom, price = tarif(), mail = email(), reach = hasContact(), aboutOk = !!(nom || S('bio'));
   const top = crumbFix(head(tx('K'), tx('T'), tx('lead') + (nom ? ` <span class="pro-by">${tx('by')} ${esc(nom)}.</span>` : ''), 'services'), tx('crumb'));
   const offers = tx('offers').map((o, k) => `<article class="pro-offer" aria-labelledby="po-${o.id}">
-    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p>${priceTag(tx('offerP')[o.id])}</header>
+    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p>${priceTag(tx('offerP')[o.id], tx('hrs')(tx('offerP')[o.id] / 10))}</header>
     <dl class="po-b"><div class="po-pb"><dt>${tx('pb')}</dt><dd>${esc(o.pb)}</dd></div>
     <div><dt>${tx('who')}</dt><dd>${esc(o.who)}</dd></div>
     <div><dt>${tx('get')}</dt><dd><ul class="po-get">${o.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></dd></div>
@@ -770,7 +772,7 @@ CY.proOffer = kind => {
   const m = email(), id = 'up-' + kind;
   return `<section class="po-up" id="${id}" data-kind="${kind}" aria-labelledby="${id}-h">
    <div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
-   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k])}${m
+   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k], (tx('upP')[kind] || [])[k] ? tx('hrs')(tx('upP')[kind][k] / 10) : '')}${m
      ? `<a class="btn ${k ? 'alt' : 'glow'} po-up-go" href="#contact" data-k="${k}" aria-describedby="${id}-priv">${U.btn} <span class="arrow" aria-hidden="true">→</span></a>`
      : `<a class="btn ${k ? 'alt' : 'glow'}" href="#contact" data-need="${O.need}">${U.contact} <span class="arrow" aria-hidden="true">→</span></a>`}</li>`).join('')}</ul>
    ${m ? `<label class="po-up-inc"><input type="checkbox" id="${id}-inc" disabled aria-describedby="${id}-nores"><span>${O.inc}</span></label><p class="note po-up-nores" id="${id}-nores">${U.noRes}</p>` : ''}
