@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Understanding Cyber</title>
+  <subtitle>The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://anouarsyh.github.io/comprendre-la-cyber/feed-en.xml"/>
+  <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/"/>
+  <id>https://anouarsyh.github.io/comprendre-la-cyber/feed-en.xml</id>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <author><name>Understanding Cyber</name></author>
+  <entry>
+    <title>Who guards the guardians? From Juvenal to admin accounts</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-qui-garde-les-gardiens/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-qui-garde-les-gardiens/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Every security setup ends up handing the keys to someone. An old Latin question, first asked about a jealous husband, sums up the problem better than many standards: who watches the watchers?</summary>
+  </entry>
+  <entry>
+    <title>Hacked account: what to do in the first hour</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-compte-pirate-premiere-heure/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-compte-pirate-premiere-heure/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Password rejected, messages sent in your name, an unknown sign-in: in the minutes that follow, the order of your steps matters as much as the steps themselves.</summary>
+  </entry>
+  <entry>
+    <title>CEO fraud in the deepfake era</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-fraude-president-deepfake/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-fraude-president-deepfake/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>A familiar voice on the phone, a known face on a video call, an urgent and confidential transfer. Don’t try to be a fake detector: the defence is a check that no imitation can pass.</summary>
+  </entry>
+  <entry>
+    <title>Passkeys and phishing-resistant MFA</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-passkeys-mfa/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-passkeys-mfa/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.</summary>
+  </entry>
+  <entry>
+    <title>Prompt injection: securing AI assistants at work</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-prompt-injection-ia/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-prompt-injection-ia/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>An AI assistant that reads your email and acts on your behalf can end up obeying the wrong person. Understanding prompt injection means understanding why, and how to limit what the assistant can do when it gets fooled.</summary>
+  </entry>
+  <entry>
+    <title>Ransomware: the backup that actually saves you</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-sauvegarde-rancongiciel/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-sauvegarde-rancongiciel/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Having backups is not enough: attackers look for them and destroy them first. Here is how to keep one they can’t touch, and prove that it gets you back up and running.</summary>
+  </entry>
+  <entry>
+    <title>The vulnerability management lifecycle, without the jargon</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-cycle-vulnerabilites/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-cycle-vulnerabilites/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.</summary>
+  </entry>
+  <entry>
+    <title>GRC in 5 minutes: governance, risk, compliance</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-grc-en-5-minutes/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-grc-en-5-minutes/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Three intimidating words, one simple idea: decide who does what, know what can go wrong, and follow the rules that apply to you.</summary>
+  </entry>
+  <entry>
+    <title>From secret messages to the HTTPS padlock: a short history of encryption</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-histoire-chiffrement/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-histoire-chiffrement/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>From Julius Caesar to the quantum computer, cryptography is a two-thousand-year race between those who hide secrets and those who hunt for them.</summary>
+  </entry>
+  <entry>
+    <title>Why a long password beats a complicated one</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-mots-de-passe-longs/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-mots-de-passe-longs/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.</summary>
+  </entry>
+  <entry>
+    <title>Spot a phishing email in 30 seconds</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-reperer-phishing/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-reperer-phishing/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Many attacks start with a simple message. Six quick checks are enough to stop most of them.</summary>
+  </entry>
+  <entry>
+    <title>Risk or uncertainty? What Pascal, Knight and Taleb teach security teams</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-risque-incertitude/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/en/article-risque-incertitude/</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Our risk matrices look precise. Philosophy and the history of ideas remind us what they cannot measure.</summary>
+  </entry>
+</feed>

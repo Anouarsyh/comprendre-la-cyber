@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement · Comprendre la cyber</title>
+<meta name="description" content="De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.">
+<link rel="canonical" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/">
+<link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/">
+<link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/article-histoire-chiffrement/">
+<link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/">
+<link rel="alternate" type="application/atom+xml" title="Flux Atom des articles" href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Comprendre la cyber">
+<meta property="og:title" content="Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement">
+<meta property="og:description" content="De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css?v=202612160029">
+<link rel="stylesheet" href="../../pro.css?v=202612160029">
+<link rel="stylesheet" href="../../static.css?v=202612160029">
+<script src="../../theme.js?v=202612160029"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement","description":"De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.","inLanguage":"fr","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
+</head>
+<body class="static">
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../?lang=fr#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comprendre la cyber</span></a>
+    <nav class="mainnav st-nav" aria-label="Menu principal">
+      <a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#services">Services</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
+    </nav>
+    <a class="st-lang" href="../../en/article-histoire-chiffrement/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="art-lay"><article class="art" data-rich="1"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../../?lang=fr#articles">Articles</a></li><li><span aria-current="page">Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</span></li></ol></nav>
+  <h1>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</h1><p class="chapo">De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.</p>
+  <div class="meta"><span>Par l’auteur</span><span>·</span><span class="art-rt" title="Temps de lecture estimé : 2 minutes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>2 min de lecture</span><span>·</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"></path></svg> Histoire</span></div><details class="toc"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Sommaire</span><span class="toc-n" aria-hidden="true">6</span></summary><nav aria-label="Sommaire de l’article"><ol><li><a href="../article-histoire-chiffrement/" data-to="s-cesar-et-le-decalage-des-lettres">César et le décalage des lettres</a></li><li><a href="../article-histoire-chiffrement/" data-to="s-al-kindi-invente-la-cryptanalyse">Al-Kindi invente la cryptanalyse</a></li><li><a href="../article-histoire-chiffrement/" data-to="s-le-chiffre-indechiffrable">Le chiffre « indéchiffrable »</a></li><li><a href="../article-histoire-chiffrement/" data-to="s-enigma-et-la-naissance-de-l-informatique">Enigma et la naissance de l’informatique</a></li><li><a href="../article-histoire-chiffrement/" data-to="s-la-revolution-de-la-cle-publique">La révolution de la clé publique</a></li><li><a href="../article-histoire-chiffrement/" data-to="s-et-demain" aria-current="location">Et demain ?</a></li></ol></nav></details>
+  <figure class="art-cover"><img src="../../images/histoire-chiffrement.svg" alt="Illustration de l’article : Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement" decoding="async"></figure>
+  <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>L’essentiel en 3 points</span><ol><li>Des substitutions antiques à la machine Enigma, chaque méthode est tombée quand on a trouvé une régularité à exploiter.</li><li>En 1976, la cryptographie à clé publique a résolu le problème de l’échange de clé entre inconnus.</li><li>La prochaine étape est déjà là : des algorithmes conçus pour résister aux futurs ordinateurs quantiques.</li></ol></div>
+  
+<p>Cacher un message pour que seul son destinataire le lise : le problème est aussi vieux que l’écriture, et presque chaque méthode a fini par tomber. Petit voyage jusqu’au cadenas de votre navigateur.</p>
+<h2 id="s-cesar-et-le-decalage-des-lettres" tabindex="-1">César et le décalage des lettres</h2>
+<p>Selon l’historien Suétone, Jules César chiffrait sa correspondance en décalant chaque lettre de trois rangs dans l’alphabet : A devient D, B devient E. Simple, et efficace tant que l’adversaire ignore la méthode.</p>
+<h2 id="s-al-kindi-invente-la-cryptanalyse" tabindex="-1">Al-Kindi invente la cryptanalyse</h2>
+<p>Au IX<sup>e</sup> siècle, à Bagdad, le savant Al-Kindi décrit une idée décisive : dans une langue, certaines lettres reviennent plus souvent que d’autres. En comptant les symboles d’un message chiffré, on retrouve les lettres qu’ils cachent. C’est l’analyse fréquentielle, et elle rend vulnérables tous les chiffres à simple substitution.</p>
+<h2 id="s-le-chiffre-indechiffrable" tabindex="-1">Le chiffre « indéchiffrable »</h2>
+<p>Au XVI<sup>e</sup> siècle apparaît un chiffre qui change de décalage à chaque lettre selon un mot-clé. Décrit d’abord par Giovan Battista Bellaso en 1553, il passe à la postérité sous le nom de Blaise de Vigenère. Il résiste trois siècles, jusqu’aux travaux de Charles Babbage (restés inédits) puis de Friedrich Kasiski, qui publie sa méthode en 1863.</p>
+<h2 id="s-enigma-et-la-naissance-de-l-informatique" tabindex="-1">Enigma et la naissance de l’informatique</h2>
+<p>La machine Enigma de l’armée allemande semblait inviolable. Dès la fin de 1932, le mathématicien polonais Marian Rejewski parvient pourtant à en reconstituer le fonctionnement. En juillet 1939, les Polonais partagent leurs résultats avec les services français et britanniques. À Bletchley Park, Alan Turing et Gordon Welchman conçoivent des machines, les « bombes », pour retrouver les réglages quotidiens. C’est aussi pour Bletchley Park qu’est construit en 1944 Colossus, l’un des premiers calculateurs électroniques, destiné à casser un autre chiffre allemand.</p>
+<h2 id="s-la-revolution-de-la-cle-publique" tabindex="-1">La révolution de la clé publique</h2>
+<p>En 1976, Whitfield Diffie et Martin Hellman montrent que deux inconnus peuvent convenir d’un secret commun en n’échangeant que des messages publics. En 1977, Rivest, Shamir et Adleman présentent RSA, qui permet aussi de signer. En 2001, l’algorithme Rijndael, conçu par les Belges Joan Daemen et Vincent Rijmen, devient la norme AES.</p>
+<p>Ces idées travaillent ensemble derrière chaque cadenas de votre navigateur : un échange de clé hérité de Diffie-Hellman, une signature (RSA ou courbes elliptiques) qui prouve l’identité du site, et un chiffrement rapide comme AES pour les données.</p>
+<h2 id="s-et-demain" tabindex="-1">Et demain ?</h2>
+<p>Un ordinateur quantique assez puissant pourrait casser RSA et les courbes elliptiques ; des échanges enregistrés aujourd’hui pourraient alors être déchiffrés. Le NIST a donc publié en août 2024 ses premières normes de cryptographie post-quantique (FIPS 203, 204 et 205). La migration a commencé : plusieurs grands navigateurs utilisent déjà un échange de clé hybride, classique et post-quantique (ML-KEM).</p>
+<blockquote>La leçon d’Auguste Kerckhoffs (1883) tient toujours : la sécurité d’un système doit reposer sur le secret de la clé, pas sur le secret de la méthode.</blockquote>
+
+  <div class="box"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 6.5 16 2.3-6.7L20.5 11z"></path><path d="m14 14 5.5 5.5"></path></svg>À essayer</span><h3>Passez à la pratique</h3><a class="btn glow" href="../outil-mdp/">Mesurer la force d’un mot de passe</a></div>
+  <div class="box sources"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12l2 2 4-4"></path></svg>Sources et pour aller plus loin</span><ul><li>Simon Singh, « Histoire des codes secrets » (1999).</li><li>Whitfield Diffie et Martin Hellman, « New Directions in Cryptography » (1976).</li><li>NIST, normes FIPS 203, 204 et 205 (2024) : premiers algorithmes post-quantiques standardisés.</li></ul></div>
+  </article></div>
+<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Contenus liés</span><h2 id="rel-h">Pour aller plus loin</h2></div><a class="more" href="../../?lang=fr#articles">Tous les articles <span class="arrow">→</span></a></div>
+  <div class="cards"><a class="card rel-card" href="../outil-mdp/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.5"></circle></svg></span><span class="rel-t">Outil</span><h3>Force d’un mot de passe</h3><p>Mesurez l’entropie d’un mot de passe et le temps qu’il faudrait pour le deviner.</p><span class="go">Ouvrir</span></a><a class="card rel-card" href="../outil-labo/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3"></path><path d="M7 15h10"></path></svg></span><span class="rel-t">Outil</span><h3>Labo de cassage de mots de passe</h3><p>Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.</p><span class="go">Ouvrir</span></a><a class="card rel-card" href="../jeu-code/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M7 12h.01M11 12h.01M15 12h.01"></path><path d="M18 10v4"></path></svg></span><span class="rel-t">Jeu de détente</span><h3>Casse-code</h3><p>Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.</p><span class="go">Ouvrir</span></a></div>
+  <nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../article-reperer-phishing/" rel="prev"><small>← Précédent</small><b>Repérer un email de phishing en 30 secondes</b></a><a class="nx" href="../article-risque-incertitude/" rel="next"><small>Suivant →</small><b>Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité</b></a></nav></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><strong>Comprendre la cyber</strong><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#services">Services</a><a href="../../?lang=fr#contact">Contact</a></nav>
+  </div>
+  <div class="wrap foot-base"><span class="mono">Fait à la main, sans traceur ni cookie</span><nav class="foot-legal mono" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">Flux Atom des articles</a></nav></div>
+</footer>
+</body>
+</html>

@@ -8,6 +8,9 @@ const store = {
 const main = $('#main');
 
 /* ---------- language ---------- */
+/* ?lang=fr|en (links from the static pages) wins once and is remembered. */
+const qLang = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch(e){ return null; } })();
+if (qLang === 'fr' || qLang === 'en') store.set('cyber-lang', qLang);
 let LANG = store.get('cyber-lang', null) || ((navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr');
 if (LANG !== 'fr' && LANG !== 'en') LANG = 'fr';
 const DATA = { fr: {ARTICLES, CYCLE, BACKLOG, PHISH, CHAIN}, en: EN };

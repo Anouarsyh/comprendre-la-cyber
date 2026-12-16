@@ -106,7 +106,8 @@ function toc(art, h){
 }
 
 function share(art, h){
-  const url = location.href.split('#')[0] + '#' + h;
+  /* Share the static copy of the article (fr/ or en/): it has its own title, description and preview image. */
+  const url = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') + (document.documentElement.lang === 'en' ? 'en' : 'fr') + '/' + h + '/';
   const title = (art.querySelector('h1') || {}).textContent || document.title;
   const text = (art.querySelector('.chapo') || {}).textContent || '';
   const sec = document.createElement('section');
