@@ -33,12 +33,12 @@ const T = {
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif : il se joue dans votre navigateur.',
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
-        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', svcLead: 'Services pour les professionnels', pp: 'Premier point cyber', ppLead: 'Offre de lancement' },
+        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', svcLead: 'Apprendre la cyber', pp: 'Premier point cyber', ppLead: 'Offre de lancement' },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
-        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', svcLead: 'Services for professionals', pp: 'First cyber check-up', ppLead: 'Launch offer' }
+        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', svcLead: 'Learn cybersecurity', pp: 'First cyber check-up', ppLead: 'Launch offer' }
 };
 
 /* ---------- rendu de l'application dans jsdom, une fois par langue ---------- */

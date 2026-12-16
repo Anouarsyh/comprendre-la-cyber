@@ -1,5 +1,5 @@
 /* =========================================================
-   Services pour les professionnels, mentions légales et confidentialité.
+   Services pour apprendre et comprendre la cybersécurité, mentions légales et confidentialité.
    - #services : offres, déroulé, engagements, questions fréquentes ;
    - #contact : coordonnées (email affiché au clic, LinkedIn, GitHub) et formulaire « Demande de devis »
      qui prépare un email (lien mailto:), affiché seulement si SITE.email est renseigné (data.js) ;
@@ -45,16 +45,16 @@ Object.assign(ICONS, {
 /* ---------- textes ---------- */
 const TX = {
  fr: {
-  K: 'Services pour les professionnels', crumb: 'Services',
+  K: 'Services pour apprendre la cyber', crumb: 'Services',
   T: 'La sécurité, sans la complexité',
-  lead: 'Une offre indépendante et concrète pour les TPE, PME, ETI, associations, équipes informatiques et toutes les personnes qui veulent apprendre la cyber, en France comme à l’international : vous former, vous faire aider sur un sujet précis, ou aller plus loin après un outil gratuit. Une seule personne s’occupe de votre demande, du premier échange à la restitution.',
+  lead: 'Pour toutes les personnes qui veulent comprendre la cybersécurité, en France comme à l’international : apprendre à votre rythme, poser vos questions sur un sujet précis, ou aller plus loin après un outil gratuit. Une seule personne vous accompagne, du premier échange au dernier conseil.',
   by: 'Par',
   chips: ['Aucun produit à vendre', 'Pratique avant tout', 'Vos données au strict minimum', 'En langage clair'],
   chipsLbl: 'Principes',
   fam: {K: 'Trois façons de travailler ensemble', T: 'Choisissez ce qui vous <em>convient</em>',
    L: 'Apprendre le domaine, vous faire aider sur une question précise, ou aller plus loin après un outil gratuit. Chaque demande commence par un email court, et le devis vient avant tout travail.',
    items: [
-    {id: 'learn', ic: 'fam-edu', t: 'Formation et sessions', d: 'Apprendre la cyber à votre niveau : initiation, montée en compétence, préparation d’un poste ou d’un examen, atelier d’équipe.', s: 'Initiation, montée en compétence, équipes', go: 'Voir les formats'},
+    {id: 'learn', ic: 'fam-edu', t: 'Formation et sessions', d: 'Apprendre la cyber à votre niveau : initiation, montée en compétence, préparation d’un poste ou d’un examen, atelier en petit groupe.', s: 'Initiation, progression, petits groupes', go: 'Voir les formats'},
     {id: 'help', ic: 'conseils', t: 'Accompagnement sur un sujet précis', d: 'Une question, un blocage, une décision à prendre : un regard extérieur et une réponse claire, sur votre cas.', s: 'Un regard extérieur sur votre cas', go: 'Voir les sujets'},
     {id: 'offers', ic: 'services', t: 'Outils gratuits et services sur devis', d: 'Essayez d’abord un outil gratuit du site, puis faites-vous accompagner pour aller jusqu’au bout.', s: 'Sept offres à partir des outils gratuits', go: 'Voir les sept offres'}
    ]},
@@ -65,13 +65,13 @@ const TX = {
     ['decouvrir', 'Débuter', 'Curieux, étudiant ou en reconversion : les notions de base, le vocabulaire et une carte des métiers, pour savoir par où commencer.'],
     ['outil-labo', 'Monter en compétence', 'Vous travaillez déjà dans l’informatique (développement, systèmes, support) et voulez intégrer la sécurité à votre quotidien.'],
     ['outil-diagnostic', 'Préparer une étape', 'Un entretien, une prise de poste ou un examen : revoir les notions clés, vous entraîner sur des cas concrets et combler les manques.'],
-    ['entreprise', 'Former une équipe', 'Une initiation ou une sensibilisation pour vos collègues, construite à partir de vos outils et de vos usages.']
+    ['entreprise', 'Apprendre à plusieurs', 'Une initiation en petit groupe, entre amis, en famille ou entre collègues, à partir de vos outils et de vos usages.']
    ],
    fmtT: 'Trois formats',
    fmts: [
     ['1 h', 'Session individuelle', 'Une heure en visio sur le sujet de votre choix, pour débloquer une question ou faire le point.'],
     ['Sur mesure', 'Parcours sur plusieurs séances', 'Un programme construit avec vous selon votre objectif, avec des exercices entre les séances et un point d’étape à chaque fois.'],
-    ['Groupe', 'Petit groupe ou équipe', 'Une séance pour plusieurs personnes : initiation, sensibilisation ou approfondissement d’un thème.']
+    ['Groupe', 'Petit groupe', 'Une séance pour plusieurs personnes : initiation, sensibilisation ou approfondissement d’un thème.']
    ],
    getT: 'Ce que vous obtenez',
    get: ['Des explications claires, à votre rythme, avec vos exemples.', 'De la pratique avec les outils et les jeux du site.', 'Un mémo récapitulatif après chaque séance.', 'Des pistes pour continuer seul : ressources et prochaines étapes.'],
@@ -85,7 +85,7 @@ const TX = {
     ['outil-mdp', 'Choisir un gestionnaire de mots de passe, une sauvegarde ou une double authentification'],
     ['jeu-config', 'Relire une configuration, une politique ou une procédure avant de la diffuser'],
     ['outil-vulns', 'Comprendre une alerte, un rapport de scan ou un email suspect'],
-    ['jeu-ia', 'Encadrer l’usage des assistants IA dans votre équipe'],
+    ['jeu-ia', 'Bien utiliser les assistants IA au quotidien'],
     ['outil-risques', 'Préparer un audit, une démarche ISO 27001 ou un rendez-vous avec un prestataire']
    ],
    howT: 'Comment ça marche',
@@ -96,11 +96,11 @@ const TX = {
    priv: 'Le bouton ouvre votre messagerie avec un email prérempli. Le site n’envoie et n’enregistre rien.',
    art: ['Vous voulez maîtriser ce sujet ?', 'Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions. Ou un accompagnement sur votre propre cas, sur devis.', 'Demander une session'],
    tool: ['Besoin d’aide pour l’appliquer chez vous ?', 'L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas ou vous expliquer la démarche en session, sur devis.', 'Parler de mon cas'],
-   game: ['Envie de comprendre ce qu’il y a derrière ?', 'Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. Sur devis.', 'Demander une session'],
-   fun: ['Envie d’apprendre la cyber ?', 'Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. Sur devis.', 'Demander une session'],
+   game: ['Envie de comprendre ce qu’il y a derrière ?', 'Une session d’une heure en visio pour approfondir les notions du jeu, seul ou à plusieurs, à votre niveau. Sur devis.', 'Demander une session'],
+   fun: ['Envie d’apprendre la cyber ?', 'Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou à plusieurs. Sur devis.', 'Demander une session'],
    subjS: 'Demande de session', subjA: 'Demande d’accompagnement', bTopic: 'Sujet',
    bLevel: 'Mon niveau (débutant, étudiant, en reconversion, déjà dans l’informatique…)', bWant: 'Ce que je veux comprendre ou savoir faire',
-   bFmt: 'Format souhaité (session individuelle, plusieurs séances, groupe ou équipe)', bCase: 'Mon contexte (sans donnée sensible)', bFrom: 'Envoyé depuis la page'},
+   bFmt: 'Format souhaité (session individuelle, plusieurs séances, petit groupe)', bCase: 'Mon contexte (sans donnée sensible)', bFrom: 'Envoyé depuis la page'},
   nav: {lead: 'Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Devis par email, rien n’est stocké.', quote: 'Demander un devis'},
   up: {
    k: 'Aller plus loin', lead: 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés sur devis, selon votre contexte.',
@@ -124,51 +124,51 @@ const TX = {
    {id: 'diag', ic: 'outil-diagnostic', to: 'outil-diagnostic', t: 'Diagnostic de maturité NIST CSF 2.0',
     d: 'Savoir où vous en êtes, fonction par fonction, et par quoi commencer.',
     pb: 'Vous ne savez pas dire, éléments à l’appui, où en est votre sécurité ni par quoi commencer.',
-    res: 'Une feuille de route priorisée, que la direction peut valider et que l’équipe peut suivre seule.',
-    who: 'Dirigeants et responsables informatiques qui veulent une image fidèle de leur sécurité, sans lancer un audit lourd.',
-    get: ['Un état des lieux sur les six fonctions du CSF 2.0, de « Gouverner » à « Rétablir ».', 'Un niveau par fonction, avec ce qui le justifie.', 'Trois à cinq priorités, classées selon leur effet sur le risque.', 'Une feuille de route courte, réaliste pour votre équipe.'],
+    res: 'Une feuille de route priorisée, claire, que vous pouvez suivre vous-même.',
+    who: 'Les personnes qui veulent comprendre où en est la sécurité de leur activité ou de leur projet, sans lancer un audit lourd.',
+    get: ['Un état des lieux sur les six fonctions du CSF 2.0, de « Gouverner » à « Rétablir ».', 'Un niveau par fonction, avec ce qui le justifie.', 'Trois à cinq priorités, classées selon leur effet sur le risque.', 'Une feuille de route courte et réaliste.'],
     fmt: 'Quelques entretiens courts en visio, puis une restitution commentée.'},
    {id: 'vulns', ic: 'outil-vulns', to: 'outil-vulns', t: 'Priorisation des vulnérabilités',
     d: 'Transformer des rapports de scan interminables en une liste d’actions claire.',
     pb: 'Les rapports de scan s’accumulent : des centaines d’alertes, et aucune règle claire pour décider quoi corriger d’abord.',
-    res: 'Une file de corrections triée, des délais cibles et des règles écrites que l’équipe applique d’un scan à l’autre.',
-    who: 'Équipes qui reçoivent des centaines d’alertes de scan et ne savent pas par où commencer.',
+    res: 'Une file de corrections triée, des délais cibles et des règles écrites, à appliquer d’un scan à l’autre.',
+    who: 'Les personnes qui reçoivent des centaines d’alertes de scan et veulent comprendre par où commencer.',
     get: ['Une méthode de tri adaptée à votre contexte : exploitation, exposition, criticité, et pas seulement le score CVSS.', 'Votre file actuelle triée, avec des délais cibles.', 'Des règles écrites : qui corrige quoi, dans quel délai, et comment accepter un risque.', 'Quelques indicateurs simples pour suivre les progrès.'],
     fmt: 'Un atelier de travail sur vos exports de scan (anonymisés si vous le préférez), puis une note de méthode.'},
    {id: 'risques', ic: 'outil-risques', to: 'outil-risques', t: 'Analyse de risques et registre',
     d: 'Formaliser ce qui peut mal tourner, et décider quoi traiter en premier.',
     pb: 'On vous demande de présenter vos risques (client, assureur, ISO 27001), ou vous voulez simplement y voir clair, mais rien n’est encore formalisé.',
     res: 'Un registre et un plan de traitement à jour, avec un responsable par action, que vous pouvez présenter et faire vivre.',
-    who: 'Structures qui doivent formaliser leurs risques : demande d’un client, d’un assureur, préparation à l’ISO 27001, ou simple besoin d’y voir clair.',
+    who: 'Les personnes qui veulent comprendre et écrire leurs risques : une question d’un client ou d’un assureur, une préparation à l’ISO 27001, ou simplement l’envie d’y voir clair.',
     get: ['Un registre des risques lisible : actif, scénario, probabilité, impact, responsable.', 'Une matrice qui montre où concentrer l’effort.', 'Un plan de traitement (réduire, transférer, éviter, accepter) avec un responsable par action.', 'Un modèle réutilisable pour la mise à jour, dans un format ouvert.'],
     fmt: 'Des ateliers courts avec les personnes qui connaissent vos activités, puis un registre livré sous forme de tableur.'},
-   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Sensibilisation des équipes',
+   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Sensibilisation en petit groupe',
     d: 'Phishing, mots de passe, IA : les bons réflexes, sans jargon ni culpabilisation.',
     pb: 'Face au phishing, aux mots de passe ou aux assistants IA, chacun fait à sa façon : il n’y a pas encore de réflexes partagés.',
-    res: 'Une équipe qui sait repérer et signaler un message suspect, avec un mémo d’une page pour garder les bons réflexes.',
-    who: 'Petites équipes, avec ou sans service informatique, qui veulent des réflexes partagés.',
+    res: 'Des personnes qui savent repérer et signaler un message suspect, avec un mémo d’une page pour garder les bons réflexes.',
+    who: 'Les personnes qui veulent apprendre, seules ou à plusieurs, à repérer les pièges les plus courants.',
     get: ['Un atelier interactif construit à partir de vos outils et de vos usages.', 'Repérer et signaler un phishing, avec des exemples fictifs proches de votre quotidien.', 'Mots de passe, gestionnaire, double authentification et passkeys.', 'IA au travail : ce qu’on peut confier à un assistant, et ce qu’on garde pour soi.'],
     fmt: 'Un atelier en petit groupe, en visio, suivi d’un mémo d’une page à garder sous la main.'},
    {id: 'web', ic: 'outil-entetes', to: 'outil-entetes', t: 'Durcissement web : en-têtes de sécurité',
     d: 'Demander au navigateur de protéger vos visiteurs, réglage par réglage.',
     pb: 'Votre site fonctionne, mais vous ne savez pas si les protections côté navigateur sont en place, ni lesquelles activer sans rien casser.',
     res: 'Des en-têtes de sécurité en place, déployés progressivement et vérifiés, avec une configuration que vous savez maintenir.',
-    who: 'Responsables d’un site vitrine ou d’une application web.',
+    who: 'Les personnes qui s’occupent d’un site vitrine, d’un blog ou d’une application web.',
     get: ['Une relecture de vos en-têtes de sécurité : CSP, HSTS, cookies, cadres, référent.', 'Une configuration proposée, prête à copier, à déployer progressivement.', 'Des priorités expliquées, en commençant par ce qui protège le plus.', 'Une vérification une fois les réglages en place.'],
     fmt: 'À distance, à partir des en-têtes que vous me transmettez. Aucun test intrusif.'},
    {id: 'mail', ic: 'outil-email', to: 'outil-email', t: 'Protection de la messagerie : SPF, DKIM et DMARC',
     d: 'Empêcher qu’un fraudeur envoie des emails avec votre adresse.',
     pb: 'Un fraudeur peut peut-être envoyer des emails en utilisant votre domaine, et vous ne savez pas quels réglages changer sans bloquer vos propres envois.',
     res: 'Un domaine que les fraudeurs ne peuvent plus utiliser tel quel, sans perte de vos propres emails.',
-    who: 'Structures qui envoient factures, devis ou demandes de paiement par email.',
+    who: 'Les personnes qui envoient ou reçoivent des factures, des devis ou des demandes de paiement par email.',
     get: ['Le recensement de vos services d’envoi : messagerie, outil d’emailing, logiciel de facturation.', 'Des enregistrements SPF, DKIM et DMARC corrigés, prêts à publier.', 'Un passage de DMARC à p=reject par étapes, en lisant les rapports à chacune.', 'Une vérification finale et une fiche pour garder les bons réglages.'],
     fmt: 'À distance, à partir de vos enregistrements DNS publics et de vos rapports DMARC, avec chaque modification expliquée pas à pas.'},
    {id: 'incident', ic: 'outil-plan', to: 'outil-plan', t: 'Plan de réponse à incident',
     d: 'Savoir qui fait quoi dans la première heure d’une cyberattaque.',
     pb: 'Le jour d’une attaque, personne ne sait qui appeler, quoi débrancher, ni qui prévenir dans les délais.',
-    res: 'Un plan d’une page que votre équipe connaît et a déjà testé.',
-    who: 'Petites structures sans équipe de sécurité, qui dépendent de leur messagerie, de leurs fichiers ou d’un prestataire informatique.',
-    get: ['Votre plan express relu et adapté à vos outils, vos contrats et vos prestataires.', 'Un annuaire de crise et une chaîne d’alerte claire.', 'Les points faibles à corriger en premier : sauvegardes, double authentification, contrats.', 'Un exercice sur table pour tester le plan avec votre équipe.'],
+    res: 'Un plan d’une page que vous connaissez et avez déjà testé.',
+    who: 'Les personnes qui dépendent de leur messagerie, de leurs fichiers ou d’un prestataire informatique, sans spécialiste de la sécurité à leurs côtés.',
+    get: ['Votre plan express relu et adapté à vos outils, vos contrats et vos prestataires.', 'Un annuaire de crise et une chaîne d’alerte claire.', 'Les points faibles à corriger en premier : sauvegardes, double authentification, contrats.', 'Un exercice sur table pour tester le plan, seul ou à plusieurs.'],
     fmt: 'Un atelier en visio à partir du plan généré par l’outil, puis un exercice court.'}
   ],
   stepsK: 'Méthode', stepsT: 'Comment ça <em>se passe</em>',
@@ -177,7 +177,7 @@ const TX = {
    ['Premier échange', 'Un échange court pour comprendre votre contexte et ce qui vous bloque. Vous repartez au moins avec une première piste.'],
    ['Cadrage', 'Objectifs, périmètre, calendrier et liste des informations utiles, limitée au strict nécessaire. Une proposition écrite, claire, avant de commencer.'],
    ['Réalisation', 'Ateliers, analyse et préparation des livrables, avec des points d’étape courts. Pas de surprise en fin de parcours.'],
-   ['Restitution', 'Des livrables en langage clair, présentés et commentés, avec un plan d’action que votre équipe peut suivre seule.']
+   ['Restitution', 'Des livrables en langage clair, présentés et commentés, avec un plan d’action que vous pouvez suivre vous-même.']
   ],
   engK: 'Engagements', engT: 'Ce sur quoi je <em>m’engage</em>',
   eng: [
@@ -188,7 +188,7 @@ const TX = {
   ],
   faqK: 'Questions fréquentes', faqT: 'Avant de <em>se lancer</em>',
   faq: [
-   ['À qui s’adressent ces services ?', 'Aux TPE, PME, ETI, associations, indépendants et équipes informatiques qui n’ont pas de spécialiste de la sécurité à temps plein, ou qui veulent un regard extérieur sur un point précis. Et, pour la formation, à toute personne qui veut apprendre la cyber : étudiants, personnes en reconversion, professionnels de l’informatique.'],
+   ['À qui s’adressent ces services ?', 'Aux personnes qui veulent comprendre la cybersécurité : curieux, étudiants, personnes en reconversion, professionnels de l’informatique, ou toute personne qui se pose une question précise sur sa sécurité. Tout part de votre niveau et de ce que vous voulez apprendre.'],
    ['Faut-il un niveau minimum pour une session ?', 'Non. La première séance part de ce que vous savez déjà et de ce que vous voulez atteindre. Débutant complet ou professionnel de l’informatique, le contenu s’adapte.'],
    ['Les sessions préparent-elles à une certification ?', 'Elles aident à réviser les notions et à vous entraîner, mais ne délivrent aucune certification et ne sont liées à aucun organisme. L’examen se passe auprès de l’organisme concerné.'],
    ['Faut-il des connaissances techniques ?', 'Non. Les échanges et les livrables sont pensés pour être compris par une personne non spécialiste. Quand un terme technique est utile, il est expliqué.'],
@@ -196,8 +196,7 @@ const TX = {
    ['Est-ce un audit ou une certification ?', 'Non. Ces services vous aident à faire le point et à décider quoi faire ; ils ne délivrent pas de certification. Ils peuvent en revanche vous aider à préparer un audit ou une démarche ISO 27001.'],
    ['Les outils gratuits du site ne suffisent-ils pas ?', 'Ils sont un bon point de départ, et c’est pour ça qu’ils existent. Un accompagnement ajoute votre contexte : vos priorités, vos contraintes, et un second regard sur ce que les outils ne peuvent pas voir.'],
    ['Comment se passent les échanges ?', 'Principalement en visio et par email. D’autres modalités peuvent se discuter lors du premier échange.'],
-   ['Sommes-nous concernés par NIS 2 ?', 'Ce site ne donne pas d’avis juridique sur votre situation. Pour savoir si votre organisation entre dans le champ de la directive NIS 2, adressez-vous à l’autorité nationale compétente (l’ANSSI en France) ou à un juriste. L’auto-diagnostic et les services présentés ici aident en revanche à préparer les mesures de sécurité attendues, comme l’analyse des risques ou la gestion des incidents.'],
-   ['Et si nous voulons continuer seuls ?', 'C’est le but : les livrables sont faits pour que votre équipe les suive elle-même, dans des formats ouverts que vous gardez. Et les outils du site restent gratuits, avec ou sans accompagnement.']
+   ['Et si je veux continuer seul ?', 'C’est le but : tout ce que vous recevez est fait pour que vous puissiez le suivre vous-même, dans des formats ouverts que vous gardez. Et les outils du site restent gratuits, avec ou sans accompagnement.']
   ],
   ctaK: 'Contact', ctaT: 'Un besoin, une <em>question</em> ?',
   ctaP: 'Décrivez votre contexte en quelques lignes : je vous réponds avec une première piste et la façon la plus simple de travailler ensemble.',
@@ -213,15 +212,15 @@ const TX = {
   mailHint: 'L’adresse s’affiche au clic, pour limiter sa collecte automatique par des robots.',
   liOpen: 'Voir le profil LinkedIn', ghOpen: 'Voir le profil GitHub',
   // accueil
-  bandK: 'Services', bandT: 'Apprendre, vous faire aider, sécuriser votre activité',
+  bandK: 'Services', bandT: 'Apprendre, comprendre, avancer à votre rythme',
   bandP: 'Des sessions pour apprendre la cyber à votre niveau, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.',
   bandBtn: 'Découvrir les services',
   // demande de devis
   qT: 'Demande de devis',
   qL: 'Préparez votre demande ici : votre logiciel de messagerie s’ouvre avec un email prérempli, que vous relisez puis envoyez vous-même.',
   qNeed: 'Type de besoin', qPick: 'Choisir…', qOther: 'Autre, ou je ne sais pas encore',
-  qSize: 'Taille de votre organisation',
-  qSizes: ['Non précisée', '1 personne', '2 à 10 personnes', '11 à 50 personnes', '51 à 250 personnes', 'Plus de 250 personnes'],
+  qSize: 'Votre niveau en cybersécurité',
+  qSizes: ['Non précisé', 'Je débute', 'J’ai quelques bases', 'Je travaille dans l’informatique', 'Je travaille déjà en cybersécurité'],
   qMsg: 'Votre message', qMsgPh: 'Votre contexte, ce que vous voulez obtenir, votre délai…',
   qCount: n => `${n} / ${MSG_MAX} caractères (${MSG_MIN} au minimum)`,
   qSend: 'Préparer l’email',
@@ -229,7 +228,7 @@ const TX = {
   qErrNeed: 'Choisissez un type de besoin.', qErrShort: `Votre message est trop court : ${MSG_MIN} caractères au minimum.`, qErrLong: `Votre message est trop long : ${MSG_MAX} caractères au maximum.`,
   qOk: 'Votre messagerie devrait s’ouvrir avec l’email prérempli. Si rien ne se passe, utilisez ce lien ou écrivez directement à',
   qOpen: 'Ouvrir l’email prérempli',
-  qSubj: 'Demande de devis', qBodyNeed: 'Type de besoin', qBodySize: 'Taille de l’organisation', qBodyFrom: 'Envoyé depuis la page Contact du site',
+  qSubj: 'Demande de devis', qBodyNeed: 'Type de besoin', qBodySize: 'Mon niveau', qBodyFrom: 'Envoyé depuis la page Contact du site',
   // pages légales
   legalK: 'Informations légales', updated: 'Dernière mise à jour :',
   note: 'Ces pages décrivent le fonctionnement réel du site à la date indiquée. Elles sont données à titre d’information : le propriétaire du site les vérifie et les complète au besoin.',
@@ -283,19 +282,19 @@ const TX = {
   kDone: n => n ? `C’est fait : ${n} élément${n > 1 ? 's' : ''} effacé${n > 1 ? 's' : ''}.` : 'Il n’y avait rien à effacer.',
   kNone: 'Ce navigateur ne garde actuellement aucune donnée de ce site.',
   kCount: n => `Ce navigateur garde actuellement ${n} élément${n > 1 ? 's' : ''} de ce site.`,
-  pageT: {services: 'Services pour les professionnels', mentions: 'Mentions légales', privacy: 'Confidentialité'}
+  pageT: {services: 'Services pour apprendre la cyber', mentions: 'Mentions légales', privacy: 'Confidentialité'}
  },
  en: {
-  K: 'Services for professionals', crumb: 'Services',
+  K: 'Services to learn cybersecurity', crumb: 'Services',
   T: 'Security, without the complexity',
-  lead: 'An independent, practical offer for small and mid-size businesses, non-profits, IT teams and anyone who wants to learn cybersecurity, in France and abroad: get trained, get help on a specific question, or go further after a free tool. One person handles your request, from the first conversation to the final debrief.',
+  lead: 'For anyone who wants to understand cybersecurity, in France and abroad: learn at your own pace, ask your questions on a specific topic, or go further after a free tool. One person guides you, from the first conversation to the last piece of advice.',
   by: 'By',
   chips: ['No product to sell', 'Practical first', 'Your data kept to a minimum', 'In plain language'],
   chipsLbl: 'Principles',
   fam: {K: 'Three ways to work together', T: 'Pick what <em>suits you</em>',
    L: 'Learn the field, get help on a specific question, or go further after one of the free tools. Every request starts with a short email, and the quote comes before any work.',
    items: [
-    {id: 'learn', ic: 'fam-edu', t: 'Training and sessions', d: 'Learn cybersecurity at your level: the basics, upskilling, preparing for a role or an exam, team workshops.', s: 'Basics, upskilling, teams', go: 'See the formats'},
+    {id: 'learn', ic: 'fam-edu', t: 'Training and sessions', d: 'Learn cybersecurity at your level: the basics, upskilling, preparing for a role or an exam, small-group workshops.', s: 'Basics, upskilling, small groups', go: 'See the formats'},
     {id: 'help', ic: 'conseils', t: 'Help on a specific topic', d: 'A question, a blocker, a decision to make: an outside view and a clear answer, on your own case.', s: 'An outside view on your case', go: 'See the topics'},
     {id: 'offers', ic: 'services', t: 'Free tools and services on quote', d: 'Try one of the site’s free tools first, then get support to see it through.', s: 'Seven offers built on the free tools', go: 'See the seven offers'}
    ]},
@@ -306,13 +305,13 @@ const TX = {
     ['decouvrir', 'Getting started', 'Curious, a student or changing careers: the basics, the vocabulary and a map of the jobs, so you know where to start.'],
     ['outil-labo', 'Upskilling', 'You already work in IT (development, systems, support) and want to build security into your daily work.'],
     ['outil-diagnostic', 'Preparing a next step', 'An interview, a new role or an exam: review the key ideas, practise on real cases and fill the gaps.'],
-    ['entreprise', 'Training a team', 'An introduction or an awareness session for your colleagues, built around your tools and habits.']
+    ['entreprise', 'Learning together', 'An introduction for a small group, friends, family or colleagues, built around your own tools and habits.']
    ],
    fmtT: 'Three formats',
    fmts: [
     ['1 h', 'One-to-one session', 'One hour by video on the topic of your choice, to unblock a question or take stock.'],
     ['Tailored', 'Multi-session programme', 'A programme built with you around your goal, with exercises between sessions and a review each time.'],
-    ['Group', 'Small group or team', 'One session for several people: an introduction, awareness, or a deeper look at one theme.']
+    ['Group', 'Small group', 'One session for several people: an introduction, awareness, or a deeper look at one theme.']
    ],
    getT: 'What you get',
    get: ['Clear explanations, at your pace, with your examples.', 'Hands-on practice with the site’s tools and games.', 'A one-page recap after each session.', 'Ways to keep going on your own: resources and next steps.'],
@@ -326,7 +325,7 @@ const TX = {
     ['outil-mdp', 'Choosing a password manager, a backup or a two-factor solution'],
     ['jeu-config', 'Reviewing a configuration, a policy or a procedure before rolling it out'],
     ['outil-vulns', 'Understanding an alert, a scan report or a suspicious email'],
-    ['jeu-ia', 'Setting rules for AI assistants in your team'],
+    ['jeu-ia', 'Using AI assistants well, day to day'],
     ['outil-risques', 'Preparing for an audit, an ISO 27001 project or a meeting with a provider']
    ],
    howT: 'How it works',
@@ -337,11 +336,11 @@ const TX = {
    priv: 'The button opens your email app with a pre-filled message. The site sends and stores nothing.',
    art: ['Want to master this topic?', 'A one-hour video session to go over this topic at your level, with your questions. Or support on your own case, on quote.', 'Request a session'],
    tool: ['Need help applying this to your case?', 'The tool stays free. To go further, I can help you on your own case or walk you through the approach in a session, on quote.', 'Discuss my case'],
-   game: ['Want to understand what is behind it?', 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. On quote.', 'Request a session'],
-   fun: ['Want to learn cybersecurity?', 'Video sessions to get started or improve, at your level, alone or with your team. On quote.', 'Request a session'],
+   game: ['Want to understand what is behind it?', 'A one-hour video session to dig into the ideas behind the game, alone or with others, at your level. On quote.', 'Request a session'],
+   fun: ['Want to learn cybersecurity?', 'Video sessions to get started or improve, at your level, alone or with others. On quote.', 'Request a session'],
    subjS: 'Session request', subjA: 'Support request', bTopic: 'Topic',
    bLevel: 'My level (beginner, student, changing careers, already in IT…)', bWant: 'What I want to understand or be able to do',
-   bFmt: 'Preferred format (one-to-one session, several sessions, group or team)', bCase: 'My context (no sensitive data)', bFrom: 'Sent from the page'},
+   bFmt: 'Preferred format (one-to-one session, several sessions, small group)', bCase: 'My context (no sensitive data)', bFrom: 'Sent from the page'},
   nav: {lead: 'Learn cybersecurity, get help, or go further after a free tool. Quotes by email, nothing is stored.', quote: 'Request a quote'},
   up: {
    k: 'Go further', lead: 'The tool stays free and complete. If you would rather have support, two services are available on quote, depending on your context.',
@@ -365,51 +364,51 @@ const TX = {
    {id: 'diag', ic: 'outil-diagnostic', to: 'outil-diagnostic', t: 'NIST CSF 2.0 maturity assessment',
     d: 'Know where you stand, function by function, and where to start.',
     pb: 'You can’t say, with evidence, where your security stands or where to start.',
-    res: 'A prioritised roadmap that leadership can sign off and the team can follow on its own.',
-    who: 'Managers and IT leads who want an accurate picture of their security without launching a heavy audit.',
-    get: ['A review across the six CSF 2.0 functions, from “Govern” to “Recover”.', 'A level for each function, with what supports it.', 'Three to five priorities, ranked by how much they reduce risk.', 'A short roadmap your team can realistically follow.'],
+    res: 'A clear, prioritised roadmap you can follow yourself.',
+    who: 'People who want to understand where the security of their work or project stands, without a heavy audit.',
+    get: ['A review across the six CSF 2.0 functions, from “Govern” to “Recover”.', 'A level for each function, with what supports it.', 'Three to five priorities, ranked by how much they reduce risk.', 'A short, realistic roadmap.'],
     fmt: 'A few short video calls, then a walkthrough of the results.'},
    {id: 'vulns', ic: 'outil-vulns', to: 'outil-vulns', t: 'Vulnerability prioritisation',
     d: 'Turn endless scan reports into a clear list of actions.',
     pb: 'Scan reports pile up: hundreds of findings, and no clear rule for deciding what to fix first.',
-    res: 'A sorted remediation queue, target timelines and written rules the team applies from one scan to the next.',
-    who: 'Teams receiving hundreds of scan findings and unsure where to start.',
+    res: 'A sorted remediation queue, target timelines and written rules to apply from one scan to the next.',
+    who: 'People who receive hundreds of scan findings and want to understand where to start.',
     get: ['A triage method suited to your context: exploitation, exposure, criticality, not just the CVSS score.', 'Your current backlog sorted, with target timelines.', 'Written rules: who fixes what, by when, and how a risk is accepted.', 'A few simple metrics to track progress.'],
     fmt: 'A working session on your scan exports (anonymised if you prefer), then a short method note.'},
    {id: 'risques', ic: 'outil-risques', to: 'outil-risques', t: 'Risk analysis and register',
     d: 'Write down what can go wrong, and decide what to tackle first.',
     pb: 'You are asked to show your risks (a client, an insurer, ISO 27001), or simply want a clear view, but nothing is written down yet.',
     res: 'An up-to-date register and treatment plan, with an owner for each action, that you can present and keep alive.',
-    who: 'Organisations that need to formalise their risks: a client or insurer request, ISO 27001 preparation, or simply wanting a clear view.',
+    who: 'People who want to understand and write down their risks: a question from a client or an insurer, ISO 27001 preparation, or simply wanting a clear view.',
     get: ['A readable risk register: asset, scenario, likelihood, impact, owner.', 'A matrix showing where to focus effort.', 'A treatment plan (reduce, transfer, avoid, accept) with an owner for each action.', 'A reusable template for updates, in an open format.'],
     fmt: 'Short workshops with the people who know your activities, then a register delivered as a spreadsheet.'},
-   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Team awareness',
+   {id: 'sensib', ic: 'fam-edu', to: 'jeux-pedagogiques', t: 'Small-group awareness',
     d: 'Phishing, passwords, AI: the right reflexes, without jargon or blame.',
     pb: 'When it comes to phishing, passwords or AI assistants, everyone does it their own way: there are no shared habits yet.',
-    res: 'A team that knows how to spot and report a suspicious message, with a one-page memo to keep the right reflexes.',
-    who: 'Small teams, with or without an IT department, who want shared habits.',
+    res: 'People who know how to spot and report a suspicious message, with a one-page memo to keep the right reflexes.',
+    who: 'People who want to learn, alone or with others, to spot the most common traps.',
     get: ['An interactive workshop built around your tools and the way you work.', 'Spotting and reporting phishing, with fictional examples close to your daily life.', 'Passwords, password managers, two-factor authentication and passkeys.', 'AI at work: what you can hand to an assistant, and what you keep to yourself.'],
     fmt: 'A small-group video workshop, followed by a one-page memo to keep at hand.'},
    {id: 'web', ic: 'outil-entetes', to: 'outil-entetes', t: 'Web hardening: security headers',
     d: 'Ask the browser to protect your visitors, one setting at a time.',
     pb: 'Your site works, but you don’t know whether browser-side protections are in place, or which ones to turn on without breaking anything.',
     res: 'Security headers in place, rolled out gradually and checked, with a configuration you know how to maintain.',
-    who: 'People in charge of a company website or a web application.',
+    who: 'People who look after a showcase site, a blog or a web application.',
     get: ['A review of your security headers: CSP, HSTS, cookies, framing, referrer.', 'A proposed configuration, ready to copy and roll out gradually.', 'Priorities explained, starting with what protects most.', 'A check once the settings are live.'],
     fmt: 'Remote, based on the headers you send me. No intrusive testing.'},
    {id: 'mail', ic: 'outil-email', to: 'outil-email', t: 'Email protection: SPF, DKIM and DMARC',
     d: 'Stop fraudsters from sending emails with your address.',
     pb: 'A fraudster may be able to send emails using your domain, and you don’t know which settings to change without blocking your own emails.',
     res: 'A domain that fraudsters can no longer use as it is, with none of your own emails lost.',
-    who: 'Organisations that send invoices, quotes or payment requests by email.',
+    who: 'People who send or receive invoices, quotes or payment requests by email.',
     get: ['A list of your sending services: email, mailing tool, invoicing software.', 'Fixed SPF, DKIM and DMARC records, ready to publish.', 'A step-by-step move of DMARC to p=reject, reading the reports at each step.', 'A final check and a sheet to keep the right settings.'],
     fmt: 'Remote, from your public DNS records and DMARC reports, with each change explained step by step.'},
    {id: 'incident', ic: 'outil-plan', to: 'outil-plan', t: 'Incident response plan',
     d: 'Know who does what in the first hour of a cyberattack.',
     pb: 'On the day of an attack, nobody knows whom to call, what to unplug, or whom to notify in time.',
-    res: 'A one-page plan your team knows and has already tested.',
-    who: 'Small organisations without a security team that depend on their email, their files or an IT provider.',
-    get: ['Your express plan reviewed and fitted to your tools, contracts and providers.', 'A crisis contact list and a clear alert chain.', 'The weak points to fix first: backups, two-factor authentication, contracts.', 'A tabletop exercise to test the plan with your team.'],
+    res: 'A one-page plan you know and have already tested.',
+    who: 'People who depend on their email, their files or an IT provider, without a security specialist at their side.',
+    get: ['Your express plan reviewed and fitted to your tools, contracts and providers.', 'A crisis contact list and a clear alert chain.', 'The weak points to fix first: backups, two-factor authentication, contracts.', 'A tabletop exercise to test the plan, alone or with others.'],
     fmt: 'A video workshop based on the plan the tool generated, then a short exercise.'}
   ],
   stepsK: 'Method', stepsT: 'How it <em>works</em>',
@@ -418,7 +417,7 @@ const TX = {
    ['First conversation', 'A short call to understand your context and what is blocking you. You leave with at least a first lead.'],
    ['Scoping', 'Goals, scope, timeline and the information needed, kept to the strict minimum. A clear written proposal before anything starts.'],
    ['Delivery', 'Workshops, analysis and deliverables, with short check-ins along the way. No surprises at the end.'],
-   ['Debrief', 'Plain-language deliverables, presented and explained, with an action plan your team can follow on its own.']
+   ['Debrief', 'Plain-language deliverables, presented and explained, with an action plan you can follow yourself.']
   ],
   engK: 'Commitments', engT: 'What I <em>commit to</em>',
   eng: [
@@ -429,7 +428,7 @@ const TX = {
   ],
   faqK: 'FAQ', faqT: 'Before you <em>get started</em>',
   faq: [
-   ['Who are these services for?', 'Small and medium-sized businesses, mid-size companies, non-profits, freelancers and IT teams without a full-time security specialist, or who want an outside view on a specific issue. And, for training, anyone who wants to learn cybersecurity: students, people changing careers, IT professionals.'],
+   ['Who are these services for?', 'For people who want to understand cybersecurity: the curious, students, people changing careers, IT professionals, or anyone with a specific question about their security. Everything starts from your level and what you want to learn.'],
    ['Do I need a minimum level for a session?', 'No. The first session starts from what you already know and what you want to reach. Complete beginner or IT professional, the content adapts.'],
    ['Do the sessions prepare for a certification?', 'They help you review the ideas and practise, but they award no certification and are not affiliated with any certification body. The exam is taken with the body concerned.'],
    ['Do I need technical knowledge?', 'No. Conversations and deliverables are designed to be understood by non-specialists. When a technical term is useful, it is explained.'],
@@ -437,8 +436,7 @@ const TX = {
    ['Is this an audit or a certification?', 'No. These services help you take stock and decide what to do; they do not issue any certification. They can, however, help you prepare for an audit or an ISO 27001 project.'],
    ['Aren’t the site’s free tools enough?', 'They are a good starting point, which is why they exist. Support adds your context: your priorities, your constraints, and a second look at what the tools cannot see.'],
    ['How do we work together?', 'Mostly by video call and email. Other arrangements can be discussed during the first conversation.'],
-   ['Are we in scope of NIS 2?', 'This site does not give legal advice on your situation. To find out whether your organisation falls within the scope of the NIS 2 directive, check with your national competent authority (ANSSI in France) or a lawyer. The self-assessment and the services described here can, however, help you prepare the expected security measures, such as risk analysis and incident handling.'],
-   ['What if we want to carry on on our own?', 'That is the point: deliverables are designed for your team to follow on its own, in open formats that you keep. And the site’s tools stay free, with or without support.']
+   ['What if I want to carry on on my own?', 'That is the point: everything you receive is designed so you can follow it yourself, in open formats that you keep. And the site’s tools stay free, with or without support.']
   ],
   ctaK: 'Contact', ctaT: 'A need, a <em>question</em>?',
   ctaP: 'Describe your context in a few lines: I’ll reply with a first lead and the simplest way to work together.',
@@ -452,14 +450,14 @@ const TX = {
   mailCopyFail: 'Automatic copying did not work: select the address and copy it with Ctrl+C (or Cmd+C).',
   mailHint: 'The address appears when you click, to make automated harvesting by bots harder.',
   liOpen: 'View LinkedIn profile', ghOpen: 'View GitHub profile',
-  bandK: 'Services', bandT: 'Learn, get help, secure your organisation',
+  bandK: 'Services', bandT: 'Learn, understand, move forward at your own pace',
   bandP: 'Sessions to learn cybersecurity at your level, support on your specific questions, and services on quote built on the site’s free tools.',
   bandBtn: 'Explore the services',
   qT: 'Request a quote',
   qL: 'Prepare your request here: your email app opens with a pre-filled email that you review and send yourself.',
   qNeed: 'Type of need', qPick: 'Choose…', qOther: 'Something else, or not sure yet',
-  qSize: 'Size of your organisation',
-  qSizes: ['Not specified', '1 person', '2 to 10 people', '11 to 50 people', '51 to 250 people', 'More than 250 people'],
+  qSize: 'Your level in cybersecurity',
+  qSizes: ['Not specified', 'I’m a beginner', 'I know the basics', 'I work in IT', 'I already work in cybersecurity'],
   qMsg: 'Your message', qMsgPh: 'Your context, what you want to achieve, your timeline…',
   qCount: n => `${n} / ${MSG_MAX} characters (at least ${MSG_MIN})`,
   qSend: 'Prepare the email',
@@ -467,7 +465,7 @@ const TX = {
   qErrNeed: 'Choose a type of need.', qErrShort: `Your message is too short: at least ${MSG_MIN} characters.`, qErrLong: `Your message is too long: at most ${MSG_MAX} characters.`,
   qOk: 'Your email app should open with the pre-filled email. If nothing happens, use this link or write directly to',
   qOpen: 'Open the pre-filled email',
-  qSubj: 'Quote request', qBodyNeed: 'Type of need', qBodySize: 'Organisation size', qBodyFrom: 'Sent from the Contact page of',
+  qSubj: 'Quote request', qBodyNeed: 'Type of need', qBodySize: 'My level', qBodyFrom: 'Sent from the Contact page of',
   legalK: 'Legal information', updated: 'Last updated:',
   note: 'These pages describe how the site actually works on the date shown. They are provided for information: the site owner checks and completes them as needed.',
   pubNone: 'Publisher: the site owner (contact details on the <a href="#contact">Contact</a> page when provided).',
@@ -520,26 +518,27 @@ const TX = {
   kDone: n => n ? `Done: ${n} item${n > 1 ? 's' : ''} cleared.` : 'There was nothing to clear.',
   kNone: 'This browser currently keeps no data from this site.',
   kCount: n => `This browser currently keeps ${n} item${n > 1 ? 's' : ''} from this site.`,
-  pageT: {services: 'Services for professionals', mentions: 'Legal notice', privacy: 'Privacy'}
+  pageT: {services: 'Services to learn cybersecurity', mentions: 'Legal notice', privacy: 'Privacy'}
  }
 };
 /* ---------- prix de départ, profil, délai de réponse, exemple de livrable (16 déc.) ---------- */
 const NB = ' ';
+const amt = (n, d) => (n % 1 ? n.toFixed(2) : String(n)).split('.').join(d);
 Object.assign(TX.fr, {
   delay: 'Réponse sous 24 à 48\u00a0h ouvrées',
   from: 'À partir de',
-  eur: n => `${n}${NB}$${NB}HT`,
+  eur: n => `${amt(n, ',')}${NB}$`,
   hrs: h => `environ ${String(h).replace('.', ',')}${NB}h de travail`,
-  priceNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Les prix sont hors taxes, en dollars américains, et pensés pour les particuliers, TPE et PME, débutants ou de niveau intermédiaire : un tarif de base de 10 à 12\u00a0$ de l’heure, multiplié par le temps estimé pour chaque service. Le devis est gratuit et précède tout travail. Aucun paiement en ligne.',
-  learnP: [[10, 'la séance d’une heure'], [50, 'les cinq séances d’une heure'], [30, 'la séance de deux heures, jusqu’à dix personnes, préparation comprise']],
-  helpP: [15, 'la session de travail d’une heure, avec sa réponse écrite'],
-  offerP: {diag: 50, vulns: 60, risques: 70, sensib: 30, web: 20, mail: 30, incident: 40},
-  upP: {email: [30, 20], plan: [30, 40]},
+  priceNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Les prix sont affichés tels que vous les payez, en dollars américains, et pensés pour les personnes qui débutent ou ont déjà quelques bases. Le devis est gratuit et précède tout travail. Aucun paiement en ligne.',
+  learnP: [[9.99, 'la séance d’une heure'], [44.99, 'les cinq séances d’une heure'], [29.99, 'la séance de deux heures en petit groupe, jusqu’à dix personnes, préparation comprise']],
+  helpP: [14.99, 'la session de travail d’une heure, avec sa réponse écrite'],
+  offerP: {diag: 49.99, vulns: 59.99, risques: 69.99, sensib: 29.99, web: 19.99, mail: 29.99, incident: 39.99},
+  upP: {email: [29.99, 19.99], plan: [29.99, 39.99]},
   me: {K: 'Qui vous accompagne', T: 'Le métier derrière <em>ces services</em>',
    role: 'Ingénieur en cybersécurité, spécialiste de la gestion des vulnérabilités',
    sub: 'Lead d’un centre d’opérations vulnérabilités (VOC)',
    voc: 'Un VOC (Vulnerability Operations Center) est l’équipe qui organise la détection des failles, décide lesquelles corriger en premier et suit leur correction avec les équipes concernées.',
-   p: 'C’est cette méthode que je vous transmets, adaptée à votre taille et à votre niveau : partir de ce qui est réellement exploité et exposé, décider vite, et garder une trace claire de ce qui reste à faire.',
+   p: 'C’est cette méthode que je vous transmets, adaptée à votre niveau : partir de ce qui est réellement exploité et exposé, décider vite, et garder une trace claire de ce qui reste à faire.',
    pts: [
     ['outil-vulns', 'Des priorités fondées sur le risque réel', 'Ce qui est exploité et exposé à Internet passe avant le score affiché par un scanner.'],
     ['pro-plain', 'Des explications sans jargon', 'Chaque recommandation dit quoi faire, dans quel ordre et pourquoi, pour une personne non spécialiste.'],
@@ -547,10 +546,10 @@ Object.assign(TX.fr, {
    ],
    note: 'Ces services sont personnels et ne représentent aucune organisation.'},
   ex: {K: 'Exemple de livrable', T: 'À quoi ressemble <em>un rapport</em>',
-   L: 'Un extrait du livrable « Priorisation des vulnérabilités », pour voir concrètement ce que vous recevez. Tout est inventé : l’entreprise, les systèmes et les chiffres.',
+   L: 'Un extrait du livrable « Priorisation des vulnérabilités », pour voir concrètement ce que vous recevez. Tout est inventé : le réseau, les systèmes et les chiffres.',
    stamp: 'Exemple fictif',
    docT: 'Priorisation des vulnérabilités : synthèse',
-   ctx: 'Entreprise fictive de 30 personnes (négoce), un scan externe et un scan interne.',
+   ctx: 'Réseau fictif de 30 postes, un scan externe et un scan interne.',
    kpis: [['412', 'alertes reçues des scanners'], ['9', 'actions retenues'], ['3', 'à traiter sous 7 jours']],
    tblCap: 'Extrait : 5 actions sur 9, de la plus urgente à la moins urgente',
    cols: ['Priorité', 'Constat', 'Pourquoi maintenant', 'Action recommandée', 'Délai'],
@@ -565,28 +564,28 @@ Object.assign(TX.fr, {
    why: 'Une faille notée 9,8 sur un serveur interne isolé peut attendre davantage qu’une faille notée 7,5 qui est exploitée activement sur un équipement exposé à Internet. Le rapport classe donc selon l’exploitation, l’exposition et l’importance du système, et pas seulement selon le score CVSS.',
    kT: 'Suivi proposé',
    kL: ['Part des actions P1 terminées dans le délai', 'Nombre de systèmes qui ne reçoivent plus de correctifs', 'Délai moyen entre la détection et la correction'],
-   foot: 'Exemple fictif : l’entreprise, les systèmes et les chiffres sont inventés pour illustrer le format. Les vrais rapports restent confidentiels et ne sont jamais publiés.',
+   foot: 'Exemple fictif : le réseau, les systèmes et les chiffres sont inventés pour illustrer le format. Les vrais rapports restent confidentiels et ne sont jamais publiés.',
    btn: 'Recevoir ce type de rapport', see: 'Voir un exemple de rapport'},
   faqPlus: [
-   ['Combien coûtent les services ?', 'Chaque service affiche un prix hors taxes « à partir de », pensé pour les particuliers, TPE et PME : le calcul part d’un tarif de base de 10 à 12\u00a0$\u00a0HT de l’heure, multiplié par le temps estimé. Par exemple 10\u00a0$\u00a0HT pour une session d’une heure, ou 15\u00a0$\u00a0HT pour une session de travail sur votre sujet avec sa réponse écrite. Le tarif final dépend de votre contexte et il est confirmé par un devis gratuit, avant tout travail. Il n’y a aucun paiement en ligne.'],
+   ['Combien coûtent les services ?', 'Chaque service affiche un prix « à partir de », tel que vous le payez, en dollars américains. Par exemple 9,99\u00a0$ pour une session d’une heure, 44,99\u00a0$ pour cinq séances, ou 14,99\u00a0$ pour une session de travail sur votre sujet avec sa réponse écrite. Le prix final dépend de votre besoin et il est confirmé par un devis gratuit, avant tout travail. Il n’y a aucun paiement en ligne.'],
    ['Sous quel délai répondez-vous ?', 'Sous 24 à 48\u00a0h ouvrées après réception de votre email, avec une première piste ou une proposition de rendez-vous.']
   ]
 });
 Object.assign(TX.en, {
   delay: 'Reply within one to two business days',
   from: 'From',
-  eur: n => `$${n} excl. tax`,
+  eur: n => `$${amt(n, '.')}`,
   hrs: h => `about ${h} hour${h === 1 ? '' : 's'} of work`,
-  priceNote: 'Indicative prices; the final price is confirmed on the quote. Prices exclude tax, are in US dollars, and are designed for individuals and small businesses, beginners or intermediate: a base rate of $10 to $12 an hour, multiplied by the estimated time for each service. The quote is free and comes before any work. No online payment.',
-  learnP: [[10, 'per one-hour session'], [50, 'for five one-hour sessions'], [30, 'per two-hour session, up to ten people, preparation included']],
-  helpP: [15, 'for a one-hour working session and its written answer'],
-  offerP: {diag: 50, vulns: 60, risques: 70, sensib: 30, web: 20, mail: 30, incident: 40},
-  upP: {email: [30, 20], plan: [30, 40]},
+  priceNote: 'Indicative prices; the final price is confirmed on the quote. Prices are shown as you pay them, in US dollars, and are designed for beginners and people who already know the basics. The quote is free and comes before any work. No online payment.',
+  learnP: [[9.99, 'per one-hour session'], [44.99, 'for five one-hour sessions'], [29.99, 'per two-hour small-group session, up to ten people, preparation included']],
+  helpP: [14.99, 'for a one-hour working session and its written answer'],
+  offerP: {diag: 49.99, vulns: 59.99, risques: 69.99, sensib: 29.99, web: 19.99, mail: 29.99, incident: 39.99},
+  upP: {email: [29.99, 19.99], plan: [29.99, 39.99]},
   me: {K: 'Who you work with', T: 'The job behind <em>these services</em>',
    role: 'Cybersecurity engineer, specialised in vulnerability management',
    sub: 'Lead of a vulnerability operations centre (VOC)',
    voc: 'A VOC (Vulnerability Operations Center) is the team that organises how vulnerabilities are found, decides which ones to fix first and follows up on the fixes with the teams involved.',
-   p: 'That is the method I pass on to you, fitted to your size and level: start from what is actually exploited and exposed, decide quickly, and keep a clear record of what is left to do.',
+   p: 'That is the method I pass on to you, fitted to your level: start from what is actually exploited and exposed, decide quickly, and keep a clear record of what is left to do.',
    pts: [
     ['outil-vulns', 'Priorities based on real risk', 'What is exploited and exposed to the internet comes before the score a scanner shows.'],
     ['pro-plain', 'Explanations without jargon', 'Every recommendation says what to do, in what order and why, for a non-specialist.'],
@@ -594,10 +593,10 @@ Object.assign(TX.en, {
    ],
    note: 'These services are personal and do not represent any organisation.'},
   ex: {K: 'Sample deliverable', T: 'What <em>a report</em> looks like',
-   L: 'An excerpt from the “Vulnerability prioritisation” deliverable, so you can see exactly what you receive. Everything is made up: the company, the systems and the figures.',
+   L: 'An excerpt from the “Vulnerability prioritisation” deliverable, so you can see exactly what you receive. Everything is made up: the network, the systems and the figures.',
    stamp: 'Fictional example',
    docT: 'Vulnerability prioritisation: summary',
-   ctx: 'Fictional 30-person company (wholesale trade), one external and one internal scan.',
+   ctx: 'Fictional network of 30 computers, one external and one internal scan.',
    kpis: [['412', 'alerts from the scanners'], ['9', 'actions selected'], ['3', 'to handle within 7 days']],
    tblCap: 'Excerpt: 5 actions out of 9, from most to least urgent',
    cols: ['Priority', 'Finding', 'Why now', 'Recommended action', 'Deadline'],
@@ -612,36 +611,36 @@ Object.assign(TX.en, {
    why: 'A flaw rated 9.8 on an isolated internal server can wait longer than a flaw rated 7.5 that is actively exploited on internet-facing equipment. The report therefore ranks by exploitation, exposure and how important the system is, not just by the CVSS score.',
    kT: 'Suggested tracking',
    kL: ['Share of P1 actions completed on time', 'Number of systems that no longer get patches', 'Average time from detection to fix'],
-   foot: 'Fictional example: the company, the systems and the figures are made up to show the format. Real reports stay confidential and are never published.',
+   foot: 'Fictional example: the network, the systems and the figures are made up to show the format. Real reports stay confidential and are never published.',
    btn: 'Get this kind of report', see: 'See a sample report'},
   faqPlus: [
-   ['How much do the services cost?', 'Each service shows a “from” price excluding tax, designed for individuals and small businesses: it starts from a base rate of $10 to $12 an hour, multiplied by the estimated time. For example $10 excl. tax for a one-hour session, or $15 excl. tax for a working session on your topic with its written answer. The final price depends on your context and is confirmed by a free quote before any work starts. There is no online payment.'],
+   ['How much do the services cost?', 'Each service shows a “from” price, as you pay it, in US dollars. For example $9.99 for a one-hour session, $44.99 for five sessions, or $14.99 for a working session on your topic with its written answer. The final price depends on your needs and is confirmed by a free quote before any work starts. There is no online payment.'],
    ['How quickly do you reply?', 'Within one to two business days after receiving your email, with a first lead or a meeting proposal.']
   ]
 });
 TX.fr.faq.splice(1, 0, ...TX.fr.faqPlus); TX.en.faq.splice(1, 0, ...TX.en.faqPlus);
 
 ICONS['pro-fast'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
-{ const F = TX.fr, E = TX.en, e = n => n + NB + '$' + NB + 'HT';
+{ const F = TX.fr, E = TX.en, e = n => F.eur(n), u = n => E.eur(n);
   F.fam.L = 'Apprendre le domaine, vous faire aider sur une question précise, ou aller plus loin après un outil gratuit. Chaque demande commence par un email court ; chaque service affiche un prix de départ, confirmé par un devis gratuit avant tout travail.';
   E.fam.L = 'Learn the field, get help on a specific question, or go further after one of the free tools. Every request starts with a short email; each service shows a starting price, confirmed by a free quote before any work starts.';
   F.learn.note = F.learn.note.replace('Le format et le tarif sont convenus par email avant la première séance.', 'Le format et le tarif final sont confirmés par email avant la première séance.');
   E.learn.note = E.learn.note.replace('The format and the fee are agreed by email before the first session.', 'The format and the final fee are confirmed by email before the first session.');
-  F.go.art[1] = `Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions, à partir de ${e(10)}. Ou un accompagnement sur votre propre cas, à partir de ${e(15)}.`;
-  F.go.tool[1] = `L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas (à partir de ${e(15)}) ou vous expliquer la démarche en session (à partir de ${e(10)}).`;
-  F.go.game[1] = `Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. À partir de ${e(10)}.`;
-  F.go.fun[1] = `Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. À partir de ${e(10)} la séance.`;
-  E.go.art[1] = 'A one-hour video session to go over this topic at your level, with your questions, from $10 excl. tax. Or support on your own case, from $15 excl. tax.';
-  E.go.tool[1] = 'The tool stays free. To go further, I can help you on your own case (from $15 excl. tax) or walk you through the approach in a session (from $10 excl. tax).';
-  E.go.game[1] = 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. From $10 excl. tax.';
-  E.go.fun[1] = 'Video sessions to get started or improve, at your level, alone or with your team. From $10 excl. tax per session.';
+  F.go.art[1] = `Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions, à partir de ${e(9.99)}. Ou un accompagnement sur votre propre cas, à partir de ${e(14.99)}.`;
+  F.go.tool[1] = `L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas (à partir de ${e(14.99)}) ou vous expliquer la démarche en session (à partir de ${e(9.99)}).`;
+  F.go.game[1] = `Une session d’une heure en visio pour approfondir les notions du jeu, seul ou à plusieurs, à votre niveau. À partir de ${e(9.99)}.`;
+  F.go.fun[1] = `Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou à plusieurs. À partir de ${e(9.99)} la séance.`;
+  E.go.art[1] = `A one-hour video session to go over this topic at your level, with your questions, from ${u(9.99)}. Or support on your own case, from ${u(14.99)}.`;
+  E.go.tool[1] = `The tool stays free. To go further, I can help you on your own case (from ${u(14.99)}) or walk you through the approach in a session (from ${u(9.99)}).`;
+  E.go.game[1] = `A one-hour video session to dig into the ideas behind the game, alone or with others, at your level. From ${u(9.99)}.`;
+  E.go.fun[1] = `Video sessions to get started or improve, at your level, alone or with others. From ${u(9.99)} per session.`;
   F.go.priv += ' ' + F.delay + '.'; E.go.priv += ' ' + E.delay + '.';
   F.up.lead = 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés, chacun avec un prix de départ et un devis gratuit selon votre contexte.';
   E.up.lead = 'The tool stays free and complete. If you would rather have support, two services are available, each with a starting price and a free quote for your context.';
-  F.bandP = `Des sessions pour apprendre la cyber à votre niveau dès ${e(10)}, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.`;
-  E.bandP = 'Sessions to learn cybersecurity at your level from $10 excl. tax, support on your specific questions, and services on quote built on the site’s free tools.';
-  F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(10)}, ${F.delay.toLowerCase()}.`;
-  E.nav.lead = 'Learn cybersecurity, get help, or go further after a free tool. Sessions from $10 excl. tax, reply within one to two business days.';
+  F.bandP = `Des sessions pour apprendre la cyber à votre niveau dès ${e(9.99)}, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.`;
+  E.bandP = `Sessions to learn cybersecurity at your level from ${u(9.99)}, support on your specific questions, and services on quote built on the site’s free tools.`;
+  F.nav.lead = `Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Sessions dès ${e(9.99)}, ${F.delay.toLowerCase()}.`;
+  E.nav.lead = `Learn cybersecurity, get help, or go further after a free tool. Sessions from ${u(9.99)}, reply within one to two business days.`;
   F.ctaP += ' Ni mot de passe ni accès administrateur. ' + F.delay + '.'; E.ctaP += ' No passwords, no admin access. ' + E.delay + '.';
   F.qL += ' ' + F.delay + '.'; E.qL += ' ' + E.delay + '.';
 }
@@ -1016,24 +1015,24 @@ CY.hooks.push(() => {
 });
 
 
-/* ---------- #premier-point : offre d'appel « Premier point cyber » (45 min, à partir de 8 $ HT)
+/* ---------- #premier-point : offre d'appel « Premier point cyber » (45 min, à partir de 7,99 $)
    Le bouton prépare un email (mailto:) au clic ; rien n'est envoyé ni enregistré par le site. ---------- */
 const PPX = {
  fr: {K: 'Offre de lancement', T: 'Premier point cyber', crumb: 'Premier point cyber',
   lead: '45\u00a0minutes pour savoir où vous en êtes et par quoi commencer.',
   sub: 'Une séance en visio, à votre niveau et sans jargon. Vous repartez avec un document court et des priorités claires.',
-  price: 8, unit: 'la séance de 45\u00a0minutes en visio',
+  price: 7.99, unit: 'la séance de 45\u00a0minutes en visio',
   launch: 'Offre de lancement, réservée aux dix premières demandes. Au-delà, le prix est confirmé sur devis, sur la base des prix de la page Services.',
-  pNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Prix hors taxes, en dollars américains. Aucun paiement en ligne.',
+  pNote: 'Prix indicatifs, le prix final est confirmé sur le devis. Prix en dollars américains, tels que vous les payez. Aucun paiement en ligne.',
   safe: 'Ni mot de passe ni accès administrateur.',
   colsK: 'Deux formules', colsT: 'Choisissez votre formule', lookT: 'Ce qu’on regarde ensemble', delivT: 'Ce que vous recevez',
   cols: [
-   {id: 'part', ic: 'pro-local', t: 'Pour un particulier', who: 'Vous voulez protéger vos comptes, vos appareils et vos proches, sans devenir spécialiste.',
+   {id: 'part', ic: 'pro-local', t: 'Pour débuter', who: 'Vous voulez protéger vos comptes, vos appareils et vos proches, sans devenir spécialiste.',
     look: ['Vos comptes importants : messagerie, banque, réseaux sociaux', 'Mots de passe, double authentification et sauvegardes', 'Les arnaques qui vous visent le plus', 'Les appareils de la maison'],
-    deliv: 'Un plan sur quatre semaines, tenu sur une page : une action simple par semaine.', btn: 'Réserver pour moi', v: 'particulier'},
-   {id: 'tpe', ic: 'services', t: 'Pour une TPE ou une PME', who: 'Vous dirigez ou gérez une petite structure et vous voulez savoir par où commencer.',
-    look: ['La messagerie et la fraude au virement', 'Les sauvegardes et la reprise après un incident', 'Les accès, les comptes partagés et les départs', 'Ce que vos clients ou votre assureur vous demandent'],
-    deliv: 'Une note d’une à deux pages avec vos trois priorités, classées selon le risque.', btn: 'Réserver pour ma structure', v: 'TPE ou PME'}
+    deliv: 'Un plan sur quatre semaines, tenu sur une page : une action simple par semaine.', btn: 'Réserver « Débuter »', v: 'débuter'},
+   {id: 'plus', ic: 'services', t: 'Pour aller plus loin', who: 'Vous avez déjà quelques bases, ou vous vous occupez du numérique pour d’autres personnes, et vous voulez comprendre les risques qui vous concernent.',
+    look: ['La messagerie et les arnaques au virement', 'Les sauvegardes et que faire après un incident', 'Les accès, les comptes partagés et les mots de passe en commun', 'Les notions clés pour continuer à apprendre seul'],
+    deliv: 'Une note d’une à deux pages avec vos trois priorités, classées selon le risque.', btn: 'Réserver « Aller plus loin »', v: 'aller plus loin'}
   ],
   howK: 'Déroulé', howT: 'Avant, pendant, après',
   how: [['Avant', 'Vous m’écrivez quelques lignes : votre objectif, votre échéance et vos créneaux préférés. Aucune donnée sensible.'],
@@ -1053,18 +1052,18 @@ const PPX = {
  en: {K: 'Launch offer', T: 'First cyber check-up', crumb: 'First cyber check-up',
   lead: '45 minutes to see where you stand and where to start.',
   sub: 'A video session at your level, without jargon. You leave with a short document and clear priorities.',
-  price: 8, unit: 'per 45-minute video session',
+  price: 7.99, unit: 'per 45-minute video session',
   launch: 'Launch offer for the first ten requests. After that, the price is confirmed on a quote, based on the prices on the Services page.',
-  pNote: 'Indicative prices; the final price is confirmed on the quote. Prices exclude tax and are in US dollars. No online payment.',
+  pNote: 'Indicative prices; the final price is confirmed on the quote. Prices in US dollars, as you pay them. No online payment.',
   safe: 'No passwords, no admin access.',
   colsK: 'Two options', colsT: 'Pick your option', lookT: 'What we look at together', delivT: 'What you receive',
   cols: [
-   {id: 'part', ic: 'pro-local', t: 'For individuals', who: 'You want to protect your accounts, your devices and your family without becoming an expert.',
+   {id: 'part', ic: 'pro-local', t: 'Getting started', who: 'You want to protect your accounts, your devices and your family without becoming an expert.',
     look: ['Your key accounts: email, banking, social media', 'Passwords, two-factor authentication and backups', 'The scams most likely to target you', 'The devices at home'],
-    deliv: 'A four-week plan on one page: one simple action per week.', btn: 'Book for myself', v: 'individual'},
-   {id: 'tpe', ic: 'services', t: 'For small businesses', who: 'You run or manage a small organisation and want to know where to start.',
-    look: ['Email and payment fraud', 'Backups and recovery after an incident', 'Access, shared accounts and leavers', 'What your clients or your insurer ask of you'],
-    deliv: 'A one- to two-page note with your three priorities, ranked by risk.', btn: 'Book for my business', v: 'small business'}
+    deliv: 'A four-week plan on one page: one simple action per week.', btn: 'Book “Getting started”', v: 'getting started'},
+   {id: 'plus', ic: 'services', t: 'Going further', who: 'You already know the basics, or you look after digital matters for other people, and you want to understand the risks that concern you.',
+    look: ['Email and payment scams', 'Backups and what to do after an incident', 'Access, shared accounts and shared passwords', 'The key ideas to keep learning on your own'],
+    deliv: 'A one- to two-page note with your three priorities, ranked by risk.', btn: 'Book “Going further”', v: 'going further'}
   ],
   howK: 'How it works', howT: 'Before, during, after',
   how: [['Before', 'Write me a few lines: your goal, your deadline and your preferred time slots. No sensitive data.'],

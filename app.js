@@ -115,7 +115,7 @@ const UI = {
   abFmt:'Formats', abFmtL:['Session individuelle en visio, pour répondre à vos questions ou débloquer un point précis.','Accompagnement sur un projet, sur quelques semaines.','Atelier de sensibilisation pour une petite équipe.'],
   price:'Tarif :', abNote:'Les contenus de ce site sont personnels et ne représentent aucune organisation.',
   coK:'Contact', coT:'Parlons de votre besoin', coL:'Décrivez en quelques lignes votre contexte et ce qui vous bloque. Je vous réponds avec une première piste et la meilleure façon de travailler ensemble.',
-  coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un premier échange efficace', coTipsL:['Votre activité et la taille de votre équipe.','Ce que vous voulez obtenir.','Ce qui vous bloque aujourd’hui.','Votre délai.'],
+  coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un premier échange efficace', coTipsL:['Votre niveau et votre contexte.','Ce que vous voulez obtenir.','Ce qui vous bloque aujourd’hui.','Votre délai.'],
   nfK:'Oups', nfT:'Page introuvable', home:'Retour à l’accueil',
   tools:[['outil-risques','Registre et matrice des risques','Notez vos risques, évaluez-les et voyez-les se placer sur une matrice 5 × 5.'],['outil-vulns','Cycle de gestion des vulnérabilités','Explorez les six étapes et calculez la priorité réelle d’une faille.'],['outil-mdp','Force d’un mot de passe','Mesurez l’entropie d’un mot de passe et le temps qu’il faudrait pour le deviner.']],
   games:[['jeu-phishing','Phishing ou pas ?','Huit emails, à vous de démasquer les faux. Chaque réponse est expliquée.'],['jeu-attaque','Arrêtez la chaîne d’attaque','Une attaque en sept étapes : choisissez la bonne défense à chacune.']],
@@ -212,7 +212,7 @@ const UI = {
   abFmt:'Formats', abFmtL:['One-to-one video session, to answer your questions or unblock a specific point.','Support on a project, over a few weeks.','Awareness workshop for a small team.'],
   price:'Rate:', abNote:'The content of this site is personal and does not represent any organisation.',
   coK:'Contact', coT:'Let’s talk about what you need', coL:'Describe your context and what is blocking you in a few lines. I’ll reply with a first lead and the best way to work together.',
-  coSoon:'Contact details are coming soon.', coTips:'For a productive first exchange', coTipsL:['Your business and the size of your team.','What you want to achieve.','What is blocking you today.','Your timeline.'],
+  coSoon:'Contact details are coming soon.', coTips:'For a productive first exchange', coTipsL:['Your level and your context.','What you want to achieve.','What is blocking you today.','Your timeline.'],
   nfK:'Oops', nfT:'Page not found', home:'Back to home',
   tools:[['outil-risques','Risk register and matrix','Record your risks, rate them and watch them land on a 5 × 5 matrix.'],['outil-vulns','Vulnerability management lifecycle','Explore the six steps and calculate the real priority of a flaw.'],['outil-mdp','Password strength','Measure a password’s entropy and how long it would take to guess.']],
   games:[['jeu-phishing','Phishing or not?','Eight emails: spot the fakes. Every answer is explained.'],['jeu-attaque','Stop the attack chain','A seven-step attack: choose the right defence at each one.']],
@@ -343,7 +343,7 @@ Object.assign(UI.en, {
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
   featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact'
 });
-/* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
+/* Services, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {navPro:'Services', heroPro:'Besoin d’aide ou d’une formation ? Voir les services', fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
 Object.assign(UI.en, {navPro:'Services', heroPro:'Need help or training? See the services', fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
 /* Safety net (a view that fails to draw), publication dates, "new" badge and the visitor feedback links (GitHub issue, nothing sent by the site). */
@@ -1322,6 +1322,7 @@ function draw(keepScroll){
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
   const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
   document.querySelectorAll('.mainnav .nav-item > a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  { const hs = document.querySelector('.hd-svc'); if (hs){ const on = sec === 'services'; hs.classList.toggle('on', on); on ? hs.setAttribute('aria-current', 'true') : hs.removeAttribute('aria-current'); } }
   setMenu(false);
   const h1 = main.querySelector('h1'), name = S('nomSite');
   document.title = h === 'accueil' || !h1 ? name : plain(h1.innerHTML).replace(/\s+/g, ' ').trim() + ' · ' + name;
