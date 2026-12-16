@@ -449,7 +449,7 @@ function bindMail(root){
 
 /* ---------- #contact : coordonnées, demande de devis (si SITE.email est renseigné),
    ou, sans aucune coordonnée, un point de départ utile vers les outils gratuits ---------- */
-const FREE_TOOLS = ['outil-diagnostic', 'outil-entetes', 'outil-risques'];
+const FREE_TOOLS = ['outil-diagnostic', 'outil-plan', 'outil-email', 'outil-entetes', 'outil-risques'];
 function freeStart(){
   const rows = CY.t('tools') || [];
   const cards = FREE_TOOLS.map(id => rows.find(r => r[0] === id)).filter(Boolean);

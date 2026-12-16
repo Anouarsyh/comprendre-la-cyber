@@ -30,6 +30,42 @@ const SITE = {
 
 const ARTICLES = [
 {
+slug: 'qui-garde-les-gardiens',
+pub: '2026-12-16',
+cat: 'Philosophie',
+titre: 'Qui garde les gardiens ? De Juvénal aux comptes administrateurs',
+chapo: 'Toute sécurité finit par confier les clés à quelqu’un. Une vieille question latine, posée à propos d’un mari jaloux, résume le problème mieux que bien des normes : qui surveille ceux qui surveillent ?',
+outil: ['#outil-diagnostic', 'Faire le point avec l’auto-diagnostic NIST CSF 2.0'],
+corps: `
+<p>Dans toute organisation, quelqu’un détient les clés : la personne qui peut créer des comptes, ouvrir n’importe quelle boîte mail, effacer les sauvegardes. On lui fait confiance, et il le faut bien. Mais une question court depuis deux mille ans : si les gardiens dérapent, qui les arrête ?</p>
+<h2>Une phrase célèbre… sur la jalousie</h2>
+<p>« <em>Quis custodiet ipsos custodes ?</em> », soit « Qui gardera les gardiens eux-mêmes ? ». La formule vient de la sixième Satire du poète romain Juvénal, écrite au début du II<sup>e</sup> siècle. Son contexte est moins noble qu’on ne l’imagine : il n’y est question ni de politique ni de police, mais d’un mari qui veut faire surveiller sa femme. « Mets un verrou », lui conseille-t-on ; le satiriste répond que l’épouse, prévoyante, commencera par les gardes. Dans la version que conserve un manuscrit d’Oxford découvert en 1899, ces gardes se laissent acheter et se taisent. Les spécialistes discutent encore de l’authenticité de ces vers, mais l’idée a survécu à son contexte : un contrôle confié à une seule personne ne vaut que ce que vaut sa loyauté.</p>
+<h2>Platon : bien choisir les gardiens, et leur ôter la tentation</h2>
+<p>On prête souvent la phrase à Platon, à tort. Mais <em>La République</em> pose bien le problème. La cité idéale y est protégée par une classe de « gardiens ». Au livre III, quand Socrate explique qu’ils doivent fuir l’ivresse, Glaucon répond qu’il serait absurde qu’un gardien ait besoin d’un gardien. La solution de Platon repose d’abord sur le caractère : on observe les candidats dès l’enfance et on les met à l’épreuve avec plus de soin, dit-il, qu’on n’éprouve l’or au feu. Il ajoute une précaution très concrète : ni propriété privée, ni or, ni argent, pour que les protecteurs ne deviennent pas les maîtres de ceux qu’ils protègent.</p>
+<h2>Ce que la sécurité informatique en a retenu</h2>
+<p>Les équipes de sécurité gardent les deux leçons. Comme Platon, on choisit et on forme avec soin les personnes à qui l’on confie des droits élevés. Comme Juvénal, on ne parie pas tout sur leur vertu : on organise le travail pour qu’une seule personne ne puisse pas tout faire sans témoin. Et le gardien défaillant n’est pas forcément malhonnête : son compte peut tout simplement avoir été volé. Cinq mécanismes reviennent partout.</p>
+<ul>
+<li><strong>Séparer les tâches.</strong> La mesure AC-5 du catalogue américain NIST SP 800-53 demande d’identifier les tâches à confier à des personnes différentes, puis de régler les accès en conséquence. Exemple donné par le NIST : ceux qui administrent les contrôles d’accès ne devraient pas administrer aussi les journaux d’audit qui les surveillent.</li>
+<li><strong>Le moindre privilège.</strong> Selon la mesure AC-6, chacun ne reçoit que les accès nécessaires à ses missions. En pratique, l’administrateur utilise un compte ordinaire pour le web et la messagerie, et un compte distinct, réservé à l’administration. L’ANSSI le demande dans son guide sur l’administration sécurisée, et recommande un poste dédié à l’administration, privé d’accès à Internet.</li>
+<li><strong>Le principe des quatre yeux.</strong> Pour les actions les plus lourdes, une seconde personne valide. Le NIST parle de « double autorisation » (AC-3(2)) : créer un compte administrateur, supprimer des sauvegardes, désactiver une protection.</li>
+<li><strong>Des journaux que l’administrateur ne peut pas effacer.</strong> Un gardien qui peut effacer ses traces n’est plus surveillé. Le NIST demande de journaliser l’usage des fonctions privilégiées (AC-6(9)) et de protéger les journaux (AU-9), par exemple en les copiant sur un autre système et en réservant leur gestion à quelques personnes. L’ANSSI recommande une collecte centralisée et rappelle que les attaquants cherchent justement à effacer ou modifier leurs traces.</li>
+<li><strong>Le compte « bris de glace ».</strong> Si l’outil d’authentification tombe en panne ou si le seul administrateur est injoignable, il faut une porte de secours. Microsoft recommande, pour son annuaire Entra ID, au moins deux comptes d’urgence rattachés à aucune personne, protégés par une authentification résistante au phishing, surveillés par une alerte à chaque utilisation et testés au moins tous les 90 jours.</li>
+</ul>
+<h2>Et le gardien du gardien ?</h2>
+<p>La chaîne ne s’arrête jamais tout à fait : la personne qui relit les journaux a, elle aussi, des droits. La réponse moderne n’est pas un super-gardien placé au sommet, mais un croisement des regards : des personnes différentes, des outils différents, des traces conservées ailleurs. Aucune ne contrôle tout, chacune peut remarquer quelque chose. C’est moins élégant que la cité de Platon, mais plus robuste, parce que cela ne suppose pas que tout le monde reste vertueux.</p>
+<h2>En pratique, pour une petite entreprise</h2>
+<p>Pas besoin d’une équipe de sécurité pour appliquer l’essentiel :</p>
+<ol class="steps">
+<li><div><strong>Lister les comptes administrateurs</strong> de la messagerie, du site web, du logiciel comptable, du stockage en ligne, et supprimer ceux qui ne servent plus.</div></li>
+<li><div><strong>Séparer les usages :</strong> un compte ordinaire pour le quotidien, un compte d’administration pour administrer, avec double authentification sur ce dernier.</div></li>
+<li><div><strong>Exiger deux validations</strong> pour quelques actions rares et lourdes : nouveau compte administrateur, suppression de sauvegardes, paiement inhabituel.</div></li>
+<li><div><strong>Envoyer les alertes ailleurs :</strong> activer les alertes de connexion et de changement sur les comptes administrateurs, et les faire arriver chez une autre personne que l’administrateur, par exemple le dirigeant.</div></li>
+<li><div><strong>Prévoir l’urgence :</strong> un accès de secours, protégé, rangé sous clé, connu de deux personnes et essayé de temps en temps.</div></li>
+<li><div><strong>Avec un prestataire informatique,</strong> rester propriétaire des comptes principaux et lui demander des comptes nominatifs, pour savoir qui a fait quoi.</div></li>
+</ol>
+<blockquote>Faire confiance à ses gardiens, oui. Mais construire la maison pour qu’aucun d’eux n’en détienne seul toutes les clés.</blockquote>
+`},
+{
 slug: 'fraude-president-deepfake',
 pub: '2026-12-15',
 cat: 'Cybersécurité',

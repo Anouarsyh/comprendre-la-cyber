@@ -4,6 +4,7 @@
    ========================================================= */
 const EXTRAS = {
  fr: {
+  "qui-garde-les-gardiens": {"pts":["La question de Juvénal, née d’une satire sur la jalousie, reste celle de toute sécurité : un contrôle confié à une seule personne ne vaut que ce que vaut sa loyauté.","Platon misait sur le caractère des gardiens ; la sécurité moderne y ajoute l’organisation : séparation des tâches, moindre privilège, double validation.","Des journaux que l’administrateur ne peut pas effacer, et un accès d’urgence surveillé, évitent qu’un seul compte, honnête ou volé, puisse tout faire en silence."],"src":["Juvénal, Satires, VI, v. 346-348 (passage dit « d’Oxford », manuscrit découvert en 1899 ; authenticité discutée).","Platon, La République, livre III : l’ivresse des gardiens (403e), leur mise à l’épreuve et leur renoncement à la propriété.","NIST SP 800-53 rév. 5 (2020) : mesures AC-3(2) double autorisation, AC-5 séparation des tâches, AC-6 moindre privilège, AU-9 protection des journaux.","ANSSI, « Recommandations relatives à l’administration sécurisée des systèmes d’information », guide ANSSI-PA-022, version 3.0 (mai 2021).","Microsoft Learn, « Manage emergency access accounts in Microsoft Entra ID » : recommandations sur les comptes d’accès d’urgence."]},
   'fraude-president-deepfake': {
    pts: ['Une voix ou un visage peuvent désormais être imités : les reconnaître ne prouve plus l’identité de l’interlocuteur.',
          'La parade n’est pas de repérer le faux, mais de vérifier par un canal connu à l’avance : rappel sur le numéro de l’annuaire, double validation, mot de code.',
@@ -100,6 +101,7 @@ const EXTRAS = {
   }
  },
  en: {
+  "qui-garde-les-gardiens": {"pts":["Juvenal’s question, born in a satire about jealousy, is still the question for all security: a control entrusted to one person is only as good as that person’s loyalty.","Plato relied on the guardians’ character; modern security adds organization: separation of duties, least privilege, dual approval.","Logs that administrators cannot erase, and a monitored emergency account, keep any single account, honest or stolen, from doing everything quietly."],"src":["Juvenal, Satires, VI, lines 346–348 (the “Oxford” passage, from a manuscript found in 1899; authenticity debated).","Plato, Republic, Book III: guardians and drunkenness (403e), how they are tested, and their renouncing of property.","NIST SP 800-53 Rev. 5 (2020): controls AC-3(2) dual authorization, AC-5 separation of duties, AC-6 least privilege, AU-9 protection of audit information.","ANSSI (France), “Recommandations relatives à l’administration sécurisée des systèmes d’information” (secure administration of IT systems), guide ANSSI-PA-022, version 3.0 (May 2021).","Microsoft Learn, “Manage emergency access accounts in Microsoft Entra ID”: guidance on emergency access accounts."]},
 
   'fraude-president-deepfake': {
    pts: ['A voice or a face can now be imitated: recognising them no longer proves who you are talking to.',

@@ -8,6 +8,42 @@ const EN = {};
 
 EN.ARTICLES = [
 {
+slug: 'qui-garde-les-gardiens',
+pub: '2026-12-16',
+cat: 'Philosophy',
+titre: 'Who guards the guardians? From Juvenal to admin accounts',
+chapo: 'Every security setup ends up handing the keys to someone. An old Latin question, first asked about a jealous husband, sums up the problem better than many standards: who watches the watchers?',
+outil: ['#outil-diagnostic', 'Take stock with the NIST CSF 2.0 self-assessment'],
+corps: `
+<p>In every organization, someone holds the keys: the person who can create accounts, open any mailbox, delete the backups. We trust them, and we have to. But a question has been around for two thousand years: if the guardians go wrong, who stops them?</p>
+<h2>A famous line… about jealousy</h2>
+<p>“<em>Quis custodiet ipsos custodes?</em>”, or “Who will guard the guardians themselves?” The line comes from the sixth Satire of the Roman poet Juvenal, written in the early second century. Its setting is less lofty than people assume: it is not about politics or policing, but about a husband who wants his wife kept under watch. “Lock her in,” a friend advises; the satirist replies that the wife, who plans ahead, will start with the guards. In the version preserved by a manuscript found in Oxford in 1899, those guards take bribes and keep quiet. Scholars still argue about whether Juvenal wrote these lines, but the idea has outlived its setting: a control entrusted to one person is only as good as that person’s loyalty.</p>
+<h2>Plato: choose the guardians well, and remove the temptation</h2>
+<p>The line is often credited to Plato, wrongly. But the <em>Republic</em> does raise the problem. Its ideal city is protected by a class of “guardians”. In Book III, when Socrates says they must stay away from drunkenness, Glaucon replies that it would be absurd for a guardian to need a guardian. Plato’s answer rests first on character: candidates are watched from childhood and tested, he says, more carefully than gold is tried in the fire. He adds a very practical safeguard: no private property, no gold, no silver, so that the protectors do not become the masters of the people they protect.</p>
+<h2>What information security took from it</h2>
+<p>Security teams keep both lessons. Like Plato, they choose and train the people who get high-level access with care. Like Juvenal, they do not bet everything on virtue: they organize the work so that no single person can do everything without a witness. And a guardian who fails is not necessarily dishonest: their account may simply have been stolen. Five mechanisms come up again and again.</p>
+<ul>
+<li><strong>Separate duties.</strong> Control AC-5 in the US NIST SP 800-53 catalog asks organizations to identify which duties must be split between different people, then set access rights to match. NIST’s own example: those who administer access controls should not also administer the audit logs that watch them.</li>
+<li><strong>Least privilege.</strong> Under control AC-6, everyone gets only the access their tasks require. In practice, an administrator uses an ordinary account for the web and email, and a separate account kept for administration only. France’s cybersecurity agency, ANSSI, requires this in its guide on secure administration, and recommends a dedicated administration workstation with no Internet access.</li>
+<li><strong>The four-eyes principle.</strong> For the heaviest actions, a second person approves. NIST calls it “dual authorization” (AC-3(2)): creating an admin account, deleting backups, switching off a protection.</li>
+<li><strong>Logs that administrators cannot erase.</strong> A guardian who can wipe their tracks is no longer being watched. NIST asks for the use of privileged functions to be logged (AC-6(9)) and for logs to be protected (AU-9), for example by copying them to another system and limiting who can manage them. ANSSI recommends central log collection and points out that attackers try precisely to erase or alter their traces.</li>
+<li><strong>The “break-glass” account.</strong> If the sign-in system fails or the only administrator cannot be reached, you need an emergency exit. For its Entra ID directory, Microsoft recommends at least two emergency accounts tied to no individual, protected by phishing-resistant authentication, monitored with an alert on every use and tested at least every 90 days.</li>
+</ul>
+<h2>And the guardian’s guardian?</h2>
+<p>The chain never quite ends: whoever reviews the logs has privileges too. The modern answer is not a super-guardian at the top, but crossed lines of sight: different people, different tools, records kept somewhere else. None of them controls everything; each of them can notice something. It is less elegant than Plato’s city, but sturdier, because it does not assume that everyone stays virtuous.</p>
+<h2>In practice, for a small business</h2>
+<p>You do not need a security team to apply the essentials:</p>
+<ol class="steps">
+<li><div><strong>List the admin accounts</strong> for email, the website, the accounting software and online storage, and remove the ones nobody uses any more.</div></li>
+<li><div><strong>Split the uses:</strong> an ordinary account for everyday work, an admin account for administration, with two-factor authentication on the latter.</div></li>
+<li><div><strong>Require two approvals</strong> for a few rare, heavy actions: a new admin account, deleting backups, an unusual payment.</div></li>
+<li><div><strong>Send the alerts elsewhere:</strong> turn on sign-in and change alerts for admin accounts, and have them reach someone other than the administrator, such as the owner.</div></li>
+<li><div><strong>Plan for emergencies:</strong> a protected backup way in, kept under lock, known to two people and tried from time to time.</div></li>
+<li><div><strong>If an IT provider runs your systems,</strong> keep ownership of the main accounts and ask them to use named accounts, so you know who did what.</div></li>
+</ol>
+<blockquote>Trust your guardians, yes. But build the house so that none of them holds every key alone.</blockquote>
+`},
+{
 slug: 'fraude-president-deepfake',
 pub: '2026-12-15',
 cat: 'Cybersecurity',

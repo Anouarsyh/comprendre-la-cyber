@@ -558,6 +558,30 @@ REL['reperer-phishing'].splice(1, 0, 'article-passkeys-mfa', 'article-prompt-inj
 REL['mots-de-passe-longs'].splice(1, 0, 'article-passkeys-mfa');
 REL['risque-incertitude'].splice(1, 0, 'article-sauvegarde-rancongiciel');
 REL['grc-en-5-minutes'].splice(2, 0, 'article-sauvegarde-rancongiciel');
+/* Article « Qui garde les gardiens ? » : contenus liés et icône */
+REL['qui-garde-les-gardiens'] = ['outil-diagnostic', 'jeu-config', 'article-fraude-president-deepfake'];
+REL['risque-incertitude'].push('article-qui-garde-les-gardiens');
+ICONS['qui-garde-les-gardiens'] = '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
+/* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
+UI.fr.toolGroups.push(['Protéger sa messagerie','Les enregistrements qui empêchent un fraudeur d’envoyer des emails à votre nom.',['outil-email']]);
+UI.en.toolGroups.push(['Protecting your email','The records that stop a fraudster from sending emails in your name.',['outil-email']]);
+REL['fraude-president-deepfake'].splice(1, 0, 'outil-email');
+REL['reperer-phishing'].push('outil-email');
+ICONS['outil-email'] = '<rect x="3" y="5" width="15" height="11" rx="2"/><path d="m3.5 6 7 5.5 7-5.5"/><path d="M17 12.5l4 1.5v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3z"/><path d="m15.3 17.1 1.2 1.2 2.2-2.4"/>';
+PICS.add('outil-email');
+/* Outil « Plan de réponse à incident express » (code et textes dans tool-plan.js, styles dans tool-plan.css) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
+[[UI.fr, 'Piloter la sécurité', 'Faire le point sur ses pratiques et décider par où commencer.'], [UI.en, 'Managing security', 'Take stock of your practices and decide where to start.']].forEach(([U, n, d]) => {
+  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, [], 'pilotage']), U.toolGroups[U.toolGroups.length - 1]);
+  g[2].push('outil-plan');
+});
+REL['compte-pirate-premiere-heure'].splice(0, 0, 'outil-plan');
+REL['sauvegarde-rancongiciel'].splice(1, 0, 'outil-plan');
+ICONS['outil-plan'] = '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16M8.5 15.5H16"/>';
+PICS.add('outil-plan');
 Object.assign(ICONS, {
  'prompt-injection-ia':'<path d="M4 4.5h16v11.5h-8.5L6.5 20v-4H4z"/><path d="m12 6.8 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
  'passkeys-mfa':'<path d="M5 9.5a8 8 0 0 1 14 0"/><path d="M7.4 19.5a11 11 0 0 1-1-4.6 5.6 5.6 0 0 1 11.2 0v.6"/><path d="M10.2 21a13 13 0 0 1-1-5.9 2.8 2.8 0 0 1 5.6 0c0 1.7.2 3.3.8 4.9"/><path d="M12 15v.6c0 1.9.3 3.6 1 5.2"/>',
