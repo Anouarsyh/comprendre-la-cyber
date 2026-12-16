@@ -242,3 +242,28 @@
 /* ---------- menu principal : six entrées depuis l’ajout de « Services », sans retour à la ligne ---------- */
 .mainnav .nav-item > a{white-space:nowrap}
 @media(min-width:961px) and (max-width:1120px){.mainnav .nav-item > a{padding:7px 11px}}
+
+/* ---------- encadré « services sur devis » sous les outils gratuits ---------- */
+.po-up{margin:28px 0 0;padding:clamp(20px,3.2vw,30px);border:1px solid var(--line2);border-left:3px solid var(--a2);border-radius:var(--r-l);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 9%,transparent),transparent 60%),var(--card);box-shadow:var(--shadow)}
+.po-up-h h2{font-size:clamp(20px,2.4vw,24px);margin:6px 0 8px}
+.po-up-h p{margin:0;color:var(--mute);max-width:68ch}
+.po-up-l{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.po-up-c{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.po-up-c h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0}
+.po-up-c h3 svg{width:22px;height:22px;flex:none;color:var(--a2)}
+.po-up-c p{margin:0;color:var(--mute);flex:1}
+.po-up-c .btn{align-self:flex-start;margin-top:4px}
+.po-up-inc{display:flex;align-items:flex-start;gap:10px;margin:18px 0 0;font-size:14px;cursor:pointer;max-width:72ch}
+.po-up-inc input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--a2)}
+.po-up-inc:has(input:disabled){cursor:not-allowed;opacity:.65}
+.po-up-nores{margin:6px 0 0 28px;font-size:13px}
+.po-up-priv{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:13px;color:var(--mute);max-width:80ch}
+.po-up-priv svg{width:16px;height:16px;flex:none;margin-top:2px}
+.po-up-svc{margin:12px 0 0}
+.po-up-svc a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500}
+.po-up a:focus-visible,.po-up input:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+@media (max-width:720px){
+  .po-up-l{grid-template-columns:minmax(0,1fr)}
+  .po-up-c .btn{align-self:stretch;justify-content:center;text-align:center}
+}
+@media print{.po-up{display:none}}

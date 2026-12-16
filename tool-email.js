@@ -426,9 +426,6 @@ const S = {
     ['DMARC', 'relie SPF et DKIM à l’adresse que voit le destinataire, dit quoi faire des emails qui échouent (rien, indésirables ou rejet) et vous envoie des rapports.']],
   whyLimit: 'Limite : ces protections n’arrêtent pas un domaine sosie (exemple-fr.com au lieu de exemple.fr), ni un compte réellement piraté. Une procédure de vérification des virements reste indispensable.',
   whyRead: 'Lire : la fraude au président à l’heure des deepfakes', whyGame: 'S’entraîner à repérer le phishing',
-  nextT: 'Et après ?', nextP: 'Besoin d’aide pour corriger ? Je peux vous accompagner : recenser vos services d’envoi, passer DMARC de p=none à p=reject sans bloquer vos propres emails, et lire les rapports.',
-  nextPriv: 'Ces liens ouvrent d’autres pages du site : aucun enregistrement ni aucun résultat n’est transmis.',
-  nextSvc: 'Voir les services', nextContact: 'Prendre contact',
   emptyAll: 'Collez au moins un enregistrement (SPF ou DMARC), ou chargez un exemple.',
   repT: 'Vérification SPF, DKIM et DMARC', repDom: 'Domaine', repSug: 'Proposition', repFoot: 'Rapport produit localement dans le navigateur, à partir des enregistrements collés : aucune requête n’a été envoyée.',
   f: {
@@ -597,9 +594,6 @@ const S = {
     ['DMARC', 'ties SPF and DKIM to the address the recipient sees, says what to do with emails that fail (nothing, junk or reject) and sends you reports.']],
   whyLimit: 'Limit: these protections do not stop a lookalike domain (examp1e.com instead of example.com), nor a genuinely hacked account. A procedure to verify payment requests is still essential.',
   whyRead: 'Read: CEO fraud in the deepfake era', whyGame: 'Practise spotting phishing',
-  nextT: 'What next?', nextP: 'Need help fixing this? I can support you: list your sending services, move DMARC from p=none to p=reject without blocking your own emails, and read the reports.',
-  nextPriv: 'These links open other pages of the site: no record and no result is passed on.',
-  nextSvc: 'See the services', nextContact: 'Get in touch',
   emptyAll: 'Paste at least one record (SPF or DMARC), or load an example.',
   repT: 'SPF, DKIM and DMARC check', repDom: 'Domain', repSug: 'Suggestion', repFoot: 'Report produced locally in the browser from the pasted records: no request was sent.',
   f: {
@@ -770,14 +764,13 @@ dig +short TXT example.com</code></pre>
   </div>
   <p class="em-sr" id="em-live" role="status" aria-live="polite"></p>
   <div id="em-out"></div>
+  ${CY.proOffer ? CY.proOffer('email') : ''}
   <section class="box em-why" aria-labelledby="em-why-h"><span class="kicker">${esc(s('whyK'))}</span><h2 id="em-why-h">${esc(s('whyT'))}</h2>
    <p>${esc(s('whyP'))}</p>
    <ul class="em-why-l">${s('why').map(([n, d]) => `<li><b>${n}</b>${esc(sep())}${esc(d)}</li>`).join('')}</ul>
    <p class="note">${esc(s('whyLimit'))}</p>
    <div class="btns"><a class="btn alt" href="#article-fraude-president-deepfake">${esc(s('whyRead'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a></div>
   </section>
-  <aside class="em-next" aria-labelledby="em-next-h"><div><h2 id="em-next-h">${esc(s('nextT'))}</h2><p>${esc(s('nextP'))}</p><p class="note">${esc(s('nextPriv'))}</p></div>
-   <div class="btns"><a class="btn glow" href="#services">${esc(s('nextSvc'))} <span class="arrow" aria-hidden="true">→</span></a><a class="btn alt" href="#contact">${esc(s('nextContact'))}</a></div></aside>
   </div>`;
 }
 
@@ -819,6 +812,7 @@ function run(announce){
    <div class="em-recs">${['spf', 'dmarc', 'dkim'].map(k => card(r[k], r.domain)).join('')}</div>
    ${howBox()}</section>`;
   $('#em-copy').addEventListener('click', copy);
+  if (CY.proOfferSync) CY.proOfferSync();
   if (announce){
     live(s('ann')(g, vLine(r)));
     const h = $('#em-res-h'); if (h && h.scrollIntoView) h.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'});
@@ -870,6 +864,7 @@ function init(){
   $('#em-clear').addEventListener('click', () => {
     ['domain', 'spf', 'dmarc', 'dkim'].forEach(k => { STATE[k] = ''; $('#em-' + k).value = ''; });
     STATE.done = false; LAST = null; $('#em-out').innerHTML = ''; live(''); $('#em-spf').focus();
+    if (CY.proOfferSync) CY.proOfferSync();
   });
   document.querySelector('.em-ex').addEventListener('click', e => {
     const b = e.target.closest('[data-ex]'); if (!b) return;
@@ -877,6 +872,7 @@ function init(){
     ['domain', 'spf', 'dmarc', 'dkim'].forEach(k => { $('#em-' + k).value = ex[k]; });
     run(true);
   });
+  if (CY.proOfferBind) CY.proOfferBind($('#main'), () => LAST ? `${s('gradeLbl')} ${LAST.grade}. ${vLine(LAST)}.` : '');
   if (STATE.done) run(false);
 }
 CY.emailCheck = Core;

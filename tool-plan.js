@@ -158,9 +158,7 @@ const S = {
   },
   tipTest: 'Relisez ce plan chaque année, et après chaque changement de prestataire ou d’outil.',
   docFoot: 'Préparé dans votre navigateur avec l’outil « Plan de réponse à incident express » : aucune donnée n’a été envoyée.',
-  nextT: 'Et après ?', nextP: 'Ce plan est une première base. Un regard extérieur aide à l’adapter à votre contexte : qui fait quoi, quels contrats revoir, et comment le tester par un exercice.',
-  nextPriv: 'Ces liens ouvrent d’autres pages du site : aucune réponse n’est transmise.',
-  nextSvc: 'Voir les services', nextContact: 'Prendre contact',
+  sumMail: (size, sector, n, n1) => `Plan express généré. Structure : ${size}, ${sector}. Points faibles relevés par l’outil : ${n}, dont ${n1} prioritaires.`,
   lessons: 'À retenir', lessonsL: ['Pendant une attaque, on ne réfléchit pas bien : un plan court, écrit à l’avance, évite les gestes irréversibles.', 'Isoler sans éteindre, préserver les preuves, appeler les bonnes personnes : l’ordre compte autant que les gestes.', 'Une sauvegarde hors ligne testée reste la meilleure assurance contre un rançongiciel.'],
   readArt: 'Lire : compte piraté, la première heure', readBak: 'Lire : la sauvegarde contre les rançongiciels', diag: 'Faire l’auto-diagnostic NIST CSF 2.0'
  },
@@ -278,9 +276,7 @@ const S = {
   },
   tipTest: 'Review this plan every year, and after any change of provider or tool.',
   docFoot: 'Prepared in your browser with the “Express incident response plan” tool: no data was sent.',
-  nextT: 'What next?', nextP: 'This plan is a first base. An outside view helps fit it to your context: who does what, which contracts to review, and how to test it with an exercise.',
-  nextPriv: 'These links open other pages of the site: no answer is passed on.',
-  nextSvc: 'See the services', nextContact: 'Get in touch',
+  sumMail: (size, sector, n, n1) => `Express plan generated. Organisation: ${size}, ${sector}. Weak points found by the tool: ${n}, of which ${n1} are priorities.`,
   lessons: 'Key points', lessonsL: ['During an attack, nobody thinks clearly: a short plan written in advance prevents irreversible mistakes.', 'Isolate without switching off, preserve the evidence, call the right people: the order matters as much as the actions.', 'A tested offline backup remains the best insurance against ransomware.'],
   readArt: 'Read: hacked account, the first hour', readBak: 'Read: backups against ransomware', diag: 'Take the NIST CSF 2.0 self-assessment'
  }
@@ -372,8 +368,7 @@ function view(){
    <p class="note pl-copy-st" id="pl-copy-st" role="status" aria-live="polite"></p>
    <div class="pl-doc" id="pl-doc"></div>
   </section>
-  <aside class="pl-next" aria-labelledby="pl-next-h"><div><h3 id="pl-next-h">${esc(s('nextT'))}</h3><p>${esc(s('nextP'))}</p><p class="note">${esc(s('nextPriv'))}</p></div>
-   <div class="btns"><a class="btn glow" href="#services">${esc(s('nextSvc'))} <span class="arrow" aria-hidden="true">→</span></a><a class="btn alt" href="#contact">${esc(s('nextContact'))}</a></div></aside>
+  ${CY.proOffer ? CY.proOffer('plan') : ''}
   <div class="box pl-lessons"><span class="kicker">${esc(s('lessons'))}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
    <div class="btns"><a class="btn alt" href="#article-compte-pirate-premiere-heure">${esc(s('readArt'))}</a><a class="btn alt" href="#article-sauvegarde-rancongiciel">${esc(s('readBak'))}</a><a class="btn alt" href="#outil-diagnostic">${esc(s('diag'))}</a></div></div>
   </div>`;
@@ -536,6 +531,12 @@ function showSaved(){
   el.textContent = ST.saved && any ? s('saved')(new Date(ST.saved).toLocaleTimeString(L() === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})) : s('notSaved');
 }
 function live(msg){ const el = $('#pl-live'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 60); }
+/* résumé sans données d’identification (ni nom, ni rôle, ni numéro) pour l’email de devis, si le visiteur le choisit */
+function summary(){
+  if (!ST.done) return '';
+  const A = ST.a, O = s('o'), G = buildPlan().gaps;
+  return s('sumMail')(O.size[A.size] || '-', O.sector[A.sector] || '-', G.length, G.filter(g => g.p === 1).length);
+}
 function generate(){
   for (let i = 0; i < NSTEP; i++){
     const bad = validate(i);
@@ -547,6 +548,7 @@ function generate(){
   sec.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'});
   $('#pl-plan-h').focus({preventScroll: true});
   live(s('generated'));
+  if (CY.proOfferSync) CY.proOfferSync();
   return true;
 }
 function copyText(){
@@ -573,6 +575,7 @@ function copyText(){
 /* ---------- interactions ---------- */
 function init(){
   const fm = $('#pl-form');
+  if (CY.proOfferBind) CY.proOfferBind($('#main'), summary);
   showStep(ST.step, false);
   showSaved();
   if (ST.done) renderPlan();
@@ -611,8 +614,9 @@ function init(){
     showStep(0, false); showSaved();
     closeConf(true);
     live(s('cleared'));
+    if (CY.proOfferSync) CY.proOfferSync();
   });
 }
 CY.route('outil-plan', view, init);
-CY.planTool = {key: KEY, text: () => planText(buildPlan()), questions: NQ};
+CY.planTool = {key: KEY, text: () => planText(buildPlan()), questions: NQ, summary};
 })();

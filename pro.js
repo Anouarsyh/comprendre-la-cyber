@@ -51,6 +51,21 @@ const TX = {
   by: 'Par',
   chips: ['Aucun produit à vendre', 'Pratique avant tout', 'Vos données au strict minimum', 'En langage clair'],
   chipsLbl: 'Principes',
+  up: {
+   k: 'Aller plus loin', lead: 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés sur devis, selon votre contexte.',
+   btn: 'Demander un devis', svc: 'Voir le détail sur la page Services', contact: 'Prendre contact',
+   noRes: 'Lancez d’abord l’outil pour pouvoir joindre un résumé.',
+   priv: 'Le bouton ouvre votre messagerie avec un email prérempli, que vous relisez et envoyez si vous le souhaitez. Le site n’envoie et n’enregistre rien.',
+   subj: 'Demande de devis', bSvc: 'Service', bSum: 'Résumé de mon résultat', bNeed: 'Mon besoin (à compléter)', bFrom: 'Envoyé depuis l’outil',
+   email: {t: 'Faire sécuriser votre messagerie', tool: 'Vérificateur SPF, DKIM et DMARC', need: 'mail',
+    inc: 'Joindre à l’email la note et les verdicts de mon analyse (sans mes enregistrements ni mon domaine)',
+    s: [['Je corrige pour vous', 'Je recense vos services d’envoi, je corrige SPF, DKIM et DMARC, puis je fais passer DMARC à p=reject par étapes, sans bloquer vos propres emails.'],
+        ['Rapport détaillé et plan d’action personnalisé', 'Une lecture commentée de vos enregistrements et de vos rapports DMARC, les corrections classées par priorité, et un calendrier réaliste pour votre équipe.']]},
+   plan: {t: 'Un plan adapté, relu et testé', tool: 'Plan de réponse à incident express', need: 'incident',
+    inc: 'Joindre à l’email un résumé de mon plan : taille, secteur et nombre de points faibles (sans noms ni numéros)',
+    s: [['Je l’adapte et le relis avec vous', 'Votre plan relu avec vous et adapté à vos outils, à vos contrats et à vos prestataires, avec un annuaire de crise complet.'],
+        ['Rapport détaillé et plan d’action personnalisé', 'Vos points faibles analysés, les mesures à prendre en premier (sauvegardes, double authentification, contrats) et un exercice sur table pour tester le plan.']]}
+  },
   offersK: 'Les offres', offersT: 'Des offres simples, pour <em>avancer</em>',
   offersL: 'Chaque offre s’appuie sur un outil gratuit du site : essayez-le d’abord en autonomie, puis faites-vous accompagner si vous voulez aller plus loin.',
   pb: 'Le problème', who: 'Pour qui', get: 'Ce que vous obtenez', res: 'Le résultat', fmt: 'Format type', tryTool: 'Essayer gratuitement :', talk: 'Parler de ce besoin', talkFree: 'Commencer par l’outil gratuit', eduGames: 'les jeux pédagogiques',
@@ -89,7 +104,21 @@ const TX = {
     res: 'Des en-têtes de sécurité en place, déployés progressivement et vérifiés, avec une configuration que vous savez maintenir.',
     who: 'Responsables d’un site vitrine ou d’une application web.',
     get: ['Une relecture de vos en-têtes de sécurité : CSP, HSTS, cookies, cadres, référent.', 'Une configuration proposée, prête à copier, à déployer progressivement.', 'Des priorités expliquées, en commençant par ce qui protège le plus.', 'Une vérification une fois les réglages en place.'],
-    fmt: 'À distance, à partir des en-têtes que vous me transmettez. Aucun test intrusif.'}
+    fmt: 'À distance, à partir des en-têtes que vous me transmettez. Aucun test intrusif.'},
+   {id: 'mail', ic: 'outil-email', to: 'outil-email', t: 'Protection de la messagerie : SPF, DKIM et DMARC',
+    d: 'Empêcher qu’un fraudeur envoie des emails avec votre adresse.',
+    pb: 'Un fraudeur peut peut-être envoyer des emails en utilisant votre domaine, et vous ne savez pas quels réglages changer sans bloquer vos propres envois.',
+    res: 'Un domaine que les fraudeurs ne peuvent plus utiliser tel quel, sans perte de vos propres emails.',
+    who: 'Structures qui envoient factures, devis ou demandes de paiement par email.',
+    get: ['Le recensement de vos services d’envoi : messagerie, outil d’emailing, logiciel de facturation.', 'Des enregistrements SPF, DKIM et DMARC corrigés, prêts à publier.', 'Un passage de DMARC à p=reject par étapes, en lisant les rapports à chacune.', 'Une vérification finale et une fiche pour garder les bons réglages.'],
+    fmt: 'À distance, à partir de vos enregistrements DNS publics et de vos rapports DMARC, avec chaque modification expliquée pas à pas.'},
+   {id: 'incident', ic: 'outil-plan', to: 'outil-plan', t: 'Plan de réponse à incident',
+    d: 'Savoir qui fait quoi dans la première heure d’une cyberattaque.',
+    pb: 'Le jour d’une attaque, personne ne sait qui appeler, quoi débrancher, ni qui prévenir dans les délais.',
+    res: 'Un plan d’une page que votre équipe connaît et a déjà testé.',
+    who: 'Petites structures sans équipe de sécurité, qui dépendent de leur messagerie, de leurs fichiers ou d’un prestataire informatique.',
+    get: ['Votre plan express relu et adapté à vos outils, vos contrats et vos prestataires.', 'Un annuaire de crise et une chaîne d’alerte claire.', 'Les points faibles à corriger en premier : sauvegardes, double authentification, contrats.', 'Un exercice sur table pour tester le plan avec votre équipe.'],
+    fmt: 'Un atelier en visio à partir du plan généré par l’outil, puis un exercice court.'}
   ],
   stepsK: 'Méthode', stepsT: 'Comment ça <em>se passe</em>',
   stepsL: 'Quatre étapes, toujours les mêmes, pour savoir à chaque moment où on en est.',
@@ -210,6 +239,21 @@ const TX = {
   by: 'By',
   chips: ['No product to sell', 'Practical first', 'Your data kept to a minimum', 'In plain language'],
   chipsLbl: 'Principles',
+  up: {
+   k: 'Go further', lead: 'The tool stays free and complete. If you would rather have support, two services are available on quote, depending on your context.',
+   btn: 'Request a quote', svc: 'See the details on the Services page', contact: 'Get in touch',
+   noRes: 'Run the tool first to be able to attach a summary.',
+   priv: 'The button opens your email app with a pre-filled email, which you review and send if you wish. The site sends and stores nothing.',
+   subj: 'Quote request', bSvc: 'Service', bSum: 'Summary of my result', bNeed: 'My need (to complete)', bFrom: 'Sent from the tool',
+   email: {t: 'Get your email domain secured', tool: 'SPF, DKIM and DMARC checker', need: 'mail',
+    inc: 'Add the grade and verdicts of my check to the email (without my records or my domain)',
+    s: [['I fix it for you', 'I list your sending services, fix SPF, DKIM and DMARC, then move DMARC to p=reject step by step, without blocking your own emails.'],
+        ['Detailed report and tailored action plan', 'A commented reading of your records and DMARC reports, the fixes ranked by priority, and a realistic schedule for your team.']]},
+   plan: {t: 'A plan that is tailored, reviewed and tested', tool: 'Express incident response plan', need: 'incident',
+    inc: 'Add a summary of my plan to the email: size, sector and number of weak points (no names or numbers)',
+    s: [['I tailor and review it with you', 'Your plan reviewed with you and fitted to your tools, contracts and providers, with a complete crisis contact list.'],
+        ['Detailed report and tailored action plan', 'Your weak points analysed, the first measures to take (backups, two-factor authentication, contracts) and a tabletop exercise to test the plan.']]}
+  },
   offersK: 'Offers', offersT: 'Simple offers to help you <em>move forward</em>',
   offersL: 'Each offer builds on a free tool on this site: try it on your own first, then get support if you want to go further.',
   pb: 'The problem', who: 'Who it’s for', get: 'What you get', res: 'The outcome', fmt: 'Typical format', tryTool: 'Try it free:', talk: 'Talk about this need', talkFree: 'Start with the free tool', eduGames: 'the educational games',
@@ -248,7 +292,21 @@ const TX = {
     res: 'Security headers in place, rolled out gradually and checked, with a configuration you know how to maintain.',
     who: 'People in charge of a company website or a web application.',
     get: ['A review of your security headers: CSP, HSTS, cookies, framing, referrer.', 'A proposed configuration, ready to copy and roll out gradually.', 'Priorities explained, starting with what protects most.', 'A check once the settings are live.'],
-    fmt: 'Remote, based on the headers you send me. No intrusive testing.'}
+    fmt: 'Remote, based on the headers you send me. No intrusive testing.'},
+   {id: 'mail', ic: 'outil-email', to: 'outil-email', t: 'Email protection: SPF, DKIM and DMARC',
+    d: 'Stop fraudsters from sending emails with your address.',
+    pb: 'A fraudster may be able to send emails using your domain, and you don’t know which settings to change without blocking your own emails.',
+    res: 'A domain that fraudsters can no longer use as it is, with none of your own emails lost.',
+    who: 'Organisations that send invoices, quotes or payment requests by email.',
+    get: ['A list of your sending services: email, mailing tool, invoicing software.', 'Fixed SPF, DKIM and DMARC records, ready to publish.', 'A step-by-step move of DMARC to p=reject, reading the reports at each step.', 'A final check and a sheet to keep the right settings.'],
+    fmt: 'Remote, from your public DNS records and DMARC reports, with each change explained step by step.'},
+   {id: 'incident', ic: 'outil-plan', to: 'outil-plan', t: 'Incident response plan',
+    d: 'Know who does what in the first hour of a cyberattack.',
+    pb: 'On the day of an attack, nobody knows whom to call, what to unplug, or whom to notify in time.',
+    res: 'A one-page plan your team knows and has already tested.',
+    who: 'Small organisations without a security team that depend on their email, their files or an IT provider.',
+    get: ['Your express plan reviewed and fitted to your tools, contracts and providers.', 'A crisis contact list and a clear alert chain.', 'The weak points to fix first: backups, two-factor authentication, contracts.', 'A tabletop exercise to test the plan with your team.'],
+    fmt: 'A video workshop based on the plan the tool generated, then a short exercise.'}
   ],
   stepsK: 'Method', stepsT: 'How it <em>works</em>',
   stepsL: 'Four steps, always the same, so you always know where things stand.',
@@ -408,6 +466,44 @@ function initServices(){
 }
 /* présélection du besoin depuis une autre page (ex. : résultats de l’auto-diagnostic → Contact) */
 CY.proNeed = id => { pendingNeed = tx('offers').some(o => o.id === id) ? id : ''; };
+
+/* ---------- encadré « services sur devis » sous un outil gratuit (vérificateur email, plan d’incident)
+   L’outil reste complet. Le bouton prépare un email (mailto:) ; le résumé du résultat n’y est ajouté
+   que si le visiteur coche la case. Rien n’est envoyé ni enregistré par le site. ---------- */
+function upMail(to, kind, k, sum){
+  const U = tx('up'), O = U[kind], fr = L() === 'fr', c = fr ? ' : ' : ': ', svc = O.s[k][0];
+  const subj = `${U.subj}${c}${svc} (${O.tool})`;
+  const body = [`${U.bSvc}${c}${svc}`, '', ...(sum ? [`${U.bSum}${c}`, sum, ''] : []), `${U.bNeed}${c}`, '', '', '--', `${U.bFrom} ${fr ? '« ' + O.tool + ' »' : '“' + O.tool + '”'}, ${S('nomSite')}`].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+CY.proUpMail = upMail;
+CY.proOffer = kind => {
+  const U = tx('up'), O = U[kind]; if (!O) return '';
+  const m = email(), id = 'up-' + kind;
+  return `<section class="po-up" id="${id}" data-kind="${kind}" aria-labelledby="${id}-h">
+   <div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
+   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${m
+     ? `<a class="btn ${k ? 'alt' : 'glow'} po-up-go" href="#contact" data-k="${k}" aria-describedby="${id}-priv">${U.btn} <span class="arrow" aria-hidden="true">→</span></a>`
+     : `<a class="btn ${k ? 'alt' : 'glow'}" href="#contact" data-need="${O.need}">${U.contact} <span class="arrow" aria-hidden="true">→</span></a>`}</li>`).join('')}</ul>
+   ${m ? `<label class="po-up-inc"><input type="checkbox" id="${id}-inc" disabled aria-describedby="${id}-nores"><span>${O.inc}</span></label><p class="note po-up-nores" id="${id}-nores">${U.noRes}</p>` : ''}
+   <p class="note po-up-priv" id="${id}-priv">${svgi('confidentialite')}<span>${U.priv}</span></p>
+   <p class="po-up-svc"><a href="#services" data-need="${O.need}">${U.svc} <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>`;
+};
+/* get() renvoie le résumé du résultat (texte court) ou '' tant qu’il n’y en a pas */
+CY.proOfferBind = (root, get) => {
+  const box = root && root.querySelector('.po-up'); if (!box) return;
+  const kind = box.dataset.kind, inc = box.querySelector('input[type=checkbox]'), nores = box.querySelector('.po-up-nores');
+  const sync = () => { if (!inc) return; const has = !!get(); inc.disabled = !has; if (!has) inc.checked = false; if (nores) nores.hidden = has; };
+  box._sync = sync; sync();
+  box.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { pendingNeed = a.dataset.need; }));
+  box.querySelectorAll('.po-up-go').forEach(a => a.addEventListener('click', ev => {
+    const to = email(); if (!to) return;
+    ev.preventDefault();
+    location.href = upMail(to, kind, +a.dataset.k, inc && inc.checked ? String(get() || '').slice(0, 600) : '');
+  }));
+};
+CY.proOfferSync = root => { const box = (root || document).querySelector('.po-up'); if (box && box._sync) box._sync(); };
 
 /* ---------- accueil : bandeau compact (appelé par home() dans app.js) ---------- */
 CY.proBand = () => `<section class="band pro-band-s" aria-labelledby="pro-band-h"><div class="wrap"><div class="pro-band rv">
