@@ -32,12 +32,12 @@ const T = {
   fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Menu principal', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', services: 'Services', about: 'À propos', contact: 'Contact',
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif : il se joue dans votre navigateur.',
-        read: 'Lire →', open: 'Ouvrir →', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
+        read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
         note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', svcLead: 'Services pour les professionnels' },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
-        read: 'Read →', open: 'Open →', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
+        read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
         note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', svcLead: 'Services for professionals' }
 };
 
@@ -49,7 +49,21 @@ async function boot(lang) {
   const w = dom.window;
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {} });
   for (const k of ['IntersectionObserver', 'ResizeObserver']) w[k] = class { observe() {} unobserve() {} disconnect() {} };
-  w.HTMLCanvasElement.prototype.getContext = () => null; w.fetch = () => Promise.reject(new Error('offline'));
+  /* Faux contexte 2D : les jeux sur canvas s'affichent sans rien dessiner. */
+  const fakeCtx = canvas => new Proxy({ canvas }, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (typeof k === 'symbol' || k === 'then') return undefined;
+      if (k === 'measureText') return s => ({ width: String(s).length * 7 });
+      if (k === 'getImageData' || k === 'createImageData') return (x, y, a = 1, b = 1) => ({ width: a, height: b, data: new Uint8ClampedArray(Math.max(4, a * b * 4)) });
+      if (/^create(Linear|Radial|Conic)Gradient$|^createPattern$/.test(k)) return () => ({ addColorStop() {} });
+      if (k === 'getLineDash') return () => [];
+      return () => {};
+    },
+    set(t, k, v) { t[k] = v; return true; }
+  });
+  w.HTMLCanvasElement.prototype.getContext = function (type) { return /^2d$/i.test(type) ? (this.__ctx ||= fakeCtx(this)) : null; };
+  w.fetch = () => Promise.reject(new Error('offline'));
   w.scrollTo = () => {}; w.Worker = class { postMessage() {} terminate() {} }; w.Element.prototype.scrollIntoView = function () {};
   w.localStorage.setItem('cyber-lang', JSON.stringify(lang));
   for (const m of html.matchAll(/<script src="([^"?]+)/g)) {
@@ -143,7 +157,7 @@ ${body}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>${t.site}</strong><p>${t.note}</p></div>
-    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : ''}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('services')}">${t.services}</a><a href="${spa('contact')}">${t.contact}</a></nav>
+    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('services')}">${t.services}</a><a href="${spa('contact')}">${t.contact}</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">${t.base}</span><nav class="foot-legal mono" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
@@ -174,6 +188,7 @@ for (const lang of LANGS) {
   for (const id of ids) {
     await go(id);
     const doc = w.document, main = doc.querySelector('#main');
+    if (main.querySelector('.oops')) { allErrors.push(`${lang}/${id}: page d'erreur au rendu`); continue; }
     const title = doc.title;
     const h1 = (main.querySelector('h1') || {}).textContent || title;
     const descEl = main.querySelector('.chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead');
@@ -214,7 +229,7 @@ for (const lang of LANGS) {
 /* sommaire par langue */
 for (const lang of LANGS) {
   const t = T[lang];
-  const card = (id, lbl, go) => { const p = pages.get(id)[lang]; return `<a class="card rel-card" href="${id}/"><span class="rel-t">${lbl}${pub[id] ? ' · <time datetime="' + pub[id] + '">' + pub[id] + '</time>' : ''}</span><h3>${esc(p.h1)}</h3><p>${esc(clip(p.desc, 180))}</p><span class="go">${go}</span></a>`; };
+  const card = (id, lbl, go) => { const p = pages.get(id)[lang]; return `<a class="card rel-card" href="${id}/"><span class="rel-t">${lbl}${pub[id] ? ' · <time datetime="' + pub[id] + '">' + new Date(pub[id] + 'T12:00:00Z').toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + '</time>' : ''}</span><h3>${esc(p.h1)}</h3><p>${esc(clip(p.desc, 180))}</p><span class="go">${go}</span></a>`; };
   const group = (key, k, lbl, go) => {
     const list = ids.filter(i => kind(i) === k).sort((a, b) => (pub[b] || '').localeCompare(pub[a] || ''));
     return `<section class="wrap st-group" aria-labelledby="g-${key}"><h2 id="g-${key}">${t[key]}</h2><div class="cards">${list.map(i => card(i, lbl, go)).join('')}</div></section>`;
