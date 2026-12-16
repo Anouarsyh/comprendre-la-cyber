@@ -16,3 +16,9 @@
   .st-cta-in .btn{width:100%}
 }
 @media print{.static .top,.static .foot,.st-cta{display:none}}
+.static .mainnav > a.st-pro{color:var(--ink);border-radius:var(--r-pill);box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 55%,transparent) inset}
+.st-svc{display:none;flex:none;align-items:center;min-height:44px;padding:4px 16px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--a2) 55%,var(--line));background:var(--card);color:var(--ink);font-weight:550;font-size:14px;text-decoration:none}
+@media(max-width:960px){
+  .st-svc{display:inline-flex;margin-left:auto}
+  .static .st-svc + .st-lang{margin-left:8px}
+}

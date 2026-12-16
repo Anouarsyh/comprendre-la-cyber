@@ -47,10 +47,61 @@ const TX = {
  fr: {
   K: 'Services pour les professionnels', crumb: 'Services',
   T: 'La sécurité, sans la complexité',
-  lead: 'Une offre indépendante et concrète pour les TPE, PME, ETI, associations et équipes informatiques, en France comme à l’international : faire le point, prioriser, formaliser ses risques, former son équipe. Une seule personne s’occupe de votre demande, du premier échange à la restitution.',
+  lead: 'Une offre indépendante et concrète pour les TPE, PME, ETI, associations, équipes informatiques et toutes les personnes qui veulent apprendre la cyber, en France comme à l’international : vous former, vous faire aider sur un sujet précis, ou aller plus loin après un outil gratuit. Une seule personne s’occupe de votre demande, du premier échange à la restitution.',
   by: 'Par',
   chips: ['Aucun produit à vendre', 'Pratique avant tout', 'Vos données au strict minimum', 'En langage clair'],
   chipsLbl: 'Principes',
+  fam: {K: 'Trois façons de travailler ensemble', T: 'Choisissez ce qui vous <em>convient</em>',
+   L: 'Apprendre le domaine, vous faire aider sur une question précise, ou aller plus loin après un outil gratuit. Chaque demande commence par un email court, et le devis vient avant tout travail.',
+   items: [
+    {id: 'learn', ic: 'fam-edu', t: 'Formation et sessions', d: 'Apprendre la cyber à votre niveau : initiation, montée en compétence, préparation d’un poste ou d’un examen, atelier d’équipe.', s: 'Initiation, montée en compétence, équipes', go: 'Voir les formats'},
+    {id: 'help', ic: 'conseils', t: 'Accompagnement sur un sujet précis', d: 'Une question, un blocage, une décision à prendre : un regard extérieur et une réponse claire, sur votre cas.', s: 'Un regard extérieur sur votre cas', go: 'Voir les sujets'},
+    {id: 'offers', ic: 'services', t: 'Outils gratuits et services sur devis', d: 'Essayez d’abord un outil gratuit du site, puis faites-vous accompagner pour aller jusqu’au bout.', s: 'Sept offres à partir des outils gratuits', go: 'Voir les sept offres'}
+   ]},
+  learn: {K: 'Formation et sessions', T: 'Apprendre la cyber, <em>à votre niveau</em>',
+   L: 'Des sessions en visio pour comprendre le domaine, progresser ou préparer une étape, avec vos questions et vos exemples. Les articles, outils et jeux du site servent de support.',
+   whoT: 'Pour qui',
+   who: [
+    ['decouvrir', 'Débuter', 'Curieux, étudiant ou en reconversion : les notions de base, le vocabulaire et une carte des métiers, pour savoir par où commencer.'],
+    ['outil-labo', 'Monter en compétence', 'Vous travaillez déjà dans l’informatique (développement, systèmes, support) et voulez intégrer la sécurité à votre quotidien.'],
+    ['outil-diagnostic', 'Préparer une étape', 'Un entretien, une prise de poste ou un examen : revoir les notions clés, vous entraîner sur des cas concrets et combler les manques.'],
+    ['entreprise', 'Former une équipe', 'Une initiation ou une sensibilisation pour vos collègues, construite à partir de vos outils et de vos usages.']
+   ],
+   fmtT: 'Trois formats',
+   fmts: [
+    ['1 h', 'Session individuelle', 'Une heure en visio sur le sujet de votre choix, pour débloquer une question ou faire le point.'],
+    ['Sur mesure', 'Parcours sur plusieurs séances', 'Un programme construit avec vous selon votre objectif, avec des exercices entre les séances et un point d’étape à chaque fois.'],
+    ['Groupe', 'Petit groupe ou équipe', 'Une séance pour plusieurs personnes : initiation, sensibilisation ou approfondissement d’un thème.']
+   ],
+   getT: 'Ce que vous obtenez',
+   get: ['Des explications claires, à votre rythme, avec vos exemples.', 'De la pratique avec les outils et les jeux du site.', 'Un mémo récapitulatif après chaque séance.', 'Des pistes pour continuer seul : ressources et prochaines étapes.'],
+   note: 'Ces sessions sont indépendantes : elles ne délivrent aucune certification et ne sont liées à aucun organisme de certification. Le format et le tarif sont convenus par email avant la première séance.',
+   btn: 'Demander une session'},
+  help: {K: 'Accompagnement', T: 'Un regard extérieur sur <em>votre sujet</em>',
+   L: 'Vous avez une question précise et pas le temps de devenir spécialiste : on la traite ensemble, sur votre cas, et vous repartez avec une réponse écrite.',
+   exT: 'Exemples de sujets',
+   ex: [
+    ['outil-diagnostic', 'Répondre au questionnaire de sécurité d’un client ou d’un assureur'],
+    ['outil-mdp', 'Choisir un gestionnaire de mots de passe, une sauvegarde ou une double authentification'],
+    ['jeu-config', 'Relire une configuration, une politique ou une procédure avant de la diffuser'],
+    ['outil-vulns', 'Comprendre une alerte, un rapport de scan ou un email suspect'],
+    ['jeu-ia', 'Encadrer l’usage des assistants IA dans votre équipe'],
+    ['outil-risques', 'Préparer un audit, une démarche ISO 27001 ou un rendez-vous avec un prestataire']
+   ],
+   howT: 'Comment ça marche',
+   how: [['Vous décrivez le sujet', 'Quelques lignes par email suffisent, sans donnée sensible.'], ['Une session de travail', 'En visio, sur votre cas, avec vos documents si besoin.'], ['Une réponse écrite', 'Une synthèse courte : ce qu’il faut faire, dans quel ordre, et pourquoi.']],
+   btn: 'Décrire mon sujet'},
+  needs: [['formation', 'Formation et sessions'], ['accomp', 'Accompagnement sur un sujet précis']],
+  go: {K: 'Formation et accompagnement', svc: 'Voir les services',
+   priv: 'Le bouton ouvre votre messagerie avec un email prérempli. Le site n’envoie et n’enregistre rien.',
+   art: ['Vous voulez maîtriser ce sujet ?', 'Une session d’une heure en visio pour reprendre ce sujet à votre niveau, avec vos questions. Ou un accompagnement sur votre propre cas, sur devis.', 'Demander une session'],
+   tool: ['Besoin d’aide pour l’appliquer chez vous ?', 'L’outil reste gratuit. Pour aller plus loin, je peux vous accompagner sur votre cas ou vous expliquer la démarche en session, sur devis.', 'Parler de mon cas'],
+   game: ['Envie de comprendre ce qu’il y a derrière ?', 'Une session d’une heure en visio pour approfondir les notions du jeu, seul ou en équipe, à votre niveau. Sur devis.', 'Demander une session'],
+   fun: ['Envie d’apprendre la cyber ?', 'Des sessions en visio pour débuter ou progresser, à votre niveau, seul ou en équipe. Sur devis.', 'Demander une session'],
+   subjS: 'Demande de session', subjA: 'Demande d’accompagnement', bTopic: 'Sujet',
+   bLevel: 'Mon niveau (débutant, étudiant, en reconversion, déjà dans l’informatique…)', bWant: 'Ce que je veux comprendre ou savoir faire',
+   bFmt: 'Format souhaité (session individuelle, plusieurs séances, groupe ou équipe)', bCase: 'Mon contexte (sans donnée sensible)', bFrom: 'Envoyé depuis la page'},
+  nav: {lead: 'Apprendre la cyber, vous faire aider ou aller plus loin après un outil gratuit. Devis par email, rien n’est stocké.', quote: 'Demander un devis'},
   up: {
    k: 'Aller plus loin', lead: 'L’outil reste gratuit et complet. Si vous préférez être accompagné, deux services sont proposés sur devis, selon votre contexte.',
    btn: 'Demander un devis', svc: 'Voir le détail sur la page Services', contact: 'Prendre contact',
@@ -66,7 +117,7 @@ const TX = {
     s: [['Je l’adapte et le relis avec vous', 'Votre plan relu avec vous et adapté à vos outils, à vos contrats et à vos prestataires, avec un annuaire de crise complet.'],
         ['Rapport détaillé et plan d’action personnalisé', 'Vos points faibles analysés, les mesures à prendre en premier (sauvegardes, double authentification, contrats) et un exercice sur table pour tester le plan.']]}
   },
-  offersK: 'Les offres', offersT: 'Des offres simples, pour <em>avancer</em>',
+  offersK: 'Outils gratuits et services sur devis', offersT: 'Des offres simples, pour <em>avancer</em>',
   offersL: 'Chaque offre s’appuie sur un outil gratuit du site : essayez-le d’abord en autonomie, puis faites-vous accompagner si vous voulez aller plus loin.',
   pb: 'Le problème', who: 'Pour qui', get: 'Ce que vous obtenez', res: 'Le résultat', fmt: 'Format type', tryTool: 'Essayer gratuitement :', talk: 'Parler de ce besoin', talkFree: 'Commencer par l’outil gratuit', eduGames: 'les jeux pédagogiques',
   offers: [
@@ -137,7 +188,9 @@ const TX = {
   ],
   faqK: 'Questions fréquentes', faqT: 'Avant de <em>se lancer</em>',
   faq: [
-   ['À qui s’adressent ces services ?', 'Aux TPE, PME, ETI, associations, indépendants et équipes informatiques qui n’ont pas de spécialiste de la sécurité à temps plein, ou qui veulent un regard extérieur sur un point précis.'],
+   ['À qui s’adressent ces services ?', 'Aux TPE, PME, ETI, associations, indépendants et équipes informatiques qui n’ont pas de spécialiste de la sécurité à temps plein, ou qui veulent un regard extérieur sur un point précis. Et, pour la formation, à toute personne qui veut apprendre la cyber : étudiants, personnes en reconversion, professionnels de l’informatique.'],
+   ['Faut-il un niveau minimum pour une session ?', 'Non. La première séance part de ce que vous savez déjà et de ce que vous voulez atteindre. Débutant complet ou professionnel de l’informatique, le contenu s’adapte.'],
+   ['Les sessions préparent-elles à une certification ?', 'Elles aident à réviser les notions et à vous entraîner, mais ne délivrent aucune certification et ne sont liées à aucun organisme. L’examen se passe auprès de l’organisme concerné.'],
    ['Faut-il des connaissances techniques ?', 'Non. Les échanges et les livrables sont pensés pour être compris par une personne non spécialiste. Quand un terme technique est utile, il est expliqué.'],
    ['Quelles informations faut-il me transmettre ?', 'Le strict nécessaire, défini ensemble pendant le cadrage. Je ne demande jamais de mot de passe ni d’accès administrateur. Les exports peuvent être anonymisés avant l’envoi.'],
    ['Est-ce un audit ou une certification ?', 'Non. Ces services vous aident à faire le point et à décider quoi faire ; ils ne délivrent pas de certification. Ils peuvent en revanche vous aider à préparer un audit ou une démarche ISO 27001.'],
@@ -160,8 +213,8 @@ const TX = {
   mailHint: 'L’adresse s’affiche au clic, pour limiter sa collecte automatique par des robots.',
   liOpen: 'Voir le profil LinkedIn', ghOpen: 'Voir le profil GitHub',
   // accueil
-  bandK: 'Pour les professionnels', bandT: 'Des services clairs pour sécuriser votre activité',
-  bandP: 'Diagnostic NIST CSF 2.0, priorisation des vulnérabilités, analyse de risques, sensibilisation : des offres concrètes, indépendantes et respectueuses de vos données.',
+  bandK: 'Services', bandT: 'Apprendre, vous faire aider, sécuriser votre activité',
+  bandP: 'Des sessions pour apprendre la cyber à votre niveau, un accompagnement sur vos questions précises, et des services sur devis à partir des outils gratuits du site.',
   bandBtn: 'Découvrir les services',
   // demande de devis
   qT: 'Demande de devis',
@@ -235,10 +288,61 @@ const TX = {
  en: {
   K: 'Services for professionals', crumb: 'Services',
   T: 'Security, without the complexity',
-  lead: 'An independent, practical offer for small and mid-size businesses, non-profits and IT teams, in France and abroad: take stock, prioritise, put your risks on paper, train your team. One person handles your request, from the first conversation to the final debrief.',
+  lead: 'An independent, practical offer for small and mid-size businesses, non-profits, IT teams and anyone who wants to learn cybersecurity, in France and abroad: get trained, get help on a specific question, or go further after a free tool. One person handles your request, from the first conversation to the final debrief.',
   by: 'By',
   chips: ['No product to sell', 'Practical first', 'Your data kept to a minimum', 'In plain language'],
   chipsLbl: 'Principles',
+  fam: {K: 'Three ways to work together', T: 'Pick what <em>suits you</em>',
+   L: 'Learn the field, get help on a specific question, or go further after one of the free tools. Every request starts with a short email, and the quote comes before any work.',
+   items: [
+    {id: 'learn', ic: 'fam-edu', t: 'Training and sessions', d: 'Learn cybersecurity at your level: the basics, upskilling, preparing for a role or an exam, team workshops.', s: 'Basics, upskilling, teams', go: 'See the formats'},
+    {id: 'help', ic: 'conseils', t: 'Help on a specific topic', d: 'A question, a blocker, a decision to make: an outside view and a clear answer, on your own case.', s: 'An outside view on your case', go: 'See the topics'},
+    {id: 'offers', ic: 'services', t: 'Free tools and services on quote', d: 'Try one of the site’s free tools first, then get support to see it through.', s: 'Seven offers built on the free tools', go: 'See the seven offers'}
+   ]},
+  learn: {K: 'Training and sessions', T: 'Learn cybersecurity, <em>at your level</em>',
+   L: 'Video sessions to understand the field, improve, or prepare for a next step, with your questions and your examples. The site’s articles, tools and games serve as material.',
+   whoT: 'Who it is for',
+   who: [
+    ['decouvrir', 'Getting started', 'Curious, a student or changing careers: the basics, the vocabulary and a map of the jobs, so you know where to start.'],
+    ['outil-labo', 'Upskilling', 'You already work in IT (development, systems, support) and want to build security into your daily work.'],
+    ['outil-diagnostic', 'Preparing a next step', 'An interview, a new role or an exam: review the key ideas, practise on real cases and fill the gaps.'],
+    ['entreprise', 'Training a team', 'An introduction or an awareness session for your colleagues, built around your tools and habits.']
+   ],
+   fmtT: 'Three formats',
+   fmts: [
+    ['1 h', 'One-to-one session', 'One hour by video on the topic of your choice, to unblock a question or take stock.'],
+    ['Tailored', 'Multi-session programme', 'A programme built with you around your goal, with exercises between sessions and a review each time.'],
+    ['Group', 'Small group or team', 'One session for several people: an introduction, awareness, or a deeper look at one theme.']
+   ],
+   getT: 'What you get',
+   get: ['Clear explanations, at your pace, with your examples.', 'Hands-on practice with the site’s tools and games.', 'A one-page recap after each session.', 'Ways to keep going on your own: resources and next steps.'],
+   note: 'These sessions are independent: they award no certification and are not affiliated with any certification body. The format and the fee are agreed by email before the first session.',
+   btn: 'Request a session'},
+  help: {K: 'Support', T: 'An outside view on <em>your topic</em>',
+   L: 'You have a specific question and no time to become a specialist: we work through it together, on your case, and you leave with a written answer.',
+   exT: 'Typical topics',
+   ex: [
+    ['outil-diagnostic', 'Answering a security questionnaire from a client or an insurer'],
+    ['outil-mdp', 'Choosing a password manager, a backup or a two-factor solution'],
+    ['jeu-config', 'Reviewing a configuration, a policy or a procedure before rolling it out'],
+    ['outil-vulns', 'Understanding an alert, a scan report or a suspicious email'],
+    ['jeu-ia', 'Setting rules for AI assistants in your team'],
+    ['outil-risques', 'Preparing for an audit, an ISO 27001 project or a meeting with a provider']
+   ],
+   howT: 'How it works',
+   how: [['You describe the topic', 'A few lines by email are enough, with no sensitive data.'], ['A working session', 'By video, on your case, with your documents if needed.'], ['A written answer', 'A short summary: what to do, in what order, and why.']],
+   btn: 'Describe my topic'},
+  needs: [['formation', 'Training and sessions'], ['accomp', 'Help on a specific topic']],
+  go: {K: 'Training and support', svc: 'See the services',
+   priv: 'The button opens your email app with a pre-filled message. The site sends and stores nothing.',
+   art: ['Want to master this topic?', 'A one-hour video session to go over this topic at your level, with your questions. Or support on your own case, on quote.', 'Request a session'],
+   tool: ['Need help applying this to your case?', 'The tool stays free. To go further, I can help you on your own case or walk you through the approach in a session, on quote.', 'Discuss my case'],
+   game: ['Want to understand what is behind it?', 'A one-hour video session to dig into the ideas behind the game, alone or with your team, at your level. On quote.', 'Request a session'],
+   fun: ['Want to learn cybersecurity?', 'Video sessions to get started or improve, at your level, alone or with your team. On quote.', 'Request a session'],
+   subjS: 'Session request', subjA: 'Support request', bTopic: 'Topic',
+   bLevel: 'My level (beginner, student, changing careers, already in IT…)', bWant: 'What I want to understand or be able to do',
+   bFmt: 'Preferred format (one-to-one session, several sessions, group or team)', bCase: 'My context (no sensitive data)', bFrom: 'Sent from the page'},
+  nav: {lead: 'Learn cybersecurity, get help, or go further after a free tool. Quotes by email, nothing is stored.', quote: 'Request a quote'},
   up: {
    k: 'Go further', lead: 'The tool stays free and complete. If you would rather have support, two services are available on quote, depending on your context.',
    btn: 'Request a quote', svc: 'See the details on the Services page', contact: 'Get in touch',
@@ -254,7 +358,7 @@ const TX = {
     s: [['I tailor and review it with you', 'Your plan reviewed with you and fitted to your tools, contracts and providers, with a complete crisis contact list.'],
         ['Detailed report and tailored action plan', 'Your weak points analysed, the first measures to take (backups, two-factor authentication, contracts) and a tabletop exercise to test the plan.']]}
   },
-  offersK: 'Offers', offersT: 'Simple offers to help you <em>move forward</em>',
+  offersK: 'Free tools and services on quote', offersT: 'Simple offers to help you <em>move forward</em>',
   offersL: 'Each offer builds on a free tool on this site: try it on your own first, then get support if you want to go further.',
   pb: 'The problem', who: 'Who it’s for', get: 'What you get', res: 'The outcome', fmt: 'Typical format', tryTool: 'Try it free:', talk: 'Talk about this need', talkFree: 'Start with the free tool', eduGames: 'the educational games',
   offers: [
@@ -325,7 +429,9 @@ const TX = {
   ],
   faqK: 'FAQ', faqT: 'Before you <em>get started</em>',
   faq: [
-   ['Who are these services for?', 'Small and medium-sized businesses, mid-size companies, non-profits, freelancers and IT teams without a full-time security specialist, or who want an outside view on a specific issue.'],
+   ['Who are these services for?', 'Small and medium-sized businesses, mid-size companies, non-profits, freelancers and IT teams without a full-time security specialist, or who want an outside view on a specific issue. And, for training, anyone who wants to learn cybersecurity: students, people changing careers, IT professionals.'],
+   ['Do I need a minimum level for a session?', 'No. The first session starts from what you already know and what you want to reach. Complete beginner or IT professional, the content adapts.'],
+   ['Do the sessions prepare for a certification?', 'They help you review the ideas and practise, but they award no certification and are not affiliated with any certification body. The exam is taken with the body concerned.'],
    ['Do I need technical knowledge?', 'No. Conversations and deliverables are designed to be understood by non-specialists. When a technical term is useful, it is explained.'],
    ['What information will you need?', 'The strict minimum, agreed together during scoping. I never ask for passwords or admin access. Exports can be anonymised before you send them.'],
    ['Is this an audit or a certification?', 'No. These services help you take stock and decide what to do; they do not issue any certification. They can, however, help you prepare for an audit or an ISO 27001 project.'],
@@ -346,8 +452,8 @@ const TX = {
   mailCopyFail: 'Automatic copying did not work: select the address and copy it with Ctrl+C (or Cmd+C).',
   mailHint: 'The address appears when you click, to make automated harvesting by bots harder.',
   liOpen: 'View LinkedIn profile', ghOpen: 'View GitHub profile',
-  bandK: 'For professionals', bandT: 'Clear services to secure your business',
-  bandP: 'NIST CSF 2.0 assessment, vulnerability prioritisation, risk analysis, awareness: practical, independent offers that respect your data.',
+  bandK: 'Services', bandT: 'Learn, get help, secure your organisation',
+  bandP: 'Sessions to learn cybersecurity at your level, support on your specific questions, and services on quote built on the site’s free tools.',
   bandBtn: 'Explore the services',
   qT: 'Request a quote',
   qL: 'Prepare your request here: your email app opens with a pre-filled email that you review and send yourself.',
@@ -430,7 +536,33 @@ const crumbFix = (html, name) => html.replace(/(<span aria-current="page">)[^<]*
 const tarif = () => S('tarif');
 
 /* ---------- #services ---------- */
-let pendingNeed = '';
+let pendingNeed = '', pendingSec = '';
+const SEC = {learn: 'sv-learn', help: 'sv-help', offers: 'sv-offers'};
+const needBtn = (need, label, cls) => email()
+  ? `<a class="btn ${cls}" href="#contact" data-need="${need}">${label} <span class="arrow" aria-hidden="true">→</span></a>`
+  : `<a class="btn ${cls}" href="#contact">${label} <span class="arrow" aria-hidden="true">→</span></a>`;
+function famNav(){
+  const F = tx('fam');
+  return `<section class="pro-sec pro-fam-s" aria-labelledby="pro-fm">${secH(F.K, F.T, F.L, 'pro-fm')}
+   <ul class="pro-fam">${F.items.map((f, k) => `<li><a class="pf-card" href="#services" data-to="${SEC[f.id]}">${icon(f.ic)}<span class="pf-n" aria-hidden="true">${String.fromCharCode(65 + k)}</span><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><span class="pf-go">${esc(f.go)} <span class="arrow" aria-hidden="true">↓</span></span></a></li>`).join('')}</ul></section>`;
+}
+function learnSec(){
+  const X = tx('learn');
+  return `<section class="pro-sec pro-learn" id="${SEC.learn}" aria-labelledby="pro-lr" tabindex="-1">${secH(X.K, X.T, X.L, 'pro-lr')}
+   <h3 class="pl-sub">${X.whoT}</h3>
+   <ul class="pl-who">${X.who.map(([ic, h, d]) => `<li>${icon(ic)}<h4>${esc(h)}</h4><p>${esc(d)}</p></li>`).join('')}</ul>
+   <h3 class="pl-sub">${X.fmtT}</h3>
+   <ol class="pl-fmt">${X.fmts.map(([tag, h, d]) => `<li><span class="pl-tag mono">${esc(tag)}</span><h4>${esc(h)}</h4><p>${esc(d)}</p></li>`).join('')}</ol>
+   <div class="pl-foot"><div><h3 class="pl-sub">${X.getT}</h3><ul class="po-get">${X.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></div>
+   <div class="pl-act">${needBtn('formation', X.btn, 'glow')}<p class="note">${svgi('mentions-legales')}<span>${esc(X.note)}</span></p></div></div></section>`;
+}
+function helpSec(){
+  const X = tx('help');
+  return `<section class="pro-sec pro-help" id="${SEC.help}" aria-labelledby="pro-hp" tabindex="-1">${secH(X.K, X.T, X.L, 'pro-hp')}
+   <div class="ph-g"><div><h3 class="pl-sub">${X.exT}</h3><ul class="ph-ex">${X.ex.map(([ic, d]) => `<li>${svgi(ic)}<span>${esc(d)}</span></li>`).join('')}</ul></div>
+   <div><h3 class="pl-sub">${X.howT}</h3><ol class="ph-how">${X.how.map(([h, d], k) => `<li><span class="ps-dot" aria-hidden="true">${k + 1}</span><div><h4>${esc(h)}</h4><p>${esc(d)}</p></div></li>`).join('')}</ol>
+   <div class="btns">${needBtn('accomp', X.btn, 'glow')}</div></div></div></section>`;
+}
 function services(){
   const nom = SITE_().nom, price = tarif(), mail = email(), reach = hasContact(), aboutOk = !!(nom || S('bio'));
   const top = crumbFix(head(tx('K'), tx('T'), tx('lead') + (nom ? ` <span class="pro-by">${tx('by')} ${esc(nom)}.</span>` : ''), 'services'), tx('crumb'));
@@ -447,7 +579,8 @@ function services(){
   </article>`).join('');
   return top + `<div class="wrap pro">
   <ul class="pro-chips fade-up d3" aria-label="${tx('chipsLbl')}">${tx('chips').map((c, k) => `<li>${svgi(['pro-neutral', 'pro-local', 'confidentialite', 'pro-plain'][k])}${c}</li>`).join('')}</ul>
-  <section class="pro-sec" aria-labelledby="pro-of">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div></section>
+  ${famNav()}${learnSec()}${helpSec()}
+  <section class="pro-sec" id="${SEC.offers}" aria-labelledby="pro-of" tabindex="-1">${secH(tx('offersK'), tx('offersT'), tx('offersL'), 'pro-of')}<div class="pro-offers">${offers}</div></section>
   <section class="pro-sec" aria-labelledby="pro-st">${secH(tx('stepsK'), tx('stepsT'), tx('stepsL'), 'pro-st')}
    <ol class="pro-steps rv">${tx('steps').map(([h, p], k) => `<li style="--i:${k}"><span class="ps-dot" aria-hidden="true">${k + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
   <section class="pro-sec" aria-labelledby="pro-en">${secH(tx('engK'), tx('engT'), '', 'pro-en')}
@@ -459,13 +592,24 @@ function services(){
     : `<a class="btn glow" href="#outil-diagnostic">${tx('ctaFree')} <span class="arrow">→</span></a>`}${aboutOk ? `<a class="btn alt" href="#a-propos">${tx('ctaAbout')}</a>` : ''}</div></div>
   </div>`;
 }
+const goSec = (id, smooth) => {
+  const el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto', block: 'start'});
+  el.focus({preventScroll: true});
+};
 function initServices(){
   const m = $('#main');
   m.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { pendingNeed = a.dataset.need; }));
+  /* les ancres # sont réservées au routeur : on fait défiler jusqu’à la famille sans changer l’adresse */
+  m.querySelectorAll('.pro-fam [data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goSec(a.dataset.to, true); }));
+  if (pendingSec){ const id = SEC[pendingSec]; pendingSec = ''; if (id) setTimeout(() => goSec(id, false), 0); }
   m.querySelectorAll('.pro-cta .btn.glow').forEach(a => a.addEventListener('click', () => { pendingNeed = ''; }));
 }
 /* présélection du besoin depuis une autre page (ex. : résultats de l’auto-diagnostic → Contact) */
-CY.proNeed = id => { pendingNeed = tx('offers').some(o => o.id === id) ? id : ''; };
+const NEEDS = () => [...tx('needs').map(([id, t]) => ({id, t})), ...tx('offers')];
+CY.proNeed = id => { pendingNeed = NEEDS().some(o => o.id === id) ? id : ''; };
+/* lien vers une famille de la page Services (menu, accueil, encadrés) : data-svc="learn|help|offers" */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-svc]'); if (a && SEC[a.dataset.svc]){ pendingSec = a.dataset.svc; if (location.hash === '#services'){ e.preventDefault(); const id = SEC[pendingSec]; pendingSec = ''; goSec(id, true); } } });
 
 /* ---------- encadré « services sur devis » sous un outil gratuit (vérificateur email, plan d’incident)
    L’outil reste complet. Le bouton prépare un email (mailto:) ; le résumé du résultat n’y est ajouté
@@ -508,7 +652,7 @@ CY.proOfferSync = root => { const box = (root || document).querySelector('.po-up
 /* ---------- accueil : bandeau compact (appelé par home() dans app.js) ---------- */
 CY.proBand = () => `<section class="band pro-band-s" aria-labelledby="pro-band-h"><div class="wrap"><div class="pro-band rv">
   ${icon('services')}<div class="pb-t"><span class="kicker">${tx('bandK')}</span><h2 id="pro-band-h">${tx('bandT')}</h2><p>${tx('bandP')}</p>
-  <ul class="pb-list">${tx('offers').map(o => `<li>${svgi(o.ic)}${esc(o.t)}</li>`).join('')}</ul></div>
+  <ul class="pb-list pb-fam">${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div>
   <a class="btn glow pb-go" href="#services">${tx('bandBtn')} <span class="arrow">→</span></a></div></div></section>`;
 
 /* ---------- email affiché au clic ----------
@@ -566,7 +710,7 @@ function contactView(){
 }
 function quoteForm(){
   const m = email(); if (!m) return '';
-  const opts = tx('offers').map(o => `<option value="${o.id}">${esc(o.t)}</option>`).join('') + `<option value="autre">${tx('qOther')}</option>`;
+  const opts = NEEDS().map(o => `<option value="${o.id}">${esc(o.t)}</option>`).join('') + `<option value="autre">${tx('qOther')}</option>`;
   return `<section class="wrap pro-quote-w" aria-labelledby="q-h"><form class="pro-quote" id="q-form" novalidate>
    <div class="pq-head">${icon('email')}<div><h2 id="q-h">${tx('qT')}</h2><p class="muted">${tx('qL')}</p></div></div>
    <div class="form">
@@ -610,7 +754,7 @@ function initQuote(){
     ev.preventDefault();
     if (!check(true)){ ok.hidden = true; return; }
     const to = email(); if (!to) return;
-    const o = tx('offers').find(x => x.id === need.value), nd = o ? o.t : tx('qOther');
+    const o = NEEDS().find(x => x.id === need.value), nd = o ? o.t : tx('qOther');
     const url = mailto(to, nd, tx('qSizes')[+size.value] || tx('qSizes')[0], msg.value.trim().slice(0, MSG_MAX));
     ok.innerHTML = `<p>${tx('qOk')} <a href="mailto:${esc(to)}">${esc(to)}</a>.</p><a class="btn alt" id="q-link" href="${esc(url)}">${svgi('email')} ${tx('qOpen')}</a>`;
     ok.hidden = false;
@@ -682,11 +826,49 @@ CY.route('services', services, initServices);
 CY.route('mentions-legales', () => legalPage('mentions'), initLegal);
 CY.route('confidentialite', () => legalPage('privacy'), initLegal);
 
+/* ---------- menu principal : « Services » avec ses trois familles (appelé par chrome() dans app.js) ---------- */
+CY.proNav = () => { const N = tx('nav');
+  return `<div class="nav-item nav-pro"><a href="#services">${CY.t('navPro')}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi('services')}${CY.t('navPro')}</span><p>${N.lead}</p><a class="link-arrow" href="#contact" tabindex="-1">${N.quote} <span class="arrow">→</span></a></div>
+   <ul>${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div></div></div>`; };
+
+/* ---------- encadré « Formation et accompagnement » sous chaque article, outil et jeu
+   Le bouton prépare un email (mailto:) au clic, avec le titre de la page ; rien n’est envoyé ni enregistré.
+   Absent sous le vérificateur email et le plan d’incident, qui ont déjà leur encadré « services sur devis ». ---------- */
+const GO_SKIP = ['outil-email', 'outil-plan'];
+const goKind = h => h.startsWith('article-') ? 'art' : h.startsWith('outil-') ? 'tool' : (CY.t('fun') || []).some(r => r[0] === h) ? 'fun' : 'game';
+CY.svcGo = h => {
+  if (!/^(article-|outil-|jeu-)/.test(h) || GO_SKIP.includes(h)) return '';
+  const G = tx('go'), k = goKind(h), [tt, p, b1] = G[k], m = email();
+  return `<section class="wrap svc-go" data-kind="${k}" aria-labelledby="sg-h"><div class="sg-in">
+   ${icon(k === 'tool' ? 'conseils' : 'fam-edu')}<div class="sg-t"><span class="kicker">${G.K}</span><h2 id="sg-h">${tt}</h2><p>${p}</p>${m ? `<p class="note sg-priv">${svgi('confidentialite')}<span>${G.priv}</span></p>` : ''}</div>
+   <div class="btns sg-b"><a class="btn glow sg-go" href="#contact" data-need="${k === 'tool' ? 'accomp' : 'formation'}">${b1} <span class="arrow" aria-hidden="true">→</span></a><a class="btn alt" href="#services" data-svc="${k === 'tool' ? 'help' : 'learn'}">${G.svc}</a></div>
+  </div></section>`;
+};
+function goMail(to, k, title){
+  const G = tx('go'), fr = L() === 'fr', c = fr ? ' : ' : ': ', tool = k === 'tool';
+  const subj = `${tool ? G.subjA : G.subjS}${c}${title}`;
+  const q = s => fr ? '« ' + s + ' »' : '“' + s + '”';
+  const body = [`${G.bTopic}${c}${title}`, '', `${tool ? G.bCase : G.bLevel}${c}`, '', '', `${G.bWant}${c}`, '', '', `${G.bFmt}${c}`, '', '', '--', `${G.bFrom} ${q(title)}, ${S('nomSite')}`].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+CY.proGoMail = goMail;
+CY.hooks.push(() => {
+  const box = document.querySelector('#main .svc-go'); if (!box) return;
+  const go = box.querySelector('.sg-go');
+  go.addEventListener('click', ev => {
+    pendingNeed = go.dataset.need;
+    const to = email(); if (!to) return;
+    ev.preventDefault();
+    const h1 = document.querySelector('#main h1'), title = (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 140);
+    location.href = goMail(to, box.dataset.kind, title);
+  });
+});
+
 /* ---------- recherche : les trois pages, avec leur texte ---------- */
 CY.PAGES = () => {
   const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
   return [
-    ['services', P.services, tx('lead'), [tx('offersL'), ...tx('offers').map(o => [o.t, o.d, o.pb, o.who, ...o.get, o.res, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
+    ['services', P.services, tx('lead'), [tx('fam').L, ...tx('fam').items.map(f => f.t + ' ' + f.d), tx('learn').L, ...tx('learn').who.map(x => x[1] + ' ' + x[2]), ...tx('learn').fmts.map(x => x[1] + ' ' + x[2]), tx('learn').note, tx('help').L, ...tx('help').ex.map(x => x[1]), tx('offersL'), ...tx('offers').map(o => [o.t, o.d, o.pb, o.who, ...o.get, o.res, o.fmt].join(' ')), ...tx('steps').flat(), ...tx('eng').map(x => x[1] + ' ' + x[2]), ...tx('faq').flat(), tx('qT'), tx('qL')].join(' ')],
     ['mentions-legales', P.mentions, tx('mL'), tx('mSec').map(([h, b]) => h + ' ' + strip(b)).join(' ')],
     ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
   ];

@@ -80,12 +80,13 @@ async function boot(lang) {
 /* ---------- nettoyage d'un fragment rendu ---------- */
 function clean(node, ctx) {
   const d = node.ownerDocument;
-  node.querySelectorAll('script, form, input, select, textarea, button, canvas, [role=status], [aria-live], .art-share, .vf, .po-up, .sh-url').forEach(e => e.remove());
+  node.querySelectorAll('script, form, input, select, textarea, button, canvas, [role=status], [aria-live], .art-share, .vf, .po-up, .sh-url, .sg-priv').forEach(e => e.remove());
   node.querySelectorAll('[class]').forEach(e => {
     e.classList.remove('fade-up', 'rv', 'in', 'd1', 'd2', 'd3', 'd4');
     if (!e.getAttribute('class')) e.removeAttribute('class');
   });
   node.querySelectorAll('[style*="--i"]').forEach(e => e.removeAttribute('style'));
+  node.querySelectorAll('a[data-to]').forEach(a => a.setAttribute('href', '#' + a.getAttribute('data-to')));
   node.querySelectorAll('a[href]').forEach(a => { a.setAttribute('href', link(a.getAttribute('href'), node, ctx)); });
   node.querySelectorAll('img[src], source[src]').forEach(e => e.setAttribute('src', rel(e.getAttribute('src'), ctx.depth)));
   node.querySelectorAll('[aria-controls], [aria-expanded], [aria-current]').forEach(e => { e.removeAttribute('aria-controls'); e.removeAttribute('aria-expanded'); });
@@ -146,8 +147,9 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
   <div class="wrap top-in">
     <a class="logo" href="${spa('accueil')}">${MARK}<span>${t.site}</span></a>
     <nav class="mainnav st-nav" aria-label="${t.nav}">
-      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('services')}">${t.services}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
+      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a class="st-pro" href="${depth === 2 ? '../' : ''}services/">${t.services}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
     </nav>
+    <a class="st-svc" href="${depth === 2 ? '../' : ''}services/">${t.services}</a>
     <a class="st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a>
   </div>
 </header>
@@ -157,7 +159,7 @@ ${body}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>${t.site}</strong><p>${t.note}</p></div>
-    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('services')}">${t.services}</a><a href="${spa('contact')}">${t.contact}</a></nav>
+    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}services/">${t.services}</a><a href="${spa('contact')}">${t.contact}</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">${t.base}</span><nav class="foot-legal mono" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
@@ -198,16 +200,16 @@ for (const lang of LANGS) {
     const scope = main.cloneNode(true);
     let body = '';
     if (k === 'art') {
-      const art = scope.querySelector('article.art'); const relSec = scope.querySelector('section.related');
+      const art = scope.querySelector('article.art'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
       const wrapper = doc.createElement('div'); wrapper.className = 'art-lay';
       wrapper.append(art);
-      clean(wrapper, ctx); if (relSec) clean(relSec, ctx);
-      body = wrapper.outerHTML + (relSec ? '\n' + relSec.outerHTML : '');
+      clean(wrapper, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
+      body = wrapper.outerHTML + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else if (k === 'tool' || k === 'game') {
-      const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related');
-      clean(head, ctx); if (relSec) clean(relSec, ctx);
+      const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
+      clean(head, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
-      body = head.outerHTML + '\n' + cta + (relSec ? '\n' + relSec.outerHTML : '');
+      body = head.outerHTML + '\n' + cta + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
       clean(scope, ctx);
       body = scope.innerHTML;

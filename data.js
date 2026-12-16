@@ -33,13 +33,13 @@ const ARTICLES = [
 slug: 'qui-garde-les-gardiens',
 pub: '2026-12-16',
 cat: 'Philosophie',
-titre: 'Qui garde les gardiens ? De Juvénal aux comptes administrateurs',
-chapo: 'Toute sécurité finit par confier les clés à quelqu’un. Une vieille question latine, posée à propos d’un mari jaloux, résume le problème mieux que bien des normes : qui surveille ceux qui surveillent ?',
+titre: 'Qui garde les gardiens ? De Juvénal aux comptes administrateurs',
+chapo: 'Toute sécurité finit par confier les clés à quelqu’un. Une vieille question latine, posée à propos d’un mari jaloux, résume le problème mieux que bien des normes : qui surveille ceux qui surveillent ?',
 outil: ['#outil-diagnostic', 'Faire le point avec l’auto-diagnostic NIST CSF 2.0'],
 corps: `
-<p>Dans toute organisation, quelqu’un détient les clés : la personne qui peut créer des comptes, ouvrir n’importe quelle boîte mail, effacer les sauvegardes. On lui fait confiance, et il le faut bien. Mais une question court depuis deux mille ans : si les gardiens dérapent, qui les arrête ?</p>
+<p>Dans toute organisation, quelqu’un détient les clés : la personne qui peut créer des comptes, ouvrir n’importe quelle boîte mail, effacer les sauvegardes. On lui fait confiance, et il le faut bien. Mais une question court depuis deux mille ans : si les gardiens dérapent, qui les arrête ?</p>
 <h2>Une phrase célèbre… sur la jalousie</h2>
-<p>« <em>Quis custodiet ipsos custodes ?</em> », soit « Qui gardera les gardiens eux-mêmes ? ». La formule vient de la sixième Satire du poète romain Juvénal, écrite au début du II<sup>e</sup> siècle. Son contexte est moins noble qu’on ne l’imagine : il n’y est question ni de politique ni de police, mais d’un mari qui veut faire surveiller sa femme. « Mets un verrou », lui conseille-t-on ; le satiriste répond que l’épouse, prévoyante, commencera par les gardes. Dans la version que conserve un manuscrit d’Oxford découvert en 1899, ces gardes se laissent acheter et se taisent. Les spécialistes discutent encore de l’authenticité de ces vers, mais l’idée a survécu à son contexte : un contrôle confié à une seule personne ne vaut que ce que vaut sa loyauté.</p>
+<p>« <em>Quis custodiet ipsos custodes ?</em> », soit « Qui gardera les gardiens eux-mêmes ? ». La formule vient de la sixième Satire du poète romain Juvénal, écrite au début du II<sup>e</sup> siècle. Son contexte est moins noble qu’on ne l’imagine : il n’y est question ni de politique ni de police, mais d’un mari qui veut faire surveiller sa femme. « Mets un verrou », lui conseille-t-on ; le satiriste répond que l’épouse, prévoyante, commencera par les gardes. Dans la version que conserve un manuscrit d’Oxford découvert en 1899, ces gardes se laissent acheter et se taisent. Les spécialistes discutent encore de l’authenticité de ces vers, mais l’idée a survécu à son contexte : un contrôle confié à une seule personne ne vaut que ce que vaut sa loyauté.</p>
 <h2>Platon : bien choisir les gardiens, et leur ôter la tentation</h2>
 <p>On prête souvent la phrase à Platon, à tort. Mais <em>La République</em> pose bien le problème. La cité idéale y est protégée par une classe de « gardiens ». Au livre III, quand Socrate explique qu’ils doivent fuir l’ivresse, Glaucon répond qu’il serait absurde qu’un gardien ait besoin d’un gardien. La solution de Platon repose d’abord sur le caractère : on observe les candidats dès l’enfance et on les met à l’épreuve avec plus de soin, dit-il, qu’on n’éprouve l’or au feu. Il ajoute une précaution très concrète : ni propriété privée, ni or, ni argent, pour que les protecteurs ne deviennent pas les maîtres de ceux qu’ils protègent.</p>
 <h2>Ce que la sécurité informatique en a retenu</h2>
@@ -51,7 +51,7 @@ corps: `
 <li><strong>Des journaux que l’administrateur ne peut pas effacer.</strong> Un gardien qui peut effacer ses traces n’est plus surveillé. Le NIST demande de journaliser l’usage des fonctions privilégiées (AC-6(9)) et de protéger les journaux (AU-9), par exemple en les copiant sur un autre système et en réservant leur gestion à quelques personnes. L’ANSSI recommande une collecte centralisée et rappelle que les attaquants cherchent justement à effacer ou modifier leurs traces.</li>
 <li><strong>Le compte « bris de glace ».</strong> Si l’outil d’authentification tombe en panne ou si le seul administrateur est injoignable, il faut une porte de secours. Microsoft recommande, pour son annuaire Entra ID, au moins deux comptes d’urgence rattachés à aucune personne, protégés par une authentification résistante au phishing, surveillés par une alerte à chaque utilisation et testés au moins tous les 90 jours.</li>
 </ul>
-<h2>Et le gardien du gardien ?</h2>
+<h2>Et le gardien du gardien ?</h2>
 <p>La chaîne ne s’arrête jamais tout à fait : la personne qui relit les journaux a, elle aussi, des droits. La réponse moderne n’est pas un super-gardien placé au sommet, mais un croisement des regards : des personnes différentes, des outils différents, des traces conservées ailleurs. Aucune ne contrôle tout, chacune peut remarquer quelque chose. C’est moins élégant que la cité de Platon, mais plus robuste, parce que cela ne suppose pas que tout le monde reste vertueux.</p>
 <h2>En pratique, pour une petite entreprise</h2>
 <p>Pas besoin d’une équipe de sécurité pour appliquer l’essentiel :</p>
@@ -71,7 +71,7 @@ pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Fraude au président à l’heure des deepfakes',
 chapo: 'Une voix familière au téléphone, un visage connu en visioconférence, un virement urgent et confidentiel. Inutile de jouer au détecteur de faux : la parade, c’est une vérification que l’imitation ne peut pas passer.',
-outil: ['#jeu-phishing', 'S’entraîner à repérer les demandes piégées avec « Phishing ou pas ? »'],
+outil: ['#jeu-phishing', 'S’entraîner à repérer les demandes piégées avec « Phishing ou pas ? »'],
 corps: `
 <p>Le scénario est ancien : un faux dirigeant contacte un comptable ou un responsable financier et réclame un virement urgent et confidentiel vers un compte inconnu. Cybermalveillance.gouv.fr l’appelle « arnaque au président » : c’est une variante de la fraude au faux ordre de virement (FOVI), qui imite aussi un fournisseur qui « change de banque » ou un salarié qui veut recevoir sa paie ailleurs. Ce qui change, c’est l’outil. Avec l’IA générative, imiter une voix ou animer un visage en direct pendant une visioconférence est devenu accessible. « J’ai reconnu sa voix » ne prouve plus rien.</p>
 <h2>Ce que disent les chiffres</h2>
@@ -100,7 +100,7 @@ corps: `
 <h2>Si le virement est parti</h2>
 <p>Le temps joue contre vous : plus la banque est prévenue tôt, plus il y a de chances de bloquer les fonds.</p>
 <ol class="steps">
-<li><div><strong>Appeler la banque immédiatement</strong> et demander le retour des fonds ; prévenir la comptabilité pour arrêter tout virement encore en attente.</div></li>
+<li><div><strong>Appeler la banque immédiatement</strong> et demander le retour des fonds ; prévenir la comptabilité pour arrêter tout virement encore en attente.</div></li>
 <li><div><strong>Recenser les opérations</strong> déjà faites, en cours ou programmées, et bloquer les coordonnées bancaires frauduleuses dans les logiciels de l’entreprise.</div></li>
 <li><div><strong>Garder les preuves :</strong> numéros, messages, emails, ordres de virement, factures.</div></li>
 <li><div><strong>Porter plainte au plus vite</strong> auprès de la police ou de la gendarmerie : une plainte rapide améliore les chances de récupérer l’argent. En France, le service en ligne 17Cyber aide à identifier l’incident et oriente les victimes.</div></li>
@@ -123,7 +123,7 @@ corps: `
 <h2>Les huit gestes de la première heure</h2>
 <ol class="steps">
 <li><div><strong>Reprendre la main.</strong> Si vous pouvez encore vous connecter, faites-le tout de suite. Sinon, utilisez la procédure « mot de passe oublié » ou « compte piraté » du service, en ouvrant son application ou en tapant son adresse vous-même, jamais par un lien reçu. Signalez le piratage au service : il peut bloquer le compte et vous aider à le récupérer.</div></li>
-<li><div><strong>Changer le mot de passe.</strong> Choisissez-le long et unique ; un gestionnaire de mots de passe aide à en avoir un différent par site. Changez-le aussi partout où vous utilisiez le même : l’attaquant va l’essayer ailleurs.</div></li>
+<li><div><strong>Changer le mot de passe.</strong> Choisissez-le long et unique ; un gestionnaire de mots de passe aide à en avoir un différent par site. Changez-le aussi partout où vous utilisiez le même : l’attaquant va l’essayer ailleurs.</div></li>
 <li><div><strong>Déconnecter toutes les sessions.</strong> Un attaquant déjà connecté peut le rester après le changement de mot de passe. Dans les réglages de sécurité, ouvrez la liste des appareils et des sessions actives, faites une capture d’écran, puis choisissez « se déconnecter partout » ou retirez les appareils inconnus. Retirez aussi les applications autorisées que vous ne reconnaissez pas.</div></li>
 <li><div><strong>Vérifier ce que l’attaquant a pu changer.</strong> Numéro de téléphone et adresse de récupération : supprimez ceux que vous ne connaissez pas, sinon il reprendra le compte par « mot de passe oublié ». Pour une messagerie, regardez les règles de transfert automatique et les filtres : une règle qui recopie vos emails vers une adresse inconnue, ou qui en fait disparaître certains, lui permet de continuer à lire en silence.</div></li>
 <li><div><strong>Activer une double authentification résistante au phishing.</strong> Une passkey ou une clé de sécurité est la meilleure option : elle ne répond que sur le vrai site. À défaut, une application d’authentification vaut mieux qu’un SMS, qui vaut lui-même bien mieux que rien. Notez les codes de secours et rangez-les en lieu sûr.</div></li>
@@ -133,7 +133,7 @@ corps: `
 </ol>
 <h2>En France : vers qui se tourner</h2>
 <ul>
-<li><strong>17Cyber.</strong> Le guichet en ligne lancé fin 2024 par le ministère de l’Intérieur et Cybermalveillance.gouv.fr, gratuit et ouvert jour et nuit, pour les particuliers comme pour les entreprises, associations et collectivités. Un diagnostic en ligne identifie le type d’attaque et donne des conseils adaptés ; quand la situation le demande, un policier ou un gendarme prend le relais par tchat.</li>
+<li><strong>17Cyber.</strong> Le guichet en ligne lancé fin 2024 par le ministère de l’Intérieur et Cybermalveillance.gouv.fr, gratuit et ouvert jour et nuit, pour les particuliers comme pour les entreprises, associations et collectivités. Un diagnostic en ligne identifie le type d’attaque et donne des conseils adaptés ; quand la situation le demande, un policier ou un gendarme prend le relais par tchat.</li>
 <li><strong>Cybermalveillance.gouv.fr.</strong> Le dispositif national d’assistance aux victimes publie des fiches réflexes détaillées (piratage de compte, de messagerie, de réseau social) et la liste des numéros d’aide aux victimes.</li>
 </ul>
 <h2>Après la première heure</h2>
@@ -286,7 +286,7 @@ titre: 'Le cycle de gestion des vulnérabilités, sans jargon',
 chapo: 'Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.',
 outil: ['#outil-vulns', 'Explorer le cycle et calculer une priorité'],
 corps: `
-<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant CVE : plus de 40 000 rien qu’en 2024. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
+<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant CVE : plus de 40 000 rien qu’en 2024. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
 <h2>1. Inventaire : on ne protège pas ce qu’on ne connaît pas</h2>
 <p>Tout commence par la liste des actifs : serveurs, postes de travail, applications, équipements réseau, services cloud. Pour chacun, on note qui en est responsable et à quel point il est critique pour l’activité. Un serveur oublié, jamais mis à jour, est souvent la porte d’entrée d’une attaque.</p>
 <h2>2. Découverte : trouver les failles</h2>
@@ -294,9 +294,9 @@ corps: `
 <h2>3. Priorisation : la vraie compétence</h2>
 <p>Le score CVSS, noté de 0 à 10 (version 4.0 depuis fin 2023), mesure la gravité technique d’une faille, pas le risque pour <em>votre</em> organisation. Pour prioriser, on ajoute trois questions :</p>
 <ul>
-<li><strong>Est-elle exploitée ?</strong> Le catalogue KEV (<em>Known Exploited Vulnerabilities</em>) de l’agence américaine CISA recense les failles dont l’exploitation réelle est avérée. Le score EPSS, publié par le FIRST, estime la probabilité qu’une faille soit exploitée dans les 30 prochains jours.</li>
-<li><strong>Est-elle exposée ?</strong> Une faille sur un service accessible depuis Internet passe avant la même faille sur un serveur isolé.</li>
-<li><strong>L’actif est-il critique ?</strong> Le serveur de paie n’a pas le même poids que la machine de test.</li>
+<li><strong>Est-elle exploitée ?</strong> Le catalogue KEV (<em>Known Exploited Vulnerabilities</em>) de l’agence américaine CISA recense les failles dont l’exploitation réelle est avérée. Le score EPSS, publié par le FIRST, estime la probabilité qu’une faille soit exploitée dans les 30 prochains jours.</li>
+<li><strong>Est-elle exposée ?</strong> Une faille sur un service accessible depuis Internet passe avant la même faille sur un serveur isolé.</li>
+<li><strong>L’actif est-il critique ?</strong> Le serveur de paie n’a pas le même poids que la machine de test.</li>
 </ul>
 <h2>4. Remédiation : corriger, contourner ou assumer</h2>
 <p>On applique le correctif quand c’est possible. Sinon, on réduit le risque autrement : désactiver un service, filtrer un accès, isoler une machine. Si l’on décide de ne rien faire, la décision est écrite, signée par le responsable de l’actif et revue à date fixe : c’est une acceptation du risque, pas un oubli.</p>
@@ -304,7 +304,7 @@ corps: `
 <p>Un ticket fermé ne prouve pas qu’une faille a disparu : le correctif a pu échouer, ou ne s’appliquer qu’à une partie des machines. On relance un scan ou un test ciblé pour le confirmer.</p>
 <h2>6. Pilotage : apprendre de la boucle</h2>
 <p>Quelques indicateurs suffisent : délai moyen de correction par niveau de priorité, part des failles corrigées dans les délais, nombre de failles critiques ouvertes depuis plus de 30 jours. Ils montrent où la boucle coince et nourrissent le tour suivant.</p>
-<blockquote>Erreur fréquente : traiter toutes les failles « critiques » au score CVSS de la même façon. Une faille notée 9 sur un serveur isolé peut passer après ; une faille notée 7, exploitée et exposée sur Internet, non.</blockquote>
+<blockquote>Erreur fréquente : traiter toutes les failles « critiques » au score CVSS de la même façon. Une faille notée 9 sur un serveur isolé peut passer après ; une faille notée 7, exploitée et exposée sur Internet, non.</blockquote>
 `},
 {
 slug: 'grc-en-5-minutes',
@@ -313,10 +313,10 @@ titre: 'La GRC en 5 minutes : gouvernance, risque, conformité',
 chapo: 'Trois mots qui font peur, une idée simple : décider qui fait quoi, savoir ce qui peut mal tourner, et respecter les règles qui s’appliquent à vous.',
 outil: ['#outil-risques', 'Remplir un registre des risques'],
 corps: `
-<p>Derrière le sigle GRC se cachent trois questions que toute organisation, même une petite entreprise de dix personnes, doit savoir trancher : qui décide, qu’est-ce qui peut mal tourner, et quelles règles faut-il respecter ?</p>
-<h2>Gouvernance : qui décide ?</h2>
+<p>Derrière le sigle GRC se cachent trois questions que toute organisation, même une petite entreprise de dix personnes, doit savoir trancher : qui décide, qu’est-ce qui peut mal tourner, et quelles règles faut-il respecter ?</p>
+<h2>Gouvernance : qui décide ?</h2>
 <p>La gouvernance fixe le cadre : qui est responsable de la sécurité, avec quel budget, quelles politiques (mots de passe, sauvegardes, accès, usage des outils d’IA), et comment la direction suit le sujet. Sans gouvernance, la sécurité reste l’affaire d’une seule personne technique, qui n’a pas le pouvoir d’arbitrer.</p>
-<h2>Risque : qu’est-ce qui peut mal tourner ?</h2>
+<h2>Risque : qu’est-ce qui peut mal tourner ?</h2>
 <p>Un risque se décrit en une phrase : <em>une menace</em> exploite <em>une faiblesse</em> sur <em>un actif</em>, avec <em>un impact</em>. Exemple : « un rançongiciel chiffre le serveur de fichiers faute de sauvegarde hors ligne, et l’activité s’arrête une semaine ».</p>
 <p>On l’évalue souvent en multipliant la probabilité par l’impact, chacun noté de 1 à 5. Puis on choisit l’une des quatre options classiques de traitement, issues de la norme ISO/IEC 27005 :</p>
 <ul>
@@ -325,8 +325,8 @@ corps: `
 <li><strong>Éviter</strong> : arrêter l’activité ou le service à l’origine du risque.</li>
 <li><strong>Accepter</strong> : en connaissance de cause, par écrit.</li>
 </ul>
-<h2>Conformité : quelles règles s’appliquent ?</h2>
-<p>Ce sont les obligations légales, réglementaires et contractuelles ; elles varient selon le pays et le secteur. Au Maroc, par exemple, deux textes reviennent souvent : la loi 09-08 sur la protection des données personnelles, dont le respect est contrôlé par la CNDP, et la loi 05-20 relative à la cybersécurité, dont l’autorité nationale est la DGSSI. Le RGPD européen s’applique aussi hors de l’Union, à toute organisation qui propose ses services à des personnes qui s’y trouvent ou suit leur comportement.</p>
+<h2>Conformité : quelles règles s’appliquent ?</h2>
+<p>Ce sont les obligations légales, réglementaires et contractuelles ; elles varient selon le pays et le secteur. Au Maroc, par exemple, deux textes reviennent souvent : la loi 09-08 sur la protection des données personnelles, dont le respect est contrôlé par la CNDP, et la loi 05-20 relative à la cybersécurité, dont l’autorité nationale est la DGSSI. Le RGPD européen s’applique aussi hors de l’Union, à toute organisation qui propose ses services à des personnes qui s’y trouvent ou suit leur comportement.</p>
 <p>À côté des lois, des référentiels internationaux servent de cadre : ISO/IEC 27001:2022 pour le système de management de la sécurité de l’information (93 mesures de sécurité en annexe), et le NIST Cybersecurity Framework 2.0, organisé en six fonctions : gouverner, identifier, protéger, détecter, répondre, rétablir.</p>
 <h2>L’outil central : le registre des risques</h2>
 <p>Un simple tableau suffit pour commencer : le risque, l’actif concerné, la probabilité, l’impact, le score, le traitement choisi, le responsable et l’action prévue. Revu chaque trimestre, il devient le tableau de bord de la sécurité.</p>
@@ -337,7 +337,7 @@ slug: 'reperer-phishing',
 cat: 'Cybersécurité',
 titre: 'Repérer un email de phishing en 30 secondes',
 chapo: 'Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.',
-outil: ['#jeu-phishing', 'S’entraîner avec le jeu « Phishing ou pas ? »'],
+outil: ['#jeu-phishing', 'S’entraîner avec le jeu « Phishing ou pas ? »'],
 corps: `
 <p>Le phishing (ou hameçonnage) consiste à se faire passer pour quelqu’un de confiance (banque, transporteur, collègue) pour obtenir un mot de passe, un paiement ou l’ouverture d’un fichier piégé. Il arrive par email, mais aussi par SMS, messagerie ou QR code. Voici la routine avant de cliquer.</p>
 <h2>Les six vérifications</h2>
@@ -349,10 +349,10 @@ corps: `
 <li><div><strong>La demande.</strong> Mot de passe, code reçu par SMS, virement urgent et confidentiel, changement de coordonnées bancaires : aucune organisation sérieuse ne vous les demande par email.</div></li>
 <li><div><strong>La vérification.</strong> En cas de doute, contactez la personne par un autre canal, avec un numéro que vous avez déjà, pas celui du message.</div></li>
 </ol>
-<h2>Et les fautes d’orthographe ?</h2>
+<h2>Et les fautes d’orthographe ?</h2>
 <p>C’était un bon indice. Avec les outils d’IA, les messages frauduleux sont désormais souvent bien écrits, parfois personnalisés avec votre nom. Fiez-vous plutôt à la demande et au contexte.</p>
-<h2>J’ai cliqué, que faire ?</h2>
-<p>Pas de panique, mais pas de silence non plus. Mot de passe saisi ? Changez-le tout de suite, partout où il est réutilisé, et activez la double authentification. Pièce jointe ouverte ? Déconnectez l’appareil du réseau. Coordonnées bancaires données ? Appelez votre banque. Et prévenez votre service informatique : plus l’alerte est rapide, plus les dégâts sont limités.</p>
+<h2>J’ai cliqué, que faire ?</h2>
+<p>Pas de panique, mais pas de silence non plus. Mot de passe saisi ? Changez-le tout de suite, partout où il est réutilisé, et activez la double authentification. Pièce jointe ouverte ? Déconnectez l’appareil du réseau. Coordonnées bancaires données ? Appelez votre banque. Et prévenez votre service informatique : plus l’alerte est rapide, plus les dégâts sont limités.</p>
 <blockquote>Le bon réflexe n’est pas de tout deviner, mais de ralentir : un message qui vous presse mérite toujours une vérification par un autre canal.</blockquote>
 `},
 {
@@ -374,20 +374,20 @@ corps: `
 <h2>La révolution de la clé publique</h2>
 <p>En 1976, Whitfield Diffie et Martin Hellman montrent que deux inconnus peuvent convenir d’un secret commun en n’échangeant que des messages publics. En 1977, Rivest, Shamir et Adleman présentent RSA, qui permet aussi de signer. En 2001, l’algorithme Rijndael, conçu par les Belges Joan Daemen et Vincent Rijmen, devient la norme AES.</p>
 <p>Ces idées travaillent ensemble derrière chaque cadenas de votre navigateur : un échange de clé hérité de Diffie-Hellman, une signature (RSA ou courbes elliptiques) qui prouve l’identité du site, et un chiffrement rapide comme AES pour les données.</p>
-<h2>Et demain ?</h2>
-<p>Un ordinateur quantique assez puissant pourrait casser RSA et les courbes elliptiques ; des échanges enregistrés aujourd’hui pourraient alors être déchiffrés. Le NIST a donc publié en août 2024 ses premières normes de cryptographie post-quantique (FIPS 203, 204 et 205). La migration a commencé : plusieurs grands navigateurs utilisent déjà un échange de clé hybride, classique et post-quantique (ML-KEM).</p>
+<h2>Et demain ?</h2>
+<p>Un ordinateur quantique assez puissant pourrait casser RSA et les courbes elliptiques ; des échanges enregistrés aujourd’hui pourraient alors être déchiffrés. Le NIST a donc publié en août 2024 ses premières normes de cryptographie post-quantique (FIPS 203, 204 et 205). La migration a commencé : plusieurs grands navigateurs utilisent déjà un échange de clé hybride, classique et post-quantique (ML-KEM).</p>
 <blockquote>La leçon d’Auguste Kerckhoffs (1883) tient toujours : la sécurité d’un système doit reposer sur le secret de la clé, pas sur le secret de la méthode.</blockquote>
 `},
 {
 slug: 'risque-incertitude',
 cat: 'Philosophie',
-titre: 'Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité',
+titre: 'Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité',
 chapo: 'Nos matrices de risques donnent une impression de précision. La philosophie et l’histoire des idées rappellent ce qu’elles ne peuvent pas mesurer.',
 outil: ['#outil-risques', 'Essayer la matrice des risques'],
 corps: `
-<p>Une matrice de risques colorée donne une impression de maîtrise : chaque menace a sa case, chaque case son score. Mais que mesure-t-on vraiment ? Trois penseurs, à trois époques, aident à répondre.</p>
+<p>Une matrice de risques colorée donne une impression de maîtrise : chaque menace a sa case, chaque case son score. Mais que mesure-t-on vraiment ? Trois penseurs, à trois époques, aident à répondre.</p>
 <h2>1654 : on apprend à calculer le hasard</h2>
-<p>Dans leur correspondance de 1654, Blaise Pascal et Pierre de Fermat résolvent le « problème des partis » : comment partager équitablement les mises d’un jeu interrompu ? Leur réponse pose les bases du calcul des probabilités. Pour la première fois, l’avenir devient quelque chose que l’on peut chiffrer.</p>
+<p>Dans leur correspondance de 1654, Blaise Pascal et Pierre de Fermat résolvent le « problème des partis » : comment partager équitablement les mises d’un jeu interrompu ? Leur réponse pose les bases du calcul des probabilités. Pour la première fois, l’avenir devient quelque chose que l’on peut chiffrer.</p>
 <h2>1921 : risque contre incertitude</h2>
 <p>L’économiste Frank Knight, dans <em>Risk, Uncertainty and Profit</em>, distingue deux situations. Le <strong>risque</strong>, quand on connaît les issues possibles et leurs probabilités, comme au jeu de dés. L’<strong>incertitude</strong>, quand on ne les connaît pas. La plupart des menaces cyber relèvent davantage de la seconde : l’attaquant s’adapte, et l’historique ne dit pas tout.</p>
 <h2>2007 : le cygne noir</h2>
@@ -396,7 +396,7 @@ corps: `
 <ul>
 <li><strong>Utiliser la matrice comme une conversation, pas comme une vérité.</strong> Les notes de 1 à 5 sont des rangs, pas des mesures : un score de 12 ne vaut pas « deux fois » un score de 6. La matrice sert à comparer et à décider.</li>
 <li><strong>Préparer l’imprévu plutôt que le prédire.</strong> Sauvegardes testées, plan de reprise, exercices de crise : ils servent quelle que soit la cause.</li>
-<li><strong>Se méfier du théâtre de sécurité.</strong> Bruce Schneier désigne ainsi les mesures qui rassurent sans protéger. La question à poser : qu’est-ce que cette mesure empêche réellement ?</li>
+<li><strong>Se méfier du théâtre de sécurité.</strong> Bruce Schneier désigne ainsi les mesures qui rassurent sans protéger. La question à poser : qu’est-ce que cette mesure empêche réellement ?</li>
 </ul>
 <h2>Un détour par les stoïciens</h2>
 <p>Le philosophe Épictète invitait à distinguer ce qui dépend de nous de ce qui n’en dépend pas. On ne contrôle ni les attaquants ni les failles publiées demain. On contrôle la préparation, la vitesse de réaction et la qualité des décisions.</p>
@@ -454,7 +454,7 @@ const BACKLOG = [
 const PHISH = [
  {de:'Banque Atlas <securite@banqueatlas-verification.example.net>', objet:'Action requise : votre compte sera suspendu sous 24 h', corps:'Bonjour,\n\nSuite à une activité inhabituelle, votre accès en ligne sera suspendu dans les 24 heures.\nPour éviter la suspension, confirmez vos identifiants ici : <span class="fake">banqueatlas-verification.example.net/connexion</span>\n\nService sécurité', pj:'', piege:true, why:['Le domaine n’est pas celui de la banque : il est rallongé avec « -verification ».','L’urgence (24 h) sert à vous faire agir sans réfléchir.','Une banque ne demande jamais vos identifiants par email.']},
  {de:'Service RH <rh@entreprise.example>', objet:'Rappel : campagne des entretiens annuels', corps:'Bonjour à toutes et à tous,\n\nLa campagne des entretiens annuels se déroule jusqu’au 31 janvier. Vos managers vous proposeront un créneau.\nLe guide de l’entretien est disponible sur l’intranet habituel, rubrique Ressources humaines.\n\nL’équipe RH', pj:'', piege:false, why:['L’expéditeur est le domaine habituel de l’entreprise.','Aucune urgence, aucune donnée demandée, aucun lien à cliquer.','Il renvoie vers un outil que vous connaissez déjà.']},
- {de:'ColisExpress <suivi@colisexpress-livraison.example.info>', objet:'Votre colis est bloqué : frais de douane de 12,90 MAD', corps:'Votre colis n° 7781-2209 est retenu au centre de tri.\nRéglez les frais de 12,90 MAD avant ce soir pour éviter son retour à l’expéditeur : <span class="fake">colisexpress-livraison.example.info/payer</span>', pj:'', piege:true, why:['Un petit montant rassure : le but est de récupérer votre numéro de carte.','Attendiez-vous vraiment un colis de ce transporteur ?','Le domaine ne correspond pas au site officiel du transporteur.']},
+ {de:'ColisExpress <suivi@colisexpress-livraison.example.info>', objet:'Votre colis est bloqué : frais de douane de 12,90 MAD', corps:'Votre colis n° 7781-2209 est retenu au centre de tri.\nRéglez les frais de 12,90 MAD avant ce soir pour éviter son retour à l’expéditeur : <span class="fake">colisexpress-livraison.example.info/payer</span>', pj:'', piege:true, why:['Un petit montant rassure : le but est de récupérer votre numéro de carte.','Attendiez-vous vraiment un colis de ce transporteur ?','Le domaine ne correspond pas au site officiel du transporteur.']},
  {de:'Karim, Directeur général <k.directeur.entreprise@mail-perso.example>', objet:'Urgent et confidentiel', corps:'Bonjour,\n\nJe suis en réunion et ne peux pas être joint. J’ai besoin que tu effectues un virement de 85 000 MAD aujourd’hui pour finaliser une acquisition. Le sujet est strictement confidentiel, n’en parle à personne.\nJe t’envoie les coordonnées bancaires dans un instant.', pj:'', piege:true, why:['C’est la « fraude au président » : autorité, urgence et secret.','L’adresse est une messagerie personnelle, pas celle de l’entreprise.','Toute demande de virement inhabituelle se vérifie par téléphone, avec un numéro connu.']},
  {de:'CloudNote <no-reply@comptes.cloudnote.example>', objet:'Nouvelle connexion à votre compte', corps:'Nouvelle connexion détectée depuis Chrome sur Windows, Casablanca, aujourd’hui à 09:12.\n\nSi c’est vous, vous n’avez rien à faire.\nSinon, ouvrez l’application CloudNote et changez votre mot de passe depuis vos paramètres.', pj:'', piege:false, why:['Le message informe sans exiger d’action immédiate.','Il ne contient aucun lien : il vous renvoie vers l’application que vous utilisez déjà.','Le domaine correspond au service.']},
  {de:'Partage de documents <partage@docs-cloudnote-share.example.com>', objet:'Facture_2026 a été partagée avec vous', corps:'Un document a été partagé avec vous.\nOuvrez la pièce jointe et connectez-vous avec votre adresse professionnelle pour le consulter.', pj:'Facture_2026.html', piege:true, why:['Une pièce jointe .html qui demande de « se connecter » est un faux formulaire de connexion.','Vous ne savez pas qui partage ce document.','Le domaine imite un service connu avec des mots ajoutés.']},
