@@ -26,7 +26,7 @@ const UI = {
   readArt:'Explorer les articles', tryTools:'Essayer les outils', stA:'articles de fond', stT:'outils interactifs', stG:'jeux et simulations', st0:'donnée envoyée', ringOpen:'Ouvrir le cycle de gestion des vulnérabilités',
   blog:'Le blog', latest:'Les articles <em>à la une</em>', allArt:'Tous les articles', lab:'Laboratoire', toolsSim:'Des outils pour <em>pratiquer</em>', labLead:'Manipulez, testez, cassez : tout tourne dans votre navigateur. Rien n’est envoyé, rien n’est enregistré ailleurs que chez vous.', openSim:'Ouvrir la simulation',
   culture:'Culture', beyond:'Au-delà de la <em>technique</em>', beyondLead:'La sécurité a aussi son histoire, sa philosophie et ses mathématiques. Quelques détours pour la voir autrement.',
-  coach:'Contact', stuck:'Une <em>question</em> ?', stuckP:'Une question sur un article, un outil ou un jeu, une erreur à signaler, une idée de sujet : écrivez-moi.', howHelp:'Me contacter', contactMe:'Me contacter',
+  coach:'Accompagnement', stuck:'Un sujet vous <em>bloque</em> ?', stuckP:'Politique de sécurité, analyse de risques, priorisation de vulnérabilités, usage de l’IA : je vous aide à comprendre, à débloquer la situation et à avancer avec un plan clair.', howHelp:'Comment je peux aider', contactMe:'Me contacter',
   artK:'Blog', artT:'Articles', artL:'Cybersécurité, GRC, et quelques détours par l’histoire, la philosophie et la science.',
   tryIt:'À essayer', practice:'Passez à la pratique', next:'Article suivant',
   toolsK:'Boîte à outils', toolsT:'Outils', toolsL:'Des outils simples pour pratiquer. Tout fonctionne dans votre navigateur : rien n’est envoyé.',
@@ -109,10 +109,13 @@ const UI = {
   chStep:(n,e)=>`Étape ${n} : ${e}`, chGood:'Bonne défense.', chBad:'Ce n’était pas le meilleur choix.', chAns:'La réponse :', chNext:'Étape suivante', chEnd:'Voir le bilan',
   // about & contact
   abK:'À propos', abFacts:['Titre','Basé à','Expérience'], certs:'Certifications', photoOf:'Photo de',
+  abHow:'Comment je peux vous aider',
+  abThree:[['Comprendre','Expliquer clairement un sujet de sécurité, une norme ou un outil d’IA : ce qu’il faut savoir, ce qui compte vraiment pour vous, ce qu’on peut ignorer.'],['Débloquer','Un regard extérieur sur ce qui coince : une politique à rédiger, une analyse de risques, une file de vulnérabilités à prioriser, un audit à préparer.'],['Avancer','Repartir avec un plan d’action concret, des modèles de documents adaptés et, si besoin, une sensibilisation pour votre équipe.']],
   abDom:'Domaines', abDomL:['Gouvernance, risque et conformité (GRC) : registre des risques, politiques de sécurité, préparation ISO 27001.','Gestion des vulnérabilités : organisation du cycle, priorisation, indicateurs.','Sensibilisation : phishing, mots de passe, bonnes pratiques au quotidien.','Intelligence artificielle : automatiser des tâches répétitives et utiliser l’IA en sécurité.'],
-  abNote:'Les contenus de ce site sont personnels et ne représentent aucune organisation.',
-  coK:'Contact', coT:'Me contacter', coL:'Une question sur un article, un outil ou un jeu, une erreur à signaler, une idée de sujet : écrivez-moi.',
-  coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un échange efficace', coTipsL:['La page concernée : article, outil ou jeu.','Votre question, ou ce que vous avez remarqué.','Aucune donnée sensible : ni mot de passe, ni information confidentielle.'],
+  abFmt:'Formats', abFmtL:['Session individuelle en visio, pour répondre à vos questions ou débloquer un point précis.','Accompagnement sur un projet, sur quelques semaines.','Atelier de sensibilisation pour une petite équipe.'],
+  price:'Tarif :', abNote:'Les contenus de ce site sont personnels et ne représentent aucune organisation.',
+  coK:'Contact', coT:'Parlons de votre besoin', coL:'Décrivez en quelques lignes votre contexte et ce qui vous bloque. Je vous réponds avec une première piste et la meilleure façon de travailler ensemble.',
+  coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un premier échange efficace', coTipsL:['Votre activité et la taille de votre équipe.','Ce que vous voulez obtenir.','Ce qui vous bloque aujourd’hui.','Votre délai.'],
   nfK:'Oups', nfT:'Page introuvable', home:'Retour à l’accueil',
   tools:[['outil-risques','Registre et matrice des risques','Notez vos risques, évaluez-les et voyez-les se placer sur une matrice 5 × 5.'],['outil-vulns','Cycle de gestion des vulnérabilités','Explorez les six étapes et calculez la priorité réelle d’une faille.'],['outil-mdp','Force d’un mot de passe','Mesurez l’entropie d’un mot de passe et le temps qu’il faudrait pour le deviner.']],
   games:[['jeu-phishing','Phishing ou pas ?','Huit emails, à vous de démasquer les faux. Chaque réponse est expliquée.'],['jeu-attaque','Arrêtez la chaîne d’attaque','Une attaque en sept étapes : choisissez la bonne défense à chacune.']],
@@ -126,7 +129,7 @@ const UI = {
   readArt:'Explore the articles', tryTools:'Try the tools', stA:'in-depth articles', stT:'interactive tools', stG:'games and simulations', st0:'data sent', ringOpen:'Open the vulnerability management lifecycle',
   blog:'The blog', latest:'Featured <em>reads</em>', allArt:'All articles', lab:'Lab', toolsSim:'Tools to get <em>hands-on</em>', labLead:'Tinker, test, break things: everything runs in your browser. Nothing is sent, nothing is stored anywhere but on your device.', openSim:'Open the simulation',
   culture:'Culture', beyond:'Beyond the <em>tech</em>', beyondLead:'Security has a history, a philosophy and some beautiful maths of its own. A few detours to see it differently.',
-  coach:'Contact', stuck:'A <em>question</em>?', stuckP:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.', howHelp:'Contact me', contactMe:'Contact me',
+  coach:'Support', stuck:'Stuck on a <em>topic</em>?', stuckP:'Security policy, risk analysis, vulnerability prioritisation, use of AI: I help you understand, get unstuck and move forward with a clear plan.', howHelp:'How I can help', contactMe:'Contact me',
   artK:'Blog', artT:'Articles', artL:'Cybersecurity, GRC, and a few detours through history, philosophy and science.',
   tryIt:'Try it', practice:'Put it into practice', next:'Next article',
   toolsK:'Toolbox', toolsT:'Tools', toolsL:'Simple tools to practise with. Everything runs in your browser: nothing is sent.',
@@ -203,10 +206,13 @@ const UI = {
   chLost:'The attack went all the way. Play again to find the right defences.', chWon:(n,e)=>`With your choices, the attack could have been stopped as early as step ${n} (${e}). Each extra good defence is a second chance: that is defence in depth.`,
   chStep:(n,e)=>`Step ${n}: ${e}`, chGood:'Good defence.', chBad:'That wasn’t the best choice.', chAns:'The answer:', chNext:'Next step', chEnd:'See the result',
   abK:'About', abFacts:['Role','Based in','Experience'], certs:'Certifications', photoOf:'Photo of',
+  abHow:'How I can help you',
+  abThree:[['Understand','Clearly explain a security topic, a standard or an AI tool: what you need to know, what really matters to you, what you can ignore.'],['Get unstuck','An outside view on what is blocking you: a policy to write, a risk analysis, a vulnerability queue to prioritise, an audit to prepare.'],['Move forward','Leave with a concrete action plan, document templates that fit, and awareness training for your team if needed.']],
   abDom:'Areas', abDomL:['Governance, risk and compliance (GRC): risk register, security policies, ISO 27001 preparation.','Vulnerability management: organising the lifecycle, prioritisation, indicators.','Awareness: phishing, passwords, everyday good practice.','Artificial intelligence: automating repetitive tasks and using AI safely in security.'],
-  abNote:'The content of this site is personal and does not represent any organisation.',
-  coK:'Contact', coT:'Contact me', coL:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.',
-  coSoon:'Contact details are coming soon.', coTips:'For a useful exchange', coTipsL:['The page concerned: article, tool or game.','Your question, or what you noticed.','No sensitive data: no passwords, no confidential information.'],
+  abFmt:'Formats', abFmtL:['One-to-one video session, to answer your questions or unblock a specific point.','Support on a project, over a few weeks.','Awareness workshop for a small team.'],
+  price:'Rate:', abNote:'The content of this site is personal and does not represent any organisation.',
+  coK:'Contact', coT:'Let’s talk about what you need', coL:'Describe your context and what is blocking you in a few lines. I’ll reply with a first lead and the best way to work together.',
+  coSoon:'Contact details are coming soon.', coTips:'For a productive first exchange', coTipsL:['Your business and the size of your team.','What you want to achieve.','What is blocking you today.','Your timeline.'],
   nfK:'Oops', nfT:'Page not found', home:'Back to home',
   tools:[['outil-risques','Risk register and matrix','Record your risks, rate them and watch them land on a 5 × 5 matrix.'],['outil-vulns','Vulnerability management lifecycle','Explore the six steps and calculate the real priority of a flaw.'],['outil-mdp','Password strength','Measure a password’s entropy and how long it would take to guess.']],
   games:[['jeu-phishing','Phishing or not?','Eight emails: spot the fakes. Every answer is explained.'],['jeu-attaque','Stop the attack chain','A seven-step attack: choose the right defence at each one.']],
@@ -338,8 +344,8 @@ Object.assign(UI.en, {
   featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact'
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
-Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
-Object.assign(UI.en, {fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
+Object.assign(UI.fr, {navPro:'Services', heroPro:'Besoin d’aide ou d’une formation ? Voir les services', fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
+Object.assign(UI.en, {navPro:'Services', heroPro:'Need help or training? See the services', fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
 /* Safety net (a view that fails to draw), publication dates, "new" badge and the visitor feedback links (GitHub issue, nothing sent by the site). */
 Object.assign(UI.fr, {
   errK:'Erreur', errT:'Cette page n’a pas pu s’afficher', errL:'Un problème est survenu pendant l’affichage. Rechargez la page ; si le souci persiste, revenez à l’accueil.', errReload:'Recharger la page',
@@ -434,10 +440,10 @@ function chrome(){
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
   nv.innerHTML = R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
-    `<div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
+    (window.CY && CY.proNav ? CY.proNav() : `<div class="nav-item nav-pro"><a href="#services">${t('navPro')}</a></div>`) + `<div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
-  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${window.CY && CY.proSheet ? CY.proSheet() : ''}${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more">${window.CY && CY.proSheet ? '' : `<a class="sheet-h sheet-pro" href="#services">${t('navPro')} <span class="arrow">→</span></a>`}<a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
+  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#services">${t('navPro')}</a></li>${window.CY && CY.ppTitle ? `<li><a href="#premier-point">${esc(CY.ppTitle())}</a></li>` : ''}<li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
@@ -679,12 +685,14 @@ function home(){
   <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln ln2"><em class="grad">${t('heroB')}</em></span></h1>
   <p class="lead fade-up d3">${t('heroLead')}</p>
   <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
+  <a class="hero-pro fade-up d3" href="#services">${svgi('services')}<span>${t('heroPro')}</span> <span class="arrow" aria-hidden="true">→</span></a>
   <ul class="trust fade-up d4">${t('trust').map(x => `<li>${x}</li>`).join('')}</ul>
   </div><div class="hero-scene fade-up d2" id="hero-scene"><canvas aria-hidden="true"></canvas><p class="sr">${t('sceneAlt')}</p>
    <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
    <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
   <section class="pillars-band" aria-labelledby="pil-h"><div class="wrap"><h2 class="sr" id="pil-h">${t('pilH')}</h2><div class="pillars">${t('pil').map(([vb, d, l], k) => `<a class="pillar" href="${hrefs[k]}"><span class="pl-top">${icon(['articles','outils','jeux'][k])}<span class="pl-n"><b data-count="${nums[k]}">${nums[k]}</b><small>${lbl[k]}</small></span></span><h3>${vb}</h3><p>${d}</p><span class="pl-go">${l} <span class="arrow">→</span></span></a>`).join('')}</div></div></section>
+  ${window.CY && CY.proBand ? CY.proBand() : ''}
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n" aria-hidden="true">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
   <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="latest">${A.slice(0,3).map(card).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div><a class="more" href="#outils">${t('inRubric').outils} <span class="arrow">→</span></a></div>
@@ -700,7 +708,7 @@ function home(){
   <div class="fun-band rv">${icon('jeux')}<div class="fb-t">${famTag('fun')}<h3><a href="#jeux-detente">${t('pause')}</a></h3><p>${t('pauseP')}</p></div><ul class="fb-list">${F.map(f => `<li><a href="#${f.id}">${svgi(f.id)}<span>${esc(f.t)}</span></a></li>`).join('')}</ul></div>
   </div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).filter(a => !['Cybersécurité','Cybersecurity','GRC'].includes(a.cat)).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
-  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></div></div></div></section>`;
+  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#services">${t('howHelp')} <span class="arrow">→</span></a><a class="btn alt" href="#contact">${t('contactMe')}</a></div></div></div></section>`;
 }
 
 /* ---------- home terminal (fictional demo scan) ---------- */
@@ -1245,12 +1253,17 @@ function about(){
   const facts = [[F[0], S('titre')], [F[1], S('ville')], [F[2], S('experience')]].filter(f => f[1]);
   const certs = SITE.certifications.length ? `<h3>${t('certs')}</h3><ul>${SITE.certifications.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
   const side = (SITE.photo ? `<div class="photo"><img src="${esc(SITE.photo)}" alt="${t('photoOf')} ${esc(SITE.nom)}"></div>` : '') + (facts.length ? `<p class="small" style="margin-top:14px">${facts.map(f => `<strong>${f[0]}${t('sep').trimEnd()}</strong> ${esc(f[1])}`).join('<br>')}</p>` : '') + certs;
-  const bio = S('bio');
+  const bio = S('bio'), tarif = S('tarif');
   return head(t('abK'), SITE.nom ? esc(SITE.nom) : t('abK'), S('titre') ? esc(S('titre')) : '', 'a-propos') +
   `<div class="wrap" style="padding-bottom:48px"><div class="${side ? 'about' : ''}">${side ? `<div>${side}</div>` : ''}
   <div>${bio ? `<p class="lead">${esc(bio)}</p>` : ''}
-  <h2>${svgi('domaines')} ${t('abDom')}</h2>
+  <h2>${t('abHow')}</h2>
+  <div class="three">${t('abThree').map(([h, p], k) => `<div>${icon(['comprendre','debloquer','avancer'][k])}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+  <h2 style="margin-top:36px">${svgi('domaines')} ${t('abDom')}</h2>
   <ul>${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul>
+  <h2>${svgi('formats')} ${t('abFmt')}</h2>
+  <ul>${t('abFmtL').map(x => `<li>${x}</li>`).join('')}</ul>
+  ${tarif ? `<p><strong>${t('price')}</strong> ${esc(tarif)}</p>` : ''}
   <div class="btns"><a class="btn glow" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></div>
   <p class="note" style="margin-top:20px">${t('abNote')}</p></div></div></div>`;
 }
@@ -1298,7 +1311,7 @@ function draw(keepScroll){
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : ROUTES[h] || [notFound];
   const sub = /^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-'));
   try {
-    main.innerHTML = r[0]() + (sub ? feedback(h) + related(h) : '');
+    main.innerHTML = r[0]() + (sub ? (window.CY && CY.svcGo ? CY.svcGo(h) : '') + feedback(h) + related(h) : '');
     if (r[1]) r[1]();
   } catch(e){
     console.error('[' + h + ']', e);

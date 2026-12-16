@@ -531,7 +531,7 @@ function showSaved(){
   el.textContent = ST.saved && any ? s('saved')(new Date(ST.saved).toLocaleTimeString(L() === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})) : s('notSaved');
 }
 function live(msg){ const el = $('#pl-live'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 60); }
-/* résumé sans données d’identification (ni nom, ni rôle, ni numéro) (utilisé seulement si un module d’accompagnement est chargé) */
+/* résumé sans données d’identification (ni nom, ni rôle, ni numéro) pour l’email de devis, si le visiteur le choisit */
 function summary(){
   if (!ST.done) return '';
   const A = ST.a, O = s('o'), G = buildPlan().gaps;

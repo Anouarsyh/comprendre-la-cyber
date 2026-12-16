@@ -413,4 +413,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-bits/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-bits/"/>
   </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/services/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/services/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/services/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/premier-point/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/premier-point/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/premier-point/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/premier-point/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/premier-point/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/premier-point/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/premier-point/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/premier-point/"/>
+  </url>
 </urlset>
