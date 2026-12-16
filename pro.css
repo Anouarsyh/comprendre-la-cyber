@@ -475,5 +475,6 @@
   .top-in > .hd-svc + .srch-btn{margin-left:0}
   .top-in > .hd-svc + .lang{margin-left:0}
 }
-@media(max-width:480px){.hd-svc{padding:4px 11px;font-size:13px;min-height:38px}}
-@media(max-width:470px){#site-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.top-in > .logo{flex:none}}
+@media(max-width:480px){.hd-svc{padding:4px 10px;font-size:12.5px;min-height:36px}}
+@media(max-width:420px){.top-in{gap:4px}.lang button{padding:4px 6px}.top-in > .srch-btn,.top-in > .th-wrap .theme,.top-in > .menu-btn{width:36px;height:36px;min-height:36px}}
+@media(max-width:600px){#site-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.top-in > .logo{flex:none}}

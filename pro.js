@@ -711,7 +711,7 @@ function services(){
   const nom = SITE_().nom, price = tarif(), mail = email(), reach = hasContact(), aboutOk = !!(nom || S('bio'));
   const top = crumbFix(head(tx('K'), tx('T'), tx('lead') + (nom ? ` <span class="pro-by">${tx('by')} ${esc(nom)}.</span>` : ''), 'services'), tx('crumb'));
   const offers = tx('offers').map((o, k) => `<article class="pro-offer" aria-labelledby="po-${o.id}">
-    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p>${priceTag(tx('offerP')[o.id], tx('hrs')(tx('offerP')[o.id] / 10))}</header>
+    <header class="po-h">${icon(o.ic)}<span class="po-n" aria-hidden="true">0${k + 1}</span><h3 id="po-${o.id}">${esc(o.t)}</h3><p class="po-d">${esc(o.d)}</p>${priceTag(tx('offerP')[o.id], tx('hrs')(Math.round(tx('offerP')[o.id] / 10)))}</header>
     <dl class="po-b"><div class="po-pb"><dt>${tx('pb')}</dt><dd>${esc(o.pb)}</dd></div>
     <div><dt>${tx('who')}</dt><dd>${esc(o.who)}</dd></div>
     <div><dt>${tx('get')}</dt><dd><ul class="po-get">${o.get.map(g => `<li>${svgi('pro-check')}<span>${esc(g)}</span></li>`).join('')}</ul></dd></div>
@@ -771,7 +771,7 @@ CY.proOffer = kind => {
   const m = email(), id = 'up-' + kind;
   return `<section class="po-up" id="${id}" data-kind="${kind}" aria-labelledby="${id}-h">
    ${CY.ppBox(true)}<div class="po-up-h"><span class="kicker">${U.k}</span><h2 id="${id}-h">${O.t}</h2><p>${U.lead}</p></div>
-   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k], (tx('upP')[kind] || [])[k] ? tx('hrs')(tx('upP')[kind][k] / 10) : '')}${m
+   <ul class="po-up-l">${O.s.map(([t, d], k) => `<li class="po-up-c"><h3>${svgi(k ? 'outil-diagnostic' : 'pro-check')}<span>${t}</span></h3><p>${d}</p>${priceTag((tx('upP')[kind] || [])[k], (tx('upP')[kind] || [])[k] ? tx('hrs')(Math.round(tx('upP')[kind][k] / 10)) : '')}${m
      ? `<a class="btn ${k ? 'alt' : 'glow'} po-up-go" href="#contact" data-k="${k}" aria-describedby="${id}-priv">${U.btn} <span class="arrow" aria-hidden="true">→</span></a>`
      : `<a class="btn ${k ? 'alt' : 'glow'}" href="#contact" data-need="${O.need}">${U.contact} <span class="arrow" aria-hidden="true">→</span></a>`}</li>`).join('')}</ul>
    ${m ? `<label class="po-up-inc"><input type="checkbox" id="${id}-inc" disabled aria-describedby="${id}-nores"><span>${O.inc}</span></label><p class="note po-up-nores" id="${id}-nores">${U.noRes}</p>` : ''}
