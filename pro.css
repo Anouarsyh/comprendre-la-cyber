@@ -413,9 +413,10 @@
   .ex-kpi b{font-size:22px}
   /* tableau lisible sur téléphone : une carte par ligne */
   .ex-tw{border:0;overflow:visible}
-  .ex-t{min-width:0}
+  .ex-t{min-width:0;border:0;background:none}
   .ex-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .ex-t caption{padding:0 0 10px;border:0}
+  .ex-t caption{display:block;width:auto;padding:0 0 10px;border:0;line-height:1.5}
+  .ex-t tbody th{background:none}
   .ex-t,.ex-t tbody,.ex-t tr,.ex-t th,.ex-t td{display:block}
   .ex-t tr{margin-bottom:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r)}
   .ex-t th,.ex-t td{padding:4px 0;border:0}
