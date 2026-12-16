@@ -831,6 +831,10 @@ CY.proNav = () => { const N = tx('nav');
   return `<div class="nav-item nav-pro"><a href="#services">${CY.t('navPro')}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi('services')}${CY.t('navPro')}</span><p>${N.lead}</p><a class="link-arrow" href="#contact" tabindex="-1">${N.quote} <span class="arrow">→</span></a></div>
    <ul>${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div></div></div>`; };
 
+/* ---------- menu mobile : bloc « Services » placé en tête (appelé par chrome() dans app.js) ---------- */
+CY.proSheet = () => `<div class="sheet-g sheet-svc"><a class="sheet-h sheet-pro" href="#services">${CY.t('navPro')} <span class="arrow">→</span></a><p class="ss-lead">${tx('nav').lead}</p>
+   <ul>${tx('fam').items.map(f => `<li><a href="#services" data-svc="${f.id}">${svgi(f.ic)}<span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span></a></li>`).join('')}</ul></div>`;
+
 /* ---------- encadré « Formation et accompagnement » sous chaque article, outil et jeu
    Le bouton prépare un email (mailto:) au clic, avec le titre de la page ; rien n’est envoyé ni enregistré.
    Absent sous le vérificateur email et le plan d’incident, qui ont déjà leur encadré « services sur devis ». ---------- */
