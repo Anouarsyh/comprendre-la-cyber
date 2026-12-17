@@ -241,13 +241,16 @@ const TERMS = [
   ['Risque fournisseur', ['risque fournisseur', 'risque tiers', 'risques fournisseurs'], 'Le risque qui vient de ceux avec qui l’on travaille : un prestataire informatique piraté peut ouvrir la porte à tous ses clients.'],
   ['Third-party risk', ['third-party risk', 'supply chain attack', 'supplier risk'], 'The risk that comes from the people you work with: a hacked IT provider can open the door to all of its customers.']],
  ['shadow-ia', [A('prompt-injection-ia'), 'jeu-ia'],
-  ['Fuite de données vers une IA', ['IA générative', 'assistant IA', 'assistants IA'], 'Coller un document interne ou des données personnelles dans un assistant IA public, c’est les confier à un tiers. Mieux vaut savoir ce que l’outil garde et à qui il le montre.'],
-  ['Data leaks to AI tools', ['generative AI', 'AI assistant', 'AI assistants'], 'Pasting an internal document or personal data into a public AI assistant hands it to a third party. It is worth knowing what the tool keeps and who can see it.'], 'n']
+  ['Fuite de données vers une IA', ['shadow IA', 'IA fantôme'], 'Coller un document interne ou des données personnelles dans un assistant IA public, c’est les confier à un tiers. Mieux vaut savoir ce que l’outil garde et à qui il le montre.'],
+  ['Data leaks to AI tools', ['shadow AI'], 'Pasting an internal document or personal data into a public AI assistant hands it to a third party. It is worth knowing what the tool keeps and who can see it.'], 'n']
 ];
 
 /* ---------- utilitaires ---------- */
 const strip = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const letter = n => { const c = strip(n).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '0-9'; };
+const norm = v => strip(v).split(/[^a-z0-9]+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/[sx]$/, '') : w).join(' ');
+/* formes grammaticales repérées dans les articles mais inutiles à afficher comme « autre nom » */
+const FORMS = new Set(['chevaux de troie', 'hache', 'haches', 'hashed', 'encrypted', 'misconfigured', 'spoofed', 'patches', 'vulnerabilities', 'exploit code']);
 const key = c => c === '0-9' ? 'num' : c.toLowerCase();
 const items = () => TERMS.map(([id, links, fr, en, opt]) => { const x = L() === 'en' ? en : fr; return {id, links, name: x[0], alias: x[1], def: typo(x[2]), auto: opt !== 'n'}; })
   .sort((a, b) => strip(a.name).localeCompare(strip(b.name)));
@@ -275,7 +278,8 @@ function view(){
    <nav class="gl-idx" aria-label="${tx('idx')}"><ul>${letters.map(c => `<li><a href="#gl-l-${key(c)}" data-gl-l="${key(c)}">${c}</a></li>`).join('')}</ul></nav>
    <p class="gl-none" id="gl-none" hidden>${tx('none')}</p>
    ${letters.map(c => `<section class="gl-g" id="gl-l-${key(c)}" aria-labelledby="gl-h-${key(c)}"><h2 id="gl-h-${key(c)}" class="gl-letter">${c}</h2><dl>${groups.get(c).map(x => {
-      const also = x.alias.filter(a => strip(a) !== strip(x.name) && !strip(x.name).includes(strip(a)));
+      /* autres noms vraiment différents (pas un simple pluriel ni un nom déjà dans le titre) */
+      const nm = norm(x.name), seen = new Set(), also = x.alias.filter(a => { const k = norm(a); if (!k || seen.has(k) || FORMS.has(strip(a)) || (' ' + nm + ' ').includes(' ' + k + ' ')) return false; seen.add(k); return true; });
       return `<div class="gl-e" id="gl-${x.id}" data-k="${esc(strip([x.name, ...x.alias].join(' ')))}"><dt>${esc(x.name)}</dt><dd><p>${esc(x.def)}</p>${also.length ? `<p class="gl-also"><span>${tx('also')}</span> ${also.map(esc).join(', ')}</p>` : ''}${linksHtml(x.links)}</dd></div>`; }).join('')}</dl></section>`).join('')}
    <p class="note gl-note">${tx('note')}</p>
   </div>`;
