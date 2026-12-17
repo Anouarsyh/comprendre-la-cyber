@@ -26,10 +26,10 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../style.css?v=202612161545">
-<link rel="stylesheet" href="../../pro.css?v=202612161545">
-<link rel="stylesheet" href="../../static.css?v=202612161545">
-<script src="../../theme.js?v=202612161545"></script>
+<link rel="stylesheet" href="../../style.css?v=202612171030">
+<link rel="stylesheet" href="../../pro.css?v=202612171030">
+<link rel="stylesheet" href="../../static.css?v=202612171030">
+<script src="../../theme.js?v=202612171030"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rançongiciel : la sauvegarde qui sauve vraiment","description":"Avoir des sauvegardes ne suffit pas : les attaquants les cherchent et les détruisent en premier. Voici comment en garder une qu’ils ne peuvent pas toucher, et prouver qu’elle permet de redémarrer.","inLanguage":"fr","datePublished":"2026-12-15","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/fr/article-sauvegarde-rancongiciel/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
@@ -39,7 +39,7 @@
   <div class="wrap top-in">
     <a class="logo" href="../../?lang=fr#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comprendre la cyber</span></a>
     <nav class="mainnav st-nav" aria-label="Menu principal">
-      <a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
+      <a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
     </nav>
     <a class="st-lang" href="../../en/article-sauvegarde-rancongiciel/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a>
   </div>
@@ -51,7 +51,7 @@
   <figure class="art-cover"><img src="../../images/sauvegarde-rancongiciel.svg" alt="Illustration de l’article : Rançongiciel&nbsp;: la sauvegarde qui sauve vraiment" decoding="async"></figure>
   <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>L’essentiel en 3 points</span><ol><li>Les attaquants cherchent les sauvegardes avant de chiffrer&nbsp;: il faut au moins une copie hors ligne ou immuable.</li><li>La règle 3-2-1-1-0 résume l’essentiel&nbsp;: trois copies, deux supports, une hors site, une intouchable, zéro erreur à la restauration.</li><li>Seule une restauration testée et chronométrée prouve qu’on saura redémarrer.</li></ol></div>
   
-<p>Un rançongiciel chiffre les fichiers et les serveurs, puis réclame une rançon pour les rendre. La plupart des groupes criminels pratiquent aussi la double extorsion&nbsp;: ils copient les données avant de les chiffrer et menacent de les publier. Surtout, avant de lancer le chiffrement, ils prennent le temps de chercher les sauvegardes pour les effacer ou les chiffrer elles aussi. Dans l’enquête annuelle de l’éditeur Sophos publiée en 2024, 94&nbsp;% des organisations touchées rapportaient une tentative de compromission de leurs sauvegardes.</p>
+<p>Un <a class="gl-term" href="../glossaire/#gl-rancongiciel">rançongiciel</a> chiffre les fichiers et les serveurs, puis réclame une rançon pour les rendre. La plupart des groupes criminels pratiquent aussi la double extorsion&nbsp;: ils copient les données avant de les chiffrer et menacent de les publier. Surtout, avant de lancer le <a class="gl-term" href="../glossaire/#gl-chiffrement">chiffrement</a>, ils prennent le temps de chercher les sauvegardes pour les effacer ou les chiffrer elles aussi. Dans l’enquête annuelle de l’éditeur Sophos publiée en 2024, 94&nbsp;% des organisations touchées rapportaient une tentative de compromission de leurs sauvegardes.</p>
 <h2 id="s-synchroniser-n-est-pas-sauvegarder" tabindex="-1">Synchroniser n’est pas sauvegarder</h2>
 <p>Première confusion à lever&nbsp;: un dossier synchronisé dans le cloud, ou deux disques en miroir, recopient tout, y compris les fichiers chiffrés par le rançongiciel. En quelques minutes, la «&nbsp;copie de secours&nbsp;» est aussi illisible que l’original. L’historique des versions aide, mais il disparaît si l’attaquant contrôle le compte. Une vraie sauvegarde est une copie indépendante, datée, que l’on peut restaurer à un instant choisi.</p>
 <h2 id="s-la-regle-3-2-1-1-0" tabindex="-1">La règle 3-2-1-1-0</h2>
@@ -59,7 +59,7 @@
 <li><div><strong>3 copies</strong> des données&nbsp;: l’original et deux sauvegardes.</div></li>
 <li><div><strong>2 supports différents</strong> (disques, bandes, stockage dans le cloud), pour qu’une même panne n’emporte pas tout.</div></li>
 <li><div><strong>1 copie hors site</strong>, loin du bâtiment, contre l’incendie, l’inondation ou le vol.</div></li>
-<li><div><strong>1 copie hors ligne ou immuable</strong>, que personne ne peut modifier ni supprimer depuis le réseau, même avec un compte administrateur.</div></li>
+<li><div><strong>1 copie hors ligne ou immuable</strong>, que personne ne peut modifier ni supprimer depuis le réseau, même avec un <a class="gl-term" href="../glossaire/#gl-admin">compte administrateur</a>.</div></li>
 <li><div><strong>0 erreur</strong>&nbsp;: des sauvegardes vérifiées automatiquement, et des restaurations réellement testées.</div></li>
 </ol>
 <h2 id="s-la-copie-que-l-attaquant-ne-peut-pas-toucher" tabindex="-1">La copie que l’attaquant ne peut pas toucher</h2>
@@ -68,7 +68,7 @@
 <h2 id="s-proteger-la-sauvegarde-elle-meme" tabindex="-1">Protéger la sauvegarde elle-même</h2>
 <ul>
 <li><strong>Des comptes à part.</strong> La console de sauvegarde n’utilise pas les comptes de l’annuaire principal (Active Directory)&nbsp;: si l’annuaire tombe aux mains de l’attaquant, la sauvegarde tient.</li>
-<li><strong>Une MFA résistante au phishing</strong> sur la console et sur le compte du stockage cloud.</li>
+<li><strong>Une <a class="gl-term" href="../glossaire/#gl-mfa">MFA</a> résistante au <a class="gl-term" href="../glossaire/#gl-phishing">phishing</a></strong> sur la console et sur le compte du stockage cloud.</li>
 <li><strong>Deux personnes pour détruire.</strong> Supprimer une sauvegarde ou réduire la durée de conservation demande une seconde validation, quand l’outil le permet.</li>
 <li><strong>Un réseau isolé.</strong> Le serveur de sauvegarde vit dans un segment séparé, joignable seulement par les flux indispensables.</li>
 <li><strong>Des alertes.</strong> Suppression en masse, tâche désactivée, durée de conservation modifiée&nbsp;: autant de signaux d’une attaque en préparation.</li>
@@ -81,7 +81,7 @@
 <li><div><strong>Alerter par un canal sûr.</strong> Prévenez le responsable sécurité et la direction par téléphone ou par une messagerie de secours&nbsp;: l’attaquant lit peut-être les emails.</div></li>
 <li><div><strong>Protéger les sauvegardes.</strong> Vérifiez que la copie hors ligne le reste, suspendez les tâches qui pourraient écraser de bonnes versions par des fichiers chiffrés, et changez les mots de passe des comptes de sauvegarde depuis un poste sain.</div></li>
 <li><div><strong>Garder les preuves.</strong> Notez les heures, photographiez la demande de rançon, listez les machines touchées ; n’effacez rien.</div></li>
-<li><div><strong>Appeler de l’aide.</strong> Prestataire de réponse à incident, assureur, plainte auprès de la police, autorité nationale de cybersécurité. Si des données personnelles sont touchées, le RGPD impose en Europe de prévenir l’autorité de protection des données sous 72&nbsp;heures.</div></li>
+<li><div><strong>Appeler de l’aide.</strong> Prestataire de <a class="gl-term" href="../glossaire/#gl-plan-reponse">réponse à incident</a>, assureur, plainte auprès de la police, autorité nationale de cybersécurité. Si des données personnelles sont touchées, le <a class="gl-term" href="../glossaire/#gl-rgpd">RGPD</a> impose en Europe de prévenir l’autorité de protection des données sous 72&nbsp;heures.</div></li>
 <li><div><strong>Ne pas payer dans la précipitation.</strong> Payer ne garantit ni le retour des données ni leur non-publication, et finance l’attaque suivante. Les autorités recommandent de ne pas payer.</div></li>
 </ol>
 <blockquote>Une sauvegarde n’existe vraiment que le jour où l’on a réussi à la restaurer.</blockquote>
@@ -96,7 +96,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>Comprendre la cyber</strong><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
-    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
+    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">Fait à la main, sans traceur ni cookie</span><nav class="foot-legal mono" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">Flux Atom des articles</a></nav></div>
 </footer>

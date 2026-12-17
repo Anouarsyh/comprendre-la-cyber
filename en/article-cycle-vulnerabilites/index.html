@@ -26,10 +26,10 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../style.css?v=202612161545">
-<link rel="stylesheet" href="../../pro.css?v=202612161545">
-<link rel="stylesheet" href="../../static.css?v=202612161545">
-<script src="../../theme.js?v=202612161545"></script>
+<link rel="stylesheet" href="../../style.css?v=202612171030">
+<link rel="stylesheet" href="../../pro.css?v=202612171030">
+<link rel="stylesheet" href="../../static.css?v=202612171030">
+<script src="../../theme.js?v=202612171030"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The vulnerability management lifecycle, without the jargon","description":"Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.","inLanguage":"en","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/en/article-cycle-vulnerabilites/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
@@ -39,19 +39,19 @@
   <div class="wrap top-in">
     <a class="logo" href="../../?lang=en#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Understanding Cyber</span></a>
     <nav class="mainnav st-nav" aria-label="Main menu">
-      <a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
+      <a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
     </nav>
     <a class="st-lang" href="../../fr/article-cycle-vulnerabilites/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a>
   </div>
 </header>
 <main id="main" tabindex="-1">
 <div class="art-lay"><article class="art" data-rich="1"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../../?lang=en#articles">Articles</a></li><li><span aria-current="page">The vulnerability management lifecycle, without the jargon</span></li></ol></nav>
-  <h1>The vulnerability management lifecycle, without the jargon</h1><p class="chapo">Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.</p>
+  <h1>The vulnerability management lifecycle, without the jargon</h1><p class="chapo">Scanning is not enough. What really protects you is a loop: know what you own, find the <a class="gl-term" href="../glossaire/#gl-vuln">flaws</a>, pick the ones that matter, fix them, check, then start again.</p>
   <div class="meta"><span>By the author</span><span>·</span><span class="art-rt" title="Estimated reading time: 2 minutes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>2 min read</span><span>·</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg> Cybersecurity</span></div><details class="toc"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Contents</span><span class="toc-n" aria-hidden="true">6</span></summary><nav aria-label="Article contents"><ol><li><a href="#s-1-inventory-you-can-t-protect-what-you-don-t-kno" data-to="s-1-inventory-you-can-t-protect-what-you-don-t-kno">1. Inventory: you can’t protect what you don’t know about</a></li><li><a href="#s-2-discovery-finding-the-flaws" data-to="s-2-discovery-finding-the-flaws">2. Discovery: finding the flaws</a></li><li><a href="#s-3-prioritization-the-real-skill" data-to="s-3-prioritization-the-real-skill">3. Prioritization: the real skill</a></li><li><a href="#s-4-remediation-fix-it-work-around-it-or-accept-it" data-to="s-4-remediation-fix-it-work-around-it-or-accept-it">4. Remediation: fix it, work around it or accept it</a></li><li><a href="#s-5-verification-trust-but-verify" data-to="s-5-verification-trust-but-verify">5. Verification: trust, but verify</a></li><li><a href="#s-6-oversight-learning-from-the-loop" data-to="s-6-oversight-learning-from-the-loop" aria-current="location">6. Oversight: learning from the loop</a></li></ol></nav></details>
   <figure class="art-cover"><img src="../../images/cycle-vulnerabilites.svg" alt="Article illustration: The vulnerability management lifecycle, without the jargon" decoding="async"></figure>
-  <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>The essentials in 3 points</span><ol><li>You can only protect what you know about: everything starts with an up-to-date inventory of assets and their owners.</li><li>The CVSS score is not enough: real-world exploitation, exposure and asset criticality decide the true priority.</li><li>A flaw is only closed once a new scan proves it is gone, and real fix times are measured every month.</li></ol></div>
+  <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>The essentials in 3 points</span><ol><li>You can only protect what you know about: everything starts with an up-to-date inventory of assets and their owners.</li><li>The <a class="gl-term" href="../glossaire/#gl-cvss">CVSS</a> score is not enough: real-world exploitation, exposure and asset criticality decide the true priority.</li><li>A flaw is only closed once a new scan proves it is gone, and real fix times are measured every month.</li></ol></div>
   
-<p>A vulnerability is a weakness in software, a configuration or a process that an attacker can exploit. Tens of thousands of new vulnerabilities are published every year under a CVE identifier: more than 40,000 in 2024 alone. No team can fix them all at once. So the real question is not “do we have flaws?” but “are we fixing the right ones, fast enough?” The answer is a loop with six steps.</p>
+<p>A vulnerability is a weakness in software, a configuration or a process that an attacker can exploit. Tens of thousands of new vulnerabilities are published every year under a <a class="gl-term" href="../glossaire/#gl-cve">CVE</a> identifier: more than 40,000 in 2024 alone. No team can fix them all at once. So the real question is not “do we have flaws?” but “are we fixing the right ones, fast enough?” The answer is a loop with six steps.</p>
 <h2 id="s-1-inventory-you-can-t-protect-what-you-don-t-kno" tabindex="-1">1. Inventory: you can’t protect what you don’t know about</h2>
 <p>Everything starts with a list of your assets: servers, workstations, applications, network devices, cloud services. For each one, record who owns it and how critical it is to the business. A forgotten server that never gets updated is often how attackers get in.</p>
 <h2 id="s-2-discovery-finding-the-flaws" tabindex="-1">2. Discovery: finding the flaws</h2>
@@ -59,12 +59,12 @@
 <h2 id="s-3-prioritization-the-real-skill" tabindex="-1">3. Prioritization: the real skill</h2>
 <p>The CVSS score, rated from 0 to 10 (version 4.0 since late 2023), measures how technically severe a flaw is, not how much risk it poses to <em>your</em> organization. To prioritize, ask three more questions:</p>
 <ul>
-<li><strong>Is it being exploited?</strong> The KEV catalog (<em>Known Exploited Vulnerabilities</em>) from the US agency CISA lists flaws with confirmed real-world exploitation. The EPSS score, published by FIRST, estimates the probability that a flaw will be exploited in the next 30 days.</li>
+<li><strong>Is it being exploited?</strong> The <a class="gl-term" href="../glossaire/#gl-kev">KEV catalog</a> (<em>Known Exploited Vulnerabilities</em>) from the US agency CISA lists flaws with confirmed real-world exploitation. The <a class="gl-term" href="../glossaire/#gl-epss">EPSS</a> score, published by FIRST, estimates the probability that a flaw will be exploited in the next 30 days.</li>
 <li><strong>Is it exposed?</strong> A flaw on a service reachable from the internet comes before the same flaw on an isolated server.</li>
 <li><strong>Is the asset critical?</strong> The payroll server does not carry the same weight as a test machine.</li>
 </ul>
 <h2 id="s-4-remediation-fix-it-work-around-it-or-accept-it" tabindex="-1">4. Remediation: fix it, work around it or accept it</h2>
-<p>Apply the patch when you can. If you can’t, reduce the risk another way: disable a service, restrict access, isolate a machine. If you decide to do nothing, write the decision down, have the asset owner sign it and review it on a set date: that is risk acceptance, not neglect.</p>
+<p>Apply the <a class="gl-term" href="../glossaire/#gl-correctif">patch</a> when you can. If you can’t, reduce the risk another way: disable a service, restrict access, isolate a machine. If you decide to do nothing, write the decision down, have the asset owner sign it and review it on a set date: that is risk acceptance, not neglect.</p>
 <h2 id="s-5-verification-trust-but-verify" tabindex="-1">5. Verification: trust, but verify</h2>
 <p>A closed ticket does not prove a flaw is gone: the patch may have failed, or reached only some of the machines. Run a new scan or a targeted test to confirm it.</p>
 <h2 id="s-6-oversight-learning-from-the-loop" tabindex="-1">6. Oversight: learning from the loop</h2>
@@ -81,7 +81,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>Understanding Cyber</strong><p>Personal content, for learning purposes. All examples are fictional.</p></div>
-    <nav class="foot-cols" aria-label="All content"><a href="../">All content</a><a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../../?lang=en#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
+    <nav class="foot-cols" aria-label="All content"><a href="../">All content</a><a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">Handmade, no trackers, no cookies</span><nav class="foot-legal mono" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed-en.xml">Atom feed of the articles</a></nav></div>
 </footer>

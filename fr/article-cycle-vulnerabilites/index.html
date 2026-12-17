@@ -26,10 +26,10 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../style.css?v=202612161545">
-<link rel="stylesheet" href="../../pro.css?v=202612161545">
-<link rel="stylesheet" href="../../static.css?v=202612161545">
-<script src="../../theme.js?v=202612161545"></script>
+<link rel="stylesheet" href="../../style.css?v=202612171030">
+<link rel="stylesheet" href="../../pro.css?v=202612171030">
+<link rel="stylesheet" href="../../static.css?v=202612171030">
+<script src="../../theme.js?v=202612171030"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Le cycle de gestion des vulnérabilités, sans jargon","description":"Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.","inLanguage":"fr","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
@@ -39,19 +39,19 @@
   <div class="wrap top-in">
     <a class="logo" href="../../?lang=fr#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comprendre la cyber</span></a>
     <nav class="mainnav st-nav" aria-label="Menu principal">
-      <a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
+      <a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
     </nav>
     <a class="st-lang" href="../../en/article-cycle-vulnerabilites/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a>
   </div>
 </header>
 <main id="main" tabindex="-1">
 <div class="art-lay"><article class="art" data-rich="1"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../../?lang=fr#articles">Articles</a></li><li><span aria-current="page">Le cycle de gestion des vulnérabilités, sans jargon</span></li></ol></nav>
-  <h1>Le cycle de gestion des vulnérabilités, sans jargon</h1><p class="chapo">Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</p>
+  <h1>Le cycle de gestion des vulnérabilités, sans jargon</h1><p class="chapo">Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les <a class="gl-term" href="../glossaire/#gl-vuln">failles</a>, choisir les bonnes, les corriger, vérifier, puis recommencer.</p>
   <div class="meta"><span>Par l’auteur</span><span>·</span><span class="art-rt" title="Temps de lecture estimé : 2 minutes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>2 min de lecture</span><span>·</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg> Cybersécurité</span></div><details class="toc"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Sommaire</span><span class="toc-n" aria-hidden="true">6</span></summary><nav aria-label="Sommaire de l’article"><ol><li><a href="#s-1-inventaire-on-ne-protege-pas-ce-qu-on-ne-conna" data-to="s-1-inventaire-on-ne-protege-pas-ce-qu-on-ne-conna">1. Inventaire : on ne protège pas ce qu’on ne connaît pas</a></li><li><a href="#s-2-decouverte-trouver-les-failles" data-to="s-2-decouverte-trouver-les-failles">2. Découverte : trouver les failles</a></li><li><a href="#s-3-priorisation-la-vraie-competence" data-to="s-3-priorisation-la-vraie-competence">3. Priorisation : la vraie compétence</a></li><li><a href="#s-4-remediation-corriger-contourner-ou-assumer" data-to="s-4-remediation-corriger-contourner-ou-assumer">4. Remédiation : corriger, contourner ou assumer</a></li><li><a href="#s-5-verification-faire-confiance-mais-controler" data-to="s-5-verification-faire-confiance-mais-controler">5. Vérification : faire confiance, mais contrôler</a></li><li><a href="#s-6-pilotage-apprendre-de-la-boucle" data-to="s-6-pilotage-apprendre-de-la-boucle" aria-current="location">6. Pilotage : apprendre de la boucle</a></li></ol></nav></details>
   <figure class="art-cover"><img src="../../images/cycle-vulnerabilites.svg" alt="Illustration de l’article : Le cycle de gestion des vulnérabilités, sans jargon" decoding="async"></figure>
-  <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>L’essentiel en 3 points</span><ol><li>On ne protège que ce qu’on connaît : tout commence par un inventaire à jour des actifs et de leurs responsables.</li><li>La note CVSS ne suffit pas : l’exploitation réelle, l’exposition et la criticité de l’actif décident de la vraie priorité.</li><li>Une faille n’est fermée que lorsqu’un nouveau scan prouve qu’elle a disparu, et le délai réel se mesure chaque mois.</li></ol></div>
+  <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>L’essentiel en 3 points</span><ol><li>On ne protège que ce qu’on connaît : tout commence par un inventaire à jour des actifs et de leurs responsables.</li><li>La note <a class="gl-term" href="../glossaire/#gl-cvss">CVSS</a> ne suffit pas : l’exploitation réelle, l’exposition et la criticité de l’actif décident de la vraie priorité.</li><li>Une faille n’est fermée que lorsqu’un nouveau scan prouve qu’elle a disparu, et le délai réel se mesure chaque mois.</li></ol></div>
   
-<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant CVE : plus de 40 000 rien qu’en 2024. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
+<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant <a class="gl-term" href="../glossaire/#gl-cve">CVE</a> : plus de 40 000 rien qu’en 2024. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
 <h2 id="s-1-inventaire-on-ne-protege-pas-ce-qu-on-ne-conna" tabindex="-1">1. Inventaire : on ne protège pas ce qu’on ne connaît pas</h2>
 <p>Tout commence par la liste des actifs : serveurs, postes de travail, applications, équipements réseau, services cloud. Pour chacun, on note qui en est responsable et à quel point il est critique pour l’activité. Un serveur oublié, jamais mis à jour, est souvent la porte d’entrée d’une attaque.</p>
 <h2 id="s-2-decouverte-trouver-les-failles" tabindex="-1">2. Découverte : trouver les failles</h2>
@@ -59,12 +59,12 @@
 <h2 id="s-3-priorisation-la-vraie-competence" tabindex="-1">3. Priorisation : la vraie compétence</h2>
 <p>Le score CVSS, noté de 0 à 10 (version 4.0 depuis fin 2023), mesure la gravité technique d’une faille, pas le risque pour <em>votre</em> organisation. Pour prioriser, on ajoute trois questions :</p>
 <ul>
-<li><strong>Est-elle exploitée ?</strong> Le catalogue KEV (<em>Known Exploited Vulnerabilities</em>) de l’agence américaine CISA recense les failles dont l’exploitation réelle est avérée. Le score EPSS, publié par le FIRST, estime la probabilité qu’une faille soit exploitée dans les 30 prochains jours.</li>
+<li><strong>Est-elle exploitée ?</strong> Le <a class="gl-term" href="../glossaire/#gl-kev">catalogue KEV</a> (<em>Known Exploited Vulnerabilities</em>) de l’agence américaine CISA recense les failles dont l’exploitation réelle est avérée. Le score <a class="gl-term" href="../glossaire/#gl-epss">EPSS</a>, publié par le FIRST, estime la probabilité qu’une faille soit exploitée dans les 30 prochains jours.</li>
 <li><strong>Est-elle exposée ?</strong> Une faille sur un service accessible depuis Internet passe avant la même faille sur un serveur isolé.</li>
 <li><strong>L’actif est-il critique ?</strong> Le serveur de paie n’a pas le même poids que la machine de test.</li>
 </ul>
 <h2 id="s-4-remediation-corriger-contourner-ou-assumer" tabindex="-1">4. Remédiation : corriger, contourner ou assumer</h2>
-<p>On applique le correctif quand c’est possible. Sinon, on réduit le risque autrement : désactiver un service, filtrer un accès, isoler une machine. Si l’on décide de ne rien faire, la décision est écrite, signée par le responsable de l’actif et revue à date fixe : c’est une acceptation du risque, pas un oubli.</p>
+<p>On applique le <a class="gl-term" href="../glossaire/#gl-correctif">correctif</a> quand c’est possible. Sinon, on réduit le risque autrement : désactiver un service, filtrer un accès, isoler une machine. Si l’on décide de ne rien faire, la décision est écrite, signée par le responsable de l’actif et revue à date fixe : c’est une acceptation du risque, pas un oubli.</p>
 <h2 id="s-5-verification-faire-confiance-mais-controler" tabindex="-1">5. Vérification : faire confiance, mais contrôler</h2>
 <p>Un ticket fermé ne prouve pas qu’une faille a disparu : le correctif a pu échouer, ou ne s’appliquer qu’à une partie des machines. On relance un scan ou un test ciblé pour le confirmer.</p>
 <h2 id="s-6-pilotage-apprendre-de-la-boucle" tabindex="-1">6. Pilotage : apprendre de la boucle</h2>
@@ -81,7 +81,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>Comprendre la cyber</strong><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
-    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../../?lang=fr#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
+    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">Fait à la main, sans traceur ni cookie</span><nav class="foot-legal mono" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">Flux Atom des articles</a></nav></div>
 </footer>

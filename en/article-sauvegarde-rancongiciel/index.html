@@ -26,10 +26,10 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../style.css?v=202612161545">
-<link rel="stylesheet" href="../../pro.css?v=202612161545">
-<link rel="stylesheet" href="../../static.css?v=202612161545">
-<script src="../../theme.js?v=202612161545"></script>
+<link rel="stylesheet" href="../../style.css?v=202612171030">
+<link rel="stylesheet" href="../../pro.css?v=202612171030">
+<link rel="stylesheet" href="../../static.css?v=202612171030">
+<script src="../../theme.js?v=202612171030"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ransomware: the backup that actually saves you","description":"Having backups is not enough: attackers look for them and destroy them first. Here is how to keep one they can’t touch, and prove that it gets you back up and running.","inLanguage":"en","datePublished":"2026-12-15","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/en/article-sauvegarde-rancongiciel/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
@@ -39,7 +39,7 @@
   <div class="wrap top-in">
     <a class="logo" href="../../?lang=en#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Understanding Cyber</span></a>
     <nav class="mainnav st-nav" aria-label="Main menu">
-      <a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
+      <a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
     </nav>
     <a class="st-lang" href="../../fr/article-sauvegarde-rancongiciel/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a>
   </div>
@@ -51,7 +51,7 @@
   <figure class="art-cover"><img src="../../images/sauvegarde-rancongiciel.svg" alt="Article illustration: Ransomware: the backup that actually saves you" decoding="async"></figure>
   <div class="box essentials"><span class="kicker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>The essentials in 3 points</span><ol><li>Attackers look for backups before they encrypt: you need at least one offline or immutable copy.</li><li>The 3-2-1-1-0 rule sums it up: three copies, two media, one off site, one untouchable, zero restore errors.</li><li>Only a tested, timed restore proves you will be able to restart.</li></ol></div>
   
-<p>Ransomware encrypts files and servers, then demands a ransom to restore them. Most criminal groups also practice double extortion: they copy the data before encrypting it and threaten to publish it. Above all, before starting the encryption, they take the time to find the backups and delete or encrypt them too. In the annual survey published by the security vendor Sophos in 2024, 94% of organizations hit said attackers had tried to compromise their backups.</p>
+<p><a class="gl-term" href="../glossaire/#gl-rancongiciel">Ransomware</a> encrypts files and servers, then demands a ransom to restore them. Most criminal groups also practice double extortion: they copy the data before encrypting it and threaten to publish it. Above all, before starting the <a class="gl-term" href="../glossaire/#gl-chiffrement">encryption</a>, they take the time to find the backups and delete or encrypt them too. In the annual survey published by the security vendor Sophos in 2024, 94% of organizations hit said attackers had tried to compromise their backups.</p>
 <h2 id="s-syncing-is-not-backing-up" tabindex="-1">Syncing is not backing up</h2>
 <p>A first confusion to clear up: a folder synced to the cloud, or two mirrored disks, copy everything, including the files the ransomware has encrypted. Within minutes, the “spare copy” is as unreadable as the original. Version history helps, but it disappears if the attacker controls the account. A real backup is an independent, dated copy that you can restore to a point in time of your choosing.</p>
 <h2 id="s-the-3-2-1-1-0-rule" tabindex="-1">The 3-2-1-1-0 rule</h2>
@@ -59,7 +59,7 @@
 <li><div><strong>3 copies</strong> of the data: the original and two backups.</div></li>
 <li><div><strong>2 different media</strong> (disks, tapes, cloud storage), so that a single failure can’t take everything.</div></li>
 <li><div><strong>1 copy off site</strong>, away from the building, in case of fire, flood or theft.</div></li>
-<li><div><strong>1 copy offline or immutable</strong>, which no one can change or delete over the network, even with an administrator account.</div></li>
+<li><div><strong>1 copy offline or immutable</strong>, which no one can change or delete over the network, even with an <a class="gl-term" href="../glossaire/#gl-admin">administrator account</a>.</div></li>
 <li><div><strong>0 errors</strong>: backups checked automatically, and restores actually tested.</div></li>
 </ol>
 <h2 id="s-the-copy-attackers-can-t-touch" tabindex="-1">The copy attackers can’t touch</h2>
@@ -68,7 +68,7 @@
 <h2 id="s-protecting-the-backup-itself" tabindex="-1">Protecting the backup itself</h2>
 <ul>
 <li><strong>Separate accounts.</strong> The backup console doesn’t use accounts from the main directory (Active Directory): if the directory falls into the attacker’s hands, the backup still holds.</li>
-<li><strong>Phishing-resistant MFA</strong> on the console and on the cloud storage account.</li>
+<li><strong>Phishing-resistant <a class="gl-term" href="../glossaire/#gl-mfa">MFA</a></strong> on the console and on the cloud storage account.</li>
 <li><strong>Two people to destroy.</strong> Deleting a backup or shortening the retention period requires a second approval, where the tool supports it.</li>
 <li><strong>An isolated network.</strong> The backup server lives in a separate segment, reachable only through the connections it really needs.</li>
 <li><strong>Alerts.</strong> Mass deletion, a disabled job, a changed retention period: all signs of an attack in the making.</li>
@@ -81,7 +81,7 @@
 <li><div><strong>Raise the alarm on a safe channel.</strong> Alert the security lead and management by phone or a backup messaging app: the attacker may be reading your email.</div></li>
 <li><div><strong>Protect the backups.</strong> Check that the offline copy stays offline, pause jobs that could overwrite good versions with encrypted files, and change the backup account passwords from a clean computer.</div></li>
 <li><div><strong>Keep the evidence.</strong> Note the times, photograph the ransom note, list the affected machines; delete nothing.</div></li>
-<li><div><strong>Call for help.</strong> Incident response provider, insurer, a report to the police, the national cybersecurity authority. If personal data is affected, in Europe the GDPR requires notifying the data protection authority within 72 hours.</div></li>
+<li><div><strong>Call for help.</strong> <a class="gl-term" href="../glossaire/#gl-plan-reponse">Incident response</a> provider, insurer, a report to the police, the national cybersecurity authority. If personal data is affected, in Europe the <a class="gl-term" href="../glossaire/#gl-rgpd">GDPR</a> requires notifying the data protection authority within 72 hours.</div></li>
 <li><div><strong>Don’t rush to pay.</strong> Paying guarantees neither getting the data back nor keeping it from being published, and it funds the next attack. The authorities advise against paying.</div></li>
 </ol>
 <blockquote>A backup only truly exists on the day you have successfully restored it.</blockquote>
@@ -96,7 +96,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>Understanding Cyber</strong><p>Personal content, for learning purposes. All examples are fictional.</p></div>
-    <nav class="foot-cols" aria-label="All content"><a href="../">All content</a><a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../../?lang=en#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
+    <nav class="foot-cols" aria-label="All content"><a href="../">All content</a><a href="../../?lang=en#articles">Articles</a><a href="../../?lang=en#outils">Tools</a><a href="../../?lang=en#jeux">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
   </div>
   <div class="wrap foot-base"><span class="mono">Handmade, no trackers, no cookies</span><nav class="foot-legal mono" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed-en.xml">Atom feed of the articles</a></nav></div>
 </footer>

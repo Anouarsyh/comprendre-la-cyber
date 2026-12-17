@@ -29,12 +29,12 @@ const clip = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); return s.length <= n
 const MARK = (/<svg class="mark"[\s\S]*?<\/svg>/.exec(html) || [''])[0];
 
 const T = {
-  fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Menu principal', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', services: 'Services', about: 'À propos', contact: 'Contact',
+  fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Menu principal', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', services: 'Services', about: 'À propos', contact: 'Contact', gl: 'Glossaire',
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif : il se joue dans votre navigateur.',
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
         note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', },
-  en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact',
+  en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact', gl: 'Glossary',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
@@ -80,6 +80,7 @@ async function boot(lang) {
 /* ---------- nettoyage d'un fragment rendu ---------- */
 function clean(node, ctx) {
   const d = node.ownerDocument;
+  node.querySelectorAll('button.gl-term').forEach(b => { const a = d.createElement('a'); a.className = 'gl-term'; a.setAttribute('data-glst', b.getAttribute('data-gl')); a.textContent = b.textContent; b.replaceWith(a); });
   node.querySelectorAll('script, form, input, select, textarea, button, canvas, [role=status], [aria-live], .art-share, .vf, .po-up, .sh-url, .sg-priv').forEach(e => e.remove());
   node.querySelectorAll('[class]').forEach(e => {
     e.classList.remove('fade-up', 'rv', 'in', 'd1', 'd2', 'd3', 'd4');
@@ -88,6 +89,7 @@ function clean(node, ctx) {
   node.querySelectorAll('[style*="--i"]').forEach(e => e.removeAttribute('style'));
   node.querySelectorAll('a[data-to]').forEach(a => a.setAttribute('href', '#' + a.getAttribute('data-to')));
   node.querySelectorAll('a[href]').forEach(a => { a.setAttribute('href', link(a.getAttribute('href'), node, ctx)); });
+  node.querySelectorAll('a[data-glst]').forEach(a => { const id = a.getAttribute('data-glst'); a.removeAttribute('data-glst'); a.setAttribute('href', node.querySelector('[id="gl-' + id + '"]') ? '#gl-' + id : (ctx.pages.has('glossaire') ? (ctx.depth === 2 ? '../' : '') + 'glossaire/' : up(ctx.depth) + '?lang=' + ctx.lang + '#glossaire') + '#gl-' + id); });
   node.querySelectorAll('img[src], source[src]').forEach(e => e.setAttribute('src', rel(e.getAttribute('src'), ctx.depth)));
   node.querySelectorAll('[aria-controls], [aria-expanded], [aria-current]').forEach(e => { e.removeAttribute('aria-controls'); e.removeAttribute('aria-expanded'); });
   return node;
@@ -147,7 +149,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
   <div class="wrap top-in">
     <a class="logo" href="${spa('accueil')}">${MARK}<span>${t.site}</span></a>
     <nav class="mainnav st-nav" aria-label="${t.nav}">
-      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
+      <a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
     </nav>
     <a class="st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a>
   </div>
@@ -158,7 +160,7 @@ ${body}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><strong>${t.site}</strong><p>${t.note}</p></div>
-    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${spa('contact')}">${t.contact}</a>${LI ? `<a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a>` : ''}</nav>
+    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${spa('contact')}">${t.contact}</a>${LI ? `<a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a>` : ''}</nav>
   </div>
   <div class="wrap foot-base"><span class="mono">${t.base}</span><nav class="foot-legal mono" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
@@ -177,7 +179,8 @@ const slugs = app.w.eval('ARTICLES.map(a => [a.slug, a.pub || ""])');
 const ids = [
   ...slugs.map(([s]) => 'article-' + s),
   ...Object.keys(R).filter(r => r.startsWith('outil-')),
-  ...Object.keys(R).filter(r => r.startsWith('jeu-'))
+  ...Object.keys(R).filter(r => r.startsWith('jeu-')),
+  ...(R.glossaire ? ['glossaire'] : [])
 ];
 const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
 const kind = id => id.startsWith('article-') ? 'art' : id.startsWith('outil-') ? 'tool' : id.startsWith('jeu-') ? 'game' : 'page';
@@ -211,7 +214,7 @@ for (const lang of LANGS) {
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
       body = head.outerHTML + '\n' + cta + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
-      scope.querySelectorAll('.pp-priv').forEach(n => n.remove());
+      scope.querySelectorAll('.pp-priv, .gl-tools').forEach(n => n.remove());
       clean(scope, ctx);
       body = scope.innerHTML;
     }
