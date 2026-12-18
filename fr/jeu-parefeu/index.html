@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pare-feu express · Comprendre la cyber</title>
+<meta name="description" content="Vous êtes le pare-feu. Des paquets arrivent : laissez passer ceux que la règle autorise, bloquez les autres. Attention, la règle change toutes les 20 secondes.">
+<link rel="canonical" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/">
+<link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/">
+<link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-parefeu/">
+<link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/">
+<link rel="alternate" type="application/atom+xml" title="Flux Atom des articles" href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre la cyber">
+<meta property="og:title" content="Pare-feu express">
+<meta property="og:description" content="Vous êtes le pare-feu. Des paquets arrivent : laissez passer ceux que la règle autorise, bloquez les autres. Attention, la règle change toutes les 20 secondes.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css?v=202612182115">
+<link rel="stylesheet" href="../../pro.css?v=202612182115">
+<link rel="stylesheet" href="../../static.css?v=202612182115">
+<script src="../../theme.js?v=202612182115"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pare-feu express","description":"Vous êtes le pare-feu. Des paquets arrivent : laissez passer ceux que la règle autorise, bloquez les autres. Attention, la règle change toutes les 20 secondes.","inLanguage":"fr","url":"https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
+</head>
+<body class="static">
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../?lang=fr#accueil"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="url(#lg)"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comprendre la cyber</span></a>
+    <nav class="mainnav st-nav" aria-label="Menu principal">
+      <a href="../debuter/">Débuter</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
+    </nav>
+    <a class="st-lang" href="../../en/jeu-parefeu/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap page-h has-pic"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../../?lang=fr#jeux">Jeux</a></li><li><a href="../../?lang=fr#jeux-detente">Détente</a></li><li><span aria-current="page">Pare-feu express</span></li></ol></nav><div><span class="ico big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="7" height="18" rx="1"></rect><path d="M14 12h7M3 8h7M3 16h7"></path></svg></span><span class="kicker fam-badge fam-fun"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5c1.9 2 5.1 2 7 0"></path><path d="M9 9.5h.01M15 9.5h.01"></path></svg>Jeu de détente</span><h1>Pare-feu express</h1><p class="lead">Vous êtes le pare-feu. Des paquets arrivent&nbsp;: laissez passer ceux que la règle autorise, bloquez les autres. Attention, la règle change toutes les 20 secondes.</p></div><figure class="ph-pic"><img src="../../images/jeu-parefeu.svg" alt="" decoding="async"></figure></div>
+<section class="wrap st-cta" aria-label="Pare-feu express"><div class="st-cta-in"><p>Ce jeu est interactif : il se joue dans votre navigateur.</p><a class="btn" href="../../?lang=fr#jeu-parefeu">Lancer le jeu →</a></div></section>
+<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Contenus liés</span><h2 id="rel-h">Pour aller plus loin</h2></div><a class="more" href="../../?lang=fr#jeux-detente">Tous les jeux de détente <span class="arrow">→</span></a></div>
+  <div class="cards"><a class="card rel-card" href="../jeu-morpion/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg></span><span class="rel-t">Jeu de détente</span><h3>Morpion contre la machine</h3><p>Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul&nbsp;?</p><span class="go">Ouvrir</span></a><a class="card rel-card" href="../jeu-serpent/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c0-3 2-4 4-4s4 1 4-2-2-3-2-5a3 3 0 0 1 6 0"></path><circle cx="17.5" cy="7" r=".6"></circle><rect x="16" y="15" width="4" height="4" rx="1"></rect></svg></span><span class="rel-t">Jeu de détente</span><h3>Serpent de données</h3><p>Ramassez les paquets de données, évitez les pare-feu et votre propre queue.</p><span class="go">Ouvrir</span></a><a class="card rel-card" href="../jeu-code/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M7 12h.01M11 12h.01M15 12h.01"></path><path d="M18 10v4"></path></svg></span><span class="rel-t">Jeu de détente</span><h3>Casse-code</h3><p>Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.</p><span class="go">Ouvrir</span></a></div>
+  <nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../jeu-pixels/" rel="prev"><small>← Précédent</small><b>Pixels cachés</b></a><a class="nx" href="../jeu-morpion/" rel="next"><small>Suivant →</small><b>Morpion contre la machine</b></a></nav></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><strong>Comprendre la cyber</strong><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <nav class="foot-cols" aria-label="Tous les contenus"><a href="../">Tous les contenus</a><a href="../../?lang=fr#articles">Articles</a><a href="../../?lang=fr#outils">Outils</a><a href="../../?lang=fr#jeux">Jeux</a><a href="../debuter/">Débuter</a><a href="../glossaire/">Glossaire</a><a href="../fiches/">Fiches mémo</a><a href="../../?lang=fr#contact">Contact</a><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></nav>
+  </div>
+  <div class="wrap foot-base"><span class="mono">Fait à la main, sans traceur ni cookie</span><nav class="foot-legal mono" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml">Flux Atom des articles</a></nav></div>
+</footer>
+</body>
+</html>

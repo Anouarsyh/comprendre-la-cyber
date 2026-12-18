@@ -1,0 +1,83 @@
+/* =========================================================
+   Jeu « Pare-feu express » (game-parefeu.js).
+   Uniquement des jetons du thème : Nuit, Jour et Terminal.
+   Les paquets se distinguent par leur forme et leur étiquette ;
+   la couleur ne fait que doubler l'étiquette.
+   ========================================================= */
+.pf-wrap{padding-bottom:56px}
+.pf-game{display:grid;gap:14px;max-width:900px}
+.pf-game .i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* menu */
+.pf-menu{display:grid;gap:10px}
+.pf-mode{display:flex;flex-wrap:wrap;gap:8px}
+.pf-mode button{min-width:130px}
+.pf-mode button[aria-pressed="true"]{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 16%,var(--card));color:var(--ink);font-weight:700}
+.pf-mode-d,.pf-calm{margin:0;max-width:70ch}
+
+/* bandeau, règle */
+.pf-hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:14.5px;color:var(--mute)}
+.pf-hud b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-lives{display:inline-flex;align-items:center;gap:6px}
+.pf-heart .i{width:16px;height:16px;color:var(--line2)}
+.pf-heart.on .i{color:var(--red);fill:currentColor}
+.pf-rule{padding:12px 16px;border:1px solid var(--line2);border-left:4px solid var(--a2);border-radius:var(--r);background:var(--card)}
+.pf-rule .kicker{margin-bottom:4px}
+.pf-rule-t{margin:0;font-size:clamp(17px,2vw,20px);font-weight:700;color:var(--ink)}
+.pf-rule .small{margin:4px 0 0}
+.pf-new-rule{animation:pf-rule .9s var(--ease-out)}
+@keyframes pf-rule{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a2) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+
+/* terrain : trois voies vers le pare-feu (à droite) */
+.pf-field{position:relative;display:grid;gap:6px;padding:8px 64px 8px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);overflow:hidden;user-select:none;-webkit-user-select:none}
+.pf-lane{position:relative;height:60px;border-radius:10px;background:var(--panel);border:1px dashed var(--line)}
+.pf-lane-n{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:600 12px/1 var(--mono);color:var(--faint)}
+.pf-gate{position:absolute;right:8px;top:8px;bottom:8px;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:2px solid var(--a1);background:color-mix(in srgb,var(--a1) 14%,var(--bg2));color:var(--ink)}
+.pf-gate .i{width:24px;height:24px}
+.pf-gate span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pf-pk{position:absolute;left:4px;top:4px;width:52px;height:52px;display:grid;place-items:center;will-change:transform}
+.pf-pk svg{position:absolute;inset:4px;width:44px;height:44px;fill:color-mix(in srgb,var(--k) 22%,var(--bg2));stroke:var(--k);stroke-width:2.5}
+.pf-pk span{position:relative;font:800 10px/1 var(--mono);letter-spacing:.02em;color:var(--ink);padding-top:4px}
+.pf-triangle span{padding-top:12px}
+.pf-l-web{--k:var(--a2)}.pf-l-mail{--k:var(--amber)}.pf-l-admin{--k:var(--red)}
+.pf-l-admin svg{stroke-dasharray:5 3}
+.pf-front svg{stroke-width:4;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--k) 70%,transparent))}
+.pf-front::after{content:"";position:absolute;inset:-3px;border:2px solid var(--ink);border-radius:50%;opacity:.55}
+.pf-out-pass{transition:transform .4s var(--ease),opacity .4s;opacity:0;transform:translateX(120%) !important}
+.pf-out-block{transition:transform .4s var(--ease),opacity .4s;opacity:0}
+.pf-err{animation:pf-err .35s}
+@keyframes pf-err{30%{border-color:var(--red)}60%{transform:translateX(-4px)}}
+.pf-paused{opacity:.6}
+.pf-turnbased .pf-lane{height:60px}
+
+.pf-now{margin:0;font-weight:650;color:var(--ink);min-height:1.6em}
+.pf-msg{margin:0;min-height:1.6em;color:var(--mute)}
+.pf-ctl{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.pf-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-size:16.5px;font-weight:700}
+.pf-b .i{width:22px;height:22px}
+.pf-b kbd{font:600 11px/1 var(--mono);opacity:.75;padding:3px 5px;border:1px solid currentColor;border-radius:4px}
+.pf-pass{--k:var(--green)}
+.pf-block{background:var(--card2);color:var(--ink);border:2px solid var(--red)}
+.pf-pz{display:inline-flex;align-items:center;gap:6px}
+
+/* fin de partie */
+.pf-res .big{font-variant-numeric:tabular-nums}
+.pf-new{color:var(--green)}
+.pf-fact{border-left:4px solid var(--a2)}
+.pf-fact-h{font-size:19px;margin:0 0 6px;outline:none}
+.pf-fact-h:focus-visible{outline:2px solid var(--a2);outline-offset:4px;border-radius:6px}
+.pf-fact p{margin:0 0 6px}
+
+:root[data-theme=terminal] .pf-field,:root[data-theme=terminal] .pf-rule,:root[data-theme=terminal] .pf-lane{border-radius:6px}
+@media(max-width:600px){
+  .pf-field{padding-right:52px}
+  .pf-gate{width:38px}
+  .pf-ctl{grid-template-columns:1fr 1fr}
+  .pf-pz{grid-column:1 / -1}
+  .pf-b kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .pf-new-rule,.pf-err{animation:none}
+  .pf-out-pass,.pf-out-block{transition:none}
+}
+@media print{.pf-ctl,.pf-field{display:none}}

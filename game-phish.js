@@ -39,7 +39,7 @@ const TX = {
   mfaTitle:'Demande de connexion', mfaQ:'Est-ce vous qui essayez de vous connecter ?', mfaOk:'Approuver', mfaNo:'Refuser',
   oaTitle:'Une application demande l’accès à votre compte', oaPub:'Éditeur', oaWants:'Elle pourra :', oaAllow:'Accepter', oaDeny:'Annuler',
   fakeBtn:'(image : les boutons ne sont pas cliquables)',
-  wasPh:'c’était un piège', tip:'Bon réflexe :',
+  wasPh:'c’était un piège', tip:'Bon réflexe :', clueSr:n => `Indice ${n}, surligné dans le message :`,
   good:'Bon score. Relisez les explications des messages manqués.', end:n => `${n} messages, dont des SMS, un QR code et une demande de validation : les pièges ne passent pas que par l’email.`,
   toPro:'Passer au niveau Pro', toDeb:'Revenir au niveau Débutant', xray:'Radiographier un email suspect',
   src:'Sources : Cybermalveillance.gouv.fr (smishing, quishing), CISA (fatigue MFA, 2022 ; guide contre l’hameçonnage, 2023).'
@@ -52,7 +52,7 @@ const TX = {
   mfaTitle:'Sign-in request', mfaQ:'Are you trying to sign in?', mfaOk:'Approve', mfaNo:'Deny',
   oaTitle:'An app is asking for access to your account', oaPub:'Publisher', oaWants:'It will be able to:', oaAllow:'Accept', oaDeny:'Cancel',
   fakeBtn:'(picture: the buttons cannot be clicked)',
-  wasPh:'it was a trap', tip:'Good habit:',
+  wasPh:'it was a trap', tip:'Good habit:', clueSr:n => `Clue ${n}, highlighted in the message:`,
   good:'Good score. Reread the explanations for the messages you missed.', end:n => `${n} messages, including texts, a QR code and an approval request: traps don’t only come by email.`,
   toPro:'Try the Pro level', toDeb:'Back to the Beginner level', xray:'X-ray a suspicious email',
   src:'Sources: Cybermalveillance.gouv.fr (smishing, quishing), CISA (MFA fatigue, 2022; phishing guidance, 2023).'
@@ -166,11 +166,116 @@ const NEW = {
  }
 };
 
+/* Lot jeux 2 : après la réponse, les indices s’allument dans le message. Pour chaque puce de l’explication (why), dans le même
+   ordre, l’endroit du message qu’elle désigne : un extrait exact du texte affiché, ou un repère (@de expéditeur, @subj objet,
+   @url adresse affichée, @pj pièce jointe, @ctx contexte, @perms droits demandés, @btns boutons, @body le message entier).
+   mail : les huit emails de data.js / data-en.js (PHISH), deb et pro : les scénarios NEW ci-dessus, dans le même ordre. */
+const HL = {
+ fr: {
+  mail: [
+   ['-verification', 'dans les 24 heures', 'confirmez vos identifiants'],
+   ['rh@entreprise.example', '@body', 'l’intranet habituel'],
+   ['12,90 €', 'Votre colis n°', 'colisexpress-livraison.example.info'],
+   ['Urgent et confidentiel', 'mail-perso.example', 'effectues un virement'],
+   ['Si c’est vous, vous n’avez rien à faire.', 'ouvrez l’application CloudNote', 'comptes.cloudnote.example'],
+   ['@pj', 'Un document a été partagé avec vous.', 'docs-cloudnote-share.example.com'],
+   ['entreprlse', 'Validez votre compte', 'Les nouveaux messages seront refusés.'],
+   ['vous êtes inscrit à notre club', '@body', 'lien de désinscription']
+  ],
+  deb: [
+   ['1,99 €', '@de', '@url'],
+   ['@de', 'par-dessus les instructions habituelles', '@url'],
+   ['@ctx', '4e demande en 3 minutes', '@btns'],
+   ['appelez immédiatement notre service fraude', '@de', '849,00 €'],
+   ['@ctx', 'Ne le communiquez à personne', 'votre code de connexion est 482913']
+  ],
+  pro: [
+   ['@perms', '@subj', 'Éditeur non vérifié'],
+   ['@ctx', 'Merci d’approuver la prochaine', '@de'],
+   ['@ctx', 'Votre ville, réseau de l’entreprise', 'Celui affiché sur votre écran'],
+   ['scannez ce QR code', 'comptes-entreprise.example.net', 'avant 17 h'],
+   ['nos nouvelles coordonnées bancaires', 'qui arrive à échéance vendredi', '@pj'],
+   ['appelez notre service d’annulation', '@ctx', '0X XX XX XX XX'],
+   ['@de', '@url', 'sera désactivé ce soir'],
+   ['dsi@entreprise.example', 'Vous n’avez rien à faire.', 'publié sur l’intranet'],
+   ['ines.projet@entreprise.example', '@url', '@body']
+  ]
+ },
+ en: {
+  mail: [
+   ['-verification', 'within 24 hours.', 'confirm your login details'],
+   ['hr@company.example', '@body', 'the usual intranet'],
+   ['€12.90', 'Your parcel no.', 'parcelexpress-delivery.example.info'],
+   ['Urgent and confidential', 'personal-mail.example', 'make a transfer'],
+   ['If this was you, you don’t need to do anything.', 'open the CloudNote app', 'accounts.cloudnote.example'],
+   ['@pj', 'A document has been shared with you.', 'docs-cloudnote-share.example.com'],
+   ['cornpany', 'Validate your account', 'New messages will be rejected.'],
+   ['because you joined our club', '@body', 'unsubscribe link']
+  ],
+  deb: [
+   ['€1.99', '@de', '@url'],
+   ['@de', 'over the usual instructions', '@url'],
+   ['@ctx', '4th request in 3 minutes', '@btns'],
+   ['call our fraud team immediately', '@de', '€849.00'],
+   ['@ctx', 'Don’t share it with anyone', 'your sign-in code is 482913']
+  ],
+  pro: [
+   ['@perms', '@subj', 'Unverified publisher'],
+   ['@ctx', 'Please approve the next one', '@de'],
+   ['@ctx', 'Your town, company network', 'The one on your screen'],
+   ['scan this QR code', 'company-accounts.example.net', 'before 5 pm'],
+   ['our new bank details', 'due on Friday', '@pj'],
+   ['call our cancellation team', '@ctx', '0X XX XX XX XX'],
+   ['@de', '@url', 'will be disabled tonight'],
+   ['it@company.example', 'You don’t need to do anything.', 'Details are on the intranet'],
+   ['ines.project@company.example', '@url', '@body']
+  ]
+ }
+};
+const SPOT = {'@subj': '#p-subj', '@url': '.fake', '@pj': '.att', '@ctx': '.ph-ctx', '@perms': '.ph-notif ul', '@btns': '.ph-fakebtns', '@body': '.mail-b'};
+const flat = v => String(v).replace(/[\u00a0\u202f]/g, ' ');
+const bubble = n => `<span class="ph-n" aria-hidden="true">${n}</span>`;
+/* Allume l’indice n dans la carte : renvoie true si l’endroit a été trouvé */
+function spot(box, what, n){
+  const tag = el => { el.classList.add('ph-hl'); el.dataset.n = n; el.insertAdjacentHTML('afterbegin', bubble(n)); return true; };
+  if (what === '@de'){ const h = box.querySelector('.mail-h > span:not(.ph-kind)'); return h ? tag(h) : false; }
+  if (SPOT[what]){ const el = box.querySelector(SPOT[what]); return el ? tag(el) : false; }
+  const want = flat(what), walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {acceptNode: t => t.parentNode.closest('.ph-n') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  let node;
+  while ((node = walk.nextNode())){
+    const i = flat(node.nodeValue).indexOf(want);
+    if (i < 0) continue;
+    const mid = node.splitText(i); mid.splitText(want.length);
+    const m = document.createElement('mark'); m.className = 'ph-hl'; m.dataset.n = n;
+    mid.parentNode.replaceChild(m, mid); m.appendChild(mid); m.insertAdjacentHTML('afterbegin', bubble(n));
+    return true;
+  }
+  return false;
+}
+/* Relie chaque puce à son indice : numéro, survol et focus allument les deux */
+function lightClues(e){
+  const box = $('#p-mail'), fb = $('#p-fb'); if (!box || !fb || !e.hl) return 0;
+  box.classList.add('ph-lit', e.piege ? 'ph-trap' : 'ph-safe'); fb.classList.add(e.piege ? 'ph-trap' : 'ph-safe');
+  let n = 0;
+  fb.querySelectorAll('.fb li').forEach((li, i) => {
+    const what = e.hl[i]; if (!what || !spot(box, what, i + 1)) return;
+    n++;
+    li.classList.add('ph-cl'); li.dataset.n = i + 1; li.tabIndex = 0;
+    li.insertAdjacentHTML('afterbegin', bubble(i + 1) + `<span class="vp-sr">${x('clueSr')(i + 1)} </span>`);
+  });
+  const hot = (k, on) => document.querySelectorAll(`#pg [data-n="${k}"]`).forEach(el => el.classList.toggle('hot', on));
+  ['mouseover', 'focusin'].forEach(ev => fb.addEventListener(ev, v => { const li = v.target.closest('.ph-cl'); if (li) hot(li.dataset.n, true); }));
+  ['mouseout', 'focusout'].forEach(ev => fb.addEventListener(ev, v => { const li = v.target.closest('.ph-cl'); if (li) hot(li.dataset.n, false); }));
+  box.addEventListener('mouseover', v => { const m = v.target.closest('.ph-hl'); if (m) hot(m.dataset.n, true); });
+  box.addEventListener('mouseout', v => { const m = v.target.closest('.ph-hl'); if (m) hot(m.dataset.n, false); });
+  return n;
+}
+
 /* Niveau débutant : les emails de data.js, avec les nouveaux messages intercalés (le premier reste un email) */
 function deck(mode){
-  const n = NEW[L()] || NEW.fr;
-  if (mode === 'pro') return n.pro;
-  const mails = D().PHISH.map(e => ({kind:'mail', ...e})), add = n.deb, out = [];
+  const n = NEW[L()] || NEW.fr, H = HL[L()] || HL.fr;
+  if (mode === 'pro') return n.pro.map((e, i) => ({...e, hl: H.pro[i]}));
+  const mails = D().PHISH.map((e, i) => ({kind:'mail', ...e, hl: H.mail[i]})), add = n.deb.map((e, i) => ({...e, hl: H.deb[i]})), out = [];
   const at = [1, 3, 5, 8, 10];   // positions des nouveaux messages dans la partie
   let m = 0, a = 0;
   while (m < mails.length || a < add.length){
@@ -229,6 +334,7 @@ function draw(){
 function feedback(good){
   const e = P[pIdx];
   $('#p-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong>${good ? t('right') : t('wrong')}${t('sep')}${e.piege ? x('wasPh') : t('wasOk')}.</strong><ul>${e.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>${e.tip ? `<p><strong>${x('tip')}</strong> ${esc(e.tip)}</p>` : ''}<button type="button" id="p-next">${pIdx + 1 < P.length ? t('nextMail') : t('myScore')}</button></div>`;
+  lightClues(e);
 }
 function restart(m){
   if (m) mode = m;
@@ -262,5 +368,5 @@ function init(){
 }
 CY.route('jeu-phishing', view, init);
 /* pour les tests : les deux paquets de la langue en cours */
-CY.phish = {deck, NEW};
+CY.phish = {deck, NEW, HL};
 })();
