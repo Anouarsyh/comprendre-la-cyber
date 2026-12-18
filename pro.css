@@ -701,3 +701,83 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
   .mm-u{display:inline!important;font:7.5pt var(--mono);word-break:break-all}
   .mm-pf{display:block!important;margin:7pt 0 0;padding-top:4pt;border-top:.6pt solid #999;font-size:7.5pt}
 }
+
+/* =========================================================
+   Revue design (déc. 2026) · piste A « Clarté » : maquette
+   Calque placé à la fin de pro.css, la dernière feuille chargée sur toutes les pages
+   (pages statiques comprises) : il l'emporte sans !important. Les feuilles des outils
+   et des jeux, chargées à la demande après lui, sont visées avec :root devant.
+   Pour revenir en arrière : supprimer ce bloc jusqu'à « fin de la piste A »
+   (et l'icône du bouton de thème dans index.html).
+   Principe : garder l'identité (Inter, accents en italique, étiquettes en chasse fixe,
+   trois thèmes, illustrations) mais donner un seul rôle à chaque effet.
+   ========================================================= */
+
+/* A1. Jetons : étiquettes à 12 px au moins, arrondis resserrés, ombres plus courtes,
+   bord des champs à 3:1 au moins contre le fond (WCAG 1.4.11) */
+:root{
+  --fs-xs:12px; --lbl-track:.05em;
+  --r:14px; --r-l:18px; --r-xl:22px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.55);
+  --shadow2:0 1px 0 rgba(255,255,255,.06) inset,0 18px 44px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);
+  --field:rgba(255,255,255,.4);
+  --tint:color-mix(in srgb,var(--a2) 14%,transparent);
+}
+:root[data-theme=light]{
+  --line:rgba(11,16,32,.11); --line2:rgba(11,16,32,.2);
+  --shadow:0 1px 2px rgba(11,16,32,.05),0 8px 24px -16px rgba(11,16,32,.2);
+  --shadow2:0 1px 2px rgba(11,16,32,.06),0 16px 40px -20px rgba(11,16,32,.28);
+  --glow1:rgba(91,71,240,.07); --glow2:rgba(7,132,166,.05); --grid:rgba(11,16,32,.03);
+  --field:#7d8597;
+}
+:root[data-theme=terminal]{--field:rgba(74,222,128,.5);--tint:color-mix(in srgb,var(--a2) 12%,transparent)}
+
+@media screen{
+  /* A2. Typographie : l'Instrument Serif reste pour les accents en italique des grands titres ;
+     le chapô, les citations et les titres de l'outil 3D passent en Inter, plus lisible sur plusieurs lignes */
+  .art .chapo{font:400 clamp(19px,1.9vw,21.5px)/1.55 var(--sans);letter-spacing:-.012em;color:var(--mute)}
+  .art blockquote{font:500 19px/1.55 var(--sans);letter-spacing:-.01em}
+  :root .d3-h{font:600 clamp(24px,2.6vw,30px)/1.15 var(--sans);letter-spacing:-.025em}
+  /* étiquettes en chasse fixe : 12 px au moins, capitales moins espacées (elles ne passent plus sur deux lignes) */
+  .kicker,.toc summary,.srch-t,.srch-lh,.srch-b,.mega li small,.pager small,.rel-card .rel-t,.foot-col h2,.foot-col .fam-h a,.fam-h,.fam-badge,.path-t,.pl-n small,th,.pc-meta,.pc-res small,.qz-n,.mm-meta,.mm-more small,.mm-more h2,.cfg-st,.mm-key b{font-size:12px;letter-spacing:var(--lbl-track)}
+  .home-hero ~ section .path li a{grid-template-columns:96px minmax(0,1fr) auto}
+  th{color:var(--mute)}
+  label{font-size:14px}
+
+  /* A3. Un rôle par couleur : le dégradé violet-cyan est réservé au bouton principal, au logo,
+     à l'accent du titre d'accueil et à la barre de lecture ; ailleurs, une couleur pleine */
+  .kicker::before{background:var(--a2);box-shadow:none}
+  .sec-h::before{background:var(--a1)}
+  .path::after,.pillar::before{background:var(--a2)}
+  .three h3::before{background:var(--a2);box-shadow:none}
+  .art blockquote::before{background:var(--a1)}
+  .prog div,.pc-bar i,.ls-bar i{background:var(--a1)}
+
+  /* A4. Surfaces plus calmes : les listes et encadrés ne « sautent » plus au survol, seul le bord change ;
+     les cartes montent de 2 px au lieu de 4 */
+  :is(.path,.pager a,.nf-links a,.fb-list a,.pc-res a,.mm-more a):hover{transform:none;border-color:color-mix(in srgb,var(--a2) 45%,var(--line2))}
+  a.card:hover,a.card:focus-visible{transform:translateY(-2px)}
+  .card::before{background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--a1) 9%,transparent),transparent 45%)}
+
+  /* A5. En-tête : un seul onglet encadré, celui de la page en cours. « Débuter » garde un point de couleur
+     pour rester repérable sans ressembler à la rubrique ouverte (retour de Karim, 18 déc.) */
+  .mainnav .nav-item.nav-pro > a{box-shadow:none;display:flex;align-items:center;gap:7px}
+  .mainnav .nav-item.nav-pro > a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--a2)}
+  .mainnav .nav-item.nav-pro > a.on{background:var(--card2);box-shadow:0 0 0 1px var(--line2) inset}
+  .theme svg .th-half{fill:currentColor;stroke:none}
+
+  /* A6. États choisis (filtres, onglets) : teinte d'accent et bord, au lieu d'un aplat noir qui ressemble à un bouton */
+  .chips button[aria-pressed=true],.chips button.on,.bc-tabs button[aria-selected=true]{background:var(--tint);color:var(--ink);border-color:var(--a2);font-weight:600}
+
+  /* A7. Champs : bord lisible, fond franc en thème Jour, même rayon partout */
+  input,select,textarea{border-color:var(--field)}
+  input:focus,select:focus,textarea:focus{border-color:var(--a2)}
+  :root[data-theme=light] :is(input,select,textarea){background:#fff}
+
+  /* A8. Encadrés : « L'essentiel » devient un encadré à barre latérale, le même code que les conseils et les avertissements */
+  .essentials{border-color:var(--line);border-left:3px solid var(--a1);background:color-mix(in srgb,var(--a1) 5%,var(--card))}
+
+  /* A9. Mouvement : le titre d'accueil apparaît sans flou (le flou animé coûte cher sur mobile) */
+  @keyframes heroLn{from{opacity:0;transform:translateY(.3em)}}
+}
+/* fin de la piste A */
