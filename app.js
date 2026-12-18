@@ -441,6 +441,15 @@ REL['compte-pirate-premiere-heure'].splice(0, 0, 'outil-plan');
 REL['sauvegarde-rancongiciel'].splice(1, 0, 'outil-plan');
 ICONS['outil-plan'] = '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16M8.5 15.5H16"/>';
 PICS.add('outil-plan');
+/* Outil « Défenses en 3D » (code et textes dans outil-3d.js, styles dans outil-3d.css, dessin 3D dans scene3d.js chargé à la demande) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-3d','Défenses en 3D','Faites tourner deux maquettes en 3D : six couches de défense autour de vos données, puis un réseau segmenté face à un rançongiciel. Retirez une protection pour voir ce qui passe.']);
+UI.en.tools.push(['outil-3d','Cyber defences in 3D','Turn two 3D models: six layers of defence around your data, then a segmented network facing ransomware. Remove a protection to see what gets through.']);
+UI.fr.toolGroups.push(['Voir les défenses','Comprendre d’un coup d’œil comment les protections se complètent.',['outil-3d'],'outil-3d']);
+UI.en.toolGroups.push(['Seeing the defences','Understand at a glance how protections work together.',['outil-3d'],'outil-3d']);
+REL['sauvegarde-rancongiciel'].push('outil-3d');
+REL['passkeys-mfa'].push('outil-3d');
+ICONS['outil-3d'] = '<path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/><circle cx="12" cy="12" r="2.2"/>';
+PICS.add('outil-3d');
 Object.assign(ICONS, {
  'prompt-injection-ia':'<path d="M4 4.5h16v11.5h-8.5L6.5 20v-4H4z"/><path d="m12 6.8 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
  'passkeys-mfa':'<path d="M5 9.5a8 8 0 0 1 14 0"/><path d="M7.4 19.5a11 11 0 0 1-1-4.6 5.6 5.6 0 0 1 11.2 0v.6"/><path d="M10.2 21a13 13 0 0 1-1-5.9 2.8 2.8 0 0 1 5.6 0c0 1.7.2 3.3.8 4.9"/><path d="M12 15v.6c0 1.9.3 3.6 1 5.2"/>',
