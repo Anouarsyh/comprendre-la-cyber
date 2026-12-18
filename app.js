@@ -1145,7 +1145,7 @@ function draw(keepScroll){
   document.querySelectorAll('.mainnav .nav-item > a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   setMenu(false);
   const h1 = main.querySelector('h1'), name = S('nomSite');
-  document.title = h === 'accueil' || !h1 ? name : plain(h1.innerHTML).replace(/\s+/g, ' ').trim() + ' · ' + name;
+  document.title = h === 'accueil' || !h1 ? name : h1.textContent.replace(/\s+/g, ' ').trim() + ' · ' + name;
   if (h !== last && keepScroll !== true){
     window.scrollTo(0, 0);
     if (!first && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
