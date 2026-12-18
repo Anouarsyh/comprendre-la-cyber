@@ -89,7 +89,8 @@ const TX = {
    'cyber-cassecode': 'Votre record au Casse-code.',
    'cyber-memoire': 'Votre record à Mémoire sécurité.',
    'cyber-config-record': 'Votre record à « Trouvez l’erreur de configuration ».',
-   'cyber-ia-record': 'Votre record à « Assistant IA : sûr ou piégé ? ».'
+   'cyber-ia-record': 'Votre record à « Assistant IA : sûr ou piégé ? ».',
+   'cyber-3d': 'Vos réglages de l’outil « Défenses en 3D » : maquette choisie, couches et mesures activées, vue simple ou 3D.'
   },
   kOther: 'Autre réglage du site.',
   kClear: 'Effacer les données de ce site dans ce navigateur', kConfirm: 'Confirmer l’effacement', kCancel: 'Annuler',
@@ -148,7 +149,8 @@ const TX = {
    'cyber-cassecode': 'Your Code breaker record.',
    'cyber-memoire': 'Your Security memory record.',
    'cyber-config-record': 'Your “Spot the misconfiguration” record.',
-   'cyber-ia-record': 'Your “AI assistant: safe or trapped?” record.'
+   'cyber-ia-record': 'Your “AI assistant: safe or trapped?” record.',
+   'cyber-3d': 'Your settings for the “Cyber defences in 3D” tool: chosen model, layers and measures turned on, simple or 3D view.'
   },
   kOther: 'Another site setting.',
   kClear: 'Clear this site’s data from this browser', kConfirm: 'Confirm clearing', kCancel: 'Cancel',

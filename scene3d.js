@@ -2,11 +2,11 @@
    Scènes 3D de l'outil « Défenses en 3D » (module ES, chargé à la demande).
    Ce fichier ne contient que le dessin : les textes, les interrupteurs et la logique
    (quelle attaque s'arrête où) sont dans outil-3d.js, qui fonctionne aussi sans 3D.
-   three.js est hébergé sur le site (vendor/three-subset.min.js), aucune requête externe.
+   three.js est hébergé sur le site (vendor/three-r187.min.js), aucune requête externe.
    Rendu seulement quand la scène est visible ; pas d'animation automatique si
    l'appareil demande moins de mouvement.
    ========================================================= */
-import * as T from './vendor/three-subset.min.js';
+import * as T from './vendor/three-r187.min.js';
 
 const css = (k, d) => (getComputedStyle(document.documentElement).getPropertyValue(k) || '').trim() || d;
 const col = (k, d) => { try { return new T.Color(css(k, d)); } catch (e) { return new T.Color(d); } };
@@ -15,7 +15,8 @@ const easeOut = x => 1 - Math.pow(1 - x, 3);
 /* host : élément qui reçoit le canevas et les étiquettes.
    opts.calm : pas d'animation automatique. opts.low : appareil modeste (mobile, petite carte graphique). */
 export function mount(host, opts = {}) {
-  const calm = !!opts.calm, low = !!opts.low;
+  let calm = !!opts.calm, paused = false, dead = false;
+  const low = !!opts.low, ac = new AbortController(), on = { signal: ac.signal };
   const canvas = document.createElement('canvas');
   canvas.className = 'd3-canvas';
   canvas.setAttribute('aria-hidden', 'true');
@@ -40,24 +41,25 @@ export function mount(host, opts = {}) {
   /* ---------- orbite à la souris, au doigt et au clavier ---------- */
   let yaw = 0.6, pitch = 0.32, dist = 9, drag = null, idle = 0, auto = !calm;
   const aim = () => { camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0); };
-  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; auto = false; canvas.setPointerCapture(e.pointerId); });
+  /* au doigt, seul le glissement horizontal tourne la vue (touch-action: pan-y) : un glissement vertical fait défiler la page */
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, e.pointerType === 'touch']; auto = false; canvas.setPointerCapture(e.pointerId); }, on);
   canvas.addEventListener('pointermove', e => {
     if (!drag) return;
-    yaw -= (e.clientX - drag[0]) * 0.008; pitch = Math.max(-0.2, Math.min(1.25, pitch + (e.clientY - drag[1]) * 0.006));
-    drag = [e.clientX, e.clientY]; wake();
-  });
+    yaw -= (e.clientX - drag[0]) * 0.008; if (!drag[2]) pitch = Math.max(-0.2, Math.min(1.25, pitch + (e.clientY - drag[1]) * 0.006));
+    drag = [e.clientX, e.clientY, drag[2]]; wake();
+  }, on);
   const up = () => { drag = null; idle = performance.now(); };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerup', up, on); canvas.addEventListener('pointercancel', up, on);
   /* clavier : la zone de la scène est focalisable (dans outil-3d.js), les flèches tournent la vue */
   host.addEventListener('keydown', e => {
     const k = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
     if (!k) return;
     e.preventDefault(); auto = false; yaw += k[0]; pitch = Math.max(-0.2, Math.min(1.25, pitch + k[1])); wake();
-  });
+  }, on);
 
   /* ---------- outils de construction ---------- */
   const edges = (geo, color, op = 0.55) => new T.LineSegments(new T.EdgesGeometry(geo, 20), new T.LineBasicMaterial({ color, transparent: true, opacity: op }));
-  const tag = (text, obj, cls = '') => { const d = document.createElement('span'); d.className = 'd3-tag ' + cls; d.textContent = text; tags.append(d); labels.push({ d, obj }); return d; };
+  const tag = (text, obj, cls = '', num = '') => { const d = document.createElement('span'); d.className = 'd3-tag ' + cls; if (num) { const b = document.createElement('b'); b.textContent = num; const t = document.createElement('i'); t.textContent = ' ' + text; d.append(b, t); } else d.textContent = text; tags.append(d); labels.push({ d, obj }); return d; };
   function clear() {
     if (world) { pivot.remove(world); world.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
     tags.textContent = ''; labels = []; anim = []; world = new T.Group(); pivot.add(world);
@@ -66,24 +68,24 @@ export function mount(host, opts = {}) {
   /* ========== Scène 1 : défense en profondeur ==========
      data.layers : [{name, on}] de l'extérieur vers l'intérieur ; data.core : nom du cœur ;
      data.threats : [{name, stop}] stop = indice de la couche qui arrête, -1 = atteint le cœur. */
-  function buildLayers(data) {
-    clear(); kind = 'did'; dist = 9.5;
-    const n = data.layers.length, R0 = 0.75, R1 = 3.4;
-    const core = new T.Mesh(new T.IcosahedronGeometry(R0 * 0.8, 1), new T.MeshStandardMaterial({ color: C.amber, emissive: C.amber, emissiveIntensity: 0.35, flatShading: true, roughness: 0.4 }));
+  function buildLayers(data, keepView) {
+    clear(); kind = 'did'; dist = 12.5; if (!keepView) { yaw = 0.6; pitch = 0.32; }
+    const n = data.layers.length, R0 = 0.62, R1 = 3.2;
+    const core = new T.Mesh(new T.IcosahedronGeometry(R0 * 0.75, 1), new T.MeshStandardMaterial({ color: C.amber, emissive: C.amber, emissiveIntensity: 0.35, flatShading: true, roughness: 0.4 }));
     world.add(core); world.add(edges(core.geometry, C.ink, 0.35));
     tag(data.core, core, 'core');
     const shells = data.layers.map((L, i) => {
-      const r = R1 - (R1 - R0 - 0.35) * i / (n - 1);
+      const r = R1 - (R1 - R0 - 0.5) * i / (n - 1);
       const g = new T.Group(); world.add(g);
       const geo = new T.IcosahedronGeometry(r, low ? 2 : 3);
       const c = C.a1.clone().lerp(C.a2, i / (n - 1));
       const skin = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.07, depthWrite: false, side: T.DoubleSide, roughness: 0.2 }));
-      const wire = edges(new T.IcosahedronGeometry(r, 1), c, 0.32);
+      const wire = edges(new T.IcosahedronGeometry(r, 1), c, 0.2);
       const band = new T.Mesh(new T.TorusGeometry(r, 0.012, 6, 96), new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.8 }));
       band.rotation.x = Math.PI / 2;
       g.add(skin, wire, band);
-      const at = new T.Object3D(); at.position.set(r * 0.72, r * 0.62, r * 0.3); g.add(at);
-      const label = tag(String(i + 1) + '. ' + L.name, at, 'layer');
+      const at = new T.Object3D(); at.position.copy(new T.Vector3(0.62, 0.74, 0.26).normalize().multiplyScalar(r)); g.add(at);
+      const label = tag(L.name, at, 'layer', String(i + 1) + '.');
       wire.rotation.y = i * 0.4;
       return { g, skin, wire, band, r, c, label, spin: (i % 2 ? 1 : -1) * (0.05 + i * 0.012) };
     });
@@ -107,7 +109,7 @@ export function mount(host, opts = {}) {
     shells.forEach((s, i) => {
       const on = !!data.layers[i].on;
       s.skin.material.opacity = on ? 0.08 : 0.0;
-      s.wire.material.opacity = on ? 0.34 : 0.07;
+      s.wire.material.opacity = on ? 0.12 + i * 0.035 : 0.04;
       s.band.material.opacity = on ? 0.85 : 0.15;
       s.label.classList.toggle('off', !on);
     });
@@ -118,7 +120,7 @@ export function mount(host, opts = {}) {
     });
     const any = data.threats.some(t => t.stop < 0);
     core.material.color.copy(any ? C.red : C.amber); core.material.emissive.copy(any ? C.red : C.amber);
-    if (calm) placeStill();
+    if (calm || paused) placeStill();
     wake();
   }
   /* mouvement réduit : chaque menace est posée là où elle s'arrête, sans trajet */
@@ -134,8 +136,8 @@ export function mount(host, opts = {}) {
     const { shells, threats, core } = world.userData;
     shells.forEach(s => { s.wire.rotation.y += s.spin * dt; });
     core.rotation.y += 0.3 * dt; core.rotation.x += 0.12 * dt;
-    if (calm) return;
-    const START = 4.8, SPEED = 1.15, CYCLE = 7.2;
+    if (calm || paused) return;
+    const START = 5.2, SPEED = 1.15, CYCLE = 7.2;
     threats.forEach(t => {
       let k = ((time + t.t0) % CYCLE + CYCLE) % CYCLE;
       const travel = (START - t.stopR) / SPEED;
@@ -148,7 +150,7 @@ export function mount(host, opts = {}) {
         const f = Math.min(1, (k - travel) / 0.8);
         t.m.material.opacity = 1 - f; t.trail.material.opacity = 0;
         t.burst.position.copy(t.dir.clone().multiplyScalar(t.stopR + 0.05)); t.burst.lookAt(0, 0, 0);
-        t.burst.scale.setScalar(1 + easeOut(f) * (t.hit ? 5 : 2.5)); t.burst.material.opacity = (1 - f) * 0.9;
+        t.burst.scale.setScalar(1 + easeOut(f) * (t.hit ? 4 : 1.8)); t.burst.material.opacity = (1 - f) * 0.9;
         t.burst.material.color.copy(t.hit ? C.red : C.green);
       }
     });
@@ -159,8 +161,8 @@ export function mount(host, opts = {}) {
      data.links : [[a, b]] ; data.walls : [{x, z, w, rot, on}] (pare-feu internes) ;
      data.path : [[de, vers], …] étapes de l'attaque ; data.reach : nombre d'étapes réussies ;
      data.offline : sauvegardes déconnectées. */
-  function buildNet(data) {
-    clear(); kind = 'net'; dist = 11;
+  function buildNet(data, keepView) {
+    clear(); kind = 'net'; dist = 16; world.position.x = 0.4; if (!keepView) { yaw = 0.12; pitch = 0.66; }
     const N = {};
     data.zones.forEach(z => {
       const geo = new T.BoxGeometry(z.w, 0.08, z.d);
@@ -213,7 +215,7 @@ export function mount(host, opts = {}) {
       L.l.material.opacity = cut ? 0.08 : 0.45;
       L.l.geometry.setFromPoints([N[L.a].m.position, N[L.b].m.position]);
     });
-    if (calm) stillNet();
+    if (calm || paused) stillNet();
     wake();
   }
   function stillNet() {
@@ -225,7 +227,7 @@ export function mount(host, opts = {}) {
     halo.material.opacity = 0;
   }
   function tickNet(dt, time) {
-    if (calm) return;
+    if (calm || paused) return;
     const { pulse, halo, N } = world.userData, s = state;
     const STEP = 1.3, n = Math.min(s.reach + 1, s.path.length), blocked = s.reach < s.path.length;
     const total = n * STEP + 1.6;
@@ -247,7 +249,7 @@ export function mount(host, opts = {}) {
   function resize() {
     const r = host.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
     renderer.setSize(W, H, false); camera.aspect = W / H;
-    camera.fov = W < 560 ? 52 : 40; camera.updateProjectionMatrix(); wake();
+    host.classList.toggle('d3-compact', W < 520); camera.updateProjectionMatrix(); wake();
   }
   function placeTags() {
     labels.forEach(({ d, obj }) => {
@@ -258,29 +260,34 @@ export function mount(host, opts = {}) {
     });
   }
   function frame(now) {
-    raf = 0;
-    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; clock += dt;
-    if (auto && !drag && now - idle > 2500) yaw += dt * 0.12;
+    raf = 0; if (dead) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; if (!paused) clock += dt;
+    if (auto && !paused && !calm && !drag && now - idle > 2500) yaw += dt * 0.12;
     if (world) { if (kind === 'did') tickLayers(dt, clock); else tickNet(dt, clock); }
     aim(); renderer.render(scene, camera); placeTags(); dirty = false;
-    if (seen && !document.hidden && (!calm || drag)) raf = requestAnimationFrame(frame);
+    if (seen && !document.hidden && ((!calm && !paused) || drag)) raf = requestAnimationFrame(frame);
   }
-  function wake() { dirty = true; if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function wake() { dirty = true; if (!dead && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
   const ro = new ResizeObserver(resize); ro.observe(host);
   const io = new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) wake(); }); io.observe(host);
   const vis = () => { if (!document.hidden) wake(); };
-  document.addEventListener('visibilitychange', vis);
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (opts.onLost) opts.onLost(); });
+  document.addEventListener('visibilitychange', vis, on);
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead && opts.onLost) opts.onLost(); }, on);
+  /* le réglage « moins de mouvement » peut changer pendant la visite */
+  const mql = matchMedia('(prefers-reduced-motion: reduce)');
+  mql.addEventListener('change', () => { calm = mql.matches; if (calm && world) { kind === 'did' ? placeStill() : stillNet(); } wake(); }, on);
   if (!calm) idle = performance.now();
   resize();
 
   return {
     show(name, data) { name === 'did' ? buildLayers(data) : buildNet(data); },
     update(data) { if (!world) return; kind === 'did' ? setLayers(data) : setNet(data); },
-    theme() { theme(); if (state) this.show(kind, state); },
+    /* nouveau thème : mêmes données et même angle de vue, nouvelles couleurs */
+    theme() { theme(); if (state) kind === 'did' ? buildLayers(state, true) : buildNet(state, true); },
+    pause(p) { paused = !!p; if (paused && world) { kind === 'did' ? placeStill() : stillNet(); } wake(); },
     dispose() {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis);
-      clear(); renderer.dispose(); canvas.remove(); tags.remove();
+      dead = true; cancelAnimationFrame(raf); raf = 0; ac.abort(); ro.disconnect(); io.disconnect();
+      clear(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); tags.remove();
     }
   };
 }

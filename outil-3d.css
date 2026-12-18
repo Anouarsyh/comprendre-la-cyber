@@ -7,8 +7,9 @@
 .d3-tabs button:focus-visible,.d3-view button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .d3-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s6);align-items:start}
 .d3-stage-col{position:sticky;top:84px}
-.d3-stage{position:relative;aspect-ratio:1/1;max-height:min(72vh,640px);width:100%;border:1px solid var(--line);border-radius:var(--r-l);background:radial-gradient(ellipse at 50% 45%,var(--glow1),transparent 65%),var(--panel);overflow:hidden;touch-action:none}
+.d3-stage{position:relative;aspect-ratio:1/1;max-height:min(72vh,640px);width:100%;border:1px solid var(--line);border-radius:var(--r-l);background:radial-gradient(ellipse at 50% 45%,var(--glow1),transparent 65%),var(--panel);overflow:hidden}
 .d3-stage:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.d3-stage.is3d{touch-action:pan-y}
 .d3-stage:not(.is3d){touch-action:auto}
 .d3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .d3-canvas:active{cursor:grabbing}
@@ -41,7 +42,10 @@
 .d3-node.hit{fill:var(--red)}
 .d3-node.safe{fill:var(--green)}
 .d3-load{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s3)}
-.d3-load[hidden]{display:none}
+.d3-load[hidden],.d3-view[hidden],.d3-view button[hidden]{display:none}
+.d3-tag i{font-style:normal}
+.d3-compact .d3-tag.layer i{display:none}
+.d3-compact .d3-tag.layer{padding:2px 6px}
 .d3-load small{color:var(--mute)}
 .d3-help,.d3-illus{font-size:var(--fs-s);margin:var(--s3) 0 0}
 .d3-illus{color:var(--faint)}
