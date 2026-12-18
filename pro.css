@@ -777,6 +777,9 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
   /* A8. Encadrés : « L'essentiel » devient un encadré à barre latérale, le même code que les conseils et les avertissements */
   .essentials{border-color:var(--line);border-left:3px solid var(--a1);background:color-mix(in srgb,var(--a1) 5%,var(--card))}
 
+  /* Glossaire : la définition s'écrit en couleur de texte, pas en bleu de lien (elle se lisait comme un lien cliquable) */
+  .gl-e dd p,.gl-pop p{color:var(--ink)}
+
   /* A9. Mouvement : le titre d'accueil apparaît sans flou (le flou animé coûte cher sur mobile) */
   @keyframes heroLn{from{opacity:0;transform:translateY(.3em)}}
 }
