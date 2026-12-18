@@ -53,7 +53,6 @@ const S = {
   speed:'Vitesse de votre navigateur', perSec:'essais par seconde',
   estT:'Et avec du vrai matériel ?', estL:'Ordres de grandeur pour un attaquant équipé d’une carte graphique haut de gamme récente, selon la façon dont le site stocke les mots de passe. Plus l’algorithme est lent, mieux vous êtes protégé.',
   estCols:['Stockage du mot de passe','Vitesse approximative','Temps pour le trouver'],
-  algos:[['MD5 (obsolète, sans sel)', 1.5e11, '150 milliards / s'], ['SHA-256 (rapide, déconseillé seul)', 2e10, '20 milliards / s'], ['bcrypt, coût 10 (recommandé)', 5e3, '5 000 / s']],
   estNote:g => `Calcul fait pour ${g} essais nécessaires (${'{basis}'}). Chiffres arrondis, à prendre comme des ordres de grandeur.`,
   basisFound:'le nombre d’essais réellement utilisés ci-dessus', basisEnt:'la moitié de toutes les combinaisons possibles pour sa longueur et ses types de caractères',
   hashT:'Ce qu’un site stocke', hashL:'Un site sérieux ne garde pas votre mot de passe, mais son empreinte, calculée par une fonction à sens unique. Voici l’empreinte SHA-256 de ce que vous avez tapé :',
@@ -77,7 +76,6 @@ const S = {
   speed:'Your browser’s speed', perSec:'guesses per second',
   estT:'And with real hardware?', estL:'Orders of magnitude for an attacker with a recent high-end graphics card, depending on how the site stores passwords. The slower the algorithm, the better you are protected.',
   estCols:['How the password is stored','Approximate speed','Time to find it'],
-  algos:[['MD5 (obsolete, unsalted)', 1.5e11, '150 billion / s'], ['SHA-256 (fast, not advised alone)', 2e10, '20 billion / s'], ['bcrypt, cost 10 (recommended)', 5e3, '5,000 / s']],
   estNote:g => `Calculated for ${g} guesses needed ({basis}). Rounded figures, to read as orders of magnitude.`,
   basisFound:'the number of guesses actually used above', basisEnt:'half of all possible combinations for its length and character types',
   hashT:'What a site stores', hashL:'A serious site does not keep your password, only its fingerprint, computed by a one-way function. Here is the SHA-256 fingerprint of what you typed:',
@@ -264,7 +262,7 @@ function done(R, i, rule){
   $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
   const G = found ? R.total : entropyGuesses(R.pw);
   const cols = s('estCols');
-  $('#lb-est').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${s('algos').map(([n, v, lbl]) => { const x = G / v; return `<tr><td>${n}</td><td class="mono">${lbl}</td><td><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${secs(x)}</span></td></tr>`; }).join('')}</tbody></table><p class="note">${s('estNote')(G > 1e15 ? '≈ 10^' + Math.round(Math.log10(G)) : nf(G)).replace('{basis}', found ? s('basisFound') : s('basisEnt'))}</p>`;
+  $('#lb-est').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${CY.t('crack').map(([k, n, lbl]) => { const v = CY.CRACK[k], x = G / v; return `<tr><td>${n}</td><td class="mono">${lbl}</td><td><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${secs(x)}</span></td></tr>`; }).join('')}</tbody></table><p class="note">${CY.t('crackSrc')}</p><p class="note">${s('estNote')(G > 1e15 ? '≈ 10^' + Math.round(Math.log10(G)) : nf(G)).replace('{basis}', found ? s('basisFound') : s('basisEnt'))}</p>`;
 }
 function hash(pw){
   const el = $('#lb-hash'); if (!el) return;
