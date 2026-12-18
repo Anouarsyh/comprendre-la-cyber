@@ -442,7 +442,7 @@ const S = {
     ['DKIM', 'une signature qui prouve que le message vient bien de chez vous et n’a pas été modifié en route.'],
     ['DMARC', 'relie SPF et DKIM à l’adresse que voit le destinataire, dit quoi faire des emails qui échouent (rien, indésirables ou rejet) et vous envoie des rapports.']],
   whyLimit: 'Limite : ces protections n’arrêtent pas un domaine sosie (entrepr1se.example au lieu de entreprise.example), ni un compte réellement piraté. Une procédure de vérification des virements reste indispensable.',
-  whyRead: 'Lire : la fraude au président à l’heure des deepfakes', whyGame: 'S’entraîner à repérer le phishing',
+  whyRead: 'Lire : la fraude au président à l’heure des deepfakes', whyGame: 'S’entraîner à repérer le phishing', whyXray: 'Côté réception : radiographier un email suspect',
   emptyAll: 'Collez au moins un enregistrement (SPF ou DMARC), ou chargez un exemple.',
   repT: 'Vérification SPF, DKIM et DMARC', repDom: 'Domaine', repSug: 'Proposition', repFoot: 'Rapport produit localement dans le navigateur, à partir des enregistrements collés : aucune requête n’a été envoyée.',
   f: {
@@ -620,7 +620,7 @@ const S = {
     ['DKIM', 'a signature proving the message really comes from you and was not changed on the way.'],
     ['DMARC', 'ties SPF and DKIM to the address the recipient sees, says what to do with emails that fail (nothing, junk or reject) and sends you reports.']],
   whyLimit: 'Limit: these protections do not stop a lookalike domain (cornpany.example instead of company.example), nor a genuinely hacked account. A procedure to verify payment requests is still essential.',
-  whyRead: 'Read: CEO fraud in the deepfake era', whyGame: 'Practise spotting phishing',
+  whyRead: 'Read: CEO fraud in the deepfake era', whyGame: 'Practise spotting phishing', whyXray: 'On the receiving end: X-ray a suspicious email',
   emptyAll: 'Paste at least one record (SPF or DMARC), or load an example.',
   repT: 'SPF, DKIM and DMARC check', repDom: 'Domain', repSug: 'Suggestion', repFoot: 'Report produced locally in the browser from the pasted records: no request was sent.',
   f: {
@@ -807,7 +807,7 @@ dig +short TXT example.com</code></pre>
    <p>${esc(s('whyP'))}</p>
    <ul class="em-why-l">${s('why').map(([n, d]) => `<li><b>${n}</b>${esc(sep())}${esc(d)}</li>`).join('')}</ul>
    <p class="note">${esc(s('whyLimit'))}</p>
-   <div class="btns"><a class="btn alt" href="#article-fraude-president-deepfake">${esc(s('whyRead'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a></div>
+   <div class="btns"><a class="btn alt" href="#article-fraude-president-deepfake">${esc(s('whyRead'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a><a class="btn alt" href="#outil-radiographie">${esc(s('whyXray'))}</a></div>
   </section>
   </div>`;
 }

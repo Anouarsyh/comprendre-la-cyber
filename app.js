@@ -396,12 +396,24 @@ Object.assign(ICONS, {
 /* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
-UI.fr.toolGroups.push(['Protéger sa messagerie','Les enregistrements qui empêchent un fraudeur d’envoyer des emails à votre nom.',['outil-email']]);
-UI.en.toolGroups.push(['Protecting your email','The records that stop a fraudster from sending emails in your name.',['outil-email']]);
+UI.fr.toolGroups.push(['Protéger sa messagerie','Reconnaître un email usurpé, et publier les enregistrements qui empêchent un fraudeur d’écrire à votre nom.',['outil-email']]);
+UI.en.toolGroups.push(['Protecting your email','Spot a spoofed email, and publish the records that stop a fraudster from writing in your name.',['outil-email']]);
 REL['fraude-president-deepfake'].splice(1, 0, 'outil-email');
 REL['reperer-phishing'].push('outil-email');
 ICONS['outil-email'] = '<rect x="3" y="5" width="15" height="11" rx="2"/><path d="m3.5 6 7 5.5 7-5.5"/><path d="M17 12.5l4 1.5v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3z"/><path d="m15.3 17.1 1.2 1.2 2.2-2.4"/>';
 PICS.add('outil-email');
+/* Outil « Radiographie d'un email suspect » (code et textes dans tool-radiographie.js, styles dans tool-radiographie.css) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-radiographie','Radiographie d’un email suspect','Collez les en-têtes d’un email reçu : expéditeur affiché contre expéditeur réel, avis SPF, DKIM et DMARC, trajet des serveurs et domaines sosies. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-radiographie','Suspicious email X-ray','Paste the headers of an email you received: displayed sender versus real sender, SPF, DKIM and DMARC results, server route and lookalike domains. Nothing is sent.']);
+[UI.fr, UI.en].forEach(U => { const g = U.toolGroups.find(x => x[2].includes('outil-email')); if (g) g[2].unshift('outil-radiographie'); });
+/* mots du quotidien pour la recherche (search.js lit UI[lang].rxL) */
+UI.fr.rxL = 'email bizarre, mail suspect, arnaque, faux expéditeur, usurpation, hameçonnage, phishing, en-têtes, Return-Path, Received, Authentication-Results, Reply-To, punycode, domaine sosie';
+UI.en.rxL = 'strange email, suspicious mail, scam, fake sender, spoofing, phishing, headers, Return-Path, Received, Authentication-Results, Reply-To, punycode, lookalike domain';
+REL['reperer-phishing'].splice(1, 0, 'outil-radiographie');
+REL['faux-conseiller-bancaire'].splice(1, 0, 'outil-radiographie');
+REL['fraude-president-deepfake'].push('outil-radiographie');
+ICONS['outil-radiographie'] = '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/><circle cx="16.5" cy="16.5" r="4"/><path d="m19.4 19.4 2.1 2.1"/><path d="M15 16.5h3M16.5 15v3"/>';
+PICS.add('outil-radiographie');
 /* Outil « Plan de réponse à incident express » (code et textes dans tool-plan.js, styles dans tool-plan.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
