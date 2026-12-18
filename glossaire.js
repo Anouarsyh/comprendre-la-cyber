@@ -404,8 +404,7 @@ CY.hooks.push(h => {
 });
 
 /* ---------- recherche du site ---------- */
-const prevPages = CY.PAGES;
-CY.PAGES = () => [...(prevPages ? prevPages() : []), ['glossaire', tx('t'), tx('l'), items().map(x => x.name + ' ' + x.alias.join(' ') + ' ' + x.def).join(' ')]];
+CY.addPages(() => [['glossaire', tx('t'), tx('l'), items().map(x => x.name + ' ' + x.alias.join(' ') + ' ' + x.def).join(' ')]]);
 
 CY.GLOSSARY = {label: () => tx('navGl'), count: () => TERMS.length};
 })();

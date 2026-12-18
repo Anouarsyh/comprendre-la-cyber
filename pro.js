@@ -276,11 +276,13 @@ CY.route('mentions-legales', () => legalPage('mentions'), initLegal);
 CY.route('confidentialite', () => legalPage('privacy'), initLegal);
 
 /* ---------- recherche : les pages, avec leur texte ---------- */
-CY.PAGES = () => {
+CY.addPages(() => {
   const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
   return [
     ['mentions-legales', P.mentions, tx('mL'), tx('mSec').map(([h, b]) => h + ' ' + strip(b)).join(' ')],
     ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
   ];
-};
+});
+/* présent = module exécuté (lazy.js : data-ready) */
+CY.PRO = {bindMail};
 })();

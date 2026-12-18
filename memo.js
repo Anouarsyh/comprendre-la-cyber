@@ -346,10 +346,9 @@ function inArticle(h){
 CY.hooks.push(h => { if (h.startsWith('article-')) inArticle(h); });
 
 /* ---------- recherche du site ---------- */
-const prevPages = CY.PAGES;
-CY.PAGES = () => [...(prevPages ? prevPages() : []),
+CY.addPages(() => [
   ['fiches', tx('t'), tx('l'), SHEETS.map(sheet).map(x => x.t).join(' ')],
-  ...SHEETS.map(sheet).map(x => [x.id, typo(x.t), typo(x.intro), x.blocks.map(b => b[0] + ' ' + b[1].join(' ')).join(' ') + ' ' + x.key])];
+  ...SHEETS.map(sheet).map(x => [x.id, typo(x.t), typo(x.intro), x.blocks.map(b => b[0] + ' ' + b[1].join(' ')).join(' ') + ' ' + x.key])]);
 
 CY.MEMO = {label: () => tx('nav'), ids: () => SHEETS.map(s => 'fiche-' + s[0])};
 })();

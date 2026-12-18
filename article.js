@@ -161,4 +161,6 @@ function enhance(h){
 }
 
 CY.hooks.push(h => { cleanup(); if (h.startsWith('article-')) enhance(h); });
+/* présent = module exécuté (lazy.js : data-ready) */
+CY.ARTICLE = {enhance};
 }

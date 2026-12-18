@@ -205,8 +205,7 @@ CY.hooks.push(h => {
 });
 
 /* ---------- recherche du site ---------- */
-const prevPages = CY.PAGES;
-CY.PAGES = () => [...(prevPages ? prevPages() : []), ['debuter', tx('t'), tx('l'), STEPS.map(step).map(s => s.t + ' ' + s.why + ' ' + s.todo).join(' ')]];
+CY.addPages(() => [['debuter', tx('t'), tx('l'), STEPS.map(step).map(s => s.t + ' ' + s.why + ' ' + s.todo).join(' ')]]);
 
 CY.PATH = {label: () => tx('nav'), steps: () => IDS.slice()};
 })();

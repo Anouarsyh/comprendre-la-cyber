@@ -257,3 +257,5 @@ const EXTRAS = {
   }
  }
 };
+/* présent = compléments chargés (lazy.js : data-ready="EXTRAS" ; une constante globale n’est pas une propriété de window) */
+window.EXTRAS = EXTRAS;

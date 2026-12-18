@@ -1230,12 +1230,13 @@ const ROUTES = {
 };
 let last = '', first = true;
 function render(keepScroll){
-  /* a tool or game loaded on demand (lazy.js): fetch its script, then draw; the current page stays until then */
-  const h = here_(), lz = ROUTES[h] && ROUTES[h][0].lazy;
-  if (lz && window.CYLazy && !lz.failed){
+  /* scripts loaded on demand (lazy.js) that this page needs (a tool, a game, the quiz and glossary of an article…):
+     fetch them, then draw; the current page stays until then. A script that fails is not asked for again. */
+  const h = here_(), wait = window.CYLazy ? CYLazy.pending(h) : [];
+  if (wait.length){
     main.setAttribute('aria-busy', 'true');
-    const done = () => { if (ROUTES[h][0].lazy) lz.failed = true; main.removeAttribute('aria-busy'); if (here_() === h) render(keepScroll); };
-    CYLazy.load(lz).then(done, e => { console.warn(e.message); done(); });
+    const done = () => { wait.forEach(t => { if (!CYLazy.ready(t)) t.failed = true; }); main.removeAttribute('aria-busy'); if (here_() === h) render(keepScroll); };
+    Promise.all(wait.map(t => CYLazy.load(t).catch(e => console.warn(e.message)))).then(done);
     return;
   }
   const go = () => draw(keepScroll);
@@ -1355,8 +1356,22 @@ new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-
 /* même page, autre section (#article-slug/s-…) : on défile sans redessiner la page */
 window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
+/* Page hooks and search pages added by the modules run in the order of their <script> tags in index.html,
+   even when a module arrives later on demand (lazy.js): an article is then built exactly as before. */
+const ordOf = () => {
+  const s = document.currentScript; if (!s) return Infinity;
+  const src = s.getAttribute('src'), all = [...document.scripts], i = all.findIndex(x => src ? x.getAttribute('src') === src : x === s);
+  return i < 0 ? Infinity : i;
+};
+const inOrder = (arr, x) => { x.ord = ordOf(); let i = arr.length; while (i > 0 && arr[i - 1].ord > x.ord) i--; arr.splice(i, 0, x); return arr.length; };
+const hooks = [];
+hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
+const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks: [], riskMigrate,
+  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
+  /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
+  PAGES: () => pageSets.flatMap(p => p.f()),
+  addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },
   here: here_, anchor: anchor_,
   route(id, view, init){ ROUTES[id] = [view, init]; }

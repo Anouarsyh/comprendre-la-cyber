@@ -212,6 +212,9 @@ function restore(){
   const el = lastFocus && lastFocus !== document.body && document.body.contains(lastFocus) ? lastFocus : btn;
   el.focus();
 }
+/* Glossary, memo sheets, article extras and legal pages are loaded on demand (lazy.js, data-need="search"):
+   the dialog opens at once, and the index is rebuilt as soon as they arrive. */
+const more = () => (window.CYLazy && CYLazy.need ? CYLazy.need('search') : Promise.resolve(0)).catch(() => 0);
 function open(){
   if (dlg.open) return;
   lastFocus = document.activeElement;
@@ -220,6 +223,7 @@ function open(){
   document.documentElement.classList.add('srch-on');
   dlg.showModal();
   $d('#srch-q').focus();
+  more().then(n => { if (!n) return; IDX = null; if (dlg.open && $d('#srch-q')) update(); });
 }
 function close(back){
   if (!dlg.open) return;
@@ -229,6 +233,8 @@ function close(back){
   if (back) restore();
 }
 
+/* anticipation: pointer over the button, a press or keyboard focus starts the download */
+['pointerover', 'pointerdown', 'focus'].forEach(ev => btn.addEventListener(ev, () => { more(); }, {passive:true, once:true}));
 btn.addEventListener('click', () => { lastFocus = btn; open(); if (document.activeElement !== $d('#srch-q')) $d('#srch-q').focus(); });
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(true); });
 /* Clicking the dimmed area around the box closes the dialog (only when the press started there too). */

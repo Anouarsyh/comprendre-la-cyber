@@ -12,11 +12,16 @@
      - data-en.js est chargé avant d'afficher le site en anglais.
    Les outils de build et de test qui insèrent eux-mêmes tous les scripts de index.html
    continuent de fonctionner : les routes y sont déjà enregistrées, rien n'est rechargé.
+   Lot « vitesse » : les modules propres à certaines pages (quiz, glossaire, fiches, compléments
+   et outils des articles, pages contact et légales) sont eux aussi différés :
+     - data-routes accepte un préfixe terminé par « * » (article-* : toutes les pages d'article) ;
+     - data-ready nomme ce que le module crée en s'exécutant (CY.QUIZ…) : présent = déjà chargé ;
+     - data-need nomme un besoin hors route : « search » = chargé à l'ouverture de la recherche.
    ========================================================= */
 (() => {
 const SEL = 'script[type="text/x-lazy"]';
 const tags = () => [...document.querySelectorAll(SEL)];
-const jobs = {};
+const jobs = {}, loaded = new Set();
 const head = document.head || document.documentElement;
 
 function css(name, v){
@@ -38,14 +43,31 @@ function load(tag){
   const js = new Promise((ok, ko) => {
     const s = document.createElement('script');
     s.src = src; s.async = false;
-    s.onload = () => ok();
+    s.onload = () => { loaded.add(src); ok(); };
     s.onerror = () => { delete jobs[src]; s.remove(); ko(new Error('chargement impossible : ' + src)); };
     document.body.appendChild(s);
   });
   return jobs[src] = Promise.all([js, ...styles]).then(() => {});
 }
-/* [route, balise] pour chaque route déclarée dans data-routes */
-const routes = () => tags().flatMap(t => (t.getAttribute('data-routes') || '').split(/\s+/).filter(Boolean).map(r => [r, t]));
+const list = (t, a) => (t.getAttribute(a) || '').split(/\s+/).filter(Boolean);
+/* [route, balise] pour chaque route exacte déclarée dans data-routes (les préfixes « …* » n'ont pas de vue d'attente) */
+const routes = () => tags().flatMap(t => list(t, 'data-routes').filter(r => !r.endsWith('*')).map(r => [r, t]));
+const fits = (t, h) => list(t, 'data-routes').some(r => r.endsWith('*') ? h.startsWith(r.slice(0, -1)) : r === h);
+/* Le module de la balise a-t-il déjà été exécuté (chargé ici, ou inséré directement par un outil de build ou de test) ? */
+function ready(t){
+  if (loaded.has(t.getAttribute('src'))) return true;
+  const mark = t.getAttribute('data-ready');
+  if (mark) return mark.split('.').reduce((o, k) => o == null ? o : o[k], window) != null;
+  const R = window.CY && CY.ROUTES, ids = list(t, 'data-routes').filter(r => !r.endsWith('*'));
+  return !!R && ids.length > 0 && ids.every(id => R[id] && R[id][0] && !R[id][0].lazy);
+}
+/* Balises à charger avant d'afficher la route h (jamais celles dont le chargement a échoué). */
+const pending = h => tags().filter(t => !t.failed && fits(t, h) && !ready(t));
+/* Charge tout ce qu'un besoin hors route demande ; résolu avec le nombre de modules ajoutés (0 : tout était là). */
+function need(name){
+  const w = tags().filter(t => !t.failed && list(t, 'data-need').includes(name) && !ready(t));
+  return Promise.all(w.map(t => load(t).catch(e => { t.failed = true; console.warn(e.message); }))).then(() => w.length);
+}
 const langTag = l => tags().find(t => t.getAttribute('data-lang') === l);
 /* Contenus anglais : résolu quand la constante EN existe. */
 function en(){
@@ -61,10 +83,11 @@ function intent(e){
   const el = e.target && e.target.closest ? e.target : null; if (!el) return;
   if (el.closest('#lang button[data-l="en"]')){ en().catch(() => {}); return; }
   const a = el.closest('a[href^="#"]'); if (!a || !window.CY) return;
-  const r = CY.ROUTES[a.getAttribute('href').slice(1)];
-  if (r && r[0] && r[0].lazy) load(r[0].lazy).catch(() => {});
+  /* au doigt, l'appui (pointerdown) précède le clic : le téléchargement part un peu plus tôt */
+  const h = (a.getAttribute('href').slice(1) || 'accueil').split('/')[0];
+  pending(h).forEach(t => load(t).catch(() => {}));
 }
-['pointerover', 'focusin'].forEach(ev => document.addEventListener(ev, intent, {passive:true}));
+['pointerover', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, intent, {passive:true}));
 
-window.CYLazy = {load, routes, en};
+window.CYLazy = {load, routes, en, pending, ready, need};
 })();
