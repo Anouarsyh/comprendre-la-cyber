@@ -1,4 +1,4 @@
-/* Tests FR / EN, sans dépendance : les libellés de l’interface (UI.fr et UI.en dans app.js)
+/* Tests FR / EN, sans dépendance : les libellés de l’interface (UI.fr et UI.en dans ui-text.js et app.js)
    ont les mêmes clés, et chaque article de data.js a son équivalent anglais (même slug) dans data-en.js.
    Lancer depuis la racine du site : node tests/i18n.test.mjs */
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ const ctx = {
 ctx.window = ctx;
 vm.createContext(ctx);
 /* Les scripts partagent le même contexte, comme les balises <script> de index.html. */
-['data.js', 'data-en.js', 'extras.js', 'config.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
+['data.js', 'data-en.js', 'extras.js', 'config.js', 'ui-text.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
 const UI = ctx.CY && ctx.CY.UI;
 assert.ok(UI && UI.fr && UI.en, 'app.js exposes CY.UI with fr and en');
 /* copies made in this realm, so assert.deepEqual compares plain arrays */

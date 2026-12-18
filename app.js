@@ -13,206 +13,15 @@ const qLang = (() => { try { return new URLSearchParams(location.search).get('la
 if (qLang === 'fr' || qLang === 'en'){ store.set('cyber-lang', qLang); try { history.replaceState(history.state, '', location.pathname + location.hash); } catch(e){} }
 let LANG = store.get('cyber-lang', null) || ((navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr');
 if (LANG !== 'fr' && LANG !== 'en') LANG = 'fr';
-const DATA = { fr: {ARTICLES, CYCLE, BACKLOG, PHISH, CHAIN}, en: EN };
+const DATA = { fr: {ARTICLES, CYCLE, BACKLOG, PHISH, CHAIN}, get en(){ return typeof EN !== 'undefined' ? EN : DATA.fr; } };
+/* data-en.js is loaded on demand (lazy.js): start now if the site opens in English. */
+const needEn = () => LANG === 'en' && typeof EN === 'undefined' && window.CYLazy;
+if (needEn()) CYLazy.en().catch(() => {});
 const D = () => DATA[LANG];
 const S = k => (LANG === 'en' && SITE[k + '_en']) || SITE[k] || '';
 
-const UI = {
- fr: {
-  nav:['Articles','Outils','Jeux','À propos','Contact'], footNote:'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', footBase:'Fait à la main, sans traceur ni cookie', top:'Haut de page ↑', theme:'Changer de thème', langLbl:'Langue', loading:'Chargement…',
-  sep:' : ', author:'l’auteur', by:'Par', read:'Lire', min:'min', minRead:'min de lecture', open:'Ouvrir', all:'Tous',
-  badge:'Nouveau', badgeT:'Simulation : arrêtez la chaîne d’attaque',
-  heroA:'La cybersécurité,', heroB:'en toute clarté.', heroLead:'Des articles qui vont droit au but, des outils à essayer dans votre navigateur et des jeux pour aiguiser vos réflexes. Comprenez comment naissent les attaques, et comment les arrêter.',
-  readArt:'Explorer les articles', tryTools:'Essayer les outils', stA:'articles de fond', stT:'outils interactifs', stG:'jeux et simulations', st0:'donnée envoyée', ringOpen:'Ouvrir le cycle de gestion des vulnérabilités',
-  blog:'Le blog', latest:'Les articles <em>à la une</em>', allArt:'Tous les articles', lab:'Laboratoire', toolsSim:'Des outils pour <em>pratiquer</em>', labLead:'Manipulez, testez, cassez : tout tourne dans votre navigateur. Rien n’est envoyé, rien n’est enregistré ailleurs que chez vous.', openSim:'Ouvrir la simulation',
-  culture:'Culture', beyond:'Au-delà de la <em>technique</em>', beyondLead:'La sécurité a aussi son histoire, sa philosophie et ses mathématiques. Quelques détours pour la voir autrement.',
-  coach:'Contact', stuck:'Une <em>question</em> ?', stuckP:'Une question sur un article, un outil ou un jeu, une erreur à signaler, une idée de sujet : écrivez-moi.', howHelp:'Me contacter', contactMe:'Me contacter',
-  artK:'Blog', artT:'Articles', artL:'Cybersécurité, GRC, et quelques détours par l’histoire, la philosophie et la science.',
-  tryIt:'À essayer', practice:'Passez à la pratique', next:'Article suivant',
-  toolsK:'Boîte à outils', toolsT:'Outils', toolsL:'Des outils simples pour pratiquer. Tout fonctionne dans votre navigateur : rien n’est envoyé.',
-  gamesK:'Apprendre en jouant', gamesT:'Jeux et simulations', gamesL:'Quelques minutes pour s’entraîner aux bons réflexes.',
-  ringAria:'Cycle de gestion des vulnérabilités en six étapes', ringM1:'Gestion des', ringM2:'vulnérabilités', ringM3:'une boucle continue',
-  // risks
-  rK:'Outil GRC', rT:'Registre et matrice des risques', rL:'Ajoutez un risque, notez sa probabilité et son impact de 1 à 5 : il se place sur la matrice. Vos données restent dans votre navigateur.',
-  rNew:'Nouveau risque', rName:'Risque', rPh:'Ex. : rançongiciel sur le serveur de fichiers', rAsset:'Actif concerné', rOwner:'Responsable', rP:'Probabilité (1 à 5)', rI:'Impact (1 à 5)', rTreat:'Traitement', rAct:'Action prévue', rAdd:'Ajouter', rCancel:'Annuler', rSave:'Enregistrer', rEdit:'Modifier',
-  rMatrix:'Matrice', rScore:'Score = probabilité × impact. Faible 1 à 4, modéré 5 à 9, élevé 10 à 16, critique 17 à 25.', rReg:'Registre', rSearch:'Rechercher', rSearchA:'Rechercher un risque', rUndo:'Annuler la suppression', rCsv:'Copier en CSV', rReset:'Recharger l’exemple',
-  rNote:'Les six risques de départ sont des exemples. Cliquez sur une ligne pour la modifier.', rCsvA:'Registre au format CSV', rProbAxis:'Probabilité →', rCellT:(p,i)=>`Probabilité ${p}, impact ${i}`,
-  rCols:['N°','Risque','Actif','Score','Traitement','Responsable','Action',''], rDel:'Supprimer', rNone:'Aucun risque ne correspond.', rCopied:'Copié', rCopyBelow:'Copiez le texte ci-dessous',
-  rCsvHead:'N°;Risque;Actif;Probabilité;Impact;Score;Niveau;Traitement;Responsable;Action',
-  treat:{'Réduire':'Réduire','Transférer':'Transférer','Éviter':'Éviter','Accepter':'Accepter'},
-  levels:['Critique','Élevé','Modéré','Faible'],
-  // vulns
-  vK:'Simulation', vT:'Le cycle de gestion des vulnérabilités', vL:'Cliquez sur une étape pour voir ce qu’elle produit, puis testez la priorisation sur une file d’attente d’exemple.',
-  vCalc:'Calculer une priorité', vCvss:'Score CVSS (0 à 10)', vExpl:'Exploitation', vExpo:'Exposition', vCrit:'Criticité de l’actif',
-  vPolicy:'Exemple de politique, à adapter : score = CVSS × exposition × criticité + bonus d’exploitation. Une faille exploitée et exposée sur Internet est toujours en priorité 1.',
-  vQueue:'File d’attente d’exemple', vQueueP:'Triée par priorité calculée. Comparez avec le classement par score CVSS seul.',
-  vStep:(a,b)=>`Étape ${a} sur ${b}`, vGet:'Ce qu’on obtient :', vKpi:'Indicateur utile :', vPrev:'Étape précédente', vNext:'Étape suivante',
-  vPrio:'Priorité', vScore:'score calculé', vFix:'Correction', vCols:['Rang','Faille','CVSS','Contexte','Priorité','Rang si CVSS seul'], vAsset:'actif', vFict:'Failles fictives, pour l’exercice.',
-  delays:['', 'sous 7 jours', 'sous 30 jours', 'sous 90 jours', 'à la prochaine maintenance'],
-  EXPO:{internet:'Exposée sur Internet', interne:'Réseau interne', isole:'Isolée'},
-  CRIT:{critique:'Critique', important:'Important', standard:'Standard'},
-  EXPL:{aucun:'Aucun exploit connu', public:'Exploit public', actif:'Exploitée activement'},
-  // vulns, au-delà du score CVSS (données fictives)
-  bcT:'Au-delà du score CVSS', bcL:'Six failles fictives, quatre façons de les classer. Changez de méthode : la même file se réordonne, et chaque vue montre ce qu’elle voit… ou ce qu’elle manque.',
-  bcTabs:'Méthode de tri', bcViews:[['cvss','Par CVSS seul'],['epss','Par probabilité d’exploitation'],['kev','Catalogue des failles exploitées d’abord'],['combo','Combinaison recommandée']],
-  bcWhy:{
-    cvss:'Le CVSS mesure la gravité technique d’une faille, pas la menace réelle. Ici, la mieux notée dort sur un module interne inutilisé, tandis que trois failles déjà exploitées attendent derrière elle.',
-    epss:'La probabilité d’exploitation fait remonter ce que les attaquants visent vraiment en ce moment. Mais c’est une moyenne mondiale qui ignore votre contexte : DEMO-2026-0006, peu probable « en général », est pourtant exploitée.',
-    kev:'Commencer par les failles dont l’exploitation est prouvée est un excellent réflexe. Mais le catalogue ne connaît que ce qui a déjà été observé, et ne dit rien de l’exposition ni de l’importance de vos actifs.',
-    combo:'Ordre retenu : d’abord les failles exploitées activement, puis la probabilité d’exploitation, l’exposition sur Internet et la criticité de l’actif ; le CVSS ne sert qu’à départager. C’est un exemple de règle, à adapter à votre politique.'
-  },
-  bcNames:{'DEMO-2026-0001':'Débordement de mémoire dans un module de messagerie interne inutilisé','DEMO-2026-0002':'Contournement d’authentification sur la passerelle d’accès à distance','DEMO-2026-0003':'Injection de commandes dans l’interface d’administration du pare-feu','DEMO-2026-0004':'Exécution de code via le lecteur de documents des postes','DEMO-2026-0005':'Script intersite (XSS) sur le site vitrine','DEMO-2026-0006':'Élévation de privilèges sur le serveur de fichiers'},
-  bcProb:p => `Probabilité d’exploitation ${p} %`, bcKev:'exploitée activement', bcCrit:c => `Actif ${c.toLowerCase()}`,
-  bcMove:d => d > 0 ? ['▲ ' + d, `${d} place${d > 1 ? 's' : ''} plus haut qu’avec le CVSS seul`] : d < 0 ? ['▼ ' + -d, `${-d} place${d < -1 ? 's' : ''} plus bas qu’avec le CVSS seul`] : ['=', 'même rang qu’avec le CVSS seul'],
-  bcRank:n => `Rang ${n}`,
-  bcExplT:'Comprendre les signaux',
-  bcExpl:[
-    ['CVSS', 'Le <em>Common Vulnerability Scoring System</em>, tenu par le FIRST (le forum international des équipes de réponse aux incidents), note de 0 à 10 la gravité technique d’une faille : comment on l’atteint, s’il faut des droits ou un clic de l’utilisateur, ce qu’elle permet. Le score de base ne sait pas si la faille est exploitée, ni ce que vaut l’actif touché.'],
-    ['Probabilité d’exploitation (type EPSS)', 'L’EPSS (<em>Exploit Prediction Scoring System</em>), publié lui aussi par le FIRST, estime chaque jour la probabilité qu’une faille fasse l’objet de tentatives d’exploitation dans les 30 jours. C’est une prévision statistique, pas une certitude : 5 % n’est pas zéro.'],
-    ['Catalogue des failles exploitées', 'Il recense les failles dont l’exploitation réelle est prouvée. Le plus connu, le catalogue KEV (<em>Known Exploited Vulnerabilities</em>), est publié par l’agence américaine CISA ; les administrations fédérales américaines doivent corriger ces failles dans des délais imposés.'],
-    ['CVSS 3.1 ou 4.0 ?', 'La version 4.0, publiée fin 2023, garde l’échelle de 0 à 10 mais affine les critères : elle ajoute les « conditions d’attaque » (ce qui doit être vrai chez la cible), distingue le système vulnérable des systèmes touchés par rebond, et demande d’indiquer les groupes de critères utilisés (CVSS-B pour la base seule, CVSS-BT avec la menace, CVSS-BTE avec l’environnement). Un 8,1 en 3.1 et un 8,1 en 4.0 ne se comparent donc pas directement.']
-  ],
-  bcFict:'Toutes les données de cette section sont fictives (identifiants DEMO-…) : aucune donnée réelle n’est chargée et la page ne contacte aucun service.',
-  // password
-  pK:'Outil', pT:'Force d’un mot de passe', pL:'Tapez un mot de passe pour voir son entropie et le temps moyen pour le deviner. Le calcul se fait dans votre navigateur : rien n’est envoyé ni enregistré.',
-  pLabel:'Mot de passe à tester', pShow:'Afficher', pCmp:'Comparaison', pHyp:'Hypothèse : un attaquant hors ligne qui teste 10 milliards de combinaisons par seconde. La formule suppose un tirage au hasard : un mot de passe inventé par un humain est souvent bien plus faible.', pReadMore:'Lire l’explication',
-  pCommon:'Ce mot de passe figure parmi les plus courants : il serait deviné immédiatement.', pWord:'Il contient un mot très courant : les logiciels de cassage l’essaieront en premier, sa force réelle est plus faible.', pPattern:'Mot suivi de chiffres et d’un symbole : un schéma très prévisible.',
-  pInfo:(l,p)=>`${l} caractères, alphabet de ${p} symboles`, pTime:'Temps moyen pour le deviner :', pType:'Tapez un mot de passe.', pYou:'Votre mot de passe',
-  refs:['8 caractères aléatoires','12 minuscules aléatoires','4 mots Diceware','6 mots Diceware','16 caractères aléatoires'],
-  dur:{lt1:'moins d’une seconde', univ:'plus que l’âge de l’univers', u:['milliards d’années','millions d’années','ans','jours','heures','minutes','secondes']},
-  // password, motifs repérés localement (rien n’est envoyé)
-  pfT:'Ce que l’analyse a repéré', pfNone:'Aucun motif courant repéré. La liste intégrée reste courte : un vrai outil de cassage en compte des millions.', pfRaw:b => `sans les motifs : ${b} bits`,
-  pfSev:{high:'Élevée', med:'Moyenne', low:'Faible', ok:'Bon point'}, pfSevLbl:'Gravité',
-  pf:{
-    commonSub:w => `C’est « ${w} », un mot de passe très courant, à peine déguisé par des substitutions : les outils de cassage testent ces variantes en premier.`,
-    word:w => `Contient « ${w} », un mot très courant : les dictionnaires des attaquants l’essaient en premier.`,
-    site:w => `Contient « ${w} », un mot lié à ce site ou à son sujet : c’est l’un des premiers essais d’un attaquant qui vise un site précis.`,
-    leetWord:w => `« ${w} » ressemble à un mot ordinaire déguisé : les outils de cassage disposent de dictionnaires de centaines de milliers de mots et appliquent ces substitutions automatiquement.`,
-    subs:l => `Substitutions courantes (${l}) : elles font partie des règles de base de tout outil de cassage et n’ajoutent presque rien.`,
-    walk:w => `« ${w} » suit les touches du clavier (AZERTY ou QWERTY) : ces suites sont dans toutes les listes.`,
-    repeat:w => `« ${w} » répète le même caractère ou le même bloc : c’est presque gratuit à deviner.`,
-    seq:w => `« ${w} » est une suite (alphabet ou chiffres, à l’endroit ou à l’envers).`,
-    year:w => `« ${w} » ressemble à une année (naissance, mariage, année en cours) : il n’y en a qu’une centaine à essayer.`,
-    date:w => `« ${w} » ressemble à une date : quelques dizaines de milliers de possibilités, et souvent une date facile à trouver sur vous.`,
-    digits:'Des lettres puis des chiffres à la fin : un schéma très prévisible.',
-    phrase:n => `Structure de phrase de passe (${n} mots) : si les mots sont tirés au hasard, chacun ajoute environ 13 bits. L’estimation retient ce cas, plus prudent que le simple comptage des caractères.`
-  },
-  pfTip:'Plutôt qu’un mot déguisé, choisissez une phrase de passe : 5 ou 6 mots tirés au hasard (avec des dés ou un gestionnaire de mots de passe), sans citation ni paroles de chanson, séparés par des espaces ou des tirets. Elle est longue, facile à retenir, et un gestionnaire peut s’occuper de tous les autres comptes.',
-  // phishing
-  phK:'Jeu', phT:'Phishing ou pas ?', phL:'Lisez chaque email et décidez : légitime ou phishing ? Les entreprises et adresses sont fictives.',
-  phPerfect:'Sans faute. Vos réflexes sont solides.', phGood:'Très bien. Relisez les explications des emails manqués.', phLow:'Les fraudeurs sont doués : relisez l’article sur le phishing et rejouez.',
-  again:'Rejouer', readArticle:'Lire l’article', phOf:(a,b,s)=>`Email ${a} sur ${b} · score ${s}`, from:'De :', att:'Pièce jointe :', legit:'Légitime', phish:'Phishing',
-  right:'Bonne réponse', wrong:'Raté', wasPh:'c’était du phishing', wasOk:'c’était un email légitime', nextMail:'Email suivant', myScore:'Voir mon score',
-  // chain
-  chK:'Simulation', chT:'Arrêtez la chaîne d’attaque', chL:'Une PME fictive est visée. À chacune des sept étapes de la chaîne d’attaque, choisissez la défense la plus utile.',
-  chLost:'L’attaque est allée jusqu’au bout. Rejouez pour trouver les bonnes défenses.', chWon:(n,e)=>`Avec vos choix, l’attaque aurait pu être arrêtée dès l’étape ${n} (${e}). Chaque bonne défense supplémentaire est une seconde chance : c’est la défense en profondeur.`,
-  chStep:(n,e)=>`Étape ${n} : ${e}`, chGood:'Bonne défense.', chBad:'Ce n’était pas le meilleur choix.', chAns:'La réponse :', chNext:'Étape suivante', chEnd:'Voir le bilan',
-  // about & contact
-  abK:'À propos', abFacts:['Titre','Basé à','Expérience'], certs:'Certifications', photoOf:'Photo de',
-  abDom:'Domaines', abDomL:['Gouvernance, risque et conformité (GRC) : registre des risques, politiques de sécurité, préparation ISO 27001.','Gestion des vulnérabilités : organisation du cycle, priorisation, indicateurs.','Sensibilisation : phishing, mots de passe, bonnes pratiques au quotidien.','Intelligence artificielle : automatiser des tâches répétitives et utiliser l’IA en sécurité.'],
-  abNote:'Les contenus de ce site sont personnels et ne représentent aucune organisation.',
-  coK:'Contact', coT:'Me contacter', coL:'Une question sur un article, un outil ou un jeu, une erreur à signaler, une idée de sujet : écrivez-moi.',
-  coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un échange efficace', coTipsL:['La page concernée : article, outil ou jeu.','Votre question, ou ce que vous avez remarqué.','Aucune donnée sensible : ni mot de passe, ni information confidentielle.'],
-  nfK:'Oups', nfT:'Page introuvable', home:'Retour à l’accueil',
-  tools:[['outil-risques','Registre et matrice des risques','Notez vos risques, évaluez-les et voyez-les se placer sur une matrice 5 × 5.'],['outil-vulns','Cycle de gestion des vulnérabilités','Explorez les six étapes et calculez la priorité réelle d’une faille.'],['outil-mdp','Force d’un mot de passe','Mesurez l’entropie d’un mot de passe et le temps qu’il faudrait pour le deviner.']],
-  games:[['jeu-phishing','Phishing ou pas ?','Huit emails, à vous de démasquer les faux. Chaque réponse est expliquée.'],['jeu-attaque','Arrêtez la chaîne d’attaque','Une attaque en sept étapes : choisissez la bonne défense à chacune.']],
-  term:['inventaire --réseau demo','42 actifs trouvés · 3 sans responsable','scan --vulnérabilités','● CRITIQUE','passerelle VPN   exploit actif · Internet','● ÉLEVÉ','serveur web      exploit public','● FAIBLE','poste de test    isolé','prioriser --contexte','P1 sous 7 jours : passerelle VPN','scan · réseau-demo']
- },
- en: {
-  nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Switch theme', langLbl:'Language', loading:'Loading…',
-  sep:': ', author:'the author', by:'By', read:'Read', min:'min', minRead:'min read', open:'Open', all:'All',
-  badge:'New', badgeT:'Simulation: stop the attack chain',
-  heroA:'Cybersecurity,', heroB:'without the fog.', heroLead:'Straight-talking articles, hands-on tools that run in your browser and games that sharpen your instincts. See how attacks happen, and how to stop them.',
-  readArt:'Explore the articles', tryTools:'Try the tools', stA:'in-depth articles', stT:'interactive tools', stG:'games and simulations', st0:'data sent', ringOpen:'Open the vulnerability management lifecycle',
-  blog:'The blog', latest:'Featured <em>reads</em>', allArt:'All articles', lab:'Lab', toolsSim:'Tools to get <em>hands-on</em>', labLead:'Tinker, test, break things: everything runs in your browser. Nothing is sent, nothing is stored anywhere but on your device.', openSim:'Open the simulation',
-  culture:'Culture', beyond:'Beyond the <em>tech</em>', beyondLead:'Security has a history, a philosophy and some beautiful maths of its own. A few detours to see it differently.',
-  coach:'Contact', stuck:'A <em>question</em>?', stuckP:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.', howHelp:'Contact me', contactMe:'Contact me',
-  artK:'Blog', artT:'Articles', artL:'Cybersecurity, GRC, and a few detours through history, philosophy and science.',
-  tryIt:'Try it', practice:'Put it into practice', next:'Next article',
-  toolsK:'Toolbox', toolsT:'Tools', toolsL:'Simple tools to practise with. Everything runs in your browser: nothing is sent.',
-  gamesK:'Learn by playing', gamesT:'Games and simulations', gamesL:'A few minutes to train the right reflexes.',
-  ringAria:'Six-step vulnerability management lifecycle', ringM1:'Vulnerability', ringM2:'management', ringM3:'a continuous loop',
-  rK:'GRC tool', rT:'Risk register and matrix', rL:'Add a risk, rate its likelihood and impact from 1 to 5: it lands on the matrix. Your data stays in your browser.',
-  rNew:'New risk', rName:'Risk', rPh:'E.g. ransomware on the file server', rAsset:'Asset', rOwner:'Owner', rP:'Likelihood (1 to 5)', rI:'Impact (1 to 5)', rTreat:'Treatment', rAct:'Planned action', rAdd:'Add', rCancel:'Cancel', rSave:'Save', rEdit:'Edit',
-  rMatrix:'Matrix', rScore:'Score = likelihood × impact. Low 1 to 4, moderate 5 to 9, high 10 to 16, critical 17 to 25.', rReg:'Register', rSearch:'Search', rSearchA:'Search risks', rUndo:'Undo delete', rCsv:'Copy as CSV', rReset:'Reload the example',
-  rNote:'The six starting risks are examples. Click a row to edit it.', rCsvA:'Register in CSV format', rProbAxis:'Likelihood →', rCellT:(p,i)=>`Likelihood ${p}, impact ${i}`,
-  rCols:['No.','Risk','Asset','Score','Treatment','Owner','Action',''], rDel:'Delete', rNone:'No matching risk.', rCopied:'Copied', rCopyBelow:'Copy the text below',
-  rCsvHead:'No.;Risk;Asset;Likelihood;Impact;Score;Level;Treatment;Owner;Action',
-  treat:{'Réduire':'Reduce','Transférer':'Transfer','Éviter':'Avoid','Accepter':'Accept'},
-  levels:['Critical','High','Moderate','Low'],
-  vK:'Simulation', vT:'The vulnerability management lifecycle', vL:'Click a step to see what it produces, then test prioritisation on a sample queue.',
-  vCalc:'Calculate a priority', vCvss:'CVSS score (0 to 10)', vExpl:'Exploitation', vExpo:'Exposure', vCrit:'Asset criticality',
-  vPolicy:'Sample policy, to adapt: score = CVSS × exposure × criticality + exploitation bonus. A flaw that is exploited and exposed to the Internet is always priority 1.',
-  vQueue:'Sample queue', vQueueP:'Sorted by calculated priority. Compare with the ranking by CVSS score alone.',
-  vStep:(a,b)=>`Step ${a} of ${b}`, vGet:'What you get:', vKpi:'Useful indicator:', vPrev:'Previous step', vNext:'Next step',
-  vPrio:'Priority', vScore:'calculated score', vFix:'Fix', vCols:['Rank','Flaw','CVSS','Context','Priority','Rank by CVSS alone'], vAsset:'asset', vFict:'Fictional flaws, for practice.',
-  delays:['', 'within 7 days', 'within 30 days', 'within 90 days', 'at the next maintenance'],
-  EXPO:{internet:'Exposed to the Internet', interne:'Internal network', isole:'Isolated'},
-  CRIT:{critique:'Critical', important:'Important', standard:'Standard'},
-  EXPL:{aucun:'No known exploit', public:'Public exploit', actif:'Actively exploited'},
-  // vulns, beyond the CVSS score (fictional data)
-  bcT:'Beyond the CVSS score', bcL:'Six fictional flaws, four ways to rank them. Switch methods: the same queue reorders, and each view shows what it sees… or what it misses.',
-  bcTabs:'Sorting method', bcViews:[['cvss','By CVSS alone'],['epss','By exploitation probability'],['kev','Known-exploited catalogue first'],['combo','Recommended combination']],
-  bcWhy:{
-    cvss:'CVSS measures how technically severe a flaw is, not the real threat. Here the top-rated flaw sits on an unused internal module, while three flaws that are already being exploited wait behind it.',
-    epss:'Exploitation probability brings up what attackers are really going after right now. But it is a worldwide average that ignores your context: DEMO-2026-0006 looks unlikely “in general”, yet it is being exploited.',
-    kev:'Starting with flaws whose exploitation is proven is an excellent habit. But the catalogue only knows what has already been seen, and says nothing about exposure or how important your assets are.',
-    combo:'Order used: actively exploited flaws first, then exploitation probability, exposure to the Internet and asset criticality; CVSS only breaks ties. This is a sample rule, to adapt to your own policy.'
-  },
-  bcNames:{'DEMO-2026-0001':'Memory overflow in an unused internal messaging module','DEMO-2026-0002':'Authentication bypass on the remote access gateway','DEMO-2026-0003':'Command injection in the firewall admin interface','DEMO-2026-0004':'Code execution through the workstations’ document reader','DEMO-2026-0005':'Cross-site scripting (XSS) on the public website','DEMO-2026-0006':'Privilege escalation on the file server'},
-  bcProb:p => `Exploitation probability ${p}%`, bcKev:'actively exploited', bcCrit:c => `${c} asset`,
-  bcMove:d => d > 0 ? ['▲ ' + d, `${d} place${d > 1 ? 's' : ''} higher than with CVSS alone`] : d < 0 ? ['▼ ' + -d, `${-d} place${d < -1 ? 's' : ''} lower than with CVSS alone`] : ['=', 'same rank as with CVSS alone'],
-  bcRank:n => `Rank ${n}`,
-  bcExplT:'Understanding the signals',
-  bcExpl:[
-    ['CVSS', 'The <em>Common Vulnerability Scoring System</em>, maintained by FIRST (the international Forum of Incident Response and Security Teams), rates the technical severity of a flaw from 0 to 10: how it is reached, whether it needs privileges or a user click, what it allows. The base score does not know whether the flaw is exploited, or what the affected asset is worth.'],
-    ['Exploitation probability (EPSS style)', 'EPSS (<em>Exploit Prediction Scoring System</em>), also published by FIRST, estimates every day the probability that a flaw will see exploitation attempts in the next 30 days. It is a statistical forecast, not a certainty: 5% is not zero.'],
-    ['Known-exploited catalogue', 'It lists flaws whose real-world exploitation is proven. The best known, the KEV catalogue (<em>Known Exploited Vulnerabilities</em>), is published by the US agency CISA; US federal agencies must fix those flaws within set deadlines.'],
-    ['CVSS 3.1 or 4.0?', 'Version 4.0, published in late 2023, keeps the 0 to 10 scale but refines the criteria: it adds “attack requirements” (what must be true on the target), separates the vulnerable system from the systems hit in a knock-on effect, and asks you to state which metric groups were used (CVSS-B for the base alone, CVSS-BT with threat, CVSS-BTE with environment). So an 8.1 in 3.1 and an 8.1 in 4.0 are not directly comparable.']
-  ],
-  bcFict:'All data in this section is fictional (DEMO-… identifiers): no real data is loaded and the page contacts no service.',
-  pK:'Tool', pT:'Password strength', pL:'Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.',
-  pLabel:'Password to test', pShow:'Show', pCmp:'Comparison', pHyp:'Assumption: an offline attacker testing 10 billion combinations per second. The formula assumes a random draw: a password invented by a human is often much weaker.', pReadMore:'Read the explanation',
-  pCommon:'This password is among the most common: it would be guessed instantly.', pWord:'It contains a very common word: cracking software will try it first, so its real strength is lower.', pPattern:'A word followed by digits and a symbol: a very predictable pattern.',
-  pInfo:(l,p)=>`${l} characters, alphabet of ${p} symbols`, pTime:'Average time to guess it:', pType:'Type a password.', pYou:'Your password',
-  refs:['8 random characters','12 random lowercase letters','4 Diceware words','6 Diceware words','16 random characters'],
-  dur:{lt1:'less than a second', univ:'longer than the age of the universe', u:['billion years','million years','years','days','hours','minutes','seconds']},
-  // password, patterns found locally (nothing is sent)
-  pfT:'What the analysis found', pfNone:'No common pattern found. The built-in list is short: a real cracking tool has millions of entries.', pfRaw:b => `without patterns: ${b} bits`,
-  pfSev:{high:'High', med:'Medium', low:'Low', ok:'Good sign'}, pfSevLbl:'Severity',
-  pf:{
-    commonSub:w => `This is “${w}”, a very common password, barely disguised by substitutions: cracking tools try these variants first.`,
-    word:w => `Contains “${w}”, a very common word: attackers’ dictionaries try it first.`,
-    site:w => `Contains “${w}”, a word linked to this site or its topic: one of the first guesses of an attacker targeting a specific site.`,
-    leetWord:w => `“${w}” looks like an ordinary word in disguise: cracking tools have dictionaries of hundreds of thousands of words and apply these substitutions automatically.`,
-    subs:l => `Common substitutions (${l}): they are among the basic rules of every cracking tool and add almost nothing.`,
-    walk:w => `“${w}” follows the keys of the keyboard (AZERTY or QWERTY): such runs are on every list.`,
-    repeat:w => `“${w}” repeats the same character or block: it is almost free to guess.`,
-    seq:w => `“${w}” is a sequence (letters or digits, forwards or backwards).`,
-    year:w => `“${w}” looks like a year (birth, wedding, current year): there are only about a hundred to try.`,
-    date:w => `“${w}” looks like a date: a few tens of thousands of possibilities, and often a date that is easy to find about you.`,
-    digits:'Letters then digits at the end: a very predictable pattern.',
-    phrase:n => `Passphrase structure (${n} words): if the words are picked at random, each one adds about 13 bits. The estimate uses this case, which is more cautious than simply counting characters.`
-  },
-  pfTip:'Rather than a disguised word, choose a passphrase: 5 or 6 words picked at random (with dice or a password manager), no quotes or song lyrics, separated by spaces or hyphens. It is long and easy to remember, and a password manager can take care of all your other accounts.',
-  phK:'Game', phT:'Phishing or not?', phL:'Read each email and decide: legitimate or phishing? The companies and addresses are fictional.',
-  phPerfect:'Flawless. Your reflexes are solid.', phGood:'Very good. Reread the explanations for the emails you missed.', phLow:'Fraudsters are skilled: reread the phishing article and play again.',
-  again:'Play again', readArticle:'Read the article', phOf:(a,b,s)=>`Email ${a} of ${b} · score ${s}`, from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
-  right:'Correct', wrong:'Missed', wasPh:'it was phishing', wasOk:'it was a legitimate email', nextMail:'Next email', myScore:'See my score',
-  chK:'Simulation', chT:'Stop the attack chain', chL:'A fictional small business is targeted. At each of the seven steps of the attack chain, choose the most useful defence.',
-  chLost:'The attack went all the way. Play again to find the right defences.', chWon:(n,e)=>`With your choices, the attack could have been stopped as early as step ${n} (${e}). Each extra good defence is a second chance: that is defence in depth.`,
-  chStep:(n,e)=>`Step ${n}: ${e}`, chGood:'Good defence.', chBad:'That wasn’t the best choice.', chAns:'The answer:', chNext:'Next step', chEnd:'See the result',
-  abK:'About', abFacts:['Role','Based in','Experience'], certs:'Certifications', photoOf:'Photo of',
-  abDom:'Areas', abDomL:['Governance, risk and compliance (GRC): risk register, security policies, ISO 27001 preparation.','Vulnerability management: organising the lifecycle, prioritisation, indicators.','Awareness: phishing, passwords, everyday good practice.','Artificial intelligence: automating repetitive tasks and using AI safely in security.'],
-  abNote:'The content of this site is personal and does not represent any organisation.',
-  coK:'Contact', coT:'Contact me', coL:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.',
-  coSoon:'Contact details are coming soon.', coTips:'For a useful exchange', coTipsL:['The page concerned: article, tool or game.','Your question, or what you noticed.','No sensitive data: no passwords, no confidential information.'],
-  nfK:'Oops', nfT:'Page not found', home:'Back to home',
-  tools:[['outil-risques','Risk register and matrix','Record your risks, rate them and watch them land on a 5 × 5 matrix.'],['outil-vulns','Vulnerability management lifecycle','Explore the six steps and calculate the real priority of a flaw.'],['outil-mdp','Password strength','Measure a password’s entropy and how long it would take to guess.']],
-  games:[['jeu-phishing','Phishing or not?','Eight emails: spot the fakes. Every answer is explained.'],['jeu-attaque','Stop the attack chain','A seven-step attack: choose the right defence at each one.']],
-  term:['inventory --network demo','42 assets found · 3 without an owner','scan --vulnerabilities','● CRITICAL','VPN gateway      active exploit · Internet','● HIGH','web server       public exploit','● LOW','test machine     isolated','prioritise --context','P1 within 7 days: VPN gateway','scan · demo-network']
- }
-};
+/* Textes de l’interface FR/EN : dans ui-text.js (chargé juste avant ce fichier), complétés plus bas. */
+const UI = UI_TEXT;
 const t = k => UI[LANG][k];
 /* ---------- phase 6 strings: themes, games, articles, vuln sandbox, standards ---------- */
 Object.assign(UI.fr, {
@@ -319,7 +128,7 @@ Object.assign(UI.fr, {
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
-  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter'
+  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo'
 });
 Object.assign(UI.en, {
   skip:'Skip to content', navLbl:'Main menu', footLbl:'Site map', crumbLbl:'Breadcrumb', crumbHome:'Home', menu:'Menu', menuClose:'Close the menu',
@@ -335,7 +144,7 @@ Object.assign(UI.en, {
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here'
+  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets'
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
@@ -436,8 +245,8 @@ function chrome(){
   nv.innerHTML = `<div class="nav-item nav-pro"><a href="#debuter">${t('navPc')}</a></div>` + R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
     `<div class="nav-item"><a href="#glossaire">${t('navGl')}</a></div><div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#debuter">${t('navPc')}</a><a class="sheet-h" href="#glossaire">${t('navGl')}</a><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
-  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#debuter">${t('navPc')}</a></li><li><a href="#glossaire">${t('navGl')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#debuter">${t('navPc')}</a><a class="sheet-h" href="#glossaire">${t('navGl')}</a><a class="sheet-h" href="#fiches">${t('navMemo')}</a><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
+  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#debuter">${t('navPc')}</a></li><li><a href="#glossaire">${t('navGl')}</a></li><li><a href="#fiches">${t('navMemo')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
@@ -466,8 +275,12 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#year').textContent = new Date().getFullYear();
 $('#lang').addEventListener('click', e => {
   const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LANG) return;
-  LANG = b.dataset.l; store.set('cyber-lang', LANG);
-  catF = 'all'; chrome(); render(true);
+  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); };
+  if (l === 'en' && typeof EN === 'undefined' && window.CYLazy){
+    if (b.getAttribute('aria-busy')) return;
+    b.setAttribute('aria-busy', 'true');
+    CYLazy.en().then(go, e => console.warn(e.message)).then(() => b.removeAttribute('aria-busy'));
+  } else go();
 });
 
 /* ---------- shared pieces ---------- */
@@ -566,6 +379,19 @@ Object.assign(ICONS, {
  'questionnaire-securite-client-assureur':'<path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v12A2.5 2.5 0 0 0 6.5 21H12"/><path d="M16 4h1.5A2.5 2.5 0 0 1 20 6.5V10"/><rect x="8" y="2.5" width="8" height="3.5" rx="1"/><path d="M8 11h6M8 15h3"/><path d="M18 13l3.5 1.4v2.4c0 2-1.4 3.4-3.5 4.2-2.1-.8-3.5-2.2-3.5-4.2v-2.4z"/>',
  'fraude-president-deepfake':'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.6-6 7-6 1 0 1.9.2 2.7.5"/><path d="m18 13 4 7h-8z"/><path d="M18 15.8v1.6M18 18.9v.01"/>',
  'compte-pirate-premiere-heure':'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M9.5 2.5h5M12 2.5V6"/>'
+});
+/* Articles grand public du 18 décembre 2026 (faux conseiller bancaire, mises à jour, Wi-Fi public) : contenus liés et icônes (illustrations propres : images/<slug>.svg) */
+Object.assign(REL, {
+  'faux-conseiller-bancaire':['jeu-phishing', 'article-fraude-president-deepfake', 'article-compte-pirate-premiere-heure', 'article-passkeys-mfa'],
+  'mettre-a-jour-ses-appareils':['outil-vulns', 'article-cycle-vulnerabilites', 'article-sauvegarde-rancongiciel'],
+  'wifi-public-vpn':['outil-entetes', 'article-passkeys-mfa', 'article-histoire-chiffrement']
+});
+REL['fraude-president-deepfake'].push('article-faux-conseiller-bancaire');
+REL['cycle-vulnerabilites'].push('article-mettre-a-jour-ses-appareils');
+Object.assign(ICONS, {
+ 'faux-conseiller-bancaire':'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 7v5M12 14.5v.01"/>',
+ 'mettre-a-jour-ses-appareils':'<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/><path d="M12 8.5v6M9.5 12l2.5 2.5 2.5-2.5"/>',
+ 'wifi-public-vpn':'<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 13 0"/><path d="M8.6 15.6a5 5 0 0 1 6.8 0"/><path d="M12 19h.01"/>'
 });
 /* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
@@ -755,7 +581,7 @@ function article(slug){
   return `<article class="art">${crumbs(a.titre)}
   <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
   <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span>${pubDate(a) ? `<span>·</span>${pubLine(a)}` : ''}<span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
-  <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" decoding="async"></figure>
+  <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" width="1200" height="630" decoding="async"></figure>
   ${x && x.pts ? `<div class="box essentials"><span class="kicker">${svgi('star')}${t('essentials')}</span><ol>${x.pts.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
   ${a.corps}
   ${a.outil ? `<div class="box"><span class="kicker">${svgi('essayer')}${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
@@ -1289,6 +1115,14 @@ const ROUTES = {
 };
 let last = '', first = true;
 function render(keepScroll){
+  /* a tool or game loaded on demand (lazy.js): fetch its script, then draw; the current page stays until then */
+  const h = location.hash.slice(1) || 'accueil', lz = ROUTES[h] && ROUTES[h][0].lazy;
+  if (lz && window.CYLazy && !lz.failed){
+    main.setAttribute('aria-busy', 'true');
+    const done = () => { if (ROUTES[h][0].lazy) lz.failed = true; main.removeAttribute('aria-busy'); if ((location.hash.slice(1) || 'accueil') === h) render(keepScroll); };
+    CYLazy.load(lz).then(done, e => { console.warn(e.message); done(); });
+    return;
+  }
   const go = () => draw(keepScroll);
   if (!first && keepScroll !== true && document.startViewTransition && !calm()) document.startViewTransition(go);
   else go();
@@ -1400,5 +1234,10 @@ window.CY = {
   get LANG(){ return LANG; },
   route(id, view, init){ ROUTES[id] = [view, init]; }
 };
-document.addEventListener('DOMContentLoaded', () => { chrome(); render(); });
+document.addEventListener('DOMContentLoaded', () => {
+  /* routes whose script is loaded on demand: a placeholder view until it registers (CY.route replaces it) */
+  if (window.CYLazy) CYLazy.routes().forEach(([id, tag]) => { if (!ROUTES[id]){ const v = () => { throw new Error('script non chargé : ' + tag.getAttribute('src')); }; v.lazy = tag; ROUTES[id] = [v]; } });
+  if (needEn()) CYLazy.en().catch(() => { LANG = 'fr'; }).then(() => { chrome(); render(); });
+  else { chrome(); render(); }
+});
 }

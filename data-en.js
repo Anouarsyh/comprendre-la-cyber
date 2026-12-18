@@ -8,6 +8,157 @@ const EN = {};
 
 EN.ARTICLES = [
 {
+slug: 'faux-conseiller-bancaire',
+pub: '2026-12-18',
+cat: 'Cybersecurity',
+titre: 'Fake bank adviser: the scam call that shows your bank’s number',
+chapo: 'The number on screen is your branch’s, the voice is calm, the caller knows your name. Everything looks real except one thing: your bank would never ask you for what this person is asking.',
+outil: ['#jeu-phishing', 'Practise spotting rigged requests with “Phishing or not?”'],
+corps: `
+<p>Your phone rings. On the screen, your branch’s number. On the line, someone from the “fraud team” says a suspicious payment is going through on your account and you need to act fast to stop it. They know your name, your address, sometimes the last digits of your card. They are polite and reassuring: that is what makes this scam so dangerous.</p>
+<p>It is far from rare. The Banque de France reports that fraud by manipulation rose by 37% in the first half of 2025, to 245 million euros, much of it through transfers made from the victims’ own online banking.</p>
+<h2>How the call unfolds</h2>
+<p>There are many variants, but the mechanics come in three stages.</p>
+<ol class="steps">
+<li><div><strong>The groundwork.</strong> Before calling, the fraudster has gathered information about you: a fake form filled in after a rigged text message, a data leak, a hacked account. These details help them win your trust in the first few seconds.</div></li>
+<li><div><strong>The alarm.</strong> They create urgency: a fraudulent transfer leaves in a few minutes, your card has just been used abroad, your account is about to be frozen.</div></li>
+<li><div><strong>The fake fix.</strong> To “cancel” the transaction, they ask you to read out the code you just received by text, approve a notification in your banking app, add a “safe account” as a payee, or hand your card to a courier who will come to your home. In reality, each of these steps authorises a payment or a transfer to them.</div></li>
+</ol>
+<p>The trap fits in one sentence: you think you are stopping a fraud, while you are actually approving it yourself. That is also why a refund is not automatic. In principle, the bank must refund a transaction you did not authorise, unless it proves gross negligence on your part. In October 2024, France’s highest court ruled that a customer fooled by a fake adviser spoofing their bank’s number was not necessarily grossly negligent: each case is judged on its facts. Rules differ from one country to another.</p>
+<h2>The number on screen proves nothing</h2>
+<p>Making another number appear on your screen is called <em>spoofing</em>, or caller ID spoofing.</p>
+<p>In France, operators now authenticate calls that display a landline number, using a mechanism based on the STIR/SHAKEN protocols. According to Arcep, the French telecoms regulator, unauthenticated calls have been cut off when made to landlines since October 2024, and to mobiles since January 2025. The scammers did not stop: the Banque de France notes that they have moved to ordinary mobile numbers and to calls made through messaging apps, which escape this check. Arcep also points out that spoofing remains possible in some cases. Other countries are at different stages, so the same caution applies everywhere.</p>
+<p>The rule to remember: a familiar number, a known name or a logo in a messaging app never proves who you are talking to.</p>
+<h2>Phrases that should set off alarm bells</h2>
+<ul>
+<li>“Your account will be frozen in a few minutes, you need to act now.”</li>
+<li>“Read me the code you just received, it’s to cancel the transaction.”</li>
+<li>“Approve the notification in your app, I’ll take care of the rest.”</li>
+<li>“We’re going to move your money to a safe account while we investigate.”</li>
+<li>“A courier will come and collect your card to destroy it.”</li>
+<li>“Install this app and I’ll guide you remotely.”</li>
+<li>“Don’t tell anyone, not even your branch: the investigation is confidential.”</li>
+</ul>
+<p>Any one of these phrases is enough reason to hang up: they all play on urgency, fear, then the relief of being looked after.</p>
+<h2>What your bank will never ask you</h2>
+<p>A genuine adviser will never ask you, by phone, text or email:</p>
+<ul>
+<li>for your online banking login or password;</li>
+<li>for the code you received by text, or to approve a transaction you did not start yourself;</li>
+<li>for your card’s PIN, or the digits on the back;</li>
+<li>to transfer money to a “safe account” or to add a new payee;</li>
+<li>to hand your card to a courier;</li>
+<li>to install remote access software.</li>
+</ul>
+<p>A verification code does not identify you to an adviser: it authorises a payment or a new payee. Giving it away lets someone sign in your place.</p>
+<h2>The right reflex: hang up, then call back</h2>
+<p>You don’t need to work out whether the call is genuine. Just end the conversation and take back control through a channel you choose yourself:</p>
+<ol class="steps">
+<li><div><strong>Hang up</strong>, even if the caller insists or rushes you. A real adviser will understand.</div></li>
+<li><div><strong>Call your bank yourself</strong>, on the number on the back of your card, in your app or on your statement, never on a number given during the call.</div></li>
+<li><div><strong>Open your banking app</strong> to check your transactions, without using a link received by text or email.</div></li>
+</ol>
+<p>If the alert was real, your bank will confirm it. Taking a few minutes to call back does not put your money at risk: as the US Federal Trade Commission (FTC) points out, a real bank will never ask you to move your money to protect it.</p>
+<h2>If you have already gone along with it</h2>
+<ol class="steps">
+<li><div><strong>Call your bank immediately</strong> to block your card, report the fraudulent transactions and, if needed, ask for the account to be frozen temporarily. Change your online banking login details.</div></li>
+<li><div><strong>Keep the evidence</strong>: call log, number displayed, texts, emails, screenshots of the transactions and of the payee accounts.</div></li>
+<li><div><strong>Report it to the police.</strong> In France, if payments were made with a card you still have, they can also be reported on the Perceval platform, which does not replace a police report; the Info Escroqueries and France Victimes helplines give free advice. Elsewhere, your national fraud reporting service plays the same role.</div></li>
+<li><div><strong>Ask for a refund in writing</strong>, as soon as possible (in the EU, within 13 months at the latest): dispute the transactions, describe the impersonation and attach your police report. If the bank refuses or does not answer, you can turn to its free ombudsman.</div></li>
+</ol>
+<blockquote>Your bank will never have you approve, over the phone, a transaction you did not start. If someone asks you to, hang up: you are the one who calls back.</blockquote>
+`},
+{
+slug: 'mettre-a-jour-ses-appareils',
+pub: '2026-12-18',
+cat: 'Cybersecurity',
+titre: 'Updates: why you should stop putting them off',
+chapo: 'Phone, computer, router, connected camera, apps: every update closes flaws that are already known. Putting it off leaves the door open to the people who know them too.',
+outil: ['#outil-vulns', 'See how professionals decide which flaws to fix first'],
+corps: `
+<p>“An update is available. Install now or later?” Most of us choose “later”. It is understandable: the device works, the update takes time, and we worry it will upset our habits. Yet it is one of the most effective security steps there is, and one of the cheapest.</p>
+<h2>What an update really contains</h2>
+<p>All software contains mistakes. Some are security flaws: a defect that lets someone read your data, install malicious software or take control of the device, whether it is a computer, a phone or a smartwatch. When the vendor discovers a flaw, it fixes it and ships the fix in an update.</p>
+<p>The catch is that publishing the fix also reveals the flaw. Attackers can study what was repaired, then look for devices that have not been updated yet. The US cybersecurity agency, CISA, sums up the race: criminals move fast, so critical updates should be installed as soon as possible.</p>
+<p>An update sometimes brings new features or a new look. But even when nothing changes on screen, it often closes doors.</p>
+<h2>The easiest option: automatic</h2>
+<p>The best setting is the one you no longer have to watch. Turn on automatic updates wherever you can: the phone and computer operating system, the app store, the browser, the antivirus. The browser deserves special attention, since it opens pages from everywhere every day.</p>
+<ul>
+<li><strong>Phone.</strong> In settings, under “Software update” or “System”, and in the app store, the option to update apps automatically.</li>
+<li><strong>Computer.</strong> The operating system’s update service, to be left on, and any software installed separately, which often has its own update mechanism.</li>
+<li><strong>The right time.</strong> An update can take anything from a few seconds to several hours: schedule it overnight or during a break, with the device plugged in.</li>
+</ul>
+<p>If a product offers no automatic updates at all, that tells you something: CISA encourages manufacturers to turn them on by default.</p>
+<h2>The devices we forget</h2>
+<p>Phones and computers remind us to update. Other devices never do. Yet one neglected item is enough to open a gap in everything else.</p>
+<ul>
+<li><strong>The router.</strong> It is the front door to the whole home. A router supplied by your internet provider usually updates itself; one you bought separately does not always. Open its admin page now and then to check the version and turn on automatic updates if they exist.</li>
+<li><strong>Connected devices.</strong> Cameras, baby monitors, speakers, smart plugs and thermostats often depend on an app and an online account. Update both the app and the device, and change the default password as soon as you set it up, as the UK’s National Cyber Security Centre (NCSC) recommends.</li>
+<li><strong>New or second-hand devices.</strong> Before using them, install every available update. Reset a second-hand device to factory settings first.</li>
+</ul>
+<h2>Abandoned apps</h2>
+<p>An app that has not been updated for a long time is not necessarily dangerous, but nobody is fixing its flaws any more. Clear them out once or twice a year: delete the apps you no longer use, and be wary of those the vendor has stopped maintaining or that have disappeared from the official store. Fewer apps means fewer doors to watch.</p>
+<h2>When the device is no longer supported</h2>
+<p>Every device eventually stops receiving security updates: that is the end of support. The NCSC advises treating that date like a “use by” date. An unsupported device may keep working, but its new flaws will no longer be fixed.</p>
+<p>The law is starting to help buyers. In the UK, since 29 April 2024, connected devices on sale must state how long they will receive updates and can no longer ship with a default password. In the European Union, the Cyber Resilience Act, which entered into force on 10 December 2024, will require from 11 December 2027 that the end date of the support period be stated clearly at the time of purchase.</p>
+<p>Until then, the reflex is simple: before buying, find out how long the device will be supported. And if a device can no longer be updated, limit what it can do: disconnect it from the internet if it does not need it, isolate it on a separate network, or replace it.</p>
+<h2>Beware of fake updates</h2>
+<p>Scammers know we trust the word “update”. A window that pops up on a website saying your browser or video player is out of date, a message asking you to install a new version of an app: these are classic traps for installing malicious software.</p>
+<ul>
+<li>Install updates from the device’s settings, the official store or the vendor’s website, never from an ad or a link you received.</li>
+<li>Read the installation screens: pre-ticked boxes can add software you do not want.</li>
+</ul>
+<blockquote>A postponed update protects nobody. Turn on automatic updates, and save your attention for the devices we forget.</blockquote>
+`},
+{
+slug: 'wifi-public-vpn',
+pub: '2026-12-18',
+cat: 'Cybersecurity',
+titre: 'Public Wi-Fi, VPNs and hotspots: what is really risky today',
+chapo: 'For a long time the advice was simple: never use public Wi-Fi. Now that almost every website encrypts its traffic, the danger has moved. Here is what still matters, and what matters less.',
+outil: ['#outil-entetes', 'See the HTTPS protections a website asks the browser for'],
+corps: `
+<p>A café, a station, a hotel: the network is free and the password is on the counter. Should you be wary? The answer has changed. The precautions are still useful, but yesterday’s main reason to be afraid has weakened a lot.</p>
+<h2>What has changed: encryption is everywhere</h2>
+<p>In the past, many websites sent information in plain text. On a shared network, a well-equipped person could read what went by: logins, messages, sometimes card numbers. Today, most websites and apps encrypt their traffic with HTTPS and TLS. The content travels through a tunnel that other Wi-Fi users, or whoever runs the network, cannot read.</p>
+<p>That is why the US Federal Trade Commission (FTC) now considers that using public Wi-Fi is generally safe, since most websites protect your data with encryption. The “https” at the start of the address is the sign of it, on mobile too. Some browsers no longer show a padlock, but they flag an unencrypted page as “Not secure”.</p>
+<h2>What the padlock does not guarantee</h2>
+<p>The padlock says one thing only: nobody can read the conversation between you and that website. It does not say the website is honest. A fake banking site can perfectly well have a padlock, as the FTC points out. On public Wi-Fi as at home, the main danger is the same: the rigged page where you type your own login details.</p>
+<h2>What is still risky on public Wi-Fi</h2>
+<ul>
+<li><strong>The fake hotspot.</strong> Anyone can create a network named after the station or the café across the street. France’s data protection authority, the CNIL, advises asking the venue for the exact network name. A malicious network can try to send you to fake pages or watch whatever travels unencrypted.</li>
+<li><strong>The nosy login portal.</strong> Some ask for an email address, a phone number, sometimes consent to share your data with partners. Give the minimum, ideally a secondary address, and leave that box unticked.</li>
+<li><strong>Certificate warnings.</strong> If the browser shows a security warning on a website you know well, go no further: this is exactly what can happen when someone is sitting in the middle. Do not click “continue anyway”.</li>
+<li><strong>A device that is not up to date.</strong> On a shared network, your device is visible to others. An up-to-date system and file sharing turned off limit what they can try.</li>
+<li><strong>Automatic connection.</strong> A phone that reconnects by itself to networks it has seen before can land on one that copies their name. Turn off automatic connection to public networks, and switch off Wi-Fi and Bluetooth when you are not using them, as France’s Cybermalveillance.gouv.fr advises.</li>
+</ul>
+<h2>VPNs: useful, not magic</h2>
+<p>A VPN creates an encrypted tunnel between your device and a server, from which your traffic then goes out to the internet. On a network you know nothing about, it adds a layer of protection: the local network can no longer see which sites you visit, and attacks from that network have less to work with. The UK’s NCSC describes it as a way to protect data crossing an untrusted network.</p>
+<p>You also need to know what it does not do:</p>
+<ul>
+<li>it does not make you anonymous: the VPN provider now sees what the network used to see, and you are trusting it instead;</li>
+<li>it protects you neither from a fake website, nor from a rigged attachment, nor from a reused password;</li>
+<li>a free VPN has to make money somehow: the CNIL advises choosing a paid service or a VPN you set up yourself. For work, use the one your employer provides.</li>
+</ul>
+<p>For personal use on HTTPS websites, a VPN is therefore no longer essential on public Wi-Fi. It is still relevant for reaching your organisation’s tools, and then your employer tells you which one to use.</p>
+<h2>Your phone’s hotspot: often the best choice</h2>
+<p>When you have a good mobile signal, the simplest option is often to use your own phone as a hotspot. The CNIL recommends using your carrier’s mobile network rather than public Wi-Fi to send personal data. A few precautions are enough:</p>
+<ul>
+<li>protect the hotspot with a long password and WPA2 or WPA3 encryption;</li>
+<li>give it a name that reveals neither your identity nor your phone model;</li>
+<li>turn it off as soon as you are done, to save battery and avoid leaving an active network around you.</li>
+</ul>
+<h2>The right reflexes, in short</h2>
+<ol class="steps">
+<li><div><strong>Check the network name</strong> with the venue before connecting.</div></li>
+<li><div><strong>Check the website’s address</strong> before typing a login, and never click through a certificate warning.</div></li>
+<li><div><strong>Keep sensitive tasks</strong>, such as banking or official paperwork, for the mobile network or home if you have any doubt.</div></li>
+<li><div><strong>Turn on two-factor authentication</strong> for your important accounts: an intercepted password will not be enough.</div></li>
+<li><div><strong>Turn off automatic connection</strong>, and switch off Wi-Fi when you leave.</div></li>
+</ol>
+<blockquote>On public Wi-Fi, the danger is no longer so much that someone reads your traffic: it is that someone takes you, without your noticing, to the wrong page.</blockquote>
+`},
+{
 slug: 'questionnaire-securite-client-assureur',
 pub: '2026-12-16',
 cat: 'GRC',

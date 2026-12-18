@@ -4,6 +4,34 @@
    ========================================================= */
 const EXTRAS = {
  fr: {
+  'faux-conseiller-bancaire': {
+   pts: ['Le numéro affiché, la voix assurée et les détails qu’il connaît ne prouvent rien : le numéro peut être usurpé et vos données récupérées avant l’appel.',
+         'Votre banque ne vous demandera jamais un code reçu par SMS, de valider une opération, de virer votre argent vers un « compte sécurisé » ni de remettre votre carte.',
+         'Au moindre doute, raccrochez et rappelez vous-même le numéro de votre carte ou de votre application. Si c’est trop tard : banque, preuves, plainte.'],
+   src: ['Cybermalveillance.gouv.fr, fiche réflexe « Que faire en cas de fraude au faux conseiller bancaire ? » (mise à jour du 7 mai 2026).',
+         'Banque de France, Observatoire de la sécurité des moyens de paiement, communiqué du 27 janvier 2026 sur la fraude au premier semestre 2025.',
+         'Arcep, fiche pratique « Usurpation de numéro de téléphone fixe ou mobile : que dois-je faire ? » (mise à jour du 9 mars 2026).',
+         'Cour de cassation, chambre commerciale, 23 octobre 2024, n° 23-16.267 : client trompé par usurpation du numéro de sa banque, négligence grave non retenue.',
+         'FTC (États-Unis), « Got a call about fraud activity on your bank account? It could be a scammer » (juillet 2024).']
+  },
+  'mettre-a-jour-ses-appareils': {
+   pts: ['Une mise à jour referme des failles déjà connues : la repousser laisse la porte ouverte à ceux qui les connaissent aussi.',
+         'Activez l’automatique partout, et pensez aux oubliés : box et routeur, objets connectés, applications que vous n’utilisez plus.',
+         'Vérifiez la durée de support avant d’acheter, isolez ou remplacez ce qui n’est plus suivi, et n’installez une mise à jour que depuis les réglages ou le magasin officiel.'],
+   src: ['Cybermalveillance.gouv.fr, « Pourquoi et comment bien gérer ses mises à jour ? » (mise à jour du 26 novembre 2026).',
+         'CISA (États-Unis), « Update Software », campagne Secure Our World.',
+         'NCSC (Royaume-Uni), « Smart devices: using them safely in your home » (relu en février 2024).',
+         'Commission européenne, « Cyber Resilience Act » et résumé du règlement : entrée en vigueur le 10 décembre 2024, obligations principales à partir du 11 décembre 2027.']
+  },
+  'wifi-public-vpn': {
+   pts: ['Avec HTTPS presque partout, un Wi-Fi public ne permet plus de lire facilement vos échanges : le risque principal est d’être mené vers une fausse page.',
+         'Vérifiez le nom du réseau, ne passez jamais outre un avertissement de certificat et coupez la connexion automatique.',
+         'Le VPN ajoute une couche sur un réseau inconnu, sans rendre anonyme ni protéger du phishing ; le partage de connexion de votre téléphone est souvent le choix le plus simple.'],
+   src: ['FTC (États-Unis), « Are Public Wi-Fi Networks Safe? What You Need To Know » (2026).',
+         'CNIL, « Utiliser un Wi-Fi public ? Voici 4 précautions à prendre… » (2017).',
+         'Cybermalveillance.gouv.fr, « Protéger ses appareils mobiles » (mise à jour du 18 mai 2026).',
+         'NCSC (Royaume-Uni), Device security guidance, « Virtual Private Networks (VPNs) ».']
+  },
   "questionnaire-securite-client-assureur": {"pts":["Clients et assureurs posent presque toujours les mêmes questions : double authentification, sauvegardes hors ligne testées, correctifs, plan d’incident, prestataires.","Vérifiez avant de cocher et joignez des preuves sans secret : un « oui » engage, surtout devant un assureur.","Un « non » avec une date et un responsable vaut mieux qu’un faux « oui », et devient votre plan d’action."],"src":["Association of British Insurers (ABI), « Buying cyber insurance » : liste type des questions posées par les assureurs avant de couvrir le risque cyber.","Directive (UE) 2022/2555 (NIS 2), article 21, paragraphe 2, point d) : sécurité de la chaîne d’approvisionnement.","ISO/IEC 27001:2022, annexe A, mesures 5.19 à 5.22 : sécurité de l’information dans les relations avec les fournisseurs.","Code des assurances (France), articles L113-2, L113-8 et L113-9 : obligation de déclaration exacte, fausse déclaration intentionnelle et inexactitude non intentionnelle.","Cloud Security Alliance, « What is CAIQ? » : le questionnaire CAIQ v4, 261 questions liées à la Cloud Controls Matrix."]},
   "qui-garde-les-gardiens": {"pts":["La question de Juvénal, née d’une satire sur la jalousie, reste celle de toute sécurité : un contrôle confié à une seule personne ne vaut que ce que vaut sa loyauté.","Platon misait sur le caractère des gardiens ; la sécurité moderne y ajoute l’organisation : séparation des tâches, moindre privilège, double validation.","Des journaux que l’administrateur ne peut pas effacer, et un accès d’urgence surveillé, évitent qu’un seul compte, honnête ou volé, puisse tout faire en silence."],"src":["Juvénal, Satires, VI, v. 346-348 (passage dit « d’Oxford », manuscrit découvert en 1899 ; authenticité discutée).","Platon, La République, livre III : l’ivresse des gardiens (403e), leur mise à l’épreuve et leur renoncement à la propriété.","NIST SP 800-53 rév. 5 (2020) : mesures AC-3(2) double autorisation, AC-5 séparation des tâches, AC-6 moindre privilège, AU-9 protection des journaux.","ANSSI, « Recommandations relatives à l’administration sécurisée des systèmes d’information », guide ANSSI-PA-022, version 3.0 (mai 2021).","Microsoft Learn, « Manage emergency access accounts in Microsoft Entra ID » : recommandations sur les comptes d’accès d’urgence."]},
   'fraude-president-deepfake': {
@@ -102,6 +130,34 @@ const EXTRAS = {
   }
  },
  en: {
+  'faux-conseiller-bancaire': {
+   pts: ['The number on screen, the confident voice and the details the caller knows prove nothing: the number can be spoofed and your data gathered before the call.',
+         'Your bank will never ask for a code you received by text, ask you to approve a transaction, move your money to a “safe account” or hand over your card.',
+         'If in doubt, hang up and call back yourself on the number on your card or in your app. If it is too late: bank, evidence, police report.'],
+   src: ['Cybermalveillance.gouv.fr, checklist on fake bank adviser fraud, updated 7 May 2026 (in French).',
+         'Banque de France, Payment Security Observatory, press release of 27 January 2026 on fraud in the first half of 2025 (in French).',
+         'Arcep, “Usurpation de numéro de téléphone fixe ou mobile : que dois-je faire ?”, updated 9 March 2026 (in French).',
+         'French Court of Cassation, commercial chamber, 23 October 2024, No. 23-16.267: customer fooled by a spoofed bank number, gross negligence not found (in French).',
+         'US Federal Trade Commission, “Got a call about fraud activity on your bank account? It could be a scammer” (July 2024).']
+  },
+  'mettre-a-jour-ses-appareils': {
+   pts: ['An update closes flaws that are already known: putting it off leaves the door open to the people who know them too.',
+         'Turn on automatic updates everywhere, and remember the forgotten ones: router, connected devices, apps you no longer use.',
+         'Check the support period before buying, isolate or replace what is no longer supported, and only install updates from settings or the official store.'],
+   src: ['Cybermalveillance.gouv.fr, “Pourquoi et comment bien gérer ses mises à jour ?”, updated 26 November 2026 (in French).',
+         'CISA, “Update Software”, Secure Our World campaign.',
+         'UK National Cyber Security Centre (NCSC), “Smart devices: using them safely in your home” (reviewed February 2024).',
+         'European Commission, “Cyber Resilience Act” and summary of the regulation: in force since 10 December 2024, main obligations from 11 December 2027.']
+  },
+  'wifi-public-vpn': {
+   pts: ['With HTTPS almost everywhere, public Wi-Fi no longer lets people easily read your traffic: the main risk is being led to a fake page.',
+         'Check the network name, never click through a certificate warning, and turn off automatic connection.',
+         'A VPN adds a layer on an unknown network but neither makes you anonymous nor protects you from phishing; your phone’s hotspot is often the simplest choice.'],
+   src: ['US Federal Trade Commission, “Are Public Wi-Fi Networks Safe? What You Need To Know” (2026).',
+         'CNIL, “Utiliser un Wi-Fi public ? Voici 4 précautions à prendre…” (2017, in French).',
+         'Cybermalveillance.gouv.fr, “Protéger ses appareils mobiles”, updated 18 May 2026 (in French).',
+         'UK National Cyber Security Centre (NCSC), Device security guidance, “Virtual Private Networks (VPNs)”.']
+  },
   "questionnaire-securite-client-assureur": {"pts":["Clients and insurers almost always ask the same things: two-factor authentication, tested offline backups, patching, an incident plan, suppliers.","Check before you tick and attach evidence that reveals no secrets: a “yes” binds you, especially with an insurer.","A “no” with a date and an owner beats a false “yes”, and it becomes your action plan."],"src":["Association of British Insurers (ABI), “Buying cyber insurance”: sample questions insurers ask before covering cyber risk.","Directive (EU) 2022/2555 (NIS 2), Article 21(2)(d): supply chain security.","ISO/IEC 27001:2022, Annex A, controls 5.19 to 5.22: information security in supplier relationships.","French Insurance Code (Code des assurances), Articles L113-2, L113-8 and L113-9: duty to declare accurately, intentional false statements and unintentional inaccuracies.","Cloud Security Alliance, “What is CAIQ?”: the CAIQ v4 questionnaire, 261 questions tied to the Cloud Controls Matrix."]},
   "qui-garde-les-gardiens": {"pts":["Juvenal’s question, born in a satire about jealousy, is still the question for all security: a control entrusted to one person is only as good as that person’s loyalty.","Plato relied on the guardians’ character; modern security adds organization: separation of duties, least privilege, dual approval.","Logs that administrators cannot erase, and a monitored emergency account, keep any single account, honest or stolen, from doing everything quietly."],"src":["Juvenal, Satires, VI, lines 346–348 (the “Oxford” passage, from a manuscript found in 1899; authenticity debated).","Plato, Republic, Book III: guardians and drunkenness (403e), how they are tested, and their renouncing of property.","NIST SP 800-53 Rev. 5 (2020): controls AC-3(2) dual authorization, AC-5 separation of duties, AC-6 least privilege, AU-9 protection of audit information.","ANSSI (France), “Recommandations relatives à l’administration sécurisée des systèmes d’information” (secure administration of IT systems), guide ANSSI-PA-022, version 3.0 (May 2021).","Microsoft Learn, “Manage emergency access accounts in Microsoft Entra ID”: guidance on emergency access accounts."]},
 

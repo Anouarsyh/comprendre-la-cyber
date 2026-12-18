@@ -30,6 +30,157 @@ const SITE = {
 
 const ARTICLES = [
 {
+slug: 'faux-conseiller-bancaire',
+pub: '2026-12-18',
+cat: 'Cybersécurité',
+titre: 'Faux conseiller bancaire : l’arnaque qui affiche le numéro de votre banque',
+chapo: 'Le numéro affiché est celui de votre agence, la voix est calme, l’interlocuteur connaît votre nom. Tout semble vrai, sauf une chose : votre banque ne vous demanderait jamais ce qu’il vous demande.',
+outil: ['#jeu-phishing', 'S’entraîner à repérer les demandes piégées avec « Phishing ou pas ? »'],
+corps: `
+<p>Le téléphone sonne. À l’écran, le numéro de votre agence. Au bout du fil, un « conseiller du service fraude » vous annonce qu’un paiement suspect est en cours sur votre compte et qu’il faut agir vite pour le bloquer. Il connaît votre nom, votre adresse, parfois les derniers chiffres de votre carte. Il est poli et rassurant : c’est ce qui rend cette arnaque si redoutable.</p>
+<p>Elle n’a rien de marginal. La Banque de France observe que les fraudes par manipulation ont augmenté de 37 % au premier semestre 2025, pour atteindre 245 millions d’euros, en particulier par des virements faits depuis la banque en ligne des victimes elles-mêmes.</p>
+<h2>Comment se déroule l’appel</h2>
+<p>Les variantes sont nombreuses, mais la mécanique tient en trois temps.</p>
+<ol class="steps">
+<li><div><strong>La préparation.</strong> Avant d’appeler, le fraudeur a récupéré des informations sur vous : un faux formulaire rempli après un SMS piégé, une fuite de données, un compte piraté. Ces détails lui servent à gagner votre confiance dès les premières secondes.</div></li>
+<li><div><strong>L’alerte.</strong> Il crée l’urgence : un virement frauduleux part dans quelques minutes, votre carte vient d’être utilisée à l’étranger, votre compte va être bloqué.</div></li>
+<li><div><strong>La fausse solution.</strong> Pour « annuler » l’opération, il vous demande de lui lire le code reçu par SMS, de valider une notification dans votre application, d’ajouter un « compte de sécurité » comme bénéficiaire, ou de remettre votre carte à un coursier qui passera chez vous. En réalité, chacun de ces gestes autorise un paiement ou un virement vers lui.</div></li>
+</ol>
+<p>Le piège tient en une phrase : vous croyez bloquer une fraude, alors que vous êtes en train de la valider vous-même. C’est aussi pour cela que le remboursement n’est pas automatique. En principe, la banque doit rembourser une opération que vous n’avez pas autorisée, sauf si elle prouve une négligence grave de votre part. La Cour de cassation a jugé en octobre 2024 qu’un client trompé par un faux conseiller qui usurpait le numéro de sa banque n’avait pas forcément commis une telle négligence : chaque situation s’apprécie au cas par cas.</p>
+<h2>Le numéro affiché ne prouve rien</h2>
+<p>Faire apparaître sur votre écran un autre numéro que le sien s’appelle le <em>spoofing</em>, ou usurpation de numéro.</p>
+<p>En France, les opérateurs authentifient désormais les appels qui affichent un numéro fixe, grâce à un mécanisme fondé sur les protocoles STIR/SHAKEN. Selon l’Arcep, les appels non authentifiés sont coupés lorsqu’ils sont destinés à des fixes depuis octobre 2024, et à des mobiles depuis janvier 2025. Les escrocs ne se sont pas arrêtés pour autant : la Banque de France note qu’ils se rabattent sur des numéros mobiles en 06 ou 07 et sur les appels passés depuis les applications de messagerie, qui échappent à ce contrôle. L’Arcep rappelle aussi que l’usurpation reste possible dans certains cas.</p>
+<p>La règle à retenir : un numéro familier, un nom connu ou un logo dans une messagerie ne prouvent jamais l’identité de votre interlocuteur.</p>
+<h2>Les phrases qui doivent vous alerter</h2>
+<ul>
+<li>« Votre compte va être bloqué dans quelques minutes, il faut agir maintenant. »</li>
+<li>« Lisez-moi le code que vous venez de recevoir, c’est pour annuler l’opération. »</li>
+<li>« Validez la notification dans votre application, je m’occupe du reste. »</li>
+<li>« Nous allons mettre votre argent à l’abri sur un compte sécurisé le temps de l’enquête. »</li>
+<li>« Un coursier va passer récupérer votre carte pour la détruire. »</li>
+<li>« Installez cette application, je vais vous guider à distance. »</li>
+<li>« N’en parlez à personne, pas même à votre agence : l’enquête est confidentielle. »</li>
+</ul>
+<p>Une seule de ces phrases suffit pour raccrocher : toutes jouent sur l’urgence, la peur, puis le soulagement d’être pris en charge.</p>
+<h2>Ce que votre banque ne vous demandera jamais</h2>
+<p>Un vrai conseiller ne vous demandera jamais, ni au téléphone, ni par SMS, ni par email :</p>
+<ul>
+<li>vos identifiants ou votre mot de passe de banque en ligne ;</li>
+<li>le code reçu par SMS, ou la validation d’une opération que vous n’avez pas lancée vous-même ;</li>
+<li>le code secret de votre carte, ou les chiffres inscrits au dos ;</li>
+<li>de faire un virement vers un « compte de sécurité » ou d’ajouter un nouveau bénéficiaire ;</li>
+<li>de remettre votre carte à un coursier ;</li>
+<li>d’installer un logiciel de prise en main à distance.</li>
+</ul>
+<p>Un code de validation ne sert pas à vous identifier auprès d’un conseiller : il sert à autoriser un paiement ou un nouveau bénéficiaire. Le donner, c’est laisser quelqu’un signer à votre place.</p>
+<h2>Le bon réflexe : raccrocher, puis rappeler</h2>
+<p>Vous n’avez pas besoin de deviner si l’appel est vrai. Il suffit de couper la conversation et de reprendre la main par un canal que vous choisissez vous-même :</p>
+<ol class="steps">
+<li><div><strong>Raccrochez</strong>, même si votre interlocuteur insiste ou vous presse. Un vrai conseiller comprendra.</div></li>
+<li><div><strong>Rappelez votre banque vous-même</strong>, au numéro inscrit au dos de votre carte, dans votre application ou sur votre relevé, jamais à un numéro donné pendant l’appel.</div></li>
+<li><div><strong>Ouvrez votre application</strong> pour vérifier vos opérations, sans passer par un lien reçu par SMS ou par email.</div></li>
+</ol>
+<p>Si l’alerte était vraie, votre banque vous le confirmera. Prendre quelques minutes pour rappeler ne met pas votre argent en danger : comme le rappelle l’autorité américaine de protection des consommateurs, la FTC, une vraie banque ne vous demandera jamais de déplacer votre argent pour le protéger.</p>
+<h2>Si vous avez déjà cédé</h2>
+<ol class="steps">
+<li><div><strong>Appelez votre banque immédiatement</strong> pour faire opposition à votre carte, signaler les opérations frauduleuses et demander, si besoin, le blocage temporaire du compte. Changez vos identifiants de banque en ligne.</div></li>
+<li><div><strong>Gardez les preuves</strong> : historique d’appels, numéro affiché, SMS, emails, captures d’écran des opérations et des comptes bénéficiaires.</div></li>
+<li><div><strong>Portez plainte</strong> auprès de la police ou de la gendarmerie. Si des paiements ont été faits avec votre carte alors que vous l’avez toujours, signalez-les aussi sur la plateforme Perceval, qui ne remplace pas la plainte. Info Escroqueries et France Victimes peuvent vous conseiller gratuitement.</div></li>
+<li><div><strong>Demandez le remboursement par écrit</strong> à votre banque, au plus vite et au plus tard dans les 13 mois : contestez les opérations, décrivez l’usurpation et joignez la plainte. En cas de refus ou sans réponse, vous pouvez saisir gratuitement le médiateur de votre banque.</div></li>
+</ol>
+<blockquote>Votre banque ne vous fera jamais valider au téléphone une opération que vous n’avez pas lancée. Si on vous le demande, raccrochez : c’est vous qui rappelez.</blockquote>
+`},
+{
+slug: 'mettre-a-jour-ses-appareils',
+pub: '2026-12-18',
+cat: 'Cybersécurité',
+titre: 'Mises à jour : pourquoi il ne faut plus les repousser',
+chapo: 'Téléphone, ordinateur, box, caméra connectée, applications : chaque mise à jour referme des failles déjà connues. La repousser, c’est laisser la porte ouverte à ceux qui les connaissent aussi.',
+outil: ['#outil-vulns', 'Voir comment les professionnels décident quelles failles corriger en premier'],
+corps: `
+<p>« Une mise à jour est disponible. Installer maintenant ou plus tard ? » La plupart d’entre nous choisissent « plus tard ». C’est compréhensible : l’appareil fonctionne, la mise à jour prend du temps, et on craint qu’elle bouscule nos habitudes. C’est pourtant l’un des gestes de sécurité les plus efficaces, et l’un des moins coûteux.</p>
+<h2>Ce que contient vraiment une mise à jour</h2>
+<p>Tous les logiciels contiennent des erreurs. Certaines sont des failles de sécurité : un défaut qui permet à quelqu’un de lire vos données, d’installer un programme malveillant ou de prendre le contrôle de l’appareil, qu’il s’agisse d’un ordinateur, d’un téléphone ou d’une montre connectée. Quand l’éditeur découvre une faille, il la corrige et diffuse le correctif dans une mise à jour.</p>
+<p>La difficulté, c’est que la publication du correctif fait aussi connaître la faille. Des attaquants peuvent étudier ce qui a été réparé, puis chercher les appareils qui n’ont pas encore été mis à jour. L’agence américaine de cybersécurité, la CISA, résume cette course : les criminels vont vite, les mises à jour critiques doivent donc être installées dès que possible.</p>
+<p>Une mise à jour apporte parfois de nouvelles fonctions ou un nouveau look. Mais même quand rien ne change à l’écran, elle referme souvent des portes.</p>
+<h2>Le plus simple : l’automatique</h2>
+<p>Le meilleur réglage est celui qu’on n’a plus à surveiller. Activez les mises à jour automatiques partout où c’est possible : système du téléphone et de l’ordinateur, magasin d’applications, navigateur, antivirus. Le navigateur mérite une attention particulière, puisque c’est lui qui ouvre chaque jour des pages venues de partout.</p>
+<ul>
+<li><strong>Téléphone.</strong> Dans les réglages, rubrique « Mise à jour logicielle » ou « Système », et, dans le magasin d’applications, l’option de mise à jour automatique des applications.</li>
+<li><strong>Ordinateur.</strong> Le service de mise à jour du système, à laisser activé, et les logiciels installés à part, qui ont souvent leur propre mécanisme de mise à jour.</li>
+<li><strong>Le bon moment.</strong> Une mise à jour peut durer de quelques secondes à plusieurs heures : programmez-la la nuit ou pendant une pause, appareil branché.</li>
+</ul>
+<p>Si un produit ne propose aucune mise à jour automatique, c’est une information en soi : la CISA encourage les fabricants à l’activer par défaut.</p>
+<h2>Les appareils qu’on oublie</h2>
+<p>Le téléphone et l’ordinateur nous rappellent à l’ordre. D’autres appareils ne le font jamais. Or un seul élément négligé suffit à ouvrir une brèche dans tout le reste.</p>
+<ul>
+<li><strong>La box et le routeur.</strong> Ils sont la porte d’entrée de toute la maison. Une box fournie par un opérateur se met en général à jour toute seule ; un routeur acheté séparément, pas toujours. Ouvrez de temps en temps son interface d’administration pour vérifier la version et activer la mise à jour automatique si elle existe.</li>
+<li><strong>Les objets connectés.</strong> Caméra, babyphone, enceinte, prise ou thermostat connecté dépendent souvent d’une application et d’un compte en ligne. Mettez à jour l’application et l’appareil, et changez le mot de passe par défaut dès l’installation, comme le recommande l’agence britannique de cybersécurité, le NCSC.</li>
+<li><strong>Les appareils neufs ou d’occasion.</strong> Avant de vous en servir, installez toutes les mises à jour disponibles. Un appareil d’occasion se réinitialise d’abord à ses réglages d’usine.</li>
+</ul>
+<h2>Les applications abandonnées</h2>
+<p>Une application qui n’a plus été mise à jour depuis longtemps n’est pas forcément dangereuse, mais plus personne ne corrige ses failles. Faites le tri une ou deux fois par an : supprimez les applications que vous n’utilisez plus, et méfiez-vous de celles que l’éditeur a cessé de suivre ou qui ont disparu du magasin officiel. Moins d’applications, c’est moins de portes à surveiller.</p>
+<h2>Quand l’appareil n’est plus suivi</h2>
+<p>Tout appareil finit par ne plus recevoir de mises à jour de sécurité : c’est la fin du support. Le NCSC conseille de traiter cette date comme une date de péremption. Un appareil hors support peut continuer à fonctionner, mais ses nouvelles failles ne seront plus corrigées.</p>
+<p>La loi commence à aider l’acheteur. Au Royaume-Uni, depuis le 29 avril 2024, les objets connectés vendus doivent indiquer jusqu’à quand ils recevront des mises à jour et ne peuvent plus être livrés avec un mot de passe par défaut. Dans l’Union européenne, le règlement sur la cyberrésilience, entré en vigueur le 10 décembre 2024, imposera à partir du 11 décembre 2027 d’indiquer clairement, au moment de l’achat, la date de fin de la période de support.</p>
+<p>D’ici là, le réflexe est simple : avant d’acheter, cherchez combien de temps l’appareil sera suivi. Et si un appareil ne peut plus être mis à jour, limitez ce qu’il peut faire : déconnectez-le d’internet s’il n’en a pas besoin, isolez-le sur un réseau séparé, ou remplacez-le.</p>
+<h2>Attention aux fausses mises à jour</h2>
+<p>Les escrocs savent que nous faisons confiance au mot « mise à jour ». Une fenêtre qui surgit sur un site pour annoncer que votre navigateur ou votre lecteur vidéo est périmé, un message qui vous invite à installer une nouvelle version d’une application : ce sont des pièges classiques pour installer un programme malveillant.</p>
+<ul>
+<li>Installez les mises à jour depuis les réglages de l’appareil, le magasin officiel ou le site de l’éditeur, jamais depuis une publicité ou un lien reçu.</li>
+<li>Lisez les écrans d’installation : des cases déjà cochées peuvent ajouter des logiciels dont vous ne voulez pas.</li>
+</ul>
+<blockquote>Une mise à jour repoussée ne protège personne. Activez l’automatique, et gardez votre attention pour les appareils qu’on oublie.</blockquote>
+`},
+{
+slug: 'wifi-public-vpn',
+pub: '2026-12-18',
+cat: 'Cybersécurité',
+titre: 'Wi-Fi public, VPN et partage de connexion : ce qui est vraiment risqué aujourd’hui',
+chapo: 'Pendant longtemps, le conseil était simple : jamais de Wi-Fi public. Depuis que presque tous les sites chiffrent leurs échanges, le danger a changé de place. Voici ce qui compte encore, et ce qui compte moins.',
+outil: ['#outil-entetes', 'Voir les protections HTTPS qu’un site demande au navigateur'],
+corps: `
+<p>Un café, une gare, un hôtel : le réseau est gratuit, le mot de passe est affiché au comptoir. Faut-il s’en méfier ? La réponse a évolué. Les précautions restent utiles, mais la principale raison d’avoir peur hier s’est beaucoup affaiblie.</p>
+<h2>Ce qui a changé : le chiffrement est partout</h2>
+<p>Autrefois, beaucoup de sites envoyaient les informations en clair. Sur un réseau partagé, une personne bien équipée pouvait lire ce qui passait : identifiants, messages, parfois numéros de carte. Aujourd’hui, la plupart des sites et des applications chiffrent leurs échanges avec HTTPS et TLS. Le contenu voyage dans un tunnel que les autres utilisateurs du Wi-Fi, ou le gérant du réseau, ne peuvent pas lire.</p>
+<p>C’est pourquoi l’autorité américaine de protection des consommateurs, la FTC, estime désormais qu’utiliser un Wi-Fi public est en général sûr, puisque la plupart des sites protègent vos données par le chiffrement. Le « https » au début de l’adresse en est le signe, y compris sur mobile. Certains navigateurs n’affichent plus de cadenas, mais ils signalent une page non chiffrée par la mention « Non sécurisé ».</p>
+<h2>Ce que le cadenas ne garantit pas</h2>
+<p>Le cadenas dit une seule chose : personne ne peut lire la conversation entre vous et ce site. Il ne dit pas que le site est honnête. Un faux site de banque peut très bien avoir son cadenas, comme le rappelle la FTC. Sur un Wi-Fi public comme à la maison, le danger principal reste le même : la page piégée sur laquelle vous tapez vous-même vos identifiants.</p>
+<h2>Ce qui reste risqué sur un Wi-Fi public</h2>
+<ul>
+<li><strong>Le faux point d’accès.</strong> N’importe qui peut créer un réseau qui porte le nom de la gare ou du café d’en face. La CNIL conseille de demander le nom exact du réseau à l’établissement. Un réseau malveillant peut chercher à vous envoyer vers de fausses pages ou à observer ce qui circule sans chiffrement.</li>
+<li><strong>Le portail de connexion trop curieux.</strong> Certains demandent une adresse email, un numéro de téléphone, parfois l’accord pour partager vos données avec des partenaires. Donnez le minimum, idéalement une adresse secondaire, et laissez cette case décochée.</li>
+<li><strong>Les avertissements de certificat.</strong> Si le navigateur affiche une alerte de sécurité sur un site que vous connaissez bien, n’allez pas plus loin : c’est exactement ce qui peut se produire quand quelqu’un s’interpose. Ne cliquez pas sur « continuer quand même ».</li>
+<li><strong>Un appareil pas à jour.</strong> Sur un réseau partagé, votre appareil est visible des autres. Un système à jour et le partage de fichiers désactivé limitent ce qu’ils peuvent tenter.</li>
+<li><strong>La connexion automatique.</strong> Un téléphone qui se reconnecte tout seul aux réseaux déjà vus peut tomber sur un réseau qui en imite le nom. Désactivez la connexion automatique aux réseaux publics, et coupez le Wi-Fi et le Bluetooth quand vous ne vous en servez pas, comme le conseille Cybermalveillance.gouv.fr.</li>
+</ul>
+<h2>Le VPN : utile, pas magique</h2>
+<p>Un VPN crée un tunnel chiffré entre votre appareil et un serveur, d’où vos échanges repartent ensuite vers internet. Sur un réseau dont vous ne savez rien, il ajoute une couche de protection : le réseau local ne voit plus vers quels sites vous allez, et les attaques menées depuis ce réseau ont moins de prise. Le NCSC britannique le présente comme un moyen de protéger les données qui traversent un réseau non fiable.</p>
+<p>Il faut aussi savoir ce qu’il ne fait pas :</p>
+<ul>
+<li>il ne rend pas anonyme : le fournisseur du VPN voit à son tour ce que voyait le réseau, et c’est à lui que vous faites confiance ;</li>
+<li>il ne protège ni d’un faux site, ni d’une pièce jointe piégée, ni d’un mot de passe réutilisé ;</li>
+<li>un VPN gratuit doit bien se financer quelque part : la CNIL conseille de préférer un service payant ou un VPN que vous installez vous-même. Pour le travail, utilisez celui fourni par votre employeur.</li>
+</ul>
+<p>Pour un usage personnel sur des sites en HTTPS, le VPN n’est donc plus indispensable sur un Wi-Fi public. Il reste pertinent pour accéder aux outils de votre organisation : c’est alors votre employeur qui vous dit lequel utiliser.</p>
+<h2>Le partage de connexion : souvent le meilleur choix</h2>
+<p>Quand vous captez bien le réseau mobile, le plus simple est souvent d’utiliser votre propre téléphone comme point d’accès. La CNIL recommande d’ailleurs de privilégier le réseau mobile de votre opérateur plutôt qu’un Wi-Fi public pour transmettre des données personnelles. Quelques précautions suffisent :</p>
+<ul>
+<li>protégez le point d’accès par un mot de passe long, avec le chiffrement WPA2 ou WPA3 ;</li>
+<li>donnez-lui un nom qui ne révèle ni votre identité ni votre modèle de téléphone ;</li>
+<li>coupez-le dès que vous avez fini, pour économiser la batterie et ne pas laisser un réseau actif autour de vous.</li>
+</ul>
+<h2>Les bons réflexes, en résumé</h2>
+<ol class="steps">
+<li><div><strong>Vérifiez le nom du réseau</strong> auprès de l’établissement avant de vous connecter.</div></li>
+<li><div><strong>Vérifiez l’adresse du site</strong> avant de taper un identifiant, et ne passez jamais outre un avertissement de certificat.</div></li>
+<li><div><strong>Gardez les opérations sensibles</strong>, comme la banque ou les démarches administratives, pour le réseau mobile ou la maison si vous avez un doute.</div></li>
+<li><div><strong>Activez la double authentification</strong> sur vos comptes importants : un mot de passe intercepté ne suffira pas.</div></li>
+<li><div><strong>Désactivez la connexion automatique</strong>, et coupez le Wi-Fi en partant.</div></li>
+</ol>
+<blockquote>Sur un Wi-Fi public, le danger n’est plus tant qu’on lise vos échanges : c’est qu’on vous emmène, sans que vous le voyiez, sur la mauvaise page.</blockquote>
+`},
+{
 slug: 'questionnaire-securite-client-assureur',
 pub: '2026-12-16',
 cat: 'GRC',

@@ -559,7 +559,7 @@ function copyText(){
     try {
       const ta = document.createElement('textarea');
       ta.value = txt; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true'); ta.tabIndex = -1; ta.className = 'pl-sr';
-      document.body.appendChild(ta); ta.select();
+      (st.closest('.pl-wrap') || document.body).appendChild(ta); ta.select();   // dans l’outil : la classe pl-sr n’existe que là
       done = typeof document.execCommand === 'function' && document.execCommand('copy');
       ta.remove();
     } catch(e){ done = false; }

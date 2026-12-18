@@ -5,8 +5,32 @@
   <link rel="self" type="application/atom+xml" href="https://anouarsyh.github.io/comprendre-la-cyber/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/"/>
   <id>https://anouarsyh.github.io/comprendre-la-cyber/feed.xml</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Comprendre la cyber</name></author>
+  <entry>
+    <title>Faux conseiller bancaire : l’arnaque qui affiche le numéro de votre banque</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-faux-conseiller-bancaire/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-faux-conseiller-bancaire/</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Le numéro affiché est celui de votre agence, la voix est calme, l’interlocuteur connaît votre nom. Tout semble vrai, sauf une chose : votre banque ne vous demanderait jamais ce qu’il vous demande.</summary>
+  </entry>
+  <entry>
+    <title>Mises à jour : pourquoi il ne faut plus les repousser</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mettre-a-jour-ses-appareils/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mettre-a-jour-ses-appareils/</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Téléphone, ordinateur, box, caméra connectée, applications : chaque mise à jour referme des failles déjà connues. La repousser, c’est laisser la porte ouverte à ceux qui les connaissent aussi.</summary>
+  </entry>
+  <entry>
+    <title>Wi-Fi public, VPN et partage de connexion : ce qui est vraiment risqué aujourd’hui</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-wifi-public-vpn/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-wifi-public-vpn/</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Pendant longtemps, le conseil était simple : jamais de Wi-Fi public. Depuis que presque tous les sites chiffrent leurs échanges, le danger a changé de place. Voici ce qui compte encore, et ce qui compte moins.</summary>
+  </entry>
   <entry>
     <title>Répondre au questionnaire sécurité d’un client ou d’un assureur</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-questionnaire-securite-client-assureur/"/>
@@ -24,7 +48,7 @@
     <summary>Toute sécurité finit par confier les clés à quelqu’un. Une vieille question latine, posée à propos d’un mari jaloux, résume le problème mieux que bien des normes : qui surveille ceux qui surveillent ?</summary>
   </entry>
   <entry>
-    <title>Compte piraté : que faire dans la première heure</title>
+    <title>Compte piraté : que faire dans la première heure</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-compte-pirate-premiere-heure/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-compte-pirate-premiere-heure/</id>
     <published>2026-12-15T00:00:00Z</published>
@@ -67,48 +91,48 @@
     <title>Le cycle de gestion des vulnérabilités, sans jargon</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</summary>
   </entry>
   <entry>
-    <title>La GRC en 5 minutes : gouvernance, risque, conformité</title>
+    <title>La GRC en 5 minutes : gouvernance, risque, conformité</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Trois mots qui font peur, une idée simple : décider qui fait quoi, savoir ce qui peut mal tourner, et respecter les règles qui s’appliquent à vous.</summary>
   </entry>
   <entry>
-    <title>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</title>
+    <title>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.</summary>
   </entry>
   <entry>
     <title>Pourquoi un mot de passe long bat un mot de passe compliqué</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Un peu de mathématiques suffit à comprendre pourquoi « P@ssw0rd! » est faible et pourquoi une phrase de passe tient tête aux ordinateurs.</summary>
   </entry>
   <entry>
     <title>Repérer un email de phishing en 30 secondes</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-reperer-phishing/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-reperer-phishing/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.</summary>
   </entry>
   <entry>
     <title>Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-risque-incertitude/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-risque-incertitude/</id>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Nos matrices de risques donnent une impression de précision. La philosophie et l’histoire des idées rappellent ce qu’elles ne peuvent pas mesurer.</summary>
   </entry>
 </feed>

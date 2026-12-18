@@ -127,9 +127,7 @@
   .ia-hud-b{margin-left:0}
 }
 
-/* accueil : avec quatre jeux pédagogiques, la grille passe à quatre colonnes (ou deux) plutôt que de laisser une carte seule */
-@media(min-width:1101px){.arcade:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:601px) and (max-width:1100px){.arcade:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* La règle .arcade de l’accueil (quatre jeux sur une ligne) est dans pro.css, chargé sur toutes les pages. */
 
 /* mouvements discrets, seulement si l'appareil ne demande pas de les réduire */
 @media(prefers-reduced-motion:no-preference){

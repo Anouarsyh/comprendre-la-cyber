@@ -23,6 +23,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `article.js` : les compléments des pages d'articles (temps de lecture, sommaire construit à partir des intertitres, boutons « Copier le lien » et « Partager » sans service tiers)
 - `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
+- `lazy.js` : charge à la demande les scripts propres à un outil ou à un jeu, et `data-en.js` seulement pour l'anglais. Dans `index.html`, ces fichiers sont dans des balises `<script … type="text/x-lazy" data-routes="…" data-css="…">` que le navigateur ne télécharge pas : un nouvel outil ou jeu lourd s'ajoute de la même façon (ses routes dans `data-routes`, sa feuille de style dans `data-css`)
 - `images/og.png` : l'image affichée quand un lien du site est partagé (1200 × 630) ; `images/favicon.svg`, `images/favicon-32.png` et `images/apple-touch-icon.png` : les icônes d'onglet et d'écran d'accueil. Les images PNG se refont depuis leurs sources dans `tools/og/` avec `node tools/og/render.mjs` (mode d'emploi en tête du script)
 - `404.html` : la page affichée par GitHub Pages pour une adresse qui n'existe pas (elle pointe vers `/comprendre-la-cyber/` : à changer si le dépôt est renommé ou si le site passe sur un nom de domaine à toi)
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels
