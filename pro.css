@@ -777,6 +777,9 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
   /* A8. Encadrés : « L'essentiel » devient un encadré à barre latérale, le même code que les conseils et les avertissements */
   .essentials{border-color:var(--line);border-left:3px solid var(--a1);background:color-mix(in srgb,var(--a1) 5%,var(--card))}
 
+  /* Parcours : la piste de la barre de progression se voit même à 0 étape */
+  .pc-bar{border-color:var(--line2);background:var(--panel)}
+
   /* Glossaire : la définition s'écrit en couleur de texte, pas en bleu de lien (elle se lisait comme un lien cliquable) */
   .gl-e dd p,.gl-pop p{color:var(--ink)}
 
