@@ -373,33 +373,19 @@ function counters(root){
 }
 /* apparitions en cascade : mêmes classes que le reste du site (.rv, --i), app.js les observe ensuite */
 function cascade(root){
-  root.querySelectorAll('.pillars, .latest, .arcade, .essays').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
+  root.querySelectorAll('.doors, .latest').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
 }
 /* une fois apparue, une carte réagit sans délai au survol */
 document.addEventListener('transitionend', e => {
   const el = e.target;
   if (e.propertyName === 'opacity' && el.classList && el.classList.contains('rv') && el.classList.contains('in') && el.closest('.home-hero ~ section')) el.style.removeProperty('--i');
 });
-/* inclinaison des cartes sous la souris (accueil seulement) */
-const TILT = '.home-hero ~ section :is(.path, .bento > .card, .arcade > .card, .latest > .card)';
-let tilted = null;
-document.addEventListener('pointermove', e => {
-  if (!FINE.matches || calm()) return;
-  const c = e.target.closest && e.target.closest(TILT);
-  if (tilted && tilted !== c){ tilted.style.removeProperty('transform'); tilted = null; }
-  if (!c) return;
-  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  const m = c.matches('.bento > .card.big') ? 2 : 4;
-  c.style.transform = `perspective(1000px) rotateX(${(-y * m).toFixed(2)}deg) rotateY(${(x * m).toFixed(2)}deg) translateY(-4px)`;
-  tilted = c;
-}, {passive: true});
-document.addEventListener('pointerout', e => { if (tilted && !(e.relatedTarget && tilted.contains(e.relatedTarget))){ tilted.style.removeProperty('transform'); tilted = null; } }, {passive: true});
+/* Atelier : plus d’inclinaison des cartes sous la souris (surfaces à plat) */
 
 /* ---------- branchement sur le routeur ---------- */
 let cur = null;
 CY.hooks.push(h => {
   if (cur){ cur.destroy(); cur = null; }
-  tilted = null;
   if (h !== 'accueil') return;
   const host = document.getElementById('hero-scene');
   if (host && host.querySelector('canvas') && host.querySelector('canvas').getContext) cur = Scene(host);
