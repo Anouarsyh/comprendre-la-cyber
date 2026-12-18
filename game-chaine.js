@@ -165,9 +165,10 @@ function drawChain(){
   if (answered) chainFeedback(cPicks[cIdx]);
   mapUpdate();
 }
+/* Lot 0-bis (accessibilité) : le focus va sur « Suivant », qui lit le verdict et l'explication (aria-describedby) */
 function chainFeedback(good){
   const C = D().CHAIN, st = C[cIdx];
-  $('#c-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong>${good ? t('chGood') : t('chBad')}</strong> ${t('chAns')} ${esc(st.ch[st.ok])}.<p style="margin:8px 0 12px">${esc(st.ex)}</p><button type="button" id="c-next">${cIdx + 1 < C.length ? t('chNext') : t('chEnd')}</button></div>`;
+  $('#c-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><p id="c-fb-v" style="margin:0"><strong>${good ? t('chGood') : t('chBad')}</strong> ${t('chAns')} ${esc(st.ch[st.ok])}.</p><p id="c-fb-w" style="margin:8px 0 12px">${esc(st.ex)}</p><button type="button" id="c-next" aria-describedby="c-fb-v c-fb-w">${cIdx + 1 < C.length ? t('chNext') : t('chEnd')}</button></div>`;
 }
 /* le routeur redessine la page au changement de langue : la partie en cours est gardée */
 let prevRoute = '';

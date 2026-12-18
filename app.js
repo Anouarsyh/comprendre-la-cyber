@@ -779,17 +779,14 @@ function initRisks(){
 }
 
 /* ---------- tool: vulnerability lifecycle ---------- */
-const EXPO = {internet:1, interne:0.75, isole:0.5};
-const CRIT = {critique:1.2, important:1, standard:0.8};
-const EXPL = {aucun:0, public:1.5, actif:3};
-/* Priorité 0 (« urgence ») : faille exploitée activement (par exemple listée au catalogue KEV de la CISA) ET exposée sur Internet.
-   C’est l’esprit de la décision « Act » de l’arbre SSVC de la CISA (2022) : corriger au plus vite, avec une mesure de contournement immédiate.
-   Le délai de 24 à 72 h est un exemple de politique, à adapter. */
+/* Lot 0-bis : la règle de priorité est dans calc-prio.js (chargé à la demande avec cette page, testé par tests/prio.test.mjs).
+   Une faille exploitée activement ne descend jamais sous P1 ; exploitée et exposée sur Internet : P0 (urgence). */
 function prio(v){
-  const s = v.cvss * EXPO[v.expo] * CRIT[v.crit] + EXPL[v.expl];
-  const p = v.expl === 'actif' && v.expo === 'internet' ? 0 : s >= 10 ? 1 : s >= 7 ? 2 : s >= 4 ? 3 : 4;
-  return {s, p, d: t('delays')[p], c:['c4 urgent', 'c4', 'c3', 'c2', 'c1'][p]};
+  const r = CYPrio.prio(v);
+  return {...r, d: t('delays')[r.p], c:['c4 urgent', 'c4', 'c3', 'c2', 'c1'][r.p]};
 }
+const vulnRead = () => window.CYPrio ? CYPrio.migrate(store.get(IK, null)) : [];
+const prioWhy = r => { const T = CYPrio.TXT[LANG === 'en' ? 'en' : 'fr']; return [r.why === 'floor' || r.why === 'epss' ? T[r.why] : '', r.missing.length ? T.missing : ''].filter(Boolean).join(' '); };
 const prioName = p => p === 0 ? t('vUrgent') : t('vPrio') + ' ' + p;
 let stage = 2;
 function viewVulns(){
@@ -830,7 +827,8 @@ function drawStage(){
 function drawPrio(){
   const v = {cvss: Math.min(10, Math.max(0, +$('#v-cvss').value || 0)), expl:$('#v-expl').value, expo:$('#v-expo').value, crit:$('#v-crit').value};
   const r = prio(v);
-  $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${prioName(r.p)}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>`;
+  const why = prioWhy(r);
+  $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${prioName(r.p)}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>${why ? `<p class="note v-why">${why}</p>` : ''}`;
 }
 /* ---------- lecteur de vecteur CVSS 4.0 (moteur dans cvss4.js, chargé à la demande) ---------- */
 const cvLib = () => typeof CVSS4 !== 'undefined' ? CVSS4 : null;
@@ -886,11 +884,11 @@ function drawWalk(v){
   const vv = {...v, score: fmt(r.s), explL: t('EXPL')[v.expl], expoL: t('EXPO')[v.expo], critL: t('CRIT')[v.crit]};
   el.innerHTML = `<div class="walk-h"><span class="pill ${r.c}">P${r.p}</span><strong>${esc(v.name)}</strong><span class="mono note">${esc(v.id)}</span></div>${v.desc ? `<p class="note">${esc(v.desc)}</p>` : ''}
   <ol class="steps">${t('injWalk')({...vv, asset: esc(v.asset || '?'), id: esc(v.id)}, r, due).map((x, k) => `<li style="--d:${k * 120}ms"><b>0${k + 1} · ${esc(C[k].nom)}</b><span>${x}</span></li>`).join('')}</ol>
-  <p class="note">${t('injAdded')}</p>`;
+  ${prioWhy(r) ? `<p class="note v-why">${prioWhy(r)}</p>` : ''}<p class="note">${t('injAdded')}</p>`;
   $('#ring-box').innerHTML = ring(2);
 }
 function drawBacklog(){
-  const B = [...D().BACKLOG, ...store.get(IK, [])], cols = t('vCols');
+  const B = [...D().BACKLOG, ...vulnRead()], cols = t('vCols');
   const byCvss = [...B].sort((a, b) => b.cvss - a.cvss).map(x => x.id);
   const rows = B.map(x => ({...x, r: prio(x)})).sort((a, b) => a.r.p - b.r.p || b.r.s - a.r.s);
   $('#backlog').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.nom)}${x.inj ? ` <span class="pill c0">${t('injBadge')}</span><br><span class="note">${t('injDue')} ${dueDate(x.r.p, x.at)}</span>` : ''}</td><td>${fmt(x.cvss)}</td><td>${t('EXPL')[x.expl]} · ${t('EXPO')[x.expo]} · ${t('vAsset')} ${t('CRIT')[x.crit].toLowerCase()}</td><td><span class="pill ${x.r.c}">P${x.r.p} · ${x.r.d}</span></td><td>${byCvss.indexOf(x.id) + 1}</td></tr>`).join('')}</tbody></table><p class="note">${t('vFict')}</p>`;
@@ -924,7 +922,7 @@ function initVulns(){
     if (!name){ $('#i-walk').innerHTML = `<p>${t('injEmpty')}</p>`; $('#i-name').focus(); return; }
     const v = {id: $('#i-id').value.trim() || 'DEMO', nom: name, name, asset: $('#i-asset').value.trim(), desc: $('#i-desc').value.trim(),
       cvss: Math.min(10, Math.max(0, +$('#i-cvss').value || 0)), expl: $('#i-expl').value, expo: $('#i-expo').value, crit: $('#i-crit').value, inj: true, at: Date.now()};
-    const L = store.get(IK, []); L.push(v); store.set(IK, L.slice(-20));
+    const L = vulnRead(); L.push(v); store.set(IK, L.slice(-20));
     drawWalk(v); drawBacklog();
   });
   $('#i-clear').addEventListener('click', () => { store.set(IK, []); drawWalk(null); drawBacklog(); });
@@ -1077,13 +1075,18 @@ function pwAnalyse(v){
   const F = [], pf = t('pf'), push = (sev, x) => { if (!F.some(f => f.x === x)) F.push({sev, x}); }, subs = [];
   if (listed){ bits = Math.min(bits, 10); push('high', t('pCommon')); }
   else for (const w of common){ const sb = w.length === n ? at(w, 0) : null; if (sb && sb.length){ listed = true; disguised = w; subs.push(...sb); bits = Math.min(bits, 10 + sb.length + caps(0, n)); push('high', pf.commonSub(w)); break; } }
-  const tok = v.trim().split(/[\s\-_.]+/), phrase = tok.length >= 4 && tok.every(w => /^\p{L}{3,}$/u.test(w));
-  if (phrase) bits = Math.min(bits, tok.length * Math.log2(7776));
-  used.forEach(m => { subs.push(...m.subs); if (!(phrase && m.kind === 'word') && m.w !== disguised && !(exact && m.kind === 'word' && m.j - m.i === n)) push(m.sev, pf[m.kind](esc(m.w))); });
+  /* phrases de passe : calc-mdp.js (Lot 0-bis) compte par mots et repère phrases qui ont un sens et citations ; ancien calcul si absent */
+  const P = window.CYPass, ph = P ? P.phrase(v, cb) : null, PT = P && P.TXT[LANG === 'en' ? 'en' : 'fr'];
+  const tok = v.trim().split(/[\s\-_.]+/), phrase = ph ? ph.kind === 'random' && ph.words >= 4 : tok.length >= 4 && tok.every(w => /^\p{L}{3,}$/u.test(w)), inPh = ph ? ph.kind !== 'none' : phrase;
+  if (ph && inPh) bits = Math.min(bits, ph.bits); else if (phrase) bits = Math.min(bits, tok.length * Math.log2(7776));
+  if (ph && ph.kind === 'quote'){ listed = true; push('high', PT.quote(esc(ph.quote))); }
+  else if (ph && ph.kind === 'sense') push('high', PT.sense);
+  else if (ph && ph.kind === 'random' && ph.words < 4) push('med', PT.short(ph.words));
+  used.forEach(m => { subs.push(...m.subs); if (!(inPh && m.kind === 'word') && m.w !== disguised && !(exact && m.kind === 'word' && m.j - m.i === n)) push(m.sev, pf[m.kind](esc(m.w))); });
   if (/^[A-Za-z]+[0-9]+[^A-Za-z0-9]$/.test(v)) push('med', t('pPattern'));
   else if (/^[A-Za-z]+[0-9]+$/.test(v)) push('med', pf.digits);
   if (subs.length) push('low', pf.subs(esc([...new Set(subs)].join(', '))));
-  if (phrase) push('ok', pf.phrase(tok.length));
+  if (phrase) push('ok', pf.phrase(ph ? ph.words : tok.length));
   const rank = {high:0, med:1, low:2, ok:3};
   return {bits, raw, pool, listed, finds: F.sort((a, b) => rank[a.sev] - rank[b.sev])};
 }
@@ -1190,8 +1193,10 @@ function render(keepScroll){
 }
 function draw(keepScroll){
   const h = here_();
-  const r = h.startsWith('article-') ? [() => article(h.slice(8))] : ROUTES[h] || [notFound];
-  const sub = /^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-'));
+  /* Lot 0-bis : seules les routes propres de la table comptent (#constructor, #__proto__… : « Page introuvable ») */
+  const own = Object.prototype.hasOwnProperty.call(ROUTES, h) ? ROUTES[h] : null;
+  const r = h.startsWith('article-') ? [() => article(h.slice(8))] : own || [notFound];
+  const sub = /^(article-|outil-|jeu-)/.test(h) && (own || h.startsWith('article-'));
   try {
     main.innerHTML = r[0]() + (sub ? feedback(h) + related(h) : '');
     if (r[1]) r[1]();

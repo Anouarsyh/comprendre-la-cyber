@@ -331,9 +331,10 @@ function draw(){
   ${card(e, pIdx)}
   ${pDone ? '' : `<div class="btns ph-ans" style="margin-top:16px"><button type="button" class="alt" data-a="0">${PH_ICO.ok}${t('legit')}</button><button type="button" class="alt" data-a="1">${PH_ICO.ph}${t('phish')}</button></div>`}<div id="p-fb"></div>`;
 }
+/* Lot 0-bis (accessibilité) : le focus va sur « Suivant » ; aria-describedby lui fait lire le verdict et ses raisons */
 function feedback(good){
   const e = P[pIdx];
-  $('#p-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong>${good ? t('right') : t('wrong')}${t('sep')}${e.piege ? x('wasPh') : t('wasOk')}.</strong><ul>${e.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>${e.tip ? `<p><strong>${x('tip')}</strong> ${esc(e.tip)}</p>` : ''}<button type="button" id="p-next">${pIdx + 1 < P.length ? t('nextMail') : t('myScore')}</button></div>`;
+  $('#p-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong id="p-fb-v">${good ? t('right') : t('wrong')}${t('sep')}${e.piege ? x('wasPh') : t('wasOk')}.</strong><ul id="p-fb-w">${e.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>${e.tip ? `<p><strong>${x('tip')}</strong> ${esc(e.tip)}</p>` : ''}<button type="button" id="p-next" aria-describedby="p-fb-v p-fb-w">${pIdx + 1 < P.length ? t('nextMail') : t('myScore')}</button></div>`;
   lightClues(e);
 }
 function restart(m){

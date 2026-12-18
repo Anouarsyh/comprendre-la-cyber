@@ -433,7 +433,7 @@ corps: `
 <li><strong>Deux authentificateurs par personne :</strong> par exemple le téléphone et une clé de sécurité, pour qu’une perte ne bloque personne.</li>
 </ul>
 <h2>Le vrai point faible : la récupération</h2>
-<p>Une connexion résistante au phishing ne vaut que ce que vaut la procédure « j’ai perdu mon téléphone ». Si un appel au support suffit, avec une date de naissance trouvée sur les réseaux sociaux, pour ajouter un nouvel appareil, l’attaquant passera par là : plusieurs grandes entreprises ont été compromises ainsi en 2023. Les parades : des codes de secours imprimés et rangés, une vérification d’identité par un canal connu (rappel sur le numéro de l’annuaire, validation du responsable), une notification à chaque ajout d’authentificateur, et un délai avant que le nouvel appareil ait tous les droits.</p>
+<p>Une connexion résistante au phishing ne vaut que ce que vaut la procédure « j’ai perdu mon téléphone ». Si un appel au support suffit, avec une date de naissance trouvée sur les réseaux sociaux, pour ajouter un nouvel appareil, l’attaquant passera par là : en novembre 2023, le FBI et la CISA ont décrit un groupe d’attaquants qui visait de grandes entreprises en convainquant leur support informatique de réinitialiser mots de passe et doubles authentifications. Les parades : des codes de secours imprimés et rangés, une vérification d’identité par un canal connu (rappel sur le numéro de l’annuaire, validation du responsable), une notification à chaque ajout d’authentificateur, et un délai avant que le nouvel appareil ait tous les droits.</p>
 <blockquote>Un code se recopie sur n’importe quelle page ; une passkey ne répond qu’au vrai site. C’est toute la différence entre « difficile à voler » et « inutile à voler ».</blockquote>
 `},
 {
@@ -474,7 +474,7 @@ corps: `
 <li><div><strong>Alerter par un canal sûr.</strong> Prévenez le responsable sécurité et la direction par téléphone ou par une messagerie de secours : l’attaquant lit peut-être les emails.</div></li>
 <li><div><strong>Protéger les sauvegardes.</strong> Vérifiez que la copie hors ligne le reste, suspendez les tâches qui pourraient écraser de bonnes versions par des fichiers chiffrés, et changez les mots de passe des comptes de sauvegarde depuis un poste sain.</div></li>
 <li><div><strong>Garder les preuves.</strong> Notez les heures, photographiez la demande de rançon, listez les machines touchées ; n’effacez rien.</div></li>
-<li><div><strong>Appeler de l’aide.</strong> Prestataire de réponse à incident, assureur, plainte auprès de la police, autorité nationale de cybersécurité. Si des données personnelles sont touchées, le RGPD impose en Europe de prévenir l’autorité de protection des données sous 72 heures.</div></li>
+<li><div><strong>Appeler de l’aide.</strong> Prestataire de réponse à incident, assureur, plainte auprès de la police, autorité nationale de cybersécurité. Si des données personnelles sont touchées, le RGPD impose en Europe de prévenir l’autorité de protection des données dans les 72 heures après en avoir eu connaissance, sauf si la violation ne présente pas de risque pour les personnes.</div></li>
 <li><div><strong>Ne pas payer dans la précipitation.</strong> Payer ne garantit ni le retour des données ni leur non-publication, et finance l’attaque suivante. Les autorités recommandent de ne pas payer.</div></li>
 </ol>
 <blockquote>Une sauvegarde n’existe vraiment que le jour où l’on a réussi à la restaurer.</blockquote>
@@ -487,7 +487,7 @@ titre: 'Le cycle de gestion des vulnérabilités, sans jargon',
 chapo: 'Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.',
 outil: ['#outil-vulns', 'Explorer le cycle et calculer une priorité'],
 corps: `
-<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant CVE : plus de 40 000 rien qu’en 2024. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
+<p>Une vulnérabilité est une faiblesse dans un logiciel, une configuration ou un processus, qu’un attaquant peut exploiter. Chaque année, des dizaines de milliers de nouvelles vulnérabilités sont publiées sous un identifiant CVE. Aucune équipe ne peut tout corriger tout de suite. La vraie question n’est donc pas « avons-nous des failles ? » mais « corrigeons-nous les bonnes, assez vite ? ». La réponse tient en une boucle de six étapes.</p>
 <h2>1. Inventaire : on ne protège pas ce qu’on ne connaît pas</h2>
 <p>Tout commence par la liste des actifs : serveurs, postes de travail, applications, équipements réseau, services cloud. Pour chacun, on note qui en est responsable et à quel point il est critique pour l’activité. Un serveur oublié, jamais mis à jour, est souvent la porte d’entrée d’une attaque.</p>
 <h2>2. Découverte : trouver les failles</h2>
@@ -555,7 +555,7 @@ corps: `
 <h2>Et les fautes d’orthographe ?</h2>
 <p>C’était un bon indice. Avec les outils d’IA, les messages frauduleux sont désormais souvent bien écrits, parfois personnalisés avec votre nom. Fiez-vous plutôt à la demande et au contexte.</p>
 <h2>J’ai cliqué, que faire ?</h2>
-<p>Pas de panique, mais pas de silence non plus. Mot de passe saisi ? Changez-le tout de suite, partout où il est réutilisé, et activez la double authentification. Pièce jointe ouverte ? Déconnectez l’appareil du réseau. Coordonnées bancaires données ? Appelez votre banque. Et prévenez votre service informatique : plus l’alerte est rapide, plus les dégâts sont limités.</p>
+<p>Pas de panique, mais pas de silence non plus. Mot de passe saisi ? Changez-le tout de suite, sur le vrai site et partout où il est réutilisé, et activez la double authentification. Pièce jointe ouverte ? Déconnectez l’appareil du réseau. Numéro de carte ou code donné ? Appelez votre banque sans attendre et faites opposition. Et prévenez votre service informatique : plus l’alerte est rapide, plus les dégâts sont limités.</p>
 <blockquote>Le bon réflexe n’est pas de tout deviner, mais de ralentir : un message qui vous presse mérite toujours une vérification par un autre canal.</blockquote>
 `},
 {
@@ -574,7 +574,7 @@ corps: `
 <h2>Le chiffre « indéchiffrable »</h2>
 <p>Au XVI<sup>e</sup> siècle apparaît un chiffre qui change de décalage à chaque lettre selon un mot-clé. Décrit d’abord par Giovan Battista Bellaso en 1553, il passe à la postérité sous le nom de Blaise de Vigenère. Il résiste trois siècles, jusqu’aux travaux de Charles Babbage (restés inédits) puis de Friedrich Kasiski, qui publie sa méthode en 1863.</p>
 <h2>Enigma et la naissance de l’informatique</h2>
-<p>La machine Enigma de l’armée allemande semblait inviolable. Dès la fin de 1932, le mathématicien polonais Marian Rejewski parvient pourtant à en reconstituer le fonctionnement. En juillet 1939, les Polonais partagent leurs résultats avec les services français et britanniques. À Bletchley Park, Alan Turing et Gordon Welchman conçoivent des machines, les « bombes », pour retrouver les réglages quotidiens. C’est aussi pour Bletchley Park qu’est construit en 1944 Colossus, l’un des premiers calculateurs électroniques, destiné à casser un autre chiffre allemand.</p>
+<p>La machine Enigma de l’armée allemande semblait inviolable. Dès la fin de 1932, le mathématicien polonais Marian Rejewski parvient pourtant à en reconstituer le fonctionnement. En juillet 1939, les Polonais partagent leurs résultats avec les services français et britanniques. À Bletchley Park, Alan Turing et Gordon Welchman conçoivent des machines, les « bombes », pour retrouver les réglages quotidiens. C’est aussi à Bletchley Park qu’est mis en service, en 1944, Colossus, l’un des premiers calculateurs électroniques, destiné à casser un autre chiffre allemand.</p>
 <h2>La révolution de la clé publique</h2>
 <p>En 1976, Whitfield Diffie et Martin Hellman montrent que deux inconnus peuvent convenir d’un secret commun en n’échangeant que des messages publics. En 1977, Rivest, Shamir et Adleman présentent RSA, qui permet aussi de signer. En 2001, l’algorithme Rijndael, conçu par les Belges Joan Daemen et Vincent Rijmen, devient la norme AES.</p>
 <p>Ces idées travaillent ensemble derrière chaque cadenas de votre navigateur : un échange de clé hérité de Diffie-Hellman, une signature (RSA ou courbes elliptiques) qui prouve l’identité du site, et un chiffrement rapide comme AES pour les données.</p>

@@ -538,8 +538,9 @@ function initRisks(){
 
 const INIT = {'outil-email': initEmail, 'outil-vulns': initVulns, 'outil-labo': initLabo, 'outil-risques': initRisks};
 CY.ANIM = {emailFlow, emailNotes, orbitPos, shifts, race, xOf, cellIndex, EXB, TICKS};
-CY.hooks.push(h => { const f = INIT[h]; if (f) f(); });
+const initOf = h => Object.prototype.hasOwnProperty.call(INIT, h) ? INIT[h] : null;   // Lot 0-bis : #__proto__ n'est pas une route
+CY.hooks.push(h => { const f = initOf(h); if (f) f(); });
 /* le script peut arriver après le premier rendu de la page (chargement à la demande) : on l’applique tout de suite */
 const h0 = (location.hash || '').slice(1).split(/[?&]/)[0];
-if (INIT[h0] && document.getElementById('main')) { try { INIT[h0](); } catch(e){ console.error('[anim-outils]', e); } }
+if (initOf(h0) && document.getElementById('main')) { try { initOf(h0)(); } catch(e){ console.error('[anim-outils]', e); } }
 })();

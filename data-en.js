@@ -411,7 +411,7 @@ corps: `
 <li><strong>Two authenticators per person:</strong> for example a phone and a security key, so that losing one doesn’t lock anyone out.</li>
 </ul>
 <h2>The real weak spot: account recovery</h2>
-<p>A phishing-resistant sign-in is only as strong as the “I lost my phone” procedure. If a call to the help desk, with a date of birth found on social media, is enough to add a new device, that is the way attackers will go: several large companies were breached exactly like this in 2023. The countermeasures: printed backup codes kept somewhere safe, identity checks through a known channel (calling back the number in the company directory, approval from a manager), a notification every time an authenticator is added, and a delay before a new device gets full access.</p>
+<p>A phishing-resistant sign-in is only as strong as the “I lost my phone” procedure. If a call to the help desk, with a date of birth found on social media, is enough to add a new device, that is the way attackers will go: in November 2023, the FBI and CISA described a group of attackers who targeted large companies by talking their IT help desks into resetting passwords and multi-factor authentication. The countermeasures: printed backup codes kept somewhere safe, identity checks through a known channel (calling back the number in the company directory, approval from a manager), a notification every time an authenticator is added, and a delay before a new device gets full access.</p>
 <blockquote>A code can be copied into any page; a passkey answers only the real site. That is the difference between “hard to steal” and “useless to steal.”</blockquote>
 `},
 {
@@ -452,7 +452,7 @@ corps: `
 <li><div><strong>Raise the alarm on a safe channel.</strong> Alert the security lead and management by phone or a backup messaging app: the attacker may be reading your email.</div></li>
 <li><div><strong>Protect the backups.</strong> Check that the offline copy stays offline, pause jobs that could overwrite good versions with encrypted files, and change the backup account passwords from a clean computer.</div></li>
 <li><div><strong>Keep the evidence.</strong> Note the times, photograph the ransom note, list the affected machines; delete nothing.</div></li>
-<li><div><strong>Call for help.</strong> Incident response provider, insurer, a report to the police, the national cybersecurity authority. If personal data is affected, in Europe the GDPR requires notifying the data protection authority within 72 hours.</div></li>
+<li><div><strong>Call for help.</strong> Incident response provider, insurer, a report to the police, the national cybersecurity authority. If personal data is affected, in Europe the GDPR requires notifying the data protection authority within 72 hours of becoming aware of the breach, unless it is unlikely to result in a risk to people.</div></li>
 <li><div><strong>Don’t rush to pay.</strong> Paying guarantees neither getting the data back nor keeping it from being published, and it funds the next attack. The authorities advise against paying.</div></li>
 </ol>
 <blockquote>A backup only truly exists on the day you have successfully restored it.</blockquote>
@@ -465,7 +465,7 @@ titre: 'The vulnerability management lifecycle, without the jargon',
 chapo: 'Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.',
 outil: ['#outil-vulns', 'Explore the lifecycle and calculate a priority'],
 corps: `
-<p>A vulnerability is a weakness in software, a configuration or a process that an attacker can exploit. Tens of thousands of new vulnerabilities are published every year under a CVE identifier: more than 40,000 in 2024 alone. No team can fix them all at once. So the real question is not “do we have flaws?” but “are we fixing the right ones, fast enough?” The answer is a loop with six steps.</p>
+<p>A vulnerability is a weakness in software, a configuration or a process that an attacker can exploit. Tens of thousands of new vulnerabilities are published every year under a CVE identifier. No team can fix them all at once. So the real question is not “do we have flaws?” but “are we fixing the right ones, fast enough?” The answer is a loop with six steps.</p>
 <h2>1. Inventory: you can’t protect what you don’t know about</h2>
 <p>Everything starts with a list of your assets: servers, workstations, applications, network devices, cloud services. For each one, record who owns it and how critical it is to the business. A forgotten server that never gets updated is often how attackers get in.</p>
 <h2>2. Discovery: finding the flaws</h2>
@@ -533,7 +533,7 @@ corps: `
 <h2>What about spelling mistakes?</h2>
 <p>They used to be a good clue. With AI tools, scam messages are now often well written, sometimes personalized with your name. Focus on the request and the context instead.</p>
 <h2>I clicked. Now what?</h2>
-<p>Don’t panic, but don’t keep quiet either. Entered a password? Change it right away, everywhere you reuse it, and turn on two-factor authentication. Opened an attachment? Disconnect the device from the network. Gave out bank details? Call your bank. And tell your IT team: the faster they know, the less damage is done.</p>
+<p>Don’t panic, but don’t keep quiet either. Entered a password? Change it right away, on the real site and everywhere you reuse it, and turn on two-factor authentication. Opened an attachment? Disconnect the device from the network. Gave out a card number or a code? Call your bank without waiting and have the card blocked. And tell your IT team: the faster they know, the less damage is done.</p>
 <blockquote>The right reflex is not to guess everything, but to slow down: a message that rushes you always deserves a check through another channel.</blockquote>
 `},
 {
@@ -552,7 +552,7 @@ corps: `
 <h2>The “indecipherable” cipher</h2>
 <p>The 16th century brought a cipher that changes its shift with every letter, following a keyword. First described by Giovan Battista Bellaso in 1553, it went down in history under the name of Blaise de Vigenère. It held out for three centuries, until the work of Charles Babbage (never published) and then Friedrich Kasiski, who published his method in 1863.</p>
 <h2>Enigma and the birth of computing</h2>
-<p>The German military’s Enigma machine seemed unbreakable. Yet by the end of 1932, the Polish mathematician Marian Rejewski had worked out how it was wired. In July 1939, the Poles shared their results with French and British intelligence. At Bletchley Park, Alan Turing and Gordon Welchman designed machines, the “bombes,” to recover the daily settings. Colossus, one of the first electronic computers, was also built for Bletchley Park in 1944, to break a different German cipher.</p>
+<p>The German military’s Enigma machine seemed unbreakable. Yet by the end of 1932, the Polish mathematician Marian Rejewski had worked out how it was wired. In July 1939, the Poles shared their results with French and British intelligence. At Bletchley Park, Alan Turing and Gordon Welchman designed machines, the “bombes,” to recover the daily settings. Colossus, one of the first electronic computers, also went into service at Bletchley Park in 1944, to break a different German cipher.</p>
 <h2>The public-key revolution</h2>
 <p>In 1976, Whitfield Diffie and Martin Hellman showed that two strangers can agree on a shared secret while exchanging only public messages. In 1977, Rivest, Shamir and Adleman introduced RSA, which can also be used to sign messages. In 2001, the Rijndael algorithm, designed by the Belgian cryptographers Joan Daemen and Vincent Rijmen, became the AES standard.</p>
 <p>These ideas work together behind every padlock in your browser: a key exchange descended from Diffie-Hellman, a signature (RSA or elliptic curves) that proves the website’s identity, and fast encryption such as AES for the data.</p>

@@ -75,7 +75,7 @@ const EXTRAS = {
          'En cas de doute, on vérifie par un autre canal connu, et on signale le message plutôt que de le supprimer en silence.'],
    src: ['Cybermalveillance.gouv.fr : fiche réflexe sur l’hameçonnage.',
          'CISA, NSA, FBI et MS-ISAC, « Phishing Guidance: Stopping the Attack Cycle at Phase One » (2023).',
-         'Verizon, Data Breach Investigations Report : la part du facteur humain dans les incidents, chaque année.']
+         'FTC (autorité américaine de protection des consommateurs), « How To Recognize and Avoid Phishing Scams » : les signes d’un message piégé et la vérification par un canal connu.']
   },
   'histoire-chiffrement': {
    pts: ['Des substitutions antiques à la machine Enigma, chaque méthode est tombée quand on a trouvé une régularité à exploiter.',
@@ -117,7 +117,8 @@ const EXTRAS = {
    src: ['W3C, recommandation « Web Authentication » (WebAuthn), et spécifications FIDO2 de la FIDO Alliance.',
          'CISA, « Implementing Phishing-Resistant MFA » (2022).',
          'NIST SP 800-63B, révision 4 (2025) : authentificateurs résistants au phishing et passkeys synchronisées.',
-         'ANSSI, recommandations relatives à l’authentification multifacteur et aux mots de passe (2021).']
+         'ANSSI, recommandations relatives à l’authentification multifacteur et aux mots de passe (2021).',
+         'FBI et CISA, avis conjoint AA23-320A « Scattered Spider » (novembre 2023) : le support informatique de grandes entreprises poussé à réinitialiser mots de passe et double authentification.']
   },
   'sauvegarde-rancongiciel': {
    pts: ['Les attaquants cherchent les sauvegardes avant de chiffrer : il faut au moins une copie hors ligne ou immuable.',
@@ -202,7 +203,7 @@ const EXTRAS = {
          'When in doubt, check through another channel you know, and report the message rather than quietly deleting it.'],
    src: ['Cybermalveillance.gouv.fr (France): phishing quick guide.',
          'CISA, NSA, FBI and MS-ISAC, “Phishing Guidance: Stopping the Attack Cycle at Phase One” (2023).',
-         'Verizon Data Breach Investigations Report: the share of the human factor in incidents, every year.']
+         'FTC (US consumer protection agency), “How To Recognize and Avoid Phishing Scams”: the signs of a phishing message and checking through a channel you know.']
   },
   'histoire-chiffrement': {
    pts: ['From ancient substitutions to the Enigma machine, every method fell once someone found a pattern to exploit.',
@@ -244,7 +245,8 @@ const EXTRAS = {
    src: ['W3C “Web Authentication” (WebAuthn) Recommendation, and the FIDO Alliance’s FIDO2 specifications.',
          'CISA, “Implementing Phishing-Resistant MFA” (2022).',
          'NIST SP 800-63B, revision 4 (2025): phishing-resistant authenticators and synced passkeys.',
-         'ANSSI, recommendations on multi-factor authentication and passwords (2021).']
+         'ANSSI, recommendations on multi-factor authentication and passwords (2021).',
+         'FBI and CISA, joint advisory AA23-320A “Scattered Spider” (November 2023): IT help desks of large companies talked into resetting passwords and multi-factor authentication.']
   },
   'sauvegarde-rancongiciel': {
    pts: ['Attackers look for backups before they encrypt: you need at least one offline or immutable copy.',
