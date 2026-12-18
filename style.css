@@ -305,7 +305,7 @@ a.card:hover .go::after{transform:translateX(4px);background:color-mix(in srgb,v
 .art .chapo{font-family:var(--serif);font-size:clamp(21px,2.2vw,25px);line-height:1.45;color:var(--mute)}
 .art .meta{font:500 12.5px var(--mono);letter-spacing:.03em;color:var(--faint);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:28px 0 36px;display:flex;gap:14px;flex-wrap:wrap}
 .art > p,.art li{font-size:17.5px;line-height:1.75;color:color-mix(in srgb,var(--ink) 88%,var(--mute))}
-.art h2{font-size:clamp(24px,2.6vw,30px);margin-top:1.8em}
+.art h2{font-size:clamp(24px,2.6vw,30px);margin-top:1.8em;scroll-margin-top:84px}
 .art li{margin-bottom:.5em}
 .art ul,.art ol{padding-left:1.3em}
 .art li::marker{color:var(--a2)}
@@ -368,7 +368,12 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 @media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .tr{grid-column:1/-1;order:3}}
 
 /* games */
-.mail{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;max-width:740px;box-shadow:var(--shadow)}
+.mail{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;max-width:740px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.mail:focus{outline:none}.mail:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.ph-ans button{min-width:150px}
+.ph-ans .ph-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-ans [data-a="0"] .ph-i{color:var(--green)}.ph-ans [data-a="1"] .ph-i{color:var(--red)}
+.ph-ans [data-a="0"]:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line2))}.ph-ans [data-a="1"]:hover{border-color:color-mix(in srgb,var(--red) 55%,var(--line2))}
 .mail-h{padding:18px 20px;border-bottom:1px solid var(--line);font-size:14px;display:grid;gap:6px;background:var(--panel)}
 .mail-h b{font-size:19px;letter-spacing:-.02em}
 .mail-b{padding:20px;white-space:pre-line;line-height:1.7}

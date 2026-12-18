@@ -351,7 +351,7 @@ pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Injection de prompt : sécuriser les assistants IA en entreprise',
 chapo: 'Un assistant IA qui lit vos emails et agit pour vous peut obéir à la mauvaise personne. Comprendre l’injection de prompt, c’est comprendre pourquoi, et comment limiter ce qu’il peut faire s’il se laisse tromper.',
-outil: ['#jeu-config', 'S’entraîner à repérer un réglage trop permissif'],
+outil: ['#jeu-ia', 'Jouer à « Assistant IA : sûr ou piégé ? »'],
 corps: `
 <p>Les assistants IA ne se contentent plus de répondre à des questions. Ils résument la boîte mail, cherchent dans les documents partagés, ouvrent des tickets, envoient des messages. Pour le modèle de langage qui les fait tourner, tout est du texte : la demande de l’utilisateur comme le contenu d’une page web ou d’une pièce jointe. C’est de là que vient l’injection de prompt, classée au premier rang du Top 10 de l’OWASP consacré aux applications utilisant des grands modèles de langage (LLM).</p>
 <h2>Une consigne cachée dans les données</h2>
@@ -481,6 +481,7 @@ corps: `
 `},
 {
 slug: 'cycle-vulnerabilites',
+pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Le cycle de gestion des vulnérabilités, sans jargon',
 chapo: 'Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.',
@@ -508,6 +509,7 @@ corps: `
 `},
 {
 slug: 'grc-en-5-minutes',
+pub: '2026-12-15',
 cat: 'GRC',
 titre: 'La GRC en 5 minutes : gouvernance, risque, conformité',
 chapo: 'Trois mots qui font peur, une idée simple : décider qui fait quoi, savoir ce qui peut mal tourner, et respecter les règles qui s’appliquent à vous.',
@@ -534,6 +536,7 @@ corps: `
 `},
 {
 slug: 'reperer-phishing',
+pub: '2026-12-15',
 cat: 'Cybersécurité',
 titre: 'Repérer un email de phishing en 30 secondes',
 chapo: 'Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.',
@@ -557,6 +560,7 @@ corps: `
 `},
 {
 slug: 'histoire-chiffrement',
+pub: '2026-12-15',
 cat: 'Histoire',
 titre: 'Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement',
 chapo: 'De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.',
@@ -580,6 +584,7 @@ corps: `
 `},
 {
 slug: 'risque-incertitude',
+pub: '2026-12-15',
 cat: 'Philosophie',
 titre: 'Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité',
 chapo: 'Nos matrices de risques donnent une impression de précision. La philosophie et l’histoire des idées rappellent ce qu’elles ne peuvent pas mesurer.',
@@ -604,6 +609,7 @@ corps: `
 `},
 {
 slug: 'mots-de-passe-longs',
+pub: '2026-12-15',
 cat: 'Science',
 titre: 'Pourquoi un mot de passe long bat un mot de passe compliqué',
 chapo: 'Un peu de mathématiques suffit à comprendre pourquoi « P@ssw0rd! » est faible et pourquoi une phrase de passe tient tête aux ordinateurs.',
@@ -654,8 +660,8 @@ const BACKLOG = [
 const PHISH = [
  {de:'Banque Atlas <securite@banqueatlas-verification.example.net>', objet:'Action requise : votre compte sera suspendu sous 24 h', corps:'Bonjour,\n\nSuite à une activité inhabituelle, votre accès en ligne sera suspendu dans les 24 heures.\nPour éviter la suspension, confirmez vos identifiants ici : <span class="fake">banqueatlas-verification.example.net/connexion</span>\n\nService sécurité', pj:'', piege:true, why:['Le domaine n’est pas celui de la banque : il est rallongé avec « -verification ».','L’urgence (24 h) sert à vous faire agir sans réfléchir.','Une banque ne demande jamais vos identifiants par email.']},
  {de:'Service RH <rh@entreprise.example>', objet:'Rappel : campagne des entretiens annuels', corps:'Bonjour à toutes et à tous,\n\nLa campagne des entretiens annuels se déroule jusqu’au 31 janvier. Vos managers vous proposeront un créneau.\nLe guide de l’entretien est disponible sur l’intranet habituel, rubrique Ressources humaines.\n\nL’équipe RH', pj:'', piege:false, why:['L’expéditeur est le domaine habituel de l’entreprise.','Aucune urgence, aucune donnée demandée, aucun lien à cliquer.','Il renvoie vers un outil que vous connaissez déjà.']},
- {de:'ColisExpress <suivi@colisexpress-livraison.example.info>', objet:'Votre colis est bloqué : frais de douane de 12,90 MAD', corps:'Votre colis n° 7781-2209 est retenu au centre de tri.\nRéglez les frais de 12,90 MAD avant ce soir pour éviter son retour à l’expéditeur : <span class="fake">colisexpress-livraison.example.info/payer</span>', pj:'', piege:true, why:['Un petit montant rassure : le but est de récupérer votre numéro de carte.','Attendiez-vous vraiment un colis de ce transporteur ?','Le domaine ne correspond pas au site officiel du transporteur.']},
- {de:'Karim, Directeur général <k.directeur.entreprise@mail-perso.example>', objet:'Urgent et confidentiel', corps:'Bonjour,\n\nJe suis en réunion et ne peux pas être joint. J’ai besoin que tu effectues un virement de 85 000 MAD aujourd’hui pour finaliser une acquisition. Le sujet est strictement confidentiel, n’en parle à personne.\nJe t’envoie les coordonnées bancaires dans un instant.', pj:'', piege:true, why:['C’est la « fraude au président » : autorité, urgence et secret.','L’adresse est une messagerie personnelle, pas celle de l’entreprise.','Toute demande de virement inhabituelle se vérifie par téléphone, avec un numéro connu.']},
+ {de:'ColisExpress <suivi@colisexpress-livraison.example.info>', objet:'Votre colis est bloqué : frais de douane de 12,90 €', corps:'Votre colis n° 7781-2209 est retenu au centre de tri.\nRéglez les frais de 12,90 € avant ce soir pour éviter son retour à l’expéditeur : <span class="fake">colisexpress-livraison.example.info/payer</span>', pj:'', piege:true, why:['Un petit montant rassure : le but est de récupérer votre numéro de carte.','Attendiez-vous vraiment un colis de ce transporteur ?','Le domaine ne correspond pas au site officiel du transporteur.']},
+ {de:'Karim, Directeur général <k.directeur.entreprise@mail-perso.example>', objet:'Urgent et confidentiel', corps:'Bonjour,\n\nJe suis en réunion et ne peux pas être joint. J’ai besoin que tu effectues un virement de 85 000 € aujourd’hui pour finaliser une acquisition. Le sujet est strictement confidentiel, n’en parle à personne.\nJe t’envoie les coordonnées bancaires dans un instant.', pj:'', piege:true, why:['C’est la « fraude au président » : autorité, urgence et secret.','L’adresse est une messagerie personnelle, pas celle de l’entreprise.','Toute demande de virement inhabituelle se vérifie par téléphone, avec un numéro connu.']},
  {de:'CloudNote <no-reply@comptes.cloudnote.example>', objet:'Nouvelle connexion à votre compte', corps:'Nouvelle connexion détectée depuis Chrome sur Windows, Casablanca, aujourd’hui à 09:12.\n\nSi c’est vous, vous n’avez rien à faire.\nSinon, ouvrez l’application CloudNote et changez votre mot de passe depuis vos paramètres.', pj:'', piege:false, why:['Le message informe sans exiger d’action immédiate.','Il ne contient aucun lien : il vous renvoie vers l’application que vous utilisez déjà.','Le domaine correspond au service.']},
  {de:'Partage de documents <partage@docs-cloudnote-share.example.com>', objet:'Facture_2026 a été partagée avec vous', corps:'Un document a été partagé avec vous.\nOuvrez la pièce jointe et connectez-vous avec votre adresse professionnelle pour le consulter.', pj:'Facture_2026.html', piege:true, why:['Une pièce jointe .html qui demande de « se connecter » est un faux formulaire de connexion.','Vous ne savez pas qui partage ce document.','Le domaine imite un service connu avec des mots ajoutés.']},
  {de:'Support informatique <support-it@entreprlse.example>', objet:'Votre boîte mail est pleine à 98 %', corps:'Votre quota de messagerie est presque atteint. Les nouveaux messages seront refusés.\nValidez votre compte pour obtenir 5 Go supplémentaires : <span class="fake">entreprlse.example/quota</span>', pj:'', piege:true, why:['Regardez bien le domaine : « entreprlse » avec un L à la place du I.','Le support informatique ne demande pas de « valider » un compte par lien.','Le prétexte technique et la menace de perte de messages poussent à agir vite.']},

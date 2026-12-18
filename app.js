@@ -438,8 +438,21 @@ ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><c
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
+/* Adresse d’une page : #route, ou #route/section pour un lien direct vers une section (#article-slug/s-priorisation).
+   here_() donne la route seule, anchor_() la section (ou ''). */
+const here_ = () => (location.hash.slice(1) || 'accueil').split('/')[0] || 'accueil';
+const anchor_ = () => { const a = location.hash.slice(1).split('/')[1] || ''; try { return decodeURIComponent(a); } catch(e){ return a; } };
+/* Défile jusqu’à la section demandée et y place le focus (clavier, lecteurs d’écran) */
+function toAnchor(id, instant){
+  const el = id && document.getElementById(id);
+  if (!el || !main.contains(el)) return false;
+  if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+  el.scrollIntoView({behavior: instant || calm() ? 'auto' : 'smooth', block: 'start'});
+  el.focus({preventScroll: true});
+  return true;
+}
 function crumbs(here){
-  const h = location.hash.slice(1) || 'accueil', parts = [['#accueil', t('crumbHome')]];
+  const h = here_(), parts = [['#accueil', t('crumbHome')]];
   const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
   if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
   const F = rub === 2 && FAMS().find(x => x[3].includes(h));
@@ -996,6 +1009,11 @@ function initPwd(){
 
 /* ---------- game: phishing ---------- */
 let pIdx = 0, pScore = 0, pDone = false;
+/* Les deux réponses ont le même style : seule une icône de couleur douce les distingue (aucune ne paraît « proposée ») */
+const PH_ICO = {
+  ok: '<svg class="ph-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>',
+  ph: '<svg class="ph-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'
+};
 function viewPhish(){
   return head(t('phK'), t('phT'), t('phL'), 'jeu-phishing') + `<div class="wrap" style="padding-bottom:48px" id="pg"></div>`;
 }
@@ -1007,9 +1025,9 @@ function drawPhish(){
     return;
   }
   const e = P[pIdx];
-  g.innerHTML = `<p class="small muted">${t('phOf')(pIdx + 1, P.length, pScore)}</p><div class="prog"><div style="width:${pIdx / P.length * 100}%"></div></div>
-  <div class="mail"><div class="mail-h"><span><span class="muted">${t('from')}</span> ${esc(e.de)}</span><b>${esc(e.objet)}</b></div><div class="mail-b">${e.corps}${e.pj ? `\n<span class="att">${t('att')} ${esc(e.pj)}</span>` : ''}</div></div>
-  ${pDone ? '' : `<div class="btns" style="margin-top:16px"><button type="button" class="alt" data-a="0">${t('legit')}</button><button type="button" data-a="1">${t('phish')}</button></div>`}<div id="p-fb"></div>`;
+  g.innerHTML = `<p class="small muted" id="p-of">${t('phOf')(pIdx + 1, P.length, pScore)}</p><div class="prog"><div style="width:${pIdx / P.length * 100}%"></div></div>
+  <div class="mail" id="p-mail" tabindex="-1" role="group" aria-labelledby="p-of p-subj"><div class="mail-h"><span><span class="muted">${t('from')}</span> ${esc(e.de)}</span><b id="p-subj">${esc(e.objet)}</b></div><div class="mail-b">${e.corps}${e.pj ? `\n<span class="att">${t('att')} ${esc(e.pj)}</span>` : ''}</div></div>
+  ${pDone ? '' : `<div class="btns ph-ans" style="margin-top:16px"><button type="button" class="alt" data-a="0">${PH_ICO.ok}${t('legit')}</button><button type="button" class="alt" data-a="1">${PH_ICO.ph}${t('phish')}</button></div>`}<div id="p-fb"></div>`;
 }
 function phishFeedback(good){
   const P = D().PHISH, e = P[pIdx];
@@ -1019,7 +1037,13 @@ function initPhish(){
   pIdx = 0; pScore = 0; pDone = false;
   $('#pg').addEventListener('click', ev => {
     if (ev.target.id === 'p-again'){ pIdx = 0; pScore = 0; pDone = false; drawPhish(); return; }
-    if (ev.target.id === 'p-next'){ pIdx++; pDone = false; drawPhish(); return; }
+    if (ev.target.id === 'p-next'){
+      pIdx++; pDone = false; drawPhish();
+      /* nouvel email : on remonte en haut de sa carte (l’expéditeur est le premier indice) et on y place le focus */
+      const m = $('#p-mail') || $('#pg .result');
+      if (m){ if (m.scrollIntoView) m.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); if (!m.hasAttribute('tabindex')) m.tabIndex = -1; m.focus({preventScroll: true}); }
+      return;
+    }
     const b = ev.target.closest('[data-a]'); if (!b || pDone) return;
     const e = D().PHISH[pIdx], good = (b.dataset.a === '1') === e.piege;
     if (good) pScore++;
@@ -1116,10 +1140,10 @@ const ROUTES = {
 let last = '', first = true;
 function render(keepScroll){
   /* a tool or game loaded on demand (lazy.js): fetch its script, then draw; the current page stays until then */
-  const h = location.hash.slice(1) || 'accueil', lz = ROUTES[h] && ROUTES[h][0].lazy;
+  const h = here_(), lz = ROUTES[h] && ROUTES[h][0].lazy;
   if (lz && window.CYLazy && !lz.failed){
     main.setAttribute('aria-busy', 'true');
-    const done = () => { if (ROUTES[h][0].lazy) lz.failed = true; main.removeAttribute('aria-busy'); if ((location.hash.slice(1) || 'accueil') === h) render(keepScroll); };
+    const done = () => { if (ROUTES[h][0].lazy) lz.failed = true; main.removeAttribute('aria-busy'); if (here_() === h) render(keepScroll); };
     CYLazy.load(lz).then(done, e => { console.warn(e.message); done(); });
     return;
   }
@@ -1128,7 +1152,7 @@ function render(keepScroll){
   else go();
 }
 function draw(keepScroll){
-  const h = location.hash.slice(1) || 'accueil';
+  const h = here_();
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : ROUTES[h] || [notFound];
   const sub = /^(article-|outil-|jeu-)/.test(h) && (ROUTES[h] || h.startsWith('article-'));
   try {
@@ -1146,7 +1170,9 @@ function draw(keepScroll){
   setMenu(false);
   const h1 = main.querySelector('h1'), name = S('nomSite');
   document.title = h === 'accueil' || !h1 ? name : h1.textContent.replace(/\s+/g, ' ').trim() + ' · ' + name;
-  if (h !== last && keepScroll !== true){
+  /* lien direct vers une section : la page s’affiche puis défile jusqu’à elle */
+  const an = keepScroll !== true && anchor_();
+  if (!(an && toAnchor(an, true)) && h !== last && keepScroll !== true){
     window.scrollTo(0, 0);
     if (!first && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
   }
@@ -1227,11 +1253,13 @@ $('#th-menu').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.th-wrap')){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#th-menu').classList.contains('open')) thClose(true); });
 new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-l])').forEach(c => { const tb = c.closest('table'); c.dataset.l = tb.rows[0].cells[c.cellIndex]?.textContent || ''; })).observe(main, {childList:true, subtree:true});
-window.addEventListener('hashchange', render);
+/* même page, autre section (#article-slug/s-…) : on défile sans redessiner la page */
+window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
 window.CY = {
   $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, COMMON, COVERS, issueUrl, hooks: [],
   get LANG(){ return LANG; },
+  here: here_, anchor: anchor_,
   route(id, view, init){ ROUTES[id] = [view, init]; }
 };
 document.addEventListener('DOMContentLoaded', () => {

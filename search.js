@@ -205,7 +205,7 @@ function select(i, scroll){
 function go(x){
   if (!x) return;
   close(false);
-  if ((location.hash.slice(1) || 'accueil') === x.id) restore();
+  if ((CY.here ? CY.here() : location.hash.slice(1) || 'accueil') === x.id) restore();
   else location.hash = x.id;
 }
 function restore(){

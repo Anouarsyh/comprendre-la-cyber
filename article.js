@@ -58,26 +58,42 @@ function readingTime(art, slug){
   sp.title = s('rt')(n);
 }
 
+/* Intertitres de la version française de l’article (data.js) : ils donnent aux sections le même id en FR et en EN,
+   pour qu’un lien vers une section (#article-slug/s-…) mène au même endroit dans les deux langues. */
+function frHeadings(slug){
+  try {
+    const fa = typeof ARTICLES !== 'undefined' && ARTICLES.find(a => a.slug === slug);
+    if (!fa) return null;
+    const tpl = document.createElement('template'); tpl.innerHTML = fa.corps;   /* template : rien n’est chargé */
+    return [...tpl.content.children].filter(x => x.tagName === 'H2').map(x => x.textContent);
+  } catch(e){ return null; }
+}
+const slugId = txt => 's-' + (fold(txt).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'section');
 function toc(art, h){
   const hs = [...art.querySelectorAll(':scope > h2')];
-  if (hs.length < 3) return;
+  const fr = frHeadings(h.slice(8)), same = fr && fr.length === hs.length;
   const used = new Set();
-  hs.forEach(x => {
-    let id = 's-' + (fold(x.textContent).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'section');
+  hs.forEach((x, i) => {
+    let id = slugId(same ? fr[i] : x.textContent);
     while (used.has(id) || document.getElementById(id) && document.getElementById(id) !== x) id += '-2';
     used.add(id); x.id = id; x.tabIndex = -1;
   });
+  if (hs.length < 3) return;
   const box = document.createElement('details');
   box.className = 'toc';
-  box.innerHTML = `<summary>${svg('toc')}<span>${s('toc')}</span><span class="toc-n" aria-hidden="true">${hs.length}</span></summary><nav aria-label="${esc(s('tocNav'))}"><ol>${hs.map(x => `<li><a href="#${esc(h)}" data-to="${x.id}">${esc(x.textContent.trim())}</a></li>`).join('')}</ol></nav>`;
+  /* chaque entrée a sa propre adresse : #article-slug/id-de-section (lien partageable, compris par le routeur) */
+  box.innerHTML = `<summary>${svg('toc')}<span>${s('toc')}</span><span class="toc-n" aria-hidden="true">${hs.length}</span></summary><nav aria-label="${esc(s('tocNav'))}"><ol>${hs.map(x => `<li><a href="#${esc(h)}/${x.id}" data-to="${x.id}">${esc(x.textContent.trim())}</a></li>`).join('')}</ol></nav>`;
   const links = [...box.querySelectorAll('a')];
   box.addEventListener('click', e => {
     const a = e.target.closest('a[data-to]'); if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;   /* nouvel onglet : le navigateur suit le lien */
     e.preventDefault();
     const t = document.getElementById(a.dataset.to); if (!t) return;
     t.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'start'});
     t.focus({preventScroll:true});
     mark(a.dataset.to);
+    /* l’adresse affichée devient celle de la section, sans redessiner la page */
+    try { history.replaceState(history.state, '', '#' + h + '/' + a.dataset.to); } catch(err){}
   });
   /* Wide screens: the contents sit in a sticky column beside the text. Narrow screens: a folded block under the title. */
   const lay = document.createElement('div');

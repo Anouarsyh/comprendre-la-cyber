@@ -19,7 +19,7 @@ const Core = (() => {
     'referrer-policy permissions-policy feature-policy cross-origin-opener-policy cross-origin-embedder-policy cross-origin-resource-policy set-cookie ' +
     'server x-powered-by x-aspnet-version x-aspnetmvc-version x-xss-protection expect-ct public-key-pins content-type content-length content-encoding ' +
     'content-language date cache-control expires etag last-modified vary location connection keep-alive transfer-encoding age via alt-svc accept-ranges ' +
-    'access-control-allow-origin report-to reporting-endpoints nel pragma').split(' '));
+    'access-control-allow-origin access-control-allow-credentials report-to reporting-endpoints nel pragma').split(' '));
   const TOKEN = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
   const HDR = /^([!#$%&'*+.^_`|~0-9A-Za-z-]+)[ \t]*:[ \t]*(.*)$/;
   const STATUS = /^(HTTP\/\d(?:\.\d)?)[ \t]+(\d{3})(?:[ \t]+(.*))?$/i;
@@ -134,8 +134,9 @@ const Core = (() => {
     if (!m){ c.status = 'warn'; c.f.push({code: 'hstsInvalid', sev: 'bad'}); return c; }
     const age = +m[1];
     if (age === 0){ c.status = 'warn'; c.f.push({code: 'hstsZero', sev: 'bad'}); return c; }
-    if (age >= HALF_YEAR){ c.pts += 16; c.f.push({code: 'hstsAgeOk', sev: 'good', p: Math.round(age / 86400)}); }
-    else { c.pts += 8; c.f.push({code: 'hstsShort', sev: 'warn', p: Math.max(1, Math.round(age / 86400))}); }
+    /* p = durée exacte en secondes : l’interface l’affiche en jours, heures, minutes et secondes */
+    if (age >= HALF_YEAR){ c.pts += 16; c.f.push({code: 'hstsAgeOk', sev: 'good', p: age}); }
+    else { c.pts += 8; c.f.push({code: 'hstsShort', sev: 'warn', p: age}); }
     if (sub){ c.pts += 3; c.f.push({code: 'hstsSubOk', sev: 'good'}); } else c.f.push({code: 'hstsSubNo', sev: 'warn'});
     if (pre){ c.pts += 1; c.f.push(sub && age >= YEAR ? {code: 'hstsPreOk', sev: 'good'} : {code: 'hstsPreBad', sev: 'warn'}); }
     else c.f.push({code: 'hstsPreNo', sev: 'info'});
@@ -279,6 +280,28 @@ const Core = (() => {
     return c;
   }
 
+  /* ---------- CORS : Access-Control-Allow-Origin (constat sans points) ----------
+     Absent : comportement par défaut, les autres sites ne lisent pas les réponses.
+     « * » : n’importe quel site peut lire les réponses (acceptable seulement pour des ressources publiques sans authentification).
+     Les navigateurs refusent « * » avec Access-Control-Allow-Credentials: true (pas de cookies dans ce cas). */
+  function checkCors(p){
+    const v = one(p, 'access-control-allow-origin'), cred = one(p, 'access-control-allow-credentials');
+    const c = {id: 'cors', info: true, max: 0, pts: 0, f: [], value: v !== null ? v + (cred !== null ? ' | Access-Control-Allow-Credentials: ' + cred : '') : null};
+    const credOn = cred !== null && cred.trim().toLowerCase() === 'true';
+    if (v === null){ c.status = 'good'; c.f.push({code: 'corsAbsent', sev: 'good'}); return c; }
+    const x = v.trim();
+    if (x === '*'){
+      c.status = 'warn'; c.f.push({code: 'corsWild', sev: 'warn'});
+      if (credOn) c.f.push({code: 'corsWildCred', sev: 'info'});
+    } else if (x.toLowerCase() === 'null'){
+      c.status = 'warn'; c.f.push({code: 'corsNull', sev: 'bad'});
+    } else {
+      c.status = 'good'; c.f.push({code: 'corsOne', sev: 'good', p: x});
+      if (credOn) c.f.push({code: 'corsCred', sev: 'info'});
+    }
+    return c;
+  }
+
   /* ---------- Bonus : Cross-Origin-Opener-Policy ---------- */
   function checkCoop(p){
     const v = one(p, 'cross-origin-opener-policy'), c = {id: 'coop', bonus: true, max: 3, pts: 0, f: [], value: v};
@@ -308,7 +331,7 @@ const Core = (() => {
   function analyse(input){
     const p = typeof input === 'string' ? parse(input) : input;
     const csp = checkCsp(p);
-    const checks = [csp, checkHsts(p), checkXcto(p), checkFrame(p, csp), checkRef(p), checkPerm(p), checkCookies(p), checkLeak(p), checkCoop(p), checkXxss(p)];
+    const checks = [csp, checkHsts(p), checkXcto(p), checkFrame(p, csp), checkRef(p), checkPerm(p), checkCookies(p), checkLeak(p), checkCors(p), checkCoop(p), checkXxss(p)];
     checks.forEach(c => { delete c._fa; });
     const main = checks.filter(c => MAIN.includes(c.id) && c.status !== 'na');
     const possible = main.reduce((s, c) => s + c.max, 0), earned = main.reduce((s, c) => s + c.pts, 0);
@@ -322,7 +345,10 @@ const Core = (() => {
     if (grade === 'A+' && main.some(c => c.status === 'missing')) grade = 'A';
     const empty = !p.headers.length;
     const count = st => main.filter(c => c.status === st).length;
-    return {parsed: p, checks, possible, earned, base, bonus, host, penalty, score, grade: empty ? null : grade, empty,
+    /* protections présentes (même mal réglées) : le verdict F ne doit pas dire « aucune » s’il y en a.
+       Un cookie ne compte que s’il porte au moins une protection ; la fuite d’informations n’est pas une protection. */
+    const present = main.filter(c => c.id !== 'leak' && c.status !== 'missing' && (c.id !== 'cookies' || c.cookies.some(x => x.score > 0))).map(c => c.id);
+    return {parsed: p, checks, possible, earned, base, bonus, host, penalty, score, grade: empty ? null : grade, empty, present,
       counts: {good: count('good'), warn: count('warn'), missing: count('missing')}};
   }
   return {parse, analyse, cspParse, cookieParse, GRADES, MAIN, HALF_YEAR};
@@ -338,7 +364,7 @@ const L = () => CY.LANG;
 /* typographie française : espace insécable avant « : ; ! ? » et à l’intérieur des guillemets */
 const typo = x => L() === 'fr' && typeof x === 'string' ? x.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : x;
 
-/* Valeurs conseillées : identiques dans les deux langues */
+/* Valeurs conseillées : identiques dans les deux langues, sauf celles qui contiennent du texte ({fr, en}) */
 const ADVICE = {
   csp: "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
   hsts: 'max-age=31536000; includeSubDomains',
@@ -347,10 +373,12 @@ const ADVICE = {
   referrer: 'strict-origin-when-cross-origin',
   permissions: 'camera=(), microphone=(), geolocation=()',
   cookies: 'Set-Cookie: __Host-session=…; Path=/; Secure; HttpOnly; SameSite=Lax',
-  leak: 'Server: (sans version / no version)\nX-Powered-By: (à retirer / remove)',
+  leak: {fr: 'Server: (sans version)\nX-Powered-By: (à retirer)', en: 'Server: (no version)\nX-Powered-By: (remove)'},
+  cors: 'Access-Control-Allow-Origin: https://app.example.com',
   coop: 'same-origin',
   xxss: '0'
 };
+const adviceOf = id => { const a = ADVICE[id]; return typeof a === 'object' ? a[L()] : a; };
 const HEADER = {csp: 'Content-Security-Policy', hsts: 'Strict-Transport-Security', xcto: 'X-Content-Type-Options', referrer: 'Referrer-Policy', permissions: 'Permissions-Policy', coop: 'Cross-Origin-Opener-Policy', xxss: 'X-XSS-Protection'};
 
 /* Exemples fictifs (hôtes et valeurs inventés) */
@@ -374,7 +402,7 @@ x-content-type-options: nosniff
 x-frame-options: SAMEORIGIN
 referrer-policy: origin-when-cross-origin
 permissions-policy: geolocation=(self)
-content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.exemple.fr; img-src 'self' data:
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.example.com; img-src 'self' data:
 set-cookie: session=7Hq2LmZ0pW; Path=/; Secure; HttpOnly
 set-cookie: langue=fr; Path=/; Max-Age=31536000
 x-xss-protection: 0`,
@@ -382,7 +410,7 @@ x-xss-protection: 0`,
 date: Mon, 14 Dec 2026 09:18:37 GMT
 content-type: text/html; charset=utf-8
 strict-transport-security: max-age=63072000; includeSubDomains; preload
-content-security-policy: default-src 'self'; script-src 'self' 'nonce-Rk7s2Qx9'; style-src 'self'; img-src 'self' https://images.exemple.fr; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-Rk7s2Qx9'; style-src 'self'; img-src 'self' https://images.example.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
@@ -391,6 +419,22 @@ cross-origin-opener-policy: same-origin
 set-cookie: __Host-session=Zp4Kw81nVb; Path=/; Secure; HttpOnly; SameSite=Lax
 cache-control: no-store`
 };
+
+/* Durée exacte et lisible d’un nombre de secondes : « 5 minutes », « 1 jour et 6 heures », « 90 secondes » devient « 1 minute et 30 secondes » */
+const DUR = {
+  fr: [['jour', 'jours', 86400], ['heure', 'heures', 3600], ['minute', 'minutes', 60], ['seconde', 'secondes', 1]],
+  en: [['day', 'days', 86400], ['hour', 'hours', 3600], ['minute', 'minutes', 60], ['second', 'seconds', 1]]
+};
+function dur(sec, lang){
+  let rest = Math.max(0, Math.floor(sec));
+  const parts = [], num = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+  DUR[lang].forEach(([one, many, u]) => { const n = Math.floor(rest / u); rest -= n * u; if (n) parts.push(`${num(n)} ${n > 1 ? many : one}`); });
+  if (!parts.length) return lang === 'fr' ? '0 seconde' : '0 seconds';
+  const and = lang === 'fr' ? ' et ' : ' and ';
+  return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + and + parts[parts.length - 1];
+}
+const secs = (sec, lang) => `${sec.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB')} ${lang === 'fr' ? (sec > 1 ? 'secondes' : 'seconde') : (sec > 1 ? 'seconds' : 'second')}`;
+const durFull = (sec, lang) => sec < 60 ? secs(sec, lang) : `${dur(sec, lang)} (${secs(sec, lang)})`;
 
 const S = {
  fr: {
@@ -413,7 +457,7 @@ const S = {
   openAll: 'Tout déplier', closeAll: 'Tout replier',
   st: {good: 'bon', warn: 'à améliorer', missing: 'manquant', na: 'sans objet'},
   stPl: {good: n => `${n} bon${n > 1 ? 's' : ''}`, warn: n => `${n} à améliorer`, missing: n => `${n} manquant${n > 1 ? 's' : ''}`},
-  sum: {'A+': 'Excellente configuration : toutes les protections essentielles sont en place.', A: 'Très bonne configuration : il ne reste que des détails.', B: 'Bonne base, quelques réglages à affiner.', C: 'Protection partielle : plusieurs en-têtes importants manquent ou sont trop permissifs.', D: 'Protection faible : la plupart des défenses du navigateur ne sont pas activées.', E: 'Très peu de protections : le navigateur n’a presque aucune consigne de sécurité.', F: 'Aucune protection utile : le navigateur n’a aucune consigne de sécurité de la part du site.'},
+  sum: {'A+': 'Excellente configuration : toutes les protections essentielles sont en place.', A: 'Très bonne configuration : il ne reste que des détails.', B: 'Bonne base, quelques réglages à affiner.', C: 'Protection partielle : plusieurs en-têtes importants manquent ou sont trop permissifs.', D: 'Protection faible : la plupart des défenses du navigateur manquent ou sont trop permissives.', E: 'Très peu de protections efficaces : la plupart des en-têtes de sécurité manquent ou sont mal réglés.', F: 'Aucune protection utile : le navigateur n’a aucune consigne de sécurité de la part du site.', Fsome: 'Protection inefficace : quelques en-têtes de sécurité sont présents, mais ils sont insuffisants ou mal réglés, et les autres manquent.'},
   empty: 'Aucun en-tête reconnu. Collez des lignes au format Nom: valeur, par exemple content-type: text/html.',
   announce: (g, s, c) => `Analyse terminée. Note ${g}, ${s} sur 100. ${c}.`,
   emptyAnn: 'Aucun en-tête reconnu.',
@@ -434,10 +478,12 @@ const S = {
     'Dans chaque contrôle, une faiblesse retire des points : par exemple, pour la CSP, « unsafe-inline » dans les scripts retire 8 points sur 25.',
     'Bonus : jusqu’à +3 pour Cross-Origin-Opener-Policy et +2 pour un cookie au préfixe __Host- bien posé.',
     'Retrait : −2 si X-XSS-Protection est encore activé.',
+    'CORS (Access-Control-Allow-Origin) donne un constat sans points : son bon réglage dépend de ce que la ressource contient.',
+    'Non évalués par l’outil : Cross-Origin-Resource-Policy, Cross-Origin-Embedder-Policy et Cache-Control (utile sur les pages après connexion).',
     'Barème : A+ à partir de 95 (et aucun contrôle principal manquant), A dès 85, B dès 70, C dès 55, D dès 40, E dès 25, F en dessous.'],
-  bonus: 'bonus', penaltyW: 'retrait',
-  name: {csp: 'Content-Security-Policy', hsts: 'Strict-Transport-Security', xcto: 'X-Content-Type-Options', frame: 'Protection contre le détournement de clic', referrer: 'Referrer-Policy', permissions: 'Permissions-Policy', cookies: 'Cookies (Set-Cookie)', leak: 'Fuite d’informations (Server, X-Powered-By)', coop: 'Cross-Origin-Opener-Policy (bonus)', xxss: 'X-XSS-Protection (obsolète)'},
-  sub: {frame: 'X-Frame-Options ou CSP frame-ancestors'},
+  bonus: 'bonus', penaltyW: 'retrait', noPts: 'sans points',
+  name: {csp: 'Content-Security-Policy', hsts: 'Strict-Transport-Security', xcto: 'X-Content-Type-Options', frame: 'Protection contre le détournement de clic', referrer: 'Referrer-Policy', permissions: 'Permissions-Policy', cookies: 'Cookies (Set-Cookie)', leak: 'Fuite d’informations (Server, X-Powered-By)', cors: 'Partage entre origines (CORS)', coop: 'Cross-Origin-Opener-Policy (bonus)', xxss: 'X-XSS-Protection (obsolète)'},
+  sub: {frame: 'X-Frame-Options ou CSP frame-ancestors', cors: 'Access-Control-Allow-Origin, constat sans points'},
   what: {
     csp: 'Indique au navigateur d’où la page a le droit de charger scripts, images, styles ou cadres. C’est la meilleure défense contre l’injection de script (XSS) : même si un attaquant glisse du code dans la page, le navigateur refuse de l’exécuter.',
     hsts: 'Oblige le navigateur à n’utiliser que HTTPS pour ce site pendant la durée indiquée. Cela empêche un attaquant placé sur le réseau (Wi-Fi public, par exemple) de forcer une connexion non chiffrée et de lire ou modifier les échanges.',
@@ -447,6 +493,7 @@ const S = {
     permissions: 'Désactive les fonctions sensibles du navigateur dont le site n’a pas besoin (caméra, micro, position…). Si une publicité ou un script tiers est compromis, il ne pourra pas les demander.',
     cookies: 'Chaque cookie peut porter trois protections : Secure (envoyé seulement en HTTPS), HttpOnly (illisible pour le JavaScript de la page, donc pour un script injecté) et SameSite (pas envoyé depuis un autre site, ce qui limite la falsification de requête, CSRF).',
     leak: 'Annoncer le logiciel du serveur et sa version exacte aide un attaquant à chercher directement les failles connues de cette version. Ce n’est pas une faille en soi, mais un renseignement gratuit.',
+    cors: 'Par défaut, le navigateur empêche un autre site de lire les réponses du vôtre. Access-Control-Allow-Origin lève cette barrière pour les origines indiquées : le JavaScript de ces sites peut alors lire le contenu des réponses.',
     coop: 'Isole la fenêtre de votre site des fenêtres ouvertes par d’autres sites. Cela bloque certaines attaques entre onglets et des fuites d’informations par canal auxiliaire.',
     xxss: 'Ancien filtre anti-XSS des navigateurs, abandonné car il pouvait lui-même créer des fuites. Les navigateurs actuels l’ignorent : la CSP le remplace.'
   },
@@ -457,6 +504,7 @@ const S = {
     frame: 'L’un ou l’autre suffit ; frame-ancestors est la version moderne, X-Frame-Options couvre les très vieux navigateurs.',
     permissions: '() signifie « personne », (self) « seulement ce site ». Ajoutez les autres fonctions inutilisées : payment, usb, bluetooth…',
     cookies: 'HttpOnly ne convient pas à un cookie que le JavaScript de la page doit lire (une préférence d’affichage, par exemple), mais il est indispensable pour un cookie de session.',
+    cors: 'Indiquez seulement l’origine qui en a besoin (exemple fictif ci-dessus). « * » n’est acceptable que pour des ressources vraiment publiques, servies sans cookie ni authentification.',
     leak: 'Réglez le serveur pour ne plus annoncer sa version (server_tokens off pour nginx, ServerTokens Prod pour Apache, expose_php = Off pour PHP).'
   },
   cookieCols: ['Cookie (nom seulement)', 'Secure', 'HttpOnly', 'SameSite'], yes: 'oui', no: 'non', ssMissing: 'absent', ssInvalid: 'invalide',
@@ -487,8 +535,8 @@ const S = {
     hstsMissing: 'Absent : la première visite (ou un lien en http://) peut passer en clair et être détournée. Cet en-tête n’est pris en compte que s’il arrive en HTTPS.',
     hstsInvalid: 'max-age manque ou est mal écrit : le navigateur ignore l’en-tête.',
     hstsZero: 'max-age=0 : cette valeur demande au navigateur d’oublier la règle HTTPS.',
-    hstsShort: d => `Durée courte (${d} jour${d > 1 ? 's' : ''}) : visez au moins 6 mois (15552000 secondes), idéalement un an.`,
-    hstsAgeOk: d => `Durée suffisante (${d} jours).`,
+    hstsShort: d => `Durée courte : ${durFull(d, 'fr')}. Visez au moins 6 mois (15552000 secondes), idéalement un an.`,
+    hstsAgeOk: d => `Durée suffisante : ${durFull(d, 'fr')}.`,
     hstsSubOk: 'includeSubDomains : les sous-domaines sont aussi forcés en HTTPS.',
     hstsSubNo: 'includeSubDomains manque : un sous-domaine en http:// pourrait servir à poser un cookie piégé.',
     hstsPreOk: 'preload : le domaine peut être inscrit dans la liste intégrée aux navigateurs, protégeant même la toute première visite.',
@@ -531,6 +579,12 @@ const S = {
     xpbVer: v => `X-Powered-By révèle la technologie et sa version : « ${v} ».`,
     aspVer: v => `La version du cadriciel est annoncée : « ${v} ».`,
     leakNone: 'Aucun en-tête n’annonce le logiciel ou sa version.',
+    corsAbsent: 'Absent : comportement par défaut, les autres sites ne peuvent pas lire les réponses de celui-ci.',
+    corsWild: 'Access-Control-Allow-Origin: * autorise n’importe quel site à lire les réponses. Acceptable seulement pour des ressources vraiment publiques, servies sans authentification ; à éviter sur une page ou une API qui renvoie des données propres à un utilisateur.',
+    corsWildCred: '« * » avec Access-Control-Allow-Credentials: true : les navigateurs refusent cette combinaison, les requêtes avec cookies échouent donc.',
+    corsNull: 'Access-Control-Allow-Origin: null : l’origine « null » peut être obtenue par n’importe quel site (cadre isolé, fichier local). Ne l’utilisez pas.',
+    corsOne: v => `Seule l’origine indiquée peut lire les réponses : ${v}.`,
+    corsCred: 'Access-Control-Allow-Credentials: true : cette origine peut lire les réponses avec les cookies du visiteur. Vérifiez qu’elle est de confiance et que l’origine renvoyée n’est pas simplement recopiée de la requête.',
     coopMissing: 'Absent : facultatif, mais recommandé pour isoler la fenêtre du site.',
     coopOk: 'same-origin : la fenêtre est isolée des autres sites.',
     coopPopups: v => `${v} : isolation partielle, qui garde le lien avec les fenêtres que le site ouvre lui-même (connexion par un service tiers, par exemple).`,
@@ -567,7 +621,7 @@ const S = {
   openAll: 'Expand all', closeAll: 'Collapse all',
   st: {good: 'good', warn: 'needs work', missing: 'missing', na: 'not applicable'},
   stPl: {good: n => `${n} good`, warn: n => `${n} need${n > 1 ? '' : 's'} work`, missing: n => `${n} missing`},
-  sum: {'A+': 'Excellent setup: every essential protection is in place.', A: 'Very good setup: only details remain.', B: 'A good base, with a few settings to fine-tune.', C: 'Partial protection: several important headers are missing or too permissive.', D: 'Weak protection: most of the browser’s defences are not switched on.', E: 'Very little protection: the browser gets almost no security instructions.', F: 'No useful protection: the browser gets no security instructions from the site.'},
+  sum: {'A+': 'Excellent setup: every essential protection is in place.', A: 'Very good setup: only details remain.', B: 'A good base, with a few settings to fine-tune.', C: 'Partial protection: several important headers are missing or too permissive.', D: 'Weak protection: most of the browser’s defences are missing or too permissive.', E: 'Very little effective protection: most security headers are missing or poorly set.', F: 'No useful protection: the browser gets no security instructions from the site.', Fsome: 'Ineffective protection: a few security headers are present, but they are insufficient or poorly set, and the others are missing.'},
   empty: 'No header recognised. Paste lines formatted as Name: value, for example content-type: text/html.',
   announce: (g, s, c) => `Check complete. Grade ${g}, ${s} out of 100. ${c}.`,
   emptyAnn: 'No header recognised.',
@@ -588,10 +642,12 @@ const S = {
     'Within each check, a weakness costs points: for the CSP, for instance, “unsafe-inline” for scripts costs 8 points out of 25.',
     'Bonus: up to +3 for Cross-Origin-Opener-Policy and +2 for a correctly set cookie with the __Host- prefix.',
     'Deduction: −2 if X-XSS-Protection is still switched on.',
+    'CORS (Access-Control-Allow-Origin) gets a finding without points: the right setting depends on what the resource holds.',
+    'Not assessed by the tool: Cross-Origin-Resource-Policy, Cross-Origin-Embedder-Policy and Cache-Control (useful on signed-in pages).',
     'Scale: A+ from 95 (and no main check missing), A from 85, B from 70, C from 55, D from 40, E from 25, F below.'],
-  bonus: 'bonus', penaltyW: 'deduction',
-  name: {csp: 'Content-Security-Policy', hsts: 'Strict-Transport-Security', xcto: 'X-Content-Type-Options', frame: 'Clickjacking protection', referrer: 'Referrer-Policy', permissions: 'Permissions-Policy', cookies: 'Cookies (Set-Cookie)', leak: 'Information leakage (Server, X-Powered-By)', coop: 'Cross-Origin-Opener-Policy (bonus)', xxss: 'X-XSS-Protection (obsolete)'},
-  sub: {frame: 'X-Frame-Options or CSP frame-ancestors'},
+  bonus: 'bonus', penaltyW: 'deduction', noPts: 'no points',
+  name: {csp: 'Content-Security-Policy', hsts: 'Strict-Transport-Security', xcto: 'X-Content-Type-Options', frame: 'Clickjacking protection', referrer: 'Referrer-Policy', permissions: 'Permissions-Policy', cookies: 'Cookies (Set-Cookie)', leak: 'Information leakage (Server, X-Powered-By)', cors: 'Cross-origin sharing (CORS)', coop: 'Cross-Origin-Opener-Policy (bonus)', xxss: 'X-XSS-Protection (obsolete)'},
+  sub: {frame: 'X-Frame-Options or CSP frame-ancestors', cors: 'Access-Control-Allow-Origin, finding without points'},
   what: {
     csp: 'Tells the browser where the page may load scripts, images, styles or frames from. It is the best defence against script injection (XSS): even if an attacker slips code into the page, the browser refuses to run it.',
     hsts: 'Forces the browser to use only HTTPS for this site for the given time. This stops an attacker on the network (public Wi-Fi, for example) from forcing an unencrypted connection to read or change the traffic.',
@@ -601,6 +657,7 @@ const S = {
     permissions: 'Switches off sensitive browser features the site does not need (camera, microphone, location…). If an ad or third-party script is compromised, it cannot ask for them.',
     cookies: 'Each cookie can carry three protections: Secure (sent over HTTPS only), HttpOnly (unreadable by the page’s JavaScript, so by an injected script) and SameSite (not sent from another site, which limits cross-site request forgery, CSRF).',
     leak: 'Announcing the server software and its exact version helps an attacker look up the known flaws of that version directly. It is not a flaw in itself, but free intelligence.',
+    cors: 'By default, the browser stops another site from reading your site’s responses. Access-Control-Allow-Origin lifts that barrier for the listed origins: those sites’ JavaScript can then read the content of the responses.',
     coop: 'Isolates your site’s window from windows opened by other sites. This blocks some cross-tab attacks and side-channel information leaks.',
     xxss: 'An old browser anti-XSS filter, dropped because it could itself create leaks. Current browsers ignore it: the CSP replaces it.'
   },
@@ -611,6 +668,7 @@ const S = {
     frame: 'Either one is enough; frame-ancestors is the modern form, X-Frame-Options covers very old browsers.',
     permissions: '() means “nobody”, (self) “this site only”. Add the other features you do not use: payment, usb, bluetooth…',
     cookies: 'HttpOnly does not suit a cookie the page’s JavaScript must read (a display preference, for example), but it is essential for a session cookie.',
+    cors: 'List only the origin that needs it (fictional example above). “*” is only acceptable for truly public resources, served without cookies or authentication.',
     leak: 'Set the server not to announce its version (server_tokens off for nginx, ServerTokens Prod for Apache, expose_php = Off for PHP).'
   },
   cookieCols: ['Cookie (name only)', 'Secure', 'HttpOnly', 'SameSite'], yes: 'yes', no: 'no', ssMissing: 'missing', ssInvalid: 'invalid',
@@ -641,8 +699,8 @@ const S = {
     hstsMissing: 'Missing: the first visit (or an http:// link) can go unencrypted and be hijacked. This header only counts when it arrives over HTTPS.',
     hstsInvalid: 'max-age is missing or malformed: the browser ignores the header.',
     hstsZero: 'max-age=0: this value tells the browser to forget the HTTPS rule.',
-    hstsShort: d => `Short duration (${d} day${d > 1 ? 's' : ''}): aim for at least 6 months (15552000 seconds), ideally a year.`,
-    hstsAgeOk: d => `Long enough (${d} days).`,
+    hstsShort: d => `Short duration: ${durFull(d, 'en')}. Aim for at least 6 months (15552000 seconds), ideally a year.`,
+    hstsAgeOk: d => `Long enough: ${durFull(d, 'en')}.`,
     hstsSubOk: 'includeSubDomains: subdomains are forced to HTTPS too.',
     hstsSubNo: 'includeSubDomains is missing: an http:// subdomain could be used to plant a rigged cookie.',
     hstsPreOk: 'preload: the domain can be added to the list built into browsers, protecting even the very first visit.',
@@ -685,6 +743,12 @@ const S = {
     xpbVer: v => `X-Powered-By reveals the technology and its version: “${v}”.`,
     aspVer: v => `The framework version is announced: “${v}”.`,
     leakNone: 'No header announces the software or its version.',
+    corsAbsent: 'Missing: default behaviour, other sites cannot read this site’s responses.',
+    corsWild: 'Access-Control-Allow-Origin: * lets any site read the responses. Only acceptable for truly public resources served without authentication; avoid it on a page or API that returns user-specific data.',
+    corsWildCred: '“*” with Access-Control-Allow-Credentials: true: browsers reject this combination, so requests with cookies fail.',
+    corsNull: 'Access-Control-Allow-Origin: null: any site can obtain the “null” origin (sandboxed frame, local file). Do not use it.',
+    corsOne: v => `Only the listed origin can read the responses: ${v}.`,
+    corsCred: 'Access-Control-Allow-Credentials: true: this origin can read the responses with the visitor’s cookies. Check that it is trusted and that the returned origin is not simply copied from the request.',
     coopMissing: 'Missing: optional, but recommended to isolate the site’s window.',
     coopOk: 'same-origin: the window is isolated from other sites.',
     coopPopups: v => `${v}: partial isolation, keeping the link to windows the site opens itself (signing in through a third-party service, for example).`,
@@ -711,7 +775,7 @@ const sep = () => L() === 'fr' ? '\u00a0: ' : ': ';
 const STATE = {text: '', done: false};
 const ST_CLS = {good: 'c1', warn: 'c2', missing: 'c4', na: 'c0'};
 const gradeCls = g => !g ? 'c0' : /^[AB]/.test(g) ? 'c1' : g === 'C' ? 'c2' : g === 'D' ? 'c3' : 'c4';
-const pts = c => c.status === 'na' ? '—' : c.penalty ? (c.pts ? '−' + (-c.pts) : '0') : c.bonus ? '+' + c.pts : `${c.pts} / ${c.max}`;
+const pts = c => c.status === 'na' || c.info ? '—' : c.penalty ? (c.pts ? '−' + (-c.pts) : '0') : c.bonus ? '+' + c.pts : `${c.pts} / ${c.max}`;
 
 function view(){
   const ex = s('ex'), help = s('help');
@@ -728,7 +792,7 @@ function view(){
    <aside class="panelbox se-help" aria-labelledby="se-help-h">
     <h2 id="se-help-h">${s('helpT')}</h2>
     <ol>${help.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <p>${esc(s('curl'))}</p><pre class="se-cmd mono"><code>curl -I https://exemple.fr</code></pre>
+    <p>${esc(s('curl'))}</p><pre class="se-cmd mono"><code>curl -I https://www.example.com</code></pre>
     <p class="se-rule"><strong>${esc(s('rule'))}</strong> ${esc(s('rule2'))}</p>
    </aside>
   </div>
@@ -753,6 +817,8 @@ function notes(p){
   return out;
 }
 const fText = x => { const v = sub('f', x.code); return typeof v === 'function' ? v(x.p) : v; };
+/* F avec des protections présentes : « présentes mais insuffisantes », pas « aucune » */
+const sumKey = r => r.grade === 'F' && r.present && r.present.length ? 'Fsome' : r.grade;
 const countLine = r => ['good', 'warn', 'missing'].filter(k => r.counts[k]).map(k => sub('stPl', k)(r.counts[k])).join(', ');
 
 function cookieTable(list){
@@ -765,9 +831,9 @@ const trunc = (v, n = 400) => v.length > n ? v.slice(0, n - 1) + '…' : v;
 
 function item(c){
   const name = sub('name', c.id), sb = S[L()].sub[c.id] ? sub('sub', c.id) : '', note = S[L()].adviceNote[c.id] ? sub('adviceNote', c.id) : '';
-  const adv = ADVICE[c.id], hdr = HEADER[c.id];
+  const adv = adviceOf(c.id), hdr = HEADER[c.id];
   const advText = hdr && !adv.includes(':') ? `${hdr}: ${adv}` : adv;
-  return `<li><details class="se-item st-${c.status}"><summary><span class="se-n"><b>${esc(name)}</b>${sb ? `<small>${esc(sb)}</small>` : ''}</span><span class="se-meta"><span class="pill ${ST_CLS[c.status]}">${s('st')[c.status]}</span><span class="se-pts mono">${esc(pts(c))}${c.bonus ? ` <small>${s('bonus')}</small>` : c.penalty && c.pts ? ` <small>${s('penaltyW')}</small>` : ''}</span></span></summary>
+  return `<li><details class="se-item st-${c.status}"><summary><span class="se-n"><b>${esc(name)}</b>${sb ? `<small>${esc(sb)}</small>` : ''}</span><span class="se-meta"><span class="pill ${ST_CLS[c.status]}">${s('st')[c.status]}</span><span class="se-pts mono">${esc(pts(c))}${c.bonus ? ` <small>${s('bonus')}</small>` : c.info ? ` <small>${s('noPts')}</small>` : c.penalty && c.pts ? ` <small>${s('penaltyW')}</small>` : ''}</span></span></summary>
    <div class="se-body"><p>${esc(sub('what', c.id))}</p>
    <h3 class="se-h3">${s('findT')}</h3><ul class="se-f">${c.f.map(x => `<li class="sv-${x.sev}"><span class="se-sr">${s('sev')[x.sev]}${sep()}</span>${esc(fText(x))}</li>`).join('')}</ul>
    ${c.cookies && c.cookies.length ? cookieTable(c.cookies) : ''}
@@ -798,7 +864,7 @@ function analyse(announce){
   const g = r.grade, cl = countLine(r);
   out.innerHTML = `<section class="se-res" aria-labelledby="se-res-h"><h2 id="se-res-h">${s('resT')}</h2>
    <div class="result se-sum"><p class="se-grade ${gradeCls(g)}"><span class="se-sr">${s('gradeLbl')} </span>${g}</p>
-    <div class="se-sum-t"><p class="se-score"><b>${r.score}</b> <span class="muted">${s('outOf')}</span></p><p class="se-line">${esc(sub('sum', g))}</p><p class="note">${esc(cl)}</p></div>
+    <div class="se-sum-t"><p class="se-score"><b>${r.score}</b> <span class="muted">${s('outOf')}</span></p><p class="se-line">${esc(sub('sum', sumKey(r)))}</p><p class="note">${esc(cl)}</p></div>
     <div class="se-copy"><button type="button" class="alt" id="se-copy">${s('copy')}</button></div></div>
    <p class="se-sr" id="se-copy-live" role="status" aria-live="polite"></p>
    <textarea id="se-report" class="se-report mono" rows="10" readonly hidden aria-label="${esc(s('copy'))}"></textarea>
@@ -820,7 +886,7 @@ function toggleAll(){
 /* Rapport en texte brut : noms des cookies seulement, jamais leurs valeurs */
 function report(r){
   const site = CY.S('nomSite');
-  const lines = [site ? `${s('reportH')} · ${site}` : s('reportH'), '', `${s('gradeLbl')}${sep()}${r.grade} (${r.score}/100)`, sub('sum', r.grade), countLine(r), ''];
+  const lines = [site ? `${s('reportH')} · ${site}` : s('reportH'), '', `${s('gradeLbl')}${sep()}${r.grade} (${r.score}/100)`, sub('sum', sumKey(r)), countLine(r), ''];
   notes(r.parsed).forEach(x => lines.push('· ' + x));
   lines.push('');
   r.checks.forEach(c => {
@@ -829,7 +895,7 @@ function report(r){
     if (c.cookies && c.cookies.length) c.cookies.forEach(x => lines.push(`  · ${x.name || '?'}${sep()}Secure ${x.secure ? s('yes') : s('no')}, HttpOnly ${x.httponly ? s('yes') : s('no')}, SameSite ${x.samesite ? (x.samesite === 'invalid' ? s('ssInvalid') : cap(x.samesite)) : s('ssMissing')}`));
     if (c.value) lines.push(`  ${s('currentT')}${sep()}${trunc(c.value)}`);
     if (c.status !== 'good' || c.id === 'csp'){
-      const adv = ADVICE[c.id], hdr = HEADER[c.id];
+      const adv = adviceOf(c.id), hdr = HEADER[c.id];
       lines.push(`  ${s('adviceT')}${sep()}${(hdr && !adv.includes(':') ? `${hdr}: ${adv}` : adv).replace(/\n/g, ' | ')}`);
     }
     lines.push('');

@@ -22,7 +22,7 @@ const ROUNDS = {
    fix:'Fermer cet accès depuis Internet et passer par un VPN ou une passerelle avec double authentification, réservée aux adresses d’administration.'},
   {f:'partage-compta.cfg', t:'Partage d’un dossier dans un stockage en ligne', c:'Le dossier contient les pièces comptables de l’année.', l:[
     'dossier          : compta-2026/',
-    'propriétaire     : finance@exemple.com',
+    'propriétaire     : finance@example.com',
     'chiffrement      : activé (au repos)',
     'partage          : lien public, sans connexion',
     'droits du lien   : lecture seule',
@@ -64,15 +64,15 @@ const ROUNDS = {
     'ordinateur portable   : récupéré et effacé'], k:4,
    why:'Un compte à privilèges oublié après un départ reste une porte ouverte que personne ne surveille. L’ancienne salariée, ou toute personne qui a récupéré ce mot de passe, garde un accès complet.',
    fix:'Une procédure de départ unique qui ferme tous les comptes le jour même, et une revue régulière des comptes à privilèges.'},
-  {f:'zone-exemple.com', t:'Réglages email du domaine exemple.com', c:'Ces enregistrements indiquent qui a le droit d’envoyer des emails au nom du domaine.', l:[
-    'MX     exemple.com → mail.exemple.com',
+  {f:'zone-example.com', t:'Réglages email du domaine example.com', c:'Ces enregistrements indiquent qui a le droit d’envoyer des emails au nom du domaine.', l:[
+    'MX     example.com → mail.example.com',
     'SPF    v=spf1 +all',
     'DKIM   clé publiée, 2048 bits',
-    'DMARC  p=reject ; rapports vers dmarc@exemple.com'], k:1,
+    'DMARC  p=reject ; rapports vers dmarc@example.com'], k:1,
    why:'La mention « +all » déclare que n’importe quel serveur au monde peut envoyer des emails au nom du domaine. Les usurpateurs passent alors ce contrôle sans effort, et les faux emails paraissent plus crédibles.',
    fix:'Lister seulement les serveurs d’envoi autorisés et terminer par « -all », avec DMARC en mode quarantaine ou rejet.'},
   {f:'acces-distant.cfg', t:'Accès à distance au réseau', c:'Le personnel en télétravail se connecte par cette passerelle.', l:[
-    'passerelle               : vpn.exemple.com',
+    'passerelle               : vpn.example.com',
     'chiffrement              : TLS 1.3',
     'double authentification  : obligatoire, sauf comptes admin',
     'journalisation           : toutes les connexions',

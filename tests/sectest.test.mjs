@@ -29,10 +29,10 @@ test('parse: folded lines and odd whitespace', () => {
   assert.equal(p.headers.find(h => h.name === 'x-frame-options').value, 'DENY');
 });
 test('parse: an indented paste is not mistaken for folded lines, URL continuations are', () => {
-  const p = H.parse("  HTTP/1.1 200 OK\n  Server: nginx\n  Content-Security-Policy: default-src 'self';\n    script-src 'self'\n    https://cdn.exemple.fr\n  X-Content-Type-Options: nosniff");
+  const p = H.parse("  HTTP/1.1 200 OK\n  Server: nginx\n  Content-Security-Policy: default-src 'self';\n    script-src 'self'\n    https://cdn.example.com\n  X-Content-Type-Options: nosniff");
   assert.equal(p.status.code, 200);
   assert.equal(p.headers.length, 3);
-  assert.equal(p.headers[1].value, "default-src 'self'; script-src 'self' https://cdn.exemple.fr");
+  assert.equal(p.headers[1].value, "default-src 'self'; script-src 'self' https://cdn.example.com");
 });
 test('parse: junk lines are ignored and reported by line number', () => {
   const p = H.parse('<html>\nServer: nginx\nthis is not a header\n');
@@ -40,7 +40,7 @@ test('parse: junk lines are ignored and reported by line number', () => {
   assert.equal(p.headers.length, 1);
 });
 test('parse: several responses (redirects) keep only the last one', () => {
-  const p = H.parse('HTTP/1.1 301 Moved Permanently\nLocation: https://exemple.fr/\n\nHTTP/2 200\nx-content-type-options: nosniff\n');
+  const p = H.parse('HTTP/1.1 301 Moved Permanently\nLocation: https://example.com/\n\nHTTP/2 200\nx-content-type-options: nosniff\n');
   assert.equal(p.responses, 2);
   assert.equal(p.dropped, 1);
   assert.equal(p.status.code, 200);
@@ -96,7 +96,7 @@ test('HSTS: duration, includeSubDomains, preload', () => {
 test('clickjacking: frame-ancestors or X-Frame-Options', () => {
   assert.equal(check(H.analyse('X-Frame-Options: sameorigin'), 'frame').status, 'good');
   assert.equal(check(H.analyse("Content-Security-Policy: frame-ancestors 'none'"), 'frame').status, 'good');
-  assert.ok(codes(H.analyse('X-Frame-Options: ALLOW-FROM https://exemple.fr'), 'frame').includes('xfoAllow'));
+  assert.ok(codes(H.analyse('X-Frame-Options: ALLOW-FROM https://example.com'), 'frame').includes('xfoAllow'));
   assert.equal(check(H.analyse('Server: nginx'), 'frame').status, 'missing');
 });
 test('Referrer-Policy: last recognised value wins, unsafe values flagged', () => {
@@ -105,12 +105,12 @@ test('Referrer-Policy: last recognised value wins, unsafe values flagged', () =>
   assert.ok(codes(H.analyse('Referrer-Policy: unsafe-url'), 'referrer').includes('refUnsafe'));
 });
 test('Permissions-Policy: camera, microphone, geolocation', () => {
-  assert.equal(check(H.analyse('Permissions-Policy: camera=(), microphone=(), geolocation=(self "https://exemple.fr")'), 'permissions').status, 'good');
+  assert.equal(check(H.analyse('Permissions-Policy: camera=(), microphone=(), geolocation=(self "https://example.com")'), 'permissions').status, 'good');
   const r = H.analyse('Permissions-Policy: camera=*, geolocation=()');
   assert.ok(codes(r, 'permissions').includes('ppOpen') && codes(r, 'permissions').includes('ppUnset'));
 });
 test('cookies: names only, flags and __Host- prefix rules', () => {
-  const r = H.analyse('Set-Cookie: sid=TOPSECRETVALUE; Path=/; HttpOnly\nSet-Cookie: __Host-id=x; Path=/; Secure; HttpOnly; SameSite=Strict\nSet-Cookie: __Host-bad=y; Secure; Domain=exemple.fr');
+  const r = H.analyse('Set-Cookie: sid=TOPSECRETVALUE; Path=/; HttpOnly\nSet-Cookie: __Host-id=x; Path=/; Secure; HttpOnly; SameSite=Strict\nSet-Cookie: __Host-bad=y; Secure; Domain=example.com');
   const c = check(r, 'cookies');
   assert.deepEqual([...c.cookies.map(x => x.name)], ['sid', '__Host-id', '__Host-bad']);
   assert.ok(!JSON.stringify(c).includes('TOPSECRETVALUE'), 'cookie values never kept');

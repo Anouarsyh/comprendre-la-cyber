@@ -56,12 +56,44 @@
     <summary>Mot de passe refusé, messages envoyés en votre nom, connexion inconnue : dans les minutes qui suivent, l’ordre des gestes compte autant que les gestes eux-mêmes.</summary>
   </entry>
   <entry>
+    <title>Le cycle de gestion des vulnérabilités, sans jargon</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</summary>
+  </entry>
+  <entry>
     <title>Fraude au président à l’heure des deepfakes</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-fraude-president-deepfake/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-fraude-president-deepfake/</id>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
     <summary>Une voix familière au téléphone, un visage connu en visioconférence, un virement urgent et confidentiel. Inutile de jouer au détecteur de faux : la parade, c’est une vérification que l’imitation ne peut pas passer.</summary>
+  </entry>
+  <entry>
+    <title>La GRC en 5 minutes : gouvernance, risque, conformité</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Trois mots qui font peur, une idée simple : décider qui fait quoi, savoir ce qui peut mal tourner, et respecter les règles qui s’appliquent à vous.</summary>
+  </entry>
+  <entry>
+    <title>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.</summary>
+  </entry>
+  <entry>
+    <title>Pourquoi un mot de passe long bat un mot de passe compliqué</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Un peu de mathématiques suffit à comprendre pourquoi « P@ssw0rd! » est faible et pourquoi une phrase de passe tient tête aux ordinateurs.</summary>
   </entry>
   <entry>
     <title>Passkeys et MFA résistante au phishing</title>
@@ -80,59 +112,27 @@
     <summary>Un assistant IA qui lit vos emails et agit pour vous peut obéir à la mauvaise personne. Comprendre l’injection de prompt, c’est comprendre pourquoi, et comment limiter ce qu’il peut faire s’il se laisse tromper.</summary>
   </entry>
   <entry>
-    <title>Rançongiciel : la sauvegarde qui sauve vraiment</title>
-    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-sauvegarde-rancongiciel/"/>
-    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-sauvegarde-rancongiciel/</id>
-    <published>2026-12-15T00:00:00Z</published>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>Avoir des sauvegardes ne suffit pas : les attaquants les cherchent et les détruisent en premier. Voici comment en garder une qu’ils ne peuvent pas toucher, et prouver qu’elle permet de redémarrer.</summary>
-  </entry>
-  <entry>
-    <title>Le cycle de gestion des vulnérabilités, sans jargon</title>
-    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/"/>
-    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</summary>
-  </entry>
-  <entry>
-    <title>La GRC en 5 minutes : gouvernance, risque, conformité</title>
-    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/"/>
-    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-grc-en-5-minutes/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Trois mots qui font peur, une idée simple : décider qui fait quoi, savoir ce qui peut mal tourner, et respecter les règles qui s’appliquent à vous.</summary>
-  </entry>
-  <entry>
-    <title>Des messages secrets au cadenas HTTPS : une brève histoire du chiffrement</title>
-    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/"/>
-    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-histoire-chiffrement/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <summary>De Jules César à l’ordinateur quantique, la cryptographie est une course de vingt siècles entre ceux qui cachent et ceux qui cherchent.</summary>
-  </entry>
-  <entry>
-    <title>Pourquoi un mot de passe long bat un mot de passe compliqué</title>
-    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/"/>
-    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-mots-de-passe-longs/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <summary>Un peu de mathématiques suffit à comprendre pourquoi « P@ssw0rd! » est faible et pourquoi une phrase de passe tient tête aux ordinateurs.</summary>
-  </entry>
-  <entry>
     <title>Repérer un email de phishing en 30 secondes</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-reperer-phishing/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-reperer-phishing/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.</summary>
   </entry>
   <entry>
     <title>Risque ou incertitude ? Ce que Pascal, Knight et Taleb apprennent aux équipes sécurité</title>
     <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-risque-incertitude/"/>
     <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-risque-incertitude/</id>
-    <published>2026-12-18T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
     <summary>Nos matrices de risques donnent une impression de précision. La philosophie et l’histoire des idées rappellent ce qu’elles ne peuvent pas mesurer.</summary>
+  </entry>
+  <entry>
+    <title>Rançongiciel : la sauvegarde qui sauve vraiment</title>
+    <link rel="alternate" type="text/html" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/article-sauvegarde-rancongiciel/"/>
+    <id>https://anouarsyh.github.io/comprendre-la-cyber/fr/article-sauvegarde-rancongiciel/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Avoir des sauvegardes ne suffit pas : les attaquants les cherchent et les détruisent en premier. Voici comment en garder une qu’ils ne peuvent pas toucher, et prouver qu’elle permet de redémarrer.</summary>
   </entry>
 </feed>

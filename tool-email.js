@@ -320,7 +320,8 @@ function dkim(raw){
   if (T.p === undefined) r.f.push(F('fail', 'dkNoP'));
   else {
     const p = T.p.replace(/\s+/g, '');
-    if (!p) r.f.push(F('fail', 'dkRevoked'));
+    /* clé révoquée : pratique normale après une rotation, l’outil ne voit pas les autres sélecteurs ; signalée sans baisser la note (base) */
+    if (!p){ r.f.push(F('warn', 'dkRevoked', null, {base: true})); r.revoked = true; }
     else if (!/^[A-Za-z0-9+/]+={0,2}$/.test(p) || p.length % 4 === 1) r.f.push(F('fail', 'dkB64'));
     else {
       const pad = p.length % 4 ? p + '='.repeat(4 - p.length % 4) : p, u = b64bytes(pad);
@@ -352,20 +353,25 @@ function verdict(f){
 
 /* Note globale de A à F (règles expliquées dans « Comment la note est calculée ») */
 const GRADES = ['A', 'B', 'C', 'D', 'E', 'F'];
+/* Enregistrements qui ont au moins un point à corriger (hors politique DMARC et clé révoquée, comptées à part) */
+const issuesOf = (S, D, K) => [S, D, K].filter(x => x.verdict === 'fail' || x.f.some(y => y.sev === 'warn' && !y.base)).length;
 function grade(S, D, K){
   if (S.verdict === 'fail' || S.verdict === 'missing' || D.verdict === 'fail' || D.verdict === 'missing') return 'F';
   let i = D.p === 'reject' ? (D.pct === 100 ? 0 : 1) : D.p === 'quarantine' ? (D.pct === 100 ? 1 : 2) : 3;
   if (K.verdict === 'fail') i = Math.max(i, 3);
   const drops = [S, D, K].filter(x => x.f.some(y => y.sev === 'warn' && !y.base)).length;
-  return GRADES[Math.min(i + drops, 4)];
+  /* une politique quarantine ou reject appliquée à 100 % des messages est une vraie protection : la note ne descend pas sous D */
+  const floor = (D.p === 'reject' || D.p === 'quarantine') && D.pct === 100 ? 3 : 4;
+  return GRADES[Math.min(i + drops, Math.max(i, floor))];
 }
 function analyse(inp){
   const domain = validDomain(domainOf(inp.domain)) ? domainOf(inp.domain) : '';
   const S = spf(inp.spf), D = dmarc(inp.dmarc, domain), K = dkim(inp.dkim);
   [S, D, K].forEach(x => x.f.sort((a, b) => SEV.indexOf(a.sev) - SEV.indexOf(b.sev)));
-  return {domain, domainBad: !!String(inp.domain || '').trim() && !domain, spf: S, dmarc: D, dkim: K, grade: grade(S, D, K)};
+  return {domain, domainBad: !!String(inp.domain || '').trim() && !domain, spf: S, dmarc: D, dkim: K, grade: grade(S, D, K), issues: issuesOf(S, D, K)};
 }
 const Core = {analyse, spf, dmarc, dkim, lines, rsaBits};
+globalThis.EmailAuthCore = Core;
 
 /* Exemples fictifs (domaine réservé example.com, adresses de documentation 192.0.2.0/24, clés générées pour l’occasion) */
 const K1024 = 'MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC1j9+3BgpCIQrK0ymYkE+94jHF8J3rQWvfyy6ME7W87oAGd7OIf6q16XNIizA/7YvK9vXB6h8OygTam6aT63oyaDzDLa31czHvNo26QPWVAGHpTqNoBTD86sJnCeQMswPuzr7aCRTnmMsj1yQMmVdzJrunAGAM3rU9zA8iuhr91QIDAQAB';
@@ -383,7 +389,7 @@ const S = {
   K: 'Boîte à outils', T: 'Vérificateur SPF, DKIM et DMARC',
   Lead: 'Collez les enregistrements DNS de votre domaine : une note de A à F, un verdict pour SPF, DKIM et DMARC, et les corrections à faire pour qu’un fraudeur ne puisse pas envoyer d’emails en votre nom. Rien n’est envoyé.',
   back: '← Tous les outils',
-  domain: 'Domaine (facultatif)', domainHint: 'Sert seulement à personnaliser les propositions de correction et le rapport.', domainPh: 'exemple.fr', domainBad: 'Ce domaine ne semble pas valide : il est ignoré.',
+  domain: 'Domaine (facultatif)', domainHint: 'Sert seulement à personnaliser les propositions de correction et le rapport.', domainPh: 'example.com', domainBad: 'Ce domaine ne semble pas valide : il est ignoré.',
   spfL: 'Enregistrement SPF', spfH: 'Le TXT de votre domaine qui commence par v=spf1.',
   dmL: 'Enregistrement DMARC', dmH: 'Le TXT de _dmarc.votre-domaine, qui commence par v=DMARC1.',
   dkL: 'Clé publique DKIM (facultatif)', dkH: 'Le TXT de selecteur._domainkey.votre-domaine, qui contient p=…',
@@ -392,9 +398,9 @@ const S = {
   local: 'Tout se passe dans votre navigateur : aucune requête DNS, aucun envoi. Le texte collé n’est pas enregistré.',
   shortcut: 'Raccourci : Ctrl + Entrée (⌘ + Entrée sur Mac) dans une case lance la vérification.',
   helpT: 'Où trouver ces enregistrements ?',
-  help: ['SPF : l’enregistrement TXT du domaine lui-même (par exemple exemple.fr), celui qui commence par v=spf1.',
-    'DMARC : l’enregistrement TXT de _dmarc.exemple.fr, qui commence par v=DMARC1.',
-    'DKIM : l’enregistrement TXT de selecteur._domainkey.exemple.fr. Le sélecteur figure dans l’en-tête DKIM-Signature d’un email que vous avez envoyé (balise s=).'],
+  help: ['SPF : l’enregistrement TXT du domaine lui-même (par exemple example.com), celui qui commence par v=spf1.',
+    'DMARC : l’enregistrement TXT de _dmarc.example.com, qui commence par v=DMARC1.',
+    'DKIM : l’enregistrement TXT de selecteur._domainkey.example.com. Le sélecteur figure dans l’en-tête DKIM-Signature d’un email que vous avez envoyé (balise s=).'],
   helpCmd: 'La console de votre hébergeur DNS les affiche. Vous pouvez aussi les lire avec une commande :',
   helpPub: 'Ces enregistrements sont publics : les coller ici ne révèle rien de secret.',
   resT: 'Résultat', gradeLbl: 'Note', copy: 'Copier le rapport', copied: 'Rapport copié dans le presse-papiers.', copyFail: 'Copie automatique impossible : le rapport est sélectionné ci-dessous, copiez-le avec Ctrl + C (⌘ + C sur Mac).',
@@ -404,6 +410,17 @@ const S = {
     D: 'Protection faible : les bases sont là, mais un fraudeur peut encore envoyer des emails à votre nom.',
     E: 'Protection très faible : plusieurs réglages laissent passer l’usurpation de votre domaine.',
     F: 'Protection absente ou cassée : un enregistrement manque ou contient une erreur bloquante.'},
+  /* Synthèse construite à partir des constats (notes B à E) : ce que fait la politique DMARC, puis la prochaine étape */
+  pol: {reject: 'DMARC fait refuser les emails qui usurpent votre domaine et échouent aux contrôles (p=reject).',
+    rejectPct: n => `DMARC fait refuser ${n} % des emails qui usurpent votre domaine et échouent aux contrôles ; les autres vont en indésirables.`,
+    quarantine: 'DMARC envoie en indésirables les emails qui usurpent votre domaine et échouent aux contrôles (p=quarantine) : ils ne sont pas refusés, mais n’arrivent pas dans la boîte de réception.',
+    quarantinePct: n => `DMARC envoie en indésirables ${n} % des emails qui usurpent votre domaine et échouent aux contrôles ; les autres sont livrés normalement.`,
+    none: 'DMARC est en observation (p=none) : les emails qui usurpent votre domaine sont livrés normalement.'},
+  next: {issues: n => n > 1 ? `${n} enregistrements ont au moins un point à corriger : voir le détail ci-dessous.` : 'Un enregistrement a au moins un point à corriger : voir le détail ci-dessous.',
+    pct: 'Prochaine étape : appliquer la politique à tous les messages (pct=100, ou retirer pct).',
+    quarantine: 'Prochaine étape : passer à p=reject une fois les rapports DMARC vérifiés.',
+    none: 'Prochaine étape : passer à p=quarantine, puis p=reject, une fois les rapports DMARC vérifiés.',
+    revoked: 'La clé DKIM collée est révoquée : vérifiez qu’un autre sélecteur actif signe vos emails.'},
   dkimSkipped: 'DKIM n’a pas été vérifié (aucune clé collée) : la note repose sur SPF et DMARC.',
   ann: (g, l) => `Note ${g}. ${l}.`,
   rec: {spf: ['SPF', 'Qui a le droit d’envoyer pour votre domaine'], dmarc: ['DMARC', 'Que faire des emails qui échouent'], dkim: ['DKIM', 'La signature de vos emails']},
@@ -414,8 +431,8 @@ const S = {
   sugDom: 'Remplacez DOMAIN par votre domaine.',
   howT: 'Comment la note est calculée',
   how: ['La politique DMARC donne le point de départ : p=reject donne A, p=quarantine donne B, p=none donne D. Avec pct en dessous de 100, on descend d’une lettre.',
-    'Chaque enregistrement qui a au moins un point « À améliorer » (en dehors de la politique déjà comptée) fait perdre une lettre, sans descendre sous E.',
-    'Un problème DKIM (clé révoquée, illisible ou trop courte) limite la note à D.',
+    'Chaque enregistrement qui a au moins un point « À améliorer » (en dehors de la politique déjà comptée) fait perdre une lettre, sans descendre sous D si p=quarantine ou p=reject s’applique à 100 % des messages, ni sous E sinon.',
+    'Un problème DKIM (clé illisible, trop courte ou inutilisable) limite la note à D. Une clé révoquée (p= vide) est signalée sans baisser la note : c’est normal après un changement de clé, si un autre sélecteur signe vos emails.',
     'F : SPF ou DMARC absent, ou en erreur (syntaxe, plusieurs enregistrements, plus de 10 requêtes DNS, +all, politique invalide).',
     'DKIM est facultatif ici : sans clé collée, la note repose sur SPF et DMARC.',
     'L’outil ne consulte pas le DNS : il ne voit ni le contenu des include, ni les autres sélecteurs DKIM, ni si vos emails passent réellement les contrôles. Les rapports DMARC (rua) sont là pour ça.'],
@@ -424,7 +441,7 @@ const S = {
   why: [['SPF', 'la liste des serveurs autorisés à envoyer des emails pour votre domaine.'],
     ['DKIM', 'une signature qui prouve que le message vient bien de chez vous et n’a pas été modifié en route.'],
     ['DMARC', 'relie SPF et DKIM à l’adresse que voit le destinataire, dit quoi faire des emails qui échouent (rien, indésirables ou rejet) et vous envoie des rapports.']],
-  whyLimit: 'Limite : ces protections n’arrêtent pas un domaine sosie (exemple-fr.com au lieu de exemple.fr), ni un compte réellement piraté. Une procédure de vérification des virements reste indispensable.',
+  whyLimit: 'Limite : ces protections n’arrêtent pas un domaine sosie (entrepr1se.example au lieu de entreprise.example), ni un compte réellement piraté. Une procédure de vérification des virements reste indispensable.',
   whyRead: 'Lire : la fraude au président à l’heure des deepfakes', whyGame: 'S’entraîner à repérer le phishing',
   emptyAll: 'Collez au moins un enregistrement (SPF ou DMARC), ou chargez un exemple.',
   repT: 'Vérification SPF, DKIM et DMARC', repDom: 'Domaine', repSug: 'Proposition', repFoot: 'Rapport produit localement dans le navigateur, à partir des enregistrements collés : aucune requête n’a été envoyée.',
@@ -491,7 +508,7 @@ const S = {
     dkTest: 't=y : mode test. Les serveurs de réception peuvent traiter vos emails comme s’ils n’étaient pas signés.',
     dkStrict: 't=s : le domaine de l’identité (i=) doit être exactement celui de la signature, sans sous-domaine.',
     dkNoP: 'La balise p (la clé publique) est absente : l’enregistrement est inutilisable.',
-    dkRevoked: 'p= est vide : la clé est révoquée. Les emails signés avec ce sélecteur échouent à DKIM.',
+    dkRevoked: 'p= est vide : la clé de ce sélecteur est révoquée, et les emails signés avec lui échouent à DKIM. C’est normal après un changement de clé, si un autre sélecteur actif signe vos emails (l’outil ne voit que la clé collée) : ce constat ne baisse pas la note.',
     dkB64: 'La clé (p=) n’est pas du base64 valide : elle a peut-être été tronquée au copier-coller.',
     dkEdLen: p => `Une clé Ed25519 fait 32 octets ; celle-ci en fait ${p.n}.`,
     dkEd: 'Clé Ed25519 (RFC 8463) : moderne et compacte, mais tous les serveurs ne la vérifient pas encore.',
@@ -572,6 +589,16 @@ const S = {
     D: 'Weak protection: the basics are there, but a fraudster can still send emails in your name.',
     E: 'Very weak protection: several settings let spoofing of your domain through.',
     F: 'Missing or broken protection: a record is absent or has a blocking error.'},
+  pol: {reject: 'DMARC has emails that spoof your domain and fail the checks rejected (p=reject).',
+    rejectPct: n => `DMARC has ${n}% of the emails that spoof your domain and fail the checks rejected; the others go to junk.`,
+    quarantine: 'DMARC sends emails that spoof your domain and fail the checks to junk (p=quarantine): they are not rejected, but they do not reach the inbox.',
+    quarantinePct: n => `DMARC sends ${n}% of the emails that spoof your domain and fail the checks to junk; the others are delivered normally.`,
+    none: 'DMARC is in monitoring mode (p=none): emails that spoof your domain are delivered normally.'},
+  next: {issues: n => n > 1 ? `${n} records have at least one point to fix: see the details below.` : 'One record has at least one point to fix: see the details below.',
+    pct: 'Next step: apply the policy to every message (pct=100, or remove pct).',
+    quarantine: 'Next step: move to p=reject once you have checked the DMARC reports.',
+    none: 'Next step: move to p=quarantine, then p=reject, once you have checked the DMARC reports.',
+    revoked: 'The pasted DKIM key is revoked: check that another active selector signs your emails.'},
   dkimSkipped: 'DKIM was not checked (no key pasted): the grade is based on SPF and DMARC.',
   ann: (g, l) => `Grade ${g}. ${l}.`,
   rec: {spf: ['SPF', 'Who may send for your domain'], dmarc: ['DMARC', 'What to do with emails that fail'], dkim: ['DKIM', 'The signature on your emails']},
@@ -582,8 +609,8 @@ const S = {
   sugDom: 'Replace DOMAIN with your domain.',
   howT: 'How the grade is calculated',
   how: ['The DMARC policy sets the starting point: p=reject gives A, p=quarantine gives B, p=none gives D. With pct below 100, it drops one letter.',
-    'Each record with at least one “Needs work” point (apart from the policy already counted) costs one letter, never below E.',
-    'A DKIM problem (revoked, unreadable or too short key) caps the grade at D.',
+    'Each record with at least one “Needs work” point (apart from the policy already counted) costs one letter, never below D when p=quarantine or p=reject applies to 100% of messages, and never below E otherwise.',
+    'A DKIM problem (unreadable, too short or unusable key) caps the grade at D. A revoked key (empty p=) is flagged without lowering the grade: that is normal after a key change, if another selector signs your emails.',
     'F: SPF or DMARC missing, or broken (syntax, several records, more than 10 DNS lookups, +all, invalid policy).',
     'DKIM is optional here: without a pasted key, the grade rests on SPF and DMARC.',
     'The tool does not query DNS: it cannot see inside includes, other DKIM selectors, or whether your emails actually pass the checks. DMARC reports (rua) are there for that.'],
@@ -592,7 +619,7 @@ const S = {
   why: [['SPF', 'the list of servers allowed to send emails for your domain.'],
     ['DKIM', 'a signature proving the message really comes from you and was not changed on the way.'],
     ['DMARC', 'ties SPF and DKIM to the address the recipient sees, says what to do with emails that fail (nothing, junk or reject) and sends you reports.']],
-  whyLimit: 'Limit: these protections do not stop a lookalike domain (examp1e.com instead of example.com), nor a genuinely hacked account. A procedure to verify payment requests is still essential.',
+  whyLimit: 'Limit: these protections do not stop a lookalike domain (cornpany.example instead of company.example), nor a genuinely hacked account. A procedure to verify payment requests is still essential.',
   whyRead: 'Read: CEO fraud in the deepfake era', whyGame: 'Practise spotting phishing',
   emptyAll: 'Paste at least one record (SPF or DMARC), or load an example.',
   repT: 'SPF, DKIM and DMARC check', repDom: 'Domain', repSug: 'Suggestion', repFoot: 'Report produced locally in the browser from the pasted records: no request was sent.',
@@ -659,7 +686,7 @@ const S = {
     dkTest: 't=y: testing mode. Receiving servers may treat your emails as if they were not signed.',
     dkStrict: 't=s: the identity domain (i=) must be exactly the signing domain, with no subdomain.',
     dkNoP: 'The p tag (the public key) is missing: the record cannot be used.',
-    dkRevoked: 'p= is empty: the key is revoked. Emails signed with this selector fail DKIM.',
+    dkRevoked: 'p= is empty: this selector’s key is revoked, and emails signed with it fail DKIM. That is normal after a key change, if another active selector signs your emails (the tool only sees the pasted key): this finding does not lower the grade.',
     dkB64: 'The key (p=) is not valid base64: it may have been cut off when copying.',
     dkEdLen: p => `An Ed25519 key is 32 bytes long; this one is ${p.n}.`,
     dkEd: 'Ed25519 key (RFC 8463): modern and compact, but not every server checks it yet.',
@@ -719,7 +746,18 @@ const S = {
 const tr = v => typeof v === 'function' ? (...a) => typo(v(...a)) : Array.isArray(v) ? v.map(x => Array.isArray(x) ? x.map(typo) : typo(x)) : typo(v);
 const s = k => tr(S[L()][k]);
 const sep = () => L() === 'fr' ? ' : ' : ': ';
-const sumOf = g => typo(S[L()].sum[g]);
+/* Synthèse : A et F gardent leur phrase ; de B à E, la phrase décrit ce que fait réellement la politique DMARC, puis la prochaine étape */
+function sumOf(r){
+  const T = S[L()], g = r.grade, D = r.dmarc;
+  if (g === 'A' || g === 'F' || !D.p) return typo(T.sum[g]);
+  const pol = D.p === 'none' ? T.pol.none : D.pct < 100 ? T.pol[D.p + 'Pct'](D.pct) : T.pol[D.p];
+  const out = [pol];
+  if (r.issues) out.push(T.next.issues(r.issues));
+  else if (D.p !== 'none' && D.pct < 100) out.push(T.next.pct);
+  else if (D.p !== 'reject') out.push(T.next[D.p]);
+  if (r.dkim.revoked) out.push(T.next.revoked);
+  return typo(out.join(' '));
+}
 const fText = x => { const v = S[L()].f[x.code]; return typo(typeof v === 'function' ? v(x.p || {}) : v); };
 /* Une correction n’est proposée que pour ce qui pose problème ou peut être amélioré, et seulement pour la sévérité qui la justifie */
 const fFix = x => {
@@ -805,7 +843,7 @@ function run(announce){
   const g = r.grade;
   out.innerHTML = `<section class="em-res" aria-labelledby="em-res-h"><h2 id="em-res-h" tabindex="-1">${esc(s('resT'))}</h2>
    <div class="result em-sum"><p class="em-grade ${gradeCls(g)}"><span class="em-sr">${esc(s('gradeLbl'))} </span>${g}</p>
-    <div class="em-sum-t"><p class="em-line">${esc(sumOf(g))}</p><p class="note">${esc(vLine(r))}</p>${r.dkim.verdict === 'na' ? `<p class="note">${esc(s('dkimSkipped'))}</p>` : ''}${r.domainBad ? `<p class="note">${esc(s('domainBad'))}</p>` : ''}</div>
+    <div class="em-sum-t"><p class="em-line">${esc(sumOf(r))}</p><p class="note">${esc(vLine(r))}</p>${r.dkim.verdict === 'na' ? `<p class="note">${esc(s('dkimSkipped'))}</p>` : ''}${r.domainBad ? `<p class="note">${esc(s('domainBad'))}</p>` : ''}</div>
     <div class="em-copy"><button type="button" class="alt" id="em-copy">${esc(s('copy'))}</button></div></div>
    <p class="em-sr" id="em-copy-live" role="status" aria-live="polite"></p>
    <label class="em-sr" for="em-report">${esc(s('copy'))}</label><textarea id="em-report" class="em-report mono" rows="10" readonly hidden></textarea>
@@ -826,7 +864,7 @@ function report(r){
   const site = CY.S ? CY.S('nomSite') : '', sp = sep();
   const L2 = [site ? `${s('repT')} · ${site}` : s('repT'), ''];
   if (r.domain) L2.push(`${s('repDom')}${sp}${r.domain}`);
-  L2.push(`${s('gradeLbl')}${sp}${r.grade}`, sumOf(r.grade));
+  L2.push(`${s('gradeLbl')}${sp}${r.grade}`, sumOf(r));
   if (r.dkim.verdict === 'na') L2.push(s('dkimSkipped'));
   L2.push('');
   ['spf', 'dmarc', 'dkim'].forEach(k => {

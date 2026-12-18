@@ -18,7 +18,7 @@ CY.db = {
 if (on){
   req('article_images?select=slug,image_url').then(rows => {
     (rows || []).forEach(r => { if (/^https:\/\//.test(r.image_url)) CY.COVERS[r.slug] = r.image_url; });
-    const h = location.hash.slice(1) || 'accueil';
+    const h = CY.here ? CY.here() : (location.hash.slice(1) || 'accueil');
     if (rows && rows.length && (h === 'accueil' || h === 'articles' || h.startsWith('article-'))) CY.render(true);
   }).catch(() => {});
 }

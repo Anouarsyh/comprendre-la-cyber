@@ -329,7 +329,7 @@ pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'Prompt injection: securing AI assistants at work',
 chapo: 'An AI assistant that reads your email and acts on your behalf can end up obeying the wrong person. Understanding prompt injection means understanding why, and how to limit what the assistant can do when it gets fooled.',
-outil: ['#jeu-config', 'Practice spotting an overly permissive setting'],
+outil: ['#jeu-ia', 'Play “AI assistant: safe or trapped?”'],
 corps: `
 <p>AI assistants no longer just answer questions. They summarize your inbox, search shared documents, open tickets and send messages. To the language model running them, everything is text: the user’s request, but also the content of a web page or an attachment. That is where prompt injection comes from, and why it ranks first in the OWASP Top 10 for applications built on large language models (LLMs).</p>
 <h2>An instruction hidden in the data</h2>
@@ -459,6 +459,7 @@ corps: `
 `},
 {
 slug: 'cycle-vulnerabilites',
+pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'The vulnerability management lifecycle, without the jargon',
 chapo: 'Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.',
@@ -486,6 +487,7 @@ corps: `
 `},
 {
 slug: 'grc-en-5-minutes',
+pub: '2026-12-15',
 cat: 'GRC',
 titre: 'GRC in 5 minutes: governance, risk, compliance',
 chapo: 'Three intimidating words, one simple idea: decide who does what, know what can go wrong, and follow the rules that apply to you.',
@@ -512,6 +514,7 @@ corps: `
 `},
 {
 slug: 'reperer-phishing',
+pub: '2026-12-15',
 cat: 'Cybersecurity',
 titre: 'Spot a phishing email in 30 seconds',
 chapo: 'Many attacks start with a simple message. Six quick checks are enough to stop most of them.',
@@ -535,6 +538,7 @@ corps: `
 `},
 {
 slug: 'histoire-chiffrement',
+pub: '2026-12-15',
 cat: 'History',
 titre: 'From secret messages to the HTTPS padlock: a short history of encryption',
 chapo: 'From Julius Caesar to the quantum computer, cryptography is a two-thousand-year race between those who hide secrets and those who hunt for them.',
@@ -558,6 +562,7 @@ corps: `
 `},
 {
 slug: 'risque-incertitude',
+pub: '2026-12-15',
 cat: 'Philosophy',
 titre: 'Risk or uncertainty? What Pascal, Knight and Taleb teach security teams',
 chapo: 'Our risk matrices look precise. Philosophy and the history of ideas remind us what they cannot measure.',
@@ -582,6 +587,7 @@ corps: `
 `},
 {
 slug: 'mots-de-passe-longs',
+pub: '2026-12-15',
 cat: 'Science',
 titre: 'Why a long password beats a complicated one',
 chapo: 'A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.',
@@ -632,8 +638,8 @@ EN.BACKLOG = [
 EN.PHISH = [
  {de:'Atlas Bank <security@atlasbank-verification.example.net>', objet:'Action required: your account will be suspended within 24 hours', corps:'Hello,\n\nFollowing unusual activity, your online access will be suspended within 24 hours.\nTo avoid suspension, confirm your login details here: <span class="fake">atlasbank-verification.example.net/login</span>\n\nSecurity Department', pj:'', piege:true, why:['The domain is not the bank’s: it has been lengthened with “-verification”.','The urgency (24 hours) is there to make you act without thinking.','A bank never asks for your login details by email.']},
  {de:'HR Department <hr@company.example>', objet:'Reminder: annual review season', corps:'Hello everyone,\n\nAnnual reviews run until January 31. Your managers will offer you a time slot.\nThe review guide is available on the usual intranet, under Human Resources.\n\nThe HR team', pj:'', piege:false, why:['The sender uses the company’s usual domain.','No urgency, no data requested, no link to click.','It points to a tool you already know.']},
- {de:'ParcelExpress <tracking@parcelexpress-delivery.example.info>', objet:'Your parcel is on hold: customs fee of 12.90 MAD', corps:'Your parcel no. 7781-2209 is being held at the sorting center.\nPay the 12.90 MAD fee before tonight to stop it being returned to the sender: <span class="fake">parcelexpress-delivery.example.info/pay</span>', pj:'', piege:true, why:['A small amount is reassuring: the goal is to get your card number.','Were you really expecting a parcel from this carrier?','The domain does not match the carrier’s official website.']},
- {de:'Karim, Chief Executive <k.ceo.company@personal-mail.example>', objet:'Urgent and confidential', corps:'Hi,\n\nI’m in a meeting and can’t be reached. I need you to make a transfer of 85,000 MAD today to close an acquisition. This is strictly confidential, don’t mention it to anyone.\nI’ll send you the bank details in a moment.', pj:'', piege:true, why:['This is “CEO fraud”: authority, urgency and secrecy.','The address is a personal mailbox, not the company’s.','Any unusual transfer request is checked by phone, using a known number.']},
+ {de:'ParcelExpress <tracking@parcelexpress-delivery.example.info>', objet:'Your parcel is on hold: customs fee of €12.90', corps:'Your parcel no. 7781-2209 is being held at the sorting center.\nPay the €12.90 fee before tonight to stop it being returned to the sender: <span class="fake">parcelexpress-delivery.example.info/pay</span>', pj:'', piege:true, why:['A small amount is reassuring: the goal is to get your card number.','Were you really expecting a parcel from this carrier?','The domain does not match the carrier’s official website.']},
+ {de:'Karim, Chief Executive <k.ceo.company@personal-mail.example>', objet:'Urgent and confidential', corps:'Hi,\n\nI’m in a meeting and can’t be reached. I need you to make a transfer of €85,000 today to close an acquisition. This is strictly confidential, don’t mention it to anyone.\nI’ll send you the bank details in a moment.', pj:'', piege:true, why:['This is “CEO fraud”: authority, urgency and secrecy.','The address is a personal mailbox, not the company’s.','Any unusual transfer request is checked by phone, using a known number.']},
  {de:'CloudNote <no-reply@accounts.cloudnote.example>', objet:'New sign-in to your account', corps:'New sign-in detected from Chrome on Windows, Casablanca, today at 09:12.\n\nIf this was you, you don’t need to do anything.\nIf not, open the CloudNote app and change your password from your settings.', pj:'', piege:false, why:['The message informs you without demanding immediate action.','It contains no link: it sends you to the app you already use.','The domain matches the service.']},
  {de:'Document sharing <share@docs-cloudnote-share.example.com>', objet:'Invoice_2026 has been shared with you', corps:'A document has been shared with you.\nOpen the attachment and sign in with your work address to view it.', pj:'Invoice_2026.html', piege:true, why:['An .html attachment that asks you to “sign in” is a fake login form.','You don’t know who is sharing this document.','The domain imitates a known service with extra words.']},
  {de:'IT Support <it-support@cornpany.example>', objet:'Your mailbox is 98% full', corps:'Your mailbox quota is almost reached. New messages will be rejected.\nValidate your account to get 5 GB extra: <span class="fake">cornpany.example/quota</span>', pj:'', piege:true, why:['Look closely at the domain: “cornpany” with “rn” instead of “m”.','IT support does not ask you to “validate” an account through a link.','The technical pretext and the threat of losing messages push you to act fast.']},
