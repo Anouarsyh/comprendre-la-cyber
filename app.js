@@ -128,7 +128,8 @@ Object.assign(UI.fr, {
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
-  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo'
+  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo',
+  pcSub:'Le parcours guidé, sans jargon', shOpen:n => `Afficher un aperçu : ${n}`, shClose:n => `Masquer l’aperçu : ${n}`, shAll:n => `Tout voir (${n})`
 });
 Object.assign(UI.en, {
   skip:'Skip to content', navLbl:'Main menu', footLbl:'Site map', crumbLbl:'Breadcrumb', crumbHome:'Home', menu:'Menu', menuClose:'Close the menu',
@@ -144,7 +145,8 @@ Object.assign(UI.en, {
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets'
+  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets',
+  pcSub:'The guided path, jargon-free', shOpen:n => `Show a preview: ${n}`, shClose:n => `Hide the preview: ${n}`, shAll:n => `See all (${n})`
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
@@ -245,7 +247,12 @@ function chrome(){
   nv.innerHTML = `<div class="nav-item nav-pro"><a href="#debuter">${t('navPc')}</a></div>` + R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
     `<div class="nav-item"><a href="#glossaire">${t('navGl')}</a></div><div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}">${R.map(([k, n, d, ids]) => `<div class="sheet-g"><a class="sheet-h" href="#${k}">${n} <span class="arrow">→</span></a>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'sg')}</div>`).join('')}<div class="sheet-g sheet-more"><a class="sheet-h" href="#debuter">${t('navPc')}</a><a class="sheet-h" href="#glossaire">${t('navGl')}</a><a class="sheet-h" href="#fiches">${t('navMemo')}</a><a class="sheet-h" href="#a-propos">${nav[3]}</a><a class="sheet-h" href="#contact">${nav[4]}</a></div></nav>`;
+  /* Menu mobile : les rubriques d’abord (« Débuter » en tête et mis en avant), puis, sur demande, un aperçu
+     de 4 contenus par rubrique avec « Tout voir ». Les listes complètes restent dans la page de chaque rubrique,
+     dans le menu ordinateur et dans le pied de page. */
+  const SH_N = 4;
+  const shRub = ([k, n, d, ids]) => `<li class="sheet-r"><div class="sheet-row"><a class="sheet-h" href="#${k}">${n}</a><button type="button" class="sheet-tg" aria-expanded="false" aria-controls="sh-${k}" aria-label="${esc(t('shOpen')(n))}" data-open="${esc(t('shOpen')(n))}" data-close="${esc(t('shClose')(n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="sheet-sub" id="sh-${k}" hidden>${ids.slice(0, SH_N).map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span>${esc(x.t)}</span></a></li>` : ''; }).join('')}<li class="sheet-all"><a href="#${k}">${t('shAll')(ids.length)} <span class="arrow">→</span></a></li></ul></li>`;
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}"><a class="sheet-start" href="#debuter">${svgi('debuter')}<span><b class="sheet-h">${t('navPc')}</b><small>${t('pcSub')}</small></span><span class="arrow" aria-hidden="true">→</span></a><ul class="sheet-list">${R.map(shRub).join('')}<li><a class="sheet-h" href="#glossaire">${t('navGl')}</a></li><li><a class="sheet-h" href="#fiches">${t('navMemo')}</a></li><li><a class="sheet-h" href="#a-propos">${nav[3]}</a></li><li><a class="sheet-h" href="#contact">${nav[4]}</a></li></ul></nav>`;
   $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#debuter">${t('navPc')}</a></li><li><a href="#glossaire">${t('navGl')}</a></li><li><a href="#fiches">${t('navMemo')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
@@ -265,7 +272,16 @@ function setMenu(open){
   sh.hidden = !open; document.body.classList.toggle('sheet-open', open);
 }
 $('#menu-btn').addEventListener('click', () => { const open = $('#menu-btn').getAttribute('aria-expanded') !== 'true'; setMenu(open); if (open){ const f = $('#sheet a'); if (f) f.focus(); } });
-$('#sheet').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+$('#sheet').addEventListener('click', e => {
+  const tg = e.target.closest('.sheet-tg');
+  if (tg){
+    const open = tg.getAttribute('aria-expanded') !== 'true', ul = document.getElementById(tg.getAttribute('aria-controls'));
+    tg.setAttribute('aria-expanded', open); tg.setAttribute('aria-label', open ? tg.dataset.close : tg.dataset.open);
+    if (ul) ul.hidden = !open;
+    return;
+  }
+  if (e.target.closest('a')) setMenu(false);
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false); $('#menu-btn').focus(); } });
 /* skip link and back-to-top: these targets are not routes, so they are handled here instead of by the hash router */
 $('#skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
@@ -1188,14 +1204,22 @@ function countUp(){
   if (calm()) return;
   main.querySelectorAll('.stats b[data-n]').forEach(b => {
     const n = +b.dataset.n; if (!n) return;
-    const t0 = performance.now(), d = 1100;
-    const step = now => { const p = Math.min(1, (now - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1 && document.body.contains(b)) requestAnimationFrame(step); };
+    /* départ pris sur la première image, progression bornée : jamais de valeur hors de 0..n */
+    let t0 = null; const d = 1100;
+    const step = now => { if (t0 === null) t0 = now; const p = Math.min(1, Math.max(0, (now - t0) / d)); b.textContent = Math.min(n, Math.max(0, Math.round(n * (1 - Math.pow(1 - p, 3))))); if (p < 1 && document.body.contains(b)) requestAnimationFrame(step); else b.textContent = n; };
     b.textContent = '0'; requestAnimationFrame(step);
   });
 }
 /* ---------- polish: reveal, spotlight, reading bar, theme ---------- */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
-function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+/* L’apparition est un simple plus : sans IntersectionObserver ou sous « réduire les animations », tout est affiché d’emblée.
+   Avant une impression, tout ce qui attend encore est affiché. */
+function reveal(){
+  const on = !!io && !calm();
+  document.documentElement.classList.toggle('rv-on', on);
+  document.querySelectorAll('.rv:not(.in)').forEach(el => on ? io.observe(el) : el.classList.add('in'));
+}
+addEventListener('beforeprint', () => document.querySelectorAll('.rv:not(.in)').forEach(el => el.classList.add('in')));
 document.addEventListener('pointermove', e => {
   const c = e.target.closest && e.target.closest('.card'); if (!c) return;
   const r = c.getBoundingClientRect();

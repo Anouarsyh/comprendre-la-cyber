@@ -344,8 +344,12 @@ function enhance(){
     if (!best) continue;
     used.add(best.x.id); n++;
     const after = node.splitText(best.i); const rest = after.splitText(best.len);
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'gl-term'; b.dataset.gl = best.x.id;
+    /* un <span role="button"> et non un <button> : un bouton reste un bloc insécable (inline-block) et
+       repousse le terme à la ligne suivante, ce qui laissait des lignes très courtes sur mobile.
+       Le span se coupe comme le texte ; clavier : Tab, Entrée et Espace (voir plus bas). */
+    const b = document.createElement('span');
+    b.className = 'gl-term'; b.dataset.gl = best.x.id;
+    b.setAttribute('role', 'button'); b.tabIndex = 0;
     b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
     b.textContent = after.nodeValue;
     after.replaceWith(b);
@@ -375,11 +379,16 @@ function openPop(b){
   pop.querySelector('.gl-x').focus();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('button.gl-term');
+  const b = e.target.closest && e.target.closest('.gl-term[data-gl]');
   if (b){ e.preventDefault(); b === opener ? closePop(true) : openPop(b); return; }
   if (pop && !pop.contains(e.target)) closePop(false);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop){ e.preventDefault(); closePop(true); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && pop){ e.preventDefault(); closePop(true); return; }
+  /* Entrée et Espace sur un terme : comme un clic (comportement d’un bouton) */
+  const b = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.gl-term[data-gl]');
+  if (b){ e.preventDefault(); b.click(); }
+});
 addEventListener('resize', () => closePop(false));
 
 /* ---------- bandeau sous l’en-tête des articles ---------- */

@@ -80,7 +80,7 @@ async function boot(lang) {
 /* ---------- nettoyage d'un fragment rendu ---------- */
 function clean(node, ctx) {
   const d = node.ownerDocument;
-  node.querySelectorAll('button.gl-term').forEach(b => { const a = d.createElement('a'); a.className = 'gl-term'; a.setAttribute('data-glst', b.getAttribute('data-gl')); a.textContent = b.textContent; b.replaceWith(a); });
+  node.querySelectorAll('.gl-term[data-gl]').forEach(b => { const a = d.createElement('a'); a.className = 'gl-term'; a.setAttribute('data-glst', b.getAttribute('data-gl')); a.textContent = b.textContent; b.replaceWith(a); });
   node.querySelectorAll('script, form, input, select, textarea, button, canvas, [role=status], [aria-live], .art-share, .qz, .vf, .po-up, .sh-url, .sg-priv').forEach(e => e.remove());
   node.querySelectorAll('[class]').forEach(e => {
     e.classList.remove('fade-up', 'rv', 'in', 'd1', 'd2', 'd3', 'd4');

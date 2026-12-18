@@ -348,13 +348,26 @@ function Scene(host){
 
 /* ---------- finitions de la page d’accueil ---------- */
 const calm = () => RM.matches;
+/* Compteur animé de 0 à n. L’horodatage de requestAnimationFrame peut précéder performance.now() :
+   le départ est pris sur la première image et la progression bornée à 0..1, sinon la courbe
+   donne des valeurs négatives (« -23 » vu sur mobile). */
+function countTo(b, n, d){
+  let t0 = null;
+  const tick = now => {
+    if (t0 === null) t0 = now;
+    const p = Math.min(1, Math.max(0, (now - t0) / d));
+    b.textContent = Math.min(n, Math.max(0, Math.round(n * (1 - Math.pow(1 - p, 3)))));
+    if (p < 1 && b.isConnected) requestAnimationFrame(tick); else b.textContent = n;
+  };
+  b.textContent = '0'; requestAnimationFrame(tick);
+}
+CY.countTo = countTo; /* exposé pour les contrôles automatiques */
 function counters(root){
   const els = [...root.querySelectorAll('[data-count]')]; if (!els.length || calm() || !('IntersectionObserver' in window)) return;
   const ob = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; ob.unobserve(e.target);
-    const b = e.target, n = +b.dataset.count, t0 = performance.now(), d = 900;
-    const tick = now => { const p = Math.min(1, (now - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1 && b.isConnected) requestAnimationFrame(tick); };
-    b.textContent = '0'; requestAnimationFrame(tick);
+    const b = e.target, n = +b.dataset.count;
+    countTo(b, n, 900);
   }), {threshold: .6});
   els.forEach(b => ob.observe(b));
 }

@@ -37,6 +37,8 @@
   /* échelles */
   --max:1240px; --gut:clamp(18px,3.4vw,32px);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:clamp(56px,7vw,88px); --s9:clamp(72px,10vw,128px);
+  /* rythme vertical : chaque section reçoit --sec-y en haut et en bas, deux sections se suivent à 2 × --sec-y */
+  --sec-y:clamp(36px,4.5vw,60px);
   --r-s:10px; --r:16px; --r-l:22px; --r-xl:28px; --r-pill:999px;
   --fs-xs:11.5px; --fs-s:14px; --fs-m:16.5px; --fs-l:clamp(17px,1.5vw,19.5px);
   --ease:cubic-bezier(.2,.7,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
@@ -140,15 +142,30 @@ p{margin:0 0 1em;text-wrap:pretty}
 .sheet{position:fixed;inset:61px 0 0;z-index:29;overflow-y:auto;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);animation:sheetIn var(--dur2) var(--ease-out)}
 .sheet[hidden]{display:none}
 @keyframes sheetIn{from{opacity:0;transform:translateY(-8px)}}
-.sheet-in{display:grid;gap:var(--s5);padding-top:var(--s5);padding-bottom:var(--s7)}
-.sheet-g{border-bottom:1px solid var(--line);padding-bottom:var(--s4)}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--ink);text-decoration:none;padding:6px 0}
-.sheet-g ul{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:2px}
-.sheet-g li a{display:flex;gap:var(--s3);align-items:center;padding:9px 0;color:var(--mute);text-decoration:none;font-size:15.5px}
-.sheet-g li a:hover{color:var(--ink)}
-.sheet-g .i{color:var(--a2);width:18px;height:18px}
-.sheet-more{display:flex;gap:var(--s5);border-bottom:0}
-.sheet-more .sheet-h{font-size:18px}
+.sheet-in{display:grid;gap:var(--s4);padding-top:var(--s5);padding-bottom:var(--s7)}
+/* « Débuter » en tête du menu mobile, mis en avant */
+.sheet-start{display:flex;align-items:center;gap:var(--s3);padding:14px 16px;border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line));border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 14%,transparent),color-mix(in srgb,var(--a2) 8%,transparent));color:var(--ink);text-decoration:none}
+.sheet-start > .i{width:22px;height:22px;color:var(--a2);flex:none}
+.sheet-start > span:not(.arrow){display:grid;gap:2px;flex:1}
+.sheet-start .sheet-h{font-size:20px;padding:0;min-height:0}
+.sheet-start small{font-size:14px;color:var(--mute);line-height:1.4}
+.sheet-start .arrow{color:var(--a2)}
+.sheet-list{list-style:none;margin:0;padding:0}
+.sheet-list > li{border-bottom:1px solid var(--line)}
+.sheet-row{display:flex;align-items:center;gap:var(--s2)}
+.sheet-h{display:flex;align-items:center;flex:1;min-height:48px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:6px 0}
+/* bouton qui déplie l’aperçu d’une rubrique : 44 px de côté au minimum pour le doigt */
+.sheet-tg{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--mute);cursor:pointer}
+.sheet-tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur2) var(--ease)}
+.sheet-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sheet-tg:hover{color:var(--ink);border-color:var(--line2)}
+.sheet-sub{list-style:none;margin:0 0 var(--s3);padding:0 0 0 2px;display:grid;gap:2px}
+.sheet-sub[hidden]{display:none}
+.sheet-sub a{display:flex;gap:var(--s3);align-items:center;min-height:44px;padding:6px 0;color:var(--mute);text-decoration:none;font-size:15.5px;line-height:1.35}
+.sheet-sub a:hover{color:var(--ink)}
+.sheet-sub .i{color:var(--a2);width:18px;height:18px;flex:none}
+.sheet-sub .sheet-all a{color:var(--ink);font-weight:550;font-size:15px}
+.sheet-sub .sheet-all .arrow{color:var(--a2)}
 @media(max-width:960px){
   .mainnav{display:none}
   .menu-btn{display:inline-flex}
@@ -187,7 +204,7 @@ label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--mute)}
 .badge b{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);padding:3px 9px;border-radius:var(--r-pill)}
 .badge:hover{color:var(--ink);border-color:color-mix(in srgb,var(--a1) 50%,var(--line2))}
 main{counter-reset:sec}
-.band{padding:var(--s8) 0;position:relative}
+.band{padding:var(--sec-y) 0;position:relative}
 .band.panel{background:linear-gradient(180deg,transparent,var(--panel) 16%,var(--panel) 84%,transparent)}
 .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:var(--s4) var(--s6);margin-bottom:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);position:relative}
 .sec-h::before{content:"";position:absolute;left:0;top:-1px;width:72px;height:1px;background:var(--grad)}
@@ -441,13 +458,18 @@ a.back{display:none}
 @media(max-width:900px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* mouvement : apparitions décalées, transitions entre pages */
-.rv{opacity:0;transform:translateY(22px);transition:opacity var(--dur3) var(--ease-out),transform var(--dur3) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+/* Le contenu est visible par défaut. app.js n’ajoute html.rv-on que si l’animation peut vraiment jouer
+   (IntersectionObserver présent, pas de « réduire les animations ») : sans JS, à l’impression ou sur une
+   capture pleine page, rien ne reste caché. */
+.rv{transition:opacity var(--dur3) var(--ease-out),transform var(--dur3) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.rv-on .rv:not(.in){opacity:0;transform:translateY(14px)}
 .rv.in{opacity:1;transform:none}
 .fade-up{animation:fadeUp .9s var(--ease-out) both}
 .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
 .line-in{position:relative}
-.sec-h.rv::before{transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease-out) .15s}
+.sec-h.rv::before{transform-origin:left;transition:transform 1s var(--ease-out) .15s}
+.rv-on .sec-h.rv:not(.in)::before{transform:scaleX(0)}
 .sec-h.rv.in::before{transform:none}
 @supports(view-transition-name:none){
   ::view-transition-old(root){animation:vtOut .18s var(--ease) both}
@@ -937,9 +959,6 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .fam-g{min-width:0}
 .mega .fam-h a{padding:4px 12px}
 .mega .fam-g + .fam-g{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-.sheet-g .fam-g{margin-top:var(--s3)}
-.sheet-g .fam-h a{padding:6px 0}
-.sheet-g .fam-g ul{margin-top:0}
 .foot-col .fam-h{margin:0 0 var(--s2)}
 .foot-col .fam-h a{font:600 11.5px/1.3 var(--mono);letter-spacing:.1em;color:var(--fam)}
 .foot-col .fam-h a:hover{color:var(--ink)}
@@ -1024,6 +1043,22 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
   .home-hero .hero-g{grid-template-columns:minmax(0,1fr)}
   .hero-scene{max-width:480px;aspect-ratio:10/11;margin-top:8px}
 }
+/* Mobile : la scène reste décorative, elle ne doit pas repousser le contenu d’un écran et demi.
+   hero.js dessine la sphère d’après le plus petit côté, un cadre plus large que haut lui convient. */
+@media(max-width:600px){
+  .hero-scene{aspect-ratio:auto;max-width:420px;margin-top:0;display:flex;flex-direction:column}
+  .hero-scene canvas{position:relative;inset:auto;height:auto;aspect-ratio:5/4}
+  /* légende et lien sous le dessin plutôt que par-dessus */
+  .hs-foot{position:static;margin-top:6px}
+  .home-hero{padding-bottom:var(--s5)}
+  /* piliers Lire / Essayer / Jouer : une carte plus dense, chiffre et titre sur la même ligne */
+  .pillar{padding:18px 20px;gap:6px}
+  .pl-top{margin-bottom:0;align-items:center}
+  .pillar .ico{width:40px;height:40px}
+  .pl-n b{font-size:32px}
+  .pillar h3{font-size:30px}
+  .pl-go{padding-top:6px;min-height:32px}
+}
 @media(max-width:480px){
   .hero-h{margin:22px 0 20px}
   .home-hero .btns .btn{flex:1 1 auto}
@@ -1033,7 +1068,7 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 }
 
 /* piliers : lire, essayer, jouer */
-.pillars-band{padding:0 0 var(--s7)}
+.pillars-band{padding:0 0 var(--sec-y)}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 .pillar{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.6vw,34px);text-decoration:none;color:var(--ink);transition:background var(--dur2)}
 .pillar + .pillar{border-left:1px solid var(--line)}
@@ -1066,7 +1101,8 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .latest > .card:not(:first-child) > :not(.cover){margin-inline:22px}
 .latest > .card:not(:first-child) .kicker{margin-top:22px}
 .latest > .card:not(:first-child) h3{font-size:18px}
-.latest > .card:not(:first-child) p{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* align-self:start : sinon la grille étire le paragraphe sur toute la ligne 1fr et les lignes au-delà des points de suspension restent visibles, coupées à mi-hauteur */
+.latest > .card:not(:first-child) p{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;align-self:start;max-height:calc(3 * 1.55em);margin-bottom:0}
 .latest > .card:not(:first-child) .go{padding:8px 0 22px}
 @media(max-width:900px){.latest{grid-template-columns:minmax(0,1fr)}.latest > .card:first-child{grid-row:auto}}
 @media(max-width:600px){
@@ -1166,9 +1202,38 @@ a.card:focus-visible .go::after{transform:translateX(4px);background:color-mix(i
 /* Mobile : articles à la une et jeux en carrousels horizontaux (la carte suivante dépasse pour inviter à glisser).
    Le carrousel occupe exactement la largeur de l'écran (marges négatives = retrait de .wrap), donc pas de défilement horizontal de la page. */
 @media(max-width:600px){
-  .latest,.arcade{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-18px;padding:10px 18px 14px;scroll-padding-inline:18px;scrollbar-width:none}
+  .latest,.arcade{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);padding:10px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
   .latest::-webkit-scrollbar,.arcade::-webkit-scrollbar{display:none}
   .latest > .card,.arcade > .card{flex:0 0 84%;scroll-snap-align:start}
   .latest > .card:first-child{grid-row:auto}
 }
 @media(max-width:600px) and (prefers-reduced-motion:no-preference){.latest,.arcade{scroll-behavior:smooth}}
+
+/* === Revue UX (déc. 2026) : lisibilité et confort sur mobile === */
+/* Textes et liens longs (adresses dans les sources) : coupure en dernier recours plutôt qu’un débordement */
+.art :is(p,li,dd,blockquote,figcaption){overflow-wrap:break-word}
+.art .sources a{overflow-wrap:anywhere}
+@media(max-width:600px){
+  /* Fil d’Ariane : le titre de la page est juste en dessous, on ne garde à l’écran que « Accueil / Rubrique »
+     (le titre reste annoncé aux lecteurs d’écran) */
+  .crumbs li:has(> [aria-current]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .crumbs a{display:inline-block;padding:7px 0;margin:-7px 0}
+  /* textes d’aide et de pied de page : 14 px au moins, liens plus faciles à toucher */
+  .note,label{font-size:14px}
+  .srch-d{font-size:14px}
+  .foot-col a{display:inline-block;font-size:15px;padding:5px 0}
+  .foot-col ul{gap:2px}
+  .foot-base{font-size:14px}
+}
+/* Écran tactile : zone de toucher d’au moins 44 px autour des petits boutons ronds de l’en-tête,
+   sans changer leur dessin (l’espace entre eux reste libre) */
+@media(pointer:coarse){
+  .theme,.srch-btn,.menu-btn{position:relative}
+  .theme::after,.srch-btn::after,.menu-btn::after{content:"";position:absolute;inset:-3px}
+  .lang button{position:relative}
+  .lang button::after{content:"";position:absolute;inset:-6px 0}
+}
+/* iPhone : un champ en dessous de 16 px fait zoomer la page à la saisie */
+@supports(-webkit-touch-callout:none){
+  @media(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}}
+}

@@ -54,11 +54,11 @@
 .pro-steps::before,.pro-steps::after{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;border-radius:2px}
 .pro-steps::before{background:var(--line2)}
 .pro-steps::after{background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-out) .2s}
-.pro-steps.rv{opacity:1;transform:none}
+.pro-steps.rv,.rv-on .pro-steps.rv:not(.in){opacity:1;transform:none}
 .pro-steps.in::after{transform:none}
 .pro-steps li{position:relative;z-index:1}
 .ps-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font:600 15px var(--mono);color:var(--ink);margin-bottom:16px;box-shadow:0 0 0 6px var(--bg);transition:border-color .4s,box-shadow .4s,transform .5s var(--ease-out);transition-delay:calc(.25s + var(--i,0) * .38s)}
-.pro-steps.rv .ps-dot{transform:scale(.85)}
+.rv-on .pro-steps.rv:not(.in) .ps-dot{transform:scale(.85)}
 .pro-steps.in .ps-dot{transform:none;border-color:var(--a2);box-shadow:0 0 0 6px var(--bg),0 0 22px -4px var(--a2)}
 .pro-steps h3{font-size:18px;margin-bottom:6px}
 .pro-steps p{margin:0;color:var(--mute);font-size:14.5px}
@@ -495,9 +495,10 @@
 .gl-band{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:0 0 var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .gl-band p{flex:1 1 280px;margin:0;color:var(--mute);font-size:var(--fs-s)}
 .gl-band .ico svg{width:22px;height:22px}
-button.gl-term{all:unset;cursor:help;color:inherit;border-bottom:1.5px dotted color-mix(in srgb,var(--a1) 75%,var(--mute));border-radius:2px}
-button.gl-term:hover,button.gl-term[aria-expanded="true"]{background:color-mix(in srgb,var(--a1) 14%,transparent)}
-button.gl-term:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+/* terme du glossaire dans un article : du texte, qui se coupe en fin de ligne comme le reste du paragraphe */
+.gl-term[data-gl]{display:inline;cursor:help;color:inherit;text-decoration:underline dotted color-mix(in srgb,var(--a1) 75%,var(--mute));text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gl-term[data-gl]:hover,.gl-term[data-gl][aria-expanded="true"]{background:color-mix(in srgb,var(--a1) 14%,transparent)}
+.gl-term[data-gl]:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 a.gl-term{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .gl-pop{position:absolute;z-index:60;width:min(360px,calc(100vw - 32px));padding:var(--s3) var(--s4) var(--s4);border:1px solid var(--line2);border-radius:var(--r);background:var(--bg3,var(--bg));color:var(--ink);box-shadow:var(--shadow2,0 12px 32px rgba(0,0,0,.25))}
 .gl-pop-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
@@ -549,7 +550,8 @@ html[lang=en] .pc-why b::after,html[lang=en] .pc-todo b::after{content:":"}
 .pc-art-k svg{width:18px;height:18px}
 .pc-art-a{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin:var(--s3) 0 0 !important}
 .pc-mark[aria-pressed=true]{border-color:var(--a1)}
-.pc-band-s{padding:var(--s6) 0 0}
+/* l’encart suit les piliers (qui gardent --sec-y en bas) et précède « Par où commencer ? » : pas de marge en plus */
+.pc-band-s{padding:0}
 .pc-band{display:flex;align-items:center;gap:var(--s4);padding:var(--s5);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line));border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
 .pc-band .ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line2);background:var(--card2,var(--card))}
 .pc-band .ico svg{width:22px;height:22px}
