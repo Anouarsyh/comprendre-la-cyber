@@ -90,6 +90,8 @@ const TX = {
    'cyber-memoire': 'Votre record à Mémoire sécurité.',
    'cyber-config-record': 'Votre record à « Trouvez l’erreur de configuration ».',
    'cyber-ia-record': 'Votre record à « Assistant IA : sûr ou piégé ? ».',
+   'cyber-verifier-record': 'Votre record à « Vérifier avant d’agir », pour chaque niveau (Vie perso, Travail).',
+   'cyber-motsmeles': 'Votre meilleur temps aux « Mots mêlés cyber », pour chaque taille de grille.',
    'cyber-3d': 'Vos réglages de l’outil « Défenses en 3D » : maquette choisie, couches et mesures activées, vue simple ou 3D.'
   },
   kOther: 'Autre réglage du site.',
@@ -150,6 +152,8 @@ const TX = {
    'cyber-memoire': 'Your Security memory record.',
    'cyber-config-record': 'Your “Spot the misconfiguration” record.',
    'cyber-ia-record': 'Your “AI assistant: safe or trapped?” record.',
+   'cyber-verifier-record': 'Your “Check before you act” record, for each level (Personal life, Work).',
+   'cyber-motsmeles': 'Your best “Cyber word search” time, for each grid size.',
    'cyber-3d': 'Your settings for the “Cyber defences in 3D” tool: chosen model, layers and measures turned on, simple or 3D view.'
   },
   kOther: 'Another site setting.',

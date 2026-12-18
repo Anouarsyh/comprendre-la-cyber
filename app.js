@@ -26,9 +26,9 @@ const t = k => UI[LANG][k];
 /* ---------- phase 6 strings: themes, games, articles, vuln sandbox, standards ---------- */
 Object.assign(UI.fr, {
   themes:[['dark','Nuit','Sombre, violet et cyan'],['light','Jour','Clair et lumineux'],['terminal','Terminal','Vert phosphore, façon console']], themeLbl:'Thème',
-  gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Divertissement', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
+  gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
-  funBadge:'Détente', eduBadge:'Pédagogique', pause:'Pause détente', pauseP:'Morpion, serpent, casse-code, mémoire, câblage, roue de César et bits, pour souffler entre deux lectures.', pauseGo:'Voir les jeux',
+  funBadge:'Détente', eduBadge:'Pédagogique', pause:'Pause détente', pauseP:'Morpion, serpent, casse-code, mémoire, câblage, roue de César, bits et mots mêlés, pour souffler entre deux lectures.', pauseGo:'Voir les jeux',
   essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article',
   injT:'Bac à sable : injecter une vulnérabilité', injL:'Créez une faille fictive et regardez-la traverser les six étapes du cycle, de sa découverte à sa clôture. Tout reste dans votre navigateur.',
   injPreset:'Exemple de départ', injPresets:[['', 'Faille vierge'], ['sql','Injection SQL sur un portail client'], ['log','Composant de journalisation vulnérable'], ['tls','Ancienne version de TLS sur une imprimante']],
@@ -64,7 +64,7 @@ Object.assign(UI.en, {
   themes:[['dark','Night','Dark, violet and cyan'],['light','Day','Light and bright'],['terminal','Terminal','Phosphor green, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
-  funBadge:'Fun', eduBadge:'Educational', pause:'Take a break', pauseP:'Tic-tac-toe, snake, code breaker, memory, cabling, Caesar wheel and bits, for a breather between two reads.', pauseGo:'See the games',
+  funBadge:'Fun', eduBadge:'Educational', pause:'Take a break', pauseP:'Tic-tac-toe, snake, code breaker, memory, cabling, Caesar wheel, bits and word search, for a breather between two reads.', pauseGo:'See the games',
   essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration',
   injT:'Sandbox: inject a vulnerability', injL:'Create a fictional flaw and watch it go through the six steps of the lifecycle, from discovery to closure. Everything stays in your browser.',
   injPreset:'Starting example', injPresets:[['', 'Blank flaw'], ['sql','SQL injection on a customer portal'], ['log','Vulnerable logging component'], ['tls','Old TLS version on a printer']],
@@ -472,6 +472,16 @@ ICONS['jeu-cablage'] = '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x
 ICONS['jeu-cesar'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m10.5 1.5 1.5 1.5 1.5-1.5"/>';
 ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><circle cx="18.25" cy="7.75" r="1.5"/><rect x="2.5" y="13" width="19" height="6.5" rx="3.25"/><circle cx="5.75" cy="16.25" r="1.5"/>';
 ['jeu-cablage', 'jeu-cesar', 'jeu-bits'].forEach(id => PICS.add(id));
+/* Lot jeux 1 : « Vérifier avant d’agir » (pédagogique, game-verif.js) et « Mots mêlés cyber » (détente, game-motsmeles.js), chargés à la demande */
+UI.fr.games.push(['jeu-verifier','Vérifier avant d’agir','Un SMS « de la banque », un appel « de la direction », un nouveau RIB : exécuter, rappeler, double validation ou signaler ? Deux niveaux, Vie perso et Travail.']);
+UI.en.games.push(['jeu-verifier','Check before you act','A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two levels, Personal life and Work.']);
+UI.fr.fun.push(['jeu-mots-meles','Mots mêlés cyber','Retrouvez les mots du glossaire cachés dans la grille. Chaque mot trouvé affiche sa définition.']);
+UI.en.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hidden in the grid. Each word you find shows its definition.']);
+REL['fraude-president-deepfake'].unshift('jeu-verifier');
+REL['faux-conseiller-bancaire'].unshift('jeu-verifier');
+ICONS['jeu-verifier'] = '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/><path d="m14 6 2 2 4-4"/>';
+ICONS['jeu-mots-meles'] = '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h7"/><path d="m14 10.5 4 4"/>';
+['jeu-verifier', 'jeu-mots-meles'].forEach(id => PICS.add(id));
 const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
 const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
@@ -546,6 +556,7 @@ Object.assign(UI.en, {
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 function home(){
   const A = D().ARTICLES, T = TOOLS(), G = GAMES(), F = FUN();
+  /* la vitrine des jeux de l’accueil garde les quatre premiers jeux pédagogiques (une ligne, rien de plus à charger) ; les suivants sont dans la page Jeux */
   const tl = id => T.find(x => x.id === id), main3 = ['outil-vulns','outil-risques','outil-mdp'];
   const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
   const nums = [A.length, T.length, G.length + F.length], lbl = [t('stA'), t('stT'), t('stG')], hrefs = ['#articles','#outils','#jeux'];
@@ -572,7 +583,7 @@ function home(){
    ${T.filter(x => !main3.includes(x.id)).map(x => toolCard(x, 'w3')).join('')}
   </div></div></section>
   <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('hgK')}</span><h2>${t('hgT')}</h2><p class="lead">${t('hgL')}</p></div><a class="more" href="#jeux">${t('hgAll')} <span class="arrow">→</span></a></div>
-  <div class="arcade">${G.map(g => toolCard(g, 'edu tagged')).join('')}</div>
+  <div class="arcade">${G.slice(0, 4).map(g => toolCard(g, 'edu tagged')).join('')}</div>
   <div class="fun-band rv">${icon('jeux')}<div class="fb-t">${famTag('fun')}<h3><a href="#jeux-detente">${t('pause')}</a></h3><p>${t('pauseP')}</p></div><ul class="fb-list">${F.map(f => `<li><a href="#${f.id}">${svgi(f.id)}<span>${esc(f.t)}</span></a></li>`).join('')}</ul></div>
   </div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).filter(a => !['Cybersécurité','Cybersecurity','GRC'].includes(a.cat)).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
@@ -1141,42 +1152,7 @@ function initPwd(){
 /* Le jeu « Phishing ou pas ? » (niveaux débutant et pro) est dans game-phish.js, chargé à la demande ; ses emails de base restent dans data.js (PHISH). */
 
 /* ---------- game: attack chain ---------- */
-let cIdx = 0, cPicks = [];
-function viewChain(){
-  return head(t('chK'), t('chT'), t('chL'), 'jeu-attaque') + `<div class="wrap" style="padding-bottom:48px" id="cg"></div>`;
-}
-function drawChain(){
-  const C = D().CHAIN;
-  /* réussite ou échec dit aussi en texte (pas seulement par la couleur) */
-  const nodes = C.map((s, k) => `<div class="${k < cPicks.length ? (cPicks[k] ? 'ok' : 'ko') : k === cIdx ? 'now' : ''}">${k + 1}. ${esc(s.etape)}${k < cPicks.length ? ` <span aria-hidden="true">${cPicks[k] ? '✓' : '✗'}</span><span class="vp-sr">${cPicks[k] ? t('chOkSr') : t('chKoSr')}</span>` : ''}</div>`).join('');
-  const g = $('#cg');
-  if (cIdx >= C.length){
-    /* l’armement se passe chez l’attaquant : la bonne réponse y est juste, mais elle n’arrête pas l’attaque */
-    const n = cPicks.filter(Boolean).length, first = cPicks.findIndex((g, k) => g && C[k].stop !== false);
-    g.innerHTML = `<div class="chain">${nodes}</div><div class="result"><div class="big">${n} / ${C.length}</div><div>${first < 0 ? t('chLost') : t('chWon')(first + 1, esc(C[first].etape))}</div></div><p class="note">${t('chSrc')}</p><div class="btns" style="margin-top:16px"><button type="button" id="c-again">${t('again')}</button></div>`;
-    return;
-  }
-  const s = C[cIdx], answered = cPicks.length > cIdx;
-  g.innerHTML = `<div class="chain">${nodes}</div><span class="kicker">${t('chStep')(cIdx + 1, esc(s.etape))}</span><p style="font-size:19px;max-width:60ch">${esc(s.sc)}</p>
-  ${answered ? '' : `<div class="choices">${s.ch.map((c, k) => `<button type="button" data-k="${k}">${esc(c)}</button>`).join('')}</div>`}<div id="c-fb"></div>`;
-  if (answered) chainFeedback(cPicks[cIdx]);
-}
-function chainFeedback(good){
-  const C = D().CHAIN, s = C[cIdx];
-  $('#c-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong>${good ? t('chGood') : t('chBad')}</strong> ${t('chAns')} ${esc(s.ch[s.ok])}.<p style="margin:8px 0 12px">${esc(s.ex)}</p><button type="button" id="c-next">${cIdx + 1 < C.length ? t('chNext') : t('chEnd')}</button></div>`;
-}
-function initChain(){
-  cIdx = 0; cPicks = [];
-  $('#cg').addEventListener('click', ev => {
-    if (ev.target.id === 'c-again'){ cIdx = 0; cPicks = []; drawChain(); return; }
-    if (ev.target.id === 'c-next'){ cIdx++; drawChain(); return; }
-    const b = ev.target.closest('[data-k]'); if (!b || cPicks.length > cIdx) return;
-    const s = D().CHAIN[cIdx], good = +b.dataset.k === s.ok;
-    cPicks.push(good); drawChain();
-    $('#c-next').focus();
-  });
-  drawChain();
-}
+/* Le jeu « Arrêtez la chaîne d’attaque » et son plan (schéma SVG, vue 3D sur demande) sont dans game-chaine.js, chargé à la demande ; ses étapes restent dans data.js (CHAIN). */
 
 /* ---------- about & contact ---------- */
 function about(){
@@ -1225,7 +1201,8 @@ const ROUTES = {
   'outil-risques': [viewRisks, initRisks], 'outil-vulns': [viewVulns, initVulns], 'outil-mdp': [viewPwd, initPwd],
   /* jeu-phishing : script chargé à la demande (game-phish.js) ; la clé est réservée ici pour garder l’ordre des jeux (sommaire, plan du site) */
   'jeu-phishing': null,
-  'jeu-attaque': [viewChain, initChain],
+  /* jeu-attaque : script chargé à la demande (game-chaine.js), même raison */
+  'jeu-attaque': null,
   'a-propos': [about], 'contact': [contact]
 };
 let last = '', first = true;

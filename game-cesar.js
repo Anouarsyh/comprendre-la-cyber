@@ -15,7 +15,7 @@ const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const STEP = 360 / 26;
 const T = {
  fr: {
-  back:'← Tous les jeux', k:'Divertissement', t:'Roue de César',
+  back:'← Tous les jeux', k:'Détente', t:'Roue de César',
   l:'Un conseil de sécurité a été chiffré avec le code de César : chaque lettre est décalée du même nombre de rangs dans l’alphabet. Tournez la roue jusqu’à ce que le message devienne lisible. Moins de tours, plus de points.',
   msg:'Message', score:'Score', turns:'Tours', best:'Record',
   cipher:'Message chiffré', plain:'Ce que vous lisez avec la roue',

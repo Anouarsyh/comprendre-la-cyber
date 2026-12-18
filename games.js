@@ -9,15 +9,15 @@ const T = {
  fr: {
   back:'← Tous les jeux', best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
   pub:'Publier mon score', pseudo:'Pseudo (affiché publiquement)', board:'Meilleurs scores publiés', sent:'Score publié, merci !', fail:'La base de données ne répond pas pour le moment.', refused:'Score refusé : le pseudo accepte lettres, chiffres, espace, _ . \' - et aucun lien.', slow:'Trop d’envois d’un coup : réessayez dans une minute.', noBoard:'Pas encore de score publié.',
-  mK:'Divertissement', mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
+  mK:'Détente', mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
   lv:'Niveau', lvs:[['facile','Facile'],['moyen','Moyen'],['dur','Imbattable']], first:'Qui commence ?', firsts:[['moi','Moi'],['cpu','La machine']],
   yourTurn:'À vous de jouer (vous êtes ✕).', cpuTurn:'La machine réfléchit…', win:'Bravo, vous avez gagné !', lose:'La machine gagne cette fois.', tie:'Match nul.',
-  sK:'Divertissement', sT:'Serpent de données', sL:'Guidez le serpent vers les paquets de données. Tous les 5 paquets, un pare-feu apparaît : ne le touchez pas, ni les bords, ni votre queue.',
+  sK:'Détente', sT:'Serpent de données', sL:'Guidez le serpent vers les paquets de données. Tous les 5 paquets, un pare-feu apparaît : ne le touchez pas, ni les bords, ni votre queue.',
   keys:'Flèches ou ZQSD au clavier, glisser du doigt sur mobile, Espace pour la pause.', over:'Fin de partie', paused:'Pause', packets:'paquets',
-  cK:'Divertissement', cT:'Casse-code', cL:'La machine a choisi un code de 4 chiffres tous différents. Après chaque essai, elle indique combien de chiffres sont bien placés et combien sont présents mais mal placés.',
+  cK:'Détente', cT:'Casse-code', cL:'La machine a choisi un code de 4 chiffres tous différents. Après chaque essai, elle indique combien de chiffres sont bien placés et combien sont présents mais mal placés.',
   guess:'Votre essai', try:'Essayer', tries:'Essais restants', good:'bien placés', mis:'mal placés', bad4:'Entrez 4 chiffres tous différents.', found:n => `Code trouvé en ${n} essai${n > 1 ? 's' : ''} !`, lost:c => `Perdu, le code était ${c}.`,
   tip:'Astuce : c’est le principe d’une attaque par force brute guidée par des indices. Un vrai système ne doit jamais dire « presque ».',
-  oK:'Divertissement', oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
+  oK:'Détente', oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
   moves:'Coups', time:'Temps', done:(m, s) => `Terminé en ${m} coups et ${s} secondes !`,
   dirs:['Haut','Gauche','Droite','Bas'], hidden:n => `Carte ${n}, face cachée`,
   /* libellés accessibles : la case dit sa position et son contenu ; les touches ⌫ et ↵ disent leur action */
@@ -237,7 +237,7 @@ function viewMemo(){
 }
 function newO(){
   O = {cards: [...SYM, ...SYM].sort(() => Math.random() - 0.5), open: [], done: new Set(), moves: 0, t0: 0, lock: false};
-  $('#memo').innerHTML = O.cards.map((k, i) => `<button type="button" class="mc" data-i="${i}" aria-label="${g('hidden')(i + 1)}"><span class="f back" aria-hidden="true">?</span><span class="f face">${svgi(k)}<small>${esc(g('names')[k])}</small></span></button>`).join('');
+  $('#memo').innerHTML = O.cards.map((k, i) => `<button type="button" class="mc" data-i="${i}" aria-label="${g('hidden')(i + 1)}"><span class="mc-in"><span class="f back" aria-hidden="true">?</span><span class="f face">${svgi(k)}<small>${esc(g('names')[k])}</small></span></span></button>`).join('');
   $('#o-mv').textContent = 0; $('#o-tm').textContent = '0 s'; $('#o-msg').textContent = '';
   clockO();
 }

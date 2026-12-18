@@ -687,16 +687,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:
 .hist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
 .hist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hist i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:34px;margin-right:4px;border-radius:7px;background:var(--panel);border:1px solid var(--line2)}
-.memo-top{margin-bottom:16px}.memo-top button{flex:none}
-.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}
-.mc{position:relative;aspect-ratio:3/4;min-height:0;padding:0;border:0;background:none;perspective:700px}
-.mc:hover{transform:none;box-shadow:none}
-.mc .f{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;border-radius:12px;border:1px solid var(--line2);backface-visibility:hidden;transition:transform .45s var(--ease)}
-.mc .back{background:var(--grad);color:#fff;font:600 26px var(--mono)}
-.mc .face{background:var(--card2);color:var(--ink);transform:rotateY(180deg)}
-.mc .face .i{width:34px;height:34px;color:var(--a2)}.mc .face small{font-size:11px;color:var(--mute)}
-.mc.up .back{transform:rotateY(-180deg)}.mc.up .face{transform:none}
-.mc.ok .face{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 14%,var(--card))}
+/* jeu Mémoire : styles dans game-memoire.css, chargé avec games.js */
 .lb{margin:8px 0;padding-left:22px}.lb li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .pub{display:flex;gap:8px;margin-top:10px}.pub input{flex:1}
 #g-board{margin-top:20px}
