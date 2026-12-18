@@ -3,7 +3,7 @@
    La personne colle ses enregistrements DNS TXT : l’outil les lit,
    donne une note de A à F, un verdict par enregistrement et des corrections.
    Aucune requête réseau, aucun stockage : le texte reste en mémoire dans la page.
-   Références : SPF RFC 7208, DKIM RFC 6376 (et RFC 8301, RFC 8463), DMARC RFC 7489.
+   Références : SPF RFC 7208, DKIM RFC 6376 (et RFC 8301, RFC 8463), DMARC RFC 9989 (mai 2026, remplace RFC 7489 et RFC 9091).
    ========================================================= */
 (function(){
 'use strict';
@@ -153,7 +153,9 @@ function spfSuggest(r, recs){
   return s === r.record ? '' : s;
 }
 
-/* ---------- DMARC (RFC 7489) ---------- */
+/* ---------- DMARC (RFC 9989, mai 2026 ; remplace RFC 7489) ----------
+   Nouveautés lues dans RFC 9989 : balise t (mode test, t=y), np (sous-domaines inexistants), psd ;
+   pct, rf et ri sont classées historiques. */
 const DM_KNOWN = new Set(['v', 'p', 'sp', 'pct', 'rua', 'ruf', 'adkim', 'aspf', 'fo', 'rf', 'ri', 'np', 'psd', 't']);
 function dmarc(raw, domain){
   const r = {id: 'dmarc', f: [], record: '', verdict: 'good', tags: {}};
@@ -213,6 +215,23 @@ function dmarc(raw, domain){
       if (r.pct < 100 && r.p && r.p !== 'none') r.f.push(F('warn', 'dmPct', {n: r.pct}, {base: true}));
     }
   }
+  /* RFC 9989 : pct est historique, remplacé par t (mode test) ; rf et ri aussi sont historiques */
+  if (T.pct !== undefined) r.f.push(F('info', 'dmPctOld'));
+  const hist = ['rf', 'ri'].filter(k => T[k] !== undefined);
+  if (hist.length) r.f.push(F('info', 'dmHist', {l: hist}));
+  r.test = false;
+  if (T.t !== undefined){
+    const tv = T.t.toLowerCase();
+    if (tv !== 'y' && tv !== 'n') r.f.push(F('warn', 'dmTBad', {v: T.t}));
+    else if (tv === 'y' && r.p && r.p !== 'none'){ r.test = true; r.f.push(F('warn', 'dmTest', {p: r.p}, {base: true})); }
+    else if (tv === 'y') r.f.push(F('info', 'dmTNone'));
+  }
+  if (T.np !== undefined){
+    const np = T.np.toLowerCase();
+    if (!['none', 'quarantine', 'reject'].includes(np)) r.f.push(F('warn', 'dmNpBad', {v: T.np}));
+    else r.f.push(F('info', 'dmNp', {v: np}));
+  }
+  if (T.psd !== undefined) r.f.push(F('info', 'dmPsd'));
   /* rapports */
   const uris = v => v.split(',').map(x => x.trim()).filter(Boolean);
   if (T.rua === undefined || !T.rua.trim()) r.f.push(F('warn', 'dmRuaMissing'));
@@ -247,10 +266,11 @@ function dmarcSuggest(r, domain){
   if (r.verdict === 'good' || r.verdict === 'ok') return '';
   const T = r.tags || {}, dom = domain || 'DOMAIN';
   const ruaOk = T.rua && T.rua.split(',').map(x => x.trim()).filter(u => /^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/i.test(u.replace(/!\d+[kmgt]?$/i, '')));
-  /* sans rapports, on garde la politique (il faut d’abord voir qui envoie) ; avec pct < 100, on garde la politique et on vise 100 % ; sinon une marche de plus */
-  const next = !r.p ? 'none' : !(ruaOk && ruaOk.length) || (r.pct < 100 && r.p !== 'none') ? r.p : {none: 'quarantine', quarantine: 'reject', reject: 'reject'}[r.p];
+  /* sans rapports, on garde la politique (il faut d’abord voir qui envoie) ; avec pct < 100 ou t=y, on garde la politique et on l’applique pour de bon (pct et t retirés) ; sinon une marche de plus */
+  const next = !r.p ? 'none' : !(ruaOk && ruaOk.length) || ((r.pct < 100 || r.test) && r.p !== 'none') ? r.p : {none: 'quarantine', quarantine: 'reject', reject: 'reject'}[r.p];
   const out = ['v=DMARC1', 'p=' + next];
   if (T.sp && ['quarantine', 'reject'].includes(T.sp.toLowerCase())) out.push('sp=' + T.sp.toLowerCase());
+  if (T.np && ['quarantine', 'reject'].includes(T.np.toLowerCase())) out.push('np=' + T.np.toLowerCase());
   out.push('rua=' + (ruaOk && ruaOk.length ? ruaOk.join(',') : 'mailto:dmarc@' + dom));
   if (T.ruf && /^mailto:/i.test(T.ruf.trim())) out.push('ruf=' + T.ruf.trim());
   for (const k of ['adkim', 'aspf']) if (T[k] && /^[rs]$/i.test(T[k])) out.push(k + '=' + T[k].toLowerCase());
@@ -357,11 +377,13 @@ const GRADES = ['A', 'B', 'C', 'D', 'E', 'F'];
 const issuesOf = (S, D, K) => [S, D, K].filter(x => x.verdict === 'fail' || x.f.some(y => y.sev === 'warn' && !y.base)).length;
 function grade(S, D, K){
   if (S.verdict === 'fail' || S.verdict === 'missing' || D.verdict === 'fail' || D.verdict === 'missing') return 'F';
-  let i = D.p === 'reject' ? (D.pct === 100 ? 0 : 1) : D.p === 'quarantine' ? (D.pct === 100 ? 1 : 2) : 3;
+  /* full : la politique s’applique pour de bon à tous les messages (pas de pct < 100, pas de mode test t=y) */
+  const full = D.pct === 100 && !D.test;
+  let i = D.p === 'reject' ? (full ? 0 : 1) : D.p === 'quarantine' ? (full ? 1 : 2) : 3;
   if (K.verdict === 'fail') i = Math.max(i, 3);
   const drops = [S, D, K].filter(x => x.f.some(y => y.sev === 'warn' && !y.base)).length;
   /* une politique quarantine ou reject appliquée à 100 % des messages est une vraie protection : la note ne descend pas sous D */
-  const floor = (D.p === 'reject' || D.p === 'quarantine') && D.pct === 100 ? 3 : 4;
+  const floor = (D.p === 'reject' || D.p === 'quarantine') && full ? 3 : 4;
   return GRADES[Math.min(i + drops, Math.max(i, floor))];
 }
 function analyse(inp){
@@ -415,9 +437,12 @@ const S = {
     rejectPct: n => `DMARC fait refuser ${n} % des emails qui usurpent votre domaine et échouent aux contrôles ; les autres vont en indésirables.`,
     quarantine: 'DMARC envoie en indésirables les emails qui usurpent votre domaine et échouent aux contrôles (p=quarantine) : ils ne sont pas refusés, mais n’arrivent pas dans la boîte de réception.',
     quarantinePct: n => `DMARC envoie en indésirables ${n} % des emails qui usurpent votre domaine et échouent aux contrôles ; les autres sont livrés normalement.`,
-    none: 'DMARC est en observation (p=none) : les emails qui usurpent votre domaine sont livrés normalement.'},
+    none: 'DMARC est en observation (p=none) : les emails qui usurpent votre domaine sont livrés normalement.',
+    rejectTest: 'DMARC est en mode test (t=y avec p=reject) : les emails qui usurpent votre domaine et échouent aux contrôles vont en indésirables, ils ne sont pas refusés.',
+    quarantineTest: 'DMARC est en mode test (t=y avec p=quarantine) : les emails qui usurpent votre domaine sont livrés normalement.'},
   next: {issues: n => n > 1 ? `${n} enregistrements ont au moins un point à corriger : voir le détail ci-dessous.` : 'Un enregistrement a au moins un point à corriger : voir le détail ci-dessous.',
-    pct: 'Prochaine étape : appliquer la politique à tous les messages (pct=100, ou retirer pct).',
+    pct: 'Prochaine étape : appliquer la politique à tous les messages (retirer pct, balise devenue historique).',
+    test: 'Prochaine étape : retirer t=y pour appliquer la politique, une fois les rapports DMARC vérifiés.',
     quarantine: 'Prochaine étape : passer à p=reject une fois les rapports DMARC vérifiés.',
     none: 'Prochaine étape : passer à p=quarantine, puis p=reject, une fois les rapports DMARC vérifiés.',
     revoked: 'La clé DKIM collée est révoquée : vérifiez qu’un autre sélecteur actif signe vos emails.'},
@@ -430,7 +455,7 @@ const S = {
   sugNote: 'À adapter avant publication : vérifiez d’abord que tous vos services d’envoi (messagerie, outil d’emailing, logiciel de facturation…) y figurent.',
   sugDom: 'Remplacez DOMAIN par votre domaine.',
   howT: 'Comment la note est calculée',
-  how: ['La politique DMARC donne le point de départ : p=reject donne A, p=quarantine donne B, p=none donne D. Avec pct en dessous de 100, on descend d’une lettre.',
+  how: ['La politique DMARC donne le point de départ : p=reject donne A, p=quarantine donne B, p=none donne D. Avec le mode test (t=y) ou pct en dessous de 100, on descend d’une lettre.',
     'Chaque enregistrement qui a au moins un point « À améliorer » (en dehors de la politique déjà comptée) fait perdre une lettre, sans descendre sous D si p=quarantine ou p=reject s’applique à 100 % des messages, ni sous E sinon.',
     'Un problème DKIM (clé illisible, trop courte ou inutilisable) limite la note à D. Une clé révoquée (p= vide) est signalée sans baisser la note : c’est normal après un changement de clé, si un autre sélecteur signe vos emails.',
     'F : SPF ou DMARC absent, ou en erreur (syntaxe, plusieurs enregistrements, plus de 10 requêtes DNS, +all, politique invalide).',
@@ -489,6 +514,14 @@ const S = {
     dmSpBad: p => `sp=${p.v} : valeur inconnue, les serveurs appliquent alors la politique p aux sous-domaines.`,
     dmPct: p => `pct=${p.n} : la politique ne s’applique qu’à ${p.n} % des emails en échec. Les autres reçoivent la politique d’un cran inférieur (quarantine devient none, reject devient quarantine).`,
     dmPctBad: p => `pct=${p.v} : valeur invalide (un nombre entier de 0 à 100 est attendu).`,
+    dmPctOld: 'pct est classé historique par la nouvelle norme DMARC (RFC 9989, mai 2026) : pour tester une politique avant de l’appliquer, elle prévoit t=y. Des serveurs anciens peuvent encore lire pct.',
+    dmHist: p => `${p.l.join(' et ')} : balise${p.l.length > 1 ? 's' : ''} classée${p.l.length > 1 ? 's' : ''} historique${p.l.length > 1 ? 's' : ''} par RFC 9989, sans effet utile : vous pouvez ${p.l.length > 1 ? 'les' : 'la'} retirer.`,
+    dmTest: p => `t=y : mode test. La politique p=${p.p} n’est pas appliquée telle quelle : les serveurs appliquent celle du cran inférieur (${p.p === 'reject' ? 'quarantine' : 'none'}). Les rapports, eux, continuent.`,
+    dmTNone: 't=y n’a pas d’effet avec p=none : il n’y a rien à adoucir.',
+    dmTBad: p => `t=${p.v} : valeur invalide (y ou n attendu). Sans valeur valide, la politique s’applique normalement.`,
+    dmNp: p => `np=${p.v} : politique pour les sous-domaines qui n’existent pas (par exemple inconnu.votredomaine), une balise désormais inscrite dans la norme (RFC 9989).`,
+    dmNpBad: p => `np=${p.v} : valeur inconnue (none, quarantine ou reject attendu).`,
+    dmPsd: 'psd concerne les registres de domaines publics (comme ceux des extensions) : la plupart des organisations n’en ont pas besoin.',
     dmRuaMissing: 'Pas d’adresse rua : vous ne recevez aucun rapport. Impossible de savoir qui envoie en votre nom, ni de durcir la politique sans risque.',
     dmRuaBad: p => `Adresse de rapport invalide : « ${p.v} ». Elle doit avoir la forme mailto:adresse@domaine.`,
     dmRuaOk: p => `Rapports agrégés envoyés à : ${p.l.join(', ')}.`,
@@ -543,8 +576,11 @@ const S = {
     dmPQuar: 'Quand les rapports ne montrent plus d’envoi légitime en échec, passez à p=reject.',
     dmSpNone: 'Supprimez sp (les sous-domaines suivent alors p) ou mettez sp=reject.',
     dmSpBad: 'Corrigez la valeur (none, quarantine ou reject) ou supprimez sp.',
-    dmPct: 'Montez progressivement jusqu’à 100, ou retirez pct (100 par défaut).',
+    dmPct: 'Retirez pct quand vous êtes prêt à tout appliquer ; pour une phase de test, la RFC 9989 prévoit plutôt t=y.',
     dmPctBad: 'Corrigez la valeur ou retirez pct (100 par défaut).',
+    dmTest: 'Lisez les rapports DMARC, puis retirez t=y pour appliquer la politique.',
+    dmTBad: 'Écrivez t=y pour tester, ou retirez t.',
+    dmNpBad: 'Corrigez la valeur (none, quarantine ou reject) ou retirez np.',
     dmRuaMissing: 'Ajoutez rua=mailto:dmarc@votre-domaine (une boîte dédiée, ou l’adresse d’un service d’analyse des rapports).',
     dmRuaBad: 'Écrivez l’adresse sous la forme rua=mailto:dmarc@votre-domaine.',
     dmAlignBad: 'Mettez r (souple) ou s (strict), ou retirez la balise.',
@@ -593,9 +629,12 @@ const S = {
     rejectPct: n => `DMARC has ${n}% of the emails that spoof your domain and fail the checks rejected; the others go to junk.`,
     quarantine: 'DMARC sends emails that spoof your domain and fail the checks to junk (p=quarantine): they are not rejected, but they do not reach the inbox.',
     quarantinePct: n => `DMARC sends ${n}% of the emails that spoof your domain and fail the checks to junk; the others are delivered normally.`,
+    rejectTest: 'DMARC is in test mode (t=y with p=reject): emails that spoof your domain and fail the checks go to junk, they are not rejected.',
+    quarantineTest: 'DMARC is in test mode (t=y with p=quarantine): emails that spoof your domain are delivered normally.',
     none: 'DMARC is in monitoring mode (p=none): emails that spoof your domain are delivered normally.'},
   next: {issues: n => n > 1 ? `${n} records have at least one point to fix: see the details below.` : 'One record has at least one point to fix: see the details below.',
-    pct: 'Next step: apply the policy to every message (pct=100, or remove pct).',
+    pct: 'Next step: apply the policy to every message (remove pct, now a historic tag).',
+    test: 'Next step: remove t=y to apply the policy, once you have checked the DMARC reports.',
     quarantine: 'Next step: move to p=reject once you have checked the DMARC reports.',
     none: 'Next step: move to p=quarantine, then p=reject, once you have checked the DMARC reports.',
     revoked: 'The pasted DKIM key is revoked: check that another active selector signs your emails.'},
@@ -608,7 +647,7 @@ const S = {
   sugNote: 'Adapt it before publishing: first check that all your sending services (email, mailing tool, invoicing software…) are in it.',
   sugDom: 'Replace DOMAIN with your domain.',
   howT: 'How the grade is calculated',
-  how: ['The DMARC policy sets the starting point: p=reject gives A, p=quarantine gives B, p=none gives D. With pct below 100, it drops one letter.',
+  how: ['The DMARC policy sets the starting point: p=reject gives A, p=quarantine gives B, p=none gives D. With test mode (t=y) or pct below 100, it drops one letter.',
     'Each record with at least one “Needs work” point (apart from the policy already counted) costs one letter, never below D when p=quarantine or p=reject applies to 100% of messages, and never below E otherwise.',
     'A DKIM problem (unreadable, too short or unusable key) caps the grade at D. A revoked key (empty p=) is flagged without lowering the grade: that is normal after a key change, if another selector signs your emails.',
     'F: SPF or DMARC missing, or broken (syntax, several records, more than 10 DNS lookups, +all, invalid policy).',
@@ -667,6 +706,14 @@ const S = {
     dmSpBad: p => `sp=${p.v}: unknown value, so servers apply the p policy to subdomains.`,
     dmPct: p => `pct=${p.n}: the policy applies to only ${p.n}% of failing emails. The others get the next weaker policy (quarantine becomes none, reject becomes quarantine).`,
     dmPctBad: p => `pct=${p.v}: invalid value (a whole number from 0 to 100 is expected).`,
+    dmPctOld: 'pct is classed as historic by the new DMARC standard (RFC 9989, May 2026): to test a policy before applying it, the standard provides t=y. Older servers may still read pct.',
+    dmHist: p => `${p.l.join(' and ')}: tag${p.l.length > 1 ? 's' : ''} classed as historic by RFC 9989, with no useful effect: you can remove ${p.l.length > 1 ? 'them' : 'it'}.`,
+    dmTest: p => `t=y: test mode. The p=${p.p} policy is not applied as written: servers apply the next weaker one (${p.p === 'reject' ? 'quarantine' : 'none'}). Reports keep coming.`,
+    dmTNone: 't=y has no effect with p=none: there is nothing to soften.',
+    dmTBad: p => `t=${p.v}: invalid value (y or n expected). Without a valid value, the policy applies normally.`,
+    dmNp: p => `np=${p.v}: policy for subdomains that do not exist (for example unknown.yourdomain), a tag now part of the standard (RFC 9989).`,
+    dmNpBad: p => `np=${p.v}: unknown value (none, quarantine or reject expected).`,
+    dmPsd: 'psd concerns public domain registries (such as those running extensions): most organisations do not need it.',
     dmRuaMissing: 'No rua address: you get no reports. You cannot tell who sends in your name, nor tighten the policy safely.',
     dmRuaBad: p => `Invalid report address: “${p.v}”. It must look like mailto:address@domain.`,
     dmRuaOk: p => `Aggregate reports sent to: ${p.l.join(', ')}.`,
@@ -721,8 +768,11 @@ const S = {
     dmPQuar: 'Once reports no longer show genuine mail failing, move to p=reject.',
     dmSpNone: 'Remove sp (subdomains then follow p) or set sp=reject.',
     dmSpBad: 'Fix the value (none, quarantine or reject) or remove sp.',
-    dmPct: 'Raise it step by step to 100, or remove pct (100 by default).',
+    dmPct: 'Remove pct when you are ready to apply everything; for a test phase, RFC 9989 provides t=y instead.',
     dmPctBad: 'Fix the value or remove pct (100 by default).',
+    dmTest: 'Read the DMARC reports, then remove t=y to apply the policy.',
+    dmTBad: 'Write t=y to test, or remove t.',
+    dmNpBad: 'Fix the value (none, quarantine or reject) or remove np.',
     dmRuaMissing: 'Add rua=mailto:dmarc@your-domain (a dedicated mailbox, or the address of a report analysis service).',
     dmRuaBad: 'Write the address as rua=mailto:dmarc@your-domain.',
     dmAlignBad: 'Set r (relaxed) or s (strict), or remove the tag.',
@@ -750,9 +800,10 @@ const sep = () => L() === 'fr' ? ' : ' : ': ';
 function sumOf(r){
   const T = S[L()], g = r.grade, D = r.dmarc;
   if (g === 'A' || g === 'F' || !D.p) return typo(T.sum[g]);
-  const pol = D.p === 'none' ? T.pol.none : D.pct < 100 ? T.pol[D.p + 'Pct'](D.pct) : T.pol[D.p];
+  const pol = D.p === 'none' ? T.pol.none : D.test ? T.pol[D.p + 'Test'] : D.pct < 100 ? T.pol[D.p + 'Pct'](D.pct) : T.pol[D.p];
   const out = [pol];
   if (r.issues) out.push(T.next.issues(r.issues));
+  else if (D.p !== 'none' && D.test) out.push(T.next.test);
   else if (D.p !== 'none' && D.pct < 100) out.push(T.next.pct);
   else if (D.p !== 'reject') out.push(T.next[D.p]);
   if (r.dkim.revoked) out.push(T.next.revoked);
