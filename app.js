@@ -128,7 +128,7 @@ Object.assign(UI.fr, {
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
-  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo',
+  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo', navMore:'Plus',
   pcSub:'Le parcours guidé, sans jargon', shOpen:n => `Afficher un aperçu : ${n}`, shClose:n => `Masquer l’aperçu : ${n}`, shAll:n => `Tout voir (${n})`
 });
 Object.assign(UI.en, {
@@ -145,7 +145,7 @@ Object.assign(UI.en, {
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets',
+  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets', navMore:'More',
   pcSub:'The guided path, jargon-free', shOpen:n => `Show a preview: ${n}`, shClose:n => `Hide the preview: ${n}`, shAll:n => `See all (${n})`
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
@@ -232,6 +232,8 @@ const RUBRICS = () => [
   ['outils', t('nav')[1], t('megaT'), TOOLS().map(x => x.id)],
   ['jeux', t('nav')[2], t('megaG'), [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
+/* Atelier : glossaire, fiches, à propos et contact regroupés sous « Plus » (bureau) et en bas du menu mobile */
+const MORE = () => [['glossaire', t('navGl')], ['fiches', t('navMemo')], ['a-propos', t('nav')[3]], ['contact', t('nav')[4]]];
 function chrome(){
   document.documentElement.lang = LANG;
   const name = S('nomSite'), R = RUBRICS(), nav = t('nav');
@@ -245,14 +247,14 @@ function chrome(){
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
   nv.innerHTML = `<div class="nav-item nav-pro"><a href="#debuter">${t('navPc')}</a></div>` + R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
-    `<div class="nav-item"><a href="#glossaire">${t('navGl')}</a></div><div class="nav-item"><a href="#a-propos">${nav[3]}</a></div><div class="nav-item"><a href="#contact">${nav[4]}</a></div>`;
+    `<div class="nav-item nav-more"><button type="button" class="nav-more-b" aria-expanded="false" aria-controls="nav-more-p">${t('navMore')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="nav-more-p" id="nav-more-p" hidden>${MORE().map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></div>`;
   nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
   /* Menu mobile : les rubriques d’abord (« Débuter » en tête et mis en avant), puis, sur demande, un aperçu
      de 4 contenus par rubrique avec « Tout voir ». Les listes complètes restent dans la page de chaque rubrique,
      dans le menu ordinateur et dans le pied de page. */
   const SH_N = 4;
   const shRub = ([k, n, d, ids]) => `<li class="sheet-r"><div class="sheet-row"><a class="sheet-h" href="#${k}">${n}</a><button type="button" class="sheet-tg" aria-expanded="false" aria-controls="sh-${k}" aria-label="${esc(t('shOpen')(n))}" data-open="${esc(t('shOpen')(n))}" data-close="${esc(t('shClose')(n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="sheet-sub" id="sh-${k}" hidden>${ids.slice(0, SH_N).map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span>${esc(x.t)}</span></a></li>` : ''; }).join('')}<li class="sheet-all"><a href="#${k}">${t('shAll')(ids.length)} <span class="arrow">→</span></a></li></ul></li>`;
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}"><a class="sheet-start" href="#debuter">${svgi('debuter')}<span><b class="sheet-h">${t('navPc')}</b><small>${t('pcSub')}</small></span><span class="arrow" aria-hidden="true">→</span></a><ul class="sheet-list">${R.map(shRub).join('')}<li><a class="sheet-h" href="#glossaire">${t('navGl')}</a></li><li><a class="sheet-h" href="#fiches">${t('navMemo')}</a></li><li><a class="sheet-h" href="#a-propos">${nav[3]}</a></li><li><a class="sheet-h" href="#contact">${nav[4]}</a></li></ul></nav>`;
+  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}"><a class="sheet-start" href="#debuter">${svgi('debuter')}<span><b class="sheet-h">${t('navPc')}</b><small>${t('pcSub')}</small></span><span class="arrow" aria-hidden="true">→</span></a><ul class="sheet-list">${R.map(shRub).join('')}</ul><ul class="sheet-more">${MORE().map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></nav>`;
   $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#debuter">${t('navPc')}</a></li><li><a href="#glossaire">${t('navGl')}</a></li><li><a href="#fiches">${t('navMemo')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
@@ -283,6 +285,11 @@ $('#sheet').addEventListener('click', e => {
   if (e.target.closest('a')) setMenu(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false); $('#menu-btn').focus(); } });
+/* menu « Plus » (bureau) : bouton déroulant, au clavier comme à la souris ; se ferme sur Échap, au clic ailleurs ou sur un lien */
+const setMore = (open, focus) => { const b = $('.nav-more-b'), p = $('#nav-more-p'); if (!b || !p) return; b.setAttribute('aria-expanded', open); p.hidden = !open; if (!open && focus) b.focus(); };
+document.addEventListener('click', e => { const b = e.target.closest('.nav-more-b'); if (b) return setMore(b.getAttribute('aria-expanded') !== 'true'); if (!e.target.closest('#nav-more-p a') && e.target.closest('.nav-more')) return; setMore(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav-more-b[aria-expanded="true"]')) setMore(false, true); });
+$('#mainnav').addEventListener('focusout', e => { const m = e.target.closest('.nav-more'); if (m && !(e.relatedTarget && m.contains(e.relatedTarget))) setMore(false); });
 /* skip link and back-to-top: these targets are not routes, so they are handled here instead of by the hash router */
 $('#skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
 $('#to-top').addEventListener('click', e => { e.preventDefault(); scrollTo({top:0, behavior: calm() ? 'auto' : 'smooth'}); $('#main').focus({preventScroll:true}); });
@@ -528,39 +535,37 @@ function ring(active, still){
 }
 
 /* ---------- pages ---------- */
-/* === Accueil : textes propres à la page d’accueil (scène animée, piliers, jeux) === */
+/* === Accueil « Atelier » : trois portes d’entrée par besoin (Me protéger, Comprendre, M’entraîner),
+   le bandeau « Débuter » (ajouté par parcours.js avant .paths), trois articles à la une et un index court.
+   Les listes complètes vivent dans leurs pages (articles, outils, jeux, fiches, glossaire). === */
 Object.assign(UI.fr, {
   trust:['Aucun traceur, aucun cookie', 'Des outils qui tournent dans votre navigateur', 'En français et en anglais'],
-  sceneAlt:'Illustration animée : un réseau mondial de machines échange des signaux. Quand l’une d’elles est repérée comme menace, une couche de défense l’isole avant qu’elle n’atteigne le reste du réseau.',
-  sceneTag:'réseau de démonstration', sceneCount:'Menaces contenues :', sceneLeg:['Signal', 'Menace repérée', 'Isolée'], sceneLink:'Voir le cycle des vulnérabilités',
-  pilH:'Ce que vous trouverez ici',
-  pil:[
-    ['Lire', 'Des articles courts et sourcés pour saisir l’essentiel, sans prérequis.', 'Parcourir les articles'],
-    ['Essayer', 'Des outils pour manipuler les notions : risques, failles, mots de passe, en-têtes.', 'Ouvrir la boîte à outils'],
-    ['Jouer', 'Des jeux pour s’entraîner aux bons réflexes, et d’autres pour souffler.', 'Choisir un jeu']
+  sceneAlt:'Illustration animée : un réseau mondial de machines échange des signaux. Quand l’une d’elles est repérée comme menace, une couche de défense l’isole avant qu’elle n’atteigne le reste du réseau.',
+  sceneTag:'réseau de démonstration', sceneCount:'Menaces contenues :', sceneLeg:['Signal', 'Menace repérée', 'Isolée'], sceneLink:'Voir le cycle des vulnérabilités',
+  drK:'Par besoin', drT:'Que voulez-vous <em>faire</em> ?', drL:'Trois portes d’entrée. Chacune mène à quelques contenus choisis, à lire ou à essayer dans l’ordre.',
+  doors:[
+    ['Me protéger', 'Les bons réflexes du quotidien, et quoi faire si c’est déjà arrivé.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'Les fiches mémo'],
+    ['Comprendre', 'Comment naissent les attaques, et comment on les arrête, sans jargon.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'Tous les articles'],
+    ['M’entraîner', 'Des jeux et des outils pour tester vos réflexes, à votre rythme.', ['jeu-phishing','outil-mdp','jeu-attaque'], '#jeux', 'Tous les jeux']
   ],
-  hgK:'Jeux', hgT:'Apprendre en <em>jouant</em>', hgL:'Quelques minutes suffisent pour s’entraîner à repérer un piège, arrêter une attaque ou corriger un réglage risqué.', hgAll:'Tous les jeux'
+  hubLbl:'Tout le site'
 });
 Object.assign(UI.en, {
   trust:['No trackers, no cookies', 'Tools that run in your browser', 'In English and French'],
   sceneAlt:'Animated illustration: a worldwide network of machines exchanges signals. When one of them is flagged as a threat, a defence layer isolates it before it can reach the rest of the network.',
   sceneTag:'demo network', sceneCount:'Threats contained:', sceneLeg:['Signal', 'Threat flagged', 'Contained'], sceneLink:'See the vulnerability lifecycle',
-  pilH:'What you’ll find here',
-  pil:[
-    ['Read', 'Short, sourced articles that get to the heart of a topic, no background needed.', 'Browse the articles'],
-    ['Try', 'Tools to get hands-on with risk, vulnerabilities, passwords and security headers.', 'Open the toolbox'],
-    ['Play', 'Games that train sharp security reflexes, and a few just to unwind.', 'Pick a game']
+  drK:'By need', drT:'What would you like to <em>do</em>?', drL:'Three ways in. Each one leads to a few hand-picked pieces to read or try, in order.',
+  doors:[
+    ['Protect myself', 'Everyday habits that matter, and what to do if it has already happened.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'The cheat sheets'],
+    ['Understand', 'How attacks start and how they are stopped, in plain words.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'All articles'],
+    ['Practise', 'Games and tools to test your reflexes, at your own pace.', ['jeu-phishing','outil-mdp','jeu-attaque'], '#jeux', 'All games']
   ],
-  hgK:'Games', hgT:'Learn by <em>playing</em>', hgL:'A few minutes is all it takes to practise spotting a scam, stopping an attack or fixing a risky setting.', hgAll:'All games'
+  hubLbl:'The whole site'
 });
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 function home(){
-  const A = D().ARTICLES, T = TOOLS(), G = GAMES(), F = FUN();
-  /* la vitrine des jeux de l’accueil garde les quatre premiers jeux pédagogiques (une ligne, rien de plus à charger) ; les suivants sont dans la page Jeux */
-  const tl = id => T.find(x => x.id === id), main3 = ['outil-vulns','outil-risques','outil-mdp'];
-  const mini = [5,4,3,2,1].map(im => [1,2,3,4,5].map(p => `<i class="${lvl(p * im)[1]}"></i>`).join('')).join('');
-  const nums = [A.length, T.length, G.length + F.length], lbl = [t('stA'), t('stT'), t('stG')], hrefs = ['#articles','#outils','#jeux'];
-  const leg = t('sceneLeg'), v = tl('outil-vulns'), r = tl('outil-risques'), m = tl('outil-mdp');
+  const A = D().ARTICLES, nav = t('nav'), leg = t('sceneLeg');
+  const hub = [['#articles', nav[0], A.length], ['#outils', nav[1], TOOLS().length], ['#jeux', nav[2], GAMES().length + FUN().length], ['#fiches', t('navMemo')], ['#glossaire', t('navGl')]];
   return `<section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt">
   <a class="badge fade-up" href="#jeu-config"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
   <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln ln2"><em class="grad">${t('heroB')}</em></span></h1>
@@ -571,54 +576,9 @@ function home(){
    <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
    <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
-  <section class="pillars-band" aria-labelledby="pil-h"><div class="wrap"><h2 class="sr" id="pil-h">${t('pilH')}</h2><div class="pillars">${t('pil').map(([vb, d, l], k) => `<a class="pillar" href="${hrefs[k]}"><span class="pl-top">${icon(['articles','outils','jeux'][k])}<span class="pl-n"><b data-count="${nums[k]}">${nums[k]}</b><small>${lbl[k]}</small></span></span><h3>${vb}</h3><p>${d}</p><span class="pl-go">${l} <span class="arrow">→</span></span></a>`).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('pathK')}</span><h2>${t('pathT')}</h2><p class="lead">${t('pathL')}</p></div></div><div class="paths">${t('paths').map(([n, d, ids], k) => `<div class="path">${icon(['decouvrir','entreprise','pilotage'][k])}<span class="path-n" aria-hidden="true">0${k + 1}</span><h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${svgi(x.ic)}${esc(x.t)}</span></a></li>`).join('')}</ol></div>`).join('')}</div></div></section>
-  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="latest">${A.slice(0,3).map(card).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('lab')}</span><h2>${t('toolsSim')}</h2><p class="lead">${t('labLead')}</p></div><a class="more" href="#outils">${t('inRubric').outils} <span class="arrow">→</span></a></div>
-  <div class="bento">
-   ${v ? `<a class="card big" href="#outil-vulns">${icon('outil-vulns')}<h3>${esc(v.t)}</h3><p>${esc(v.d)}</p>
-    <div class="term" style="margin-top:18px"><div class="term-h"><i></i><i></i><i></i><span>${t('term')[11]}</span></div><div class="term-b" id="term"></div></div><span class="go">${t('openSim')}</span></a>` : ''}
-   ${r ? `<a class="card" href="#outil-risques">${icon('outil-risques')}<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="mini-heat" aria-hidden="true">${mini}</div><span class="go">${t('open')}</span></a>` : ''}
-   ${m ? `<a class="card" href="#outil-mdp">${icon('outil-mdp')}<h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><span class="go">${t('open')}</span></a>` : ''}
-   ${T.filter(x => !main3.includes(x.id)).map(x => toolCard(x, 'w3')).join('')}
-  </div></div></section>
-  <section class="band panel"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('hgK')}</span><h2>${t('hgT')}</h2><p class="lead">${t('hgL')}</p></div><a class="more" href="#jeux">${t('hgAll')} <span class="arrow">→</span></a></div>
-  <div class="arcade">${G.slice(0, 4).map(g => toolCard(g, 'edu tagged')).join('')}</div>
-  <div class="fun-band rv">${icon('jeux')}<div class="fb-t">${famTag('fun')}<h3><a href="#jeux-detente">${t('pause')}</a></h3><p>${t('pauseP')}</p></div><ul class="fb-list">${F.map(f => `<li><a href="#${f.id}">${svgi(f.id)}<span>${esc(f.t)}</span></a></li>`).join('')}</ul></div>
-  </div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('culture')}</span><h2>${t('beyond')}</h2><p class="lead">${t('beyondLead')}</p></div></div><ol class="essays">${A.slice(3).filter(a => !['Cybersécurité','Cybersecurity','GRC'].includes(a.cat)).map((a, i) => `<li><a class="essay" href="#article-${a.slug}"><span class="es-n">${String(i + 1).padStart(2, '0')}</span><span class="es-pic"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="es-b"><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p></span><span class="es-go">${t('read')} · ${minutes(a.corps)} ${t('min')} <span class="arrow">→</span></span></a></li>`).join('')}</ol></div></section>
-  <section class="band"><div class="wrap"><div class="cta rv"><span class="kicker">${t('coach')}</span><h2>${t('stuck')}</h2><p>${t('stuckP')}</p><div class="btns"><a class="btn glow" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></div></div></div></section>`;
-}
-
-/* ---------- home terminal (fictional demo scan) ---------- */
-function termLines(){
-  const w = t('term');
-  return [
-   [`<span class="pr">$</span> <span class="hi">${w[0]}</span>`, 500],
-   [`  ${w[1]}`, 700],
-   [`<span class="pr">$</span> <span class="hi">${w[2]}</span>`, 500],
-   [`  <span class="ko">${w[3]}</span>  ${w[4]}`, 650],
-   [`  <span class="wa">${w[5]}</span>  ${w[6]}`, 650],
-   [`  <span class="ok">${w[7]}</span>  ${w[8]}`, 650],
-   [`<span class="pr">$</span> <span class="hi">${w[9]}</span>`, 500],
-   [`  <span class="ok">✓</span> ${w[10]}`, 2600]
-  ];
-}
-let termTimer = null;
-function runTerm(){
-  clearTimeout(termTimer);
-  const el = $('#term'); if (!el) return;
-  const L = termLines();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.innerHTML = L.map(l => l[0]).join('\n'); return; }
-  let k = 0, out = [];
-  const step = () => {
-    if (!document.body.contains(el)) return;
-    if (k >= L.length){ k = 0; out = []; }
-    out.push(L[k][0]);
-    el.innerHTML = out.join('\n') + ' <span class="cur"></span>';
-    termTimer = setTimeout(step, L[k++][1]);
-  };
-  step();
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="paths doors">${t('doors').map(([n, d, ids, to, all], k) => `<div class="path">${icon(['outil-mdp','comprendre','jeux'][k])}<h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${esc(x.t)}</span></a></li>`).join('')}</ol><a class="link-arrow door-all" href="${to}">${all} <span class="arrow">→</span></a></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="latest">${A.slice(0,3).map(card).join('')}</div>
+  <nav class="hub" aria-label="${t('hubLbl')}"><ul>${hub.map(([h, n, c]) => `<li><a href="${h}">${n}${c ? ` <small data-count="${c}">${c}</small>` : ''}</a></li>`).join('')}</ul></nav></div></section>`;
 }
 
 let catF = 'all';
@@ -1235,7 +1195,8 @@ function draw(keepScroll){
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
   const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
-  document.querySelectorAll('.mainnav .nav-item > a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.mainnav .nav-item > a, .nav-more-p a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  const mb = $('.nav-more-b'); if (mb) mb.classList.toggle('on', !!$('.nav-more-p a.on'));
   setMenu(false);
   const h1 = main.querySelector('h1'), name = S('nomSite');
   document.title = h === 'accueil' || !h1 ? name : h1.textContent.replace(/\s+/g, ' ').trim() + ' · ' + name;
@@ -1246,12 +1207,12 @@ function draw(keepScroll){
     if (!first && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
   }
   last = h; first = false;
-  stagger(); reveal(); runTerm(); readProgress(); countUp();
+  stagger(); reveal(); readProgress(); countUp();
 }
 /* Section headers and card grids appear in sequence as they scroll into view. */
 function stagger(){
   main.querySelectorAll('.sec-h, .hub-g, .related .cards, .pager').forEach(el => el.classList.add('rv'));
-  main.querySelectorAll('.cards, .bento, .paths').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
+  main.querySelectorAll('.cards, .paths, .latest').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
 }
 function countUp(){
   if (calm()) return;
