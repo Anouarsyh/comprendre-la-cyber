@@ -649,31 +649,62 @@ const toFam = f => () => setTimeout(() => {
 const RK = 'cyber-risques-v1';
 const RISK_EX = {
  fr: [
-  {id:1, nom:'Rançongiciel sur le serveur de fichiers', actif:'Serveur de fichiers', p:3, i:5, t:'Réduire', own:'Responsable IT', act:'Sauvegardes hors ligne testées chaque mois'},
-  {id:2, nom:'Fuite de données clients par email', actif:'Messagerie', p:3, i:4, t:'Réduire', own:'Délégué à la protection des données', act:'Chiffrement des envois sensibles'},
-  {id:3, nom:'Panne prolongée du fournisseur cloud', actif:'Application de facturation', p:2, i:4, t:'Transférer', own:'Direction', act:'Clause de disponibilité et plan de continuité'},
-  {id:4, nom:'Mot de passe faible sur le VPN', actif:'Accès VPN', p:4, i:4, t:'Réduire', own:'Responsable IT', act:'Activer la double authentification'},
-  {id:5, nom:'Vol d’un ordinateur portable', actif:'Postes nomades', p:3, i:2, t:'Réduire', own:'Responsable IT', act:'Chiffrement des disques'},
-  {id:6, nom:'Défiguration du site vitrine', actif:'Site web', p:2, i:2, t:'Accepter', own:'Communication', act:'Revue annuelle'}
+  {id:1, nom:'Rançongiciel sur le serveur de fichiers', actif:'Serveur de fichiers', p:3, i:5, t:'Réduire', own:'Responsable IT', act:'Sauvegardes hors ligne testées chaque mois', rp:2, ri:3, revIn:90},
+  {id:2, nom:'Fuite de données clients par email', actif:'Messagerie', p:3, i:4, t:'Réduire', own:'Délégué à la protection des données', act:'Chiffrement des envois sensibles', rp:2, ri:4, revIn:180},
+  {id:3, nom:'Panne prolongée du fournisseur cloud', actif:'Application de facturation', p:2, i:4, t:'Partager', own:'Direction', act:'Clause de disponibilité et plan de continuité', rp:2, ri:3, revIn:365, acc:'Direction'},
+  {id:4, nom:'Mot de passe faible sur le VPN', actif:'Accès VPN', p:4, i:4, t:'Réduire', own:'Responsable IT', act:'Activer la double authentification', rp:2, ri:4, revIn:-10},
+  {id:5, nom:'Vol d’un ordinateur portable', actif:'Postes nomades', p:3, i:2, t:'Réduire', own:'Responsable IT', act:'Chiffrement des disques', rp:3, ri:1, revIn:180},
+  {id:6, nom:'Défiguration du site vitrine', actif:'Site web', p:2, i:2, t:'Accepter', own:'Communication', act:'Revue annuelle', rp:2, ri:2, revIn:365, acc:'Direction'}
  ],
  en: [
-  {id:1, nom:'Ransomware on the file server', actif:'File server', p:3, i:5, t:'Réduire', own:'IT manager', act:'Offline backups tested every month'},
-  {id:2, nom:'Customer data leak by email', actif:'Email', p:3, i:4, t:'Réduire', own:'Data protection officer', act:'Encrypt sensitive emails'},
-  {id:3, nom:'Prolonged cloud provider outage', actif:'Billing application', p:2, i:4, t:'Transférer', own:'Management', act:'Availability clause and continuity plan'},
-  {id:4, nom:'Weak password on the VPN', actif:'VPN access', p:4, i:4, t:'Réduire', own:'IT manager', act:'Turn on two-factor authentication'},
-  {id:5, nom:'Theft of a laptop', actif:'Mobile workstations', p:3, i:2, t:'Réduire', own:'IT manager', act:'Disk encryption'},
-  {id:6, nom:'Defacement of the company website', actif:'Website', p:2, i:2, t:'Accepter', own:'Communications', act:'Annual review'}
+  {id:1, nom:'Ransomware on the file server', actif:'File server', p:3, i:5, t:'Réduire', own:'IT manager', act:'Offline backups tested every month', rp:2, ri:3, revIn:90},
+  {id:2, nom:'Customer data leak by email', actif:'Email', p:3, i:4, t:'Réduire', own:'Data protection officer', act:'Encrypt sensitive emails', rp:2, ri:4, revIn:180},
+  {id:3, nom:'Prolonged cloud provider outage', actif:'Billing application', p:2, i:4, t:'Partager', own:'Management', act:'Availability clause and continuity plan', rp:2, ri:3, revIn:365, acc:'Management'},
+  {id:4, nom:'Weak password on the VPN', actif:'VPN access', p:4, i:4, t:'Réduire', own:'IT manager', act:'Turn on two-factor authentication', rp:2, ri:4, revIn:-10},
+  {id:5, nom:'Theft of a laptop', actif:'Mobile workstations', p:3, i:2, t:'Réduire', own:'IT manager', act:'Disk encryption', rp:3, ri:1, revIn:180},
+  {id:6, nom:'Defacement of the company website', actif:'Website', p:2, i:2, t:'Accepter', own:'Communications', act:'Annual review', rp:2, ri:2, revIn:365, acc:'Management'}
  ]
 };
 const lvl = s => { const L = t('levels'); return s >= 17 ? [L[0],'c4'] : s >= 10 ? [L[1],'c3'] : s >= 5 ? [L[2],'c2'] : [L[3],'c1']; };
 const treatName = v => t('treat')[v] || v;
 let risks = [], editId = null, lastDel = null, rq = '';
-const freshRisks = () => JSON.parse(JSON.stringify(RISK_EX[LANG]));
+/* Vocabulaire ISO/IEC 27005:2022 (§ 3.2.7, options de traitement) : modifier (réduire), conserver (accepter), éviter, partager.
+   Les clés enregistrées restent les anciennes (« Réduire », « Éviter », « Accepter ») ; « Transférer » (ancien terme) devient « Partager ».
+   Risque résiduel (§ 3.1.17) : le risque qui reste après traitement, noté ici rp × ri. Date de revue : rev (AAAA-MM-JJ). Accepté par : acc. */
+const TREATS = ['Réduire', 'Partager', 'Éviter', 'Accepter'];
+const isoDay = ms => { const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+/* Conversion des registres déjà enregistrés (clé cyber-risques-v1, format du lot 1 et d’avant) : on garde les champs connus,
+   on corrige les valeurs hors bornes, on ajoute les nouveaux champs seulement s’ils sont valides. Une entrée illisible est écartée. */
+function riskMigrate(list){
+  if (!Array.isArray(list)) return null;
+  const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : typeof v === 'number' ? String(v) : '';
+  const lv = v => { const n = Math.round(+v); return n >= 1 && n <= 5 ? n : null; };
+  const out = [], seen = new Set();
+  for (const r of list){
+    if (!r || typeof r !== 'object') continue;
+    const nom = str(r.nom, 200).trim(); if (!nom) continue;
+    let id = Math.round(+r.id); if (!(id > 0) || seen.has(id)) id = Math.max(0, ...seen) + 1;
+    seen.add(id);
+    const t0 = str(r.t, 20), t = t0 === 'Transférer' ? 'Partager' : TREATS.includes(t0) ? t0 : 'Réduire';
+    const x = {id, nom, actif: str(r.actif, 200), p: lv(r.p) || 3, i: lv(r.i) || 3, t, own: str(r.own, 200), act: str(r.act, 400)};
+    const rp = lv(r.rp), ri = lv(r.ri);
+    if (rp && ri){ x.rp = rp; x.ri = ri; }
+    if (typeof r.rev === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.rev) && !isNaN(Date.parse(r.rev))) x.rev = r.rev;
+    const acc = str(r.acc, 200).trim(); if (acc) x.acc = acc;
+    out.push(x);
+  }
+  return out;
+}
+const freshRisks = () => riskMigrate(RISK_EX[LANG].map(r => ({...r, rev: r.revIn === undefined ? undefined : isoDay(Date.now() + r.revIn * 864e5)})));
+/* revue à faire : date passée (ou aujourd’hui) */
+const revDue = r => !!r.rev && r.rev <= isoDay(Date.now());
+const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'short', year:'numeric'});
 const RKE = 'cyber-risques-modifie';
 const edited = v => store.set(RKE, v);
 
 function viewRisks(){
   const opt = sel => [1,2,3,4,5].map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
+  const optRes = () => `<option value="">${t('rResNone')}</option>` + opt(0);
   return head(t('rK'), t('rT'), t('rL'), 'outil-risques') +
   `<div class="wrap" style="padding-bottom:48px"><div class="tool">
   <form class="panelbox form" id="rf"><h3 class="full" id="rf-t">${t('rNew')}</h3>
@@ -682,8 +713,14 @@ function viewRisks(){
    <label>${t('rOwner')}<input id="r-own"></label>
    <label>${t('rP')}<select id="r-p">${opt(3)}</select></label>
    <label>${t('rI')}<select id="r-i">${opt(3)}</select></label>
-   <label>${t('rTreat')}<select id="r-t">${['Réduire','Transférer','Éviter','Accepter'].map(v => `<option value="${v}">${treatName(v)}</option>`).join('')}</select></label>
+   <label>${t('rTreat')}<select id="r-t">${TREATS.map(v => `<option value="${v}">${treatName(v)}</option>`).join('')}</select></label>
    <label class="full">${t('rAct')}<input id="r-act"></label>
+   <fieldset class="full r-res"><legend>${t('rRes')}</legend><p class="note">${t('rResH')}</p>
+    <label>${t('rP')}<select id="r-rp">${optRes()}</select></label>
+    <label>${t('rI')}<select id="r-ri">${optRes()}</select></label>
+    <label>${t('rRev')}<input id="r-rev" type="date"></label>
+    <label>${t('rAcc')}<input id="r-acc" placeholder="${t('rAccPh')}"></label>
+   </fieldset>
    <div class="full btns"><button type="submit" id="r-save">${t('rAdd')}</button><button type="button" class="alt" id="r-cancel" hidden>${t('rCancel')}</button></div>
   </form>
   <div class="panelbox"><h3>${t('rMatrix')}</h3><div class="heat" id="heat"></div><p class="note" style="margin-top:8px">${t('rScore')}</p></div>
@@ -693,6 +730,7 @@ function viewRisks(){
   <p class="note">${t('rNote')}</p>
   <div id="r-table"></div><textarea id="r-out" rows="6" hidden readonly aria-label="${t('rCsvA')}"></textarea></div>`;
 }
+const resCell = r => { if (!r.rp) return `<span class="muted">${t('rResNone')}</span>`; const [l, c] = lvl(r.rp * r.ri); return `<span class="pill ${c}">${r.rp * r.ri} · ${l}</span>`; };
 function drawRisks(){
   const cells = [];
   for (let im = 5; im >= 1; im--){
@@ -706,22 +744,24 @@ function drawRisks(){
   $('#heat').innerHTML = cells.join('') + `<div class="ax" style="grid-column:2/-1">${t('rProbAxis')}</div>`;
   const q = rq.toLowerCase(), cols = t('rCols');
   const rows = risks.filter(r => !q || (r.nom + r.actif + r.own + r.act).toLowerCase().includes(q)).sort((a, b) => b.p * b.i - a.p * a.i);
-  $('#r-table').innerHTML = rows.length ? `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => { const [l,c] = lvl(r.p * r.i); return `<tr class="click" data-id="${r.id}"><td>R${r.id}</td><td>${esc(r.nom)}</td><td>${esc(r.actif)}</td><td><span class="pill ${c}">${r.p * r.i} · ${l}</span></td><td>${esc(treatName(r.t))}</td><td>${esc(r.own)}</td><td>${esc(r.act)}</td><td><span class="r-acts"><button type="button" class="alt" data-edit="${r.id}" aria-label="${t('rEdit')} R${r.id}">${t('rEdit')}</button><button type="button" class="ghost" data-del="${r.id}" aria-label="${t('rDel')} R${r.id}">${t('rDel')}</button></span></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('rNone')}</p>`;
+  $('#r-table').innerHTML = rows.length ? `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => { const [l,c] = lvl(r.p * r.i); return `<tr class="click" data-id="${r.id}"><td>R${r.id}</td><td>${esc(r.nom)}</td><td>${esc(r.actif)}</td><td><span class="pill ${c}">${r.p * r.i} · ${l}</span></td><td>${resCell(r)}</td><td>${esc(treatName(r.t))}${r.acc ? `<br><span class="note">${t('rAccBy')(esc(r.acc))}</span>` : ''}</td><td>${esc(r.own)}</td><td>${esc(r.act)}</td><td>${r.rev ? `<span class="${revDue(r) ? 'r-due' : ''}">${fmtDay(r.rev)}${revDue(r) ? ` · ${t('rDue')}` : ''}</span>` : '<span class="muted">—</span>'}</td><td><span class="r-acts"><button type="button" class="alt" data-edit="${r.id}" aria-label="${t('rEdit')} R${r.id}">${t('rEdit')}</button><button type="button" class="ghost" data-del="${r.id}" aria-label="${t('rDel')} R${r.id}">${t('rDel')}</button></span></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('rNone')}</p>`;
   $('#r-undo').hidden = !lastDel;
   store.set(RK, risks);
 }
 function resetForm(){
-  editId = null; $('#rf').reset(); $('#r-p').value = 3; $('#r-i').value = 3;
+  editId = null; $('#rf').reset(); $('#r-p').value = 3; $('#r-i').value = 3; $('#r-rp').value = ''; $('#r-ri').value = '';
   $('#rf-t').textContent = t('rNew'); $('#r-save').textContent = t('rAdd'); $('#r-cancel').hidden = true;
 }
 function initRisks(){
-  risks = (store.get(RKE, false) && store.get(RK, null)) || freshRisks();
+  risks = (store.get(RKE, false) && riskMigrate(store.get(RK, null))) || freshRisks();
   $('#rf').addEventListener('submit', e => {
     e.preventDefault();
-    const v = {nom:$('#r-nom').value.trim(), actif:$('#r-actif').value.trim(), own:$('#r-own').value.trim(), p:+$('#r-p').value, i:+$('#r-i').value, t:$('#r-t').value, act:$('#r-act').value.trim()};
+    const v = {nom:$('#r-nom').value.trim(), actif:$('#r-actif').value.trim(), own:$('#r-own').value.trim(), p:+$('#r-p').value, i:+$('#r-i').value, t:$('#r-t').value, act:$('#r-act').value.trim(),
+      rp:+$('#r-rp').value || undefined, ri:+$('#r-ri').value || undefined, rev:$('#r-rev').value || undefined, acc:$('#r-acc').value.trim() || undefined};
     if (!v.nom) return;
-    if (editId) Object.assign(risks.find(r => r.id === editId), v);
-    else risks.push({id: risks.reduce((m, r) => Math.max(m, r.id), 0) + 1, ...v});
+    if (!v.rp || !v.ri) v.rp = v.ri = undefined;
+    if (editId){ const r = risks.find(x => x.id === editId); ['rp', 'ri', 'rev', 'acc'].forEach(k => delete r[k]); Object.assign(r, riskMigrate([{...v, id: editId}])[0]); }
+    else risks.push(riskMigrate([{...v, id: risks.reduce((m, r) => Math.max(m, r.id), 0) + 1}])[0]);
     edited(true); resetForm(); drawRisks();
   });
   $('#r-cancel').addEventListener('click', resetForm);
@@ -732,6 +772,7 @@ function initRisks(){
     const ed = e.target.closest('[data-edit]'), tr = ed || e.target.closest('tr[data-id]'); if (!tr) return;
     const r = risks.find(x => x.id === +(ed ? ed.dataset.edit : tr.dataset.id)); if (!r) return; editId = r.id;
     $('#r-nom').value = r.nom; $('#r-actif').value = r.actif; $('#r-own').value = r.own; $('#r-p').value = r.p; $('#r-i').value = r.i; $('#r-t').value = r.t; $('#r-act').value = r.act;
+    $('#r-rp').value = r.rp || ''; $('#r-ri').value = r.ri || ''; $('#r-rev').value = r.rev || ''; $('#r-acc').value = r.acc || '';
     $('#rf-t').textContent = t('rEdit') + ' R' + r.id; $('#r-save').textContent = t('rSave'); $('#r-cancel').hidden = false;
     $('#rf').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
     if (ed) $('#r-nom').focus({preventScroll:true});
@@ -741,7 +782,7 @@ function initRisks(){
   $('#r-reset').addEventListener('click', () => { risks = freshRisks(); lastDel = null; edited(false); resetForm(); drawRisks(); });
   $('#r-csv').addEventListener('click', () => {
     const q = s => '"' + String(s).replace(/"/g, '""') + '"';
-    const csv = [t('rCsvHead'), ...risks.map(r => ['R' + r.id, r.nom, r.actif, r.p, r.i, r.p * r.i, lvl(r.p * r.i)[0], treatName(r.t), r.own, r.act].map(q).join(';'))].join('\n');
+    const csv = [t('rCsvHead'), ...risks.map(r => ['R' + r.id, r.nom, r.actif, r.p, r.i, r.p * r.i, lvl(r.p * r.i)[0], treatName(r.t), r.own, r.act, r.rp ? r.rp * r.ri : '', r.rp ? lvl(r.rp * r.ri)[0] : '', r.acc || '', r.rev || ''].map(q).join(';'))].join('\n');
     const out = $('#r-out'), b = $('#r-csv');
     const show = () => { out.hidden = false; out.value = csv; out.select(); b.textContent = t('rCopyBelow'); };
     if (navigator.clipboard) navigator.clipboard.writeText(csv).then(() => { b.textContent = t('rCopied'); setTimeout(() => b.textContent = t('rCsv'), 1800); }, show); else show();
@@ -753,11 +794,15 @@ function initRisks(){
 const EXPO = {internet:1, interne:0.75, isole:0.5};
 const CRIT = {critique:1.2, important:1, standard:0.8};
 const EXPL = {aucun:0, public:1.5, actif:3};
+/* Priorité 0 (« urgence ») : faille exploitée activement (par exemple listée au catalogue KEV de la CISA) ET exposée sur Internet.
+   C’est l’esprit de la décision « Act » de l’arbre SSVC de la CISA (2022) : corriger au plus vite, avec une mesure de contournement immédiate.
+   Le délai de 24 à 72 h est un exemple de politique, à adapter. */
 function prio(v){
   const s = v.cvss * EXPO[v.expo] * CRIT[v.crit] + EXPL[v.expl];
-  const p = (v.expl === 'actif' && v.expo === 'internet') || s >= 10 ? 1 : s >= 7 ? 2 : s >= 4 ? 3 : 4;
-  return {s, p, d: t('delays')[p], c:['', 'c4', 'c3', 'c2', 'c1'][p]};
+  const p = v.expl === 'actif' && v.expo === 'internet' ? 0 : s >= 10 ? 1 : s >= 7 ? 2 : s >= 4 ? 3 : 4;
+  return {s, p, d: t('delays')[p], c:['c4 urgent', 'c4', 'c3', 'c2', 'c1'][p]};
 }
+const prioName = p => p === 0 ? t('vUrgent') : t('vPrio') + ' ' + p;
 let stage = 2;
 function viewVulns(){
   const sel = (id, key, v) => `<select id="${id}">${Object.entries(t(key)).map(([k, x]) => `<option value="${k}"${k === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
@@ -765,6 +810,10 @@ function viewVulns(){
   `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div id="ring-box">${ring(stage)}</div><div class="panelbox" id="stage" aria-live="polite"></div></div>
   <h2 style="margin-top:40px">${t('vCalc')}</h2>
   <div class="tool"><div class="panelbox form" id="pf">
+   <label class="full">${t('cvVec')}<input id="v-vec" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="400" placeholder="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N" aria-describedby="v-vec-h"></label>
+   <p class="full note" id="v-vec-h">${t('cvHelp')}</p>
+   <div class="full btns cv-ex" role="group" aria-label="${t('cvExL')}">${t('cvEx').map(([k, x]) => `<button type="button" class="ghost" data-cv="${k}">${x}</button>`).join('')}</div>
+   <div class="full cv-out" id="v-vec-out" aria-live="polite"></div>
    <label>${t('vCvss')}<input id="v-cvss" type="number" min="0" max="10" step="0.1" value="8.1"></label>
    <label>${t('vExpl')}${sel('v-expl', 'EXPL', 'public')}</label>
    <label>${t('vExpo')}${sel('v-expo', 'EXPO', 'internet')}</label>
@@ -793,7 +842,37 @@ function drawStage(){
 function drawPrio(){
   const v = {cvss: Math.min(10, Math.max(0, +$('#v-cvss').value || 0)), expl:$('#v-expl').value, expo:$('#v-expo').value, crit:$('#v-crit').value};
   const r = prio(v);
-  $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${t('vPrio')} ${r.p}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>`;
+  $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${prioName(r.p)}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>`;
+}
+/* ---------- lecteur de vecteur CVSS 4.0 (moteur dans cvss4.js, chargé à la demande) ---------- */
+const cvLib = () => typeof CVSS4 !== 'undefined' ? CVSS4 : null;
+function loadCvss(){
+  if (cvLib()) return Promise.resolve(cvLib());
+  const tag = window.CYLazy && document.querySelector('script[type="text/x-lazy"][data-lib="cvss4"]');
+  return tag ? CYLazy.load(tag).then(cvLib) : Promise.resolve(null);
+}
+const CV_EXPL = {A:'actif', P:'public', U:'aucun'};
+function drawVec(){
+  const out = $('#v-vec-out'), raw = $('#v-vec').value.trim(); if (!out) return;
+  if (!raw){ out.innerHTML = ''; return; }
+  const C = cvLib();
+  if (!C){ out.innerHTML = `<p class="note">${t('cvLoading')}</p>`; loadCvss().then(c => { if (c) drawVec(); else out.innerHTML = `<p class="note">${t('cvNoLib')}</p>`; }); return; }
+  const T = C.TXT[LANG], r = C.parse(raw);
+  if (!r.ok){
+    const msg = e => { const f = T.err[e.code]; return typeof f === 'function' ? f(e.metric || e.value || '', e.value || '') : f; };
+    out.innerHTML = `<div class="cv-err" role="alert"><strong>${t('cvBad')}</strong><ul>${r.errors.slice(0, 6).map(e => `<li>${esc(msg(e))}</li>`).join('')}</ul></div>`;
+    return;
+  }
+  const sc = C.score(r.metrics), sev = C.severity(sc), sevC = {none:'c1', low:'c1', medium:'c2', high:'c3', critical:'c4'}[sev];
+  const rows = C.ORDER.filter(k => r.metrics[k] && (C.GROUP(k) === 'base' || r.metrics[k] !== 'X'));
+  const groups = ['base', 'threat', 'env', 'supp'].map(g => [g, rows.filter(k => C.GROUP(k) === g)]).filter(([, l]) => l.length);
+  out.innerHTML = `<div class="cv-sum"><span class="pill ${sevC}">${fmt(sc)} · ${T.sev[sev]}</span> <span class="mono note">${esc(T.nom[r.nomenclature])}</span></div>
+  ${r.warnings.map(w => `<p class="note">${esc(T.err[w.code])}</p>`).join('')}
+  ${groups.map(([g, l]) => `<h4 class="cv-g">${T.groups[g]}</h4><dl class="cv-dl">${l.map(k => { const d = C.describe(k, r.metrics[k], LANG); return `<div><dt><span class="mono">${k}:${esc(r.metrics[k])}</span> ${esc(d.name)}</dt><dd>${esc(d.value)}</dd></div>`; }).join('')}</dl>`).join('')}
+  <p class="note">${t('cvNote')(r.nomenclature)}</p>`;
+  $('#v-cvss').value = sc;
+  if (r.metrics.E && CV_EXPL[r.metrics.E]) $('#v-expl').value = CV_EXPL[r.metrics.E];
+  drawPrio();
 }
 const IK = 'cyber-vulns-injectees';
 const PRESETS = {
@@ -804,7 +883,7 @@ const PRESETS = {
       log:{name:'Vulnerable logging component', asset:'Internal application server', cvss:9.0, expl:'actif', expo:'interne', crit:'important', desc:'An old version of the logging library lets a crafted message run code remotely.'},
       tls:{name:'Old TLS version still enabled', asset:'Second-floor printer', cvss:5.3, expl:'aucun', expo:'interne', crit:'standard', desc:'The admin interface still accepts TLS 1.0, which weakens the encryption of the exchanges.'}}
 };
-const DUEDAYS = [0, 7, 30, 90, 180];
+const DUEDAYS = [3, 7, 30, 90, 180];
 const dueDate = (p, from) => new Date((from || Date.now()) + DUEDAYS[p] * 864e5).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'});
 function applyPreset(k){
   const v = PRESETS[LANG][k];
@@ -846,7 +925,11 @@ function initVulns(){
     else return;
     drawStage();
   });
-  $('#pf').addEventListener('input', drawPrio);
+  $('#pf').addEventListener('input', e => { if (e.target.id === 'v-vec') drawVec(); else drawPrio(); });
+  $('#pf').addEventListener('click', e => {
+    const b = e.target.closest('[data-cv]'); if (!b) return;
+    loadCvss().then(C => { const x = C && C.EXAMPLES.find(v => v.id === b.dataset.cv); if (x){ $('#v-vec').value = x.v; drawVec(); } else drawVec(); });
+  });
   $('#i-pre').addEventListener('change', e => applyPreset(e.target.value));
   $('#i-go').addEventListener('click', () => {
     const name = $('#i-name').value.trim();
@@ -922,7 +1005,10 @@ const REFBITS = [8 * Math.log2(94), 12 * Math.log2(26), 4 * Math.log2(7776), 6 *
    Mesures publiques pour une seule carte RTX 4090, forum hashcat, 29 décembre 2022 (https://hashcat.net/forum/post-56468.html) :
    MD5 149,8 GH/s ; SHA2-256 21,2 GH/s ; bcrypt 185,1 kH/s à 32 itérations (coût 5), soit environ 5 800/s au coût 10 (1 024 itérations).
    Arrondis volontaires, à lire comme des ordres de grandeur. Libellés : UI.*.crack (ui-text.js). */
-const CRACK = {date:'2022-12', md5:1.5e11, sha256:2e10, bcrypt10:5e3};
+/* PBKDF2-HMAC-SHA256 à 600 000 itérations (réglage recommandé par l’OWASP Password Storage Cheat Sheet) : pas de mesure publique
+   dans la même série ; estimation déduite de la vitesse SHA-256 ci-dessus. Chaque itération coûte deux calculs SHA-256
+   (HMAC, états intérieur et extérieur précalculés), soit 1,2 million de calculs par essai : 2e10 / 1,2e6 ≈ 17 000 essais par seconde. */
+const CRACK = {date:'2022-12', md5:1.5e11, sha256:2e10, bcrypt10:5e3, pbkdf2:Math.round(2e10 / 1.2e6), pbkdf2Iter:600000};
 function dur(bits, speed){
   const s = Math.pow(2, bits - 1) / (speed || CRACK.md5), w = t('dur');
   if (s < 1) return w.lt1;
@@ -1043,50 +1129,7 @@ function initPwd(){
 }
 
 /* ---------- game: phishing ---------- */
-let pIdx = 0, pScore = 0, pDone = false;
-/* Les deux réponses ont le même style : seule une icône de couleur douce les distingue (aucune ne paraît « proposée ») */
-const PH_ICO = {
-  ok: '<svg class="ph-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>',
-  ph: '<svg class="ph-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'
-};
-function viewPhish(){
-  return head(t('phK'), t('phT'), t('phL'), 'jeu-phishing') + `<div class="wrap" style="padding-bottom:48px" id="pg"></div>`;
-}
-function drawPhish(){
-  const P = D().PHISH, g = $('#pg');
-  if (pIdx >= P.length){
-    const m = pScore === P.length ? t('phPerfect') : pScore >= 6 ? t('phGood') : t('phLow');
-    g.innerHTML = `<div class="result"><div class="big">${pScore} / ${P.length}</div><div>${m}</div></div><div class="btns" style="margin-top:16px"><button type="button" id="p-again">${t('again')}</button><a class="btn alt" href="#article-reperer-phishing">${t('readArticle')}</a></div>`;
-    return;
-  }
-  const e = P[pIdx];
-  g.innerHTML = `<p class="small muted" id="p-of">${t('phOf')(pIdx + 1, P.length, pScore)}</p><div class="prog"><div style="width:${pIdx / P.length * 100}%"></div></div>
-  <div class="mail" id="p-mail" tabindex="-1" role="group" aria-labelledby="p-of p-subj"><div class="mail-h"><span><span class="muted">${t('from')}</span> ${esc(e.de)}</span><b id="p-subj">${esc(e.objet)}</b></div><div class="mail-b">${e.corps}${e.pj ? `\n<span class="att">${t('att')} ${esc(e.pj)}</span>` : ''}</div></div>
-  ${pDone ? '' : `<div class="btns ph-ans" style="margin-top:16px"><button type="button" class="alt" data-a="0">${PH_ICO.ok}${t('legit')}</button><button type="button" class="alt" data-a="1">${PH_ICO.ph}${t('phish')}</button></div>`}<div id="p-fb"></div>`;
-}
-function phishFeedback(good){
-  const P = D().PHISH, e = P[pIdx];
-  $('#p-fb').innerHTML = `<div class="fb${good ? '' : ' bad'}"><strong>${good ? t('right') : t('wrong')}${t('sep')}${e.piege ? t('wasPh') : t('wasOk')}.</strong><ul>${e.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul><button type="button" id="p-next">${pIdx + 1 < P.length ? t('nextMail') : t('myScore')}</button></div>`;
-}
-function initPhish(){
-  pIdx = 0; pScore = 0; pDone = false;
-  $('#pg').addEventListener('click', ev => {
-    if (ev.target.id === 'p-again'){ pIdx = 0; pScore = 0; pDone = false; drawPhish(); return; }
-    if (ev.target.id === 'p-next'){
-      pIdx++; pDone = false; drawPhish();
-      /* nouvel email : on remonte en haut de sa carte (l’expéditeur est le premier indice) et on y place le focus */
-      const m = $('#p-mail') || $('#pg .result');
-      if (m){ if (m.scrollIntoView) m.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); if (!m.hasAttribute('tabindex')) m.tabIndex = -1; m.focus({preventScroll: true}); }
-      return;
-    }
-    const b = ev.target.closest('[data-a]'); if (!b || pDone) return;
-    const e = D().PHISH[pIdx], good = (b.dataset.a === '1') === e.piege;
-    if (good) pScore++;
-    pDone = true; drawPhish(); phishFeedback(good);
-    $('#p-next').focus();
-  });
-  drawPhish();
-}
+/* Le jeu « Phishing ou pas ? » (niveaux débutant et pro) est dans game-phish.js, chargé à la demande ; ses emails de base restent dans data.js (PHISH). */
 
 /* ---------- game: attack chain ---------- */
 let cIdx = 0, cPicks = [];
@@ -1095,11 +1138,13 @@ function viewChain(){
 }
 function drawChain(){
   const C = D().CHAIN;
-  const nodes = C.map((s, k) => `<div class="${k < cPicks.length ? (cPicks[k] ? 'ok' : 'ko') : k === cIdx ? 'now' : ''}">${k + 1}. ${esc(s.etape)}</div>`).join('');
+  /* réussite ou échec dit aussi en texte (pas seulement par la couleur) */
+  const nodes = C.map((s, k) => `<div class="${k < cPicks.length ? (cPicks[k] ? 'ok' : 'ko') : k === cIdx ? 'now' : ''}">${k + 1}. ${esc(s.etape)}${k < cPicks.length ? ` <span aria-hidden="true">${cPicks[k] ? '✓' : '✗'}</span><span class="vp-sr">${cPicks[k] ? t('chOkSr') : t('chKoSr')}</span>` : ''}</div>`).join('');
   const g = $('#cg');
   if (cIdx >= C.length){
-    const n = cPicks.filter(Boolean).length, first = cPicks.indexOf(true);
-    g.innerHTML = `<div class="chain">${nodes}</div><div class="result"><div class="big">${n} / ${C.length}</div><div>${first < 0 ? t('chLost') : t('chWon')(first + 1, esc(C[first].etape))}</div></div><div class="btns" style="margin-top:16px"><button type="button" id="c-again">${t('again')}</button></div>`;
+    /* l’armement se passe chez l’attaquant : la bonne réponse y est juste, mais elle n’arrête pas l’attaque */
+    const n = cPicks.filter(Boolean).length, first = cPicks.findIndex((g, k) => g && C[k].stop !== false);
+    g.innerHTML = `<div class="chain">${nodes}</div><div class="result"><div class="big">${n} / ${C.length}</div><div>${first < 0 ? t('chLost') : t('chWon')(first + 1, esc(C[first].etape))}</div></div><p class="note">${t('chSrc')}</p><div class="btns" style="margin-top:16px"><button type="button" id="c-again">${t('again')}</button></div>`;
     return;
   }
   const s = C[cIdx], answered = cPicks.length > cIdx;
@@ -1169,7 +1214,9 @@ function related(h){
 const ROUTES = {
   'accueil': [home], 'articles': [articles, initArticles], 'outils': [outils], 'jeux': [jeux], 'jeux-pedagogiques': [jeux, toFam('edu')], 'jeux-detente': [jeux, toFam('fun')],
   'outil-risques': [viewRisks, initRisks], 'outil-vulns': [viewVulns, initVulns], 'outil-mdp': [viewPwd, initPwd],
-  'jeu-phishing': [viewPhish, initPhish], 'jeu-attaque': [viewChain, initChain],
+  /* jeu-phishing : script chargé à la demande (game-phish.js) ; la clé est réservée ici pour garder l’ordre des jeux (sommaire, plan du site) */
+  'jeu-phishing': null,
+  'jeu-attaque': [viewChain, initChain],
   'a-propos': [about], 'contact': [contact]
 };
 let last = '', first = true;
@@ -1300,7 +1347,7 @@ new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-
 window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks: [],
+  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks: [], riskMigrate,
   get LANG(){ return LANG; },
   here: here_, anchor: anchor_,
   route(id, view, init){ ROUTES[id] = [view, init]; }

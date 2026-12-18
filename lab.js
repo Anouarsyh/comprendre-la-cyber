@@ -61,7 +61,16 @@ const S = {
   rule:{plain:'mot tel quel', cap:'majuscule au début', up:'tout en majuscules', leet:'leet speak', capleet:'majuscule + leet speak', rev:'mot à l’envers', combo:'deux mots collés'},
   suf:'suffixe', empty:'Tapez un mot de passe pour lancer le test.', back:'← Tous les outils', std:'Voir ce que disent les normes',
   pTries:'Essais', pTime:'Temps écoulé', pStrat:'Stratégie en cours', stopped:'arrêté',
-  resStop:(n, t) => `Attaque arrêtée après ${n} essais en ${t}. Le mot de passe n’avait pas été trouvé jusque-là.`
+  resStop:(n, t) => `Attaque arrêtée après ${n} essais en ${t}. Le mot de passe n’avait pas été trouvé jusque-là.`,
+  slowT:'Hachage rapide ou lent : mesurez-le ici', slowL:'Votre navigateur sait calculer une empreinte rapide (SHA-256) et une empreinte volontairement lente (PBKDF2, 600 000 itérations, le réglage recommandé par l’OWASP). Le test utilise un texte d’exemple et un sel tiré au hasard, pas votre mot de passe, et ne garde rien. Il prend environ une seconde.',
+  slowRun:'Mesurer dans mon navigateur', slowBusy:'Mesure en cours…', slowNo:'Votre navigateur ne propose pas le module de calcul cryptographique nécessaire (Web Crypto) : la mesure n’est pas possible ici.', slowErr:'La mesure a échoué. Réessayez.',
+  slowCols:['Empreinte','Dans votre navigateur','Avec une carte graphique haut de gamme'],
+  slowFast:'SHA-256 (rapide, un seul calcul)', slowSlow:n => `PBKDF2-HMAC-SHA256, ${n} itérations (lent, salé)`,
+  slowPer:(t, r) => `${t} par essai, soit environ ${r} essais par seconde`,
+  slowGpu:r => `environ ${r} essais par seconde`,
+  slowRatio:x => `Ici, l’empreinte lente coûte environ ${x} fois plus cher que la rapide. Pour vous, à la connexion, c’est une fraction de seconde ; pour un attaquant qui essaie des milliards de mots de passe, c’est la différence entre quelques minutes et des années.`,
+  slowPw:(a, b) => `Pour le mot de passe testé plus haut : environ ${a} avec SHA-256, ${b} avec PBKDF2 à 600 000 itérations.`,
+  slowNote:'Chiffres de la carte graphique : SHA-256 mesuré sur une RTX 4090 (forum hashcat, décembre 2022) ; PBKDF2 estimé à partir de cette mesure (chaque itération coûte deux calculs SHA-256), ce n’est pas une mesure. La mesure dans votre navigateur compte aussi le coût de chaque appel : elle sous-estime l’écart réel. bcrypt, scrypt et Argon2id ne sont pas disponibles dans Web Crypto ; Argon2id (19 Mio, 2 itérations) est le premier choix de l’OWASP, PBKDF2 le choix quand une conformité FIPS 140 est exigée.'
  },
  en: {
   K:'Toolbox', T:'Password cracking lab', Lead:'See, step by step, how an attacker guesses a stolen password: first the most common ones, then a dictionary with transformation rules, and finally brute force. Everything runs in your browser; nothing is sent.',
@@ -84,7 +93,16 @@ const S = {
   rule:{plain:'word as is', cap:'capital first letter', up:'all capitals', leet:'leet speak', capleet:'capital + leet speak', rev:'word reversed', combo:'two words joined'},
   suf:'suffix', empty:'Type a password to start the test.', back:'← All tools', std:'See what the standards say',
   pTries:'Guesses', pTime:'Elapsed time', pStrat:'Current strategy', stopped:'stopped',
-  resStop:(n, t) => `Attack stopped after ${n} guesses in ${t}. The password had not been found by then.`
+  resStop:(n, t) => `Attack stopped after ${n} guesses in ${t}. The password had not been found by then.`,
+  slowT:'Fast or slow hashing: measure it here', slowL:'Your browser can compute a fast fingerprint (SHA-256) and a deliberately slow one (PBKDF2, 600,000 iterations, the setting recommended by OWASP). The test uses a sample text and a random salt, not your password, and keeps nothing. It takes about a second.',
+  slowRun:'Measure in my browser', slowBusy:'Measuring…', slowNo:'Your browser does not offer the cryptography module needed (Web Crypto): the measurement is not possible here.', slowErr:'The measurement failed. Try again.',
+  slowCols:['Fingerprint','In your browser','With a high-end graphics card'],
+  slowFast:'SHA-256 (fast, a single computation)', slowSlow:n => `PBKDF2-HMAC-SHA256, ${n} iterations (slow, salted)`,
+  slowPer:(t, r) => `${t} per guess, about ${r} guesses per second`,
+  slowGpu:r => `about ${r} guesses per second`,
+  slowRatio:x => `Here, the slow fingerprint costs about ${x} times more than the fast one. For you, at sign-in, it is a fraction of a second; for an attacker trying billions of passwords, it is the difference between minutes and years.`,
+  slowPw:(a, b) => `For the password tested above: about ${a} with SHA-256, ${b} with PBKDF2 at 600,000 iterations.`,
+  slowNote:'Graphics card figures: SHA-256 measured on an RTX 4090 (hashcat forum, December 2022); PBKDF2 estimated from that measurement (each iteration costs two SHA-256 computations), it is not a measurement. The in-browser measurement also counts the cost of each call, so it understates the real gap. bcrypt, scrypt and Argon2id are not available in Web Crypto; Argon2id (19 MiB, 2 iterations) is OWASP’s first choice, PBKDF2 the choice when FIPS 140 compliance is required.'
  }
 };
 const s = k => S[L()][k];
@@ -109,6 +127,9 @@ function view(){
    <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div></div>
   <div class="result lab-res" id="lb-res" aria-live="polite"><p style="margin:0">${s('empty')}</p></div>
   <h2 style="margin-top:40px">${svgi('outil-labo')} ${s('estT')}</h2><p>${s('estL')}</p><div id="lb-est"></div>
+  <h2 style="margin-top:40px" id="lb-slow-h">${svgi('outil-labo')} ${s('slowT')}</h2><p>${s('slowL')}</p>
+  <div class="btns"><button type="button" class="alt" id="lb-slow">${s('slowRun')}</button></div>
+  <div id="lb-slow-out" aria-live="polite"></div>
   <h2 style="margin-top:40px">${svgi('outil-mdp')} ${s('hashT')}</h2><p>${s('hashL')}</p><pre class="hash mono" id="lb-hash">…</pre><p class="note">${s('hashNote')}</p>
   <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-mdp">${s('std')}</a></div></div></div>`;
 }
@@ -261,8 +282,44 @@ function done(R, i, rule){
   const found = i >= 0;
   $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
   const G = found ? R.total : entropyGuesses(R.pw);
+  lastG = G;
   const cols = s('estCols');
   $('#lb-est').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${CY.t('crack').map(([k, n, lbl]) => { const v = CY.CRACK[k], x = G / v; return `<tr><td>${n}</td><td class="mono">${lbl}</td><td><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${secs(x)}</span></td></tr>`; }).join('')}</tbody></table><p class="note">${CY.t('crackSrc')}</p><p class="note">${s('estNote')(G > 1e15 ? '≈ 10^' + Math.round(Math.log10(G)) : nf(G)).replace('{basis}', found ? s('basisFound') : s('basisEnt'))}</p>`;
+}
+/* ---------- mesure en direct : empreinte rapide (SHA-256) contre empreinte lente (PBKDF2), Web Crypto natif ---------- */
+let lastG = 0, slowBusy = false;
+const dur = x => x < 1 ? CY.fmt(Math.round(x * 1000 * 10) / 10) + ' µs' : x < 1000 ? CY.fmt(Math.round(x * 10) / 10) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' s';
+async function measureSlow(iter){
+  const sub = window.crypto && crypto.subtle;
+  if (!sub || !window.TextEncoder || !crypto.getRandomValues) return null;
+  const data = new TextEncoder().encode('exemple-de-mot-de-passe');
+  /* rapide : autant de SHA-256 que possible en 150 ms (au plus 20 000) */
+  let n = 0; const t0 = performance.now();
+  while (n < 20000 && performance.now() - t0 < 150){ await sub.digest('SHA-256', data); n++; }
+  const fast = (performance.now() - t0) / n;
+  /* lent : une dérivation PBKDF2-HMAC-SHA256, sel aléatoire de 16 octets ; on garde le meilleur de deux essais */
+  const key = await sub.importKey('raw', data, 'PBKDF2', false, ['deriveBits']);
+  let slow = Infinity;
+  for (let k = 0; k < 2; k++){
+    const salt = crypto.getRandomValues(new Uint8Array(16)), t1 = performance.now();
+    await sub.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter}, key, 256);
+    slow = Math.min(slow, performance.now() - t1);
+  }
+  return {fast, slow};
+}
+function runSlow(){
+  const out = $('#lb-slow-out'), b = $('#lb-slow'); if (!out || slowBusy) return;
+  const iter = CY.CRACK.pbkdf2Iter || 600000;
+  slowBusy = true; b.disabled = true; b.textContent = s('slowBusy'); out.innerHTML = '';
+  const end = () => { slowBusy = false; if (document.body.contains(b)){ b.disabled = false; b.textContent = s('slowRun'); } };
+  measureSlow(iter).then(m => {
+    end(); if (!document.body.contains(out)) return;
+    if (!m){ out.innerHTML = `<p class="note">${s('slowNo')}</p>`; return; }
+    const C = CY.CRACK, cols = s('slowCols'), G = lastG;
+    const rows = [[s('slowFast'), m.fast, C.sha256], [s('slowSlow')(nf(iter)), m.slow, C.pbkdf2]];
+    out.innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(([n, ms1, gpu]) => `<tr><td>${n}</td><td>${s('slowPer')(dur(ms1), nf(1000 / ms1))}</td><td>${s('slowGpu')(nf(gpu))}</td></tr>`).join('')}</tbody></table>
+    <p>${s('slowRatio')(nf(m.slow / m.fast))}</p>${G ? `<p>${s('slowPw')(secs(G / C.sha256), secs(G / C.pbkdf2))}</p>` : ''}<p class="note">${s('slowNote')}</p>`;
+  }, () => { end(); if (document.body.contains(out)) out.innerHTML = `<p class="note">${s('slowErr')}</p>`; });
 }
 function hash(pw){
   const el = $('#lb-hash'); if (!el) return;
@@ -271,6 +328,7 @@ function hash(pw){
 }
 function init(){
   $('#lb-run').addEventListener('click', start);
+  $('#lb-slow').addEventListener('click', runSlow);
   stopRun(false);
   $('#lb-stop').addEventListener('click', () => { if (RUN) stopRun(true); else { $('#lb-run').disabled = false; $('#lb-stop').disabled = true; } });
   $('#lb-show').addEventListener('change', e => { $('#lb-pw').type = e.target.checked ? 'text' : 'password'; });

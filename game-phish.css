@@ -1,0 +1,26 @@
+/* Jeu « Phishing ou pas ? » : niveaux, SMS, QR code, notifications (chargé avec game-phish.js) */
+.ph-mode{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.ph-mode button{min-width:120px}
+.ph-mode button[aria-pressed="true"]{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 16%,var(--card));color:var(--ink);font-weight:700}
+#ph-mode-d{margin:0 0 18px;max-width:70ch}
+.ph-kind{display:inline-block;justify-self:start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+.ph-ctx{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--a2);background:var(--panel);border-radius:0 8px 8px 0;white-space:normal}
+.ph-phone{max-width:460px}
+.ph-bubble{background:var(--panel);border:1px solid var(--line2);border-radius:18px 18px 18px 4px;padding:12px 14px;white-space:normal}
+.ph-bubble .fake{color:var(--slate);text-decoration:underline;word-break:break-all}
+.ph-notif{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:var(--panel);white-space:normal}
+.ph-notif b{display:block;margin-bottom:6px}
+.ph-notif dl{margin:0 0 8px;display:grid;gap:4px}
+.ph-notif dl div{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:10px}
+.ph-notif dt{color:var(--mute)}
+.ph-notif dd{margin:0}
+.ph-notif ul{margin:4px 0 10px;padding-left:20px}
+.ph-fakebtns{display:flex;gap:10px;margin:8px 0 4px}
+.ph-fakebtns span{flex:1;text-align:center;border:1px dashed var(--line2);border-radius:10px;padding:8px;color:var(--mute);font-weight:600}
+.ph-qr-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px;white-space:normal}
+.ph-qr-row p{margin:0;flex:1;min-width:200px}
+.ph-qr-row .fake{word-break:break-all}
+.ph-qr{width:120px;height:120px;flex:none;fill:#111;shape-rendering:crispEdges;border-radius:6px}
+.ph-qr-bg{fill:#fff}
+.fb p{margin:8px 0}
+@media (max-width:560px){.ph-mode button{flex:1;min-width:0}.ph-qr{width:96px;height:96px}}
