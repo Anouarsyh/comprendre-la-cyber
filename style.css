@@ -344,6 +344,7 @@ th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vert
 tbody tr:last-child td{border-bottom:0}
 th{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--panel)}
 tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:var(--panel)}
+.r-acts{display:flex;flex-wrap:wrap;gap:6px}.r-acts button{min-height:40px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .c1{background:var(--c1);color:var(--c1t)}.c2{background:var(--c2);color:var(--c2t)}.c3{background:var(--c3);color:var(--c3t)}.c4{background:var(--c4);color:var(--c4t)}
@@ -617,6 +618,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:
 .std-notes p{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px;color:var(--mute)}
 .std-notes strong{color:var(--ink)}
 /* mot de passe : motifs repérés */
+.pw-times{flex:1 1 260px;min-width:0}.pw-times p{margin:0 0 6px}.pw-times ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pw-times li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:center;font-size:14px}
 .pw-finds h3{font-size:16px;margin:18px 0 8px}
 .pw-finds ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pw-finds li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}

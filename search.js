@@ -28,7 +28,7 @@ const TX = {
 const s = k => TX[L()][k];
 const SUGG = ['article-reperer-phishing', 'outil-mdp', 'jeu-phishing', 'article-histoire-chiffrement', 'outil-risques'];
 /* Short lead texts of the tool and game pages, so a search also finds words used on those pages. */
-const LEADS = {'outil-risques':'rL', 'outil-vulns':'vL', 'outil-mdp':'pL', 'jeu-phishing':'phL', 'jeu-attaque':'chL'};
+const LEADS = {'outil-risques':'rL', 'outil-vulns':'vL', 'outil-mdp':'pL', 'jeu-phishing':'phL', 'jeu-attaque':'chL', 'outil-radiographie':'rxL'};
 const ICO = {
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   close:'<path d="M6 6l12 12M18 6 6 18"/>',

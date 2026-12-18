@@ -48,14 +48,14 @@ Object.assign(UI.fr, {
     ['NIST SP 800-63B (rév. 4)','Au moins 15 caractères si le mot de passe est le seul facteur','len15'],
     ['NIST SP 800-63B (rév. 4)','Au moins 8 caractères s’il est combiné à une double authentification','len8'],
     ['NIST SP 800-63B (rév. 4)','Absent des listes de mots de passe courants ou déjà divulgués','nolist'],
-    ['OWASP ASVS 4.0.3 (V2.1.1)','Au moins 12 caractères','len12'],
-    ['PCI DSS v4.0 (exigence 8.3.6)','Au moins 12 caractères, avec des lettres et des chiffres','pci']
+    ['OWASP ASVS 5.0.0 (V6.2.1, mai 2025)','Au moins 8 caractères (15 fortement recommandés)','len8'],
+    ['PCI DSS v4.0.1 (exigence 8.3.6, juin 2024)','Au moins 12 caractères, avec des lettres et des chiffres','pci']
   ],
   stdOk:'conforme', stdKo:'non conforme',
   stdNotes:[
     '<strong>NIST SP 800-63B</strong> (États-Unis) : ne plus imposer de mélange de types de caractères, ne plus forcer un changement périodique sans raison, accepter au moins 64 caractères et vérifier chaque nouveau mot de passe contre une liste de mots de passe compromis.',
-    '<strong>OWASP ASVS</strong> : le standard de vérification des applications web, utilisé pour auditer un formulaire de connexion. Il reprend la logique du NIST : la longueur avant la complexité.',
-    '<strong>PCI DSS</strong> : obligatoire pour qui traite des cartes bancaires. Il demande aussi de changer le mot de passe tous les 90 jours quand c’est le seul facteur d’authentification.',
+    '<strong>OWASP ASVS 5.0</strong> (mai 2025) : le standard de vérification des applications web, utilisé pour auditer un formulaire de connexion. Il reprend la logique du NIST : la longueur avant la complexité, aucune règle de composition imposée, au moins 64 caractères acceptés, pas de changement périodique forcé, et un contrôle contre les mots de passe divulgués.',
+    '<strong>PCI DSS v4.0.1</strong> (révision limitée de juin 2024, qui remplace la v4.0 retirée fin 2024) : obligatoire pour qui traite des cartes bancaires. Quand le mot de passe est le seul facteur d’authentification, il faut le changer au moins tous les 90 jours, ou analyser en continu la sécurité du compte pour décider des accès (exigence 8.3.9).',
     '<strong>ISO/IEC 27002:2022</strong> (mesure 5.17) et <strong>ANSSI</strong> (France) : pas de longueur imposée dans la norme ISO, mais une politique de gestion des secrets ; l’ANSSI raisonne en entropie et recommande la double authentification.'
   ],
   labT:'Ouvrir le labo de cassage', labLink:'Tester la résistance de ce mot de passe au labo'
@@ -84,14 +84,14 @@ Object.assign(UI.en, {
     ['NIST SP 800-63B (rev. 4)','At least 15 characters when the password is the only factor','len15'],
     ['NIST SP 800-63B (rev. 4)','At least 8 characters when combined with two-factor authentication','len8'],
     ['NIST SP 800-63B (rev. 4)','Not on lists of common or already leaked passwords','nolist'],
-    ['OWASP ASVS 4.0.3 (V2.1.1)','At least 12 characters','len12'],
-    ['PCI DSS v4.0 (requirement 8.3.6)','At least 12 characters, with letters and digits','pci']
+    ['OWASP ASVS 5.0.0 (V6.2.1, May 2025)','At least 8 characters (15 strongly recommended)','len8'],
+    ['PCI DSS v4.0.1 (requirement 8.3.6, June 2024)','At least 12 characters, with letters and digits','pci']
   ],
   stdOk:'meets it', stdKo:'falls short',
   stdNotes:[
     '<strong>NIST SP 800-63B</strong> (United States): stop imposing character-type mixes, stop forcing periodic changes without a reason, accept at least 64 characters and check every new password against a list of compromised passwords.',
-    '<strong>OWASP ASVS</strong>: the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity.',
-    '<strong>PCI DSS</strong>: mandatory for anyone handling payment cards. It also requires a password change every 90 days when the password is the only authentication factor.',
+    '<strong>OWASP ASVS 5.0</strong> (May 2025): the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity, no composition rules, at least 64 characters accepted, no forced periodic change, and a check against leaked passwords.',
+    '<strong>PCI DSS v4.0.1</strong> (limited revision of June 2024, replacing v4.0, retired at the end of 2024): mandatory for anyone handling payment cards. When the password is the only authentication factor, it must be changed at least every 90 days, or the account’s security posture must be analysed continuously to decide on access (requirement 8.3.9).',
     '<strong>ISO/IEC 27002:2022</strong> (control 5.17) and <strong>ANSSI</strong> (France): the ISO standard sets no length, but asks for a policy on managing secrets; ANSSI reasons in entropy and recommends two-factor authentication.'
   ],
   labT:'Open the cracking lab', labLink:'Test this password in the cracking lab'
@@ -412,12 +412,24 @@ Object.assign(ICONS, {
 /* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
-UI.fr.toolGroups.push(['Protéger sa messagerie','Les enregistrements qui empêchent un fraudeur d’envoyer des emails à votre nom.',['outil-email']]);
-UI.en.toolGroups.push(['Protecting your email','The records that stop a fraudster from sending emails in your name.',['outil-email']]);
+UI.fr.toolGroups.push(['Protéger sa messagerie','Reconnaître un email usurpé, et publier les enregistrements qui empêchent un fraudeur d’écrire à votre nom.',['outil-email']]);
+UI.en.toolGroups.push(['Protecting your email','Spot a spoofed email, and publish the records that stop a fraudster from writing in your name.',['outil-email']]);
 REL['fraude-president-deepfake'].splice(1, 0, 'outil-email');
 REL['reperer-phishing'].push('outil-email');
 ICONS['outil-email'] = '<rect x="3" y="5" width="15" height="11" rx="2"/><path d="m3.5 6 7 5.5 7-5.5"/><path d="M17 12.5l4 1.5v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3z"/><path d="m15.3 17.1 1.2 1.2 2.2-2.4"/>';
 PICS.add('outil-email');
+/* Outil « Radiographie d'un email suspect » (code et textes dans tool-radiographie.js, styles dans tool-radiographie.css) : listes, groupe, liens, icône et image */
+UI.fr.tools.push(['outil-radiographie','Radiographie d’un email suspect','Collez les en-têtes d’un email reçu : expéditeur affiché contre expéditeur réel, avis SPF, DKIM et DMARC, trajet des serveurs et domaines sosies. Rien n’est envoyé.']);
+UI.en.tools.push(['outil-radiographie','Suspicious email X-ray','Paste the headers of an email you received: displayed sender versus real sender, SPF, DKIM and DMARC results, server route and lookalike domains. Nothing is sent.']);
+[UI.fr, UI.en].forEach(U => { const g = U.toolGroups.find(x => x[2].includes('outil-email')); if (g) g[2].unshift('outil-radiographie'); });
+/* mots du quotidien pour la recherche (search.js lit UI[lang].rxL) */
+UI.fr.rxL = 'email bizarre, mail suspect, arnaque, faux expéditeur, usurpation, hameçonnage, phishing, en-têtes, Return-Path, Received, Authentication-Results, Reply-To, punycode, domaine sosie';
+UI.en.rxL = 'strange email, suspicious mail, scam, fake sender, spoofing, phishing, headers, Return-Path, Received, Authentication-Results, Reply-To, punycode, lookalike domain';
+REL['reperer-phishing'].splice(1, 0, 'outil-radiographie');
+REL['faux-conseiller-bancaire'].splice(1, 0, 'outil-radiographie');
+REL['fraude-president-deepfake'].push('outil-radiographie');
+ICONS['outil-radiographie'] = '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/><circle cx="16.5" cy="16.5" r="4"/><path d="m19.4 19.4 2.1 2.1"/><path d="M15 16.5h3M16.5 15v3"/>';
+PICS.add('outil-radiographie');
 /* Outil « Plan de réponse à incident express » (code et textes dans tool-plan.js, styles dans tool-plan.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
@@ -694,7 +706,7 @@ function drawRisks(){
   $('#heat').innerHTML = cells.join('') + `<div class="ax" style="grid-column:2/-1">${t('rProbAxis')}</div>`;
   const q = rq.toLowerCase(), cols = t('rCols');
   const rows = risks.filter(r => !q || (r.nom + r.actif + r.own + r.act).toLowerCase().includes(q)).sort((a, b) => b.p * b.i - a.p * a.i);
-  $('#r-table').innerHTML = rows.length ? `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => { const [l,c] = lvl(r.p * r.i); return `<tr class="click" data-id="${r.id}"><td>R${r.id}</td><td>${esc(r.nom)}</td><td>${esc(r.actif)}</td><td><span class="pill ${c}">${r.p * r.i} · ${l}</span></td><td>${esc(treatName(r.t))}</td><td>${esc(r.own)}</td><td>${esc(r.act)}</td><td><button type="button" class="ghost" data-del="${r.id}" aria-label="${t('rDel')} R${r.id}">${t('rDel')}</button></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('rNone')}</p>`;
+  $('#r-table').innerHTML = rows.length ? `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => { const [l,c] = lvl(r.p * r.i); return `<tr class="click" data-id="${r.id}"><td>R${r.id}</td><td>${esc(r.nom)}</td><td>${esc(r.actif)}</td><td><span class="pill ${c}">${r.p * r.i} · ${l}</span></td><td>${esc(treatName(r.t))}</td><td>${esc(r.own)}</td><td>${esc(r.act)}</td><td><span class="r-acts"><button type="button" class="alt" data-edit="${r.id}" aria-label="${t('rEdit')} R${r.id}">${t('rEdit')}</button><button type="button" class="ghost" data-del="${r.id}" aria-label="${t('rDel')} R${r.id}">${t('rDel')}</button></span></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('rNone')}</p>`;
   $('#r-undo').hidden = !lastDel;
   store.set(RK, risks);
 }
@@ -716,11 +728,13 @@ function initRisks(){
   $('#r-table').addEventListener('click', e => {
     const d = e.target.closest('[data-del]');
     if (d){ const id = +d.dataset.del; const k = risks.findIndex(r => r.id === id); lastDel = {r: risks[k], k}; risks.splice(k, 1); edited(true); if (editId === id) resetForm(); drawRisks(); return; }
-    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
-    const r = risks.find(x => x.id === +tr.dataset.id); editId = r.id;
+    /* « Modifier » (bouton, donc clavier et lecteur d'écran) ou clic sur la ligne (souris) */
+    const ed = e.target.closest('[data-edit]'), tr = ed || e.target.closest('tr[data-id]'); if (!tr) return;
+    const r = risks.find(x => x.id === +(ed ? ed.dataset.edit : tr.dataset.id)); if (!r) return; editId = r.id;
     $('#r-nom').value = r.nom; $('#r-actif').value = r.actif; $('#r-own').value = r.own; $('#r-p').value = r.p; $('#r-i').value = r.i; $('#r-t').value = r.t; $('#r-act').value = r.act;
     $('#rf-t').textContent = t('rEdit') + ' R' + r.id; $('#r-save').textContent = t('rSave'); $('#r-cancel').hidden = false;
-    $('#rf').scrollIntoView({behavior:'smooth', block:'start'});
+    $('#rf').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+    if (ed) $('#r-nom').focus({preventScroll:true});
   });
   $('#r-undo').addEventListener('click', () => { if (lastDel){ risks.splice(lastDel.k, 0, lastDel.r); lastDel = null; edited(true); drawRisks(); } });
   $('#r-q').addEventListener('input', e => { rq = e.target.value; drawRisks(); });
@@ -904,8 +918,13 @@ function initBeyond(){
 /* ---------- tool: password ---------- */
 const COMMON = ['123456','123456789','12345678','password','motdepasse','azerty','azertyuiop','qwerty','111111','000000','admin','bonjour','soleil','iloveyou','password1','abc123','1234567890','marrakech','casablanca','maroc','sunshine','welcome','letmein','monkey','dragon'];
 const REFBITS = [8 * Math.log2(94), 12 * Math.log2(26), 4 * Math.log2(7776), 6 * Math.log2(7776), 16 * Math.log2(94)];
-function dur(bits){
-  const s = Math.pow(2, bits - 1) / 1e10, w = t('dur');
+/* Vitesses de cassage hors ligne : une seule source pour le testeur de mot de passe et le labo (lab.js lit CY.CRACK).
+   Mesures publiques pour une seule carte RTX 4090, forum hashcat, 29 décembre 2022 (https://hashcat.net/forum/post-56468.html) :
+   MD5 149,8 GH/s ; SHA2-256 21,2 GH/s ; bcrypt 185,1 kH/s à 32 itérations (coût 5), soit environ 5 800/s au coût 10 (1 024 itérations).
+   Arrondis volontaires, à lire comme des ordres de grandeur. Libellés : UI.*.crack (ui-text.js). */
+const CRACK = {date:'2022-12', md5:1.5e11, sha256:2e10, bcrypt10:5e3};
+function dur(bits, speed){
+  const s = Math.pow(2, bits - 1) / (speed || CRACK.md5), w = t('dur');
   if (s < 1) return w.lt1;
   if (s > 31557600 * 1.38e10) return w.univ;
   const u = [31557600e9, 31557600e6, 31557600, 86400, 3600, 60, 1];
@@ -998,7 +1017,7 @@ function viewPwd(){
   return head(t('pK'), t('pT'), t('pL'), 'outil-mdp') +
   `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="pw-show" style="width:22px;min-height:22px"> ${t('pShow')}</label><div class="result" id="pw-res" aria-live="polite"></div>
   <div class="pw-finds" id="pw-finds"></div><p class="pw-tip">${t('pfTip')}</p></div>
-  <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div>
+  <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><p class="note">${t('crackSrc')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div>
   <h2 style="margin-top:40px">${svgi('norme')} ${t('stdT')}</h2><p>${t('stdL')}</p>
   <div id="pw-std"></div>
   <div class="std-notes">${t('stdNotes').map(n => `<p>${n}</p>`).join('')}</div>
@@ -1008,11 +1027,11 @@ function drawPwd(){
   const v = $('#pw').value, len = [...v].length;
   const {bits, raw, pool, listed, finds} = pwAnalyse(v);
   const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
-  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div>${t('pTime')} <span class="pill ${c}">${dur(bits)}</span></div>` : `<p style="margin:0">${t('pType')}</p>`;
+  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div class="pw-times"><p>${t('pTime')}</p><ul>${t('crack').map(([k, n]) => { const x = Math.pow(2, bits - 1) / CRACK[k]; return `<li><span>${n}</span><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${dur(bits, CRACK[k])}</span></li>`; }).join('')}</ul></div>` : `<p style="margin:0">${t('pType')}</p>`;
   const sevC = {high:'c4', med:'c3', low:'c2', ok:'c1'};
   $('#pw-finds').innerHTML = len ? `<h3>${t('pfT')}</h3>${finds.length ? `<ul>${finds.map(f => `<li><span class="pill ${sevC[f.sev]}"><span class="vp-sr">${t('pfSevLbl')}${t('sep')}</span>${t('pfSev')[f.sev]}</span><span>${f.x}</span></li>`).join('')}</ul>` : `<p class="note">${t('pfNone')}</p>`}` : '';
   const all = [...t('refs').map((n, k) => [n, REFBITS[k]]), [t('pYou'), bits]];
-  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !listed, len12: len >= 12, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
+  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !listed, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
   const cols = t('stdCols');
   if ($('#pw-std')) $('#pw-std').innerHTML = `<table class="stack std"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t('stdRows').map(([n, r, k]) => `<tr><td><strong>${n}</strong></td><td>${r}</td><td><span class="pill ${ok[k] ? 'c1' : 'c4'}">${ok[k] ? '✓ ' + t('stdOk') : '✗ ' + t('stdKo')}</span></td></tr>`).join('')}</tbody></table>`;
   $('#pw-bars').innerHTML = all.map(([n, b], k) => `<div class="bar${k === all.length - 1 ? ' you' : ''}"><span>${n}</span><div class="tr"><div class="fill" style="width:${Math.min(100, b / 128 * 100)}%"></div></div><span>${Math.round(b)} bits</span></div>`).join('');
@@ -1281,7 +1300,7 @@ new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-
 window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
 /* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, COMMON, COVERS, issueUrl, hooks: [],
+  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks: [],
   get LANG(){ return LANG; },
   here: here_, anchor: anchor_,
   route(id, view, init){ ROUTES[id] = [view, init]; }

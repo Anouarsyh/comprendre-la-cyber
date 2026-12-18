@@ -20,6 +20,9 @@ const T = {
   oK:'Divertissement', oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
   moves:'Coups', time:'Temps', done:(m, s) => `Terminé en ${m} coups et ${s} secondes !`,
   dirs:['Haut','Gauche','Droite','Bas'], hidden:n => `Carte ${n}, face cachée`,
+  /* libellés accessibles : la case dit sa position et son contenu ; les touches ⌫ et ↵ disent leur action */
+  mBoard:'Grille du morpion, 3 cases sur 3', mCell:(i, v) => `Case ${i + 1}, ligne ${Math.floor(i / 3) + 1}, colonne ${i % 3 + 1} : ${v === 'X' ? '✕, à vous' : v === 'O' ? '◯, à la machine' : 'vide'}`,
+  kDel:'Effacer le dernier chiffre', kOk:'Valider l’essai',
   names:{'outil-mdp':'Cadenas','jeu-attaque':'Bouclier','email':'Email','inject':'Seringue','norme':'Norme','star':'Étoile','histoire-chiffrement':'Chiffrement','jeu-code':'Code PIN'}
  },
  en: {
@@ -36,6 +39,8 @@ const T = {
   oK:'Just for fun', oT:'Security memory', oL:'Turn over two cards at a time to find the pairs of symbols. Fewer moves, better score.',
   moves:'Moves', time:'Time', done:(m, s) => `Finished in ${m} moves and ${s} seconds!`,
   dirs:['Up','Left','Right','Down'], hidden:n => `Card ${n}, face down`,
+  mBoard:'Tic-tac-toe board, 3 by 3 squares', mCell:(i, v) => `Square ${i + 1}, row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}: ${v === 'X' ? '✕, yours' : v === 'O' ? '◯, the machine’s' : 'empty'}`,
+  kDel:'Delete the last digit', kOk:'Submit the guess',
   names:{'outil-mdp':'Padlock','jeu-attaque':'Shield','email':'Email','inject':'Syringe','norme':'Standard','star':'Star','histoire-chiffrement':'Cipher','jeu-code':'PIN code'}
  }
 };
@@ -89,14 +94,14 @@ const MK = 'cyber-morpion';
 function viewMorpion(){
   const sel = (id, list, v) => `<select id="${id}">${list.map(([k, x]) => `<option value="${k}"${k === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
   return page('mK', 'mT', 'mL', 'jeu-morpion', `<div class="tool"><div class="panelbox">
-   <div class="ttt" id="ttt" role="grid">${M.b.map((_, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"></button>`).join('')}</div>
+   <div class="ttt" id="ttt" role="group" aria-label="${g('mBoard')}">${M.b.map((_, i) => `<button type="button" data-i="${i}" aria-label="${g('mCell')(i, '')}"></button>`).join('')}</div>
    <p class="g-msg" id="m-msg" aria-live="polite"></p></div>
    <div class="panelbox form"><label>${g('lv')}${sel('m-lv', g('lvs'), M.lvl)}</label><label>${g('first')}${sel('m-first', g('firsts'), M.first)}</label>
    <div class="full tally" id="m-tally"></div><div class="btns full"><button type="button" id="m-new">${g('again')}</button></div></div></div>`);
 }
 function drawM(){
   const r = winner(M.b), st = store.get(MK, {w:0, d:0, l:0});
-  document.querySelectorAll('#ttt button').forEach((el, i) => { el.textContent = M.b[i] === 'X' ? '✕' : M.b[i] === 'O' ? '◯' : ''; el.className = (M.b[i] ? 'p' + M.b[i] : '') + (r && r.line && r.line.includes(i) ? ' win' : ''); el.disabled = !!M.b[i] || M.over; });
+  document.querySelectorAll('#ttt button').forEach((el, i) => { el.textContent = M.b[i] === 'X' ? '✕' : M.b[i] === 'O' ? '◯' : ''; el.setAttribute('aria-label', g('mCell')(i, M.b[i])); el.className = (M.b[i] ? 'p' + M.b[i] : '') + (r && r.line && r.line.includes(i) ? ' win' : ''); el.disabled = !!M.b[i] || M.over; });
   $('#m-msg').textContent = r ? (r.w === 'tie' ? g('tie') : r.w === 'X' ? g('win') : g('lose')) : M.busy ? g('cpuTurn') : g('yourTurn');
   $('#m-tally').innerHTML = `<div><b>${st.w}</b><span>${g('you')}</span></div><div><b>${st.d}</b><span>${g('draw')}</span></div><div><b>${st.l}</b><span>${g('cpu')}</span></div>`;
 }
@@ -195,7 +200,7 @@ let C = null;
 function newCode(){ const d = [...'0123456789'].sort(() => Math.random() - 0.5); return d.slice(0, 4).join(''); }
 function viewCode(){
   return page('cK', 'cT', 'cL', 'jeu-code', `<div class="tool"><div class="panelbox"><form id="c-form" class="code-form"><label>${g('guess')}<input id="c-in" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}"></label><button type="submit">${g('try')}</button></form>
-   <div class="keypad" id="c-pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↵'].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
+   <div class="keypad" id="c-pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↵'].map(k => `<button type="button" data-k="${k}"${k === '⌫' ? ` aria-label="${g('kDel')}"` : k === '↵' ? ` aria-label="${g('kOk')}"` : ''}>${k}</button>`).join('')}</div>
    <p class="g-msg" id="c-msg" aria-live="polite"></p></div>
    <div class="panelbox"><div class="tally"><div><b id="c-left">8</b><span>${g('tries')}</span></div><div><b id="c-best">${store.get(CK, '–')}</b><span>${g('best')}</span></div></div><ol class="hist" id="c-hist"></ol><p class="note">${g('tip')}</p><div class="btns"><button type="button" class="alt" id="c-new">${g('again')}</button></div></div></div><div id="g-board"></div>`);
 }
