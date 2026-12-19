@@ -133,10 +133,11 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#121316">
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
+<link rel="stylesheet" href="${u}tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}style.css?v=${VER}">
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}static.css?v=${VER}">

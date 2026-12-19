@@ -1259,7 +1259,7 @@ function readProgress(){
   bar.style.width = Math.min(100, Math.max(0, (scrollY - art.offsetTop + 80) / Math.max(1, max - art.offsetTop + 80) * 100)) + '%';
 }
 addEventListener('scroll', readProgress, {passive:true});
-const TH_COLOR = {dark:'#05070c', light:'#f7f7fa', terminal:'#020a05'};
+const TH_COLOR = {dark:'#121316', light:'#f6f4ef', terminal:'#03100a'}; /* = --background de tokens.css */
 /* Theme preference: dark, light, terminal, or auto (follows the device: light → light, anything else → dark).
    The preference is stored raw in cyber-theme (theme.js reads it before first paint); the resolved theme goes in data-theme. */
 const lightQ = matchMedia('(prefers-color-scheme: light)');
