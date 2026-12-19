@@ -183,13 +183,14 @@ let idx = 0, picks = [], newBest = false;
 function view(){
   return head(g('kick'), g('title'), g('lead'), 'jeu-config') + `<div class="wrap game-wrap" style="padding-bottom:56px"><div id="cfg" class="cfg-game"></div><p class="note">${g('fict')}</p></div>`;
 }
-const best = () => store.get(BK, null);
+/* Lot 0-bis : record lu dans le navigateur validé avant affichage */
+const best = () => { const v = store.get(BK, null); return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1e6 ? v : null; };
 function draw(focus){
   const box = $('#cfg'); if (!box) return;
   const Rs = R(), n = Rs.length, score = picks.filter((p, i) => p === Rs[i].k).length, b = best();
   if (idx >= n){
     const m = score === n ? g('perfect') : score >= 6 ? g('good') : g('low');
-    box.innerHTML = `<div class="result"><div class="big">${score} / ${n}</div><div>${m}${newBest ? `<br><strong>${g('newBest')}</strong>` : ''}<br><span class="muted small">${g('best')}${sep()}${b} / ${n}</span></div></div>
+    box.innerHTML = `<div class="result"><div class="big">${score} / ${n}</div><div>${m}${newBest ? `<br><strong>${g('newBest')}</strong>` : ''}<br><span class="muted small">${g('best')}${sep()}${b == null ? '–' : b} / ${n}</span></div></div>
     <h2 class="cfg-sum-h" id="cfg-sum" tabindex="-1">${g('sumT')}</h2>
     <ol class="cfg-sum">${Rs.map((r, i) => { const ok = picks[i] === r.k; return `<li class="${ok ? 'ok' : 'ko'}"><span class="cfg-st">${ok ? '✓' : '✗'} ${ok ? g('okL') : g('koL')}</span><b>${esc(r.t)}</b><code>${esc(r.l[r.k].replace(/\s{2,}/g, ' '))}</code><span class="small muted">${esc(r.fix)}</span></li>`; }).join('')}</ol>
     <div class="btns" style="margin-top:16px"><button type="button" id="cfg-again">${g('again')}</button><a class="btn alt" href="#article-grc-en-5-minutes">${g('more')}</a></div>`;
@@ -210,9 +211,10 @@ function draw(focus){
   if (focus === 'next') $('#cfg-next').focus();
   else if (focus) $('#cfg-t').focus();
 }
+/* Lot 0-bis (accessibilité) : la zone #cfg-fb est redessinée avec son contenu ; le bouton « Suivant », qui reçoit le focus, lit donc lui-même le verdict (aria-describedby) */
 function feedback(r, pick){
   const good = pick === r.k, last = idx + 1 >= R().length;
-  return `<div class="fb${good ? '' : ' bad'}"><strong>${good ? g('right') : g('wrong')(r.k + 1)}</strong><p style="margin:8px 0">${esc(r.why)}</p><p style="margin:0 0 12px"><strong>${g('safe')}</strong> ${esc(r.fix)}</p><button type="button" id="cfg-next">${last ? g('end') : g('next')}</button></div>`;
+  return `<div class="fb${good ? '' : ' bad'}"><strong id="cfg-fb-v">${good ? g('right') : g('wrong')(r.k + 1)}</strong><p style="margin:8px 0" id="cfg-fb-w">${esc(r.why)}</p><p style="margin:0 0 12px"><strong>${g('safe')}</strong> ${esc(r.fix)}</p><button type="button" id="cfg-next" aria-describedby="cfg-fb-v cfg-fb-w">${last ? g('end') : g('next')}</button></div>`;
 }
 /* the router re-renders the page when the language changes: the game in progress is kept and redrawn in the new language */
 let prevRoute = '';

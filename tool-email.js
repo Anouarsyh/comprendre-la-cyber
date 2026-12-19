@@ -149,6 +149,9 @@ function spfSuggest(r, recs){
   }));
   const hasAll = recs.some(rec => /(^|\s)[+\-~?]?all(\s|$)/i.test(rec));
   const end = redirect && !hasAll ? [redirect] : [soft ? '~all' : '-all'];
+  /* Lot 0-bis : sans aucun mécanisme qui autorise un serveur (ptr retiré seul…), la proposition n'autoriserait personne :
+     un marqueur visible IP_ADDRESS rappelle d'y mettre l'adresse ou les include des vrais serveurs d'envoi */
+  if (!keep.some(tk => /^[+]?(ip4|ip6|a|mx|include|exists)\b/i.test(tk)) && !(redirect && !hasAll)) keep.push('ip4:IP_ADDRESS');
   const s = ['v=spf1', ...keep, ...end].join(' ');
   return s === r.record ? '' : s;
 }
@@ -454,6 +457,7 @@ const S = {
   readT: 'Enregistrement lu', findT: 'Constats', fixW: 'À faire', sugT: 'Proposition d’enregistrement',
   sugNote: 'À adapter avant publication : vérifiez d’abord que tous vos services d’envoi (messagerie, outil d’emailing, logiciel de facturation…) y figurent.',
   sugDom: 'Remplacez DOMAIN par votre domaine.',
+  sugIp: 'Remplacez IP_ADDRESS par l’adresse de votre serveur d’envoi, ou par les include de vos services d’envoi : sans cela, cet enregistrement n’autorise aucun serveur et vos propres emails échoueraient au contrôle.',
   howT: 'Comment la note est calculée',
   how: ['La politique DMARC donne le point de départ : p=reject donne A, p=quarantine donne B, p=none donne D. Avec le mode test (t=y) ou pct en dessous de 100, on descend d’une lettre.',
     'Chaque enregistrement qui a au moins un point « À améliorer » (en dehors de la politique déjà comptée) fait perdre une lettre, sans descendre sous D si p=quarantine ou p=reject s’applique à 100 % des messages, ni sous E sinon.',
@@ -646,6 +650,7 @@ const S = {
   readT: 'Record read', findT: 'Findings', fixW: 'To do', sugT: 'Suggested record',
   sugNote: 'Adapt it before publishing: first check that all your sending services (email, mailing tool, invoicing software…) are in it.',
   sugDom: 'Replace DOMAIN with your domain.',
+  sugIp: 'Replace IP_ADDRESS with your sending server’s address, or with the includes of your sending services: without it, this record authorises no server and your own emails would fail the check.',
   howT: 'How the grade is calculated',
   how: ['The DMARC policy sets the starting point: p=reject gives A, p=quarantine gives B, p=none gives D. With test mode (t=y) or pct below 100, it drops one letter.',
     'Each record with at least one “Needs work” point (apart from the policy already counted) costs one letter, never below D when p=quarantine or p=reject applies to 100% of messages, and never below E otherwise.',
@@ -869,7 +874,7 @@ function finding(x){
 }
 function card(r, domain){
   const [name, sub] = S[L()].rec[r.id];
-  const sug = r.suggest ? `<h4 class="em-h4">${esc(s('sugT'))}</h4><pre class="em-val em-sug mono"><code>${esc(r.suggest)}</code></pre><p class="note">${esc(s('sugNote'))}${!domain && /DOMAIN/.test(r.suggest) ? ' ' + esc(s('sugDom')) : ''}</p>` : '';
+  const sug = r.suggest ? `<h4 class="em-h4">${esc(s('sugT'))}</h4><pre class="em-val em-sug mono"><code>${esc(r.suggest)}</code></pre><p class="note">${esc(s('sugNote'))}${!domain && /DOMAIN/.test(r.suggest) ? ' ' + esc(s('sugDom')) : ''}${/IP_ADDRESS/.test(r.suggest) ? ' <strong class="em-sug-ip">' + esc(s('sugIp')) + '</strong>' : ''}</p>` : '';
   return `<article class="panelbox em-rec v-${r.verdict}" aria-labelledby="em-h-${r.id}">
    <div class="em-rec-h"><div><h3 id="em-h-${r.id}">${name}</h3><p class="note">${esc(sub)}</p></div><span class="pill ${V_CLS[r.verdict]}">${esc(S[L()].v[r.verdict])}</span></div>
    ${r.record ? `<h4 class="em-h4">${esc(s('readT'))}</h4><pre class="em-val mono"><code>${esc(r.record)}</code></pre>` : ''}

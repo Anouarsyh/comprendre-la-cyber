@@ -81,7 +81,7 @@ const Q = {
 'wifi-public-vpn': {
  fr: [
   ['Sur un Wi-Fi public, que garantit le « https » ou le cadenas ?', 0,
-   ['Que personne sur le réseau ne peut lire l’échange entre vous et le site.', 'Oui, et c’est tout. Il ne dit pas que le site est honnête : un faux site de banque peut avoir son cadenas.'],
+   ['Que l’échange est chiffré et que le site a prouvé son nom de domaine.', 'Oui : personne sur le réseau ne peut lire l’échange. Mais il ne dit pas que le site est honnête : un faux site de banque peut avoir son cadenas.'],
    ['Que le site est honnête et sans danger.', 'Non : comme le rappelle la FTC, un faux site de banque peut très bien avoir son cadenas. Vérifiez l’adresse avant de taper un identifiant.'],
    ['Que le réseau Wi-Fi est bien celui de l’établissement.', 'Non : le cadenas concerne le site, pas le réseau. Pour le réseau, demandez son nom exact à l’établissement.']],
   ['Au café, deux réseaux portent un nom proche de celui de l’établissement. Que faire ?', 1,
@@ -95,7 +95,7 @@ const Q = {
  ],
  en: [
   ['On public Wi-Fi, what does “https” or the padlock guarantee?', 0,
-   ['That nobody on the network can read the exchange between you and the website.', 'Yes, and that’s all. It doesn’t say the website is honest: a fake banking site can have a padlock.'],
+   ['That the exchange is encrypted and the website has proved its domain name.', 'Yes: nobody on the network can read the exchange. But it doesn’t say the website is honest: a fake banking site can have a padlock.'],
    ['That the website is honest and safe.', 'No: as the FTC points out, a fake banking site can perfectly well have a padlock. Check the address before typing a login.'],
    ['That the Wi-Fi network really belongs to the venue.', 'No: the padlock is about the website, not the network. For the network, ask the venue for its exact name.']],
   ['At a café, two networks have names close to the café’s. What do you do?', 1,

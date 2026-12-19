@@ -56,7 +56,9 @@ const Core = (() => {
       else if (kind === 'H') v = {expo: 'internet', kev: false, epss: span(50, 96), cvss: span(5.5, 8.8), crit: pick(['critique', 'important', 'standard'])};
       else if (kind === 'M') v = {expo: 'internet', kev: false, epss: span(10, 45), cvss: span(6, 9.3), crit: pick(['critique', 'important', 'standard'])};
       else if (kind === 'D') v = {expo: pick(['interne', 'isole']), kev: false, epss: span(0.1, 3), cvss: span(9, 10), crit: pick(['important', 'critique'])};
-      else if (kind === 'K') v = {expo: 'interne', kev: true, epss: span(20, 90), cvss: span(6.5, 8.8), crit: pick(['important', 'standard', 'critique'])};
+      /* Lot 0-bis : une faille KEV peut avoir une EPSS basse (le FIRST : « ce n'est pas une contradiction, suivez le KEV ») ; celle du jour guidé l'a toujours.
+         Même nombre de tirages qu'avant : les semaines et leur équilibre ne changent pas (l'EPSS d'une KEV interne ne joue sur aucune stratégie). */
+      else if (kind === 'K') v = {expo: 'interne', kev: true, epss: day === 1 ? span(0.5, 6) : span(1, 90), cvss: span(6.5, 8.8), crit: pick(['important', 'standard', 'critique'])};
       else v = {expo: pick(['internet', 'interne', 'internet']), kev: false, epss: span(0.2, 8), cvss: span(4, 8.9), crit: pick(['standard', 'important', 'standard'])};
       v.kind = kind; v.day = day;
       /* entrée au catalogue KEV : EPSS ≥ 50 % le lendemain ; EPSS de 10 à 50 % deux jours plus tard, une fois sur deux */
@@ -238,7 +240,7 @@ const T = {
    `${u} est au catalogue KEV et exposée sur Internet : elle sera visée ce soir. Corrigez-la (ou posez un contournement).`,
    `${h} a une EPSS élevée : dans ce jeu, elle entrera au catalogue KEV dès demain. La corriger aujourd’hui évite d’être pris de court.`,
    `${dd} a le CVSS le plus haut, mais elle n’est pas exposée et son EPSS est très faible : elle peut attendre.`,
-   `${k} est exploitée, mais seulement depuis le réseau interne : elle ne sera visée qu’après une première intrusion.`,
+   `${k} est exploitée, mais seulement depuis le réseau interne : elle ne sera visée qu’après une première intrusion. Son EPSS est basse, et pourtant elle est déjà exploitée : l’EPSS est une prévision, elle ne remplace pas le KEV.`,
    'Il vous reste une correction et un contournement : à vous de choisir, puis terminez la journée.'
   ],
   eveT: d => `Soir du jour ${d}`,
@@ -254,7 +256,7 @@ const T = {
   cmpT: 'La même semaine, jouée autrement', cmpCvss: (a, b) => `Trier uniquement par CVSS : ${a} menace${a > 1 ? 's' : ''} bloquée${a > 1 ? 's' : ''} sur ${b}.`, cmpRef: (a, b) => `Trier par risque (KEV, EPSS, exposition, importance) : ${a} sur ${b}.`, cmpYou: (a, b) => `Vous : ${a} sur ${b}.`,
   recapT: 'Les menaces de la semaine', recapOk: 'bloquée', recapKo: 'incident',
   lessonsT: 'Ce qu’il faut retenir',
-  lessons: ['La gravité (CVSS) n’est pas la priorité : une faille à 9,8 isolée du réseau peut attendre, une faille à 7 exploitée et exposée ne le peut pas.', 'Une faille au catalogue KEV est déjà exploitée par des attaquants : si elle est exposée, c’est une urgence.', 'L’EPSS estime la probabilité qu’une faille soit exploitée dans les 30 jours. Une EPSS élevée annonce souvent une exploitation proche, sans certitude.', 'Quand on ne peut pas corriger tout de suite, un contournement achète du temps. Il ne remplace pas le correctif.', 'Une première intrusion ouvre la porte aux failles internes : l’exposition et l’importance du bien comptent autant que le score.', 'Après une correction, on vérifie qu’elle est bien installée et active.'],
+  lessons: ['La gravité (CVSS) n’est pas la priorité : une faille à 9,8 isolée du réseau peut attendre, une faille à 7 exploitée et exposée ne le peut pas.', 'Une faille au catalogue KEV est déjà exploitée par des attaquants : si elle est exposée, c’est une urgence.', 'L’EPSS estime la probabilité qu’une faille soit exploitée dans les 30 jours. Une EPSS élevée annonce souvent une exploitation proche, sans certitude. Une EPSS basse ne rassure pas sur une faille déjà au catalogue KEV : la preuve d’exploitation l’emporte.', 'Quand on ne peut pas corriger tout de suite, un contournement achète du temps. Il ne remplace pas le correctif.', 'Une première intrusion ouvre la porte aux failles internes : l’exposition et l’importance du bien comptent autant que le score.', 'Après une correction, on vérifie qu’elle est bien installée et active.'],
   rules: 'Règles du jeu (simplifiées)',
   rulesL: ['Chaque soir, les failles KEV exposées sur Internet subissent une tentative d’exploitation.', 'Dans ce jeu, une faille à EPSS de 50 % ou plus entre au catalogue KEV le lendemain matin ; entre 10 et 50 %, elle y entre parfois deux jours plus tard. Dans la réalité, l’EPSS reste une probabilité, pas une date.', 'Une faille KEV du réseau interne n’est visée qu’après une première intrusion. Une faille isolée n’est jamais visée.', 'Un contournement protège la faille pendant deux nuits (celle du jour et la suivante). Il faut ensuite la corriger.', 'Points : 50 par menace bloquée sur un bien standard, 100 sur un bien important, 150 sur un bien critique ; 100 de moins par incident de rebond.'],
   policy: 'La règle « Urgence » du site (faille exploitée et exposée : contournement tout de suite, correctif sous 24 à 72 h) est un exemple de politique, pas une norme : chaque organisation fixe ses propres délais.',
@@ -291,7 +293,7 @@ const T = {
    `${u} is in the KEV catalogue and exposed to the Internet: it will be targeted tonight. Fix it (or put a workaround in place).`,
    `${h} has a high EPSS: in this game, it will be added to the KEV catalogue tomorrow. Fixing it today keeps you ahead.`,
    `${dd} has the highest CVSS, but it is not exposed and its EPSS is very low: it can wait.`,
-   `${k} is exploited, but only from the internal network: it is only targeted after a first intrusion.`,
+   `${k} is exploited, but only from the internal network: it is only targeted after a first intrusion. Its EPSS is low, yet it is already exploited: EPSS is a forecast, it does not replace KEV.`,
    'You still have one fix and one workaround: your call, then end the day.'
   ],
   eveT: d => `Evening of day ${d}`,
@@ -307,7 +309,7 @@ const T = {
   cmpT: 'The same week, played differently', cmpCvss: (a, b) => `Sorting by CVSS only: ${a} threat${a > 1 ? 's' : ''} blocked out of ${b}.`, cmpRef: (a, b) => `Sorting by risk (KEV, EPSS, exposure, asset value): ${a} out of ${b}.`, cmpYou: (a, b) => `You: ${a} out of ${b}.`,
   recapT: 'The week’s threats', recapOk: 'blocked', recapKo: 'incident',
   lessonsT: 'What to remember',
-  lessons: ['Severity (CVSS) is not priority: a 9.8 on an isolated machine can wait, a 7 that is exploited and exposed cannot.', 'A vulnerability in the KEV catalogue is already being exploited by attackers: if it is exposed, it is urgent.', 'EPSS estimates the probability that a vulnerability is exploited in the next 30 days. A high EPSS often signals exploitation soon, with no certainty.', 'When you cannot fix right away, a workaround buys time. It does not replace the fix.', 'A first intrusion opens the door to internal vulnerabilities: exposure and asset value matter as much as the score.', 'After a fix, check that it is actually installed and in effect.'],
+  lessons: ['Severity (CVSS) is not priority: a 9.8 on an isolated machine can wait, a 7 that is exploited and exposed cannot.', 'A vulnerability in the KEV catalogue is already being exploited by attackers: if it is exposed, it is urgent.', 'EPSS estimates the probability that a vulnerability is exploited in the next 30 days. A high EPSS often signals exploitation soon, with no certainty. A low EPSS is no comfort for a vulnerability already in the KEV catalogue: proof of exploitation wins.', 'When you cannot fix right away, a workaround buys time. It does not replace the fix.', 'A first intrusion opens the door to internal vulnerabilities: exposure and asset value matter as much as the score.', 'After a fix, check that it is actually installed and in effect.'],
   rules: 'Game rules (simplified)',
   rulesL: ['Every evening, KEV vulnerabilities exposed to the Internet face an exploitation attempt.', 'In this game, a vulnerability with an EPSS of 50% or more is added to the KEV catalogue the next morning; between 10 and 50%, it is sometimes added two days later. In real life, EPSS is a probability, not a date.', 'A KEV vulnerability on the internal network is only targeted after a first intrusion. An isolated one is never targeted.', 'A workaround protects the vulnerability for two nights (that day’s and the next). It must then be fixed.', 'Points: 50 per threat blocked on a standard asset, 100 on an important asset, 150 on a critical asset; 100 less per pivot incident.'],
   policy: 'The site’s “Urgent” rule (exploited and exposed: workaround right away, fix within 24 to 72 hours) is a sample policy, not a standard: each organisation sets its own deadlines.',

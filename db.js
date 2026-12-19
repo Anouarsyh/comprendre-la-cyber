@@ -1,6 +1,10 @@
 /* =========================================================
    Connexion facultative à la base Supabase (API REST, sans librairie).
    Si config.js est vide, le site reste 100 % statique.
+   Lot 0-bis : ce fichier n'est plus chargé à chaque visite. index.html le garde dans une balise
+   inerte (data-need="db") ; games.js le charge seulement quand le visiteur ouvre le classement
+   public ou publie un score. Il ne fait aucune requête en se chargeant : l'ancienne lecture de la
+   table article_images au démarrage est retirée (les couvertures sont les SVG du dossier images/).
    ========================================================= */
 {
 const cfg = window.CYBER_DB || {};
@@ -15,11 +19,4 @@ CY.db = {
   top: jeu => req(`scores?select=pseudo,score&jeu=eq.${encodeURIComponent(jeu)}&order=${SORT[jeu] || 'score.desc'},created_at.asc&limit=5`),
   add: (jeu, pseudo, score) => fetch(url + '/rest/v1/scores', {method: 'POST', headers: hdr({'Content-Type': 'application/json', Prefer: 'return=minimal'}), body: JSON.stringify({jeu, pseudo: String(pseudo).slice(0, 20), score: Math.round(score)})}).then(r => { if (!r.ok) throw new Error(r.status); })
 };
-if (on){
-  req('article_images?select=slug,image_url').then(rows => {
-    (rows || []).forEach(r => { if (/^https:\/\//.test(r.image_url)) CY.COVERS[r.slug] = r.image_url; });
-    const h = CY.here ? CY.here() : (location.hash.slice(1) || 'accueil');
-    if (rows && rows.length && (h === 'accueil' || h === 'articles' || h.startsWith('article-'))) CY.render(true);
-  }).catch(() => {});
-}
 }
