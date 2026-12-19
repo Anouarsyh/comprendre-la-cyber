@@ -101,6 +101,8 @@ function link(h, scope, ctx) {
   const id = h.slice(1);
   if (!id) return h;
   if (ctx.pages.has(id)) return (ctx.depth === 2 ? '../' : '') + id + '/';
+  const fam = { 'jeux-pedagogiques': 'g-edu', 'jeux-detente': 'g-fun' }[id];
+  if (fam && ctx.pages.has('jeux')) return (ctx.depth === 2 ? '../' : '') + 'jeux/#' + fam;
   if (scope.querySelector('[id="' + id.replace(/"/g, '') + '"]')) return h;
   return up(ctx.depth) + '?lang=' + ctx.lang + '#' + id;
 }
@@ -108,6 +110,7 @@ function link(h, scope, ctx) {
 /* ---------- gabarit commun ---------- */
 function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   const t = T[lang], u = up(depth), spa = r => `${u}?lang=${lang}#${r}`, d2 = depth === 2 ? '../' : '';
+  const hub = r => HUBS.includes(r) ? `${d2}${r}/` : spa(r);
   const altLang = lang === 'fr' ? 'en' : 'fr';
   return `<!DOCTYPE html>
 <html lang="${lang}" data-theme="dark">
@@ -151,7 +154,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
   <div class="wrap top-in">
     <a class="logo" href="${spa('accueil')}">${MARK}<span>${t.site}</span></a>
     <nav class="mainnav st-nav" aria-label="${t.nav}">
-      <a href="${depth === 2 ? '../' : ''}debuter/">${t.pc}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
+      <a href="${d2}debuter/">${t.pc}</a><a href="${hub('articles')}">${t.articles}</a><a href="${hub('outils')}">${t.outils}</a><a href="${hub('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
     </nav>
     <a class="st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a>
   </div>
@@ -164,7 +167,7 @@ ${body}
     <div class="foot-brand"><p class="logo foot-logo">${MARK}<strong>${t.site}</strong></p><p>${t.note}</p></div>
     <div class="foot-cols">
       <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">${t.fLearn}</h2><ul><li><a href="${d2}debuter/">${t.pc}</a></li><li><a href="${d2}fiches/">${t.mm}</a></li><li><a href="${d2}glossaire/">${t.gl}</a></li></ul></nav>
-      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">${t.fContent}</h2><ul><li><a href="${d2 || './'}">${t.all}</a></li><li><a href="${spa('articles')}">${t.articles}</a></li><li><a href="${spa('outils')}">${t.outils}</a></li><li><a href="${spa('jeux')}">${t.jeux}</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">${t.fContent}</h2><ul><li><a href="${d2 || './'}">${t.all}</a></li><li><a href="${hub('articles')}">${t.articles}</a></li><li><a href="${hub('outils')}">${t.outils}</a></li><li><a href="${hub('jeux')}">${t.jeux}</a></li></ul></nav>
       <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">${t.fSite}</h2><ul><li><a href="${spa('a-propos')}">${t.about}</a></li><li><a href="${spa('contact')}">${t.contact}</a></li>${LI ? `<li><a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></nav>
     </div>
   </div>
@@ -182,7 +185,10 @@ const app = await boot('fr');
 LI = app.w.eval('typeof SITE !== "undefined" && /^https:\\/\\/(www\\.)?linkedin\\.com\\//.test(SITE.linkedin || "") ? SITE.linkedin : ""');
 const R = app.w.CY.ROUTES;
 const slugs = app.w.eval('ARTICLES.map(a => [a.slug, a.pub || ""])');
+/* pages-carrefours (lot R6) : bibliothèque, outils, jeux, en version statique (sans les filtres) */
+const HUBS = ['articles', 'outils', 'jeux'].filter(r => R[r]);
 const ids = [
+  ...HUBS,
   ...slugs.map(([s]) => 'article-' + s),
   ...Object.keys(R).filter(r => r.startsWith('outil-')),
   ...Object.keys(R).filter(r => r.startsWith('jeu-')),
@@ -229,7 +235,7 @@ for (const lang of LANGS) {
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
       body = head.outerHTML + '\n' + cta + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
-      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-prog, .pc-check, .pc-foot, .pc-end').forEach(n => n.remove());
+      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-prog, .pc-check, .pc-foot, .pc-end, .hub-f').forEach(n => n.remove());
       clean(scope, ctx);
       body = scope.innerHTML;
     }

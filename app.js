@@ -111,40 +111,41 @@ Object.assign(UI.en, {
   badgeT:'Spot the config line that leaves the door open'
 });
 
-/* ---------- v2 strings: navigation, breadcrumbs, related content, paths ---------- */
+/* ---------- v2 strings: navigation, breadcrumbs, related content ---------- */
 Object.assign(UI.fr, {
   skip:'Aller au contenu', navLbl:'Rubriques', tabLbl:'Navigation principale', moreLbl:'Autres pages', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil',
   related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
   prevItem:'Précédent', nextItem:'Suivant', inRubric:{outils:'Les outils', jeux:'Les jeux'},
-  paths:[
-    ['Je débute', 'Les bons réflexes du quotidien, sans aucun prérequis.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
-    ['Je protège une entreprise', 'Voir comment une attaque se déroule, et où l’arrêter.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
-    ['Je pilote la sécurité', 'Gouvernance, risques et conformité, sans oublier leurs angles morts.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
-  ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
-  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo', navMore:'Plus', fLearn:'Apprendre', fContent:'Contenus'
+  artCount:n => n > 1 ? `${n} articles` : `${n} article`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo', navMore:'Plus', fLearn:'Apprendre', fContent:'Contenus'
 });
 Object.assign(UI.en, {
   skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', moreLbl:'Other pages', crumbLbl:'Breadcrumb', crumbHome:'Home',
   related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
   prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
-  paths:[
-    ['I’m new to this', 'Everyday habits that matter, no background needed.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
-    ['I protect a business', 'See how an attack unfolds, and where to stop it.', ['article-cycle-vulnerabilites','jeu-attaque','outil-vulns']],
-    ['I lead on security', 'Governance, risk and compliance, and where they fall short.', ['article-grc-en-5-minutes','outil-risques','article-risque-incertitude']]
-  ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets', navMore:'More', fLearn:'Learn', fContent:'Content'
+  artCount:n => n === 1 ? '1 article' : `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets', navMore:'More', fLearn:'Learn', fContent:'Content'
+});
+/* Pages-carrefours (lot R6) : filtres, compteurs, liste vide */
+Object.assign(UI.fr, {
+  fCats:'Catégories', fFams:'Familles',
+  toolCount:n => n > 1 ? `${n} outils` : `${n} outil`, gameCount:n => n > 1 ? `${n} jeux` : `${n} jeu`,
+  fNone:'Aucun résultat.', fClear:'Effacer les filtres'
+});
+Object.assign(UI.en, {
+  fCats:'Categories', fFams:'Families',
+  toolCount:n => n === 1 ? '1 tool' : `${n} tools`, gameCount:n => n === 1 ? '1 game' : `${n} games`,
+  fNone:'No results.', fClear:'Clear the filters'
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
 Object.assign(UI.en, {fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
-/* Safety net (a view that fails to draw), publication dates, "new" badge and the visitor feedback links (GitHub issue, nothing sent by the site). */
+/* Safety net (a view that fails to draw), publication dates and the visitor feedback links (GitHub issue, nothing sent by the site). */
 Object.assign(UI.fr, {
   errK:'Erreur', errT:'Cette page n’a pas pu s’afficher', errL:'Un problème est survenu pendant l’affichage. Rechargez la page ; si le souci persiste, revenez à l’accueil.', errReload:'Recharger la page',
-  pubOn:'Publié le', newArt:'Nouveau',
+  pubOn:'Publié le',
   fbQ:'Cette page vous a-t-elle aidé ?', fbYes:'Oui', fbNo:'Non, il manque quelque chose', fbNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.',
   fbPage:'Page', fbLang:'Langue',
   fbBodyYes:'Ce qui vous a aidé (facultatif) :', fbBodyNo:'Ce qui manque ou n’est pas clair :',
@@ -153,7 +154,7 @@ Object.assign(UI.fr, {
 });
 Object.assign(UI.en, {
   errK:'Error', errT:'This page could not be displayed', errL:'Something went wrong while displaying it. Reload the page; if the problem persists, go back to the home page.', errReload:'Reload the page',
-  pubOn:'Published', newArt:'New',
+  pubOn:'Published',
   fbQ:'Was this page helpful?', fbYes:'Yes', fbNo:'No, something is missing', fbNote:'Opens a public form on GitHub (account needed). This site sends nothing.',
   fbPage:'Page', fbLang:'Language',
   fbBodyYes:'What helped you (optional):', fbBodyNo:'What is missing or unclear:',
@@ -162,8 +163,6 @@ Object.assign(UI.en, {
 });
 /* Publication date of an article (optional field pub: 'YYYY-MM-DD'); new for 30 days. */
 const pubDate = a => { const m = a && /^(\d{4})-(\d{2})-(\d{2})$/.exec(a.pub || ''); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? null : d; };
-const isNew = a => { const d = pubDate(a); if (!d) return false; const age = (Date.now() - d.getTime()) / 864e5; return age >= 0 && age < 30; };
-const newTag = a => isNew(a) ? `<span class="new-tag">${t('newArt')}</span>` : '';
 const pubLine = a => { const d = pubDate(a); return d ? `<span class="art-pub"><time datetime="${esc(a.pub)}">${t('pubOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'short', year:'numeric'}).format(d))}</time></span>` : ''; };
 /* Feedback without a tracker: a plain link to a pre-filled GitHub issue; the visitor sees and sends it there, or not.
    Issue titles stay in French in both languages (« [Retour] … : utile / à améliorer », « [Sujet] … ») so they sort together on GitHub. */
@@ -200,13 +199,12 @@ const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
 /* game families: [key, name, hub anchor route, game ids] */
 const FAMS = () => [['edu', t('gEdu'), 'jeux-pedagogiques', GAMES().map(x => x.id)], ['fun', t('gFun'), 'jeux-detente', FUN().map(x => x.id)]];
 const famOf = id => (FAMS().find(F => F[3].includes(id)) || [''])[0];
-const famTag = f => f ? `<span class="fam-badge fam-${f}">${svgi('fam-' + f)}${t('famLbl')[f]}</span>` : '';
 const COVERS = {};
 const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
 const EX = slug => (typeof EXTRAS !== 'undefined' && EXTRAS[LANG] && EXTRAS[LANG][slug]) || null;
 
 /* ---------- static chrome (header, menus, footer) ---------- */
-/* Every page, tool, game and article as one list item, so menus, paths and related blocks share one source. */
+/* Every page, tool, game and article as one list item, so menus and related blocks share one source. */
 function item(id){
   if (id.startsWith('article-')){
     const a = D().ARTICLES.find(x => x.slug === id.slice(8)); if (!a) return null;
@@ -325,8 +323,6 @@ const ICONS = {
  'risque-incertitude':'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01"/>',
  'mots-de-passe-longs':'<path d="M3 12h3l2-3 3 6 2-4 2 2h6"/>',
  'comprendre':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
- 'debloquer':'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
- 'avancer':'<path d="M4 12h14M13 6l6 6-6 6"/>',
  'email':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
  'linkedin':'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
  'github':'<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.7 5.6 3 5.6 3a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
@@ -341,19 +337,13 @@ Object.assign(ICONS, {
  'essayer':'<path d="m5 4 6.5 16 2.3-6.7L20.5 11z"/><path d="m14 14 5.5 5.5"/>',
  'decouvrir':'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
  'entreprise':'<path d="M4 21V6l7-3v18M11 9h8v12M3 21h18"/><path d="M7 8v.01M7 12v.01M7 16v.01M15 13v.01M15 17v.01"/>',
- 'pilotage':'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.5-5.5"/><path d="M6.5 11.5 5 10.5M12 8.5V7M17.5 11.5l1.5-1"/>',
- 'grp-risques':'<path d="M10.3 4.2 2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
  /* Le dessin d'origine (un petit crochet) était presque invisible à côté des autres : même idée, à la même échelle */
  'reperer-phishing':'<circle cx="15" cy="4" r="1.5"/><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"/><path d="m3.8 14 2.2-2.2 2.2 2.2"/>',
- 'grp-acces':'<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3M13.5 9.5l2 2"/>',
- 'grp-edu':'<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.5 8 2.5 11 0V11M21.5 9v5"/>',
- 'grp-fun':'<path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.8 1 .8 2-.2 3.5M12 3.5c-.8 1 .8 2-.2 3.5"/>',
  'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
  'domaines':'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
  'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>',
  'conseils':'<path d="M9 4h6M9.5 4V3h5v1M7 4H5.5v17h13V4H17"/><path d="m8.5 11 1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>'
 });
-const card = a => `<a class="card art-card" href="#article-${a.slug}"><span class="cover"><img src="${esc(cover(a.slug))}" alt="" loading="lazy" decoding="async"></span><span class="kicker">${svgi(a.slug)}${esc(a.cat)}${newTag(a)}</span><h3>${esc(a.titre)}</h3><p>${esc(a.chapo)}</p><span class="go">${t('read')} · ${minutes(a.corps)} ${t('min')}</span></a>`;
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 /* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
@@ -367,7 +357,7 @@ PICS.add('outil-entetes');
 UI.fr.tools.push(['outil-diagnostic','Auto-diagnostic NIST CSF 2.0','Vingt questions sur les six fonctions du NIST CSF 2.0 : un score, un radar et vos trois priorités. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-diagnostic','NIST CSF 2.0 self-assessment','Twenty questions across the six NIST CSF 2.0 functions: a score, a radar chart and your top three priorities. Nothing is sent.']);
 [[UI.fr, 'Piloter la sécurité', 'Faire le point sur ses pratiques et décider par où commencer.'], [UI.en, 'Managing security', 'Take stock of your practices and decide where to start.']].forEach(([U, n, d]) => {
-  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, [], 'pilotage']), U.toolGroups[U.toolGroups.length - 1]);
+  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, []]), U.toolGroups[U.toolGroups.length - 1]);
   g[2].push('outil-diagnostic');
 });
 REL['grc-en-5-minutes'].splice(1, 0, 'outil-diagnostic');
@@ -433,7 +423,7 @@ PICS.add('outil-radiographie');
 UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
 [[UI.fr, 'Piloter la sécurité', 'Faire le point sur ses pratiques et décider par où commencer.'], [UI.en, 'Managing security', 'Take stock of your practices and decide where to start.']].forEach(([U, n, d]) => {
-  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, [], 'pilotage']), U.toolGroups[U.toolGroups.length - 1]);
+  const g = U.toolGroups.find(x => x[0] === n) || (U.toolGroups.push([n, d, []]), U.toolGroups[U.toolGroups.length - 1]);
   g[2].push('outil-plan');
 });
 REL['compte-pirate-premiere-heure'].splice(0, 0, 'outil-plan');
@@ -495,8 +485,6 @@ REL['mettre-a-jour-ses-appareils'].splice(1, 0, 'jeu-triage');
 ICONS['jeu-triage'] = '<path d="M3 5h18M3 11h18M3 17h9m4 1 2 2 3-4"/>';
 ICONS['jeu-parefeu'] = '<rect x="14" y="3" width="7" height="18" rx="1"/><path d="M14 12h7M3 8h7M3 16h7"/>';
 ['jeu-triage', 'jeu-parefeu'].forEach(id => PICS.add(id));
-const pic = id => PICS.has(id) ? `<span class="cover"><img src="images/${id}.svg" alt="" loading="lazy" decoding="async"></span>` : '';
-const toolCard = (x, cls = '') => `<a class="card ${cls}${PICS.has(x.id) ? ' pic-card' : ''}" href="#${x.id}">${pic(x.id)}${icon(x.id)}${/\btagged\b/.test(cls) ? famTag(famOf(x.id)) : ''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="go">${t('open')}</span></a>`;
 const plain = h => String(h).replace(/<[^>]+>/g, '');
 /* Adresse d’une page : #route, ou #route/section pour un lien direct vers une section (#article-slug/s-priorisation).
    here_() donne la route seule, anchor_() la section (ou ''). */
@@ -575,7 +563,8 @@ Object.assign(UI.en, {
 });
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
-const otag = (k, txt) => `<span class="otag" data-o="${ORIENT[k][0]}"><i></i><b>${t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
+/* same : le mot est déjà le titre (porte « Comprendre ») ; seul le carré reste */
+const otag = (k, txt, same) => `<span class="otag" data-o="${ORIENT[k][0]}"${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
 /* article à la une : le titre est le seul lien (étiré sur toute la carte), métadonnées en clair */
 const une = (a, k) => `<article class="une-a${k ? '' : ' une-1'}">${k ? '' : `<span class="cover"><img src="${esc(cover(a.slug))}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>`}<p class="une-m">${esc(a.cat)}${pubDate(a) ? ' · ' + pubLine(a) : ''} · ${minutes(a.corps)} ${t('min')}</p><h3><a href="#article-${a.slug}">${esc(a.titre)}</a></h3><p>${esc(a.chapo)}</p></article>`;
 function home(){
@@ -591,23 +580,9 @@ function home(){
    <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
    <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><button type="button" class="hs-pause" data-l="${t('scenePause').join('|')}">${t('scenePause')[0]}</button><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${otag(k)}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${otag(k, '', n === t(ORIENT[k][1]))}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h" data-o="comprendre"><div><span class="kicker">${t('oC')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="une">${A.slice(0,3).map(une).join('')}</div>
   <nav class="hub" aria-label="${t('hubLbl')}"><ul>${hub.map(([h, n, c]) => `<li><a href="${h}">${n}${c ? ` <small data-count="${c}">${c}</small>` : ''}</a></li>`).join('')}</ul></nav></div></section>`;
-}
-
-let catF = 'all';
-function articles(){
-  const A = D().ARTICLES;
-  const cats = ['all', ...new Set(A.map(a => a.cat))];
-  const list = A.filter(a => catF === 'all' || a.cat === catF);
-  const f = catF === 'all' ? list[0] : null, rest = f ? list.slice(1) : list;
-  const feat = f ? `<a class="card art-card feat" href="#article-${f.slug}"><span class="cover"><img src="${esc(cover(f.slug))}" alt="" decoding="async"></span><span class="feat-b"><span class="kicker">${t('featured')} · ${esc(f.cat)}${newTag(f)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.chapo)}</p><span class="go">${t('read')} · ${minutes(f.corps)} ${t('min')}</span></span></a>` : '';
-  return head(t('artK'), t('artT'), t('artL'), 'articles') +
-  `<div class="wrap hub"><div class="list-h"><div class="chips" id="cats" role="group" aria-label="${t('artT')}">${cats.map(c => `<button type="button" class="${c === catF ? 'on' : ''}" aria-pressed="${c === catF}" data-c="${esc(c)}">${c === 'all' ? t('all') : esc(c)}</button>`).join('')}</div><p class="note">${t('artCount')(list.length)}</p></div>${feat}<div class="cards">${rest.map(card).join('')}</div></div>`;
-}
-function initArticles(){
-  $('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; catF = b.dataset.c; render(true); const nb = $(`#cats [data-c="${CSS.escape(catF)}"]`); if (nb) nb.focus(); });
 }
 
 function article(slug){
@@ -626,19 +601,55 @@ function article(slug){
   </article>`;
 }
 
-const hubGroup = (k, n, d, cards, ic, f) => `<section class="hub-g${f ? ' fam-' + f : ''}"${f ? ` id="g-${f}"` : ''} aria-labelledby="hg${k}"><div class="hub-h">${ic ? icon(ic) : ''}<span class="hub-n">0${k + 1}</span><h2 id="hg${k}">${f ? `<span class="fam-mark">${svgi('fam-' + f)}</span>` : ''}${esc(n)}</h2><p class="muted">${esc(d)}</p></div><div class="cards two">${cards}</div></section>`;
+/* === Pages-carrefours (lot R6, maquettes 02, 04, 06) : un filtre ne redessine que la liste ; sans filtre, trois articles à la une */
+const HF = {articles:{q:'', c:'all'}, outils:{q:'', c:'all'}, jeux:{q:''}};
+const grps = () => t('toolGroups').map(([n, d, ids]) => [n, d, ids.filter(id => TOOLS().some(x => x.id === id))]);
+const hsec = (k, h, d, b) => `<section class="hub-s" id="g-${k}" aria-labelledby="hs-${k}"><div class="hub-sh"><h2 id="hs-${k}">${h}</h2>${d ? `<p>${d}</p>` : ''}</div>${b}</section>`;
+const cov = s => `<span class="cover"><img src="${s}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>`;
+const hcard = (h, top, x, d, m = '') => `<article class="card hc${m ? '' : ' o" data-o="pratiquer'}">${top}<h3><a href="#${h}">${esc(x)}</a></h3><p>${esc(d)}</p>${m}</article>`;
+function hubRes(p){
+  const S = HF[p], q = s => pwFold(s).includes(pwFold(S.q.trim()));
+  let c, h, L;
+  if (p === 'articles'){
+    L = D().ARTICLES.filter(a => (S.c === 'all' || a.cat === S.c) && q(a.titre + ' ' + a.chapo + ' ' + a.cat));
+    const n = S.c + S.q === 'all' ? 3 : 0;
+    c = t('artCount')(L.length);
+    h = L.length && (n ? hsec('une', t('latest'), '', `<div class="une">${L.slice(0, 3).map(une).join('')}</div>`) : '')
+      + hsec('all', S.c === 'all' ? t('allArt') : esc(S.c), '', `<div class="cards">${L.slice(n).map(a => hcard('article-' + a.slug, cov(cover(a.slug)) + otag(1, esc(a.cat)), a.titre, a.chapo, `<p class="hc-m">${pubLine(a)} · ${minutes(a.corps)} ${t('min')}</p>`)).join('')}</div>`);
+  } else if (p === 'outils'){
+    const g = grps().find(x => x[0] === S.c);
+    L = grps().flatMap(([n, , ids]) => ids.map(id => [TOOLS().find(x => x.id === id), n])).filter(([x, n]) => (!g || n === g[0]) && q(x.t + ' ' + x.d + ' ' + n));
+    c = t('toolCount')(L.length);
+    h = L.length && hsec('to', g ? esc(g[0]) : t('inRubric').outils, g && esc(g[1]), `<div class="cards">${L.map(([x, n]) => hcard(x.id, `<div class="hc-t">${icon(x.id)}${otag(2, esc(n))}</div>`, x.t, x.d)).join('')}</div>`);
+  } else {
+    const E = GAMES().filter(x => q(x.t + ' ' + x.d)), F = FUN().filter(x => q(x.t + ' ' + x.d));
+    c = t('gameCount')(E.length + F.length);
+    h = (E.length ? hsec('edu', t('gEdu'), t('gEduL'), `<div class="cards">${E.map(x => hcard(x.id, (PICS.has(x.id) ? cov(`images/${x.id}.svg`) : '') + otag(2, t('famLbl').edu), x.t, x.d)).join('')}</div>`) : '')
+      + (F.length ? hsec('fun', t('gFun'), t('gFunL'), `<ul class="fun-l">${F.map(x => `<li><a href="#${x.id}">${esc(x.t)}</a><span>${esc(x.d)}</span></li>`).join('')}</ul>`) : '');
+  }
+  return [c, h || `<div class="empty"><b>${t('fNone')}</b><button type="button" class="btn-2 btn-s" data-f="clear">${t('fClear')}</button></div>`];
+}
+const hubPage = (p, k, kick, tt, lead, pills) => { const [c, h] = hubRes(p); return `<div class="wrap page-h ph">${crumbs(tt)}<p class="kick">${otag(k, kick)}</p><h1>${tt}</h1><p class="lead">${lead}</p></div>
+  <div class="wrap hub-f"><label class="sbox">${t('rSearch')}<input type="search" value="${esc(HF[p].q)}"></label>${pills ? `<div class="chips cats" role="group" aria-label="${pills.shift()}">${pills.map(([v, n]) => `<button type="button" data-c="${esc(v)}" aria-pressed="${v === HF[p].c}">${esc(n[0])} <small>${n[1]}</small></button>`).join('')}</div>` : ''}<p class="res-n" role="status">${c}</p></div><div class="wrap hub-r">${h}</div>`; };
+function articles(){
+  const A = D().ARTICLES, cats = [...new Set(A.map(a => a.cat))];
+  if (!cats.includes(HF.articles.c)) HF.articles.c = 'all';          /* langue changée : d'autres catégories */
+  return hubPage('articles', 1, t('artK'), t('artT'), t('artL'), [t('fCats'), ['all', [t('all'), A.length]], ...cats.map(k => [k, [k, A.filter(a => a.cat === k).length]])]);
+}
 function outils(){
-  const T = TOOLS();
-  return head(t('toolsK'), t('toolsT'), t('toolsL'), 'outils') + `<div class="wrap hub">${t('toolGroups').map(([n, d, ids, ic], k) => hubGroup(k, n, d, ids.map(id => T.find(x => x.id === id)).filter(Boolean).map(x => toolCard(x)).join(''), ic || ['grp-risques','grp-acces'][k])).join('')}</div>`;
+  if (!grps().some(g => g[0] === HF.outils.c)) HF.outils.c = 'all';
+  return hubPage('outils', 2, t('toolsK'), t('toolsT'), t('toolsL'), [t('fFams'), ['all', [t('all'), TOOLS().length]], ...grps().map(([n, , i]) => [n, [n, i.length]])]);
 }
-function jeux(){
-  return head(t('gamesK'), t('gamesT'), t('gamesL'), 'jeux') + `<div class="wrap hub">${hubGroup(0, t('gEdu'), t('gEduL'), GAMES().map(x => toolCard(x, 'edu')).join(''), undefined, 'edu')}${hubGroup(1, t('gFun'), t('gFunL'), FUN().map(x => toolCard(x, 'fun')).join(''), undefined, 'fun')}</div>`;
-}
-/* #jeux-pedagogiques and #jeux-detente show the games hub opened at that family (the hash router has no in-page anchors) */
-const toFam = f => () => setTimeout(() => {
-  const g = document.getElementById('g-' + f), h2 = g && g.querySelector('h2'); if (!g) return;
-  g.classList.add('in'); g.scrollIntoView({block:'start'}); h2.tabIndex = -1; h2.focus({preventScroll:true});
-}, 0);
+const jeux = () => hubPage('jeux', 2, t('gamesK'), t('gamesT'), t('gamesL'));
+const hubInit = p => () => {
+  const bar = main.querySelector('.hub-f'), res = main.querySelector('.hub-r'), inp = bar.querySelector('input'), S = HF[p];
+  const upd = () => { [bar.querySelector('.res-n').textContent, res.innerHTML] = hubRes(p); bar.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.c)); };
+  inp.addEventListener('input', () => { S.q = inp.value; upd(); });
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ S.c = b.dataset.c; upd(); } });
+  res.addEventListener('click', e => { if (e.target.closest('[data-f]')){ inp.value = S.q = ''; if (S.c) S.c = 'all'; upd(); inp.focus(); } });
+};
+/* #jeux-pedagogiques, #jeux-detente : les jeux, ouverts sur cette famille */
+const jeuxFam = f => [() => (HF.jeux.q = '', jeux()), () => { hubInit('jeux')(); setTimeout(() => toAnchor('g-' + f, true)); }];
 
 /* ---------- tool: risk register ---------- */
 /* Saved risks keep their own text; only the sample set is translated. */
@@ -1176,7 +1187,7 @@ function related(h){
 
 /* ---------- router ---------- */
 const ROUTES = {
-  'accueil': [home], 'articles': [articles, initArticles], 'outils': [outils], 'jeux': [jeux], 'jeux-pedagogiques': [jeux, toFam('edu')], 'jeux-detente': [jeux, toFam('fun')],
+  'accueil': [home], 'articles': [articles, hubInit('articles')], 'outils': [outils, hubInit('outils')], 'jeux': [jeux, hubInit('jeux')], 'jeux-pedagogiques': jeuxFam('edu'), 'jeux-detente': jeuxFam('fun'),
   'outil-risques': [viewRisks, initRisks], 'outil-vulns': [viewVulns, initVulns], 'outil-mdp': [viewPwd, initPwd],
   /* jeu-phishing : script chargé à la demande (game-phish.js) ; la clé est réservée ici pour garder l’ordre des jeux (sommaire, plan du site) */
   'jeu-phishing': null,
@@ -1233,7 +1244,7 @@ function draw(keepScroll){
 }
 /* Section headers and card grids appear in sequence as they scroll into view. */
 function stagger(){
-  main.querySelectorAll('.sec-h, .hub-g, .related .cards, .pager').forEach(el => el.classList.add('rv'));
+  main.querySelectorAll('.sec-h, .related .cards, .pager').forEach(el => el.classList.add('rv'));
   main.querySelectorAll('.cards, .doors, .une').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
 }
 function countUp(){

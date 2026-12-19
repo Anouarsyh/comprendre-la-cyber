@@ -46,7 +46,7 @@
 html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--background);color:var(--text-primary);font:var(--fs-body)/var(--lh-ui) var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
 ::selection{background:color-mix(in srgb,var(--a1) 45%,transparent)}
-pre,.scroll{overflow-x:auto}.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll a{flex:none}
+pre{overflow-x:auto}
 code{font-family:var(--font-lab);font-size:.88em;background:var(--surface);border:1px solid var(--divider);padding:1px 6px;border-radius:var(--radius-s);overflow-wrap:anywhere}
 a{color:var(--text-primary);text-decoration-thickness:1px;text-underline-offset:3px;transition:color var(--dur1)}
 a:hover{color:var(--ink)}
@@ -62,7 +62,6 @@ h2{font-size:var(--fs-h2)}
 h3{font-family:var(--font-text);font-weight:var(--fw-bold);font-size:var(--fs-h3);line-height:var(--lh-card);letter-spacing:-.01em}
 :root[data-theme=terminal] :is(h1,h2){font-weight:var(--fw-bold);letter-spacing:-.03em}
 /* le mot clé d'un titre : romain, couleur de l'action principale (pas d'italique hors citation) */
-h1 em,h2 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:var(--primary)}
 /* h2 de composant (panneaux d'aide, cartes, plateaux de jeu et d'outil, quiz) : titres en Inter à leur taille propre,
    jamais l'éditorial sous 22 px (§ 1 règle 1 ; registre labo § 8) */
 :is(.lg-sum-h,.gc-map-h h2,.cfg-t,.mm-h,.tr-h2,.se-help h2,.ap-shields h2,.dg-disc h2,.em-help h2,.pl-disc h2,.rx-help h2,.mm-card h2,.mm-b h2,.qz h2){font-family:var(--font-text);font-weight:var(--fw-bold);letter-spacing:-.01em;line-height:var(--lh-card)}
@@ -112,8 +111,6 @@ main{counter-reset:sec}
 
 /* 9. Cartes (effet de lumière sous la souris) */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--s4);margin:var(--s5) 0}
-.cards.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
-.card .kicker{margin-bottom:4px}
 .card h3{margin:0;font-size:20px;line-height:1.25}
 .card p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
 .card .go{margin-top:auto;padding-top:16px;color:var(--ink);font-weight:550;font-size:14px;display:flex;align-items:center;gap:8px}
@@ -132,21 +129,6 @@ a.card:hover .go::after{transform:translateX(4px);background:color-mix(in srgb,v
 .crumbs a:hover{color:var(--ink);background-size:100% 1px}
 .crumbs [aria-current]{color:var(--ink);max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hub{padding-bottom:var(--s7)}
-.hub-g{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:var(--s6);padding:var(--s6) 0;border-top:1px solid var(--line)}
-.hub-g:first-child{border-top:0;padding-top:0}
-.hub-h h2{font-size:var(--fs-h2-article);margin-bottom:8px}
-.hub-h p{font-size:15px}
-.hub-h .hub-n{display:block;font:500 12px var(--mono);color:var(--faint);letter-spacing:.08em;margin-bottom:10px}
-.hub-g .cards{margin:0}
-@media(max-width:900px){.hub-g{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
-.art-card.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:0;margin-bottom:var(--s4)}
-.art-card.feat .cover{margin:0;border-bottom:0;border-right:1px solid var(--line);aspect-ratio:auto;min-height:100%}
-.art-card.feat .feat-b{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3.5vw,44px)}
-.art-card.feat h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1.12}
-.art-card.feat p{font-size:16px}
-@media(max-width:760px){.art-card.feat{grid-template-columns:minmax(0,1fr)}.art-card.feat .cover{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:1200/630}}
-.list-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s3)}
-.list-h .note{margin:0}
 
 /* 11. Articles, tableaux, outils, jeux, à propos */
 .box{margin:32px 0}
@@ -154,7 +136,6 @@ a.card:hover .go::after{transform:translateX(4px);background:color-mix(in srgb,v
 .steps{display:grid;gap:12px;padding:0!important;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
 .steps li::before{content:counter(s);width:32px;height:32px;border-radius:var(--radius);background:var(--grad);color:#fff;display:grid;place-items:center;font:600 14px var(--mono)}
-.todo{display:inline-block;border:1px dashed var(--red);color:var(--red);padding:0 8px;border-radius:var(--radius);font-size:.9em;font-weight:500}
 
 /* tables */
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
@@ -267,7 +248,7 @@ a.back{display:none}
 .rv-on .rv:not(.in){opacity:0;transform:translateY(14px)}
 .rv.in{opacity:1;transform:none}
 .fade-up{animation:fadeUp .9s var(--ease-out) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
 .sec-h.rv::before{transform-origin:left;transition:transform 1s var(--ease-out) .15s}
 .rv-on .sec-h.rv:not(.in)::before{transform:scaleX(0)}
@@ -310,13 +291,8 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 .ico.big{width:54px;height:54px;border-radius:var(--radius);margin-bottom:16px}
 .ico.big svg{width:26px;height:26px}
 .three .ico{margin-bottom:12px}
-.card.fun{background:radial-gradient(400px circle at 100% 0%,color-mix(in srgb,var(--a3) 14%,transparent),transparent 60%),var(--card)}
-.card.edu .ico{background:linear-gradient(135deg,color-mix(in srgb,var(--a2) 24%,transparent),transparent)}
-.card.fun .ico{background:linear-gradient(135deg,color-mix(in srgb,var(--a3) 24%,transparent),transparent)}
 
 /* article covers */
-.art-card{padding:0 0 var(--space-5)}
-.art-card > :not(.cover){margin-inline:var(--space-5)}
 .cover{display:block;aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid var(--line);margin-bottom:16px;background:var(--bg2)}
 .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
 .card:hover .cover img{transform:scale(1.04)}
@@ -387,10 +363,6 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 /* morpion, serpent, code, mémoire : styles dans game-memoire.css, chargée avec games.js */
 
 /* images symboliques des outils et des jeux */
-.pic-card{padding:0 0 var(--space-5)}
-.pic-card > :not(.cover){margin-inline:var(--space-5)}
-.pic-card .cover{margin-bottom:0}
-.pic-card .ico{margin-top:-24px;position:relative;z-index:1;background:color-mix(in srgb,var(--bg) 80%,var(--a1));backdrop-filter:blur(6px)}
 .page-h.has-pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .ph-pic{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow);aspect-ratio:1200/630}
 .ph-pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -485,7 +457,6 @@ html.srch-on{overflow:hidden}
 }
 /* === Thèmes et icônes === */
 /* Icônes des parcours de l'accueil, des groupes des rubriques et des intertitres */
-.hub-h .ico{margin-bottom:14px}
 h3 .i{color:var(--a2);width:.95em;height:.95em}
 /* =========================================================
    Familles de jeux : pédagogiques et détente
@@ -498,12 +469,7 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .fam-badge .i{width:15px;height:15px;margin:0}
 .kicker.fam-badge{margin-bottom:12px;color:var(--fam)}
 .kicker.fam-badge::before{display:none}
-.card .fam-badge{margin-block:2px 4px}
-.pic-card .fam-badge{margin-top:8px}
 /* repère de famille dans la page des jeux */
-.fam-mark{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;vertical-align:-4px;color:var(--fam);background:color-mix(in srgb,var(--fam) 12%,transparent);border:1px solid color-mix(in srgb,var(--fam) 45%,transparent);border-radius:var(--radius)}
-.fam-fun .fam-mark{border-radius:50%;border-style:dashed}
-.fam-mark .i{width:17px;height:17px}
 
 
 /* === Accueil (lot R5, maquette 01 du design system Fusion) ===
@@ -575,6 +541,32 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .une-1>p{font-size:17px;max-width:60ch}
 .une .une-m{font:500 var(--fs-lab)/1.5 var(--font-lab)}
 @media(max-width:899px){.une{grid-template-columns:minmax(0,1fr)}.une-1{grid-row:auto}}
+
+/* === Pages-carrefours (lot R6) : cartes dont le titre est le seul lien, étiré ; détente en simples lignes */
+.sbox{display:flex;flex-direction:column;gap:6px;max-width:34rem;font-weight:600}
+.cats{margin:var(--space-4) 0 0}
+.cats small{font:500 var(--fs-micro) var(--font-lab)}
+.res-n{margin:var(--space-3) 0 0;font:500 13px var(--font-lab);color:var(--text-secondary)}
+.hub-s{padding:var(--space-6) 0;border-top:1px solid var(--divider)}
+.hub-s:first-child{border:0}
+.hub-sh{margin-bottom:var(--space-5)}
+.hub-sh h2{margin:0}
+.hub-sh p{margin:6px 0 0;color:var(--text-secondary)}
+.hub-s .cards{margin:0}
+.hub-r>.empty{margin:var(--space-6) 0}
+.hc .cover{margin:calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-2)}
+.hc h3 a,.fun-l a{text-decoration:none}
+.hc h3 a::after,.fun-l a::after{content:"";position:absolute;inset:0;z-index:1}
+.hc h3 a:focus-visible,.fun-l a:focus-visible{outline:none}
+.hc:hover h3 a,.fun-l li:hover a{text-decoration:underline;text-underline-offset:4px}
+.hc-t{display:flex;align-items:center;gap:var(--space-3)}
+.hc .ico{margin:0;background:var(--surface-elevated);color:var(--o)}
+.card .hc-m{margin-top:auto;padding-top:var(--space-2);font:500 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
+.fun-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:var(--space-6)}
+.fun-l li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--divider)}
+.fun-l li:focus-within{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
+.fun-l a{font-weight:600}
+.fun-l span{color:var(--text-secondary);font-size:var(--fs-small)}
 
 /* === Lot 4 : finitions de design === */
 /* Focus clavier : les liens de texte gardent un contour arrondi ; les cartes et les piliers ont le même retour qu'au survol */

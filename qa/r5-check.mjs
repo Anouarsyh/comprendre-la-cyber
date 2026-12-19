@@ -2,7 +2,8 @@
    Usage : node qa/r5-check.mjs <dossier du site>
    1. structure FR et EN : un seul h1 dans toute la page, titres sans saut de niveau ; bannière « Nouveau » avec son texte
       complet ; bandeau « Débuter » ; trois portes Me protéger / Comprendre / M'entraîner, chacune avec son mot d'orientation
-      (Découvrir, Comprendre, Pratiquer) ; trois articles à la une ; sommaire court ; bouton Pause de l'animation
+      (Découvrir, Comprendre, Pratiquer), masqué à l'écran et pour les lecteurs d'écran quand il est identique au titre de la
+      porte (lot R6), le carré de couleur restant ; trois articles à la une ; sommaire court ; bouton Pause de l'animation
       (libellé qui change au clic, masqué sous « réduire les animations ») ; aucun mot d'offre ni de prix
    2. UNE seule action principale orange sur toute la page (en-tête, contenu, pied, barre basse) : comptée par les classes
       ET par la couleur de fond effective (cascade réelle) dans Nuit, Jour, Terminal et Auto ; c'est « Commencer le parcours »
@@ -392,6 +393,12 @@ for (const lang of ['fr', 'en']) {
   ok(doors.length === 3 && doors.every((s, k) => s.getAttribute('data-o') === ORIENT[k] && txt(s.querySelector('h3')) === W.doors[k] && txt(s.querySelector('.otag b')) === W.words[k] && s.querySelector('.otag').getAttribute('data-o') === ORIENT[k]
     && s.querySelectorAll('.door-b li a').length === 3 && s.querySelector('a.door-all')),
     `1 ${lang} trois portes ${doors.map(s => `${txt(s.querySelector('h3'))} (${txt(s.querySelector('.otag b'))})`).join(', ')}`);
+  /* lot R6 : un mot d'orientation identique au titre de sa porte (FR « Comprendre » ; EN « Understand », « Practise ») n'est pas
+     affiché une deuxième fois : le carré de couleur reste, le mot est masqué à l'écran (classe sr) et pour les lecteurs d'écran
+     (aria-hidden sur l'étiquette, le titre le dit déjà) ; les autres mots restent affichés et lus */
+  const same = s => txt(s.querySelector('h3')) === txt(s.querySelector('.otag b'));
+  ok(doors.filter(same).length === (lang === 'fr' ? 1 : 2) && doors.every(s => { const o = s.querySelector('.otag'); return same(s) ? o.getAttribute('aria-hidden') === 'true' && o.querySelector('b').classList.contains('sr') && o.querySelector('i') : !o.hasAttribute('aria-hidden') && !o.querySelector('b.sr'); }),
+    `1 ${lang} mot d'orientation identique au titre masqué (${doors.filter(same).map(s => txt(s.querySelector('h3'))).join(', ')}), carré gardé ; les autres mots affichés`);
   const une = $$('#main .une > .une-a');
   const okLinks = une.every(a => { const l = a.querySelector('h3 a'); return l && a.querySelectorAll('a').length === 1 && /^#article-/.test(l.getAttribute('href')); });
   ok(une.length === 3 && une[0].matches('.une-1') && une[0].querySelector('.cover img[alt=""][width][height]') && okLinks, `1 ${lang} trois articles à la une, le titre est le seul lien, illustration dimensionnée sur le premier`);
@@ -413,6 +420,11 @@ V.body.innerHTML = PAGES.fr;
 const hiddenAt = (el, width) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { if (n.hidden || n.matches('[hidden]')) return true; const d = declared(n, 'display', { width, scheme: 'dark' }); if (d && /^none/.test(d.v.trim())) return true; } return false; };
 for (const lang of ['fr', 'en']) {
   V.body.innerHTML = PAGES[lang];
+  /* lot R6 : par la cascade réelle, aucun mot d'orientation visible n'est identique au titre de sa porte, à 1280 et 390 px */
+  const shown = b => [1280, 390].some(width => { const c = declared(b, 'clip-path', { width, scheme: 'dark' }), p = declared(b, 'position', { width, scheme: 'dark' }); return !(c && /inset\(50%\)/.test(c.v) && p && /absolute/.test(p.v)) && !hiddenAt(b, width); });
+  const doorsV = [...V.querySelectorAll('.doors > .door')];
+  ok(doorsV.length === 3 && doorsV.every(s => { const b = s.querySelector('.otag b'); return txt(b) === txt(s.querySelector('h3')) ? !shown(b) : shown(b); }),
+    `2 ${lang} portes, cascade réelle : mot d'orientation visible seulement quand il diffère du titre (${doorsV.map(s => `${txt(s.querySelector('h3'))} : ${shown(s.querySelector('.otag b')) ? 'mot affiché' : 'mot masqué'}`).join(' ; ')})`);
   const cls = [...V.querySelectorAll('.btn.glow, button.glowb')].filter(el => !hiddenAt(el, 1280) || !hiddenAt(el, 390));
   ok(cls.length === 1 && cls[0].getAttribute('href') === '#debuter', `2 ${lang} une seule action principale par les classes (.btn.glow, button.glowb) : ${cls.map(e => txt(e)).join(', ')}`);
   for (const [theme, label, scheme] of THEMES) {
@@ -580,9 +592,10 @@ for (const lang of ['fr', 'en']) {
   const doors = [...d.querySelectorAll('#main .doors > .door')];
   const glow = [...d.querySelectorAll('.btn.glow, button.glowb')];
   ok(d.querySelectorAll('h1').length === 1 && glow.length === 1 && glow[0].getAttribute('href') === 'debuter/' && txt(glow[0]).startsWith(W.go)
-    && doors.length === 3 && doors.every((x, k) => txt(x.querySelector('h3')) === W.doors[k] && txt(x.querySelector('.otag b')) === W.words[k] && x.querySelectorAll('a[href]').length === 4)
+    && doors.length === 3 && doors.every((x, k) => txt(x.querySelector('h3')) === W.doors[k] && txt(x.querySelector('.otag b')) === W.words[k] && x.querySelectorAll('a[href]').length === 4
+      && (W.doors[k] === W.words[k]) === (x.querySelector('.otag').getAttribute('aria-hidden') === 'true' && !!x.querySelector('.otag b.sr')))
     && !d.querySelector('#main em, #main i:not(:empty), script:not([type]):not([src])'),
-    `6 ${lang}/index.html (sans JavaScript) : un h1, bandeau « Débuter » (seule action principale, lien statique debuter/), trois portes avec leur mot, sans italique`);
+    `6 ${lang}/index.html (sans JavaScript) : un h1, bandeau « Débuter » (seule action principale, lien statique debuter/), trois portes avec leur mot (masqué quand il est le titre), sans italique`);
 }
 
 /* ====================================================================== 7. poids de l'accueil */
