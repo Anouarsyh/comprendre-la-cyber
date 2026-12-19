@@ -671,7 +671,9 @@ const fsz = (el, width) => { const chain = []; for (let n = el; n && n.nodeType 
 for (const key of KEYS.filter(k => !/\(erreur\)/.test(k))) {
   const base = baseDir && BASEP[key] ? italics('<main id="main">' + BASEP[key] + '</main>', 1280) : null;
   const now = italics(PAGES[key], 1280), added = base ? now.filter(x => !base.includes(x)) : now.filter(x => true);
-  ok(!added.length, `8 ${key} : aucune italique ajoutée (${now.length} passage(s) en italique, tous déjà là à ${BASE}) ${added.slice(0, 2).join(' | ')}`);
+  /* sans l'historique (copie de travail réduite, comme sur GitHub Actions), la comparaison est impossible : contrôle signalé, pas compté en échec */
+  if (!base) console.log(`· 8 ${key} : italique non comparée (${BASE} absent de l'historique), ${now.length} passage(s) en italique`);
+  else ok(!added.length, `8 ${key} : aucune italique ajoutée (${now.length} passage(s) en italique, tous déjà là à ${BASE}) ${added.slice(0, 2).join(' | ')}`);
   V.body.innerHTML = PAGES[key]; const small = []; let nSerif = 0;
   for (const theme of ['dark', 'light', 'terminal']) {
     const Tt = themeCtx(theme, theme === 'light' ? 'light' : 'dark');
