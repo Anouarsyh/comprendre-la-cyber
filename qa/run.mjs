@@ -379,7 +379,19 @@ async function worker() {
         let stored; try { stored = JSON.parse(w.localStorage.getItem('cyber-lang')); } catch {}
         if (stored !== other) add('error', `Langue non enregistrée après bascule (cyber-lang=${stored})`);
         views++;
-        for (const r of ['articles', 'outils']) { await go(r); route = `${r} (après bascule ${other})`; inspect(r, other); }
+        /* lot R5-b : le quiz et les termes du glossaire sont chargés par langue (quiz-xx.js, glossaire-xx.js) ;
+           après la bascule, un article et la page #glossaire doivent les montrer dans la nouvelle langue */
+        const art = routes.find(x => x.startsWith('article-'));
+        for (const r of ['articles', 'outils', art, 'glossaire'].filter(Boolean)) {
+          await go(r);
+          for (let i = 0; i < 100 && doc.getElementById('main').hasAttribute('aria-busy'); i++) await sleep(10);
+          route = `${r} (après bascule ${other})`; inspect(r, other);
+          if (r === art) {
+            if (doc.querySelectorAll('#main .qz fieldset.qz-q').length !== 3) add('error', `Après bascule, quiz absent ou incomplet (${doc.querySelectorAll('#main .qz fieldset.qz-q').length} question(s))`);
+            if (!doc.querySelector('#main .gl-term[data-gl]')) add('error', 'Après bascule, aucun terme du glossaire cliquable dans l’article');
+          }
+          if (r === 'glossaire' && (!w.CY.GLOSSARY || doc.querySelectorAll('#main .gl-e').length !== w.CY.GLOSSARY.count())) add('error', `Après bascule, page Glossaire incomplète (${doc.querySelectorAll('#main .gl-e').length} terme(s))`);
+        }
       }
     }
     route = '(fin)';

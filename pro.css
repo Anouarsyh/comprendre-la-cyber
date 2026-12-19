@@ -141,7 +141,8 @@ html[lang=en] .pc-why b::after,html[lang=en] .pc-todo b::after{content:":"}
 .pc-mark[aria-pressed=true]{border-color:var(--a1)}
 /* l’encart suit les piliers (qui gardent --sec-y en bas) et précède « Par où commencer ? » : pas de marge en plus */
 .pc-band-s{padding:0}
-.pc-band{display:flex;align-items:center;gap:var(--s4);padding:var(--s5);border:1px solid color-mix(in srgb,var(--a1) 40%,var(--line));border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.pc-band{display:flex;align-items:center;gap:var(--s4);padding:var(--s5);border:1px solid var(--divider);border-top:2px solid var(--o,var(--divider));border-radius:var(--r);background:var(--ot,var(--card))}
+.pc-band .otag{margin-bottom:4px}
 .pc-band .ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);border:1px solid var(--line2);background:var(--card2,var(--card))}
 .pc-band .ico svg{width:22px;height:22px}
 .pc-band > div{flex:1}
@@ -236,7 +237,7 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
    Couleurs d'orientation (DESIGN-SYSTEM.md § 3), toujours avec le mot à côté : rubrique active de l'en-tête,
    trois cartes d'entrée de l'accueil, liens de destination. Écran seulement (l'impression n'est pas touchée). */
 @media screen{
-:root :is(.kicker,.path-t){font-family:var(--font-lab)}
+:root .kicker{font-family:var(--font-lab)}
 :root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}
 :root:not([data-theme=terminal]) .band .sec-h .kicker::before{color:var(--faint)}
 /* illustrations : un même cadre et une teinte assourdie, en attendant des schémas au trait */
@@ -247,20 +248,8 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
 .hub a[href="#fiches"]{--o:var(--orient-decouvrir)}
 .hub a[href="#articles"],.hub a[href="#glossaire"],.more[href="#articles"]{--o:var(--orient-comprendre)}
 .hub a[href="#outils"],.hub a[href="#jeux"]{--o:var(--orient-pratiquer)}
-/* accueil allégé */
-.hero-h .ln{animation-name:fadeIn}
-@keyframes fadeIn{from{opacity:0}}
-@media(max-width:600px){.home-hero .hero-scene{display:none}}
-:root:not([data-theme=terminal]) .trust li::before{border-radius:var(--radius-s)}
-.doors .path{padding:var(--s5) var(--s5) var(--s4)}
-.doors .path h3{margin:14px 0 6px;font-size:var(--fs-h3)}
-/* les trois portes de l'accueil : filet de 2 px et lien de destination à la couleur de leur rubrique */
-.doors .path:nth-child(1){--o:var(--orient-decouvrir)}.doors .path:nth-child(2){--o:var(--orient-comprendre)}.doors .path:nth-child(3){--o:var(--orient-pratiquer)}
-.doors .path::after{background:var(--o);transform:none}
-.doors .door-all,.doors .path li a::after,.more[href="#articles"]{color:var(--o)}
-.doors .door-all,.more[href="#articles"]{background-image:linear-gradient(var(--o),var(--o))}
-.doors .path-t{font-size:var(--fs-lab);letter-spacing:0;text-transform:none}
-.doors .door-all{margin-top:var(--s4);align-self:flex-start;min-height:44px}
+/* accueil (lot R5) : portes et à la une dans style.css ; ici le lien de destination Comprendre et le sommaire */
+.more[href="#articles"]{color:var(--o);background-image:linear-gradient(var(--o),var(--o))}
 .hub ul{list-style:none;margin:var(--s6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hub a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r-s);color:var(--ink);text-decoration:none;font-size:var(--fs-small)}
 .hub a:hover{border-color:var(--o,var(--text-primary));color:var(--ink)}

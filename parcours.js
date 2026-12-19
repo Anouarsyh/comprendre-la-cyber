@@ -194,9 +194,10 @@ function inArticle(h){
 /* ---------- bandeau sur l’accueil ---------- */
 function homeBand(){
   const main = document.querySelector('#main'); if (!main || main.querySelector('.pc-band')) return;
-  const paths = main.querySelector('.paths'), sec = paths && paths.closest('section'); if (!sec) return;
+  const doors = main.querySelector('.doors'), sec = doors && doors.closest('.band'); if (!sec) return;
   const d = getDone().size, n = IDS.length;
-  sec.insertAdjacentHTML('beforebegin', `<section class="pc-band-s"><div class="wrap"><aside class="pc-band" aria-label="${esc(tx('t'))}"><span class="ico">${svgi('debuter')}</span><div><p class="pc-band-t">${esc(tx('t'))}</p><p>${tx('band')}${d ? ` <span class="pc-band-p">${tx('prog')(d, n)}</span>` : ''}</p></div><a class="btn glow" href="#debuter">${tx('bandGo')} <span class="arrow">→</span></a></aside></div></section>`);
+  /* repère Découvrir (orange) toujours avec son mot ; le bouton est la seule action principale de l’accueil */
+  sec.insertAdjacentHTML('beforebegin', `<section class="pc-band-s"><div class="wrap"><aside class="pc-band" data-o="decouvrir" aria-label="${esc(tx('t'))}"><span class="ico">${svgi('debuter')}</span><div><p class="otag"><i></i><b>${CY.t('oD')}</b> · ${tx('k')}</p><p class="pc-band-t">${esc(tx('t'))}</p><p>${tx('band')}${d ? ` <span class="pc-band-p">${tx('prog')(d, n)}</span>` : ''}</p></div><a class="btn glow" href="#debuter">${tx('bandGo')} <span class="arrow">→</span></a></aside></div></section>`);
 }
 
 CY.hooks.push(h => {

@@ -346,7 +346,7 @@ function candidates(el) {
   for (const c of el.classList) out.push(...(BY.get('c:' + c) || []));
   return out;
 }
-const SHORT = { 'border-bottom-color': ['border-bottom-color', 'border-bottom', 'border-color', 'border'], 'background-color': ['background-color', 'background'], color: ['color'], 'border-color': ['border-color', 'border', 'border-top-color', 'border-top'], 'font-family': ['font-family', 'font'], 'font-size': ['font-size', 'font'], 'box-shadow': ['box-shadow'] };
+const SHORT = { 'border-bottom-color': ['border-bottom-color', 'border-bottom', 'border-color', 'border'], 'background-color': ['background-color', 'background'], color: ['color'], 'border-color': ['border-color', 'border', 'border-top-color', 'border-top'], 'border-top-color': ['border', 'border-color', 'border-top', 'border-top-color'], 'font-family': ['font-family', 'font'], 'font-size': ['font-size', 'font'], 'box-shadow': ['box-shadow'] };
 const better = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
 /* valeur déclarée gagnante d'une propriété (ou null) */
 function declared(el, prop, ctx, pseudo = null) {
@@ -388,7 +388,7 @@ function varsFor(el, rootv, ctx) {
 function colorFromDecl(d, prop, vars) {
   if (!d) return null;
   let v = resolveVars(d.v, vars);
-  if (d.p === 'background' || d.p === 'border' || d.p === 'border-top') {
+  if (d.p === 'background' || d.p === 'border' || d.p === 'border-top' || d.p === 'border-bottom') {
     const toks = splitTop(v, ' ');
     const c = toks.map(parseColor).filter(Boolean).pop();
     if (/gradient\(/.test(v)) return { gradient: true, color: c };
@@ -415,10 +415,11 @@ function effBg(el, vars, ctx, pseudo) {      // premier fond opaque en remontant
   return acc ? over(acc, page) : page;
 }
 const PROBE = `<header class="top"><div class="wrap top-in"><a class="logo" href="#accueil"><span>Comprendre</span></a><nav class="mainnav"><div class="nav-item nav-pro"><a href="#debuter">Débuter</a></div><div class="nav-item"><a href="#articles" class="on">Articles</a></div><div class="nav-item"><a href="#outils" class="on">Outils</a></div></nav></div></header>
-<main id="main"><section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt"><a class="badge" href="#x"><b>Nouveau</b>Texte</a><h1 class="hero-h"><span class="ln">La</span><span class="ln ln2"><em class="grad">clarté</em></span></h1><p class="lead">Chapô</p>
-<div class="btns"><a class="btn glow" href="#articles">Lire</a><a class="btn alt" href="#outils">Outils</a></div></div></div></section>
+<main id="main"><section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt"><p class="hero-new"><a href="#x"><span class="pill">Nouveau</span><span>Texte</span></a></p><h1 class="hero-h"><span class="ln">La</span><span class="ln hl">clarté</span></h1><p class="lead">Chapô</p>
+<div class="btns"><a class="btn btn-2" href="#articles">Lire</a><a class="btn alt" href="#outils">Outils</a></div></div></div></section>
+<section class="pc-band-s"><div class="wrap"><aside class="pc-band" data-o="decouvrir"><div><p class="otag"><i></i><b>Découvrir</b> · Parcours</p><p class="pc-band-t">Débuter</p><p>Texte</p></div><a class="btn glow" href="#debuter">Commencer</a></aside></div></section>
 <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">Par besoin</span><h2>Titre</h2></div><a class="more" href="#articles">Tous les articles</a></div>
-<div class="paths doors"><div class="path"><h3>Me protéger</h3><p>Texte</p><ol><li><a href="#x"><span class="path-t">Article</span><span>Lien</span></a></li></ol><a class="link-arrow door-all" href="#fiches">Les fiches mémo</a></div><div class="path"><h3>Comprendre</h3><a class="link-arrow door-all" href="#articles">Tous les articles</a></div><div class="path"><h3>M’entraîner</h3><a class="link-arrow door-all" href="#jeux">Tous les jeux</a></div></div>
+<div class="doors"><section class="door" data-o="decouvrir"><div class="door-h"><div><h3>Me protéger</h3><span class="otag" data-o="decouvrir"><i></i><b>Découvrir</b></span></div></div><div class="door-b"><p>Texte</p><ul><li><a href="#x"><small>Article</small>Lien</a></li></ul><a class="door-all" href="#fiches">Les fiches mémo</a></div></section><section class="door" data-o="comprendre"><div class="door-h"><div><h3>Comprendre</h3><span class="otag" data-o="comprendre"><i></i><b>Comprendre</b></span></div></div><div class="door-b"><a class="door-all" href="#articles">Tous les articles</a></div></section><section class="door" data-o="pratiquer"><div class="door-h"><div><h3>M’entraîner</h3><span class="otag" data-o="pratiquer"><i></i><b>Pratiquer</b></span></div></div><div class="door-b"><a class="door-all" href="#jeux">Tous les jeux</a></div></section></div>
 <a class="card" href="#x"><span class="kicker">Méta</span><h3>Carte</h3><p>Description</p></a>
 <nav class="hub"><ul><li><a href="#articles">Articles <small>16</small></a></li><li><a href="#outils">Outils <small>10</small></a></li><li><a href="#fiches">Fiches</a></li></ul></nav>
 <form class="form"><label>Nom<input type="text"></label><label>Choix<select><option>a</option></select></label><textarea></textarea></form><button type="button">Défaut</button><button type="button" class="glowb">Principal</button><button type="button" class="alt">Secondaire</button><button type="button" class="ghost">Discret</button>
@@ -427,18 +428,21 @@ const PROBE = `<header class="top"><div class="wrap top-in"><a class="logo" href
 V.body.innerHTML = PROBE;
 const RULE_PAIRS = [
   // [sélecteur, pseudo, type, libellé]
-  ['body', null, 'text', 'texte courant'], ['.lead', null, 'text', 'chapô'], ['.kicker', null, 'text', 'surtitre'], ['.hero-h .grad', null, 'text', 'mot clé du titre'],
-  ['.btn.glow', null, 'text', 'bouton principal (lien)'], ['button.glowb', null, 'text', 'bouton principal'], ['.badge b', null, 'text', 'pastille « Nouveau »'],
+  ['body', null, 'text', 'texte courant'], ['.lead', null, 'text', 'chapô'], ['.kicker', null, 'text', 'surtitre'], ['.hero-h .hl', null, 'text', 'mot clé du titre'],
+  ['.btn.glow', null, 'text', 'bouton principal (lien)'], ['button.glowb', null, 'text', 'bouton principal'], ['.hero-new .pill', null, 'text', 'pastille « Nouveau »'], ['.hero-new a > span:last-child', null, 'text', 'bannière « Nouveau »'], ['.btn.btn-2', null, 'text', 'bouton secondaire (lien)'],
   ['.btn.alt', null, 'text', 'bouton secondaire'], ['button.ghost', null, 'text', 'bouton discret'], ['form button, main > section button', null, 'text', 'bouton par défaut'],
   ['.mainnav a[href="#debuter"]', null, 'text', 'lien « Débuter » (Découvrir)'], ['.mainnav a.on', null, 'text', 'rubrique active'],
-  ['.more[href="#articles"]', null, 'text', 'lien de destination Comprendre'], ['.doors .path:nth-child(1) .door-all', null, 'text', 'porte Découvrir'], ['.doors .path:nth-child(2) .door-all', null, 'text', 'porte Comprendre'], ['.doors .path:nth-child(3) .door-all', null, 'text', 'porte Pratiquer'],
-  ['.hub a[href="#articles"] small', null, 'text', 'compteur Articles'], ['.hub a[href="#outils"] small', null, 'text', 'compteur Outils'], ['.path-t', null, 'text', 'type de contenu'],
+  ['.more[href="#articles"]', null, 'text', 'lien de destination Comprendre'], ['.doors .door:nth-child(1) .door-all', null, 'text', 'porte Découvrir'], ['.doors .door:nth-child(2) .door-all', null, 'text', 'porte Comprendre'], ['.doors .door:nth-child(3) .door-all', null, 'text', 'porte Pratiquer'],
+  ['.door:nth-child(1) .otag b', null, 'text', 'mot « Découvrir » sur le bandeau teinté'], ['.door:nth-child(2) .otag b', null, 'text', 'mot « Comprendre » sur le bandeau teinté'], ['.door:nth-child(3) .otag b', null, 'text', 'mot « Pratiquer » sur le bandeau teinté'], ['.door:nth-child(1) h3', null, 'text', 'titre de porte sur bandeau teinté'],
+  ['.pc-band .otag b', null, 'text', 'mot « Découvrir » du bandeau Débuter'], ['.pc-band p:last-child', null, 'text', 'texte du bandeau Débuter'], ['.door-b small', null, 'text', 'type de contenu (porte)'],
+  ['.hub a[href="#articles"] small', null, 'text', 'compteur Articles'], ['.hub a[href="#outils"] small', null, 'text', 'compteur Outils'], 
   ['.card h3', null, 'text', 'titre de carte'], ['.card p', null, 'text', 'texte de carte'], ['.art .chapo', null, 'text', 'chapô d’article'], ['.art blockquote', null, 'text', 'citation'], ['.art p a', null, 'text', 'lien dans le texte'],
   ['.steps li', 'before', 'text', 'numéro d’étape'], ['.mc .back', null, 'text', 'dos de carte mémoire'], ['.muted.small', null, 'text', 'aide'], ['.mono', null, 'text', 'métadonnée'], ['.foot p', null, 'text', 'pied de page'],
   ['input', null, 'border', 'bord de champ'], ['select', null, 'border', 'bord de liste'], ['textarea', null, 'border', 'bord de zone de texte'],
   ['input', null, 'text', 'texte saisi'],
   ['.mainnav a[href="#articles"].on', null, 'shadow', 'soulignement rubrique active Comprendre'], ['.mainnav a[href="#outils"].on', null, 'shadow', 'soulignement rubrique active Pratiquer'],
-  ['.doors .path:nth-child(1)', 'after', 'fill', 'filet Découvrir'], ['.doors .path:nth-child(2)', 'after', 'fill', 'filet Comprendre'], ['.doors .path:nth-child(3)', 'after', 'fill', 'filet Pratiquer'],
+  ['.doors .door:nth-child(1) .door-h', null, 'bborder', 'filet Découvrir'], ['.doors .door:nth-child(2) .door-h', null, 'bborder', 'filet Comprendre'], ['.doors .door:nth-child(3) .door-h', null, 'bborder', 'filet Pratiquer'],
+  ['.pc-band', null, 'tborder', 'filet du bandeau Débuter'], ['.pc-band .btn.glow', null, 'fill', 'bouton principal sur bandeau teinté'],
 ];
 const PROBE_W = 1280;
 for (const [theme, label, scheme] of THEMES.slice(0, 4)) {
@@ -449,8 +453,9 @@ for (const [theme, label, scheme] of THEMES.slice(0, 4)) {
     let fg, bg, min;
     if (kind === 'text') { fg = effColor(el, T.vars, ctx, ps); bg = effBg(el, T.vars, ctx, ps); min = TXT; }
     else if (kind === 'border') { const d = declared(el, 'border-color', ctx); const c = colorFromDecl(d, 'border', varsFor(el, T.vars, ctx)); fg = c && c.color; bg = effBg(el.parentElement, T.vars, ctx); min = UI; const own = effBg(el, T.vars, ctx); if (fg && own) { const r2 = ratio(over(fg, own), own); if (r2 < UI) bad.push(`${lbl} sur son propre fond = ${r2.toFixed(2)}`); } }
+    else if (kind === 'bborder' || kind === 'tborder') { const d = declared(el, kind === 'bborder' ? 'border-bottom-color' : 'border-top-color', ctx); const c = colorFromDecl(d, 'border', varsFor(el, T.vars, ctx)); fg = c && c.color; const b1 = effBg(el, T.vars, ctx), b2 = effBg(el.parentElement, T.vars, ctx); bg = fg && ratio(over(fg, b1), b1) < ratio(over(fg, b2), b2) ? b1 : b2; min = UI; }
     else if (kind === 'shadow') { const d = declared(el, 'box-shadow', ctx, ps); const v = d && resolveVars(d.v, varsFor(el, T.vars, ctx)); const c = v && splitTop(v.replace(/^inset\s+/, ''), ' ').map(parseColor).filter(Boolean)[0]; fg = c; bg = effBg(el, T.vars, ctx); min = UI; }
-    else { const d = declared(el, 'background-color', ctx, ps); const c = colorFromDecl(d, 'bg', varsFor(el, T.vars, ctx)); fg = c && c.color; bg = effBg(el, T.vars, ctx); min = UI; }
+    else { const d = declared(el, 'background-color', ctx, ps); const c = colorFromDecl(d, 'bg', varsFor(el, T.vars, ctx)); fg = c && c.color; bg = ps ? effBg(el, T.vars, ctx) : effBg(el.parentElement, T.vars, ctx); min = UI; }
     if (!fg || !bg) { bad.push(`${lbl} : couleur introuvable`); continue; }
     if (fg[3] < 1) fg = over(fg, bg);
     const r = ratio(fg, bg);

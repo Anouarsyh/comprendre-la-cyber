@@ -4,8 +4,8 @@
    Tout est dessiné en local sur un canvas 2D : aucune image, aucune requête, aucun texte dans le dessin
    (les légendes sont dans la page, en français et en anglais).
    Les couleurs viennent des jetons du thème (--a1, --a2, --red…) et suivent chaque changement de thème.
-   La boucle s’arrête quand la scène sort de l’écran, quand l’onglet est caché et quand on quitte l’accueil.
-   Sous « réduire les animations » : une seule image fixe, sans réaction à la souris. */
+   La boucle s’arrête quand la scène sort de l’écran, quand l’onglet est caché, quand on quitte l’accueil
+   et sur le bouton Pause (WCAG 2.2.2). Sous « réduire les animations » : une image fixe, sans bouton ni réaction à la souris. */
 (() => {
 'use strict';
 if (!window.CY) return;
@@ -51,10 +51,10 @@ const TAGS = ['10.0.4.12', 'srv-web', 'vpn-gw', 'db-01', 'mail', 'dns'];
 
 function Scene(host){
   const cvs = host.querySelector('canvas'), ctx = cvs.getContext('2d');
-  const hud = host.querySelector('[data-hero-count]');
+  const hud = host.querySelector('[data-hero-count]'), pb = host.querySelector('.hs-pause'), pl = pb ? pb.dataset.l.split('|') : [];
   let W = 0, H = 0, dpr = 1, P = palette(), S = {}, R = 0, cx = 0, cy = 0;
   let nodes = [], links = [], packets = [], bursts = [], count = 0;
-  let raf = 0, last = 0, time = 0, visible = true, dead = false, built = 0;
+  let raf = 0, last = 0, time = 0, visible = true, dead = false, built = 0, paused = false;
   let yaw = 0, nextThreat = .5, spawnT = 0;
   const ptr = {x: -1e4, y: -1e4, on: false, nx: 0, ny: 0}, ez = {x: 0, y: 0};
 
@@ -300,7 +300,7 @@ function Scene(host){
     render();
   }
 
-  function want(){ return !dead && visible && !document.hidden && !RM.matches; }
+  function want(){ return !dead && !paused && visible && !document.hidden && !RM.matches; }
   function frame(now){
     raf = 0;
     if (!host.isConnected){ destroy(); return; }
@@ -312,8 +312,6 @@ function Scene(host){
     if (dead) return;
     if (want()){ if (!raf){ last = performance.now(); raf = requestAnimationFrame(frame); } }
     else if (raf){ cancelAnimationFrame(raf); raf = 0; }
-    /* pendant que la scène tourne, les halos flous du fond cessent de dériver (deux animations coûteuses à la fois ralentissent les machines modestes) */
-    document.documentElement.classList.toggle('hero-live', want());
   }
   function onMove(e){
     if (!FINE.matches || RM.matches) return;
@@ -323,7 +321,8 @@ function Scene(host){
     ptr.nx = Math.max(-1, Math.min(1, (e.clientX / innerWidth - .5) * 2)); ptr.ny = Math.max(-1, Math.min(1, (e.clientY / innerHeight - .5) * 2));
   }
   function onLeave(){ ptr.on = false; ptr.nx = ptr.ny = 0; }
-  function motion(){ if (RM.matches){ onLeave(); ez.x = ez.y = 0; still(); } kick(); }
+  function motion(){ if (pb) pb.hidden = RM.matches; if (RM.matches){ onLeave(); ez.x = ez.y = 0; still(); } kick(); }
+  if (pb) pb.onclick = () => { paused = !paused; pb.textContent = pl[+paused]; kick(); };
 
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; kick(); }) : null;
   const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { if (size() && !want()) RM.matches ? still() : render(); }) : null;
@@ -333,7 +332,6 @@ function Scene(host){
   function destroy(){
     if (dead) return; dead = true;
     if (raf) cancelAnimationFrame(raf); raf = 0;
-    document.documentElement.classList.remove('hero-live');
     if (io) io.disconnect(); if (ro) ro.disconnect();
     removeEventListener('pointermove', onMove);
     document.documentElement.removeEventListener('pointerleave', onLeave);
@@ -342,7 +340,7 @@ function Scene(host){
 
   recolor(); size();
   if (io) io.observe(host); if (ro) ro.observe(cvs);
-  if (RM.matches) still(); else kick();
+  motion();
   return {destroy, recolor, motion};
 }
 
@@ -371,16 +369,7 @@ function counters(root){
   }), {threshold: .6});
   els.forEach(b => ob.observe(b));
 }
-/* apparitions en cascade : mêmes classes que le reste du site (.rv, --i), app.js les observe ensuite */
-function cascade(root){
-  root.querySelectorAll('.doors, .latest').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
-}
-/* une fois apparue, une carte réagit sans délai au survol */
-document.addEventListener('transitionend', e => {
-  const el = e.target;
-  if (e.propertyName === 'opacity' && el.classList && el.classList.contains('rv') && el.classList.contains('in') && el.closest('.home-hero ~ section')) el.style.removeProperty('--i');
-});
-/* Atelier : plus d’inclinaison des cartes sous la souris (surfaces à plat) */
+/* apparitions en cascade des portes et des articles : app.js (stagger), comme sur les autres pages */
 
 /* ---------- branchement sur le routeur ---------- */
 let cur = null;
@@ -390,7 +379,7 @@ CY.hooks.push(h => {
   const host = document.getElementById('hero-scene');
   if (host && host.querySelector('canvas') && host.querySelector('canvas').getContext) cur = Scene(host);
   const m = document.getElementById('main');
-  cascade(m); counters(m);
+  counters(m);
 });
 new MutationObserver(() => { if (cur) cur.recolor(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 const onRM = () => { if (cur) cur.motion(); };

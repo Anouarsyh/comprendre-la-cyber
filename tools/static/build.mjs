@@ -194,10 +194,17 @@ const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
 const kind = id => id.startsWith('article-') ? 'art' : id.startsWith('outil-') ? 'tool' : id.startsWith('jeu-') ? 'game' : 'page';
 const idSet = new Set(ids);
 const allErrors = [];
+const HOME = {};             // lang -> bandeau « Débuter » et trois portes de l'accueil, pour le sommaire statique
 
 for (const lang of LANGS) {
   const { w, go, errors } = lang === 'fr' ? app : await boot(lang);
   const t = T[lang];
+  /* accueil (lot R5) : le bandeau « Débuter » et les trois portes, repris tels quels dans le sommaire de la langue */
+  await go('accueil');
+  { const m = w.document.querySelector('#main'), band = m.querySelector('.pc-band-s'), doors = m.querySelector('.doors');
+    const sec = doors && doors.closest('.band');
+    if (!band || !sec) allErrors.push(`${lang}/accueil : bandeau « Débuter » ou portes absents`);
+    else HOME[lang] = [band, sec].map(n => clean(n.cloneNode(true), { depth: 1, lang, pages: idSet }).outerHTML).join('\n'); }
   for (const id of ids) {
     await go(id);
     const doc = w.document, main = doc.querySelector('#main');
@@ -249,6 +256,7 @@ for (const lang of LANGS) {
     return `<section class="wrap st-group" aria-labelledby="g-${key}"><h2 id="g-${key}">${t[key]}</h2><div class="cards">${list.map(i => card(i, lbl, go)).join('')}</div></section>`;
   };
   const body = `<div class="wrap page-h"><div><span class="kicker">${t.site}</span><h1>${t.all}</h1><p class="lead">${t.allLead}</p></div></div>
+${HOME[lang] || ''}
 ${group('articles', 'art', t.art, t.read)}
 ${group('outils', 'tool', t.tool, t.open)}
 ${group('jeux', 'game', t.game, t.open)}`;

@@ -13,7 +13,9 @@
       orange réservé au bouton principal ; tableaux avec légende et en-têtes
    5. pages statiques fr/ et en/ des articles : lisibles sans JavaScript (même structure, sommaire en <details>, ancres
       identiques à main 7b3b6c2 quand l'historique est disponible, labo.css liée, ni script ni bouton ni quiz)
-   6. poids : accueil pas plus lourd qu'avant le lot ; ouverture d'un article dans le budget annoncé
+   6. poids : accueil pas plus lourd qu'avant le lot ; ouverture d'un article dans le budget annoncé, par langue
+      (lot R5-b : quiz et glossaire séparés par langue, data-lang ; FR = modules sans data-lang + ceux en fr ;
+      EN = modules sans data-lang + ceux en en + data-en.js, les textes anglais du site)
    Le moteur CSS (sections marquées « repris de r1-check ») est celui de qa/r1-check.mjs et qa/r3-check.mjs. */
 import { ROOT as SITE_ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -659,11 +661,13 @@ ok(/\.tbl caption\{/.test(labo) && /\.tbl thead th\{/.test(labo) && /\.tbl-w\{[^
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
   const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
   const cssT = css.reduce((t, f) => t + gz(f), 0), tot = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
-  let art = 0;
-  for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) if (/text\/x-lazy/.test(m[0]) && /data-routes="[^"]*article-\*/.test(m[0])) { art += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) art += gz(c); }
+  /* modules d'article chargés pour UNE langue : ceux sans data-lang, plus ceux de cette langue (lot R5-b) */
+  const artOf = l => { let n = 0; for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) if (/text\/x-lazy/.test(m[0]) && /data-routes="[^"]*article-\*/.test(m[0]) && [undefined, l].includes((/data-lang="([^"]*)"/.exec(m[0]) || [])[1])) { n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n; };
+  const artFr = tot + artOf('fr'), artEn = tot + artOf('en') + gz('data-en.js');
   ok(cssT <= 32224, `6 CSS chargé sur l'accueil : ${cssT} o gzip ≤ 32 224 (avant le lot, main ${BASE})`);
   ok(tot <= 157395, `6 poids de l'accueil (HTML + scripts non différés + CSS) : ${tot} o gzip ≤ 157 395 (avant le lot)`);
-  ok(tot + art <= 224600, `6 ouverture d'un article (accueil + modules article-* + labo.css) : ${tot + art} o gzip ≤ 224 600 (avant le lot : 222 805 ; gabarit de lecture, encadrés éditoriaux à part dans encadres.css)`);
+  ok(artFr <= 210616, `6 ouverture d'un article en français (accueil + modules article-* de cette langue + labo.css) : ${artFr} o gzip ≤ 210 616 (avant le lot R4 : 222 805 ; après R4 : 223 372 ; lot R5-b, quiz et glossaire par langue : 210 416 + 200 de marge)`);
+  ok(artEn <= 240627, `6 ouverture d'un article en anglais (même chose + data-en.js) : ${artEn} o gzip ≤ 240 627 (après R4 : 254 703 ; lot R5-b : 240 427 + 200 de marge)`);
 }
 
 console.log(fail ? `${fail} ÉCHEC(S)` : 'TOUT OK');

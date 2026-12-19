@@ -541,14 +541,17 @@ function ring(active, still){
 }
 
 /* ---------- pages ---------- */
-/* === Accueil « Atelier » : trois portes d’entrée par besoin (Me protéger, Comprendre, M’entraîner),
-   le bandeau « Débuter » (ajouté par parcours.js avant .paths), trois articles à la une et un index court.
-   Les listes complètes vivent dans leurs pages (articles, outils, jeux, fiches, glossaire). === */
+/* === Accueil (lot R5, design system Fusion, maquette 01) : structure « Atelier » validée gardée.
+   Titre, bandeau « Débuter » (ajouté par parcours.js avant .doors, porte la SEULE action principale orange),
+   trois portes par besoin (couleur d'orientation toujours doublée de son mot), trois articles à la une, sommaire court.
+   Aucune italique : le mot clé du titre est en romain, couleur --primary. === */
 Object.assign(UI.fr, {
   trust:['Aucun traceur, aucun cookie', 'Des outils qui tournent dans votre navigateur', 'En français et en anglais'],
   sceneAlt:'Illustration animée : un réseau mondial de machines échange des signaux. Quand l’une d’elles est repérée comme menace, une couche de défense l’isole avant qu’elle n’atteigne le reste du réseau.',
   sceneTag:'réseau de démonstration', sceneCount:'Menaces contenues :', sceneLeg:['Signal', 'Menace repérée', 'Isolée'], sceneLink:'Voir le cycle des vulnérabilités',
-  drK:'Par besoin', drT:'Que voulez-vous <em>faire</em> ?', drL:'Trois portes d’entrée. Chacune mène à quelques contenus choisis, à lire ou à essayer dans l’ordre.',
+  scenePause:['Mettre l’animation en pause', 'Relancer l’animation'],
+  drK:'Par besoin', drT:'Que voulez-vous faire ?', drL:'Trois portes d’entrée. Chacune mène à quelques contenus choisis, à lire ou à essayer dans l’ordre.',
+  oD:'Découvrir',
   doors:[
     ['Me protéger', 'Les bons réflexes du quotidien, et quoi faire si c’est déjà arrivé.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'Les fiches mémo'],
     ['Comprendre', 'Comment naissent les attaques, et comment on les arrête, sans jargon.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'Tous les articles'],
@@ -560,7 +563,9 @@ Object.assign(UI.en, {
   trust:['No trackers, no cookies', 'Tools that run in your browser', 'In English and French'],
   sceneAlt:'Animated illustration: a worldwide network of machines exchanges signals. When one of them is flagged as a threat, a defence layer isolates it before it can reach the rest of the network.',
   sceneTag:'demo network', sceneCount:'Threats contained:', sceneLeg:['Signal', 'Threat flagged', 'Contained'], sceneLink:'See the vulnerability lifecycle',
-  drK:'By need', drT:'What would you like to <em>do</em>?', drL:'Three ways in. Each one leads to a few hand-picked pieces to read or try, in order.',
+  scenePause:['Pause the animation', 'Play the animation'],
+  drK:'By need', drT:'What would you like to do?', drL:'Three ways in. Each one leads to a few hand-picked pieces to read or try, in order.',
+  oD:'Discover',
   doors:[
     ['Protect myself', 'Everyday habits that matter, and what to do if it has already happened.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'The cheat sheets'],
     ['Understand', 'How attacks start and how they are stopped, in plain words.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'All articles'],
@@ -569,21 +574,25 @@ Object.assign(UI.en, {
   hubLbl:'The whole site'
 });
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
+const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
+const otag = (k, txt) => `<span class="otag" data-o="${ORIENT[k][0]}"><i></i><b>${t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
+/* article à la une : le titre est le seul lien (étiré sur toute la carte), métadonnées en clair */
+const une = (a, k) => `<article class="une-a${k ? '' : ' une-1'}">${k ? '' : `<span class="cover"><img src="${esc(cover(a.slug))}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>`}<p class="une-m">${esc(a.cat)}${pubDate(a) ? ' · ' + pubLine(a) : ''} · ${minutes(a.corps)} ${t('min')}</p><h3><a href="#article-${a.slug}">${esc(a.titre)}</a></h3><p>${esc(a.chapo)}</p></article>`;
 function home(){
   const A = D().ARTICLES, nav = t('nav'), leg = t('sceneLeg');
   const hub = [['#articles', nav[0], A.length], ['#outils', nav[1], TOOLS().length], ['#jeux', nav[2], GAMES().length + FUN().length], ['#fiches', t('navMemo')], ['#glossaire', t('navGl')]];
   return `<section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt">
-  <a class="badge fade-up" href="#jeu-config"><b>${t('badge')}</b>${t('badgeT')} <span class="arrow">→</span></a>
-  <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln ln2"><em class="grad">${t('heroB')}</em></span></h1>
-  <p class="lead fade-up d3">${t('heroLead')}</p>
-  <div class="btns fade-up d3"><a class="btn glow" href="#articles">${t('readArt')} <span class="arrow">→</span></a><a class="btn alt" href="#outils">${t('tryTools')}</a></div>
-  <ul class="trust fade-up d4">${t('trust').map(x => `<li>${x}</li>`).join('')}</ul>
-  </div><div class="hero-scene fade-up d2" id="hero-scene"><canvas aria-hidden="true"></canvas><p class="sr">${t('sceneAlt')}</p>
+  <p class="hero-new"><a href="#jeu-config"><span class="pill">${t('badge')}</span><span>${t('badgeT')} <span class="arrow" aria-hidden="true">→</span></span></a></p>
+  <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln hl">${t('heroB')}</span></h1>
+  <p class="lead">${t('heroLead')}</p>
+  <div class="btns"><a class="btn btn-2" href="#articles">${t('readArt')}</a><a class="btn btn-2" href="#outils">${t('tryTools')}</a></div>
+  <ul class="trust">${t('trust').map(x => `<li>${x}</li>`).join('')}</ul>
+  </div><div class="hero-scene" id="hero-scene"><canvas aria-hidden="true"></canvas><p class="sr">${t('sceneAlt')}</p>
    <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
-   <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
+   <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><button type="button" class="hs-pause" data-l="${t('scenePause').join('|')}">${t('scenePause')[0]}</button><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="paths doors">${t('doors').map(([n, d, ids, to, all], k) => `<div class="path">${icon(['outil-mdp','comprendre','jeux'][k])}<h3>${n}</h3><p>${d}</p><ol>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="path-t">${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</span><span>${esc(x.t)}</span></a></li>`).join('')}</ol><a class="link-arrow door-all" href="${to}">${all} <span class="arrow">→</span></a></div>`).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('blog')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="latest">${A.slice(0,3).map(card).join('')}</div>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${otag(k)}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h" data-o="comprendre"><div><span class="kicker">${t('oC')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="une">${A.slice(0,3).map(une).join('')}</div>
   <nav class="hub" aria-label="${t('hubLbl')}"><ul>${hub.map(([h, n, c]) => `<li><a href="${h}">${n}${c ? ` <small data-count="${c}">${c}</small>` : ''}</a></li>`).join('')}</ul></nav></div></section>`;
 }
 
@@ -1225,7 +1234,7 @@ function draw(keepScroll){
 /* Section headers and card grids appear in sequence as they scroll into view. */
 function stagger(){
   main.querySelectorAll('.sec-h, .hub-g, .related .cards, .pager').forEach(el => el.classList.add('rv'));
-  main.querySelectorAll('.cards, .paths, .latest').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
+  main.querySelectorAll('.cards, .doors, .une').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
 }
 function countUp(){
   if (calm()) return;

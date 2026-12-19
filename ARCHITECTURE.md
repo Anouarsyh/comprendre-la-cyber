@@ -19,7 +19,7 @@
 |---|---|---|
 | `theme.js` | Thème (Nuit, Jour, Terminal, automatique) appliqué avant l'affichage | 0,5 |
 | `data.js` | Métadonnées **et corps** des 16 articles FR (TECH-08 : corps à sortir) | 34,5 |
-| `lazy.js` | Chargeur à la demande | 2,6 |
+| `lazy.js` | Chargeur à la demande | 2,5 |
 | `ui-text.js` | Textes d'interface FR + EN | 14,2 |
 | `app.js` | Routeur, accueil, rubriques, et 3 outils (Risques, Vulnérabilités, Mot de passe) à sortir (TECH-09) | 46,2 |
 | `parcours.js` | Parcours « Débuter » | 6,4 |
@@ -36,7 +36,7 @@ Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 | Module | Routes ou déclencheur | Ko gzip |
 |---|---|---|
 | `data-en.js` | langue anglaise | 31,3 |
-| `extras.js`, `quiz.js`, `memo.js`, `article.js` + `labo.css`, `glossaire.js` | `article-*` (glossaire aussi sur `articles` et `glossaire` ; fiches sur `fiches`, `fiche-*`) | 69,9 ensemble sur un article (lot R4 : dont 4,5 de `labo.css`, gabarit de lecture et encadrés ; 2,1 retirés de l'accueil) |
+| `extras.js`, `quiz.js` + `quiz-fr.js` ou `quiz-en.js`, `memo.js`, `article.js` + `labo.css`, `glossaire.js` + `glossaire-fr.js` ou `glossaire-en.js` | `article-*` (glossaire.js aussi sur `articles` et `glossaire`, ses termes sur `glossaire` et à l'ouverture de la recherche ; fiches sur `fiches`, `fiche-*`) | 56,5 ensemble sur un article en français, 55,2 en anglais (lot R5-b : questions du quiz et termes du glossaire séparés par langue, seule celle du visiteur est chargée, l'autre au changement de langue ; −13,0 Ko par article ; lot R4 : dont 4,5 de `labo.css`) |
 | `cvss4.js` | bibliothèque (`data-lib="cvss4"`), appelée par l'outil Vulnérabilités | 9,4 |
 | `games.js` + `game-memoire.css` | morpion, serpent, casse-code, mémoire | 9,5 |
 | `game-phish`, `-chaine`, `-config`, `-ia`, `-verif`, `-cablage`, `-cesar`, `-bits`, `-motsmeles`, `-pixels`, `-triage`, `-parefeu` | un jeu chacun | 5,8 à 23,3 |
@@ -83,7 +83,7 @@ Une balise inerte dans `index.html` déclare le module :
 - `data-ready` : ce que le module crée en s'exécutant (`CY.QUIZ`…) ; s'il existe déjà, rien n'est rechargé.
 - `data-need` : besoin hors route (`search` = chargé à l'ouverture de la recherche).
 - `data-lib` : bibliothèque appelée par un autre module (`cvss4`).
-- `data-lang` : données d'une langue (`en`).
+- `data-lang` : données d'une seule langue, chargées seulement quand le site est dans cette langue (`data-en.js` : `en()` avant l'affichage en anglais ; avec `data-routes` ou `data-need` : `quiz-fr.js`, `quiz-en.js`, `glossaire-fr.js`, `glossaire-en.js`, chargés avec leur route dans la langue affichée, et pour la page ouverte au changement de langue). Le module garde le code ; ses textes vont dans `module-fr.js` et `module-en.js` (`CY.QZ.fr`, `CY.GL.en`…), placés après lui dans `index.html` avec leur `data-ready`.
 
 ### Version et cache (`?v=`)
 - Toutes les balises portent le même `?v=AAAAMMJJHHMM`, à changer à **chaque** publication dans `index.html` et `404.html` (le cache de GitHub Pages dure environ 10 minutes).
@@ -175,6 +175,6 @@ Règle : **un lot qui dépasse son budget est refusé.** La mesure compte le cod
 
 ## 9. Tests
 
-- **Versionnés** (lot R2, 19 déc. 2026, décision D-07) : `qa/` (banc jsdom `run.mjs` et 12 contrôles : offres et prix, adresse de contact, pages, quiz, articles, PWA, design system et contrastes, Lot 0-bis et retrait du classement, jeux lots 1 à 3, aucune requête réseau sur toutes les pages), lancés par `bash qa/all.sh [dossier]` (par défaut la racine du dépôt), et les tests unitaires de `tests/`. Aucun chemin de machine, aucune adresse écrite en dur : l'adresse publique est lue dans `index.html` (og:url), l'adresse de contact dans `data.js`. Les tirages au hasard des jeux sont rendus déterministes (graine fixe).
+- **Versionnés** (lot R2, 19 déc. 2026, décision D-07) : `qa/` (banc jsdom `run.mjs` et 12 contrôles : offres et prix, adresse de contact, pages, quiz, articles, PWA, design system et contrastes, Lot 0-bis et retrait du classement, jeux lots 1 à 3, aucune requête réseau sur toutes les pages, quiz et glossaire chargés dans la seule langue affichée `r5b-check`), lancés par `bash qa/all.sh [dossier]` (par défaut la racine du dépôt), et les tests unitaires de `tests/`. Aucun chemin de machine, aucune adresse écrite en dur : l'adresse publique est lue dans `index.html` (og:url), l'adresse de contact dans `data.js`. Les tirages au hasard des jeux sont rendus déterministes (graine fixe).
 - **Intégration continue** : `.github/workflows/tests.yml`, à chaque push sur `main` et à chaque pull request : `npm ci`, `bash qa/all.sh`, build statique, puis vérification que le build ne change aucun fichier. Droits en lecture seule, actions officielles épinglées par empreinte de commit, aucun secret, aucun service tiers. N'affecte pas GitHub Pages.
 - Prévu : tests de calcul par outil (Lot 5).

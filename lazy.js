@@ -1,22 +1,11 @@
 /* =========================================================
-   Chargement à la demande (lot « chargement allégé »).
-   Les gros scripts propres à un outil ou à un jeu, et la version anglaise
-   des contenus (data-en.js), ne sont plus chargés à chaque visite.
-   index.html les garde dans des balises inertes, que le navigateur ne télécharge pas :
-     <script src="tool-email.js?v=…" type="text/x-lazy" data-routes="outil-email" data-css="tool-email.css"></script>
-     <script src="data-en.js?v=…" type="text/x-lazy" data-lang="en"></script>
-   Ce fichier lit ces balises et ajoute le vrai <script> (même origine, même ?v=)
-   quand la page en a besoin. app.js s'en sert ainsi :
-     - au démarrage, chaque route listée qui n'est pas encore enregistrée reçoit une vue d'attente ;
-     - à l'ouverture de la route, le script (et sa feuille de style) est chargé, puis la page s'affiche ;
-     - data-en.js est chargé avant d'afficher le site en anglais.
-   Les outils de build et de test qui insèrent eux-mêmes tous les scripts de index.html
-   continuent de fonctionner : les routes y sont déjà enregistrées, rien n'est rechargé.
-   Lot « vitesse » : les modules propres à certaines pages (quiz, glossaire, fiches, compléments
-   et outils des articles, pages contact et légales) sont eux aussi différés :
-     - data-routes accepte un préfixe terminé par « * » (article-* : toutes les pages d'article) ;
-     - data-ready nomme ce que le module crée en s'exécutant (CY.QUIZ…) : présent = déjà chargé ;
-     - data-need nomme un besoin hors route : « search » = chargé à l'ouverture de la recherche.
+   Chargement à la demande. index.html déclare les modules dans des balises inertes
+   <script src="…?v=…" type="text/x-lazy" data-…>, que le navigateur ne télécharge pas ; ce fichier ajoute
+   le vrai <script> (même origine, même ?v=) quand la page en a besoin. Attributs (détail : ARCHITECTURE.md) :
+   data-routes (routes, ou préfixe « article-* »), data-css, data-ready (ce que le module crée : présent = chargé),
+   data-need (« search » : à l'ouverture de la recherche), data-lib, et data-lang : données d'une seule langue
+   (data-en.js ; questions du quiz et termes du glossaire), chargées seulement quand le site est dans cette langue.
+   Les outils de build et de test qui insèrent tous les scripts de index.html fonctionnent toujours : rien n'est rechargé.
    ========================================================= */
 (() => {
 const SEL = 'script[type="text/x-lazy"]';
@@ -62,13 +51,15 @@ function ready(t){
   return !!R && ids.length > 0 && ids.every(id => R[id] && R[id][0] && !R[id][0].lazy);
 }
 /* Balises à charger avant d'afficher la route h (jamais celles dont le chargement a échoué). */
-const pending = h => tags().filter(t => !t.failed && fits(t, h) && !ready(t));
+/* une balise data-lang ne sert que dans sa langue (l'autre fichier est chargé au changement de langue) */
+const inLang = t => { const l = t.getAttribute('data-lang'); return !l || l === (window.CY && CY.LANG); };
+const pending = h => tags().filter(t => !t.failed && fits(t, h) && inLang(t) && !ready(t));
 /* Charge tout ce qu'un besoin hors route demande ; résolu avec le nombre de modules ajoutés (0 : tout était là). */
 function need(name){
-  const w = tags().filter(t => !t.failed && list(t, 'data-need').includes(name) && !ready(t));
+  const w = tags().filter(t => !t.failed && list(t, 'data-need').includes(name) && inLang(t) && !ready(t));
   return Promise.all(w.map(t => load(t).catch(e => { t.failed = true; console.warn(e.message); }))).then(() => w.length);
 }
-const langTag = l => tags().find(t => t.getAttribute('data-lang') === l);
+const langTag = l => tags().find(t => t.getAttribute('data-lang') === l && !t.hasAttribute('data-routes'));
 /* Contenus anglais : résolu quand la constante EN existe. */
 function en(){
   if (typeof EN !== 'undefined') return Promise.resolve();
@@ -81,7 +72,12 @@ function en(){
 function intent(e){
   if (e.type === 'pointerover' && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;   // au doigt : pas d'anticipation pendant un défilement
   const el = e.target && e.target.closest ? e.target : null; if (!el) return;
-  if (el.closest('#lang button[data-l="en"]')){ en().catch(() => {}); return; }
+  const lb = el.closest('.lang button[data-l]');
+  if (lb){   /* l'autre langue : ses contenus, et les données de cette langue dont la page ouverte a besoin */
+    const l = lb.dataset.l; if (l === 'en') en().catch(() => {});
+    if (window.CY) tags().filter(t => t.getAttribute('data-lang') === l && fits(t, CY.here()) && !ready(t)).forEach(t => load(t).catch(() => {}));
+    return;
+  }
   const a = el.closest('a[href^="#"]'); if (!a || !window.CY) return;
   /* au doigt, l'appui (pointerdown) précède le clic : le téléchargement part un peu plus tôt */
   const h = (a.getAttribute('href').slice(1) || 'accueil').split('/')[0];
