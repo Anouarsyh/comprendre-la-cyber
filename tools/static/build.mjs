@@ -29,12 +29,12 @@ const clip = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); return s.length <= n
 const MARK = (/<svg class="mark"[\s\S]*?<\/svg>/.exec(html) || [''])[0];
 
 const T = {
-  fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Menu principal', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', services: 'Services', about: 'À propos', contact: 'Contact', gl: 'Glossaire', pc: 'Débuter', mm: 'Fiches mémo',
+  fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Rubriques', fLearn: 'Apprendre', fContent: 'Contenus', fSite: 'Le site', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', about: 'À propos', contact: 'Contact', gl: 'Glossaire', pc: 'Débuter', mm: 'Fiches mémo',
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif\u00A0: il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif\u00A0: il se joue dans votre navigateur.',
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
         note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', },
-  en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Main menu', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', services: 'Services', about: 'About', contact: 'Contact', gl: 'Glossary', pc: 'Start here', mm: 'Cheat sheets',
+  en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Sections', fLearn: 'Learn', fContent: 'Content', fSite: 'The site', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', about: 'About', contact: 'Contact', gl: 'Glossary', pc: 'Start here', mm: 'Cheat sheets',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
@@ -107,7 +107,7 @@ function link(h, scope, ctx) {
 
 /* ---------- gabarit commun ---------- */
 function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
-  const t = T[lang], u = up(depth), spa = r => `${u}?lang=${lang}#${r}`;
+  const t = T[lang], u = up(depth), spa = r => `${u}?lang=${lang}#${r}`, d2 = depth === 2 ? '../' : '';
   const altLang = lang === 'fr' ? 'en' : 'fr';
   return `<!DOCTYPE html>
 <html lang="${lang}" data-theme="dark">
@@ -161,10 +161,14 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand"><strong>${t.site}</strong><p>${t.note}</p></div>
-    <nav class="foot-cols" aria-label="${t.all}"><a href="${depth === 2 ? '../' : './'}">${t.all}</a><a href="${spa('articles')}">${t.articles}</a><a href="${spa('outils')}">${t.outils}</a><a href="${spa('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}debuter/">${t.pc}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${depth === 2 ? '../' : ''}fiches/">${t.mm}</a><a href="${spa('contact')}">${t.contact}</a>${LI ? `<a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a>` : ''}</nav>
+    <div class="foot-brand"><p class="logo foot-logo">${MARK}<strong>${t.site}</strong></p><p>${t.note}</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">${t.fLearn}</h2><ul><li><a href="${d2}debuter/">${t.pc}</a></li><li><a href="${d2}fiches/">${t.mm}</a></li><li><a href="${d2}glossaire/">${t.gl}</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">${t.fContent}</h2><ul><li><a href="${d2 || './'}">${t.all}</a></li><li><a href="${spa('articles')}">${t.articles}</a></li><li><a href="${spa('outils')}">${t.outils}</a></li><li><a href="${spa('jeux')}">${t.jeux}</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">${t.fSite}</h2><ul><li><a href="${spa('a-propos')}">${t.about}</a></li><li><a href="${spa('contact')}">${t.contact}</a></li>${LI ? `<li><a href="${esc(LI)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></nav>
+    </div>
   </div>
-  <div class="wrap foot-base"><span class="mono">${t.base}</span><nav class="foot-legal mono" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
+  <div class="wrap foot-base"><span>${t.base}</span><nav class="foot-legal" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
 </body>
 </html>

@@ -250,7 +250,7 @@ async function worker() {
       else if (h1t === nfTitle(l)) add('error', 'La route affiche la page introuvable');
       // langue
       if (doc.documentElement.lang !== l) add('error', `<html lang="${doc.documentElement.lang}"> au lieu de "${l}"`);
-      const chromeTexts = [...doc.querySelectorAll('.mainnav .nav-item > a, #foot-legal a, #to-top, #skip, #foot-cols h2, .sheet-h')].map(e => e.textContent.replace(/[→↑]/g, '').trim()).filter(Boolean);
+      const chromeTexts = [...doc.querySelectorAll('.mainnav .nav-item > a, .nav-more-b, .nav-more-p a, .tabbar a, .tb-more, .sheet-more a, #foot-cols h2, #foot-cols a, #foot-legal a, #to-top, #skip')].map(e => e.textContent.replace(/[→↑]/g, '').trim()).filter(Boolean);
       const otherOnly = otherOnlyCache[l];
       const wrongLang = chromeTexts.filter(s => otherOnly.has(s) || otherOnly.has(s + ' ↑'));
       // mots typiques de l'autre langue dans les libellés du menu et du pied de page (attrape aussi un libellé recopié non traduit)

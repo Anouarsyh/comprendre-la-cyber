@@ -80,7 +80,8 @@ for (const lang of ['fr', 'en']) {
   ok(NEW.every(f => !loaded(f)), `${lang} accueil : aucun nouveau fichier chargé (${LOADED.filter(f => NEW.includes(f.split('?')[0])).join(', ') || 'aucun'})`);
   ok(!$('#main a[href="#jeu-verifier"].card'), `${lang} accueil : la vitrine des jeux garde ses quatre cartes`);
   ok(/mots mêlés|word search/.test($('#main').textContent) || !!$('#main a[href="#jeux"], #main a[href="#jeux-detente"]'), `${lang} accueil : les jeux (dont les mots mêlés) sont accessibles depuis l’accueil`);
-  ok($('#foot-cols a[href="#jeu-verifier"]') && $('#foot-cols a[href="#jeu-mots-meles"]'), `${lang} pied de page : liens vers les deux nouveaux jeux`);
+  /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
+  ok($('#foot-cols a[href="#jeux"]') && $('#tabbar a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} menu, barre basse et pied de page : lien vers la rubrique Jeux`);
 
   /* ---------- 1. hub Jeux ---------- */
   await go('jeux');

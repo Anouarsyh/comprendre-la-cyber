@@ -80,7 +80,8 @@ for (const lang of ['fr', 'en']) {
   const { w, go, errors } = await boot(lang); const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const FR = lang === 'fr';
   ok(NEW.every(f => !loaded(f)), `${lang} accueil : aucun nouveau fichier chargé (${LOADED.filter(f => NEW.includes(f.split('?')[0])).join(', ') || 'aucun'})`);
-  ok($('#foot-cols a[href="#jeu-triage"]') && $('#foot-cols a[href="#jeu-parefeu"]'), `${lang} pied de page : liens vers les deux nouveaux jeux`);
+  /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
+  ok($('#foot-cols a[href="#jeux"]') && $('#tabbar a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} menu, barre basse et pied de page : lien vers la rubrique Jeux`);
 
   /* ---------- 1. hub ---------- */
   await go('jeux');

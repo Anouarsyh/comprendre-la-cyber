@@ -34,7 +34,7 @@ function fictless(main, r){
 ok(!routes.includes('services') && !routes.includes('premier-point'), 'routes services et premier-point absentes');
 for (const lang of ['fr', 'en']) {
   $(`[data-l="${lang}"]`)?.click(); await sleep(100);
-  const chrome = ['#mainnav', '#sheet', '#foot-cols', 'footer'].map(s => $(s)?.textContent || '').join(' ');
+  const chrome = ['#mainnav', '#tabbar', '#sheet', '#foot-cols', 'footer'].map(s => $(s)?.textContent || '').join(' ');
   ok(!/services/i.test(chrome) || !/\bServices\b/.test(chrome), `${lang} menus et pied de page : pas de « Services »`);
   ok(!w.document.querySelector('a[href="#services"],a[href="#premier-point"]'), `${lang} aucun lien #services ou #premier-point (chrome)`);
   ok(!!w.document.querySelector('#foot-cols a[href*="linkedin.com"]'), `${lang} LinkedIn gardé dans le pied de page`);

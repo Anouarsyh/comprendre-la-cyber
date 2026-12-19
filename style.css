@@ -46,7 +46,6 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--background);color:var(--text-primary);font:var(--fs-body)/var(--lh-ui) var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
-body.sheet-open{overflow:hidden}
 ::selection{background:color-mix(in srgb,var(--a1) 45%,transparent)}
 pre,.scroll{overflow-x:auto}.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll a{flex:none}
 code{font-family:var(--font-lab);font-size:.88em;background:var(--surface);border:1px solid var(--divider);padding:1px 6px;border-radius:var(--radius-s);overflow-wrap:anywhere}
@@ -81,80 +80,8 @@ p{margin:0 0 1em;text-wrap:pretty}
 .bg-grid,.bg-glow{display:none} /* décor de l’ancien système (quadrillage, halos) : fond à plat, DESIGN-SYSTEM.md § 8 */
 .readbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:40;transition:width .1s linear}
 
-/* 5. En-tête et navigation */
-.top{position:sticky;top:0;z-index:30;background:var(--head);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid transparent;transition:border-color var(--dur2),background var(--dur2),box-shadow var(--dur2);view-transition-name:top}
-.top.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(0,0,0,.6)}
-.top-in{display:flex;align-items:center;gap:var(--s4);min-height:72px;transition:min-height var(--dur2) var(--ease)}
-.top.scrolled .top-in{min-height:60px}
-.logo{display:flex;align-items:center;gap:10px;font:600 16px var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration:none;flex:none}
-.logo:hover{color:var(--ink)}
-.mark{width:26px;height:26px;transition:transform var(--dur3) var(--ease-out)}
-.logo:hover .mark{transform:rotate(-8deg) scale(1.06)}
-.mainnav{display:flex;gap:2px;margin-left:auto;padding:4px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card)}
-.nav-item{position:relative}
-.mainnav .nav-item > a{color:var(--mute);text-decoration:none;padding:7px 15px;font-weight:500;font-size:14px;border-radius:var(--r-pill);transition:color var(--dur1),background var(--dur1);display:block}
-.mainnav .nav-item > a:hover{color:var(--ink)}
-.mainnav .nav-item > a.on{color:var(--ink);background:var(--card2);box-shadow:0 0 0 1px var(--line2) inset}
-.mainnav > a{color:var(--mute);text-decoration:none;padding:7px 14px;font-size:14px}
-/* panneaux de rubrique (souris uniquement ; au clavier, la page de rubrique liste tout) */
-.mega{position:absolute;top:calc(100% + 12px);left:50%;width:min(680px,86vw);translate:-50% 6px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur2) var(--ease),translate var(--dur2) var(--ease),visibility 0s linear var(--dur2);z-index:50}
-.mega::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.mega-in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s5);padding:var(--s5);border:1px solid var(--line2);border-radius:var(--r-l);background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow2)}
-.mega-lead{display:flex;flex-direction:column;gap:var(--s2);padding-right:var(--s4);border-right:1px solid var(--line)}
-.mega-lead p{font-size:14px;color:var(--mute);margin:0}
-.mega-lead .link-arrow{margin-top:auto}
-.mega ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.mega li a{display:flex;gap:var(--s3);align-items:flex-start;padding:10px 12px;border-radius:var(--r-s);text-decoration:none;color:var(--ink);transition:background var(--dur1)}
-.mega li a:hover{background:var(--card2)}
-.mega li .i{width:18px;height:18px;margin-top:2px;color:var(--a2)}
-.mega li b{display:block;font-size:14px;font-weight:550;line-height:1.3}
-.mega li small{display:block;font:500 var(--fs-micro) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:3px}
-@media(hover:hover) and (min-width:961px){
-  .nav-item:hover .mega{opacity:1;visibility:visible;pointer-events:auto;translate:-50% 0;transition-delay:.08s,.08s,0s}
-}
-.theme{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.theme:hover{background:var(--card2);color:var(--ink);transform:none}
-.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform var(--dur3) var(--ease-out)}
-.theme:hover svg,.theme[aria-expanded=true] svg{transform:rotate(-30deg)}
-.menu-btn{display:none;flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);flex-direction:column;gap:5px}
-.menu-btn span{display:block;width:16px;height:1.6px;border-radius:var(--radius-s);background:var(--ink);transition:transform var(--dur2) var(--ease),opacity var(--dur1)}
-.menu-btn:hover{background:var(--card2);transform:none;box-shadow:none}
-.menu-btn[aria-expanded=true] span:first-child{transform:translateY(3.3px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
-.sheet{position:fixed;inset:61px 0 0;z-index:29;overflow-y:auto;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);animation:sheetIn var(--dur2) var(--ease-out)}
-.sheet[hidden]{display:none}
-@keyframes sheetIn{from{opacity:0;transform:translateY(-8px)}}
-.sheet-in{display:grid;gap:var(--s4);padding-top:var(--s5);padding-bottom:var(--s7)}
-/* « Débuter » en tête du menu mobile, mis en avant */
-.sheet-start{display:flex;align-items:center;gap:var(--s3);padding:14px 16px;border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line));border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 14%,transparent),color-mix(in srgb,var(--a2) 8%,transparent));color:var(--ink);text-decoration:none}
-.sheet-start > .i{width:22px;height:22px;color:var(--a2);flex:none}
-.sheet-start > span:not(.arrow){display:grid;gap:2px;flex:1}
-.sheet-start .sheet-h{font-size:20px;padding:0;min-height:0}
-.sheet-start small{font-size:14px;color:var(--mute);line-height:1.4}
-.sheet-start .arrow{color:var(--a2)}
-.sheet-list{list-style:none;margin:0;padding:0}
-.sheet-list > li{border-bottom:1px solid var(--line)}
-.sheet-row{display:flex;align-items:center;gap:var(--s2)}
-.sheet-h{display:flex;align-items:center;flex:1;min-height:48px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:6px 0}
-/* bouton qui déplie l’aperçu d’une rubrique : 44 px de côté au minimum pour le doigt */
-.sheet-tg{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--mute);cursor:pointer}
-.sheet-tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur2) var(--ease)}
-.sheet-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
-.sheet-tg:hover{color:var(--ink);border-color:var(--line2)}
-.sheet-sub{list-style:none;margin:0 0 var(--s3);padding:0 0 0 2px;display:grid;gap:2px}
-.sheet-sub[hidden]{display:none}
-.sheet-sub a{display:flex;gap:var(--s3);align-items:center;min-height:44px;padding:6px 0;color:var(--mute);text-decoration:none;font-size:15.5px;line-height:1.35}
-.sheet-sub a:hover{color:var(--ink)}
-.sheet-sub .i{color:var(--a2);width:18px;height:18px;flex:none}
-.sheet-sub .sheet-all a{color:var(--ink);font-weight:550;font-size:15px}
-.sheet-sub .sheet-all .arrow{color:var(--a2)}
-@media(max-width:960px){
-  .mainnav{display:none}
-  .menu-btn{display:inline-flex}
-  .lang{margin-left:auto}
-  .top-in{min-height:60px;gap:var(--s2)}
-}
-@media(min-width:961px){.sheet{display:none!important}}
+
+/* 5. En-tête, navigation, pied de page et recherche : dans ui.css (lot M3) */
 
 /* 6. Boutons et champs : composants Button, Input, Select, Checkbox, Radio dans ui.css (lot M2) ; ici, la mise en page */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
@@ -369,21 +296,6 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 a.back{display:none}
 .art .crumbs{padding-top:var(--s6);margin-bottom:0}
 
-/* pied de page en colonnes */
-.foot{border-top:1px solid var(--line);padding:var(--s8) 0 var(--s5);font-size:14px;color:var(--mute);margin-top:var(--s6);background:linear-gradient(180deg,transparent,var(--panel))}
-.foot-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:var(--s7)}
-.foot strong{color:var(--ink);font-size:16px;letter-spacing:-.02em}
-.foot-brand p{max-width:40ch;margin-top:10px}
-.foot-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:var(--s5)}
-.foot-col h2{font:500 var(--fs-micro) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 var(--s3)}
-.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.foot-col a{color:var(--mute);text-decoration:none;line-height:1.4;font-size:13.5px}
-.foot-col a:hover{color:var(--ink)}
-.foot nav:not(.foot-cols){display:flex;flex-wrap:wrap;gap:2px}
-.foot nav:not(.foot-cols) a{font-size:14px;padding:6px 12px}
-.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:var(--s7);padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
-.foot-base a{color:var(--faint);text-decoration:none}.foot-base a:hover{color:var(--ink)}
-@media(max-width:900px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* mouvement : apparitions décalées, transitions entre pages */
 /* Le contenu est visible par défaut. app.js n’ajoute html.rv-on que si l’animation peut vraiment jouer
@@ -418,11 +330,6 @@ a.back{display:none}
 }
 :root[data-theme=light] .ring .seg.on,:root[data-theme=light] .ring .seg:hover{fill:url(#ringgrad)}
 
-/* language switch */
-.lang{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--card)}
-.lang button{min-height:32px;padding:4px 11px;border-radius:var(--radius-pill);background:transparent;color:var(--mute);font:500 12px var(--mono);letter-spacing:.06em;border:0}
-.lang button:hover{color:var(--ink);transform:none;box-shadow:none}
-.lang button.on{background:var(--ink);color:var(--bg)}
 
 /* =========================================================
    Phase 6 : thème Terminal, menu des thèmes, icônes, couvertures,
@@ -432,19 +339,6 @@ a.back{display:none}
    Ici, seulement les lignes de balayage de l'écran (décor, sous le texte en contraste calculé) ; aucune lueur. */
 :root[data-theme=terminal] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
 
-/* theme menu */
-.th-wrap{position:relative;flex:none}
-
-.th-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:60;width:250px;padding:6px;border-radius:var(--radius-l);border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);display:none}
-.th-menu.open{display:grid;gap:2px;animation:fadeUp .25s var(--ease) both}
-.th-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 10px;border-radius:var(--radius);background:transparent;border:0;color:var(--ink);text-align:start;font-weight:400}
-.th-menu button:hover,.th-menu button.on{background:var(--card2);transform:none;box-shadow:none;color:var(--ink)}
-.th-menu button.on b::after{content:" ✓";color:var(--a2)}
-.th-menu span{display:grid;line-height:1.25}.th-menu small{color:var(--mute);font-size:12px}
-.sw{flex:none;width:30px;height:30px;border-radius:var(--radius);border:1px solid var(--line2)}
-.sw-dark{background:#ff9a55;box-shadow:inset 0 0 0 7px #121316} /* aperçus des thèmes : fond et couleur principale de tokens.css */
-.sw-light{background:#ad3d0b;box-shadow:inset 0 0 0 7px #f6f4ef}
-.sw-terminal{background:#d6ffe2;box-shadow:inset 0 0 0 7px #03100a}
 
 /* inline icons */
 .i{width:1.05em;height:1.05em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -552,8 +446,6 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 :root[data-theme=terminal] :is(.cover,.art-cover,.ph-pic) img{filter:grayscale(1) sepia(1) hue-rotate(78deg) saturate(2.4) brightness(.92) contrast(1.08)}
 :root[data-theme=light] .cover,:root[data-theme=light] .art-cover,:root[data-theme=light] .ph-pic{border-color:rgba(11,16,32,.14)}
 
-:root[data-theme=light] .mega-in{background:var(--surface-elevated)}
-:root[data-theme=light] .top.scrolled{box-shadow:0 10px 30px -24px rgba(11,16,32,.35)}
 /* anneau du cycle : segments accessibles au clavier */
 .ring .seg:focus{outline:none}
 .ring .seg:focus-visible{stroke:var(--a2);stroke-width:3}
@@ -567,12 +459,6 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 /* fil d'Ariane dans un article : ne pas hériter du style des listes du texte */
 .art .crumbs ol{padding:0}
 .art .crumbs li{font-size:inherit;line-height:1.5;margin:0;color:inherit}
-@media(max-width:480px){
-  .top-in{gap:6px}
-  .logo{font-size:14.5px;gap:8px}
-  .lang button{padding:4px 8px}
-}
-@media(max-width:350px){#site-name{display:none}}
 
 /* contraste : tout texte posé sur la couleur principale prend --on-primary (calculé dans les 3 thèmes, DESIGN-SYSTEM.md § 2.3) */
 :root :is(.mc .back,.pl-steps li.on .pl-dot,.d3-n,.d3-ab),:root .steps li::before{color:var(--on-primary)}
@@ -591,13 +477,6 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 .se-nw{white-space:nowrap}
 .se-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* === Recherche et pages d'articles === */
-/* bouton de l'en-tête */
-.srch-btn{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.srch-btn:hover{background:var(--card2);color:var(--ink);transform:none;box-shadow:none}
-.srch-btn .i{width:18px;height:18px;vertical-align:0}
-@media(max-width:960px){.top-in > .srch-btn{margin-left:auto}.top-in > .srch-btn + .lang{margin-left:0}}
-/* petit écran : le nom du site passe sur deux lignes plutôt que de pousser les boutons hors de l'écran */
-@media(max-width:480px){.top-in > .logo{flex:0 1 auto}#site-name{line-height:1.12;text-wrap:balance}}
 /* fenêtre de recherche (élément dialog natif, ouvert en modale) */
 html.srch-on{overflow:hidden}
 .srch{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px,9vh,96px) 16px 16px;border:0;background:transparent;color:var(--ink);overflow:hidden}
@@ -607,7 +486,7 @@ html.srch-on{overflow:hidden}
 @keyframes srchIn{from{opacity:0;transform:translateY(-8px) scale(.985)}}
 .srch-t{margin:0;padding:14px 18px 0;font:500 var(--fs-xs) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
 .srch-f{display:flex;align-items:center;gap:10px;padding:6px 12px 8px 18px;border-bottom:1px solid var(--line)}
-.srch-f:focus-within{box-shadow:inset 0 -2px 0 var(--a2)}
+.srch-f:focus-within{box-shadow:inset 0 -3px 0 var(--focus)}
 .srch-ic{width:20px;height:20px;color:var(--mute)}
 .srch-f input{flex:1;width:auto;min-height:48px;padding:8px 0;border:0;border-radius:0;background:transparent;font:500 18px var(--sans);color:var(--ink);-webkit-appearance:none;appearance:none}
 .srch-f input:focus{outline:none;border:0;box-shadow:none;background:transparent}
@@ -618,16 +497,15 @@ html.srch-on{overflow:hidden}
 .srch-x .i{width:18px;height:18px;vertical-align:0}
 .srch-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px}
 .srch-lh{margin:6px 10px 6px;font:500 var(--fs-xs) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.srch-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.srch-o{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border:1px solid transparent;border-radius:var(--r-s);cursor:pointer}
-.srch-o.on{background:color-mix(in srgb,var(--a2) 11%,transparent);border-color:color-mix(in srgb,var(--a2) 45%,transparent)}
-.srch-b{justify-content:center;margin-top:2px;padding:2px 4px;border-color:var(--o,var(--border))}
-.srch-b-article{--o:var(--orient-comprendre)}
-.srch-b-tool,.srch-b-game{--o:var(--orient-pratiquer)}
+.srch-g{list-style:none;margin:0 0 var(--s2);padding:0;display:grid;gap:2px}
+/* résultats groupés (lot M3) : titre de groupe en clair, option choisie bordée à l'encre */
+.srch-gh{margin:4px 10px 2px;font:650 var(--fs-small) var(--font-text);color:var(--text-primary)}
+.srch-o{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border:1px solid transparent;border-radius:var(--r-s);cursor:pointer}
+.srch-o.on{background:var(--surface);border-color:var(--border)}
 .srch-tx b{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--ink)}
 .srch-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:13.5px;line-height:1.5;color:var(--mute)}
-.srch mark{background:color-mix(in srgb,var(--a2) 26%,transparent);color:var(--ink);border-radius:var(--radius-s);padding:0 1px}
-.srch-go{width:16px;height:16px;margin-top:4px;color:var(--a2);opacity:0}
+.srch mark{background:none;color:var(--text-primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.srch-go{width:16px;height:16px;margin-top:4px;color:var(--text-primary);opacity:0}
 .srch-o.on .srch-go{opacity:1}
 .srch-none{padding:14px 12px 10px}
 .srch-none p{margin:0 0 8px;font-size:14.5px;color:var(--mute)}
@@ -682,7 +560,7 @@ html.srch-on{overflow:hidden}
   @page{margin:18mm 16mm}
   html,body{background:#fff!important;color:#000!important}
   body{font:11.5pt/1.55 Georgia,"Times New Roman",serif}
-  body::after,.bg,.readbar,.skip,.top,.sheet,.srch,.foot,.related,.crumbs,.toc,.art-share,.art button,.art .btn,.art .box:has(> .btn),.pager{display:none!important}
+  body::after,.bg,.readbar,.skip,.top,.sheet,.tabbar,.srch,.foot,.related,.crumbs,.toc,.art-share,.art button,.art .btn,.art .box:has(> .btn),.pager{display:none!important}
   *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
   .fade-up,.rv{opacity:1!important;transform:none!important}
   main,.art,.art-lay{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
@@ -706,15 +584,10 @@ html.srch-on{overflow:hidden}
   .art .i{display:none}
 }
 /* === Thèmes et icônes === */
-/* Menu des thèmes : contenu aligné à gauche (le style général des boutons le centrait, d’où un décalage selon la longueur du texte) ;
-   choix « Auto (système) » : moitié Nuit, moitié Jour */
-.th-menu button{justify-content:flex-start}
-.sw-auto{background:linear-gradient(#ad3d0b,#ad3d0b) center/14px 14px no-repeat,linear-gradient(135deg,#121316 50%,#f6f4ef 50%)}
 /* Icônes des parcours de l'accueil, des groupes des rubriques et des intertitres */
 .path li a .i{color:var(--a2);margin-right:7px}
 .hub-h .ico{margin-bottom:14px}
 h3 .i{color:var(--a2);width:.95em;height:.95em}
-.mega-lead .kicker .i{margin-right:6px}
 /* =========================================================
    Familles de jeux : pédagogiques et détente
    (badge, menus, pied de page, accueil) et jeu « erreur de configuration »
@@ -728,18 +601,6 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .kicker.fam-badge::before{display:none}
 .card .fam-badge{margin-block:2px 4px}
 .pic-card .fam-badge{margin-top:8px}
-/* sous-groupes du menu, du panneau mobile et du plan du site */
-.fam-h{margin:0;font:600 var(--fs-micro)/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.fam-h a{display:inline-flex;align-items:center;gap:7px;color:var(--fam);text-decoration:none}
-.fam-h a:hover{color:var(--ink)}
-.fam-h .i{width:15px;height:15px;color:var(--fam)}
-.fam-g{min-width:0}
-.mega .fam-h a{padding:4px 12px}
-.mega .fam-g + .fam-g{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-.foot-col .fam-h{margin:0 0 var(--s2)}
-.foot-col .fam-h a{font:600 var(--fs-micro)/1.3 var(--mono);letter-spacing:.1em;color:var(--fam)}
-.foot-col .fam-h a:hover{color:var(--ink)}
-.foot-col .fam-g + .fam-g{margin-top:var(--s4)}
 /* repère de famille dans la page des jeux */
 .fam-mark{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;vertical-align:-4px;color:var(--fam);background:color-mix(in srgb,var(--fam) 12%,transparent);border:1px solid color-mix(in srgb,var(--fam) 45%,transparent);border-radius:var(--radius)}
 .fam-fun .fam-mark{border-radius:50%;border-style:dashed}
@@ -883,17 +744,6 @@ a.card:focus-visible .go::after{transform:translateX(4px);background:color-mix(i
   /* textes d’aide et de pied de page : 14 px au moins, liens plus faciles à toucher */
   .note,label{font-size:14px}
   .srch-d{font-size:14px}
-  .foot-col a{display:inline-block;font-size:15px;padding:5px 0}
-  .foot-col ul{gap:2px}
-  .foot-base{font-size:14px}
-}
-/* Écran tactile : zone de toucher d’au moins 44 px autour des petits boutons ronds de l’en-tête,
-   sans changer leur dessin (l’espace entre eux reste libre) */
-@media(pointer:coarse){
-  .theme,.srch-btn,.menu-btn{position:relative}
-  .theme::after,.srch-btn::after,.menu-btn::after{content:"";position:absolute;inset:-3px}
-  .lang button{position:relative}
-  .lang button::after{content:"";position:absolute;inset:-6px 0}
 }
 /* iPhone : un champ en dessous de 16 px fait zoomer la page à la saisie */
 @supports(-webkit-touch-callout:none){
@@ -906,7 +756,6 @@ a.card:focus-visible .go::after{transform:translateX(4px);background:color-mix(i
 @media (forced-colors:active){
   .bg,.readbar{display:none}
   :focus-visible,input:focus,select:focus,textarea:focus{outline:var(--stroke-focus) solid Highlight;outline-offset:var(--focus-offset)}
-  .mainnav .nav-item > a.on,.nav-more-b.on{box-shadow:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
   .doors .path::after,.sec-h::before,.kicker::before{forced-color-adjust:none;background:CanvasText}
   .path{border:1px solid CanvasText}
 }

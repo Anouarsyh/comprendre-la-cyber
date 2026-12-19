@@ -56,8 +56,9 @@ for (const lang of ['fr', 'en']) {
   const hrefs = [...d.querySelectorAll('#main a[href^="#article-"]')].map(x => x.getAttribute('href'));
   ok(Object.keys(NEW).every(s => hrefs.includes('#article-' + s)), `${lang} liste #articles : les 3 articles présents`);
   ok(d.querySelector('#main .feat') && d.querySelector('#main .feat').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} liste #articles : article mis en avant = faux conseiller`);
-  ok(Object.keys(NEW).every(s => d.querySelector(`#foot-cols a[href="#article-${s}"]`)), `${lang} pied de page : les 3 articles`);
-  ok(Object.keys(NEW).every(s => d.querySelector(`#mainnav a[href="#article-${s}"]`)), `${lang} menu : les 3 articles`);
+  /* lot R3 : le menu et le pied de page ne listent plus chaque article ; ils mènent à la rubrique Articles, qui les liste (contrôle ci-dessus) */
+  ok(['#mainnav', '#tabbar', '#foot-cols'].every(z => d.querySelector(`${z} a[href="#articles"]`)), `${lang} menu, barre basse et pied de page : lien vers la rubrique Articles`);
+  ok(d.querySelector('#mainnav a[href="#articles"]').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar a[href="#articles"]').getAttribute('aria-current') === 'true', `${lang} rubrique Articles signalée active (menu et barre basse)`);
   d.querySelector('#srch-btn').click(); await sleep(30);
   for (const [slug, X] of Object.entries(NEW)) {
     const q = d.querySelector('#srch-q'); q.value = X['q' + lang]; q.dispatchEvent(new w.Event('input')); await sleep(20);

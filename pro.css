@@ -72,24 +72,6 @@
   .pk-t.stack td{padding:3px 0;padding-inline-start:8em;border:0}
 }
 
-/* ---------- pied de page : liens légaux ---------- */
-.foot nav.foot-legal{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;margin-right:12px}
-.foot nav.foot-legal a{padding:0;font-size:12.5px;color:var(--faint);text-decoration:none}
-.foot nav.foot-legal a:hover{color:var(--ink);text-decoration:underline}
-@media(max-width:640px){.foot nav.foot-legal{margin:0;flex-basis:100%;order:2}.foot-base #to-top{order:3}}
-
-/* ---------- menu principal : six entrées depuis l’ajout de « Services », sans retour à la ligne ---------- */
-.mainnav .nav-item > a{white-space:nowrap}
-@media(min-width:961px) and (max-width:1120px){.mainnav .nav-item > a{padding:7px 11px}}
-
-/* menu : « Débuter » mis en avant (à la place de l'ancienne entrée Services) */
-.mainnav .nav-item.nav-pro > a{color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 55%,transparent) inset}
-.mainnav .nav-item.nav-pro > a.on{background:color-mix(in srgb,var(--a2) 14%,var(--card2))}
-.nav-pro .mega{width:min(560px,86vw)}
-.nav-pro .mega ul{grid-template-columns:1fr}
-.nav-pro .mega li small{text-transform:none;letter-spacing:0;font:400 12.5px/1.35 var(--sans,inherit);color:var(--mute)}
-
-.mega-lead .link-arrow + .link-arrow{margin-top:8px}
 
 /* ---------- Glossaire (#glossaire, définitions au clic dans les articles) ---------- */
 .gl-page{padding-bottom:var(--s7,48px)}
@@ -325,28 +307,10 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic){padding:0;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--bg2)}
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic) img{border-radius:0;box-shadow:none;filter:saturate(.45) sepia(.18)}
 :root:not([data-theme=terminal]) .card:hover .cover img{transform:none;filter:saturate(.8) sepia(.1)}
-/* en-tête : barre à plat, « Débuter » repérable sans second contour */
-:root:not([data-theme=terminal]) .mainnav{background:transparent;border-color:transparent}
-.mainnav .nav-item.nav-pro > a{box-shadow:none;color:var(--a1);font-weight:600}
-.mainnav .nav-item > a.on,.nav-more-b.on{box-shadow:inset 0 -3px 0 var(--o,var(--text-primary));background:transparent;color:var(--ink);border-radius:0;font-weight:650}
 /* orientation : Découvrir (orange), Comprendre (violet), Pratiquer (sarcelle) ; le libellé reste écrit et passe en gras */
-.mainnav a[href="#debuter"],.nav-more-p a[href="#fiches"],.hub a[href="#fiches"]{--o:var(--orient-decouvrir)}
-.mainnav a[href="#articles"],.nav-more-p a[href="#glossaire"],.hub a[href="#articles"],.hub a[href="#glossaire"],.more[href="#articles"]{--o:var(--orient-comprendre)}
-.mainnav a[href="#outils"],.mainnav a[href="#jeux"],.hub a[href="#outils"],.hub a[href="#jeux"]{--o:var(--orient-pratiquer)}
-.mainnav .nav-item > a,.nav-more-b{min-height:40px;display:flex;align-items:center}
-.nav-more-b{gap:6px;padding:7px 15px;background:transparent;border:0;color:var(--mute);font:500 14px var(--sans)}
-.nav-more-b:hover{background:transparent;color:var(--ink);transform:none}
-.nav-more-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform var(--dur2) var(--ease)}
-.nav-more-b[aria-expanded=true] svg{transform:rotate(180deg)}
-.nav-more-p{position:absolute;right:0;top:calc(100% + 8px);z-index:35;min-width:220px;margin:0;padding:6px;list-style:none;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r)}
-.nav-more-p[hidden]{display:none}
-.nav-more-p a{display:flex;align-items:center;min-height:44px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:var(--r-s)}
-.nav-more-p a:hover{background:var(--card2)}
-.nav-more-p a.on{color:var(--o,var(--text-primary));font-weight:650}
-/* menu mobile : rubriques, puis un groupe court en deux colonnes */
-.sheet-start{background:var(--card);border-color:var(--a1)}
-.sheet-more{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sheet-more a{display:flex;align-items:center;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink);text-decoration:none;font-weight:550}
+.hub a[href="#fiches"]{--o:var(--orient-decouvrir)}
+.hub a[href="#articles"],.hub a[href="#glossaire"],.more[href="#articles"]{--o:var(--orient-comprendre)}
+.hub a[href="#outils"],.hub a[href="#jeux"]{--o:var(--orient-pratiquer)}
 /* accueil allégé */
 .hero-h .ln{animation-name:fadeIn}
 @keyframes fadeIn{from{opacity:0}}

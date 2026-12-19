@@ -25,7 +25,7 @@ const UI = UI_TEXT;
 const t = k => UI[LANG][k];
 /* ---------- phase 6 strings: themes, games, articles, vuln sandbox, standards ---------- */
 Object.assign(UI.fr, {
-  themes:[['dark','Nuit','Sombre, violet et cyan'],['light','Jour','Clair et lumineux'],['terminal','Terminal','Vert phosphore, façon console']], themeLbl:'Thème',
+  themes:[['dark','Nuit','Sombre et sobre, accent orange'],['light','Jour','Fond clair, texte foncé'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
   essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article',
@@ -60,7 +60,7 @@ Object.assign(UI.fr, {
   labLink:'Tester la résistance de ce mot de passe au labo'
 });
 Object.assign(UI.en, {
-  themes:[['dark','Night','Dark, violet and cyan'],['light','Day','Light and bright'],['terminal','Terminal','Phosphor green, console style']], themeLbl:'Theme',
+  themes:[['dark','Night','Dark and understated, orange accent'],['light','Day','Light background, dark text'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
   essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration',
@@ -113,9 +113,8 @@ Object.assign(UI.en, {
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content, paths ---------- */
 Object.assign(UI.fr, {
-  skip:'Aller au contenu', navLbl:'Menu principal', footLbl:'Plan du site', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil', menu:'Menu', menuClose:'Fermer le menu',
-  megaA:'Comprendre la sécurité, de la technique à la culture.', megaT:'Des outils pour pratiquer, entièrement dans votre navigateur.', megaG:'S’entraîner aux bons réflexes, ou simplement souffler.',
-  seeAll:'Tout voir', related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
+  skip:'Aller au contenu', navLbl:'Rubriques', tabLbl:'Navigation principale', moreLbl:'Autres pages', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil',
+  related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
   prevItem:'Précédent', nextItem:'Suivant', inRubric:{outils:'Les outils', jeux:'Les jeux'},
   paths:[
     ['Je débute', 'Les bons réflexes du quotidien, sans aucun prérequis.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
@@ -124,13 +123,11 @@ Object.assign(UI.fr, {
   ],
   toolGroups:[['Piloter les risques','Identifier, évaluer et traiter ce qui peut mal tourner.',['outil-risques','outil-vulns']],['Protéger les accès','Ce qui rend un mot de passe solide, et comment il tombe.',['outil-mdp','outil-labo']]],
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
-  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo', navMore:'Plus',
-  pcSub:'Le parcours guidé, sans jargon', shOpen:n => `Afficher un aperçu : ${n}`, shClose:n => `Masquer l’aperçu : ${n}`, shAll:n => `Tout voir (${n})`
+  featured:'À la une', artCount:n => `${n} articles`, fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navPc:'Débuter', navMemo:'Fiches mémo', navMore:'Plus', fLearn:'Apprendre', fContent:'Contenus'
 });
 Object.assign(UI.en, {
-  skip:'Skip to content', navLbl:'Main menu', footLbl:'Site map', crumbLbl:'Breadcrumb', crumbHome:'Home', menu:'Menu', menuClose:'Close the menu',
-  megaA:'Understanding security, from technology to culture.', megaT:'Tools to practise with, entirely in your browser.', megaG:'Train the right reflexes, or simply take a break.',
-  seeAll:'See all', related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
+  skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', moreLbl:'Other pages', crumbLbl:'Breadcrumb', crumbHome:'Home',
+  related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
   prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
   paths:[
     ['I’m new to this', 'Everyday habits that matter, no background needed.', ['article-reperer-phishing','jeu-phishing','outil-mdp']],
@@ -139,8 +136,7 @@ Object.assign(UI.en, {
   ],
   toolGroups:[['Managing risk','Identify, assess and treat what can go wrong.',['outil-risques','outil-vulns']],['Protecting access','What makes a password strong, and how it falls.',['outil-mdp','outil-labo']]],
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets', navMore:'More',
-  pcSub:'The guided path, jargon-free', shOpen:n => `Show a preview: ${n}`, shClose:n => `Hide the preview: ${n}`, shAll:n => `See all (${n})`
+  featured:'Featured', artCount:n => `${n} articles`, fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navPc:'Start here', navMemo:'Cheat sheets', navMore:'More', fLearn:'Learn', fContent:'Content'
 });
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
@@ -221,64 +217,66 @@ function item(id){
   const tool = id.startsWith('outil');
   return {id, href:'#' + id, type: tool ? 'tool' : 'game', fam: famOf(id), t:x.t, d:x.d, sub: t('typ')[tool ? 'tool' : 'game'], ic:id, rub: tool ? 'outils' : 'jeux'};
 }
+/* rubriques et leurs contenus, dans l'ordre du site (pages « Précédent / Suivant ») */
 const RUBRICS = () => [
-  ['articles', t('nav')[0], t('megaA'), D().ARTICLES.map(a => 'article-' + a.slug)],
-  ['outils', t('nav')[1], t('megaT'), TOOLS().map(x => x.id)],
-  ['jeux', t('nav')[2], t('megaG'), [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
+  ['articles', t('nav')[0], '', D().ARTICLES.map(a => 'article-' + a.slug)],
+  ['outils', t('nav')[1], '', TOOLS().map(x => x.id)],
+  ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
-/* Atelier : glossaire, fiches, à propos et contact regroupés sous « Plus » (bureau) et en bas du menu mobile */
-const MORE = () => [['glossaire', t('navGl')], ['fiches', t('navMemo')], ['a-propos', t('nav')[3]], ['contact', t('nav')[4]]];
+/* Lot R3 (M3) : quatre rubriques dans l'en-tête et dans la barre basse mobile ; le reste sous « Plus »
+   (pages existantes seulement : glossaire, fiches mémo, à propos, contact, confidentialité). */
+const NAV = () => [['debuter', t('navPc'), 'debuter'], ['articles', t('nav')[0], 'articles'], ['outils', t('nav')[1], 'outils'], ['jeux', t('nav')[2], 'jeux']];
+const MORE = () => [['glossaire', t('navGl')], ['fiches', t('navMemo')], ['a-propos', t('nav')[3]], ['contact', t('nav')[4]], ['confidentialite', t('fPrivacy')]];
+const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const DOTS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg>';
+const langBtns = () => ['fr', 'en'].map(l => `<button type="button" data-l="${l}" lang="${l}">${l.toUpperCase()}</button>`).join('');
 function chrome(){
   document.documentElement.lang = LANG;
-  const name = S('nomSite'), R = RUBRICS(), nav = t('nav');
+  const name = S('nomSite'), lk = ([k, n]) => `<li><a href="#${k}">${n}</a></li>`;
   document.title = name;
   $('#site-name').textContent = name;
   $('#foot-name').textContent = SITE.nom ? name + ' · ' + SITE.nom : name;
   $('#skip').textContent = t('skip');
-  const li = id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></a></li>` : ''; };
-  /* a rubric with families (games) shows one labelled sub-group per family, educational first */
-  const fams = (r, ul, pre, hd = 'div') => r[4] ? `<div class="fams">${r[4].map(([f, n, to, ids]) => `<div class="fam-g fam-${f}" role="group" aria-labelledby="${pre}-${f}"><${hd} class="fam-h"><a id="${pre}-${f}" href="#${to}">${svgi('fam-' + f)}${esc(n)}</a></${hd}>${ul(ids)}</div>`).join('')}</div>` : ul(r[3]);
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
-  nv.innerHTML = `<div class="nav-item nav-pro"><a href="#debuter">${t('navPc')}</a></div>` + R.map(([k, n, d, ids]) => `<div class="nav-item"><a href="#${k}">${n}</a><div class="mega"><div class="mega-in"><div class="mega-lead"><span class="kicker">${svgi(k)}${n}</span><p>${d}</p><a class="link-arrow" href="#${k}" tabindex="-1">${t('seeAll')} <span class="arrow">→</span></a></div>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(li).join('')}</ul>`, 'mg')}</div></div></div>`).join('') +
-    `<div class="nav-item nav-more"><button type="button" class="nav-more-b" aria-expanded="false" aria-controls="nav-more-p">${t('navMore')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="nav-more-p" id="nav-more-p" hidden>${MORE().map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></div>`;
-  nv.querySelectorAll('.mega a').forEach(a => a.tabIndex = -1);
-  /* Menu mobile : les rubriques d’abord (« Débuter » en tête et mis en avant), puis, sur demande, un aperçu
-     de 4 contenus par rubrique avec « Tout voir ». Les listes complètes restent dans la page de chaque rubrique,
-     dans le menu ordinateur et dans le pied de page. */
-  const SH_N = 4;
-  const shRub = ([k, n, d, ids]) => `<li class="sheet-r"><div class="sheet-row"><a class="sheet-h" href="#${k}">${n}</a><button type="button" class="sheet-tg" aria-expanded="false" aria-controls="sh-${k}" aria-label="${esc(t('shOpen')(n))}" data-open="${esc(t('shOpen')(n))}" data-close="${esc(t('shClose')(n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="sheet-sub" id="sh-${k}" hidden>${ids.slice(0, SH_N).map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${svgi(x.ic)}<span>${esc(x.t)}</span></a></li>` : ''; }).join('')}<li class="sheet-all"><a href="#${k}">${t('shAll')(ids.length)} <span class="arrow">→</span></a></li></ul></li>`;
-  $('#sheet').innerHTML = `<nav class="wrap sheet-in" aria-label="${t('navLbl')}"><a class="sheet-start" href="#debuter">${svgi('debuter')}<span><b class="sheet-h">${t('navPc')}</b><small>${t('pcSub')}</small></span><span class="arrow" aria-hidden="true">→</span></a><ul class="sheet-list">${R.map(shRub).join('')}</ul><ul class="sheet-more">${MORE().map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></nav>`;
-  $('#foot-cols').innerHTML = `<nav aria-label="${t('footLbl')}" class="foot-cols">${R.map(([k, n, d, ids]) => `<div class="foot-col"><h2>${n}</h2>${fams(R.find(r => r[0] === k), L => `<ul>${L.map(id => { const x = item(id); return x ? `<li><a href="${x.href}">${esc(x.t)}</a></li>` : ''; }).join('')}</ul>`, 'fg', 'h3')}</div>`).join('')}<div class="foot-col"><h2>${t('fSite')}</h2><ul><li><a href="#accueil">${t('crumbHome')}</a></li><li><a href="#debuter">${t('navPc')}</a></li><li><a href="#glossaire">${t('navGl')}</a></li><li><a href="#fiches">${t('navMemo')}</a></li><li><a href="#a-propos">${t('fAbout')}</a></li><li><a href="#contact">${t('fContact')}</a></li>${/^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : ''}</ul></div></nav>`;
+  nv.innerHTML = NAV().map(([k, n], i) => `<div class="nav-item${i ? '' : ' nav-pro'}"><a href="#${k}">${n}</a></div>`).join('') +
+    `<div class="nav-item nav-more"><button type="button" class="nav-more-b" aria-expanded="false" aria-controls="nav-more-p">${t('navMore')}${CHEV}</button><ul class="nav-more-p" id="nav-more-p" hidden>${MORE().map(lk).join('')}</ul></div>`;
+  /* mobile : barre basse à cinq onglets ; « Plus » ouvre un panneau au-dessus d'elle (pages, langue) */
+  const tb = $('#tabbar');
+  document.body.classList.add('has-tb');
+  tb.setAttribute('aria-label', t('tabLbl'));
+  tb.innerHTML = NAV().map(([k, n, ic]) => `<a href="#${k}">${svgi(ic)}<span>${n}</span></a>`).join('') +
+    `<button type="button" class="tb-more" id="tb-more" aria-expanded="false" aria-controls="sheet">${DOTS}<span>${t('navMore')}</span></button>`;
+  $('#sheet').innerHTML = `<nav class="sheet-in" aria-label="${t('moreLbl')}"><ul class="sheet-more">${MORE().map(lk).join('')}</ul><div class="lang" role="group" aria-label="${t('langLbl')}">${langBtns()}</div></nav>`;
+  /* pied de page léger : trois colonnes de liens au lieu du plan complet du site */
+  const col = (id, h, L) => `<nav class="foot-col" aria-labelledby="fc-${id}"><h2 id="fc-${id}">${h}</h2><ul>${L.map(lk).join('')}</ul></nav>`;
+  const li = /^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : '';
+  $('#foot-cols').innerHTML = col('a', t('fLearn'), [['debuter', t('navPc')], ['fiches', t('navMemo')], ['glossaire', t('navGl')]]) +
+    col('c', t('fContent'), [['articles', t('nav')[0]], ['outils', t('nav')[1]], ['jeux', t('nav')[2]]]) +
+    col('s', t('fSite'), [['a-propos', t('fAbout')], ['contact', t('fContact')]]).replace('</ul>', li + '</ul>');
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
   const lg = $('#foot-legal'); if (lg){ lg.setAttribute('aria-label', t('fLegalLbl')); lg.innerHTML = `<a href="#mentions-legales">${t('fLegal')}</a><a href="#confidentialite">${t('fPrivacy')}</a>`; }
-  $('#theme').setAttribute('aria-label', t('theme'));
   $('#th-menu').setAttribute('aria-label', t('themeLbl'));
-  setMenu($('#menu-btn').getAttribute('aria-expanded') === 'true');
+  setMenu(false);
   if (typeof drawThemes === 'function') drawThemes();
   $('#lang').setAttribute('aria-label', t('langLbl'));
-  document.querySelectorAll('#lang button').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.lang button[data-l]').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-/* mobile menu sheet */
-function setMenu(open){
-  const b = $('#menu-btn'), sh = $('#sheet');
-  b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? t('menuClose') : t('menu'));
-  sh.hidden = !open; document.body.classList.toggle('sheet-open', open);
+/* panneau « Plus » de la barre basse : bouton à déroulement (aria-expanded) ; le panneau suit le bouton dans l'ordre du clavier ;
+   Échap (retour au bouton), un lien ou un clic ailleurs le ferment */
+function setMenu(open, back){
+  const b = $('#tb-more'), sh = $('#sheet');
+  if (b) b.setAttribute('aria-expanded', open);
+  sh.hidden = !open;
+  if (!open && back && b) b.focus();
 }
-$('#menu-btn').addEventListener('click', () => { const open = $('#menu-btn').getAttribute('aria-expanded') !== 'true'; setMenu(open); if (open){ const f = $('#sheet a'); if (f) f.focus(); } });
-$('#sheet').addEventListener('click', e => {
-  const tg = e.target.closest('.sheet-tg');
-  if (tg){
-    const open = tg.getAttribute('aria-expanded') !== 'true', ul = document.getElementById(tg.getAttribute('aria-controls'));
-    tg.setAttribute('aria-expanded', open); tg.setAttribute('aria-label', open ? tg.dataset.close : tg.dataset.open);
-    if (ul) ul.hidden = !open;
-    return;
-  }
-  if (e.target.closest('a')) setMenu(false);
+document.addEventListener('click', e => {
+  if (e.target.closest('#tb-more')) return setMenu($('#sheet').hidden);
+  if (!$('#sheet').hidden && (e.target.closest('#sheet a') || !e.target.closest('#sheet'))) setMenu(false);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false); $('#menu-btn').focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false, true); } });
 /* menu « Plus » (bureau) : bouton déroulant, au clavier comme à la souris ; se ferme sur Échap, au clic ailleurs ou sur un lien */
 const setMore = (open, focus) => { const b = $('.nav-more-b'), p = $('#nav-more-p'); if (!b || !p) return; b.setAttribute('aria-expanded', open); p.hidden = !open; if (!open && focus) b.focus(); };
 document.addEventListener('click', e => { const b = e.target.closest('.nav-more-b'); if (b) return setMore(b.getAttribute('aria-expanded') !== 'true'); if (!e.target.closest('#nav-more-p a') && e.target.closest('.nav-more')) return; setMore(false); });
@@ -287,12 +285,13 @@ $('#mainnav').addEventListener('focusout', e => { const m = e.target.closest('.n
 /* skip link and back-to-top: these targets are not routes, so they are handled here instead of by the hash router */
 $('#skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
 $('#to-top').addEventListener('click', e => { e.preventDefault(); scrollTo({top:0, behavior: calm() ? 'auto' : 'smooth'}); $('#main').focus({preventScroll:true}); });
-addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), {passive:true});
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#year').textContent = new Date().getFullYear();
-$('#lang').addEventListener('click', e => {
-  const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LANG) return;
-  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); };
+/* langue : boutons de l'en-tête (ordinateur) et du panneau « Plus » (mobile) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.lang button[data-l]'); if (!b || b.dataset.l === LANG) return;
+  const sheet = !!b.closest('#sheet');
+  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); if (sheet) $('#tb-more').focus(); };
   if (l === 'en' && typeof EN === 'undefined' && window.CYLazy){
     if (b.getAttribute('aria-busy')) return;
     b.setAttribute('aria-busy', 'true');
@@ -1207,9 +1206,10 @@ function draw(keepScroll){
   }
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
-  const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h;
-  document.querySelectorAll('.mainnav .nav-item > a, .nav-more-p a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-  const mb = $('.nav-more-b'); if (mb) mb.classList.toggle('on', !!$('.nav-more-p a.on'));
+  const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h.startsWith('fiche-') ? 'fiches' : h;
+  document.querySelectorAll('.mainnav .nav-item > a, .nav-more-p a, .tabbar a, .sheet-more a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  const more = MORE().some(([k]) => k === sec);
+  document.querySelectorAll('.nav-more-b, #tb-more').forEach(b => b.classList.toggle('on', more));
   setMenu(false);
   const h1 = main.querySelector('h1'), name = S('nomSite');
   document.title = h === 'accueil' || !h1 ? name : h1.textContent.replace(/\s+/g, ' ').trim() + ' · ' + name;
@@ -1286,6 +1286,8 @@ function drawThemes(){
   const list = t('themes'), now = list.find(x => x[0] === thResolve('auto')), auto = t('thAuto');
   const open = box.contains(document.activeElement) ? document.activeElement.dataset.th : null;
   box.setAttribute('role', 'menu');
+  const cur = thPref === 'auto' ? auto[0] : (list.find(x => x[0] === thPref) || list[0])[1];
+  $('#theme').setAttribute('aria-label', t('themeLbl') + t('sep') + cur + '. ' + t('theme'));
   box.innerHTML = [...list, ['auto', auto[0], auto[1](now ? now[1] : '')]].map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === thPref}" data-th="${k}" class="${k === thPref ? 'on' : ''}"><i class="sw sw-${k}" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
   if (open){ const b = box.querySelector(`[data-th="${open}"]`); if (b) b.focus(); }
 }

@@ -9,19 +9,21 @@ const {esc, UI} = CY;
 const L = () => CY.LANG;
 const TX = {
   fr: {
-    btn:'Rechercher sur le site', title:'Rechercher sur le site', field:'Rechercher un article, un outil ou un jeu', ph:'Phishing, mot de passe, risque…',
+    btn:'Rechercher sur le site', btnV:'Rechercher', title:'Rechercher sur le site', field:'Rechercher un article, un outil ou un jeu', ph:'Phishing, mot de passe, risque…',
     close:'Fermer la recherche', results:'Résultats', sugg:'Suggestions',
     count:n => n === 1 ? '1 résultat' : `${n} résultats`,
     none:q => `Aucun résultat pour « ${q} ».`, noneHint:'Vérifiez l’orthographe, essayez un mot plus court, ou parcourez les rubriques :',
     hint:'↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', rubrics:['Articles','Outils','Jeux'],
+    groups:{article:'Articles', tool:'Outils', game:'Jeux', page:'Pages'},
     propose:'Proposer ce sujet', proposeNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.'
   },
   en: {
-    btn:'Search the site', title:'Search the site', field:'Search for an article, a tool or a game', ph:'Phishing, password, risk…',
+    btn:'Search the site', btnV:'Search', title:'Search the site', field:'Search for an article, a tool or a game', ph:'Phishing, password, risk…',
     close:'Close search', results:'Results', sugg:'Suggestions',
     count:n => n === 1 ? '1 result' : `${n} results`,
     none:q => `No results for “${q}”.`, noneHint:'Check the spelling, try a shorter word, or browse the sections:',
     hint:'↑ ↓ to choose · Enter to open · Esc to close', rubrics:['Articles','Tools','Games'],
+    groups:{article:'Articles', tool:'Tools', game:'Games', page:'Pages'},
     propose:'Suggest this topic', proposeNote:'Opens a public form on GitHub (account needed). This site sends nothing.'
   }
 };
@@ -127,7 +129,7 @@ const btn = document.createElement('button');
 btn.type = 'button'; btn.className = 'srch-btn'; btn.id = 'srch-btn';
 btn.setAttribute('aria-haspopup', 'dialog');
 btn.setAttribute('aria-keyshortcuts', '/ Control+K Meta+K');
-btn.innerHTML = svg('search');
+btn.innerHTML = svg('search') + '<span class="srch-v"></span><kbd aria-hidden="true">/</kbd>';
 const langBox = document.getElementById('lang');
 if (langBox) langBox.before(btn); else document.querySelector('.top-in')?.append(btn);
 
@@ -140,6 +142,7 @@ let active = -1, shown = [], lastFocus = null, stTimer = 0, downOnBack = false;
 
 function labels(){
   btn.setAttribute('aria-label', s('btn'));
+  btn.querySelector('.srch-v').textContent = s('btnV');
   btn.title = s('btn') + ' (/)';
 }
 function frame(){
@@ -148,7 +151,7 @@ function frame(){
     <div class="srch-f">${svg('search', 'i srch-ic')}<input id="srch-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="srch-list" aria-describedby="srch-hint" aria-label="${esc(s('field'))}" placeholder="${esc(s('ph'))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="srch-x" id="srch-x" aria-label="${esc(s('close'))}">${svg('close')}</button></div>
     <div class="srch-body">
       <p class="srch-lh" id="srch-lh"></p>
-      <ul class="srch-list" id="srch-list" role="listbox" aria-labelledby="srch-lh"></ul>
+      <div class="srch-list" id="srch-list" role="listbox" aria-labelledby="srch-lh"></div>
       <div class="srch-none" id="srch-none" hidden></div>
     </div>
     <div class="srch-foot"><p class="srch-st" id="srch-st" role="status"></p><p class="srch-hint" id="srch-hint">${s('hint')}</p></div>
@@ -166,15 +169,15 @@ const $d = sel => dlg.querySelector(sel);
 function update(){
   const q = $d('#srch-q'), v = q.value.trim(), W = words(v);
   const list = $d('#srch-list'), none = $d('#srch-none'), lh = $d('#srch-lh');
-  const typ = CY.t('typ');
-  if (!W.length){
-    shown = SUGG.map(id => index().find(x => x.id === id)).filter(Boolean);
-    lh.textContent = s('sugg');
-  } else {
-    shown = find(v);
-    lh.textContent = s('results');
-  }
-  list.innerHTML = shown.map((x, i) => `<li role="option" id="srch-o${i}" class="srch-o" data-i="${i}" aria-selected="false"><span class="srch-b srch-b-${x.type}">${esc(typ[x.type])}</span><span class="srch-tx"><b>${hl(x.t, W)}</b><span class="srch-d">${snippet(x, W)}</span></span>${svg('go', 'i srch-go')}</li>`).join('');
+  /* suggestions ou résultats, groupés par type (articles, outils, jeux, pages) ; les groupes suivent le rang de leur meilleur résultat */
+  const by = new Map();
+  (W.length ? find(v) : SUGG.map(id => index().find(x => x.id === id)).filter(Boolean)).forEach(x => { if (!by.has(x.type)) by.set(x.type, []); by.get(x.type).push(x); });
+  const G = [...by];
+  shown = G.flatMap(g => g[1]);
+  lh.textContent = s(W.length ? 'results' : 'sugg');
+  let i = 0;
+  const opt = x => `<li role="option" id="srch-o${i}" class="srch-o" data-i="${i++}" aria-selected="false"><span class="srch-tx"><b>${hl(x.t, W)}</b><span class="srch-d">${snippet(x, W)}</span></span>${svg('go', 'i srch-go')}</li>`;
+  list.innerHTML = G.map(([k, L]) => `<ul class="srch-g" role="group" aria-labelledby="srch-g-${k}"><li class="srch-gh" role="presentation" id="srch-g-${k}">${esc(s('groups')[k] || k)}</li>${L.map(opt).join('')}</ul>`).join('');
   const empty = W.length > 0 && !shown.length;
   list.hidden = lh.hidden = empty;
   none.hidden = !empty;

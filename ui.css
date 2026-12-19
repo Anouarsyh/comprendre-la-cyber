@@ -128,8 +128,107 @@ a.badge:hover{color:var(--text-primary)}
 .empty:not(circle){display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:18px;border:var(--stroke) dashed var(--border);border-radius:var(--radius);color:var(--text-secondary)}
 .empty b{color:var(--text-primary)}
 
+/* ===== Lot M3 : en-tête, navigation, pied de page (DESIGN-SYSTEM.md § 10 Header, Navigation, Footer) =====
+   Mobile d'abord : en-tête de 56 px (logo, recherche, thème) et barre basse à cinq onglets ;
+   à partir de 1024 px : en-tête complet (rubriques, « Plus », recherche, FR/EN, thème), barre basse retirée.
+   Couleur d'orientation seulement sur la rubrique active (trait de 3 px + gras + aria-current) et sur « Débuter ». */
+.top{position:sticky;top:0;z-index:var(--z-header);background:var(--background);border-bottom:var(--stroke) solid var(--divider);view-transition-name:top}
+.top-in{display:flex;align-items:center;gap:var(--space-1);min-height:56px}
+.logo{display:flex;align-items:center;gap:10px;min-height:var(--target-min);margin-right:auto;font:650 var(--fs-body)/1.2 var(--font-text);letter-spacing:-.01em;color:var(--text-primary);text-decoration:none}
+.logo:hover{color:var(--text-primary)}
+.mark{width:24px;height:24px;flex:none}
+.mark-s{fill:none;stroke:currentColor;stroke-width:2}
+.mark-c{fill:var(--primary)}
+.top-t{display:flex;align-items:center;gap:var(--space-1)}
+.mainnav,.top .lang{display:none}
+.theme,.srch-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--target-min);height:var(--target-min);padding:0;border-color:transparent;background:none;color:var(--text-primary)}
+.theme:hover,.srch-btn:hover{background:var(--surface);border-color:var(--border);color:var(--text-primary)}
+.theme svg,.srch-btn .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.theme .th-half{fill:currentColor;stroke:none}
+.srch-v,.srch-btn kbd{display:none}
+.srch-btn kbd{padding:1px 6px;border:var(--stroke) solid var(--border);border-radius:var(--radius-s);font:600 var(--fs-micro) var(--font-lab);color:var(--text-secondary)}
+/* rubriques (ordinateur) */
+.nav-item{position:relative;display:flex}
+.mainnav .nav-item > a,.st-nav > a,.nav-more-b{display:flex;align-items:center;gap:4px;min-height:var(--target-min);padding:0 12px;border:0;border-radius:0;background:none;color:var(--text-secondary);font:500 15px var(--font-text);text-decoration:none;white-space:nowrap}
+.mainnav .nav-item > a:hover,.st-nav > a:hover,.nav-more-b:hover{color:var(--text-primary);background:none}
+.mainnav a[href="#debuter"]{color:var(--orient-decouvrir);font-weight:600}
+.mainnav .nav-item > a.on,.nav-more-b.on{color:var(--text-primary);font-weight:650;box-shadow:inset 0 -3px 0 var(--o,var(--text-primary))}
+:is(.mainnav,.tabbar,.nav-more-p,.sheet-more) :is(a[href="#debuter"],a[href="#fiches"]){--o:var(--orient-decouvrir)}
+:is(.mainnav,.tabbar,.nav-more-p,.sheet-more) :is(a[href="#articles"],a[href="#glossaire"]){--o:var(--orient-comprendre)}
+:is(.mainnav,.tabbar) :is(a[href="#outils"],a[href="#jeux"]){--o:var(--orient-pratiquer)}
+.nav-more-b .i{width:16px;height:16px;transition:transform var(--dur)}
+.nav-more-b[aria-expanded=true] .i{transform:rotate(180deg)}
+.nav-more-p{position:absolute;right:0;top:100%;z-index:var(--z-overlay);min-width:220px;margin:0;padding:var(--space-1);list-style:none;background:var(--surface-elevated);border:var(--stroke) solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-overlay)}
+.nav-more-p[hidden],.sheet[hidden]{display:none}
+.nav-more-p a,.sheet-more a{display:flex;align-items:center;min-height:var(--target-min);padding:6px 12px;border-radius:var(--radius-s);color:var(--text-primary);text-decoration:none}
+.nav-more-p a:hover,.sheet-more a:hover{background:var(--surface);color:var(--text-primary)}
+.nav-more-p a.on,.sheet-more a.on{font-weight:650;box-shadow:inset 3px 0 0 var(--o,var(--text-primary))}
+/* langue et thème */
+.lang{display:flex;font:600 13px var(--font-lab)}
+.lang button{min-width:40px;min-height:var(--target-min);padding:0 6px;border:0;background:none;color:var(--text-secondary);font:inherit;letter-spacing:.04em}
+.lang button:hover{color:var(--text-primary);background:none}
+.lang button.on{color:var(--text-primary);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.th-wrap{position:relative;flex:none}
+.th-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:var(--z-overlay);width:260px;padding:var(--space-1);border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--surface-elevated);box-shadow:var(--shadow-overlay);display:none}
+.th-menu.open{display:grid;gap:2px}
+.th-menu button{justify-content:flex-start;gap:12px;width:100%;min-height:52px;padding:8px 10px;border:0;background:none;color:var(--text-primary);text-align:start;font-weight:400}
+.th-menu button:hover,.th-menu button.on{background:var(--surface);color:var(--text-primary)}
+.th-menu button.on b::after{content:" ✓"}
+.th-menu span{display:grid;line-height:1.3}.th-menu small{color:var(--text-secondary);font-size:var(--fs-micro)}
+.sw{flex:none;width:30px;height:30px;border-radius:var(--radius);border:var(--stroke) solid var(--border)}
+.sw-dark{background:#ff9a55;box-shadow:inset 0 0 0 7px #121316} /* aperçus : fond et couleur principale de chaque thème (tokens.css) */
+.sw-light{background:#ad3d0b;box-shadow:inset 0 0 0 7px #f6f4ef}
+.sw-terminal{background:#d6ffe2;box-shadow:inset 0 0 0 7px #03100a}
+.sw-auto{background:linear-gradient(#ad3d0b,#ad3d0b) center/14px 14px no-repeat,linear-gradient(135deg,#121316 50%,#f6f4ef 50%)}
+/* barre basse (mobile et tablette) et panneau « Plus » au-dessus d'elle */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-tabbar);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:var(--background);border-top:var(--stroke) solid var(--border)}
+.tabbar:empty{display:none}
+body.has-tb{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.tabbar a,.tb-more{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:4px 2px;border:0;border-radius:0;background:none;color:var(--text-secondary);font:500 var(--fs-micro)/1.2 var(--font-text);text-align:center;text-decoration:none}
+.tabbar a:hover,.tb-more:hover{color:var(--text-primary);background:none}
+.tabbar .i{width:22px;height:22px}
+.tb-more .i circle{fill:currentColor;stroke:none}
+.tabbar a.on,.tb-more.on,.tb-more[aria-expanded=true]{color:var(--text-primary);font-weight:700}
+.tabbar a.on::before,.tb-more.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--o,var(--text-primary))}
+.tabbar a.on .i{color:var(--o,var(--text-primary))}
+.sheet{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:var(--z-overlay);max-height:calc(100dvh - 130px);overflow-y:auto;padding:var(--space-3) var(--gutter) var(--space-2);background:var(--surface-elevated);border-top:var(--stroke) solid var(--border);box-shadow:var(--shadow-overlay)}
+.sheet-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-3)}
+.sheet .lang{margin-top:var(--space-2);padding-top:var(--space-1);border-top:var(--stroke) solid var(--divider)}
+/* la barre se retire quand un champ de saisie a le focus (clavier virtuel) */
+body:has(:is(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]),textarea,[contenteditable=true]):focus) :is(.tabbar,.sheet){display:none}
+.has-tb .toast{bottom:calc(58px + env(safe-area-inset-bottom) + var(--space-3))}
+/* pied de page léger : présentation, trois colonnes de liens, mentions et « sans traceur ni cookie » */
+.foot{margin-top:var(--space-6);padding:var(--space-6) 0 var(--space-3);border-top:var(--stroke) solid var(--divider);color:var(--text-secondary);font-size:var(--fs-small)}
+.foot-in{display:grid;gap:var(--space-5)}
+.foot-logo{min-height:0;margin:0 0 var(--space-2)}
+.foot-brand p{max-width:42ch;margin:0 0 6px}
+.foot-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.foot-col h2{margin:0 0 var(--space-1);font:650 var(--fs-small)/1.4 var(--font-text);letter-spacing:0;color:var(--text-primary)}
+.foot-col ul{list-style:none;margin:0;padding:0}
+.foot a{color:var(--text-secondary);text-decoration:none}
+.foot a:hover{color:var(--text-primary);text-decoration:underline}
+.foot-col a,.foot-legal a,.foot-base > a,.foot-base .pwa-inst{display:inline-flex;align-items:center;min-height:var(--target-min)}
+.foot-base{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-5);margin-top:var(--space-5);padding-top:var(--space-2);border-top:var(--stroke) solid var(--divider)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:0 var(--space-4);margin-left:auto}
+@media(min-width:1024px){
+  .top-in{min-height:68px;gap:var(--space-4)}
+  .logo{margin-right:0}
+  .mainnav{display:flex;align-self:stretch;gap:2px;margin-left:auto}
+  .mainnav .nav-item > a,.nav-more-b{height:100%}
+  .top .lang{display:flex}
+  .srch-btn{padding:0 8px 0 10px;border-color:var(--border);background:var(--surface);color:var(--text-secondary);font:var(--fs-small) var(--font-text)}
+  .srch-v{display:inline}.srch-btn kbd{display:inline-block}
+  .tabbar,.sheet{display:none!important}
+  body.has-tb{padding-bottom:0}
+  .has-tb .toast{bottom:var(--space-5)}
+  .foot-in{grid-template-columns:minmax(0,1.2fr) minmax(0,3fr)}
+  .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-col a,.foot-legal a,.foot-base > a,.foot-base .pwa-inst{min-height:32px}
+}
+
 @media (forced-colors:active){
   .btn.glow,button.glowb,.pill,.badge,.new-tag,.srch-b,.bc-tag,.fam-badge,.tag,.alert,.fb,.qz-fb,.toast{border:1px solid}
   .card,.panelbox,.box,.result,.rad,.qz-o{border:1px solid CanvasText}
-  .otag i,:is(.prog,.prog-b,.pc-bar)>:is(i,div){forced-color-adjust:none;background:CanvasText}
+  .otag i,:is(.prog,.prog-b,.pc-bar)>:is(i,div),.tabbar .on::before{forced-color-adjust:none;background:CanvasText}
+  .mainnav .nav-item > a.on,.nav-more-b.on{box-shadow:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 }

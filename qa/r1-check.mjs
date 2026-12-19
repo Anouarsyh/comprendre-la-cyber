@@ -331,7 +331,7 @@ function keyOf(sel) {
   const s = sel.replace(/::?(before|after|placeholder|marker|selection|first-letter|first-line|-webkit-[\w-]+|backdrop)(\([^)]*\))?/g, '');
   const parts = splitTop(s.replace(/\s*([>+~])\s*/g, ' $1 '), ' ').filter(x => !/^[>+~]$/.test(x));
   const last = parts[parts.length - 1] || '*';
-  const noParen = last.replace(/\((?:[^()]|\([^()]*\))*\)/g, '');
+  const noParen = last.replace(/\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '');   // [href="#x"] n'est pas un identifiant
   let m;
   if ((m = /\.([\w-]+)/.exec(noParen))) return 'c:' + m[1];
   if ((m = /#([\w-]+)/.exec(noParen))) return 'i:' + m[1];

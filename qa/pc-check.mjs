@@ -27,13 +27,14 @@ async function boot(lang) {
 }
 for (const lang of ['fr', 'en']) {
   const { w, go, errors } = await boot(lang); const d = w.document;
-  ok(!!d.querySelector('.mainnav a[href="#debuter"]') && !!d.querySelector('#sheet a[href="#debuter"]') && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Débuter : menu, menu mobile, pied de page`);
+  /* lot R3 : sur mobile, « Débuter » est le premier onglet de la barre basse (#tabbar) ; l'ancien menu mobile (#sheet) ne garde que les pages de « Plus » */
+  ok(!!d.querySelector('.mainnav a[href="#debuter"]') && d.querySelector('#tabbar a')?.getAttribute('href') === '#debuter' && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Débuter : menu, premier onglet de la barre basse mobile, pied de page`);
   await go('accueil');
   ok(!!d.querySelector('#main .pc-band a[href="#debuter"]'), `${lang} bandeau parcours sur l’accueil`);
   await go('debuter');
   const steps = [...d.querySelectorAll('#main .pc-step')];
   ok(steps.length === 8, `${lang} page parcours : ${steps.length} étapes`);
-  ok(d.querySelector('.mainnav a[href="#debuter"]').getAttribute('aria-current') === 'true', `${lang} menu : Débuter surligné`);
+  ok(d.querySelector('.mainnav a[href="#debuter"]').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar a[href="#debuter"]').getAttribute('aria-current') === 'true', `${lang} menu et barre basse : Débuter surligné`);
   const links = [...d.querySelectorAll('#main .pc-res a')].map(a => a.getAttribute('href').slice(1));
   const bad = links.filter(h => !(w.CY.ROUTES[h] || (h.startsWith('article-') && w.eval('ARTICLES').some(a => 'article-' + a.slug === h))));
   ok(links.length >= 10 && bad.length === 0, `${lang} ${links.length} liens de ressources, tous valides ${bad.join(',')}`);
