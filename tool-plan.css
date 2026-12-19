@@ -16,9 +16,7 @@
 :where(.pl-wrap) #pl-saved{margin:0 0 6px;min-height:1.5em}
 :where(.pl-wrap) .pl-confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:var(--r-s);background:var(--c4)}
 :where(.pl-wrap) .pl-confirm p{margin:0 0 4px;font-weight:600;color:var(--ink)}
-:where(.pl-wrap) button.pl-danger{background:var(--red);color:var(--bg);border-color:transparent}
-:where(.pl-wrap) button.pl-danger:hover{color:var(--bg);box-shadow:none}
-:root[data-theme=light] :where(.pl-wrap) button.pl-danger,:root[data-theme=light] :where(.pl-wrap) button.pl-danger:hover{color:#fff}
+/* bouton « Effacer le plan » : composant Button destructeur (ui.css, lot M2) */
 :where(.pl-wrap) .pl-disc h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
 :where(.pl-wrap) .pl-disc p{color:var(--mute);font-size:14.5px;margin:0 0 8px}
 :where(.pl-wrap) .pl-disc p.pl-disc1{color:var(--ink);font-weight:550}

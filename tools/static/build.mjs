@@ -138,6 +138,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
 <link rel="stylesheet" href="${u}tokens.css?v=${VER}">
+<link rel="stylesheet" href="${u}ui.css?v=${VER}">
 <link rel="stylesheet" href="${u}style.css?v=${VER}">
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}static.css?v=${VER}">

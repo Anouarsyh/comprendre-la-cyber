@@ -59,15 +59,8 @@
 .em-rec .em-sug + .note{margin:0}
 
 /* calcul de la note */
-.em-how{margin:20px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.em-how > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:inherit;font-weight:600;font-size:15px}
-.em-how > summary::-webkit-details-marker{display:none}
-.em-how > summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;border:1px solid var(--line2);font:600 14px/1 var(--mono);color:var(--mute)}
-.em-how[open] > summary::before{content:"−"}
-.em-how > summary:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
-.em-how-b{padding:0 18px 14px}
-.em-how-b ul{margin:0;padding-left:20px;color:var(--mute);font-size:14.5px}
-.em-how-b li + li{margin-top:6px}
+/* « Comment lire ce résultat » : composant Accordion (ui.css, lot M2) */
+.em-how{margin:20px 0 0}
 
 /* pourquoi c’est important */
 .em-why h2{font-size:22px;margin:0 0 10px}
