@@ -118,7 +118,8 @@ test('huge input is cut, stays fast and does not hang on long lines', () => {
 test('HTML injection in a header comes out escaped', () => {
   const raw = 'From: "<script>alert(1)</script>" <x@evil.example>\nSubject: <img src=x onerror=alert(1)>\nReply-To: "\\"><svg onload=alert(1)>" <y@other.example>\nAuthentication-Results: <b>mx</b>; spf=pass smtp.mailfrom=<i>a</i>@e.example\nReceived: from <iframe> by x; Tue, 15 Dec 2026 09:00:00 +0000';
   fakeCY.LANG = 'fr';
-  const html = UIX.resultHtml(X.analyse(raw, {now: NOW}));
+  /* lot R8 : la synthèse (resultHtml) et le détail (detailHtml) vont dans deux blocs du gabarit : on contrôle les deux */
+  const rr = X.analyse(raw, {now: NOW}), html = UIX.resultHtml(rr) + UIX.detailHtml(rr);
   assert.ok(!/<script|<img|<svg|<iframe|<b>|<i>|onerror=|onload=/i.test(html.replace(/&lt;[\s\S]*?&gt;/g, '')), 'no live markup from the paste');
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));

@@ -232,9 +232,9 @@ function envAt(k, dest, u){
   const v = (u - 0.8) / 0.2; return [444 + (DX - 64 - 444) * v, y0 + (y1 - y0) * v];
 }
 function initEmail(){
-  const tool = $('#main .em-tool'); if (!tool || !window.EmailAuthCore || $('#ao-mail')) return;
+  const tool = $('#main .em-tool'), slot = $('#ao-slot'); if (!tool || !window.EmailAuthCore || $('#ao-mail')) return;
   const sec = el('section', 'ao ao-mail'); sec.id = 'ao-mail'; sec.setAttribute('aria-labelledby', 'ao-mail-h');
-  const h = el('h2', null, x('mailT')); h.id = 'ao-mail-h';
+  const h = el(slot ? 'h3' : 'h2', null, x('mailT')); h.id = 'ao-mail-h';
   const fig = el('figure', 'panelbox ao-fig'); const s = mailFigure(); fig.appendChild(s);
   const cap = el('figcaption', 'vp-sr', x('figA')); fig.appendChild(cap);
   const bar = el('div', 'btns ao-bar'); const rep = el('button', 'alt', x('replay')); rep.type = 'button'; bar.appendChild(rep);
@@ -242,7 +242,7 @@ function initEmail(){
   const why = el('ul', 'ao-notes'); why.id = 'ao-mail-why';
   const live = el('p', 'vp-sr'); live.setAttribute('aria-live', 'polite'); live.id = 'ao-mail-live';
   sec.append(h, el('p', null, x('mailL')), fig, bar, sum, why, live);
-  tool.after(sec);
+  if (slot) slot.appendChild(sec); else tool.after(sec);   /* lot R8 : bloc Analyse du gabarit commun */
   let F = null, sig = '', stop = () => {};
   const read = () => {
     const v = k => { const e = $('#em-' + k); return e ? e.value : ''; };

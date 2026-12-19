@@ -55,6 +55,18 @@ test('champs manquants ou inconnus : hypothèse prudente, signalée, et aucune e
   assert.equal(P.prio({cvss: '7.5', expl: 'aucun', expo: 'internet', crit: 'important'}).s, 7.5, 'nombre écrit en texte accepté');
   assert.equal(P.prio({expl: 'actif', expo: 'interne', crit: 'standard'}).p, 1, 'CVSS manquant + exploitée interne : P1');
 });
+test('CVSS vide (champ laissé vide dans l’outil, lot R8) : donnée manquante, jamais lue comme 0', () => {
+  for (const cvss of ['', '   ', null, undefined, NaN]){
+    const r = P.prio({cvss, expl: 'aucun', expo: 'internet', crit: 'important'});
+    assert.deepEqual(plain(r.missing), ['cvss'], `CVSS ${JSON.stringify(cvss)} signalé manquant`);
+    assert.equal(r.s, P.prio({cvss: 10, expl: 'aucun', expo: 'internet', crit: 'important'}).s, 'hypothèse prudente : calcul fait avec 10');
+    assert.notEqual(r.s, P.prio({cvss: 0, expl: 'aucun', expo: 'internet', crit: 'important'}).s, 'pas le résultat d’un CVSS de 0');
+  }
+  assert.equal(P.prio({cvss: '', expl: 'aucun', expo: 'interne', crit: 'standard'}).p, 3, '10 × 0,75 × 0,8 = 6 : P3 (pas P4 comme avec 0)');
+  assert.equal(P.prio({cvss: '', expl: 'actif', expo: 'interne', crit: 'standard'}).p, 1, 'exploitée : plancher P1 tenu');
+  assert.equal(P.prio({cvss: '', expl: 'actif', expo: 'internet', crit: 'standard'}).p, 0, 'exploitée et exposée : P0');
+  assert.deepEqual(plain(P.prio({cvss: 0, expl: 'aucun', expo: 'internet', crit: 'important'}).missing), [], 'un vrai 0 saisi reste un 0, sans alerte');
+});
 test('EPSS : une probabilité, jamais un multiplicateur du score ; avance d’un cran au plus, sans dépasser P1', () => {
   const base = {cvss: 6, expl: 'aucun', expo: 'internet', crit: 'important'};
   const a = P.prio(base), b = P.prio({...base, epss: 0.5}), c = P.prio({...base, epss: 60});

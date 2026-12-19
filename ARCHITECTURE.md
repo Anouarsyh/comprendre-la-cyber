@@ -42,6 +42,8 @@ Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 | `game-phish`, `-chaine`, `-config`, `-ia`, `-verif`, `-cablage`, `-cesar`, `-bits`, `-motsmeles`, `-pixels`, `-triage`, `-parefeu` | un jeu chacun | 5,8 à 23,3 |
 | `lab.js` (+ `lab-worker.js` en Worker) | `outil-labo` | 12,2 |
 | `sectest.js`, `diagnostic.js`, `tool-email.js`, `tool-plan.js`, `tool-radiographie.js`, `outil-3d.js` | un outil chacun | 13,0 à 29,0 |
+| `outil.js` + `outil.css` (lot R8) | gabarit commun des outils : `outil-vulns`, `outil-mdp`, `outil-entetes`, `outil-email`, `outil-radiographie` | 2,7 |
+| `outil-vulns.js` + `outil-vulns.css`, `outil-mdp.js` + `outil-mdp.css` (lot R8, sortis d'`app.js`, `ui-text.js` et `style.css` avec leurs textes) | `outil-vulns`, `outil-mdp` | 15,7 et 9,9 |
 | `anim-outils.js` | `outil-email`, `outil-vulns`, `outil-labo`, `outil-risques` | 14,1 |
 | `anim-pros.js` | `outil-radiographie`, `outil-entetes` | 9,1 |
 | `pro.js` | `contact`, `mentions-legales`, `confidentialite` | 12,5 |

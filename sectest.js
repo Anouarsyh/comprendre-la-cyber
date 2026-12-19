@@ -359,7 +359,7 @@ globalThis.SecHeaders = Core;
    2. Interface (seulement dans la page du site)
    --------------------------------------------------------- */
 if (typeof window === 'undefined' || !window.CY) return;
-const {$, esc, head, svgi} = CY;
+const {$, esc, svgi} = CY;
 const L = () => CY.LANG;
 /* typographie française : espace insécable avant « : ; ! ? » et à l’intérieur des guillemets */
 const typo = x => L() === 'fr' && typeof x === 'string' ? x.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : x;
@@ -777,28 +777,26 @@ const ST_CLS = {good: 'c1', warn: 'c2', missing: 'c4', na: 'c0'};
 const gradeCls = g => !g ? 'c0' : /^[AB]/.test(g) ? 'c1' : g === 'C' ? 'c2' : g === 'D' ? 'c3' : 'c4';
 const pts = c => c.status === 'na' || c.info ? '—' : c.penalty ? (c.pts ? '−' + (-c.pts) : '0') : c.bonus ? '+' + c.pts : `${c.pts} / ${c.max}`;
 
+/* Lot R8 : gabarit commun des outils (CY.tpage, app.js) : contexte, saisie, analyse, résultat, interprétation, action */
 function view(){
   const ex = s('ex'), help = s('help');
-  return head(s('K'), s('T'), s('Lead'), 'outil-entetes') + `<div class="wrap se" style="padding-bottom:56px"><p><a class="back" href="#outils">${s('back')}</a></p>
-  <div class="tool">
-   <div class="panelbox">
+  return CY.tpage('outil-entetes', s('T'), s('Lead'), [
+  `<div class="se-help"><h3 id="se-help-h">${s('helpT')}</h3>
+    <ol>${help.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <p>${esc(s('curl'))}</p><pre class="se-cmd mono"><code>curl -I https://www.example.com</code></pre>
+    <p class="se-rule"><strong>${esc(s('rule'))}</strong> ${esc(s('rule2'))}</p></div>`,
+  `<div class="panelbox se">
     <label for="se-in">${s('label')}</label>
     <p class="note" id="se-hint">${s('hint')}</p>
     <textarea id="se-in" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200000" aria-describedby="se-hint se-local" placeholder="${esc(s('ph'))}">${esc(STATE.text)}</textarea>
+    <div id="se-errbox"></div>
     <div class="btns"><button type="button" class="glowb" id="se-run">${s('run')}</button><button type="button" class="alt" id="se-clear">${s('clear')}</button></div>
     <div class="se-ex" role="group" aria-labelledby="se-exk"><span class="kicker" id="se-exk">${s('exK')}</span><div class="btns">${['bad', 'mid', 'good'].map(k => `<button type="button" class="alt" data-ex="${k}">${ex[k]}</button>`).join('')}</div></div>
-    <p class="note" id="se-local">${s('local')}</p>
-   </div>
-   <aside class="panelbox se-help" aria-labelledby="se-help-h">
-    <h2 id="se-help-h">${s('helpT')}</h2>
-    <ol>${help.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <p>${esc(s('curl'))}</p><pre class="se-cmd mono"><code>curl -I https://www.example.com</code></pre>
-    <p class="se-rule"><strong>${esc(s('rule'))}</strong> ${esc(s('rule2'))}</p>
-   </aside>
-  </div>
-  <p class="se-sr" id="se-live" role="status" aria-live="polite"></p>
-  <div id="se-out"></div>
-  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-vulns">${s('vulns')}</a></div></div></div>`;
+    <p class="note" id="se-local">${s('local')}</p></div>`,
+  `<div id="se-an"></div>`,
+  `<p class="se-sr" id="se-live" role="status" aria-live="polite"></p><div id="se-out"></div><div id="se-none">${CY.tpEmpty()}</div>`,
+  `${howTable()}<div id="ap-slot" data-dyn></div><div id="se-int"></div>`,
+  `<div id="se-act"></div><div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-vulns">${s('vulns')}</a></div></div>`]);
 }
 
 function notes(p){
@@ -850,30 +848,38 @@ function howTable(){
 }
 
 let LAST = null;
+/* zones du gabarit : analyse, résultat, interprétation, action ; « null » les vide (état initial) */
+function zones(an, res, int, act){
+  [['#se-an', an], ['#se-out', res], ['#se-int', int], ['#se-act', act]].forEach(([k, h]) => { const el = $(k); if (el) el.innerHTML = h || ''; });
+  const n = $('#se-none'); if (n) n.hidden = !!res;
+}
 function analyse(announce){
   const ta = $('#se-in'); if (!ta) return;
   STATE.text = ta.value;
   const r = LAST = Core.analyse(ta.value);
   STATE.done = true;
-  const out = $('#se-out');
+  const err = $('#se-errbox');
   if (r.empty){
-    out.innerHTML = `<section class="se-res" aria-labelledby="se-res-h"><h2 id="se-res-h">${s('resT')}</h2><div class="result"><p style="margin:0">${esc(s('empty'))}</p></div>${r.parsed.junk.length ? `<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>`;
+    /* état « erreur » : message relié au champ, notes de lecture dessous */
+    err.innerHTML = CY.tpAlert('err', 'se-err', esc(s('empty'))) + (r.parsed.junk.length ? `<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    CY.tpField(ta, 'se-err', true); zones(); CY.tstate('erreur');
     if (announce) live(s('emptyAnn'));
     return;
   }
+  err.innerHTML = ''; CY.tpField(ta, 'se-err', false);
   const g = r.grade, cl = countLine(r);
-  out.innerHTML = `<section class="se-res" aria-labelledby="se-res-h"><h2 id="se-res-h">${s('resT')}</h2>
+  zones(`<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`,
+   `<section class="se-res" id="se-res-h" aria-labelledby="tp-h3">
    <div class="result se-sum"><p class="se-grade ${gradeCls(g)}"><span class="se-sr">${s('gradeLbl')} </span>${g}</p>
-    <div class="se-sum-t"><p class="se-score"><b>${r.score}</b> <span class="muted">${s('outOf')}</span></p><p class="se-line">${esc(sub('sum', sumKey(r)))}</p><p class="note">${esc(cl)}</p></div>
-    <div class="se-copy"><button type="button" class="alt" id="se-copy">${s('copy')}</button></div></div>
+    <div class="se-sum-t"><p class="se-score"><b>${r.score}</b> <span class="muted">${s('outOf')}</span></p><p class="se-line">${esc(sub('sum', sumKey(r)))}</p><p class="note">${esc(cl)}</p></div></div></section>`,
+   `<div class="btns se-tools"><button type="button" class="alt" id="se-all" aria-controls="se-list">${s('openAll')}</button></div>
+   <ul class="se-list" id="se-list">${r.checks.map(item).join('')}</ul>`,
+   `<div class="btns"><button type="button" class="alt" id="se-copy">${s('copy')}</button></div>
    <p class="se-sr" id="se-copy-live" role="status" aria-live="polite"></p>
-   <textarea id="se-report" class="se-report mono" rows="10" readonly hidden aria-label="${esc(s('copy'))}"></textarea>
-   <ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-   ${howTable()}
-   <div class="btns se-tools"><button type="button" class="alt" id="se-all" aria-controls="se-list">${s('openAll')}</button></div>
-   <ul class="se-list" id="se-list">${r.checks.map(item).join('')}</ul></section>`;
+   <textarea id="se-report" class="se-report mono" rows="10" readonly hidden aria-label="${esc(s('copy'))}"></textarea>`);
   $('#se-copy').addEventListener('click', copy);
   $('#se-all').addEventListener('click', toggleAll);
+  CY.tstate('ok');
   if (announce) live(s('announce')(g, r.score, cl));
 }
 function live(msg){ const el = $('#se-live'); if (!el) return; el.textContent = ''; setTimeout(() => { if (document.body.contains(el)) el.textContent = msg; }, 60); }
@@ -918,7 +924,7 @@ function init(){
   ta.addEventListener('input', () => { STATE.text = ta.value; });
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); analyse(true); } });
   $('#se-run').addEventListener('click', () => analyse(true));
-  $('#se-clear').addEventListener('click', () => { ta.value = ''; STATE.text = ''; STATE.done = false; LAST = null; $('#se-out').innerHTML = ''; live(''); ta.focus(); });
+  $('#se-clear').addEventListener('click', () => { ta.value = ''; STATE.text = ''; STATE.done = false; LAST = null; $('#se-errbox').innerHTML = ''; CY.tpField(ta, 'se-err', false); zones(); CY.tstate('vide'); live(''); ta.focus(); });
   document.querySelector('.se-ex').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (!b) return; ta.value = EXAMPLES[b.dataset.ex]; analyse(true); });
   if (STATE.done && STATE.text.trim()) analyse(false);
 }

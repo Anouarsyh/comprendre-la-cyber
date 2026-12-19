@@ -16,3 +16,5 @@
   .st-cta-in .btn{width:100%}
 }
 @media print{.static .top,.static .foot,.st-cta{display:none}}
+/* outils sur le gabarit commun (lot R8) : blocs lisibles sans JavaScript, sans feuille de plus */
+.tp-st{padding-bottom:var(--space-6)}.tp-st .tp-s{margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--divider)}

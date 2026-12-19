@@ -1,6 +1,6 @@
 /* =========================================================
    Lot 0-bis : règle unique de priorisation des vulnérabilités (modèle pédagogique du site, pas une norme).
-   Utilisée par l'outil « Cycle des vulnérabilités » (app.js : prio(), file de traitement, bac à sable).
+   Utilisée par l'outil « Cycle des vulnérabilités » (outil-vulns.js : prio(), file de traitement, bac à sable).
    Chargée à la demande (balise inerte data-routes="outil-vulns" de index.html). Testée par tests/prio.test.mjs.
 
    Règle (validée par la revue CISO du lot, voir sources-lot0bis.md) :

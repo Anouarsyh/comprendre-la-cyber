@@ -1,0 +1,19 @@
+/* Outil Mot de passe (#outil-mdp), chargée avec outil-mdp.js (lot R8 : règles sorties de style.css). */
+.bars{display:grid;gap:12px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:13.5px;color:var(--mute)}
+.bar .tr{background:var(--panel);height:8px;border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--line)}
+.bar .fill{height:100%;background:color-mix(in srgb,var(--slate) 70%,transparent);border-radius:var(--radius-pill);transition:width .5s var(--ease)}
+.bar.you{color:var(--ink);font-weight:600}
+.bar.you .fill{background:var(--grad)}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .tr{grid-column:1/-1;order:3}}
+.std td:first-child{white-space:nowrap}
+@media(max-width:600px){.std td:first-child{white-space:normal}}
+.std-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}
+.std-notes p{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:14.5px;color:var(--mute)}
+.std-notes strong{color:var(--ink)}
+.pw-times{flex:1 1 260px;min-width:0}.pw-times p{margin:0 0 6px}.pw-times ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pw-times li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:center;font-size:14px}
+.pw-finds h3{font-size:16px;margin:18px 0 8px}
+.pw-finds ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pw-finds li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.pw-finds li .pill{flex:none;margin-top:1px}
+.pw-tip{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--a2);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;font-size:14px;color:var(--mute)}

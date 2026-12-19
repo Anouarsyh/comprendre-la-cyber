@@ -2,37 +2,26 @@
    Vérificateur SPF, DKIM et DMARC (tool-email.js)
    Uniquement des jetons du thème : Nuit, Jour et Terminal.
    ========================================================= */
-.em-wrap{padding-bottom:56px}
 .em-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .em-m0{margin:0}
 
-/* formulaire et aide */
-.em-form label{margin-top:14px}
+/* formulaire et aide (lot R8 : mise en page par le gabarit commun, outil.css) */
+.em-form label{display:block;margin-top:14px;font-weight:600}
 .em-form label:first-child{margin-top:0}
-.em-form textarea,.em-form input{width:100%;max-width:100%;box-sizing:border-box}
-.em-form textarea{resize:vertical;min-height:4.5em;word-break:break-all}
-.em-form .note{margin:6px 0 0}
-.em-form .btns{margin-top:18px;flex-wrap:wrap}
+.em-form textarea{min-height:4.5em;white-space:pre-wrap;word-break:break-all}
 .em-ex{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .em-ex .kicker{margin-bottom:8px}
-.em-ex .btns{margin-top:0}
 #em-local{margin-top:16px;color:var(--mute)}
-.em-help h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
 .em-help ol{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:14.5px}
 .em-help li + li{margin-top:8px}
-.em-help p{font-size:14.5px;color:var(--mute)}
-.em-cmd,.em-val{margin:8px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel);font-size:12.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;max-width:100%;overflow-x:auto}
-.em-cmd code,.em-val code{font:inherit;background:none;padding:0;color:inherit}
+.em-val{word-break:break-all}
 
 /* synthèse */
-.em-res{margin-top:var(--s7)}
-.em-res > h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px;outline:none}
 .em-sum{align-items:center}
 .em-grade{flex:none;display:grid;place-items:center;width:96px;height:96px;margin:0;border-radius:22px;font:700 52px/1 var(--sans);letter-spacing:-.04em;border:1px solid currentColor}
 .em-sum-t{flex:1 1 240px;min-width:0}
 .em-sum-t p{margin:0 0 4px}
 .em-line{font-weight:600;font-size:16.5px;color:var(--ink)}
-.em-copy{flex:none}
 .em-report{width:100%;box-sizing:border-box;margin-top:12px}
 
 /* cartes par enregistrement */
@@ -55,34 +44,21 @@
 .em-mk.c0{background:var(--card2);color:var(--mute);border-color:var(--line2)}
 .em-fix{margin-top:4px!important;color:var(--mute)}
 .em-fix b{color:var(--ink);font-weight:600}
-.em-sug{border-style:dashed;border-color:color-mix(in srgb,var(--a2) 50%,var(--line2))}
+.em-sug{border-style:dashed;border-color:var(--border)}
 .em-rec .em-sug + .note{margin:0}
 
-/* calcul de la note */
-/* « Comment lire ce résultat » : composant Accordion (ui.css, lot M2) */
 .em-how{margin:20px 0 0}
 
 /* pourquoi c’est important */
-.em-why h2{font-size:22px;margin:0 0 10px}
 .em-why p{max-width:70ch}
 .em-why-l{margin:0 0 12px;padding-left:20px;max-width:70ch}
 .em-why-l li + li{margin-top:6px}
 .em-why-l b{color:var(--ink)}
-.em-why .btns{flex-wrap:wrap}
 
-/* et après ? */
-.em-wrap .btn:focus-visible,.em-wrap button:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
 
 @media(max-width:1080px){.em-recs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
   .em-grade{width:72px;height:72px;font-size:40px;border-radius:18px}
-  .em-copy,.em-copy button{width:100%}
-  .em-form .btns > *,.em-ex .btns > *{flex:1 1 auto}
-  .em-cmd,.em-val{font-size:12px}
 }
-:root[data-theme=terminal] .em-grade,:root[data-theme=terminal] .em-mk,:root[data-theme=terminal] .em-cmd,:root[data-theme=terminal] .em-val{border-radius:6px}
 :root[data-theme=light] .em-mk.c0{background:var(--panel)}
 
-@media(prefers-reduced-motion:reduce){
-  .em-wrap *{transition:none!important;animation:none!important}
-}

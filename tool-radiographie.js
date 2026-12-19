@@ -491,7 +491,7 @@ globalThis.MailXray = Core;
    2. Textes FR/EN
    ========================================================= */
 if (typeof window === 'undefined' || !window.CY) return;
-const {$, esc, head} = CY;
+const {$, esc} = CY;
 const L = () => CY.LANG;
 /* typographie française des textes de l’outil (les données collées sont affichées dans <code>, jamais retouchées) */
 const typo = x => L() === 'fr' && typeof x === 'string' ? x.replace(/ ([:;!?»])/g, '\u00A0$1').replace(/« /g, '«\u00A0') : x;
@@ -723,34 +723,31 @@ const RES_CLS = r => r === 'pass' || r === 'bestguesspass' ? 'c1' : r === 'fail'
 const code = v => `<code class="rx-v">${esc(v)}</code>`;
 const dash = () => `<span class="rx-none">${esc(s('none'))}</span>`;
 
+/* Lot R8 : gabarit commun des outils (CY.tpage, app.js) : contexte, saisie, analyse, résultat, interprétation, action */
 function view(){
-  return head(s('K'), s('T'), s('Lead'), 'outil-radiographie') + `<div class="wrap rx-wrap"><p><a class="back" href="#outils">${esc(s('back'))}</a></p>
-  <div class="tool rx-tool">
-   <form class="panelbox rx-form" id="rx-form" novalidate>
+  return CY.tpage('outil-radiographie', esc(s('T')), esc(s('Lead')), [
+  `<section class="rx-why" aria-labelledby="rx-why-h"><h3 id="rx-why-h">${esc(s('whyT'))}</h3><p>${esc(s('whyP'))}</p></section>
+   <section class="rx-help" aria-labelledby="rx-help-h"><h3 id="rx-help-h">${esc(s('helpT'))}</h3>
+    <ol>${s('help').map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <p class="note">${esc(s('helpWarn'))}</p></section>`,
+  `<form class="panelbox rx-form" id="rx-form" novalidate>
     <label for="rx-in">${esc(s('inL'))}</label>
     <textarea id="rx-in" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="${LIMITS.chars}" placeholder="${esc(s('inPh'))}" aria-describedby="rx-in-h rx-local">${esc(STATE.raw)}</textarea>
     <p class="note" id="rx-in-h">${esc(s('inH'))}</p>
+    <div id="rx-errbox"></div>
     <div class="btns"><button type="submit" class="glowb" id="rx-run">${esc(s('run'))}</button><button type="button" class="alt" id="rx-clear">${esc(s('clear'))}</button></div>
     <div class="rx-ex" role="group" aria-labelledby="rx-exk"><span class="kicker" id="rx-exk">${esc(s('exK'))}</span><div class="btns"><button type="button" class="alt" data-ex="legit">${esc(s('exLegit'))}</button><button type="button" class="alt" data-ex="spoof">${esc(s('exSpoof'))}</button><button type="button" class="alt" data-ex="lookalike">${esc(s('exLook'))}</button></div><p class="note">${esc(s('exNote'))}</p></div>
     <p class="note" id="rx-local">${esc(s('local'))}</p>
     <p class="note rx-kbd">${esc(s('shortcut'))}</p>
-   </form>
-   <aside class="panelbox rx-help" aria-labelledby="rx-help-h">
-    <h2 id="rx-help-h">${esc(s('helpT'))}</h2>
-    <ol>${s('help').map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <p class="note">${esc(s('helpWarn'))}</p>
-   </aside>
-  </div>
-  <p class="rx-sr" id="rx-live" role="status" aria-live="polite"></p>
-  <div id="rx-out"></div>
-  <section class="box rx-why" aria-labelledby="rx-why-h"><span class="kicker">${esc(s('whyK'))}</span><h2 id="rx-why-h">${esc(s('whyT'))}</h2>
-   <p>${esc(s('whyP'))}</p>
-   <div class="btns"><a class="btn alt" href="#article-reperer-phishing">${esc(s('whyRead'))}</a><a class="btn alt" href="#outil-email">${esc(s('whyTool'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a></div>
+   </form>`,
+  `<div id="rx-out"></div>`,
+  `<p class="rx-sr" id="rx-live" role="status" aria-live="polite"></p><div id="rx-sum"></div><div id="rx-none">${CY.tpEmpty()}</div>`,
+  `<section class="lim rx-lim" aria-labelledby="rx-lim-h"><h3 id="rx-lim-h">${esc(s('limT'))}</h3><ul>${s('lim').map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
    <h3 class="rx-h3">${esc(s('srcT'))}</h3>
    <ul class="rx-src">${s('src').map(([n, d]) => `<li><b>${esc(n)}</b>${esc(sep())}${esc(d)}</li>`).join('')}</ul>
-   <p class="note">${esc(s('srcNote'))}</p>
-  </section>
-  </div>`;
+   <p class="note">${esc(s('srcNote'))}</p>`,
+  `<h3>${esc(s('doT'))}</h3><ul class="rx-do">${s('do').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div id="rx-act"></div>
+   <div class="btns"><a class="btn alt" href="#article-reperer-phishing">${esc(s('whyRead'))}</a><a class="btn alt" href="#outil-email">${esc(s('whyTool'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a></div>`]);
 }
 
 /* ---------- résultat (une chaîne HTML : toute valeur collée passe par esc) ---------- */
@@ -766,7 +763,7 @@ function essentials(r){
   const sent = [env, sg].filter(Boolean).join(' · ') || esc(T.unknown);
   const pills = r.auth.top ? [['spf', r.spf && r.spf.result], ['dkim', r.dkim.length ? (r.dkim.find(x => x.result === 'pass') || r.dkim[0]).result : ''], ['dmarc', r.dmarc && r.dmarc.result]].map(([k, v]) => `<span class="pill ${RES_CLS(v)}">${k.toUpperCase()}${esc(sep())}${esc(v || T.none)}</span>`).join(' ') : esc(typo(T.noAuthShort));
   const c = r.counts, conc = c.alert ? 'concAlert' : c.check ? 'concCheck' : 'concNone';
-  return `<section class="panelbox rx-ess rx-${c.alert ? 'alert' : c.check ? 'check' : 'calm'}" aria-labelledby="rx-ess-h"><h3 id="rx-ess-h">${esc(s('essT'))}</h3>
+  return `<section class="panelbox rx-ess rx-${c.alert ? 'alert' : c.check ? 'check' : 'calm'}" aria-labelledby="rx-ess-h"><h4 id="rx-ess-h">${esc(s('essT'))}</h4>
    <dl class="rx-dl">
     <div><dt>${esc(s('claims'))}</dt><dd>${r.from.addr ? (r.from.name ? code(r.from.name) : `<span class="rx-dim">${esc(T.noName)}</span>`) + ' ' + code('<' + r.from.addr + '>') + (r.from.udomain !== r.from.domain ? ` <span class="rx-u">${esc(L() === 'fr' ? 's’affiche' : 'shows as')} ${code(r.from.udomain)}</span>` : '') : dash()}</dd></div>
     <div><dt>${esc(s('sentBy'))}</dt><dd>${sent}</dd></div>
@@ -774,7 +771,6 @@ function essentials(r){
    </dl>
    <p class="rx-count"><span class="pill ${c.alert ? 'c4' : c.check ? 'c3' : 'c0'}">${esc(s('cnt')(c.alert, c.check))}</span></p>
    <p class="rx-conc">${esc(s(conc))}</p>
-   <h4 class="rx-h4">${esc(s('doT'))}</h4><ul class="rx-do">${s('do').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   </section>`;
 }
 function identity(r){
@@ -812,22 +808,20 @@ function signals(r){
   const groups = ['alert', 'check', 'info', 'good'].map(sv => [sv, r.signals.filter(x => x.sev === sv)]).filter(([, l]) => l.length);
   return `<section class="rx-sigs" aria-labelledby="rx-sig-h"><h3 id="rx-sig-h">${esc(s('sigT'))}</h3>${groups.length ? groups.map(([sv, l]) => `<h4 class="rx-h4">${esc(T.sevPl[sv])} (${l.length})</h4><ul class="rx-fl">${l.map(x => `<li class="rx-f sv-${sv}"><span class="rx-mk ${SEV_CLS[sv]}" aria-hidden="true">${SEV_MARK[sv]}</span><div><p><span class="rx-sr">${esc(T.sev[sv])}${esc(sep())}</span>${sigText(x, true)}</p>${x.ref ? `<p class="rx-ref">${esc(s('refW'))}${esc(sep())}${esc(REFS[x.ref] || x.ref)}</p>` : ''}</div></li>`).join('')}</ul>`).join('') : `<p>${esc(s('noSig'))}</p>`}</section>`;
 }
+/* Lot R8 : le résultat (synthèse) et l'analyse (détail) vont dans deux blocs du gabarit ; resultHtml rend la synthèse,
+   detailHtml le détail ; les limites et les bons réflexes sont fixes (blocs Interprétation et Action). */
 function resultHtml(r){
-  if (r.empty) return `<section class="rx-res" aria-labelledby="rx-res-h"><h2 id="rx-res-h" tabindex="-1">${esc(s('resT'))}</h2><div class="result"><p class="rx-m0">${esc(s(STATE.raw.trim() ? 'noHead' : 'empty'))}</p></div></section>`;
+  if (r.empty) return '';
   const notes = [r.truncated ? s('truncNote') : '', r.junk ? s('junkNote')(r.junk) : ''].filter(Boolean);
-  return `<section class="rx-res" aria-labelledby="rx-res-h"><h2 id="rx-res-h" tabindex="-1">${esc(s('resT'))}</h2>
+  return `<section class="rx-res" aria-labelledby="rx-res-h"><h3 id="rx-res-h" tabindex="-1">${esc(s('resT'))}</h3>
    ${essentials(r)}
    ${notes.length ? `<p class="note">${notes.map(esc).join(' ')}</p>` : ''}
-   <h3 class="rx-det-h">${esc(s('detT'))}</h3>
-   <div class="rx-grid">${identity(r)}${auth(r)}</div>
-   ${route(r)}
-   ${signals(r)}
-   <section class="box rx-lim" aria-labelledby="rx-lim-h"><h3 id="rx-lim-h">${esc(s('limT'))}</h3><ul>${s('lim').map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
-   <div class="rx-copy"><label class="rx-chk"><input type="checkbox" id="rx-mask"${STATE.mask ? ' checked' : ''}> ${esc(s('mask'))}</label><button type="button" class="alt" id="rx-copy">${esc(s('copy'))}</button></div>
-   <p class="rx-sr" id="rx-copy-live" role="status" aria-live="polite"></p>
-   <label class="rx-sr" for="rx-report">${esc(s('copy'))}</label><textarea id="rx-report" class="rx-report mono" rows="10" readonly hidden></textarea>
   </section>`;
 }
+const detailHtml = r => r.empty ? '' : `<div class="rx-grid">${identity(r)}${auth(r)}</div>${route(r)}${signals(r)}`;
+const actHtml = () => `<div class="rx-copy"><label class="rx-chk"><input type="checkbox" id="rx-mask"${STATE.mask ? ' checked' : ''}> ${esc(s('mask'))}</label><button type="button" class="alt" id="rx-copy">${esc(s('copy'))}</button></div>
+   <p class="rx-sr" id="rx-copy-live" role="status" aria-live="polite"></p>
+   <label class="rx-sr" for="rx-report">${esc(s('copy'))}</label><textarea id="rx-report" class="rx-report mono" rows="10" readonly hidden></textarea>`;
 
 /* ---------- rapport en texte brut (adresses masquées par défaut) ---------- */
 const maskAddr = a => String(a).replace(/([^\s<>"(),;:@]{1,64})@/g, (m, u) => u[0] + '…@');
@@ -850,14 +844,19 @@ function run(announce){
   STATE.raw = $('#rx-in').value;
   const r = LAST = Core.analyse(STATE.raw);
   STATE.done = !r.empty;
-  out.innerHTML = resultHtml(r);
+  out.innerHTML = detailHtml(r);
+  $('#rx-sum').innerHTML = resultHtml(r); $('#rx-act').innerHTML = r.empty ? '' : actHtml(); $('#rx-none').hidden = !r.empty;
+  /* rien de reconnu : état « erreur », message relié au champ */
+  const msg = s(STATE.raw.trim() ? 'noHead' : 'empty');
+  CY.tpField($('#rx-in'), 'rx-err', r.empty); $('#rx-errbox').innerHTML = r.empty ? CY.tpAlert('err', 'rx-err', esc(msg)) : '';
+  CY.tstate(r.empty ? 'erreur' : 'ok');
   if (!r.empty){
     $('#rx-copy').addEventListener('click', copy);
     $('#rx-mask').addEventListener('change', e => { STATE.mask = e.target.checked; const ta = $('#rx-report'); if (!ta.hidden) ta.value = report(LAST, STATE.mask); });
   }
   if (announce){
-    live(r.empty ? s(STATE.raw.trim() ? 'noHead' : 'empty') : s('ann')(r.counts.alert, r.counts.check));
-    const h = $('#rx-res-h');
+    live(r.empty ? msg : s('ann')(r.counts.alert, r.counts.check));
+    const h = r.empty ? $('#rx-in') : $('#rx-res-h');
     if (h){ if (h.scrollIntoView) h.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); h.focus({preventScroll: true}); }
   }
 }
@@ -876,7 +875,7 @@ function init(){
   form.addEventListener('submit', e => { e.preventDefault(); run(true); });
   $('#rx-in').addEventListener('input', e => { STATE.raw = e.target.value; });
   $('#rx-in').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); run(true); } });
-  $('#rx-clear').addEventListener('click', () => { STATE.raw = ''; STATE.done = false; LAST = null; $('#rx-in').value = ''; $('#rx-out').innerHTML = ''; live(''); $('#rx-in').focus(); });
+  $('#rx-clear').addEventListener('click', () => { STATE.raw = ''; STATE.done = false; LAST = null; $('#rx-in').value = ''; ['#rx-out', '#rx-sum', '#rx-act', '#rx-errbox'].forEach(k => { $(k).innerHTML = ''; }); $('#rx-none').hidden = false; CY.tpField($('#rx-in'), 'rx-err', false); CY.tstate('vide'); live(''); $('#rx-in').focus(); });
   document.querySelector('.rx-ex').addEventListener('click', e => {
     const b = e.target.closest('[data-ex]'); if (!b) return;
     $('#rx-in').value = Core.examples(L())[b.dataset.ex] || '';
@@ -884,6 +883,6 @@ function init(){
   });
   if (STATE.done) run(false);
 }
-CY.mailXray = {core: Core, resultHtml, report, sigText};
+CY.mailXray = {core: Core, resultHtml, detailHtml, report, sigText};
 CY.route('outil-radiographie', view, init);
 })();

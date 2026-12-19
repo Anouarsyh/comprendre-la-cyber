@@ -171,6 +171,14 @@ test('out-of-order metrics: warning, normalised vector', () => {
   assert.ok(p.ok); assert.deepEqual([...p.warnings.map(w => w.code)], ['order']);
   assert.equal(p.vector, 'CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N');
 });
+test('empty CVSS input (lot R8): no score, an explicit error, never 0', () => {
+  for (const v of ['', '   ', '\n\t']){
+    const p = C.parse(v);
+    assert.equal(p.ok, false); assert.deepEqual([...p.errors.map(e => e.code)], ['empty']);
+    assert.equal(Object.keys(p.metrics).length, 0, 'no metric, so no score is derived from an empty vector');
+  }
+  for (const lang of ['fr', 'en']) assert.ok(C.TXT[lang].err.empty, `${lang}: message for an empty vector`);
+});
 test('parsing stays fast on hostile input', () => {
   const t0 = Date.now();
   C.parse('CVSS:4.0/' + 'A'.repeat(100000)); C.parse('x'.repeat(100000) + '/'.repeat(1000));

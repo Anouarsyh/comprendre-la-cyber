@@ -23,77 +23,17 @@ const S = k => (LANG === 'en' && SITE[k + '_en']) || SITE[k] || '';
 /* Textes de l’interface FR/EN : dans ui-text.js (chargé juste avant ce fichier), complétés plus bas. */
 const UI = UI_TEXT;
 const t = k => UI[LANG][k];
-/* ---------- phase 6 strings: themes, games, articles, vuln sandbox, standards ---------- */
+/* ---------- phase 6 strings: themes, games, articles (bac à sable des vulnérabilités et normes des mots de passe : outil-vulns.js, outil-mdp.js) ---------- */
 Object.assign(UI.fr, {
   themes:[['dark','Nuit','Sombre et sobre, accent orange'],['light','Jour','Fond clair, texte foncé'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
-  essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article',
-  injT:'Bac à sable : injecter une vulnérabilité', injL:'Créez une faille fictive et regardez-la traverser les six étapes du cycle, de sa découverte à sa clôture. Tout reste dans votre navigateur.',
-  injPreset:'Exemple de départ', injPresets:[['', 'Faille vierge'], ['sql','Injection SQL sur un portail client'], ['log','Composant de journalisation vulnérable'], ['tls','Ancienne version de TLS sur une imprimante']],
-  injName:'Nom de la faille', injId:'Identifiant (fictif)', injAsset:'Actif touché', injDesc:'Description', injBtn:'Injecter dans le cycle', injReset:'Vider les failles injectées',
-  injAdded:'Faille ajoutée à la file de traitement ci-dessous.', injBadge:'injectée', injDue:'à corriger avant le', injEmpty:'Remplissez au moins le nom de la faille.',
-  injWalk:(v, r, due) => [
-    `L’actif « ${v.asset} » est déjà dans l’inventaire, avec un responsable. Sans cela, la faille n’aurait été rattachée à personne.`,
-    `La faille ${v.id} est remontée par le scan hebdomadaire ou un bulletin d’éditeur : CVSS ${v.cvss}, ${v.explL.toLowerCase()}.`,
-    `Score de contexte ${v.score} : priorité P${r.p}. L’exposition (${v.expoL.toLowerCase()}) et la criticité de l’actif (${v.critL.toLowerCase()}) comptent autant que le CVSS.`,
-    `Un ticket est ouvert pour le responsable de l’actif. Correctif ${r.d}, soit avant le ${due}. Si c’est impossible, une mesure de contournement ou une acceptation formelle du risque est documentée.`,
-    `Une fois le correctif posé, on rescanne l’actif. La faille n’est clôturée que si le nouveau scan ne la retrouve plus.`,
-    `Le délai réel est comparé au délai cible dans le tableau de bord mensuel. Un retard est expliqué et remonté à la direction.`
-  ],
-  stdT:'Ce que disent les normes', stdL:'Les exigences de longueur et de contenu viennent de référentiels publics. Voici où se situe le mot de passe saisi.',
-  stdCols:['Référentiel','Exigence','Votre mot de passe'],
-  stdRows:[
-    ['NIST SP 800-63B (rév. 4)','Au moins 15 caractères si le mot de passe est le seul facteur','len15'],
-    ['NIST SP 800-63B (rév. 4)','Au moins 8 caractères s’il est combiné à une double authentification','len8'],
-    ['NIST SP 800-63B (rév. 4)','Absent des listes de mots de passe courants ou déjà divulgués','nolist'],
-    ['OWASP ASVS 5.0.0 (V6.2.1, mai 2025)','Au moins 8 caractères (15 fortement recommandés)','len8'],
-    ['PCI DSS v4.0.1 (exigence 8.3.6, juin 2024)','Au moins 12 caractères, avec des lettres et des chiffres','pci']
-  ],
-  stdOk:'conforme', stdKo:'non conforme',
-  stdNotes:[
-    '<strong>NIST SP 800-63B</strong> (États-Unis) : ne plus imposer de mélange de types de caractères, ne plus forcer un changement périodique sans raison, accepter au moins 64 caractères et vérifier chaque nouveau mot de passe contre une liste de mots de passe compromis.',
-    '<strong>OWASP ASVS 5.0</strong> (mai 2025) : le standard de vérification des applications web, utilisé pour auditer un formulaire de connexion. Il reprend la logique du NIST : la longueur avant la complexité, aucune règle de composition imposée, au moins 64 caractères acceptés, pas de changement périodique forcé, et un contrôle contre les mots de passe divulgués.',
-    '<strong>PCI DSS v4.0.1</strong> (révision limitée de juin 2024, qui remplace la v4.0 retirée fin 2024) : obligatoire pour qui traite des cartes bancaires. Quand le mot de passe est le seul facteur d’authentification, il faut le changer au moins tous les 90 jours, ou analyser en continu la sécurité du compte pour décider des accès (exigence 8.3.9).',
-    '<strong>ISO/IEC 27002:2022</strong> (mesure 5.17) et <strong>ANSSI</strong> (France) : pas de longueur imposée dans la norme ISO, mais une politique de gestion des secrets ; l’ANSSI raisonne en entropie et recommande la double authentification.'
-  ],
-  labLink:'Tester la résistance de ce mot de passe au labo'
-});
+  essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article'});
 Object.assign(UI.en, {
   themes:[['dark','Night','Dark and understated, orange accent'],['light','Day','Light background, dark text'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
-  essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration',
-  injT:'Sandbox: inject a vulnerability', injL:'Create a fictional flaw and watch it go through the six steps of the lifecycle, from discovery to closure. Everything stays in your browser.',
-  injPreset:'Starting example', injPresets:[['', 'Blank flaw'], ['sql','SQL injection on a customer portal'], ['log','Vulnerable logging component'], ['tls','Old TLS version on a printer']],
-  injName:'Flaw name', injId:'Identifier (fictional)', injAsset:'Affected asset', injDesc:'Description', injBtn:'Inject into the lifecycle', injReset:'Clear injected flaws',
-  injAdded:'Flaw added to the remediation queue below.', injBadge:'injected', injDue:'fix before', injEmpty:'Fill in at least the flaw name.',
-  injWalk:(v, r, due) => [
-    `The asset “${v.asset}” is already in the inventory, with an owner. Without that, nobody would be responsible for the flaw.`,
-    `Flaw ${v.id} is reported by the weekly scan or a vendor advisory: CVSS ${v.cvss}, ${v.explL.toLowerCase()}.`,
-    `Context score ${v.score}: priority P${r.p}. Exposure (${v.expoL.toLowerCase()}) and asset criticality (${v.critL.toLowerCase()}) matter as much as CVSS.`,
-    `A ticket is opened for the asset owner. Fix ${r.d}, so before ${due}. If that is impossible, a workaround or a formal risk acceptance is documented.`,
-    `Once the fix is in, the asset is rescanned. The flaw is only closed when the new scan no longer finds it.`,
-    `The actual delay is compared with the target in the monthly dashboard. Any delay is explained and escalated to management.`
-  ],
-  stdT:'What the standards say', stdL:'Length and content requirements come from public frameworks. Here is where the password you typed stands.',
-  stdCols:['Framework','Requirement','Your password'],
-  stdRows:[
-    ['NIST SP 800-63B (rev. 4)','At least 15 characters when the password is the only factor','len15'],
-    ['NIST SP 800-63B (rev. 4)','At least 8 characters when combined with two-factor authentication','len8'],
-    ['NIST SP 800-63B (rev. 4)','Not on lists of common or already leaked passwords','nolist'],
-    ['OWASP ASVS 5.0.0 (V6.2.1, May 2025)','At least 8 characters (15 strongly recommended)','len8'],
-    ['PCI DSS v4.0.1 (requirement 8.3.6, June 2024)','At least 12 characters, with letters and digits','pci']
-  ],
-  stdOk:'meets it', stdKo:'falls short',
-  stdNotes:[
-    '<strong>NIST SP 800-63B</strong> (United States): stop imposing character-type mixes, stop forcing periodic changes without a reason, accept at least 64 characters and check every new password against a list of compromised passwords.',
-    '<strong>OWASP ASVS 5.0</strong> (May 2025): the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity, no composition rules, at least 64 characters accepted, no forced periodic change, and a check against leaked passwords.',
-    '<strong>PCI DSS v4.0.1</strong> (limited revision of June 2024, replacing v4.0, retired at the end of 2024): mandatory for anyone handling payment cards. When the password is the only authentication factor, it must be changed at least every 90 days, or the account’s security posture must be analysed continuously to decide on access (requirement 8.3.9).',
-    '<strong>ISO/IEC 27002:2022</strong> (control 5.17) and <strong>ANSSI</strong> (France): the ISO standard sets no length, but asks for a policy on managing secrets; ANSSI reasons in entropy and recommends two-factor authentication.'
-  ],
-  labLink:'Test this password in the cracking lab'
-});
+  essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration'});
 /* === Thèmes et icônes : chaînes === */
 Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l’appareil (${now} en ce moment)`] });
 Object.assign(UI.en, { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] });
@@ -511,20 +451,6 @@ const head = (k, tt, l, ic) => {
   return PICS.has(ic) ? `<div class="wrap page-h has-pic">${crumbs(tt)}<div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${crumbs(tt)}${txt}</div>`;
 };
 
-function ring(active, still){
-  const C = D().CYCLE, n = C.length, cx = 200, cy = 200, r1 = 112, r2 = 184, gap = 2;
-  const pt = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
-  let segs = '', lbls = '';
-  C.forEach((s, i) => {
-    const a0 = -90 + i * 360 / n + gap, a1 = -90 + (i + 1) * 360 / n - gap;
-    const [x0,y0] = pt(r2,a0), [x1,y1] = pt(r2,a1), [x2,y2] = pt(r1,a1), [x3,y3] = pt(r1,a0);
-    segs += `<path class="seg${i === active ? ' on' : ''}" data-i="${i}"${still ? '' : ` tabindex="0" role="button" aria-pressed="${i === active}" aria-label="${i + 1}. ${esc(s.nom)}"`} d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z"><title>${esc(s.nom)}</title></path>`;
-    const [lx,ly] = pt((r1 + r2) / 2, (a0 + a1) / 2);
-    lbls += `<text class="lbl${i === active ? ' on' : ''}" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"><tspan x="${lx}" dy="-0.5em" font-size="11" font-family="JetBrains Mono, monospace" opacity=".7">0${i + 1}</tspan><tspan x="${lx}" dy="1.2em">${esc(s.nom)}</tspan></text>`;
-  });
-  return `<svg class="ring" viewBox="0 0 400 400" role="${still ? 'img' : 'group'}" aria-label="${t('ringAria')}"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><g class="spin"><circle class="orbit" cx="200" cy="200" r="196"/><circle cx="200" cy="4" r="3.5" style="fill:var(--a2)"/></g><circle class="orbit" cx="200" cy="200" r="100"/><g>${segs}</g>${lbls}<text class="mid" x="200" y="194" text-anchor="middle">${t('ringM1')}</text><text class="mid" x="200" y="220" text-anchor="middle">${t('ringM2')}</text><text class="mid2" x="200" y="246" text-anchor="middle">${t('ringM3')}</text></svg>`;
-}
-
 /* ---------- pages ---------- */
 /* === Accueil (lot R5, design system Fusion, maquette 01) : structure « Atelier » validée gardée.
    Titre, bandeau « Débuter » (ajouté par parcours.js avant .doors, porte la SEULE action principale orange),
@@ -797,215 +723,8 @@ function initRisks(){
   drawRisks();
 }
 
-/* ---------- tool: vulnerability lifecycle ---------- */
-/* Lot 0-bis : la règle de priorité est dans calc-prio.js (chargé à la demande avec cette page, testé par tests/prio.test.mjs).
-   Une faille exploitée activement ne descend jamais sous P1 ; exploitée et exposée sur Internet : P0 (urgence). */
-function prio(v){
-  const r = CYPrio.prio(v);
-  return {...r, d: t('delays')[r.p], c:['c4 urgent', 'c4', 'c3', 'c2', 'c1'][r.p]};
-}
-const vulnRead = () => window.CYPrio ? CYPrio.migrate(store.get(IK, null)) : [];
-const prioWhy = r => { const T = CYPrio.TXT[LANG === 'en' ? 'en' : 'fr']; return [r.why === 'floor' || r.why === 'epss' ? T[r.why] : '', r.missing.length ? T.missing : ''].filter(Boolean).join(' '); };
-const prioName = p => p === 0 ? t('vUrgent') : t('vPrio') + ' ' + p;
-let stage = 2;
-function viewVulns(){
-  const sel = (id, key, v) => `<select id="${id}">${Object.entries(t(key)).map(([k, x]) => `<option value="${k}"${k === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
-  return head(t('vK'), t('vT'), t('vL'), 'outil-vulns') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div id="ring-box">${ring(stage)}</div><div class="panelbox" id="stage" aria-live="polite"></div></div>
-  <h2 style="margin-top:40px">${t('vCalc')}</h2>
-  <div class="tool"><div class="panelbox form" id="pf">
-   <label class="full">${t('cvVec')}<input id="v-vec" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="400" placeholder="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N" aria-describedby="v-vec-h"></label>
-   <p class="full note" id="v-vec-h">${t('cvHelp')}</p>
-   <div class="full btns cv-ex" role="group" aria-label="${t('cvExL')}">${t('cvEx').map(([k, x]) => `<button type="button" class="ghost" data-cv="${k}">${x}</button>`).join('')}</div>
-   <div class="full cv-out" id="v-vec-out" aria-live="polite"></div>
-   <label>${t('vCvss')}<input id="v-cvss" type="number" min="0" max="10" step="0.1" value="8.1"></label>
-   <label>${t('vExpl')}${sel('v-expl', 'EXPL', 'public')}</label>
-   <label>${t('vExpo')}${sel('v-expo', 'EXPO', 'internet')}</label>
-   <label>${t('vCrit')}${sel('v-crit', 'CRIT', 'important')}</label>
-  </div><div><div class="result" id="v-res" aria-live="polite"></div><p class="note" style="margin-top:10px">${t('vPolicy')}</p></div></div>
-  <h2 style="margin-top:40px">${svgi('inject')} ${t('injT')}</h2><p>${t('injL')}</p>
-  <div class="tool"><div class="panelbox form" id="inj">
-   <label class="full">${t('injPreset')}<select id="i-pre">${t('injPresets').map(([k, x]) => `<option value="${k}">${x}</option>`).join('')}</select></label>
-   <label class="full">${t('injName')}<input id="i-name" maxlength="90"></label>
-   <label>${t('injId')}<input id="i-id" maxlength="24"></label>
-   <label>${t('injAsset')}<input id="i-asset" maxlength="60"></label>
-   <label>${t('vCvss')}<input id="i-cvss" type="number" min="0" max="10" step="0.1" value="7.5"></label>
-   <label>${t('vExpl')}${sel('i-expl', 'EXPL', 'public')}</label>
-   <label>${t('vExpo')}${sel('i-expo', 'EXPO', 'internet')}</label>
-   <label>${t('vCrit')}${sel('i-crit', 'CRIT', 'important')}</label>
-   <label class="full">${t('injDesc')}<textarea id="i-desc" rows="3" maxlength="400"></textarea></label>
-   <div class="btns full"><button type="button" class="glowb" id="i-go">${t('injBtn')}</button><button type="button" class="alt" id="i-clear">${t('injReset')}</button></div>
-  </div><div class="panelbox walk" id="i-walk" aria-live="polite"></div></div>
-  <h2 style="margin-top:40px">${t('vQueue')}</h2><p>${t('vQueueP')}</p><div id="backlog"></div>${viewBeyond()}</div>`;
-}
-function drawStage(){
-  const C = D().CYCLE, s = C[stage];
-  $('#stage').innerHTML = `<span class="kicker">${t('vStep')(stage + 1, C.length)}</span><h3>${esc(s.nom)}</h3><p>${esc(s.quoi)}</p><p><strong>${t('vGet')}</strong> ${esc(s.sortie)}</p><p><strong>${t('vKpi')}</strong> ${esc(s.kpi)}</p><div class="btns"><button type="button" class="alt" id="st-prev">${t('vPrev')}</button><button type="button" id="st-next">${t('vNext')}</button></div>`;
-  $('#ring-box').innerHTML = ring(stage);
-}
-function drawPrio(){
-  const v = {cvss: Math.min(10, Math.max(0, +$('#v-cvss').value || 0)), expl:$('#v-expl').value, expo:$('#v-expo').value, crit:$('#v-crit').value};
-  const r = prio(v);
-  const why = prioWhy(r);
-  $('#v-res').innerHTML = `<span class="pill ${r.c}" style="font-size:18px;padding:6px 14px">${prioName(r.p)}</span><div><div class="big">${fmt(r.s)}</div><div class="note">${t('vScore')}</div></div><div>${t('vFix')} <strong>${r.d}</strong></div>${why ? `<p class="note v-why">${why}</p>` : ''}`;
-}
-/* ---------- lecteur de vecteur CVSS 4.0 (moteur dans cvss4.js, chargé à la demande) ---------- */
-const cvLib = () => typeof CVSS4 !== 'undefined' ? CVSS4 : null;
-function loadCvss(){
-  if (cvLib()) return Promise.resolve(cvLib());
-  const tag = window.CYLazy && document.querySelector('script[type="text/x-lazy"][data-lib="cvss4"]');
-  return tag ? CYLazy.load(tag).then(cvLib) : Promise.resolve(null);
-}
-const CV_EXPL = {A:'actif', P:'public', U:'aucun'};
-function drawVec(){
-  const out = $('#v-vec-out'), raw = $('#v-vec').value.trim(); if (!out) return;
-  if (!raw){ out.innerHTML = ''; return; }
-  const C = cvLib();
-  if (!C){ out.innerHTML = `<p class="note">${t('cvLoading')}</p>`; loadCvss().then(c => { if (c) drawVec(); else out.innerHTML = `<p class="note">${t('cvNoLib')}</p>`; }); return; }
-  const T = C.TXT[LANG], r = C.parse(raw);
-  if (!r.ok){
-    const msg = e => { const f = T.err[e.code]; return typeof f === 'function' ? f(e.metric || e.value || '', e.value || '') : f; };
-    out.innerHTML = `<div class="cv-err" role="alert"><strong>${t('cvBad')}</strong><ul>${r.errors.slice(0, 6).map(e => `<li>${esc(msg(e))}</li>`).join('')}</ul></div>`;
-    return;
-  }
-  const sc = C.score(r.metrics), sev = C.severity(sc), sevC = {none:'c1', low:'c1', medium:'c2', high:'c3', critical:'c4'}[sev];
-  const rows = C.ORDER.filter(k => r.metrics[k] && (C.GROUP(k) === 'base' || r.metrics[k] !== 'X'));
-  const groups = ['base', 'threat', 'env', 'supp'].map(g => [g, rows.filter(k => C.GROUP(k) === g)]).filter(([, l]) => l.length);
-  out.innerHTML = `<div class="cv-sum"><span class="pill ${sevC}">${fmt(sc)} · ${T.sev[sev]}</span> <span class="mono note">${esc(T.nom[r.nomenclature])}</span></div>
-  ${r.warnings.map(w => `<p class="note">${esc(T.err[w.code])}</p>`).join('')}
-  ${groups.map(([g, l]) => `<h4 class="cv-g">${T.groups[g]}</h4><dl class="cv-dl">${l.map(k => { const d = C.describe(k, r.metrics[k], LANG); return `<div><dt><span class="mono">${k}:${esc(r.metrics[k])}</span> ${esc(d.name)}</dt><dd>${esc(d.value)}</dd></div>`; }).join('')}</dl>`).join('')}
-  <p class="note">${t('cvNote')(r.nomenclature)}</p>`;
-  $('#v-cvss').value = sc;
-  if (r.metrics.E && CV_EXPL[r.metrics.E]) $('#v-expl').value = CV_EXPL[r.metrics.E];
-  drawPrio();
-}
-const IK = 'cyber-vulns-injectees';
-const PRESETS = {
- fr: {sql:{name:'Injection SQL dans le formulaire de connexion', asset:'Portail clients', cvss:9.8, expl:'public', expo:'internet', crit:'critique', desc:'Le champ « identifiant » est inséré tel quel dans la requête SQL : un attaquant peut lire ou modifier la base clients.'},
-      log:{name:'Composant de journalisation vulnérable', asset:'Serveur d’applications interne', cvss:9.0, expl:'actif', expo:'interne', crit:'important', desc:'Une version ancienne de la bibliothèque de journalisation permet d’exécuter du code à distance via un message piégé.'},
-      tls:{name:'Ancienne version de TLS activée', asset:'Imprimante du 2e étage', cvss:5.3, expl:'aucun', expo:'interne', crit:'standard', desc:'L’interface d’administration accepte encore TLS 1.0, ce qui affaiblit le chiffrement des échanges.'}},
- en: {sql:{name:'SQL injection in the login form', asset:'Customer portal', cvss:9.8, expl:'public', expo:'internet', crit:'critique', desc:'The “username” field is inserted as is into the SQL query: an attacker can read or change the customer database.'},
-      log:{name:'Vulnerable logging component', asset:'Internal application server', cvss:9.0, expl:'actif', expo:'interne', crit:'important', desc:'An old version of the logging library lets a crafted message run code remotely.'},
-      tls:{name:'Old TLS version still enabled', asset:'Second-floor printer', cvss:5.3, expl:'aucun', expo:'interne', crit:'standard', desc:'The admin interface still accepts TLS 1.0, which weakens the encryption of the exchanges.'}}
-};
-const DUEDAYS = [3, 7, 30, 90, 180];
-const dueDate = (p, from) => new Date((from || Date.now()) + DUEDAYS[p] * 864e5).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'});
-function applyPreset(k){
-  const v = PRESETS[LANG][k];
-  $('#i-name').value = v ? v.name : ''; $('#i-asset').value = v ? v.asset : ''; $('#i-desc').value = v ? v.desc : '';
-  $('#i-id').value = 'DEMO-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
-  if (v){ $('#i-cvss').value = v.cvss; $('#i-expl').value = v.expl; $('#i-expo').value = v.expo; $('#i-crit').value = v.crit; }
-}
-function drawWalk(v){
-  const el = $('#i-walk'); if (!el) return;
-  if (!v){ el.innerHTML = `<span class="kicker">${t('injT')}</span><p class="muted">${t('injL')}</p>`; return; }
-  const r = prio(v), C = D().CYCLE, due = dueDate(r.p, v.at);
-  const vv = {...v, score: fmt(r.s), explL: t('EXPL')[v.expl], expoL: t('EXPO')[v.expo], critL: t('CRIT')[v.crit]};
-  el.innerHTML = `<div class="walk-h"><span class="pill ${r.c}">P${r.p}</span><strong>${esc(v.name)}</strong><span class="mono note">${esc(v.id)}</span></div>${v.desc ? `<p class="note">${esc(v.desc)}</p>` : ''}
-  <ol class="steps">${t('injWalk')({...vv, asset: esc(v.asset || '?'), id: esc(v.id)}, r, due).map((x, k) => `<li style="--d:${k * 120}ms"><b>0${k + 1} · ${esc(C[k].nom)}</b><span>${x}</span></li>`).join('')}</ol>
-  ${prioWhy(r) ? `<p class="note v-why">${prioWhy(r)}</p>` : ''}<p class="note">${t('injAdded')}</p>`;
-  $('#ring-box').innerHTML = ring(2);
-}
-function drawBacklog(){
-  const B = [...D().BACKLOG, ...vulnRead()], cols = t('vCols');
-  const byCvss = [...B].sort((a, b) => b.cvss - a.cvss).map(x => x.id);
-  const rows = B.map(x => ({...x, r: prio(x)})).sort((a, b) => a.r.p - b.r.p || b.r.s - a.r.s);
-  $('#backlog').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.nom)}${x.inj ? ` <span class="pill c0">${t('injBadge')}</span><br><span class="note">${t('injDue')} ${dueDate(x.r.p, x.at)}</span>` : ''}</td><td>${fmt(x.cvss)}</td><td>${t('EXPL')[x.expl]} · ${t('EXPO')[x.expo]} · ${t('vAsset')} ${t('CRIT')[x.crit].toLowerCase()}</td><td><span class="pill ${x.r.c}">P${x.r.p} · ${x.r.d}</span></td><td>${byCvss.indexOf(x.id) + 1}</td></tr>`).join('')}</tbody></table><p class="note">${t('vFict')}</p>`;
-}
-function initVulns(){
-  $('#ring-box').addEventListener('click', e => { const p = e.target.closest('[data-i]'); if (p){ stage = +p.dataset.i; drawStage(); } });
-  $('#ring-box').addEventListener('keydown', e => {
-    const p = e.target.closest('[data-i]'); if (!p) return;
-    const n = D().CYCLE.length, k = e.key;
-    if (k === 'Enter' || k === ' ') stage = +p.dataset.i;
-    else if (k === 'ArrowRight' || k === 'ArrowDown') stage = (+p.dataset.i + 1) % n;
-    else if (k === 'ArrowLeft' || k === 'ArrowUp') stage = (+p.dataset.i + n - 1) % n;
-    else return;
-    e.preventDefault(); drawStage(); $(`#ring-box [data-i="${stage}"]`).focus();
-  });
-  $('#stage').addEventListener('click', e => {
-    const n = D().CYCLE.length;
-    if (e.target.id === 'st-next') stage = (stage + 1) % n;
-    else if (e.target.id === 'st-prev') stage = (stage + n - 1) % n;
-    else return;
-    drawStage();
-  });
-  $('#pf').addEventListener('input', e => { if (e.target.id === 'v-vec') drawVec(); else drawPrio(); });
-  $('#pf').addEventListener('click', e => {
-    const b = e.target.closest('[data-cv]'); if (!b) return;
-    loadCvss().then(C => { const x = C && C.EXAMPLES.find(v => v.id === b.dataset.cv); if (x){ $('#v-vec').value = x.v; drawVec(); } else drawVec(); });
-  });
-  $('#i-pre').addEventListener('change', e => applyPreset(e.target.value));
-  $('#i-go').addEventListener('click', () => {
-    const name = $('#i-name').value.trim();
-    if (!name){ $('#i-walk').innerHTML = `<p>${t('injEmpty')}</p>`; $('#i-name').focus(); return; }
-    const v = {id: $('#i-id').value.trim() || 'DEMO', nom: name, name, asset: $('#i-asset').value.trim(), desc: $('#i-desc').value.trim(),
-      cvss: Math.min(10, Math.max(0, +$('#i-cvss').value || 0)), expl: $('#i-expl').value, expo: $('#i-expo').value, crit: $('#i-crit').value, inj: true, at: Date.now()};
-    const L = vulnRead(); L.push(v); store.set(IK, L.slice(-20));
-    drawWalk(v); drawBacklog();
-  });
-  $('#i-clear').addEventListener('click', () => { store.set(IK, []); drawWalk(null); drawBacklog(); });
-  applyPreset('sql'); $('#i-pre').value = 'sql';
-  drawStage(); drawPrio(); drawBacklog(); drawWalk(null); initBeyond();
-}
-
-/* ---------- vulns: beyond the CVSS score. Fictional queue, nothing is fetched. ---------- */
-const BC = [
-  {id:'DEMO-2026-0001', cvss:9.8, epss:0.4, kev:false, expo:'interne', crit:'standard'},
-  {id:'DEMO-2026-0002', cvss:8.1, epss:94.2, kev:true, expo:'internet', crit:'critique'},
-  {id:'DEMO-2026-0003', cvss:7.2, epss:61.5, kev:true, expo:'internet', crit:'important'},
-  {id:'DEMO-2026-0004', cvss:8.8, epss:12.3, kev:false, expo:'interne', crit:'important'},
-  {id:'DEMO-2026-0005', cvss:6.1, epss:21, kev:false, expo:'internet', crit:'standard'},
-  {id:'DEMO-2026-0006', cvss:7.8, epss:2.7, kev:true, expo:'interne', crit:'critique'}
-];
-/* Sample combined rule: proven exploitation first, then probability bands, exposure and asset criticality; CVSS only breaks ties. */
-const bcScore = v => (v.kev ? 3 : 0) + (v.epss >= 50 ? 2 : v.epss >= 10 ? 1 : 0) + (v.expo === 'internet' ? 1 : 0) + (v.crit === 'critique' ? 1 : 0) + v.cvss / 10;
-const BCSORT = {cvss:(a, b) => b.cvss - a.cvss, epss:(a, b) => b.epss - a.epss, kev:(a, b) => b.kev - a.kev || b.cvss - a.cvss, combo:(a, b) => bcScore(b) - bcScore(a)};
-const BCKEYS = {cvss:['cvss'], epss:['epss'], kev:['kev', 'cvss'], combo:['kev', 'epss', 'expo', 'crit']};
-let bcView = 'cvss';
-function viewBeyond(){
-  return `<section class="bc" aria-labelledby="bc-h"><h2 id="bc-h">${svgi('outil-vulns')} ${t('bcT')}</h2><p>${t('bcL')}</p>
-  <div class="bc-tabs" role="tablist" aria-label="${t('bcTabs')}">${t('bcViews').map(([k, n]) => `<button type="button" role="tab" id="bc-tab-${k}" data-v="${k}" aria-controls="bc-panel" aria-selected="${k === bcView}" tabindex="${k === bcView ? 0 : -1}">${n}</button>`).join('')}</div>
-  <div class="panelbox bc-panel" id="bc-panel" role="tabpanel" tabindex="0" aria-labelledby="bc-tab-${bcView}"><p class="bc-why" id="bc-why" aria-live="polite"></p><ol class="bc-list" id="bc-list">${BC.map(v => `<li class="bc-row" data-id="${v.id}"></li>`).join('')}</ol></div>
-  <p class="note">${t('bcFict')}</p>
-  <div class="box bc-explain"><span class="kicker">${t('bcExplT')}</span><dl class="bc-dl">${t('bcExpl').map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div></section>`;
-}
-function drawBeyond(animate){
-  const list = $('#bc-list'); if (!list) return;
-  const rows = [...list.children], before = new Map(rows.map(li => [li, li.getBoundingClientRect().top]));
-  const order = [...BC].sort(BCSORT[bcView]), byCvss = [...BC].sort(BCSORT.cvss).map(v => v.id), on = BCKEYS[bcView];
-  const tag = (k, x, cls = '') => `<span class="bc-tag${cls}${on.includes(k) ? ' on' : ''}">${x}</span>`;
-  order.forEach((v, i) => {
-    const li = list.querySelector(`[data-id="${v.id}"]`), [mv, mvL] = t('bcMove')(byCvss.indexOf(v.id) - i);
-    li.innerHTML = `<span class="bc-rank" aria-hidden="true">${i + 1}</span><div class="bc-main"><span class="vp-sr">${t('bcRank')(i + 1)}. </span><span class="mono bc-id">${v.id}</span><b>${esc(t('bcNames')[v.id])}</b><div class="bc-tags">${tag('cvss', 'CVSS ' + fmt(v.cvss))}${tag('epss', t('bcProb')(fmt(v.epss)))}${v.kev ? tag('kev', t('bcKev'), ' kev') : ''}${tag('expo', t('EXPO')[v.expo])}${tag('crit', t('bcCrit')(t('CRIT')[v.crit]))}</div></div>` +
-      (bcView === 'cvss' ? '' : `<span class="bc-move"><span aria-hidden="true">${mv}</span><span class="vp-sr">${mvL}</span></span>`);
-    list.appendChild(li);
-  });
-  $('#bc-why').textContent = t('bcWhy')[bcView];
-  $('#bc-panel').setAttribute('aria-labelledby', 'bc-tab-' + bcView);
-  document.querySelectorAll('.bc-tabs [role=tab]').forEach(b => { const sel = b.dataset.v === bcView; b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1; });
-  if (!animate || calm()) return;
-  /* FLIP: start each row where it was, then let it glide to its new place */
-  rows.forEach(li => { const d = before.get(li) - li.getBoundingClientRect().top; if (d){ li.style.transition = 'none'; li.style.transform = `translateY(${d}px)`; } });
-  void list.offsetHeight;
-  rows.forEach(li => { if (li.style.transform){ li.style.transition = ''; li.style.transform = ''; } });
-}
-function initBeyond(){
-  const tl = $('.bc-tabs'); if (!tl) return;
-  const pick = b => { if (b && b.dataset.v !== bcView){ bcView = b.dataset.v; drawBeyond(true); } };
-  tl.addEventListener('click', e => pick(e.target.closest('[role=tab]')));
-  tl.addEventListener('keydown', e => {
-    const B = [...tl.querySelectorAll('[role=tab]')], i = B.indexOf(document.activeElement); if (i < 0) return;
-    const j = {ArrowRight: (i + 1) % B.length, ArrowLeft: (i + B.length - 1) % B.length, Home: 0, End: B.length - 1}[e.key];
-    if (j === undefined) return;
-    e.preventDefault(); B[j].focus(); pick(B[j]);
-  });
-  drawBeyond(false);
-}
-
 /* ---------- tool: password ---------- */
 const COMMON = ['123456','123456789','12345678','password','motdepasse','azerty','azertyuiop','qwerty','111111','000000','admin','bonjour','soleil','iloveyou','password1','abc123','1234567890','marrakech','casablanca','maroc','sunshine','welcome','letmein','monkey','dragon'];
-const REFBITS = [8 * Math.log2(94), 12 * Math.log2(26), 4 * Math.log2(7776), 6 * Math.log2(7776), 16 * Math.log2(94)];
 /* Vitesses de cassage hors ligne : une seule source pour le testeur de mot de passe et le labo (lab.js lit CY.CRACK).
    Mesures publiques pour une seule carte RTX 4090, forum hashcat, 29 décembre 2022 (https://hashcat.net/forum/post-56468.html) :
    MD5 149,8 GH/s ; SHA2-256 21,2 GH/s ; bcrypt 185,1 kH/s à 32 itérations (coût 5), soit environ 5 800/s au coût 10 (1 024 itérations).
@@ -1022,122 +741,7 @@ function dur(bits, speed){
   const k = u.findIndex(d => s >= d);
   return fmt(Math.round(s / u[k] * 10) / 10) + ' ' + w.u[k];
 }
-/* Local pattern detection: nothing leaves the page. Each match stands for the characters it covers at a much smaller
-   guessing cost, in bits; the cheapest cover of the whole password gives the estimate (a simplified form of what
-   serious estimators do). The built-in lists are deliberately short. */
-const PW_WORDS = ('motdepasse azerty soleil bonjour password iloveyou admin welcome football jetaime chouchou doudou loulou amour coucou bisous ' +
- 'chocolat princesse princess bienvenue nicolas camille marseille paris france maroc casablanca marrakech liverpool chelsea arsenal barcelona ' +
- 'dragon monkey master shadow sunshine letmein superman batman starwars pokemon naruto minecraft freedom whatever hello secret summer winter ' +
- 'love angel baby flower cheval chien lapin tigre maison famille bonheur liberte sophie thomas michael jordan hunter charlie internet ' +
- 'ordinateur utilisateur user root guest login test changeme default').split(' ');
-const PW_SUB = {'@':'a', '4':'a', '0':'o', '1':'il', '3':'e', '5':'s', '$':'s', '7':'t'};
-const PW_KEYS = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'azertyuiop', 'qsdfghjklm', 'wxcvbn', '1qaz2wsx3edc4rfv5tgb6yhn7ujm8ik9ol0p', '1aqw2zsx3edc4rfv5tgb6yhn7uj8ik9ol0pm'];
-const PW_YEAR = /^(19[4-9]\d|20[0-3]\d)$/;
 const pwFold = c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || c;
-function pwAnalyse(v){
-  const ch = [...v].slice(0, 128), n = ch.length, lc = ch.map(c => pwFold(c)[0]), low = lc.join('');
-  let pool = 0;
-  if (/[a-z]/.test(v)) pool += 26;
-  if (/[A-Z]/.test(v)) pool += 26;
-  if (/[0-9]/.test(v)) pool += 10;
-  if (/[^a-zA-Z0-9]/.test(v)) pool += 33;
-  const cb = pool ? Math.log2(pool) : 0, raw = [...v].length * cb;
-  const lists = [...COMMON, ...(window.LAB_LIST || []), ...PW_WORDS];
-  const common = new Set(lists), words = [...new Set(lists.filter(w => /^[a-z]{4,}$/.test(w)))], wb = Math.log2(words.length);
-  const site = [...new Set(['cyber', 'securite', 'security', 'hacker', 'hacking', ...[SITE.nomSite, SITE.nomSite_en].join(' ').split(/\s+/).map(w => pwFold(w).replace(/[^a-z]/g, '')).filter(w => w.length >= 4)])];
-  const M = [], up = k => ch[k] !== ch[k].toLowerCase();
-  const add = (i, j, cost, kind, w, sev, subs) => M.push({i, j, cost, kind, w, sev, subs: subs || []});
-  const caps = (i, j) => { let u = 0; for (let k = i; k < j; k++) if (up(k)) u++; return !u ? 0 : u === j - i || (u === 1 && up(i)) ? 1 : u; };
-  /* a word, letter by letter, allowing the usual substitutions; returns the substitutions used, or null */
-  const at = (w, i) => { if (i + w.length > n) return null; const subs = []; for (let k = 0; k < w.length; k++){ const c = lc[i + k]; if (c === w[k]) continue; if (PW_SUB[c] && PW_SUB[c].includes(w[k])) subs.push(ch[i + k] + '→' + w[k]); else return null; } return subs; };
-  const cls = c => /[0-9]/.test(c) ? 1 : /[a-z]/.test(c) ? 2 : 0;
-  for (let i = 0; i < n; i++){
-    for (const w of words){ const sb = at(w, i); if (sb) add(i, i + w.length, wb + sb.length + caps(i, i + w.length), 'word', w, 'high', sb); }
-    for (const w of site){ const sb = at(w, i); if (sb) add(i, i + w.length, 3 + sb.length + caps(i, i + w.length), 'site', w, 'high', sb); }
-    for (let j = i + 4; j <= n; j++){ const x = low.slice(i, j); if (/[a-z]/.test(x) && PW_KEYS.some(r => r.includes(x) || [...r].reverse().join('').includes(x))) add(i, j, 5 + (j - i - 4) / 2, 'walk', ch.slice(i, j).join(''), 'high'); }
-    let j = i + 1; while (j < n && lc[j] === lc[i]) j++;
-    if (j - i >= 3) add(i, j, cb + Math.log2(j - i), 'repeat', ch.slice(i, j).join(''), 'med');
-    for (let b = 2; b <= 8 && i + 2 * b <= n; b++){ const blk = low.slice(i, i + b); let k = 1; while (low.slice(i + k * b, i + (k + 1) * b) === blk) k++; if (k >= 2 && !/^(.)\1+$/.test(blk)) add(i, i + k * b, b * cb + Math.log2(k) + 1, 'repeat', ch.slice(i, i + k * b).join(''), 'med'); }
-    if (i + 2 < n && cls(lc[i]) && cls(lc[i]) === cls(lc[i + 1])){
-      const d = lc[i + 1].charCodeAt(0) - lc[i].charCodeAt(0);
-      if (d === 1 || d === -1){ let e = i + 1; while (e + 1 < n && cls(lc[e + 1]) === cls(lc[i]) && lc[e + 1].charCodeAt(0) - lc[e].charCodeAt(0) === d) e++; if (e - i >= 2) add(i, e + 1, 4 + Math.log2(e - i + 1), 'seq', ch.slice(i, e + 1).join(''), 'med'); }
-    }
-    if (PW_YEAR.test(low.slice(i, i + 4))) add(i, i + 4, Math.log2(100), 'year', low.slice(i, i + 4), 'med');
-  }
-  /* dates: 12/05/1998, 12-05-98, 120598, 12051998, 19980512 */
-  const okD = (d, m) => d >= 1 && d <= 31 && m >= 1 && m <= 12, okY = y => y.length === 2 || PW_YEAR.test(y);
-  [[/(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})(?!\d)/y, 0], [/(\d{2})(\d{2})(\d{4}|\d{2})/y, 0], [/(\d{4})(\d{2})(\d{2})/y, 1]].forEach(([re, ymd]) => {
-    for (let i = 0; i < n; i++){
-      re.lastIndex = i; const m = re.exec(low); if (!m) continue;
-      const [a, b, c] = [m[1], m[2], m[3]];
-      if (ymd ? okY(a) && (okD(+c, +b) || okD(+b, +c)) : okY(c) && (okD(+a, +b) || okD(+b, +a))) add(i, i + m[0].length, Math.log2(31 * 12 * 100), 'date', m[0], 'high');
-    }
-  });
-  /* a word missing from the short list but shaped like one, disguised by substitutions (Tr0ub4dor) */
-  const wl = k => /[a-z]/.test(lc[k]) || (PW_SUB[lc[k]] && !/[0-9]/.test(lc[k + 1] || '') && !/[0-9]/.test(lc[k - 1] || ''));
-  for (let i = 0; i < n; i++){
-    if (!wl(i) || (i > 0 && wl(i - 1))) continue;
-    let j = i; while (j < n && wl(j)) j++;
-    const subs = [], plain = lc.slice(i, j).map((c, k) => { if (/[a-z]/.test(c)) return c; subs.push(ch[i + k] + '→' + PW_SUB[c][0]); return PW_SUB[c][0]; }).join('');
-    const vw = (plain.match(/[aeiouy]/g) || []).length / plain.length;
-    if (subs.length && plain.length >= 5 && vw >= .25 && vw <= .65 && !/[^aeiouy]{4}/.test(plain)) add(i, j, 17 + subs.length + caps(i, j), 'leetWord', plain, 'med', subs);
-  }
-  /* cheapest cover of the password, then the matches it used */
-  const best = [0], from = [null];
-  for (let j = 1; j <= n; j++){
-    best[j] = best[j - 1] + cb; from[j] = null;
-    for (const m of M) if (m.j === j && best[m.i] + m.cost < best[j]){ best[j] = best[m.i] + m.cost; from[j] = m; }
-  }
-  const used = []; for (let j = n; j > 0;){ const m = from[j]; if (m){ used.unshift(m); j = m.i; } else j--; }
-  const exact = common.has(v.toLowerCase());
-  let bits = Math.min(raw, best[n]), listed = exact, disguised = '';
-  const F = [], pf = t('pf'), push = (sev, x) => { if (!F.some(f => f.x === x)) F.push({sev, x}); }, subs = [];
-  if (listed){ bits = Math.min(bits, 10); push('high', t('pCommon')); }
-  else for (const w of common){ const sb = w.length === n ? at(w, 0) : null; if (sb && sb.length){ listed = true; disguised = w; subs.push(...sb); bits = Math.min(bits, 10 + sb.length + caps(0, n)); push('high', pf.commonSub(w)); break; } }
-  /* phrases de passe : calc-mdp.js (Lot 0-bis) compte par mots et repère phrases qui ont un sens et citations ; ancien calcul si absent */
-  const P = window.CYPass, ph = P ? P.phrase(v, cb) : null, PT = P && P.TXT[LANG === 'en' ? 'en' : 'fr'];
-  const tok = v.trim().split(/[\s\-_.]+/), phrase = ph ? ph.kind === 'random' && ph.words >= 4 : tok.length >= 4 && tok.every(w => /^\p{L}{3,}$/u.test(w)), inPh = ph ? ph.kind !== 'none' : phrase;
-  if (ph && inPh) bits = Math.min(bits, ph.bits); else if (phrase) bits = Math.min(bits, tok.length * Math.log2(7776));
-  if (ph && ph.kind === 'quote'){ listed = true; push('high', PT.quote(esc(ph.quote))); }
-  else if (ph && ph.kind === 'sense') push('high', PT.sense);
-  else if (ph && ph.kind === 'random' && ph.words < 4) push('med', PT.short(ph.words));
-  used.forEach(m => { subs.push(...m.subs); if (!(inPh && m.kind === 'word') && m.w !== disguised && !(exact && m.kind === 'word' && m.j - m.i === n)) push(m.sev, pf[m.kind](esc(m.w))); });
-  if (/^[A-Za-z]+[0-9]+[^A-Za-z0-9]$/.test(v)) push('med', t('pPattern'));
-  else if (/^[A-Za-z]+[0-9]+$/.test(v)) push('med', pf.digits);
-  if (subs.length) push('low', pf.subs(esc([...new Set(subs)].join(', '))));
-  if (phrase) push('ok', pf.phrase(ph ? ph.words : tok.length));
-  const rank = {high:0, med:1, low:2, ok:3};
-  return {bits, raw, pool, listed, finds: F.sort((a, b) => rank[a.sev] - rank[b.sev])};
-}
-function viewPwd(){
-  return head(t('pK'), t('pT'), t('pL'), 'outil-mdp') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="tool"><div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="pw-show" style="width:22px;min-height:22px"> ${t('pShow')}</label><div class="result" id="pw-res" aria-live="polite"></div>
-  <div class="pw-finds" id="pw-finds"></div><p class="pw-tip">${t('pfTip')}</p></div>
-  <div class="panelbox"><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div><p class="note">${t('pHyp')}</p><p class="note">${t('crackSrc')}</p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></div></div>
-  <h2 style="margin-top:40px">${svgi('norme')} ${t('stdT')}</h2><p>${t('stdL')}</p>
-  <div id="pw-std"></div>
-  <div class="std-notes">${t('stdNotes').map(n => `<p>${n}</p>`).join('')}</div>
-  <div class="btns"><a class="btn glow" href="#outil-labo">${t('labLink')} <span class="arrow">→</span></a></div></div>`;
-}
-function drawPwd(){
-  const v = $('#pw').value, len = [...v].length;
-  const {bits, raw, pool, listed, finds} = pwAnalyse(v);
-  const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
-  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div class="pw-times"><p>${t('pTime')}</p><ul>${t('crack').map(([k, n]) => { const x = Math.pow(2, bits - 1) / CRACK[k]; return `<li><span>${n}</span><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${dur(bits, CRACK[k])}</span></li>`; }).join('')}</ul></div>` : `<p style="margin:0">${t('pType')}</p>`;
-  const sevC = {high:'c4', med:'c3', low:'c2', ok:'c1'};
-  $('#pw-finds').innerHTML = len ? `<h3>${t('pfT')}</h3>${finds.length ? `<ul>${finds.map(f => `<li><span class="pill ${sevC[f.sev]}"><span class="vp-sr">${t('pfSevLbl')}${t('sep')}</span>${t('pfSev')[f.sev]}</span><span>${f.x}</span></li>`).join('')}</ul>` : `<p class="note">${t('pfNone')}</p>`}` : '';
-  const all = [...t('refs').map((n, k) => [n, REFBITS[k]]), [t('pYou'), bits]];
-  const ok = {len15: len >= 15, len8: len >= 8, nolist: len > 0 && !listed, pci: len >= 12 && /[a-z]/i.test(v) && /[0-9]/.test(v)};
-  const cols = t('stdCols');
-  if ($('#pw-std')) $('#pw-std').innerHTML = `<table class="stack std"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t('stdRows').map(([n, r, k]) => `<tr><td><strong>${n}</strong></td><td>${r}</td><td><span class="pill ${ok[k] ? 'c1' : 'c4'}">${ok[k] ? '✓ ' + t('stdOk') : '✗ ' + t('stdKo')}</span></td></tr>`).join('')}</tbody></table>`;
-  $('#pw-bars').innerHTML = all.map(([n, b], k) => `<div class="bar${k === all.length - 1 ? ' you' : ''}"><span>${n}</span><div class="tr"><div class="fill" style="width:${Math.min(100, b / 128 * 100)}%"></div></div><span>${Math.round(b)} bits</span></div>`).join('');
-}
-function initPwd(){
-  $('#pw').addEventListener('input', drawPwd);
-  $('#pw-show').addEventListener('change', e => { $('#pw').type = e.target.checked ? 'text' : 'password'; });
-  drawPwd();
-}
-
 /* ---------- game: phishing ---------- */
 /* Le jeu « Phishing ou pas ? » (niveaux débutant et pro) est dans game-phish.js, chargé à la demande ; ses emails de base restent dans data.js (PHISH). */
 
@@ -1170,7 +774,9 @@ function related(h){
 /* ---------- router ---------- */
 const ROUTES = {
   'accueil': [home], 'articles': [articles, hubInit('articles')], 'outils': [outils, hubInit('outils')], 'jeux': [jeux, hubInit('jeux')], 'jeux-pedagogiques': jeuxFam('edu'), 'jeux-detente': jeuxFam('fun'),
-  'outil-risques': [viewRisks, initRisks], 'outil-vulns': [viewVulns, initVulns], 'outil-mdp': [viewPwd, initPwd],
+  'outil-risques': [viewRisks, initRisks],
+  /* outil-vulns, outil-mdp : scripts chargés à la demande (outil-vulns.js, outil-mdp.js, lot R8) ; clés réservées pour garder l’ordre des outils */
+  'outil-vulns': null, 'outil-mdp': null,
   /* jeu-phishing : script chargé à la demande (game-phish.js) ; la clé est réservée ici pour garder l’ordre des jeux (sommaire, plan du site) */
   'jeu-phishing': null,
   /* jeu-attaque : script chargé à la demande (game-chaine.js), même raison */
@@ -1323,7 +929,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, phead, otag, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
+  $, esc, store, t, D, S, fmt, head, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
   /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },

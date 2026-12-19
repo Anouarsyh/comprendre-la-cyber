@@ -159,7 +159,7 @@ function shieldsHtml(){
     return `<li><button type="button" class="ap-sh ap-${st}" data-sh="${id}" aria-pressed="${st !== 'off'}"${st === 'na' ? ' disabled' : ''}>${sv(st === 'off' ? IC.shieldOff : st === 'na' ? IC.shield : IC.shieldOk)}<span class="ap-sh-t"><b>${esc(S[0])}</b><small>${esc(S[1])}</small></span><span class="ap-sh-st">${esc(txt)}</span></button></li>`; };
   const off = IDS.filter(id => shState[id] === 'off' || shState[id] === 'weak');
   const half = Math.ceil(IDS.length / 2);
-  return `<section class="panelbox ap-shields" aria-labelledby="ap-sh-h"><h2 id="ap-sh-h">${esc(t('shT'))}</h2><p>${esc(t('shL'))}</p>
+  return `<section class="panelbox ap-shields" aria-labelledby="ap-sh-h"><h3 id="ap-sh-h">${esc(t('shT'))}</h3><p>${esc(t('shL'))}</p>
    <p class="ap-src note" id="ap-src">${esc(shFrom === 'demo' ? t('shDemo') : t('shYours')(IDS.filter(id => shState[id] === 'off').length, IDS.filter(id => shState[id] === 'weak').length))}</p>
    <div class="ap-stage">
     <ul class="ap-col ap-left">${IDS.slice(0, half).map(btn).join('')}</ul>
@@ -191,7 +191,8 @@ function hookHeaders(){
   const out = document.getElementById('se-out'), live = document.getElementById('se-live');
   if (!out || document.getElementById('ap-shields')) return;
   const host = document.createElement('div'); host.id = 'ap-shields';
-  (live || out).parentNode.insertBefore(host, live || out);
+  const slot = document.getElementById('ap-slot');   /* lot R8 : bloc Interprétation du gabarit commun */
+  if (slot) slot.appendChild(host); else (live || out).parentNode.insertBefore(host, live || out);
   if (!fromAnalysis()){ shFrom = 'demo'; shState = Object.fromEntries(IDS.map(id => [id, 'on'])); }
   drawShields();
   host.addEventListener('click', e => {

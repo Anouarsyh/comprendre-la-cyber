@@ -1,6 +1,6 @@
 /* =========================================================
    Lot 0-bis : estimation des phrases de passe pour l'outil « Force d'un mot de passe » (outil-mdp).
-   Chargé à la demande (balise inerte data-routes="outil-mdp" de index.html) ; app.js (pwAnalyse)
+   Chargé à la demande (balise inerte data-routes="outil-mdp" de index.html) ; outil-mdp.js (pwAnalyse)
    s'en sert s'il est là, et garde son ancien calcul sinon.
    Le problème corrigé : une citation (« je pense donc je suis ») ou une phrase qui a un sens
    (« mon chien adore jouer ») était notée comme des mots tirés au hasard, voire caractère

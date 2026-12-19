@@ -699,7 +699,9 @@ for (const lang of ['fr', 'en']) {
   if (diff === null) note(`10 historique git (main ${BASE}) indisponible : contrôle « sans offre » des lignes ajoutées non fait`);
   else {
     const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++'));
-    const bad = added.filter(l => OFFER.test(l));
+    /* lot R8 : une ligne déplacée telle quelle d'un fichier à un autre (textes d'outils sortis d'ui-text.js) n'est pas une ligne nouvelle */
+    const rem = diff.split('\n').filter(l => l.startsWith('-') && !l.startsWith('---')).map(l => l.slice(1)).join('\n');
+    const bad = added.filter(l => OFFER.test(l) && !rem.includes(l.slice(1).trim().replace(/,$/, '')));
     ok(added.length > 0 && bad.length === 0, `10 ${added.length} lignes ajoutées depuis ${BASE} (code et textes) : aucune ne parle de tarif, prix, €, $ chiffré, offre ou services ${bad.slice(0, 2).join(' | ')}`);
     let csp0 = null; try { csp0 = execFileSync('git', ['-C', ROOT, 'show', `${BASE}:index.html`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch {}
     const csp = s => (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(s || '') || [])[1];

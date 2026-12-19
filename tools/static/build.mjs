@@ -233,7 +233,19 @@ for (const lang of LANGS) {
       const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
       clean(head, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
-      body = head.outerHTML + '\n' + cta + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
+      /* outils sur le gabarit commun (lot R8) : les blocs lisibles sans JavaScript (contexte, interprétation, action),
+         sans ce qui dépend d'une saisie (data-dyn), sans rail ni numéro d'étape ; saisie, analyse et résultat : le lien ci-dessus */
+      const tp = scope.querySelector('.tp');
+      let blocks = '';
+      if (tp) {
+        tp.querySelectorAll('[data-dyn], .tp-rail, .tp-n, [role=tablist]').forEach(n => n.remove());
+        tp.querySelectorAll('[role=tabpanel]').forEach(n => ['role', 'aria-labelledby', 'tabindex'].forEach(a => n.removeAttribute(a)));
+        const wrap = doc.createElement('div'); wrap.className = 'wrap tp-st';
+        ['tp-0', 'tp-4', 'tp-5'].map(x => tp.querySelector('#' + x)).filter(Boolean).forEach(sec => { clean(sec, ctx); sec.removeAttribute('data-dyn'); if ([...sec.children].some(c => c.localName !== 'h2' && c.textContent.trim())) wrap.append(sec); });
+        wrap.querySelectorAll('[data-dyn]').forEach(n => n.removeAttribute('data-dyn'));
+        blocks = '\n' + wrap.outerHTML;
+      }
+      body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
       scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .hub-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */

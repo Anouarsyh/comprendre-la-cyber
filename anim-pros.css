@@ -36,7 +36,7 @@
 
 /* ---------- 2. boucliers ---------- */
 .ap-shields{margin:var(--s6) 0}
-.ap-shields h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 6px}
+.ap-shields h3{margin:0 0 6px}
 .ap-shields > p{margin:0 0 8px;max-width:75ch}
 .ap-src{font-weight:600}
 .ap-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
