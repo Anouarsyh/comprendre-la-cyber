@@ -36,7 +36,7 @@ Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 | Module | Routes ou déclencheur | Ko gzip |
 |---|---|---|
 | `data-en.js` | langue anglaise | 31,3 |
-| `extras.js`, `quiz.js`, `memo.js`, `article.js`, `glossaire.js` | `article-*` (glossaire aussi sur `articles` et `glossaire` ; fiches sur `fiches`, `fiche-*`) | 65,1 ensemble sur un article |
+| `extras.js`, `quiz.js`, `memo.js`, `article.js` + `labo.css`, `glossaire.js` | `article-*` (glossaire aussi sur `articles` et `glossaire` ; fiches sur `fiches`, `fiche-*`) | 69,9 ensemble sur un article (lot R4 : dont 4,5 de `labo.css`, gabarit de lecture et encadrés ; 2,1 retirés de l'accueil) |
 | `cvss4.js` | bibliothèque (`data-lib="cvss4"`), appelée par l'outil Vulnérabilités | 9,4 |
 | `games.js` + `game-memoire.css` | morpion, serpent, casse-code, mémoire | 9,5 |
 | `game-phish`, `-chaine`, `-config`, `-ia`, `-verif`, `-cablage`, `-cesar`, `-bits`, `-motsmeles`, `-pixels`, `-triage`, `-parefeu` | un jeu chacun | 5,8 à 23,3 |
@@ -48,6 +48,19 @@ Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 | `scene3d.js` + `vendor/three-r187.min.js` | `import()` au clic « Vue 3D » (`jeu-attaque`, `outil-3d`) | 143,7 |
 
 Fichiers non cités par `index.html` mais utilisés : `lab-worker.js` (Worker), `scene3d.js` (import dynamique), `static.css` (pages statiques), `sw.js` (enregistré par `pwa.js`). Aucun fichier mort.
+
+### Encadrés de lecture (`labo.css` et `encadres.css`, lot R4)
+
+`labo.css` (chargée avec les articles) porte le gabarit, À retenir (`.co.keep`) et Pratique (`.co.prat`). Les autres encadrés (Définition, Attention, Au labo, Exemple, Specimen, CodeBlock, Table, Chart) sont dans `encadres.css`, pas encore chargée : le lot éditorial qui les utilise l’ajoute au `data-css` d’article.js et aux pages statiques d’article.
+`labo.css` porte le gabarit de lecture (en-tête, sommaire, corps à 42 rem, « L'essentiel », « À essayer », sources, quiz, partage) et les encadrés que le corps d'un article (`data.js`, `data-en.js`, FR et EN à égalité) peut employer. Aucun style en ligne, aucune bibliothèque.
+- Callout : `<aside class="co" aria-label="Info"><p class="co-h">Info</p><p>…</p></aside>` ; `co def` (Définition, terme dans `<dfn>`, lien vers le glossaire), `co warn` (le mot « Attention » dans `.co-h`), `co keep` (À retenir, `<ol>`).
+- Exemple : `<aside class="co ex lab" aria-label="Exemple"><p class="lab-k">Exemple · …</p><p class="ex-r"><span class="badge ok">Vrai</span><code>…</code></p><p class="fict">Exemple fictif.</p></aside>`.
+- Au labo : `<aside class="co lab" aria-label="Au labo"><p class="lab-k">Au labo · outil</p><p>…</p><a class="btn" href="#outil-…">…</a></aside>` ; Pratique : `<section class="co prat lab" aria-labelledby="…"><p class="lab-k">Pratiquer · …</p><h2 class="co-t" id="…">…</h2>…</section>`.
+- Specimen : `<div class="spec lab">… <span class="pin">1</span> …<ol class="spec-l"><li><span class="pin">1</span> légende</li></ol></div>`.
+- CodeBlock : `<pre class="code"><code>…</code></pre>`, ligne à repérer dans `<mark>` avec un mot.
+- Table : `<div class="tbl-w" role="region" aria-label="…" tabindex="0"><table class="tbl"><caption>…</caption><thead><tr><th scope="col">…</th></tr></thead><tbody>…</tbody></table></div>` (défilement horizontal sur mobile).
+- Chart : `<figure class="chart"><figcaption>…</figcaption><ul><li><span>Libellé</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="62" height="8"/></svg><b>62 %</b></li></ul></figure>` (valeur toujours écrite).
+Violet = Comprendre, sarcelle = Pratiquer, toujours avec leur mot ; l'orange reste à l'action principale. Contrastes contrôlés par `qa/r4-check.mjs`.
 
 ## 3. Conventions
 

@@ -102,17 +102,6 @@
 .gl-band{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:0 0 var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .gl-band p{flex:1 1 280px;margin:0;color:var(--mute);font-size:var(--fs-s)}
 .gl-band .ico svg{width:22px;height:22px}
-/* terme du glossaire dans un article : du texte, qui se coupe en fin de ligne comme le reste du paragraphe */
-.gl-term[data-gl]{display:inline;cursor:help;color:inherit;text-decoration:underline dotted color-mix(in srgb,var(--a1) 75%,var(--mute));text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:var(--radius-s);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.gl-term[data-gl]:hover,.gl-term[data-gl][aria-expanded="true"]{background:color-mix(in srgb,var(--a1) 14%,transparent)}
-.gl-term[data-gl]:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
-a.gl-term{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
-.gl-pop{position:absolute;z-index:60;width:min(360px,calc(100vw - 32px));padding:var(--s3) var(--s4) var(--s4);border:1px solid var(--line2);border-radius:var(--r);background:var(--bg3,var(--bg));color:var(--ink);box-shadow:var(--shadow2,0 12px 32px rgba(0,0,0,.25))}
-.gl-pop-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
-.gl-pop p{margin:0 0 10px;font-size:var(--fs-s);line-height:1.55;color:var(--slate,var(--ink))}
-.gl-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-4px -8px 0 0;border:0;border-radius:var(--r-s);background:transparent;color:var(--mute);cursor:pointer}
-.gl-x:hover{color:var(--ink);background:var(--card2,var(--card))}
-.gl-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:600px){.gl-idx{top:60px}.gl-idx a{min-width:34px;min-height:34px}}
 @media print{.gl-idx,.gl-tools,.gl-pop{display:none}}
 .static .gl-idx{position:static;backdrop-filter:none;background:none}
@@ -149,11 +138,6 @@ html[lang=en] .pc-why b::after,html[lang=en] .pc-todo b::after{content:":"}
 .pc-end .btns{margin:0;display:flex;gap:var(--s3);flex-wrap:wrap}
 .pc-foot{margin-top:var(--s6);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
 .pc-foot .note{margin:0;max-width:56ch}
-.pc-art{margin:var(--s6) 0 var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--line2);border-radius:var(--r);background:var(--card)}
-.pc-art p{margin:0 0 var(--s2)}
-.pc-art-k{display:flex;align-items:center;gap:8px;font:500 var(--fs-s,14px) var(--mono);color:var(--mute)}
-.pc-art-k svg{width:18px;height:18px}
-.pc-art-a{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin:var(--s3) 0 0 !important}
 .pc-mark[aria-pressed=true]{border-color:var(--a1)}
 /* l’encart suit les piliers (qui gardent --sec-y en bas) et précède « Par où commencer ? » : pas de marge en plus */
 .pc-band-s{padding:0}
@@ -168,47 +152,6 @@ html[lang=en] .pc-why b::after,html[lang=en] .pc-todo b::after{content:":"}
 @media print{.pc-check,.pc-foot,.pc-band-s,.pc-mark{display:none!important}.pc-step{break-inside:avoid;box-shadow:none}}
 
 /* Accueil : quatre jeux pédagogiques sur une ligne (déplacé depuis game-ia.css, qui n'est plus chargé que sur sa page) */
-/* ---------- Quiz de fin d’article ---------- */
-.qz{margin:var(--s7,48px) 0 var(--s4);padding:var(--s5) var(--s5) var(--s4);border:1px solid var(--line2);border-radius:var(--r);background:var(--card)}
-.qz [hidden]{display:none!important}
-.qz .kicker{margin-bottom:6px}
-.qz h2{margin:0 0 var(--s2);font-size:clamp(21px,2.4vw,26px)}
-.qz h2:focus-visible{outline:2px solid var(--a2);outline-offset:4px}
-.qz-lead{margin:0 0 var(--s3);color:var(--mute)}
-.qz-best{margin:0 0 var(--s3);font:500 var(--fs-s,14px) var(--mono);color:var(--mute)}
-.qz-q{margin:var(--s4) 0 0;padding:var(--s4) 0 0;border:0;border-top:1px solid var(--line);min-width:0}
-.qz-q legend{padding:0;margin:0 0 var(--s3);float:left;width:100%;display:flex;flex-direction:column;gap:4px}
-.qz-q legend + *{clear:both}
-.qz-n{font:500 var(--fs-xs,12px) var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.qz-t{font-weight:600;font-size:17px;line-height:1.45;color:var(--ink)}
-.qz-opts{display:grid;gap:8px}
-.qz label.qz-o{align-items:flex-start;flex-wrap:wrap;gap:10px;margin:0;padding:12px 14px;font-size:16px;font-weight:400;line-height:1.5}
-.qz-o input{margin-top:2px}
-.qz-ot{flex:1 1 0;min-width:0}
-.qz-q.is-done label.qz-o{cursor:default}
-.qz-q.is-done .qz-o input{cursor:default}
-.qz-tag{flex-basis:100%;margin-left:30px;font:500 var(--fs-xs,12px) var(--mono);letter-spacing:.04em;color:var(--mute)}
-.is-good .qz-tag{color:var(--green)}
-.is-bad .qz-tag{color:var(--red)}
-.qz-act{margin:var(--s3) 0 0}
-.qz-fb{margin:var(--s3) 0 0;font-size:16px;line-height:1.6}
-.qz-fix{display:block;margin-top:6px}
-.qz-res:empty{display:none}
-.qz-res{margin:var(--s5) 0 0;padding:var(--s4);border:1px solid var(--line2);border-radius:var(--r-s);background:var(--card2,var(--card))}
-.qz-res:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
-.qz-res.is-ok{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
-.qz-res p{margin:0 0 4px}
-.qz-score{font-size:18px;font-weight:600}
-.qz-score b{font:600 20px var(--mono);color:var(--ink)}
-.qz-end{margin:var(--s3) 0 0}
-.qz-pc{margin:0 0 var(--s3);padding:var(--s3) var(--s4);border:1px dashed color-mix(in srgb,var(--a1) 50%,var(--line2));border-radius:var(--r-s)}
-.qz-pc p{margin:0 0 var(--s2)}
-.qz-pc .qz-pc-a{margin:0}
-.qz-pc-ok{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.qz-pc-ok:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
-.qz-again-p{margin:0}
-@media(max-width:640px){.qz{padding:var(--s4) var(--s3) var(--s3)}.qz label.qz-o{padding:10px 12px;font-size:15.5px}.qz-tag{margin-left:30px}.qz-act .btn,.qz-again-p .btn,.qz-pc-a .btn{width:100%}}
-@media print{.qz{display:none!important}}
 /* ---------- Fiches mémo imprimables (#fiches, #fiche-…) ---------- */
 .mm-list-w{padding-bottom:var(--s8)}
 .mm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--s4)}
@@ -247,13 +190,6 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
 .mm-more a > span{display:flex;flex-direction:column;line-height:1.3}
 .mm-more small{font:500 var(--fs-xs) var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .mm-more svg{flex:none;width:20px;height:20px}
-.mm-art{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:var(--s6) 0 var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--line2);border-radius:var(--r);background:var(--card)}
-.mm-art .ico{margin:0;flex:none}
-.mm-art .ico svg{width:22px;height:22px}
-.mm-art > div{flex:1 1 240px}
-.mm-art p{margin:0;color:var(--mute);font-size:var(--fs-s)}
-.mm-art .mm-art-k{color:var(--ink);font-weight:600;font-size:var(--fs-m)}
-.mm-art + .pc-art{margin-top:0}
 @media(max-width:640px){.mm-fiche{padding:var(--s4);border-radius:var(--r)}.mm-items li{padding:9px 12px 9px 38px}ul.mm-items li::before{left:13px}.mm-no{left:8px}.mm-act .btn{width:100%;justify-content:center}}
 /* Impression : la fiche seule, sur une page A4, en noir sur blanc, avec le nom du site et l’adresse de la fiche */
 @page mm-a4{size:A4 portrait;margin:11mm 13mm}

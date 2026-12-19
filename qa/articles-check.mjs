@@ -42,10 +42,10 @@ for (const lang of ['fr', 'en']) {
     const m = d.querySelector('#main');
     ok(m.querySelector('h1') && m.querySelector('h1').textContent.replace(/\u00a0/g, ' ') === a.titre, `${lang} ${slug} : titre affiché`);
     const h2 = m.querySelectorAll('article.art > h2'); ok(h2.length >= 5, `${lang} ${slug} : ${h2.length} intertitres h2`);
-    const src = m.querySelectorAll('.box.sources li'); ok(src.length >= 3 && src.length <= 5, `${lang} ${slug} : ${src.length} sources`);
-    ok(m.querySelectorAll('.box.essentials li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
+    const src = m.querySelectorAll('section.srcs.sources[aria-labelledby] li');   /* lot R4 : .box → encadrés de labo.css */ ok(src.length >= 3 && src.length <= 5, `${lang} ${slug} : ${src.length} sources`);
+    ok(m.querySelectorAll('section.co.keep.essentials[aria-labelledby] li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
     const img = m.querySelector('.art-cover img'); ok(img && img.getAttribute('src') === X.cover && fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : illustration existante ${X.cover}`);
-    ok(!!m.querySelector(`.box a.btn[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
+    ok(!!m.querySelector(`section.co.prat a.btn[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
     ok(!!m.querySelector(`.related a[href="#${X.rel}"]`), `${lang} ${slug} : contenus liés (${X.rel})`);
     ok(m.querySelectorAll('.gl-term').length >= 1, `${lang} ${slug} : ${m.querySelectorAll('.gl-term').length} terme(s) du glossaire repéré(s)`);
     ok(!!m.querySelector('.meta svg.i'), `${lang} ${slug} : icône de l’article`);
@@ -74,7 +74,7 @@ const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 for (const slug of Object.keys(NEW)) for (const lang of ['fr', 'en']) {
   const f = path.join(ROOT, lang, 'article-' + slug, 'index.html');
   const s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="box sources"') && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, sans script ni bouton`);
+  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="srcs sources"') && s.includes('labo.css?v=') && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, labo.css, sans script ni bouton`);
   ok(sm.includes(`/${lang}/article-${slug}/`), `sitemap : ${lang}/article-${slug}`);
   const feed = fs.readFileSync(path.join(ROOT, lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), 'utf8');
   ok(feed.includes(`/${lang}/article-${slug}/`) && /2026-12-18/.test(feed), `flux ${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'} : ${slug}`);

@@ -7,9 +7,6 @@
 /* ---------- badge « Nouveau » sur les cartes d'articles : composant Pill (ui.css) ---------- */
 .new-tag{margin-left:2px}
 
-/* ---------- date de publication dans la ligne d'infos d'un article ---------- */
-.art-pub time{color:inherit}
-
 /* ---------- « Cette page vous a-t-elle aidé ? » ---------- */
 .vf{margin-block:var(--s6) 0}
 .vf-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);max-width:740px;margin:0 auto;padding:var(--s4) var(--s5)}

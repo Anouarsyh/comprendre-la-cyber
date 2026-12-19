@@ -194,7 +194,6 @@ const REL = {
 
 const fmt = n => n.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', {maximumFractionDigits:1});
 const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 220));
-const auteur = () => SITE.nom ? esc(SITE.nom) : t('author');
 const TOOLS = () => t('tools').map(([id, tt, d]) => ({id, t:tt, d}));
 const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
 const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
@@ -605,15 +604,16 @@ function initArticles(){
 function article(slug){
   const A = D().ARTICLES, i = A.findIndex(a => a.slug === slug);
   if (i < 0) return notFound();
-  const a = A[i], x = EX(slug);
-  return `<article class="art">${crumbs(a.titre)}
-  <h1 class="fade-up d1">${esc(a.titre)}</h1><p class="chapo fade-up d2">${esc(a.chapo)}</p>
-  <div class="meta"><span>${t('by')} ${auteur()}</span><span>·</span><span>${minutes(a.corps)} ${t('minRead')}</span>${pubDate(a) ? `<span>·</span>${pubLine(a)}` : ''}<span>·</span><span>${svgi(slug)} ${esc(a.cat)}</span></div>
-  <figure class="art-cover fade-up d2"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" width="1200" height="630" decoding="async"></figure>
-  ${x && x.pts ? `<div class="box essentials"><span class="kicker">${svgi('star')}${t('essentials')}</span><ol>${x.pts.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
+  const a = A[i], x = EX(slug), li = l => l.map(p => `<li>${p}</li>`).join('');
+  /* gabarit de lecture (lot R4, labo.css) : en-tête, illustration, « L'essentiel », texte, « À essayer », sources ; article.js ajoute sommaire et partage */
+  return `<article class="art"><header class="ah">${crumbs(a.titre)}
+  <ul class="meta pills"><li><span class="otag" data-o="comprendre"><i></i><b>${t('oC')}</b> · ${t('typ').article}</span></li><li class="pill">${svgi(slug)} ${esc(a.cat)}</li><li class="pill art-rt">${minutes(a.corps)} ${t('minRead')}</li>${pubDate(a) ? `<li class="pill">${pubLine(a)}</li>` : ''}</ul>
+  <h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></header>
+  <figure class="art-cover"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" width="1200" height="630" decoding="async"></figure>
+  ${x && x.pts ? `<section class="co keep essentials" aria-labelledby="art-ess"><h2 class="co-t" id="art-ess">${t('essentials')}</h2><ol>${li(x.pts)}</ol></section>` : ''}
   ${a.corps}
-  ${a.outil ? `<div class="box"><span class="kicker">${svgi('essayer')}${t('tryIt')}</span><h3>${t('practice')}</h3><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></div>` : ''}
-  ${x && x.src ? `<div class="box sources"><span class="kicker">${svgi('norme')}${t('sources')}</span><ul>${x.src.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
+  ${a.outil ? `<section class="co prat lab" aria-labelledby="art-try"><p class="lab-k">${svgi('essayer')}${t('oP')} · ${t('tryIt')}</p><h2 class="co-t" id="art-try">${t('practice')}</h2><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></section>` : ''}
+  ${x && x.src ? `<section class="srcs sources" aria-labelledby="art-src"><h2 class="co-t" id="art-src">${t('sources')}</h2><ul>${li(x.src)}</ul></section>` : ''}
   </article>`;
 }
 

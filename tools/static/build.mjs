@@ -141,7 +141,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}ui.css?v=${VER}">
 <link rel="stylesheet" href="${u}style.css?v=${VER}">
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
-<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">

@@ -1,8 +1,9 @@
 /* =========================================================
    Pages d'articles : temps de lecture, sommaire et partage sans traceur.
    - temps de lecture calculé sur le texte affiché (environ 220 mots par minute) ;
+   - gabarit de lecture (lot R4, labo.css chargée avec ce module) : l’article est posé dans .art-lay ;
    - sommaire construit à partir des intertitres (h2), section en cours surlignée ;
-     à côté du texte sur grand écran, bloc repliable sur mobile ; masqué sous 3 intertitres ;
+     colonne collante à gauche du texte à partir de 1024 px, bloc repliable sous l’illustration sur mobile ; masqué sous 3 intertitres ;
    - « Copier le lien » (presse-papiers) et « Partager » (seulement si le navigateur le propose).
    Aucun service tiers, aucune requête réseau.
    ========================================================= */
@@ -24,7 +25,7 @@ const TX = {
 const s = k => TX[L()][k];
 const WPM = 220;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wide = matchMedia('(min-width: 1180px)');
+const wide = matchMedia('(min-width: 1024px)');
 const ICO = {
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   toc:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -50,10 +51,9 @@ function readingMinutes(slug){
 }
 function readingTime(art, slug){
   const meta = art.querySelector('.meta'); if (!meta) return;
-  const n = readingMinutes(slug), word = CY.t('minRead');
-  let sp = meta.querySelector('.art-rt') || [...meta.querySelectorAll('span')].find(x => word && x.textContent.includes(word));
-  if (!sp){ sp = document.createElement('span'); meta.prepend(sp); }
-  sp.className = 'art-rt';
+  const n = readingMinutes(slug);
+  let sp = meta.querySelector('.art-rt');
+  if (!sp){ sp = document.createElement('li'); sp.className = 'pill art-rt'; meta.append(sp); }
   sp.innerHTML = svg('clock') + esc(`${n} ${s('minRead')}`);
   sp.title = s('rt')(n);
 }
@@ -95,13 +95,11 @@ function toc(art, h){
     /* l’adresse affichée devient celle de la section, sans redessiner la page */
     try { history.replaceState(history.state, '', '#' + h + '/' + a.dataset.to); } catch(err){}
   });
-  /* Wide screens: the contents sit in a sticky column beside the text. Narrow screens: a folded block under the title. */
-  const lay = document.createElement('div');
-  lay.className = 'art-lay';
-  art.before(lay); lay.append(art);
+  /* Wide screens: the contents sit in a sticky column beside the text. Narrow screens: a folded block under the illustration. */
+  const lay = art.parentElement;
   const place = () => {
-    if (wide.matches){ lay.append(box); box.open = true; }
-    else { (art.querySelector('.meta') || art.querySelector('h1')).after(box); box.open = false; }
+    if (wide.matches){ lay.prepend(box); box.open = true; }
+    else { (art.querySelector('.art-cover') || art.querySelector('.ah') || art.querySelector('h1')).after(box); box.open = false; }
   };
   place();
   onWide = place; wide.addEventListener('change', onWide);
@@ -155,6 +153,9 @@ function enhance(h){
   const art = document.querySelector('#main .art');
   if (!art || art.dataset.rich) return;
   art.dataset.rich = '1';
+  const lay = document.createElement('div');
+  lay.className = 'art-lay';
+  art.before(lay); lay.append(art);
   readingTime(art, h.slice(8));
   toc(art, h);
   share(art, h);

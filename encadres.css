@@ -1,0 +1,34 @@
+/* encadres.css · encadrés éditoriaux du registre labo (Définition, Attention, Au labo, Exemple, Specimen + pin, CodeBlock, Table, Chart).
+   Pas encore chargée : à lier (data-css d'article.js et pages statiques) dans le lot éditorial qui les utilise. Balisage : ARCHITECTURE.md. */
+.co.def{border-left-color:var(--orient-comprendre)}
+.co.def .co-h{color:var(--orient-comprendre)}
+.co dfn{font:400 var(--fs-quote)/1.3 var(--font-editorial);font-style:normal}
+:root[data-theme=terminal] .co dfn{font:700 var(--fs-body) var(--font-lab)}
+.co.warn{border-left-color:var(--warning);background:var(--warning-tint)}
+.co.warn .co-h{color:var(--warning)}
+.co.lab,.spec{border:var(--stroke) solid var(--border);border-radius:var(--radius)}
+.ex-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin:var(--space-2) 0;font:15px var(--font-lab)}
+.fict{margin:var(--space-2) 0 0;font:500 var(--fs-micro) var(--font-lab);color:var(--text-secondary)}
+.spec{padding:var(--space-4) var(--space-5);margin:var(--space-6) 0}
+.pin{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--orient-pratiquer);color:var(--background);font:700 12px/1 var(--font-text)}
+.spec-l{display:grid;gap:var(--space-2);margin:var(--space-3) 0 0;padding:0;list-style:none}
+.spec-l li{display:flex;align-items:flex-start;gap:var(--space-2);margin:0;font-size:var(--fs-small)}
+/* ---------- CodeBlock, Table, Chart ---------- */
+.code{margin:var(--space-5) 0;padding:14px 16px;border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--surface-elevated);font:14px/1.6 var(--font-lab);white-space:pre-wrap;overflow-wrap:anywhere}
+.code code{padding:0;border:0;background:none;font:inherit}
+.code .k{color:var(--text-secondary)}
+:is(.code,.ex-r) mark{background:var(--warning-tint);color:var(--text-primary);text-decoration:underline var(--stroke-strong) var(--warning);text-underline-offset:3px}
+.tbl-w{margin:var(--space-4) 0 var(--space-5);overflow-x:auto;overscroll-behavior-x:contain}
+.tbl{min-width:30rem;border:0;border-radius:0;border-collapse:collapse;background:none;font-size:var(--fs-small)}
+.tbl caption{padding:0 0 var(--space-2);text-align:left;font:600 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
+.tbl :is(th,td){padding:10px 12px 10px 0;border-bottom:var(--stroke) solid var(--divider);background:none;text-align:left;vertical-align:top}
+.tbl thead th{border-bottom:var(--stroke-strong) solid var(--border);font:650 var(--fs-small)/1.4 var(--font-text);letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+.tbl tbody th{font-weight:650;color:var(--text-primary)}
+.chart{margin:var(--space-6) 0;padding:var(--space-4) var(--space-5);border:var(--stroke) solid var(--divider);border-radius:var(--radius);background:var(--surface)}
+.chart figcaption{margin:0 0 var(--space-3);font-size:var(--fs-small);color:var(--text-secondary)}
+.chart ul{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.chart li{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr) auto;align-items:center;gap:var(--space-3);margin:0;font-size:var(--fs-small)}
+.chart svg{width:100%;height:10px;border-radius:var(--radius-s);background:var(--divider)}
+.chart rect{fill:var(--text-primary)}
+.chart b{min-width:4ch;text-align:right;font:600 var(--fs-lab) var(--font-lab)}
+@media(max-width:600px){.chart li{grid-template-columns:minmax(0,1fr) auto}.chart svg{grid-column:1/-1;grid-row:2}}
