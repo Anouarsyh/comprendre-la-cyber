@@ -235,7 +235,8 @@ for (const lang of LANGS) {
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
       body = head.outerHTML + '\n' + cta + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
-      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-prog, .pc-check, .pc-foot, .pc-end, .hub-f').forEach(n => n.remove());
+      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .hub-f').forEach(n => n.remove());
+      scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;
     }

@@ -102,7 +102,7 @@ const UI_TEXT = {
   chLost:'L’attaque est allée jusqu’au bout. Rejouez pour trouver les bonnes défenses.', chWon:(n,e)=>`Avec vos choix, l’attaque aurait pu être arrêtée dès l’étape ${n} (${e}). Chaque bonne défense supplémentaire est une seconde chance : c’est la défense en profondeur.`,
   chStep:(n,e)=>`Étape ${n} : ${e}`, chGood:'Bonne défense.', chBad:'Ce n’était pas le meilleur choix.', chAns:'La réponse :', chNext:'Étape suivante', chEnd:'Voir le bilan',
   // about & contact
-  abK:'À propos', abFacts:['Titre','Basé à','Expérience'], certs:'Certifications', photoOf:'Photo de',
+  abK:'À propos',
   abDom:'Domaines', abDomL:['Gouvernance, risque et conformité (GRC) : registre des risques, politiques de sécurité, préparation ISO 27001.','Gestion des vulnérabilités : organisation du cycle, priorisation, indicateurs.','Sensibilisation : phishing, mots de passe, bonnes pratiques au quotidien.','Intelligence artificielle : automatiser des tâches répétitives et utiliser l’IA en sécurité.'],
   abNote:'Les contenus de ce site sont personnels et ne représentent aucune organisation.',
   coK:'Contact', coT:'Me contacter', coL:'Une question sur un article, un outil ou un jeu, une erreur à signaler, une idée de sujet : écrivez-moi.',
@@ -203,7 +203,7 @@ const UI_TEXT = {
   chOkSr:': good defence', chKoSr:': defence missed', chSrc:'The seven steps follow the “Cyber Kill Chain” (Lockheed Martin, 2011). The last step follows CISA’s #StopRansomware Guide (2023): ransomware groups often steal data as well as encrypting it, then threaten to publish it (double extortion).',
   chLost:'The attack went all the way. Play again to find the right defences.', chWon:(n,e)=>`With your choices, the attack could have been stopped as early as step ${n} (${e}). Each extra good defence is a second chance: that is defence in depth.`,
   chStep:(n,e)=>`Step ${n}: ${e}`, chGood:'Good defence.', chBad:'That wasn’t the best choice.', chAns:'The answer:', chNext:'Next step', chEnd:'See the result',
-  abK:'About', abFacts:['Role','Based in','Experience'], certs:'Certifications', photoOf:'Photo of',
+  abK:'About',
   abDom:'Areas', abDomL:['Governance, risk and compliance (GRC): risk register, security policies, ISO 27001 preparation.','Vulnerability management: organising the lifecycle, prioritisation, indicators.','Awareness: phishing, passwords, everyday good practice.','Artificial intelligence: automating repetitive tasks and using AI safely in security.'],
   abNote:'The content of this site is personal and does not represent any organisation.',
   coK:'Contact', coT:'Contact me', coL:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.',

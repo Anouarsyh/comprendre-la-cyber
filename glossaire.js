@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const {esc, head, ICONS, svgi} = CY;
+const {esc, phead, ICONS, svgi} = CY;
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 
 Object.assign(ICONS, {
@@ -142,8 +142,8 @@ function view(){
   const all = items(), groups = new Map();
   all.forEach(x => { const c = letter(x.name); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(x); });
   const letters = [...groups.keys()];
-  return head(tx('k'), tx('t'), tx('l'), 'glossaire') +
-  `<div class="wrap gl-page">
+  return phead(1, tx('k'), tx('t'), tx('l')) +
+  `<div class="wrap pg-b gl-page">
    <div class="gl-tools">
     <label class="gl-search"><span>${tx('filter')}</span><input type="search" id="gl-q" placeholder="${esc(tx('filterPh'))}" autocomplete="off" spellcheck="false"></label>
     <p class="gl-count" id="gl-count" role="status" aria-live="polite">${tx('count')(all.length)}</p>
@@ -154,7 +154,7 @@ function view(){
       /* autres noms vraiment différents (pas un simple pluriel ni un nom déjà dans le titre) */
       const nm = norm(x.name), seen = new Set(), also = x.alias.filter(a => { const k = norm(a); if (!k || seen.has(k) || FORMS.has(strip(a)) || (' ' + nm + ' ').includes(' ' + k + ' ')) return false; seen.add(k); return true; });
       return `<div class="gl-e" id="gl-${x.id}" data-k="${esc(strip([x.name, ...x.alias].join(' ')))}"><dt>${esc(x.name)}</dt><dd><p>${esc(x.def)}</p>${also.length ? `<p class="gl-also"><span>${tx('also')}</span> ${also.map(esc).join(', ')}</p>` : ''}${linksHtml(x.links)}</dd></div>`; }).join('')}</dl></section>`).join('')}
-   <p class="note gl-note">${tx('note')}</p>
+   <p class="gl-note">${tx('note')}</p>
   </div>`;
 }
 let pending = '';

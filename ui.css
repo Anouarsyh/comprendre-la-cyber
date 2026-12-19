@@ -78,7 +78,7 @@ details.acc>div,.em-how-b,.dg-how-b{padding:0 14px 14px}
 .card:has(a:focus-visible):not(:focus-visible){outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
 .card.o{border-top:var(--stroke-strong) solid var(--o)}
 .card.is-soon,.soon-card{border-style:dashed}
-.panelbox,.box,.result,.vf-in,.three>div:not(.panelbox){padding:var(--space-5);border:var(--stroke) solid var(--divider);border-radius:var(--radius);background:var(--surface)}
+.panelbox,.box,.result,.vf-in{padding:var(--space-5);border:var(--stroke) solid var(--divider);border-radius:var(--radius);background:var(--surface)}
 
 /* Pill (métadonnée), Badge (état : icône ou point + mot), à venir, étiquette d'orientation, niveau */
 .pill,.badge,.soon,.new-tag,.srch-b,.bc-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border:var(--stroke) solid var(--border);border-radius:var(--radius-pill);font:500 12.5px/1.4 var(--font-lab);color:var(--text-secondary);text-decoration:none;white-space:nowrap}

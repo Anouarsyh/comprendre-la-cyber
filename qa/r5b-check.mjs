@@ -16,7 +16,7 @@
       - page #glossaire ouverte directement : glossaire.js et sa langue, sans le quiz ; page #articles : sans données ;
       - recherche ouverte depuis l'accueil : glossaire de la langue affichée seulement, index de recherche identique ;
       - aucune requête réseau, aucune erreur JavaScript.
-   3. aucun changement visible : le contenu de #main (articles avec quiz, page #glossaire, avant et après un changement
+   3. aucun changement visible : le contenu de #main (articles avec quiz, page #glossaire hors en-tête de page refait au lot R7, avant et après un changement
       de langue) et l'index de la recherche sont identiques, caractère pour caractère, à ceux du commit BASE rendus
       de la même façon (si l'historique git est disponible).
    Quand un lot modifiera volontairement une question ou un terme, remplacer BASE par le commit qui précède ce lot. */
@@ -220,13 +220,18 @@ for (const L of ['fr', 'en']) {
     const slugs = Object.keys(NEW.QZ.fr);
     for (const L of ['fr', 'en']) {
       const O = L === 'fr' ? 'en' : 'fr';
+      /* page #glossaire : depuis le lot R7, l'en-tête de page (surtitre « Comprendre · Lexique », classes du conteneur) suit le
+         design system ; on compare donc, caractère pour caractère, tout ce qui porte le contenu : h1, chapô, fil d'Ariane,
+         chaque entrée (HTML complet), l'index des lettres, le champ et son étiquette, le compteur, le message « aucun terme » et la note */
+      const glSnap = m => JSON.stringify([...['h1', '.lead', '.crumbs', '.gl-idx', '.gl-search', '#gl-count', '#gl-none'].map(q => { const e = m.querySelector(q); return e ? (q === '.gl-idx' || q === '.gl-search' ? e.outerHTML : e.textContent) : null; }),
+        (m.querySelector('.gl-note') || {}).textContent, [...m.querySelectorAll('.gl-g')].map(g => g.outerHTML)]);
       const snap = async dir => {
         const B = await boot(dir, L), out = [];
         for (const s of slugs) { await B.go('article-' + s); out.push(B.main().innerHTML); }
-        await B.go('glossaire'); out.push(B.main().innerHTML);
+        await B.go('glossaire'); out.push(glSnap(B.main()));
         out.push(JSON.stringify(B.w.CY.PAGES()));
         await B.go('article-' + slugs[1]); await B.lang_(O); out.push(B.main().innerHTML);
-        await B.go('glossaire'); out.push(B.main().innerHTML);
+        await B.go('glossaire'); out.push(glSnap(B.main()));
         out.push(JSON.stringify(B.w.CY.PAGES()));
         const errs = [...B.net, ...B.errors]; B.w.close();
         return { out, errs };

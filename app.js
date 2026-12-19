@@ -314,8 +314,6 @@ const ICONS = {
  'articles':'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
  'outils':'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
  'jeux':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
- 'a-propos':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',
- 'contact':'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/>',
  'cycle-vulnerabilites':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
  'grc-en-5-minutes':'<path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>',
  'reperer-phishing':'<path d="M14 3v9a3 3 0 1 1-6 0v-1"/><path d="m6 12 2-2 2 2"/>',
@@ -340,9 +338,7 @@ Object.assign(ICONS, {
  /* Le dessin d'origine (un petit crochet) était presque invisible à côté des autres : même idée, à la même échelle */
  'reperer-phishing':'<circle cx="15" cy="4" r="1.5"/><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"/><path d="m3.8 14 2.2-2.2 2.2 2.2"/>',
  'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
- 'domaines':'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
- 'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>',
- 'conseils':'<path d="M9 4h6M9.5 4V3h5v1M7 4H5.5v17h13V4H17"/><path d="m8.5 11 1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/>'
+ 'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>'
 });
 const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 /* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
@@ -505,6 +501,7 @@ function crumbs(here){
   if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
   const F = rub === 2 && FAMS().find(x => x[3].includes(h));
   if (F) parts.push(['#' + F[2], F[1]]);
+  if (h.startsWith('fiche-')) parts.push(['#fiches', t('navMemo')]);
   if (h === 'accueil') return '';
   return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol></nav>`;
 }
@@ -564,7 +561,8 @@ Object.assign(UI.en, {
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
 /* same : le mot est déjà le titre (porte « Comprendre ») ; seul le carré reste */
-const otag = (k, txt, same) => `<span class="otag" data-o="${ORIENT[k][0]}"${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
+/* k < 0 : page neutre (à l'encre, mot « Le site ») : À propos, Contact, pages légales */
+const otag = (k, txt, same) => `<span class="otag"${k < 0 ? '' : ` data-o="${ORIENT[k][0]}"`}${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${k < 0 ? t('fSite') : t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
 /* article à la une : le titre est le seul lien (étiré sur toute la carte), métadonnées en clair */
 const une = (a, k) => `<article class="une-a${k ? '' : ' une-1'}">${k ? '' : `<span class="cover"><img src="${esc(cover(a.slug))}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>`}<p class="une-m">${esc(a.cat)}${pubDate(a) ? ' · ' + pubLine(a) : ''} · ${minutes(a.corps)} ${t('min')}</p><h3><a href="#article-${a.slug}">${esc(a.titre)}</a></h3><p>${esc(a.chapo)}</p></article>`;
 function home(){
@@ -629,7 +627,9 @@ function hubRes(p){
   }
   return [c, h || `<div class="empty"><b>${t('fNone')}</b><button type="button" class="btn-2 btn-s" data-f="clear">${t('fClear')}</button></div>`];
 }
-const hubPage = (p, k, kick, tt, lead, pills) => { const [c, h] = hubRes(p); return `<div class="wrap page-h ph">${crumbs(tt)}<p class="kick">${otag(k, kick)}</p><h1>${tt}</h1><p class="lead">${lead}</p></div>
+/* en-tête de page (lots R6, R7) : fil d'Ariane, surtitre avec le mot d'orientation, h1, chapô ; x : fin de l'en-tête (actions…) */
+const phead = (k, kick, tt, lead, x = '') => `<div class="wrap page-h ph">${crumbs(tt)}<p class="kick">${otag(k, kick)}</p><h1>${tt}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${x}</div>`;
+const hubPage = (p, k, kick, tt, lead, pills) => { const [c, h] = hubRes(p); return `${phead(k, kick, tt, lead)}
   <div class="wrap hub-f"><label class="sbox">${t('rSearch')}<input type="search" value="${esc(HF[p].q)}"></label>${pills ? `<div class="chips cats" role="group" aria-label="${pills.shift()}">${pills.map(([v, n]) => `<button type="button" data-c="${esc(v)}" aria-pressed="${v === HF[p].c}">${esc(n[0])} <small>${n[1]}</small></button>`).join('')}</div>` : ''}<p class="res-n" role="status">${c}</p></div><div class="wrap hub-r">${h}</div>`; };
 function articles(){
   const A = D().ARTICLES, cats = [...new Set(A.map(a => a.cat))];
@@ -1144,27 +1144,9 @@ function initPwd(){
 /* ---------- game: attack chain ---------- */
 /* Le jeu « Arrêtez la chaîne d’attaque » et son plan (schéma SVG, vue 3D sur demande) sont dans game-chaine.js, chargé à la demande ; ses étapes restent dans data.js (CHAIN). */
 
-/* ---------- about & contact ---------- */
-function about(){
-  const F = t('abFacts');
-  const facts = [[F[0], S('titre')], [F[1], S('ville')], [F[2], S('experience')]].filter(f => f[1]);
-  const certs = SITE.certifications.length ? `<h3>${t('certs')}</h3><ul>${SITE.certifications.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
-  const side = (SITE.photo ? `<div class="photo"><img src="${esc(SITE.photo)}" alt="${t('photoOf')} ${esc(SITE.nom)}"></div>` : '') + (facts.length ? `<p class="small" style="margin-top:14px">${facts.map(f => `<strong>${f[0]}${t('sep').trimEnd()}</strong> ${esc(f[1])}`).join('<br>')}</p>` : '') + certs;
-  const bio = S('bio');
-  return head(t('abK'), SITE.nom ? esc(SITE.nom) : t('abK'), S('titre') ? esc(S('titre')) : '', 'a-propos') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="${side ? 'about' : ''}">${side ? `<div>${side}</div>` : ''}
-  <div>${bio ? `<p class="lead">${esc(bio)}</p>` : ''}
-  <h2>${svgi('domaines')} ${t('abDom')}</h2>
-  <ul>${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul>
-  <div class="btns"><a class="btn glow" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></div>
-  <p class="note" style="margin-top:20px">${t('abNote')}</p></div></div></div>`;
-}
-function contact(){
-  const items = [['Email', SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ''], ['LinkedIn', SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">${esc(SITE.linkedin)}</a>` : ''], ['GitHub', SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">${esc(SITE.github)}</a>` : '']].filter(x => x[1]);
-  return head(t('coK'), t('coT'), t('coL'), 'contact') +
-  `<div class="wrap" style="padding-bottom:56px">${items.length ? `<div class="three">${items.map(x => `<div class="panelbox">${icon(x[0].toLowerCase())}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
-  <div class="box"><h3>${svgi('conseils')} ${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
-}
+/* ---------- about (lot R7 : page neutre, sans nom ni bio ; contact : pro.js) ---------- */
+const about = () => phead(-1, '', t('abK'), t('abNote')) +
+  `<div class="wrap pg-b"><h2>${t('abDom')}</h2><ul class="ab-l">${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul><p><a class="btn-2" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></p></div>`;
 const notFound = () => head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
 
 /* ---------- links between parts: related content and previous / next ---------- */
@@ -1193,7 +1175,7 @@ const ROUTES = {
   'jeu-phishing': null,
   /* jeu-attaque : script chargé à la demande (game-chaine.js), même raison */
   'jeu-attaque': null,
-  'a-propos': [about], 'contact': [contact]
+  'a-propos': [about]
 };
 let last = '', first = true;
 function render(keepScroll){
@@ -1341,7 +1323,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
+  $, esc, store, t, D, S, fmt, head, phead, otag, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
   /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },

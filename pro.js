@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const {esc, head, icon, svgi, ICONS, UI} = CY;
+const {esc, phead, icon, svgi, ICONS, UI} = CY;
 const $ = s => document.querySelector(s);
 const L = () => CY.LANG;
 const S = k => CY.S(k);
@@ -29,11 +29,7 @@ const UPDATED = {fr: '19 décembre 2026', en: '19 December 2026'};
 
 /* ---------- icônes (24 × 24, trait seul, même épaisseur et mêmes bouts arrondis que les autres) ---------- */
 Object.assign(ICONS, {
-  'mentions-legales': '<path d="M13.5 21H6a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 6 3h8l4.5 4.5V11"/><path d="M14 3v4.5h4.5"/><path d="M8 9h3M8 12.5h5M8 16h2.5"/><circle cx="17.5" cy="15.5" r="3"/><path d="m16 18.2-.6 2.8 2.1-1 2.1 1-.6-2.8"/>',
   'confidentialite': '<path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10V5.6z"/><rect x="9" y="11" width="6" height="5" rx="1.2"/><path d="M10.3 11V9.7a1.7 1.7 0 0 1 3.4 0V11"/>',
-  'pro-check': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-  'pro-plain': '<path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12.5h4"/>',
-  'pro-neutral': '<path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/>',
   'pro-notrack': '<path d="m3 3 18 18"/><path d="M10.6 6.1Q11.3 6 12 6c5 0 8.5 4 9.5 6-.4.9-1.3 2.2-2.6 3.4M6.6 7.6C4.6 8.9 3.1 10.8 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   'pro-local': '<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m9.5 10.5 2 2 3.5-3.5"/>'
 });
@@ -199,7 +195,7 @@ UI.fr.typ.page = 'Page'; UI.en.typ.page = 'Page';
    (partie locale + domaine, lus dans SITE.email), puis affiche un lien mailto: et un bouton « Copier ».
    Limite : l’adresse reste lisible dans data.js ; cela freine seulement les robots qui lisent les pages. */
 let mailN = 0;
-const mailWidget = () => { if (!email()) return ''; const n = ++mailN; return `<div class="pro-mail" data-mail><button type="button" class="alt pm-show" aria-expanded="false" aria-controls="pm-o-${n}" aria-describedby="pm-h-${n}">${svgi('email')}<span>${tx('mailShow')}</span></button><div class="pm-out" id="pm-o-${n}" hidden></div><p class="pm-h" id="pm-h-${n}">${tx('mailHint')}</p><p class="pm-st" role="status" aria-live="polite"></p></div>`; };
+const mailWidget = () => { if (!email()) return ''; const n = ++mailN; return `<div class="pro-mail" data-mail><button type="button" class="btn-2 pm-show" aria-expanded="false" aria-controls="pm-o-${n}" aria-describedby="pm-h-${n}">${svgi('email')}<span>${tx('mailShow')}</span></button><div class="pm-out" id="pm-o-${n}" hidden></div><p class="pm-h" id="pm-h-${n}">${tx('mailHint')}</p><p class="pm-st" role="status" aria-live="polite"></p></div>`; };
 function bindMail(root){
   (root || document).querySelectorAll('[data-mail]').forEach(box => {
     const show = box.querySelector('.pm-show'), out = box.querySelector('.pm-out'), st = box.querySelector('.pm-st');
@@ -210,7 +206,7 @@ function bindMail(root){
       const at = m.lastIndexOf('@'), parts = [m.slice(0, at), m.slice(at + 1)], addr = parts.join('@');
       out.textContent = '';
       const a = document.createElement('a'); a.className = 'pm-addr'; a.href = 'mailto:' + addr; a.textContent = addr;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'alt pm-copy'; c.textContent = tx('mailCopy');
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn-2 btn-s pm-copy'; c.textContent = tx('mailCopy');
       c.addEventListener('click', () => {
         const ok = () => { st.textContent = tx('mailCopied'); };
         const fail = () => { st.textContent = tx('mailCopyFail'); const r = document.createRange(); r.selectNodeContents(a); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
@@ -234,9 +230,10 @@ function contactView(){
     li ? ['linkedin', 'LinkedIn', `<a href="${esc(li)}" rel="noopener noreferrer" aria-label="${esc(tx('liOpen'))}">${esc(bare(li))}</a>`] : null,
     gh ? ['github', 'GitHub', `<a href="${esc(gh)}" rel="noopener noreferrer" aria-label="${esc(tx('ghOpen'))}">${esc(bare(gh))}</a>`] : null
   ].filter(Boolean);
-  return head(t('coK'), t('coT'), items.length ? t('coL') : '', 'contact') +
-  `<div class="wrap pro-contact">${items.length ? `<div class="three">${items.map(([ic, h, b]) => `<div class="panelbox">${icon(ic)}<h3>${h}</h3><div class="pc-v">${b}</div></div>`).join('')}</div>` : `<p class="muted">${t('coSoon')}</p>`}
-  <div class="box"><h3>${svgi('conseils')} ${t('coTips')}</h3><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></div></div>`;
+  /* lot R7 : en-tête commun, page neutre ; h1 puis h2 (plus de saut vers h3) */
+  return phead(-1, t('coK'), t('coT'), items.length ? t('coL') : '') +
+  `<div class="wrap pg-b">${items.length ? `<ul class="co-l">${items.map(([ic, h, b]) => `<li>${icon(ic)}<h2>${h}</h2><div class="pc-v">${b}</div></li>`).join('')}</ul>` : `<p class="muted">${t('coSoon')}</p>`}
+  <section class="co-tips" aria-labelledby="co-t"><h2 id="co-t">${t('coTips')}</h2><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></section></div>`;
 }
 CY.route('contact', contactView, () => bindMail($('#main')));
 
@@ -258,14 +255,14 @@ function keysTable(){
 function legalPage(kind){
   const priv = kind === 'privacy', secs = tx(priv ? 'pSec' : 'mSec'), m = email();
   const fill = h => h === '@pub' ? publisher() : h === '@keys' ? keysTable() : h === '@upd' ? tx('upd')(UPDATED[L()]) : h === '@rights' ? tx('rights') + (m ? tx('rightsMail') + mailWidget() : tx('rightsNoMail')) + tx('rightsLocal') : h.replace('@keys', keysTable());
-  const top = head(tx('legalK'), tx(priv ? 'pT' : 'mT'), tx(priv ? 'pL' : 'mL'), priv ? 'confidentialite' : 'mentions-legales');
+  const top = phead(-1, tx('legalK'), tx(priv ? 'pT' : 'mT'), tx(priv ? 'pL' : 'mL'));
   const toc = secs.map(([h], i) => `<li><a href="#${priv ? 'confidentialite' : 'mentions-legales'}" data-to="lg-${i}">${h}</a></li>`).join('');
-  return top + `<div class="wrap legal">
-   <p class="lg-upd mono fade-up d3">${tx('updated')} <time datetime="2026-12-19">${UPDATED[L()]}</time></p>
+  return top + `<div class="wrap pg-b">
+   <p class="lg-upd">${tx('updated')} <time datetime="2026-12-19">${UPDATED[L()]}</time></p>
    ${priv ? `<ul class="lg-sum" aria-label="${tx('pSumLbl')}">${tx('pSum').map(([h, p], k) => `<li>${icon(['confidentialite', 'pro-notrack', 'pro-local', 'jeux'][k])}<h2 class="lg-sum-h">${h}</h2><p>${p}</p></li>`).join('')}</ul>` : ''}
    <div class="lg-g"><nav class="lg-toc" aria-label="${tx(priv ? 'pT' : 'mT')}"><ol>${toc}</ol></nav>
    <div class="lg-body">${secs.map(([h, b], i) => `<section class="lg-s" aria-labelledby="lg-${i}"><h2 id="lg-${i}" tabindex="-1"><span class="lg-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${h}</h2>${fill(b)}</section>`).join('')}
-   <p class="note lg-note">${svgi('mentions-legales')}<span>${tx('note')}</span></p></div></div>
+   <p class="lg-note">${tx('note')}</p></div></div>
    </div>`;
 }
 function initLegal(){

@@ -10,7 +10,7 @@
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const {esc, head, ICONS, svgi, store} = CY;
+const {esc, phead, otag, ICONS, svgi, store} = CY;
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 const KEY = 'cyber-parcours';
 
@@ -87,7 +87,7 @@ const TX = {
   l: 'Huit étapes courtes, dans l’ordre, pour prendre les bons réflexes sans jargon. Comptez une heure en tout, à faire en une fois ou étape par étape.',
   nav: 'Débuter', prog: (d, n) => `${d} étape${d > 1 ? 's' : ''} sur ${n} terminée${d > 1 ? 's' : ''}`,
   progLbl: 'Progression du parcours', step: n => `Étape ${n}`, min: m => `${m} min`,
-  why: 'Pourquoi', todo: 'À faire', open: 'Ouvrir', done: 'J’ai fait cette étape', mark: 'Marquer comme faite', marked: 'Étape faite',
+  why: 'Pourquoi', todo: 'À faire', here: 'Vous êtes ici', done: 'J’ai fait cette étape', mark: 'Marquer comme faite', marked: 'Étape faite',
   reset: 'Recommencer le parcours', resetOk: 'Progression effacée.', privacy: 'Vos cases cochées restent dans ce navigateur : rien n’est envoyé, et vous pouvez tout effacer à tout moment.',
   end: 'Bravo, vous avez fait tout le parcours. Pour aller plus loin, les outils et les autres articles vous attendent.',
   endTools: 'Voir les outils', endArt: 'Tous les articles',
@@ -100,7 +100,7 @@ const TX = {
   l: 'Eight short steps, in order, to pick up the right habits without jargon. Allow about an hour in total, in one go or one step at a time.',
   nav: 'Start here', prog: (d, n) => `${d} of ${n} step${n > 1 ? 's' : ''} done`,
   progLbl: 'Path progress', step: n => `Step ${n}`, min: m => `${m} min`,
-  why: 'Why', todo: 'To do', open: 'Open', done: 'I’ve done this step', mark: 'Mark as done', marked: 'Step done',
+  why: 'Why', todo: 'To do', here: 'You are here', done: 'I’ve done this step', mark: 'Mark as done', marked: 'Step done',
   reset: 'Start the path again', resetOk: 'Progress cleared.', privacy: 'Your ticks stay in this browser: nothing is sent, and you can clear everything at any time.',
   end: 'Well done, you have finished the whole path. To go further, the tools and the other articles are waiting for you.',
   endTools: 'See the tools', endArt: 'All articles',
@@ -123,39 +123,36 @@ function res(id){
   return {href: x.href, t: x.t, type: x.type, ic: x.ic};
 }
 
-/* ---------- la page ---------- */
+/* ---------- la page (lot R7, maquette 08 : progression à côté, frise des étapes ; rubrique Découvrir) ---------- */
 function view(){
-  const S = STEPS.map(step), done = getDone(), n = S.length, d = S.filter(s => done.has(s.id)).length;
-  return head(tx('k'), tx('t'), tx('l'), 'debuter') +
-  `<div class="wrap pc-page">
-   <div class="pc-prog">
-    <div class="pc-bar" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}"><i style="width:${Math.round(d / n * 100)}%"></i></div>
+  const S = STEPS.map(step), done = getDone(), n = S.length, d = S.filter(s => done.has(s.id)).length, cur = S.findIndex(s => !done.has(s.id));
+  return phead(0, tx('k'), tx('t'), tx('l')) +
+  `<div class="wrap pg-b pc-page" data-o="decouvrir">
+   <aside class="pc-side"><div class="pc-prog">
+    <h2>${tx('progLbl')}</h2>
     <p class="pc-count" id="pc-count" role="status" aria-live="polite">${tx('prog')(d, n)}</p>
-   </div>
-   <ol class="pc-steps">${S.map((s, k) => {
-     const R = s.res.map(res).filter(Boolean);
-     return `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}" id="pc-${s.id}">
-      <div class="pc-num" aria-hidden="true"><span>${k + 1}</span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-      <div class="pc-body">
-       <p class="pc-meta"><span>${tx('step')(k + 1)}</span><span>·</span><span>${tx('min')(s.min)}</span></p>
-       <h2>${esc(s.t)}</h2>
-       <p class="pc-why"><b>${tx('why')}</b> ${esc(s.why)}</p>
-       <p class="pc-todo"><b>${tx('todo')}</b> ${esc(s.todo)}</p>
-       <ul class="pc-res">${R.map(r => `<li><a href="${r.href}">${svgi(r.ic)}<span><small>${tx('typ')[r.type] || ''}</small>${esc(r.t)}</span><span class="arrow" aria-hidden="true">→</span></a></li>`).join('')}</ul>
-       <label class="pc-check"><input type="checkbox" data-pc="${s.id}"${done.has(s.id) ? ' checked' : ''}><span>${tx('done')}</span></label>
-      </div>
-     </li>`; }).join('')}</ol>
-   <div class="pc-end" id="pc-end"${d === n ? '' : ' hidden'}><p>${tx('end')}</p><p class="btns"><a class="btn glow" href="#outils">${tx('endTools')} <span class="arrow">→</span></a><a class="btn alt" href="#articles">${tx('endArt')}</a></p></div>
-   <div class="pc-foot"><p class="note">${tx('privacy')}</p><button type="button" class="btn alt pc-reset" id="pc-reset">${tx('reset')}</button></div>
+    <div class="pc-bar" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}"><i style="width:${Math.round(d / n * 100)}%"></i></div>
+    <p>${tx('privacy')}</p>
+    <button type="button" class="tl" id="pc-reset">${tx('reset')}</button>
+   </div></aside>
+   <div><ol class="pc-steps">${S.map((s, k) => `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}${k === cur ? ' is-cur' : ''}" id="pc-${s.id}"><span class="pc-num" aria-hidden="true">${k + 1}</span>
+     <div class="card">
+      <p class="pc-meta">${tx('step')(k + 1)} · ${tx('min')(s.min)} <span class="badge ok">${tx('marked')}</span><b>${tx('here')}</b></p>
+      <h2>${esc(s.t)}</h2>
+      <dl><dt>${tx('why')}</dt><dd>${esc(s.why)}</dd><dt>${tx('todo')}</dt><dd>${esc(s.todo)}</dd></dl>
+      <ul class="pc-res">${s.res.map(res).filter(Boolean).map(r => `<li><a href="${r.href}">${otag(/tool|game/.test(r.type) ? 2 : 1, tx('typ')[r.type])} ${esc(r.t)}</a></li>`).join('')}</ul>
+      <label class="pc-check"><input type="checkbox" data-pc="${s.id}"${done.has(s.id) ? ' checked' : ''}>${tx('done')}</label>
+     </div></li>`).join('')}</ol>
+   <div class="pc-end" id="pc-end"${d === n ? '' : ' hidden'}><p>${tx('end')}</p><p class="btns"><a class="btn glow" href="#outils">${tx('endTools')} <span class="arrow">→</span></a><a class="btn-2" href="#articles">${tx('endArt')}</a></p></div></div>
   </div>`;
 }
 function refresh(main){
-  const done = getDone(), n = IDS.length, d = IDS.filter(x => done.has(x)).length;
+  const done = getDone(), n = IDS.length, d = IDS.filter(x => done.has(x)).length, cur = IDS.findIndex(x => !done.has(x));
   const bar = main.querySelector('.pc-bar'); if (!bar) return;
   bar.setAttribute('aria-valuenow', d); bar.setAttribute('aria-valuetext', tx('prog')(d, n));
   bar.querySelector('i').style.width = Math.round(d / n * 100) + '%';
   main.querySelector('#pc-count').textContent = tx('prog')(d, n);
-  main.querySelectorAll('.pc-step').forEach(li => li.classList.toggle('is-done', done.has(li.id.slice(3))));
+  main.querySelectorAll('.pc-step').forEach((li, k) => { li.classList.toggle('is-done', done.has(IDS[k])); li.classList.toggle('is-cur', k === cur); });
   main.querySelectorAll('input[data-pc]').forEach(c => { c.checked = done.has(c.dataset.pc); });
   main.querySelector('#pc-end').hidden = d !== n;
 }

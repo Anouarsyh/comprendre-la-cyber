@@ -11,7 +11,7 @@
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const {esc, head, ICONS, svgi} = CY;
+const {esc, phead, otag, ICONS, svgi} = CY;
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 
 Object.assign(ICONS, {
@@ -25,7 +25,7 @@ const TX = {
   k: 'Fiches mémo', t: 'Fiches mémo à garder',
   l: 'Six fiches d’une page qui résument les bons réflexes. Lisez-les à l’écran, ou imprimez-les pour les garder près de l’ordinateur ou les donner à un proche.',
   nav: 'Fiches mémo', kick: (n, m) => `Fiche mémo ${n} sur ${m}`, count: n => `${n} réflexes`,
-  open: 'Ouvrir la fiche', print: 'Imprimer ou enregistrer en PDF', all: 'Toutes les fiches',
+  print: 'Imprimer ou enregistrer en PDF', all: 'Toutes les fiches',
   key: 'À retenir', more: 'Pour aller plus loin', fromArt: 'Fiche mémo de cet article',
   fromArtL: 'L’essentiel de cet article sur une page, à garder ou à imprimer.',
   how: 'Chaque fiche tient sur une page A4. Pour la garder, imprimez-la ou enregistrez-la en PDF depuis votre navigateur : le fichier est créé sur votre appareil, rien n’est envoyé.',
@@ -36,7 +36,7 @@ const TX = {
   k: 'Cheat sheets', t: 'Cheat sheets to keep',
   l: 'Six one-page sheets that sum up the right habits. Read them on screen, or print them to keep next to your computer or give to someone close to you.',
   nav: 'Cheat sheets', kick: (n, m) => `Cheat sheet ${n} of ${m}`, count: n => `${n} habits`,
-  open: 'Open the sheet', print: 'Print or save as PDF', all: 'All the sheets',
+  print: 'Print or save as PDF', all: 'All the sheets',
   key: 'Remember', more: 'Go further', fromArt: 'Cheat sheet for this article',
   fromArtL: 'The essentials of this article on one page, to keep or print.',
   how: 'Each sheet fits on one A4 page. To keep it, print it or save it as a PDF from your browser: the file is created on your device and nothing is sent.',
@@ -278,27 +278,21 @@ const base = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '
 const pageUrl = id => base() + L() + '/' + id + '/';
 const shortUrl = u => u.replace(/^https?:\/\//, '');
 
-function crumbs(here){
-  return `<nav class="crumbs fade-up" aria-label="${esc(CY.t('crumbLbl'))}"><ol><li><a href="#accueil">${esc(CY.t('crumbHome'))}</a></li>${here ? `<li><a href="#fiches">${esc(tx('nav'))}</a></li><li><span aria-current="page">${esc(here)}</span></li>` : `<li><span aria-current="page">${esc(tx('nav'))}</span></li>`}</ol></nav>`;
-}
-
 /* ---------- la liste des fiches ---------- */
 function listView(){
   const S = SHEETS.map(sheet);
-  return head(tx('k'), tx('t'), tx('l'), 'fiches') +
-  `<div class="wrap mm-list-w">
-   <ol class="mm-list">${S.map((x, k) => `<li><a class="card mm-card" href="#${x.id}">
-     <span class="mm-n" aria-hidden="true">${String(k + 1).padStart(2, '0')}</span>
-     <span class="ico">${svgi('fiches')}</span>
-     <h2>${esc(typo(x.t))}</h2>
+  /* lot R7 : rubrique Découvrir (DESIGN-SYSTEM.md § 3) ; le titre de chaque carte est son seul lien */
+  return phead(0, tx('k'), tx('t'), tx('l')) +
+  `<div class="wrap pg-b">
+   <ol class="cards mm-list">${S.map((x, k) => `<li class="card hc o" data-o="decouvrir">${otag(0, tx('kick')(k + 1, S.length))}
+     <h2><a href="#${x.id}">${esc(typo(x.t))}</a></h2>
      <p>${esc(typo(x.intro))}</p>
-     <span class="mm-meta">${esc(typo(x.sub))} · ${tx('count')(nItems(x))}</span>
-     <span class="go">${tx('open')}</span></a></li>`).join('')}</ol>
-   <p class="note mm-how">${svgi('mm-print')}<span>${tx('how')}</span></p>
+     <p class="hc-m">${esc(typo(x.sub))} · ${tx('count')(nItems(x))}</p></li>`).join('')}</ol>
+   <p class="mm-how">${tx('how')}</p>
   </div>`;
 }
 
-/* ---------- une fiche ---------- */
+/* ---------- une fiche : en-tête commun (fil d'Ariane, surtitre Découvrir, h1, chapô), puis la fiche à imprimer ---------- */
 function sheetView(slug){
   const k = SHEETS.findIndex(s => s[0] === slug), x = sheet(SHEETS[k]), id = x.id;
   const links = x.links.map(i => CY.item && CY.item(i)).filter(Boolean);
@@ -306,23 +300,17 @@ function sheetView(slug){
   const list = items => x.ordered
     ? `<ol class="mm-items" start="${n + 1}">${items.map(v => `<li><span class="mm-no" aria-hidden="true">${++n}</span>${esc(typo(v))}</li>`).join('')}</ol>`
     : `<ul class="mm-items">${items.map(v => `<li>${esc(typo(v))}</li>`).join('')}</ul>`;
-  const u = pageUrl(id);
-  return `<div class="wrap mm-wrap">${crumbs(typo(x.t))}
-  <article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
-   <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(u))}</span></p>
-   <header class="mm-top">
-    <span class="kicker">${svgi('fiches')}${tx('kick')(k + 1, SHEETS.length)}</span>
-    <h1 id="mm-title">${esc(typo(x.t))}</h1>
-    <p class="mm-sub">${esc(typo(x.sub))}</p>
-    <p class="lead mm-intro">${esc(typo(x.intro))}</p>
-    <p class="mm-act"><button type="button" class="btn glow mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="link-arrow" href="#fiches">${tx('all')} <span class="arrow">→</span></a></p>
-   </header>
+  return `<article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
+  ${phead(0, tx('kick')(k + 1, SHEETS.length), esc(typo(x.t)), '', `<p class="mm-sub">${esc(typo(x.sub))}</p><p class="lead mm-intro">${esc(typo(x.intro))}</p>
+   <p class="mm-act"><button type="button" class="btn glow mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="tl" href="#fiches">${tx('all')}</a></p>
+   <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>`).replace('<h1>', '<h1 id="mm-title">').replace('page-h ph', 'page-h ph mm-top')}
+  <div class="wrap pg-b mm-wrap">
    <div class="mm-blocks">${x.blocks.map(([h, items], b) => `<section class="mm-b" aria-labelledby="mm-b${b}"><h2 id="mm-b${b}">${esc(typo(h))}</h2>${list(items)}</section>`).join('')}</div>
    <p class="mm-key"><b>${tx('key')}</b><span>${esc(typo(x.key))}</span></p>
-   ${links.length ? `<aside class="mm-more" aria-labelledby="mm-more-h"><h2 id="mm-more-h">${tx('more')}</h2><ul>${links.map(r => `<li><a href="${r.href}">${svgi(r.ic)}<span><small>${TX[L()].typ[r.type] || ''}</small>${esc(r.t)}</span></a><span class="mm-u">${esc(shortUrl(pageUrl(r.id)))}</span></li>`).join('')}</ul></aside>` : ''}
+   ${links.length ? `<aside class="mm-more" aria-labelledby="mm-more-h"><h2 id="mm-more-h">${tx('more')}</h2><ul>${links.map(r => `<li><a href="${r.href}">${otag(r.type === 'article' ? 1 : 2, TX[L()].typ[r.type] || '')} ${esc(r.t)}</a><span class="mm-u">${esc(shortUrl(pageUrl(r.id)))}</span></li>`).join('')}</ul></aside>` : ''}
    <p class="mm-pf">${tx('printFoot')}</p>
-  </article>
-  </div>`;
+  </div>
+  </article>`;
 }
 function sheetInit(){
   const b = document.querySelector('#main .mm-print'); if (!b) return;
