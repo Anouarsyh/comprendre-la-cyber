@@ -49,8 +49,8 @@ function offline() {
   const home = new URL('./', SCOPE).pathname;
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#05070c"><title>Hors ligne · Comprendre la cyber</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05070c;color:#e8eaf2;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:34rem;padding:32px 22px}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .6em}p{margin:0 0 1em;color:#b9bfd0}a{color:#7ee6f7;font-weight:600}a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}hr{border:0;border-top:1px solid #23283a;margin:1.6em 0}</style></head>
+<meta name="theme-color" content="#121316"><title>Hors ligne · Comprendre la cyber</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121316;color:#f1eee8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:34rem;padding:32px 22px}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .6em}p{margin:0 0 1em;color:#b9bfd0}a{color:#7ee6f7;font-weight:600}a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}hr{border:0;border-top:1px solid #23283a;margin:1.6em 0}</style></head>
 <body><main>
 <h1>Vous êtes hors ligne</h1>
 <p>Cette page n’a pas encore été ouverte sur cet appareil, elle n’est donc pas disponible sans connexion. Les pages que vous avez déjà lues restent accessibles.</p>

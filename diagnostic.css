@@ -19,9 +19,7 @@
 #dg-saved{margin:0 0 6px;min-height:1.5em}
 .dg-confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:var(--r-s);background:var(--c4)}
 .dg-confirm p{margin:0 0 4px;font-weight:600;color:var(--ink)}
-button.dg-danger{background:var(--red);color:var(--bg);border-color:transparent}
-button.dg-danger:hover{color:var(--bg);box-shadow:none}
-:root[data-theme=light] button.dg-danger,:root[data-theme=light] button.dg-danger:hover{color:#fff}
+/* bouton « Tout effacer » : composant Button destructeur (ui.css, lot M2) */
 .dg-disc h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
 .dg-disc p{color:var(--mute);font-size:14.5px}
 .dg-disc h3{font-size:15px;margin:18px 0 10px}
@@ -112,14 +110,8 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
 #dg-sum ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
 #dg-sum p{margin:0}
 #dg-file{margin:10px 0 0;min-height:1.5em}
-.dg-how{margin:20px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.dg-how > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:inherit;font-weight:600;font-size:15px}
-.dg-how > summary::-webkit-details-marker{display:none}
-.dg-how > summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;border:1px solid var(--line2);font:600 14px/1 var(--mono);color:var(--mute)}
-.dg-how[open] > summary::before{content:"−"}
-.dg-how-b{padding:0 18px 14px}
-.dg-how-b ul{margin:0;padding-left:20px;color:var(--mute);font-size:14.5px}
-.dg-how-b li + li{margin-top:6px}
+/* « Comment lire ce résultat » : composant Accordion (ui.css, lot M2) */
+.dg-how{margin:20px 0 0}
 .dg-next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;margin:20px 0 0;padding:clamp(18px,3vw,26px);border:1px solid var(--line2);border-left:3px solid var(--a2);border-radius:var(--r);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 8%,transparent),transparent 55%),var(--card)}
 .dg-next h3{font-size:18px;margin:0 0 6px}
 .dg-next p{margin:0;color:var(--mute);max-width:62ch}

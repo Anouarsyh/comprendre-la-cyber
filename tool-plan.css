@@ -16,9 +16,7 @@
 :where(.pl-wrap) #pl-saved{margin:0 0 6px;min-height:1.5em}
 :where(.pl-wrap) .pl-confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:var(--r-s);background:var(--c4)}
 :where(.pl-wrap) .pl-confirm p{margin:0 0 4px;font-weight:600;color:var(--ink)}
-:where(.pl-wrap) button.pl-danger{background:var(--red);color:var(--bg);border-color:transparent}
-:where(.pl-wrap) button.pl-danger:hover{color:var(--bg);box-shadow:none}
-:root[data-theme=light] :where(.pl-wrap) button.pl-danger,:root[data-theme=light] :where(.pl-wrap) button.pl-danger:hover{color:#fff}
+/* bouton « Effacer le plan » : composant Button destructeur (ui.css, lot M2) */
 :where(.pl-wrap) .pl-disc h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
 :where(.pl-wrap) .pl-disc p{color:var(--mute);font-size:14.5px;margin:0 0 8px}
 :where(.pl-wrap) .pl-disc p.pl-disc1{color:var(--ink);font-weight:550}
@@ -41,7 +39,7 @@
 :where(.pl-wrap) .pl-steps li.ok .pl-dot{border-color:var(--green);color:var(--green)}
 
 /* étapes et questions */
-:where(.pl-wrap) .pl-step h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.4vw,28px);margin:0 0 6px;outline:none}
+:where(.pl-wrap) .pl-step h2{display:flex;align-items:center;gap:12px;font-size:var(--fs-h2-article);margin:0 0 6px;outline:none}
 :where(.pl-wrap) .pl-step h2:focus-visible{outline:2px solid var(--a2);outline-offset:4px;border-radius:6px}
 :where(.pl-wrap) .pl-sn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a2) 18%,transparent));border:1px solid var(--line2)}
 :where(.pl-wrap) .pl-step > .pl-hint{margin:0 0 18px}
@@ -133,7 +131,7 @@
   :where(.pl-wrap) .pl-nav button,:where(.pl-wrap) .pl-actions button{flex:1 1 100%}
   :where(.pl-wrap) .pl-nav #pl-next{margin-left:0}
   :where(.pl-wrap) .pl-steps li.on .pl-sl{display:none}
-  :where(.pl-wrap) .pl-step h2{font-size:21px}
+  :where(.pl-wrap) .pl-step h2{font-size:var(--fs-h2-article)}
   :where(.pl-wrap) .pl-sn{width:34px;height:34px}
 }
 :root[data-theme=terminal] :where(.pl-wrap) .pl-q,:root[data-theme=terminal] :where(.pl-wrap) label.pl-opt,:root[data-theme=terminal] :where(.pl-wrap) .pl-doc,:root[data-theme=terminal] :where(.pl-wrap) .pl-notify li,:root[data-theme=terminal] :where(.pl-wrap) .pl-sn{border-radius:6px}
