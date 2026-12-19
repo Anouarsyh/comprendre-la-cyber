@@ -16,17 +16,10 @@ Tout se remplit dans le bloc `SITE` en haut du fichier `data.js`. Tant qu’une 
 
 À vérifier aussi : la liste des « Domaines » et des « Formats » dans la page À propos (fichier app.js, fonction `about`), pour qu'elle corresponde exactement à ce que tu proposes.
 
-À relire aussi : la page « Services » (offres, formats, engagements, questions fréquentes) et les pages « Mentions légales » et « Confidentialité », toutes dans `pro.js`. Elles décrivent le fonctionnement réel du site au 15 décembre 2026 (hébergement GitHub Pages, aucun cookie, stockage local, classement Supabase) : vérifie-les et complète-les si besoin (par exemple si tu ajoutes un service tiers). L’éditeur affiché vient de `nom`, `ville` et `email`.
+À relire aussi : la page « Services » (offres, formats, engagements, questions fréquentes) et les pages « Mentions légales » et « Confidentialité », toutes dans `pro.js`. Elles décrivent le fonctionnement réel du site au 15 décembre 2026 (hébergement GitHub Pages, aucun cookie, stockage local ; le classement public des jeux a été retiré le 19 décembre 2026) : vérifie-les et complète-les si besoin (par exemple si tu ajoutes un service tiers). L’éditeur affiché vient de `nom`, `ville` et `email`.
 
 Version anglaise : dans le même bloc `SITE`, les lignes qui finissent par `_en` (`titre_en`, `ville_en`, `experience_en`, `bio_en`, `tarif_en`, `nomSite_en`). Si une ligne `_en` reste vide, le site affiche le texte français à la place.
 
-## Base de données (facultatif)
+## Base de données de l'ancien classement
 
-Le site marche sans. Pour activer les images en ligne et le classement public des jeux :
-
-1. Créer un compte gratuit sur supabase.com, puis un projet.
-2. SQL Editor : coller le contenu de `supabase/schema.sql`, puis Run.
-3. Project Settings > API : copier « Project URL » et la clé « anon public » dans `config.js`.
-4. Pour une image d'article : Storage > créer un dossier public `images`, y déposer l'image, puis ajouter une ligne dans la table `article_images` (slug de l'article + adresse publique de l'image).
-
-Ne jamais mettre la clé « service_role » dans `config.js` : elle donne tous les droits sur la base.
+Le site n'utilise plus de base de données depuis le 19 décembre 2026 (classement public des jeux retiré, `config.js` et `db.js` supprimés). Les scores publiés avant cette date restent dans la base Supabase : c'est à toi de décider de les garder ou de les effacer. Une demande de retrait d'un visiteur arrive par la page Contact ; le fichier `supabase/nettoyage.sql` donne la requête pour supprimer les scores d'un pseudo. Ne mets jamais la clé secrète (« service_role » ou `sb_secret_…`) dans un fichier du dépôt.

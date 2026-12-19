@@ -8,7 +8,6 @@ const L = () => CY.LANG;
 const T = {
  fr: {
   back:'← Tous les jeux', best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
-  pub:'Publier mon score', pseudo:'Pseudo (affiché publiquement)', board:'Meilleurs scores publiés', sent:'Score publié, merci !', fail:'La base de données ne répond pas pour le moment.', refused:'Score refusé : le pseudo accepte lettres, chiffres, espace, _ . \' - et aucun lien.', slow:'Trop d’envois d’un coup : réessayez dans une minute.', noBoard:'Pas encore de score publié.', lbShow:'Afficher le classement', lbNote:'Le classement public est hébergé par un service externe (Supabase) : il ne se charge que si vous le demandez.',
   mK:'Détente', mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
   lv:'Niveau', lvs:[['facile','Facile'],['moyen','Moyen'],['dur','Imbattable']], first:'Qui commence ?', firsts:[['moi','Moi'],['cpu','La machine']],
   yourTurn:'À vous de jouer (vous êtes ✕).', cpuTurn:'La machine réfléchit…', win:'Bravo, vous avez gagné !', lose:'La machine gagne cette fois.', tie:'Match nul.',
@@ -27,7 +26,6 @@ const T = {
  },
  en: {
   back:'← All games', best:'Best', score:'Score', again:'Play again', start:'Start', you:'You', cpu:'Machine', draw:'Draws',
-  pub:'Publish my score', pseudo:'Nickname (shown publicly)', board:'Top published scores', sent:'Score published, thanks!', fail:'The database is not responding right now.', refused:'Score refused: nicknames take letters, digits, space, _ . \' - and no links.', slow:'Too many scores at once: try again in a minute.', noBoard:'No published score yet.', lbShow:'Show the leaderboard', lbNote:'The public leaderboard is hosted by an outside service (Supabase): it only loads if you ask for it.',
   mK:'Just for fun', mT:'Tic-tac-toe against the machine', mL:'Line up three symbols before the machine does. On “Unbeatable”, it calculates every possible move: the best you can do is a draw.',
   lv:'Level', lvs:[['facile','Easy'],['moyen','Medium'],['dur','Unbeatable']], first:'Who starts?', firsts:[['moi','Me'],['cpu','The machine']],
   yourTurn:'Your move (you are ✕).', cpuTurn:'The machine is thinking…', win:'Well done, you won!', lose:'The machine wins this time.', tie:'It’s a draw.',
@@ -48,31 +46,7 @@ const g = k => T[L()][k];
 const back = `<a class="crumb-back" href="#jeux">${''}</a>`;
 const page = (k, tt, l, ic, body) => head(g(k), g(tt), g(l), ic) + `<div class="wrap game-wrap" style="padding-bottom:56px"><p><a class="back" href="#jeux">${g('back')}</a></p>${body}</div>`;
 const alive = el => el && document.body.contains(el);
-
-/* ---------- shared score board (local record + optional public board) ----------
-   Lot 0-bis : rien ne part vers la base au chargement d'un jeu. db.js (balise inerte data-need="db")
-   n'est chargé, et la base n'est appelée, que si le visiteur clique sur « Afficher le classement »
-   ou publie un score. */
-const dbCfg = () => { const c = window.CYBER_DB || {}; return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(c.url || '')) && String(c.anonKey || '').length > 20; };
-const dbGet = () => window.CY.db ? Promise.resolve(CY.db) : window.CYLazy ? CYLazy.need('db').then(() => CY.db) : Promise.resolve(null);
-const lbOpen = new Set();   // jeux dont le visiteur a ouvert le classement pendant cette visite
-function board(game, score, unit){
-  const box = $('#g-board'); if (!box) return;
-  const db = dbCfg();
-  box.innerHTML = db ? `<div class="panelbox"><h3>${svgi('star')} ${g('board')}</h3><ol class="lb" id="g-lb">${lbOpen.has(game) ? '<li class="note">…</li>' : ''}</ol>
-   ${lbOpen.has(game) ? '' : `<p class="note" id="g-lbn">${g('lbNote')}</p><div class="btns"><button type="button" class="alt" id="g-show">${g('lbShow')}</button></div>`}
-   ${score != null ? `<form class="pub" id="g-pub"><input id="g-ps" maxlength="20" placeholder="${g('pseudo')}" aria-label="${g('pseudo')}" required><button type="submit">${g('pub')}</button></form>` : ''}<p class="note" id="g-msg" aria-live="polite"></p></div>` : '';
-  if (!db) return;
-  const failed = () => { const el = $('#g-lb'); if (el) el.innerHTML = `<li class="note">${g('fail')}</li>`; };
-  const fill = () => dbGet().then(D => { if (!D || !D.on) throw new Error('off'); return D.top(game); }).then(r => { const el = $('#g-lb'); if (el) el.innerHTML = r.length ? r.map(x => `<li><span>${esc(x.pseudo)}</span><b>${Number.isFinite(+x.score) ? +x.score : '–'} ${unit}</b></li>`).join('') : `<li class="note">${g('noBoard')}</li>`; }).catch(failed);
-  const open = () => { lbOpen.add(game); const b = $('#g-show'); if (b) b.closest('.btns').remove(); const n = $('#g-lbn'); if (n) n.remove(); const el = $('#g-lb'); if (el) el.innerHTML = '<li class="note">…</li>'; fill(); };
-  if (lbOpen.has(game)) fill();
-  const sb = $('#g-show'); if (sb) sb.addEventListener('click', open);
-  const f = $('#g-pub');
-  if (f) f.addEventListener('submit', e => { e.preventDefault(); const p = $('#g-ps').value.trim(); if (!p) return;
-    f.querySelector('button').disabled = true;
-    dbGet().then(D => { if (!D || !D.on) throw new Error('off'); return D.add(game, p, score); }).then(() => { $('#g-msg').textContent = g('sent'); f.remove(); open(); }).catch(err => { const st = String(err && err.message); $('#g-msg').textContent = g(st === '429' ? 'slow' : st === '400' ? 'refused' : 'fail'); f.querySelector('button').disabled = false; }); });
-}
+/* Lot R2 (19 déc. 2026) : classement public retiré. Chaque jeu garde seulement son record, dans le navigateur (CY.store). */
 
 /* =================== Morpion =================== */
 /* Lot 0-bis : un record lu dans le navigateur est validé avant affichage (nombre entier positif), sinon valeur par défaut */
@@ -143,7 +117,7 @@ function viewSerpent(){
   return page('sK', 'sT', 'sL', 'jeu-serpent', `<div class="snake-box"><div class="snake-top"><span>${g('score')} <b id="s-sc">0</b></span><span>${g('best')} <b id="s-best">${rec(store.get(SK, 0), 0)}</b></span><button type="button" class="alt" id="s-go">${g('start')}</button></div>
   <div class="snake-stage"><canvas id="snake" width="400" height="400" aria-label="${g('sT')}"></canvas><div class="snake-over" id="s-over"></div></div>
   <div class="pad" aria-hidden="false"><button type="button" data-d="0,-1" aria-label="${g('dirs')[0]}"><span aria-hidden="true">↑</span></button><button type="button" data-d="-1,0" aria-label="${g('dirs')[1]}"><span aria-hidden="true">←</span></button><button type="button" data-d="1,0" aria-label="${g('dirs')[2]}"><span aria-hidden="true">→</span></button><button type="button" data-d="0,1" aria-label="${g('dirs')[3]}"><span aria-hidden="true">↓</span></button></div>
-  <p class="note">${g('keys')}</p></div><div id="g-board"></div>`);
+  <p class="note">${g('keys')}</p></div>`);
 }
 const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
 function freeCell(){ let p; do { p = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; } while (SN.body.some(c => c.x === p.x && c.y === p.y) || SN.walls.some(c => c.x === p.x && c.y === p.y) || (SN.food && SN.food.x === p.x && SN.food.y === p.y)); return p; }
@@ -185,7 +159,6 @@ function overS(){
   const best = rec(store.get(SK, 0), 0); if (SN.score > best) store.set(SK, SN.score);
   $('#s-best').textContent = Math.max(best, SN.score);
   const o = $('#s-over'); o.innerHTML = `<b>${g('over')}</b><span>${SN.score} ${g('packets')}</span>`; o.className = 'snake-over show';
-  board('serpent', SN.score, g('packets'));
 }
 function steer(dx, dy){ if (!SN || !SN.run) return; if (dx === -SN.dir.x && dy === -SN.dir.y) return; SN.next = {x: dx, y: dy}; }
 const KEYS = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0], z:[0,-1], w:[0,-1], s:[0,1], q:[-1,0], a:[-1,0], d:[1,0]};
@@ -204,7 +177,6 @@ function initSerpent(){
   cv.addEventListener('touchend', e => { if (!t0) return; const t1 = e.changedTouches[0], dx = t1.clientX - t0.clientX, dy = t1.clientY - t0.clientY; t0 = null;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 20){ if (!SN || !SN.run) startS(); return; }
     if (!SN || !SN.run) startS(); Math.abs(dx) > Math.abs(dy) ? steer(Math.sign(dx), 0) : steer(0, Math.sign(dy)); });
-  board('serpent', null, g('packets'));
 }
 
 /* =================== Casse-code =================== */
@@ -215,7 +187,7 @@ function viewCode(){
   return page('cK', 'cT', 'cL', 'jeu-code', `<div class="tool"><div class="panelbox"><form id="c-form" class="code-form"><label>${g('guess')}<input id="c-in" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}"></label><button type="submit">${g('try')}</button></form>
    <div class="keypad" id="c-pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↵'].map(k => `<button type="button" data-k="${k}"${k === '⌫' ? ` aria-label="${g('kDel')}"` : k === '↵' ? ` aria-label="${g('kOk')}"` : ''}>${k}</button>`).join('')}</div>
    <p class="g-msg" id="c-msg" aria-live="polite"></p></div>
-   <div class="panelbox"><div class="tally"><div><b id="c-left">8</b><span>${g('tries')}</span></div><div><b id="c-best">${rec(store.get(CK, null), '–')}</b><span>${g('best')}</span></div></div><ol class="hist" id="c-hist"></ol><p class="note">${g('tip')}</p><div class="btns"><button type="button" class="alt" id="c-new">${g('again')}</button></div></div></div><div id="g-board"></div>`);
+   <div class="panelbox"><div class="tally"><div><b id="c-left">8</b><span>${g('tries')}</span></div><div><b id="c-best">${rec(store.get(CK, null), '–')}</b><span>${g('best')}</span></div></div><ol class="hist" id="c-hist"></ol><p class="note">${g('tip')}</p><div class="btns"><button type="button" class="alt" id="c-new">${g('again')}</button></div></div></div>`);
 }
 function drawC(){
   $('#c-left').textContent = 8 - C.h.length;
@@ -227,7 +199,7 @@ function tryC(){
   if (!/^\d{4}$/.test(q) || new Set(q).size !== 4){ $('#c-msg').textContent = g('bad4'); return; }
   let b = 0, m = 0; [...q].forEach((d, i) => { if (C.code[i] === d) b++; else if (C.code.includes(d)) m++; });
   C.h.push([q, b, m]); $('#c-in').value = '';
-  if (b === 4){ C.over = true; const best = rec(store.get(CK, null), null); if (!best || C.h.length < best) store.set(CK, C.h.length); $('#c-best').textContent = rec(store.get(CK, null), '–'); $('#c-msg').textContent = g('found')(C.h.length); board('cassecode', C.h.length, g('tries').split(' ')[0].toLowerCase()); }
+  if (b === 4){ C.over = true; const best = rec(store.get(CK, null), null); if (!best || C.h.length < best) store.set(CK, C.h.length); $('#c-best').textContent = rec(store.get(CK, null), '–'); $('#c-msg').textContent = g('found')(C.h.length); }
   else if (C.h.length >= 8){ C.over = true; $('#c-msg').textContent = g('lost')(C.code); }
   else $('#c-msg').textContent = '';
   drawC();
@@ -238,15 +210,15 @@ function initCode(){
   $('#c-pad').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, inp = $('#c-in');
     if (k === '⌫') inp.value = inp.value.slice(0, -1); else if (k === '↵') tryC(); else if (inp.value.length < 4) inp.value += k; });
   $('#c-new').addEventListener('click', newC);
-  newC(); board('cassecode', null, '');
+  newC();
 }
 
 /* =================== Mémoire =================== */
 const OK_ = 'cyber-memoire', SYM = ['outil-mdp','jeu-attaque','email','inject','norme','star','histoire-chiffrement','jeu-code'];
 let O = null;
 function viewMemo(){
-  return page('oK', 'oT', 'oL', 'jeu-memoire', `<div class="memo-top tally"><div><b id="o-mv">0</b><span>${g('moves')}</span></div><div><b id="o-tm">0 s</b><span>${g('time')}</span></div><div><b>${rec(store.get(OK_, null), '–')}</b><span>${g('best')}</span></div><button type="button" class="alt" id="o-new">${g('again')}</button></div>
-  <div class="memo" id="memo"></div><p class="g-msg" id="o-msg" aria-live="polite"></p><div id="g-board"></div>`);
+  return page('oK', 'oT', 'oL', 'jeu-memoire', `<div class="memo-top tally"><div><b id="o-mv">0</b><span>${g('moves')}</span></div><div><b id="o-tm">0 s</b><span>${g('time')}</span></div><div><b id="o-best">${rec(store.get(OK_, null), '–')}</b><span>${g('best')}</span></div><button type="button" class="alt" id="o-new">${g('again')}</button></div>
+  <div class="memo" id="memo"></div><p class="g-msg" id="o-msg" aria-live="polite"></p>`);
 }
 function newO(){
   O = {cards: [...SYM, ...SYM].sort(() => Math.random() - 0.5), open: [], done: new Set(), moves: 0, t0: 0, lock: false};
@@ -266,10 +238,10 @@ function initMemo(){
     O.moves++; $('#o-mv').textContent = O.moves;
     const [a, c] = O.open;
     if (O.cards[a] === O.cards[c]){ O.done.add(a); O.done.add(c); O.open = []; document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => x.classList.add('ok'));
-      if (O.done.size === O.cards.length){ const s = Math.round((Date.now() - O.t0) / 1000); $('#o-msg').textContent = g('done')(O.moves, s); const best = rec(store.get(OK_, null), null); if (!best || O.moves < best) store.set(OK_, O.moves); board('memoire', O.moves, g('moves').toLowerCase()); } }
+      if (O.done.size === O.cards.length){ const s = Math.round((Date.now() - O.t0) / 1000); $('#o-msg').textContent = g('done')(O.moves, s); const best = rec(store.get(OK_, null), null); if (!best || O.moves < best) store.set(OK_, O.moves); const ob = $('#o-best'); if (ob) ob.textContent = rec(store.get(OK_, null), '–'); } }
     else { O.lock = true; setTimeout(() => { document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', g('hidden')(+x.dataset.i + 1)); }); O.open = []; O.lock = false; }, 800); }
   });
-  newO(); board('memoire', null, '');
+  newO();
 }
 
 CY.route('jeu-morpion', viewMorpion, initMorpion);

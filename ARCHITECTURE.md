@@ -19,11 +19,9 @@
 |---|---|---|
 | `theme.js` | Thème (Nuit, Jour, Terminal, automatique) appliqué avant l'affichage | 0,5 |
 | `data.js` | Métadonnées **et corps** des 16 articles FR (TECH-08 : corps à sortir) | 34,5 |
-| `config.js` | Paramètres Supabase (adresse du projet et clé publique) | — |
 | `lazy.js` | Chargeur à la demande | 2,6 |
 | `ui-text.js` | Textes d'interface FR + EN | 14,2 |
 | `app.js` | Routeur, accueil, rubriques, et 3 outils (Risques, Vulnérabilités, Mot de passe) à sortir (TECH-09) | 46,2 |
-| `db.js` | Accès Supabase (TECH-02 : à ne charger que pour un classement) | 1,0 |
 | `parcours.js` | Parcours « Débuter » | 6,4 |
 | `search.js` | Recherche | 6,3 |
 | `hero.js` | Animation du haut de l'accueil | 8,1 |
@@ -81,7 +79,7 @@ Une balise inerte dans `index.html` déclare le module :
 
 ### Build statique
 - `node tools/static/build.mjs` régénère 51 contenus × 2 langues, les sommaires, `sitemap.xml` et les deux flux Atom. À relancer après chaque changement de contenu. Sortie reproductible : relancer sans changement ne modifie aucun fichier.
-- Il exige `jsdom` (non déclaré aujourd'hui, TECH-05 : `package.json` de développement prévu au Lot 1).
+- Il exige `jsdom`, déclaré en dépendance de développement dans `package.json` (version exacte, `package-lock.json`) : `npm ci` puis `node tools/static/build.mjs`. `node_modules/` n'est pas versionné (`.gitignore`) ; le site publié n'en dépend pas.
 - Il retire des pages statiques les scripts, formulaires et boutons. Un nouveau module doit vérifier qu'il ne laisse pas de morceaux cassés (ajouter ses classes à la liste de retrait si besoin).
 
 ### Stockage local
@@ -94,13 +92,13 @@ Une balise inerte dans `index.html` déclare le module :
 ## 4. Sécurité front-end et CSP
 
 CSP de `index.html` (balise meta) :
-`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: <projet Supabase>; worker-src 'self'; manifest-src 'self'; font-src 'self'; connect-src 'self' <projet Supabase>; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`
+`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`
 
 - `404.html` et pages statiques : `connect-src 'none'`.
 - `'unsafe-inline'` pour les styles reste nécessaire (72 attributs `style=` générés) ; objectif à terme : `el.style.setProperty` (TECH-16).
 - `frame-ancestors` est impossible en balise meta.
 - Toute nouvelle source doit être ajoutée à la CSP de `index.html` ; la règle du projet est de n'en ajouter aucune hors du site.
-- Supabase sera retiré de `img-src` quand l'appel inutile sera supprimé (TECH-02).
+- Depuis le lot R2 (19 déc. 2026) : aucun domaine tiers, ni en `img-src` ni en `connect-src` (classement public retiré). Le contrôle `qa/r1-check.mjs` compare les trois politiques (index, 404, pages statiques) à leur valeur attendue.
 - Règles de code : `esc()` partout, aucun `eval`, `new Function` ni `document.write`, aucun `target="_blank"`, liens externes en `rel="noopener"`.
 - Vérifié au Lot 0 : aucun secret dans le code ni dans l'historique ; fuzz sans injection (102 routes, 216 saisies, 940 clics).
 
@@ -112,18 +110,16 @@ CSP de `index.html` (balise meta) :
 ## 5. PWA et service worker
 
 - `manifest.webmanifest` : icônes 192 / 512 et masquables, `id`, `scope`, `start_url` relatifs.
-- `sw.js` : caches `cyber-pages-<version>` (pages, « réseau d'abord », 60 au plus) et `cyber-files-<version>` (fichiers, « cache d'abord », 160 au plus, 5 Mo par fichier). Page hors ligne bilingue sans script. Paramètres inconnus (utm…) jamais gardés. Supabase jamais mis en cache. Anciens caches supprimés à chaque nouvelle version.
+- `sw.js` : caches `cyber-pages-<version>` (pages, « réseau d'abord », 60 au plus) et `cyber-files-<version>` (fichiers, « cache d'abord », 160 au plus, 5 Mo par fichier). Page hors ligne bilingue sans script. Paramètres inconnus (utm…) jamais gardés. Aucune autre origine mise en cache. Anciens caches supprimés à chaque nouvelle version.
 - Défaut à corriger au Lot 1 (TECH-04) : le précache prend toutes les balises de `index.html`, y compris les modules à la demande (≈ 652 Ko gzip à chaque publication). Cible : précache ≤ poids de l'accueil ; les modules entrent en cache à leur première ouverture ; respect de `saveData`.
 - Les fichiers `.json` ne sont pas couverts par le filtre de fichiers du service worker : c'est une raison de livrer les scénarios des jeux en fichiers `.js`.
 
-## 6. Supabase (description seulement, rien n'est modifié)
+## 6. Ancienne base Supabase (classement public retiré le 19 déc. 2026)
 
-- **Usage** : classements publics de trois jeux (serpent, casse-code, mémoire) et une table d'images d'articles (`article_images`) que le site n'utilise pas (couvertures en SVG locaux).
-- **Accès** : `config.js` contient l'adresse du projet et la clé publique, publique par conception et protégée par les règles RLS ; un commentaire interdit d'y mettre la clé secrète. `db.js` fait les appels.
-- **Schéma** : `supabase/schema.sql` (tables, règle d'insertion ouverte, aucune purge).
-- **Protection préparée, non appliquée** : `supabase/protection.sql` (plages de scores plausibles, filtre de liens, limites d'envoi, purge des scores de plus de 90 jours via `pg_cron`).
-- **Constats** : appel à chaque visite (TECH-02), promesse de purge non tenue (TECH-01), classements falsifiables (TECH-03).
-- **Règle** : la base n'est jamais modifiée par l'équipe. Le code peut cesser l'appel inutile, sur oui du propriétaire du site. Pour les classements, deux options lui sont soumises (voir [BACKLOG.md](BACKLOG.md), A-01).
+- **État du site** : plus aucune connexion à Supabase ni à aucun autre service. Le classement public des jeux (serpent, casse-code, mémoire) est retiré (décision D-06) ; `config.js` et `db.js` sont supprimés ; chaque jeu garde seulement son record local (`cyber-serpent`, `cyber-cassecode`, `cyber-memoire`). La CSP n'autorise plus aucun domaine tiers.
+- **Base** : non modifiée par l'équipe. Les scores publiés avant le retrait y restent ; la page Confidentialité le dit et indique que leur retrait se demande par la page Contact.
+- **Scripts conservés pour le propriétaire du site** : `supabase/schema.sql` (tables, règle d'insertion ouverte, aucune purge), `supabase/protection.sql` (préparé, non appliqué), `supabase/nettoyage.sql` (requêtes de suppression, par exemple les scores d'un pseudo).
+- **Constats de l'audit réglés par le retrait** : TECH-01 (promesse de purge), TECH-02 (connexion à un tiers), TECH-03 (classements falsifiables).
 
 ## 7. Budget de performance (octets transférés, gzip)
 
@@ -166,5 +162,6 @@ Règle : **un lot qui dépasse son budget est refusé.** La mesure compte le cod
 
 ## 9. Tests
 
-- Aujourd'hui : banc jsdom et contrôles par lot hors dépôt, 7 tests unitaires dans `tests/` (voir [QA-REPORT.md](QA-REPORT.md)).
-- Prévu : banc versionné dans `tests/qa/` (Lot 1), tests de calcul par outil (Lot 5), intégration continue GitHub Actions (en attente du propriétaire du site).
+- **Versionnés** (lot R2, 19 déc. 2026, décision D-07) : `qa/` (banc jsdom `run.mjs` et 12 contrôles : offres et prix, adresse de contact, pages, quiz, articles, PWA, design system et contrastes, Lot 0-bis et retrait du classement, jeux lots 1 à 3, aucune requête réseau sur toutes les pages), lancés par `bash qa/all.sh [dossier]` (par défaut la racine du dépôt), et les tests unitaires de `tests/`. Aucun chemin de machine, aucune adresse écrite en dur : l'adresse publique est lue dans `index.html` (og:url), l'adresse de contact dans `data.js`. Les tirages au hasard des jeux sont rendus déterministes (graine fixe).
+- **Intégration continue** : `.github/workflows/tests.yml`, à chaque push sur `main` et à chaque pull request : `npm ci`, `bash qa/all.sh`, build statique, puis vérification que le build ne change aucun fichier. Droits en lecture seule, actions officielles épinglées par empreinte de commit, aucun secret, aucun service tiers. N'affecte pas GitHub Pages.
+- Prévu : tests de calcul par outil (Lot 5).

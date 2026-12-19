@@ -55,5 +55,3 @@
 .hist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
 .hist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hist i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:34px;margin-right:4px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line2)}
-.pub{display:flex;gap:8px;margin-top:10px}.pub input{flex:1}
-#g-board{margin-top:20px}

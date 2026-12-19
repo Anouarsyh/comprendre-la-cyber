@@ -1,0 +1,53 @@
+# Contrôles automatiques du site « Comprendre la cyber ».
+# Lancés à chaque push sur main et à chaque pull request. Ils ne publient rien : GitHub Pages continue de servir
+# la branche main telle quelle. Aucun secret, aucun service tiers, aucun envoi de données : les pages sont rendues
+# hors ligne dans jsdom ; le seul téléchargement est jsdom (npm ci, versions exactes de package-lock.json).
+#
+# Actions épinglées par empreinte de commit (SHA) et non par étiquette, pour qu'une étiquette déplacée ne change rien.
+# Source des empreintes (lues le 19 déc. 2026 avec `git ls-remote --tags` sur les dépôts officiels, étiquettes légères) :
+#   actions/checkout   v7.0.1 → 3d3c42e5aac5ba805825da76410c181273ba90b1  https://github.com/actions/checkout/releases/tag/v7.0.1
+#   actions/setup-node v7.2.0 → 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  https://github.com/actions/setup-node/releases/tag/v7.2.0
+# Pour mettre à jour : relire la page de la nouvelle version, puis remplacer l'empreinte ET le commentaire.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Installer jsdom (versions exactes de package-lock.json, sans script d'installation)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Contrôles qa/ (banc jsdom, syntaxe, CSP, jeux, PWA, contrastes…) et tests unitaires tests/*.test.mjs
+        run: bash qa/all.sh
+
+      - name: Build statique
+        run: node tools/static/build.mjs
+
+      - name: Le build ne change aucun fichier versionné (fr/, en/, sitemap.xml, flux)
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; echo "Le build a créé des fichiers non versionnés"; exit 1; }

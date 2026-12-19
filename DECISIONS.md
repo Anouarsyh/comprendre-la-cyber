@@ -10,7 +10,9 @@ Le Maître tranche dans son mandat ; tout ce qui touche à la base Supabase, aux
 | D-03 | 18 déc. 2026 | 3D chargée seulement au clic, avec une vue simple toujours disponible | En vigueur |
 | D-04 | 18 déc. 2026 | Identité Atelier ; thèmes Nuit, Jour, Terminal et automatique conservés | En vigueur |
 | D-05 | 18 déc. 2026 | Données fictives dans les jeux (identifiants DEMO) | En vigueur |
-| C-1 à C-8 | 18 déc. 2026, réunion de cadrage | Les 8 décisions du Maître après l'audit du Lot 0 | En vigueur |
+| C-1 à C-8 | 18 déc. 2026, réunion de cadrage | Les 8 décisions du Maître après l'audit du Lot 0 | En vigueur (C-6 complétée par D-06) |
+| D-06 | 19 déc. 2026 | Classements publics retirés du site ; la base n'est pas modifiée par l'équipe | En vigueur |
+| D-07 | 19 déc. 2026 | Contrôles versionnés dans `qa/` et lancés par GitHub Actions à chaque push et pull request | En vigueur |
 
 ---
 
@@ -80,6 +82,20 @@ Présents : Maître, Architecte, CISO, Designer, Ingénieur Front, QA, Veille. B
 ### C-8 · Pas de compte, pas de traceur, pas d'offre : progression locale
 - **Décision** : la progression reste dans le navigateur : un carnet de bord qui lit les données existantes, avec export et import JSON, et remise à zéro.
 - **Justification** : cohérent avec D-01 et D-02 ; la veille montre que le compte obligatoire est un frein et que les classements publics poussent la vitesse au détriment du raisonnement.
+
+---
+
+## Décisions du propriétaire du site (19 déc. 2026)
+
+### D-06 · Classements publics retirés du site ; la base n'est pas modifiée par l'équipe (19 déc. 2026)
+- **Décision** : le propriétaire du site retient l'option 2 de la question A-01 : les classements publics des jeux Serpent de données, Casse-code et Mémoire sont retirés du site. Les jeux gardent leur record local. `db.js` et `config.js` sont supprimés, la CSP n'autorise plus aucun domaine tiers. La base Supabase n'est pas modifiée par l'équipe : les scores publiés avant le retrait y restent, et la page Confidentialité le dit, avec la possibilité d'en demander le retrait par la page Contact.
+- **Justification** : règle d'un coup TECH-01 (promesse de purge non tenue), TECH-02 (connexion à un tiers) et TECH-03 (classements falsifiables, non modérés) ; cohérent avec D-01 (aucun service tiers) et C-8 (progression locale) ; la veille montre que les classements publics poussent la vitesse au détriment du raisonnement.
+- **Conséquences** : complète C-6 (l'équipe ne touche toujours pas à la base ; la décision sur les anciens scores revient au propriétaire du site). Le dossier `supabase/` reste dans le dépôt comme référence. Les contrôles vérifient l'absence de classement et de toute requête réseau.
+
+### D-07 · Contrôles automatiques versionnés et lancés par GitHub Actions (19 déc. 2026)
+- **Décision** : le propriétaire du site retient la question A-02 : les contrôles utiles sont versionnés dans `qa/`, jsdom est déclaré en dépendance de développement (version exacte, `package-lock.json`), et le workflow `.github/workflows/tests.yml` lance à chaque push sur `main` et à chaque pull request les contrôles, les tests unitaires, le build statique et la vérification que le build ne change rien.
+- **Justification** : TECH-05 (la qualité reposait sur un environnement de travail éphémère) ; un contrôle automatique avant chaque publication.
+- **Conséquences** : droits du workflow en lecture seule, aucune action tierce hors `actions/checkout` et `actions/setup-node`, épinglées par empreinte de commit ; aucun secret, aucun service tiers ; GitHub Pages n'est pas affecté (`node_modules/` ignoré). Un lot qui casse un contrôle doit le corriger, ou adapter le contrôle en le justifiant.
 
 ---
 

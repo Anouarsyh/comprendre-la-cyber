@@ -30,7 +30,8 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 - `pro.js` et `pro.css` : la page « Services » pour les professionnels (offres, déroulé, engagements, questions fréquentes), le bandeau de l’accueil, le formulaire « Demande de devis » de la page Contact (il prépare un email avec un lien mailto:, rien n’est envoyé ni enregistré ; il n’apparaît que si `email` est rempli dans `data.js`) et les pages « Mentions légales » et « Confidentialité ». Le tarif, le nom et l’email ne s’affichent que s’ils sont renseignés
 - `search.js` : la recherche rapide sur tout le site (bouton loupe, touche « / », Ctrl+K ou Cmd+K) ; l'index est construit dans le navigateur à partir des contenus, rien n'est envoyé
 - `article.js` : les compléments des pages d'articles (temps de lecture, sommaire construit à partir des intertitres, boutons « Copier le lien » et « Partager » sans service tiers)
-- `config.js`, `db.js`, `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : la base de données gratuite (voir plus bas)
+- `supabase/schema.sql`, `supabase/protection.sql`, `supabase/nettoyage.sql` : scripts de l'ancienne base du classement public, retiré du site le 19 décembre 2026 (voir plus bas)
+- `qa/`, `tests/`, `package.json`, `.github/workflows/tests.yml` : les contrôles automatiques (voir « Tests automatiques » plus bas) ; ils ne sont jamais chargés par le site
 - `theme.js` : applique le thème choisi avant l'affichage, pour éviter un éclair de couleur au chargement
 - `lazy.js` : charge à la demande les scripts propres à un outil ou à un jeu, et `data-en.js` seulement pour l'anglais. Dans `index.html`, ces fichiers sont dans des balises `<script … type="text/x-lazy" data-routes="…" data-css="…">` que le navigateur ne télécharge pas : un nouvel outil ou jeu lourd s'ajoute de la même façon (ses routes dans `data-routes`, sa feuille de style dans `data-css`). Depuis le lot « vitesse », le quiz, le glossaire, les fiches mémo, les compléments et outils des articles (`extras.js`, `article.js`) et les pages contact et légales (`pro.js`) sont aussi chargés à la demande : `data-routes` accepte un préfixe (`article-*`), `data-ready` nomme ce que le module crée (`CY.QUIZ`…) pour savoir s'il est déjà là, `data-need="search"` le charge à l'ouverture de la recherche. Les modules ajoutent leurs pages de recherche avec `CY.addPages(fn)` ; leurs `CY.hooks` gardent l'ordre des balises de `index.html`
 - `images/og.png` : l'image affichée quand un lien du site est partagé (1200 × 630) ; `images/favicon.svg`, `images/favicon-32.png` et `images/apple-touch-icon.png` : les icônes d'onglet et d'écran d'accueil. Les images PNG se refont depuis leurs sources dans `tools/og/` avec `node tools/og/render.mjs` (mode d'emploi en tête du script)
@@ -54,36 +55,35 @@ Dans `data.js`, copie un bloc de la liste `ARTICLES`, change `slug` (sans espace
 Le nouvel article apparaît tout seul dans le menu, le pied de page et la rubrique. Pour le relier à des outils et des jeux (bloc « Pour aller plus loin »), ajoute une ligne dans `REL` dans `app.js`. Les trois parcours de l'accueil se règlent dans `paths`, dans le même fichier.
 
 
-## Base de données gratuite (facultative)
+## Base de données : ancien classement (retiré du site)
 
-Deux niveaux, tous deux gratuits :
+Depuis le 19 décembre 2026, le site n'utilise plus aucune base de données : le classement public des jeux (Serpent de données, Casse-code, Mémoire) a été retiré, `config.js` et `db.js` ont été supprimés, et chaque jeu garde seulement son record dans le navigateur du visiteur. Le site est 100 % statique ; son seul hébergeur est GitHub Pages (limites : dépôt conseillé sous 1 Go, environ 100 Go de trafic par mois, fichiers de moins de 100 Mo).
 
-1. **Sans rien faire** : GitHub Pages héberge déjà les fichiers du dépôt. Les images vont dans `images/`, les records des jeux sont gardés dans le navigateur de chaque visiteur. Limites de GitHub Pages : dépôt conseillé sous 1 Go, environ 100 Go de trafic par mois, fichiers de moins de 100 Mo.
-2. **Avec Supabase** (base PostgreSQL hébergée, offre gratuite) : images des articles stockées en ligne et modifiables sans toucher au code, classement public des meilleurs scores des jeux. Limites de l'offre gratuite au moment de l'écriture : 500 Mo de base, 1 Go de stockage de fichiers, 2 projets ; un projet sans activité pendant une semaine est mis en pause (on le relance d'un clic). Vérifie les chiffres à jour sur leur page de tarifs.
+Les scores publiés avant ce changement restent dans la base Supabase de l'ancien classement : l'équipe ne modifie pas cette base. Le dossier `supabase/` garde les scripts SQL d'origine pour le propriétaire du site :
+- `supabase/schema.sql` : tables `article_images` et `scores` et leurs règles de sécurité ;
+- `supabase/protection.sql` : contrôles, limites d'envoi et nettoyage automatique (préparé, non appliqué) ;
+- `supabase/nettoyage.sql` : requêtes prêtes pour supprimer des scores (par exemple ceux d'un pseudo, sur demande de retrait).
 
-Pour brancher Supabase : suis les 4 étapes en haut du fichier `config.js`. Le fichier `supabase/schema.sql` crée les tables `article_images` et `scores` avec leurs règles de sécurité (lecture publique ; les visiteurs peuvent seulement ajouter un score, jamais modifier ni supprimer).
+Pour retirer un score à la main : Supabase > Table Editor > table `scores`, coche les lignes, puis Delete.
 
-Ensuite, lance `supabase/protection.sql` de la même façon. Il protège la table des scores sans rien changer au site :
-- **contrôles :** pseudo de 1 à 20 caractères sans lien ni symbole, et un score possible pour chaque jeu ;
-- **limite de rythme :** 2 scores par minute pour un même pseudo dans un même jeu, 20 par minute pour tout le site ;
-- **nettoyage automatique chaque nuit :** scores de plus de 90 jours supprimés, puis seulement les 100 meilleurs gardés par jeu (il faut activer l'extension pg_cron dans Database > Extensions avant de lancer le script).
+## Tests automatiques
 
-Le fichier se termine par les lignes qui annulent tout, si besoin.
+Les contrôles du site sont dans `qa/` et les tests unitaires dans `tests/`. Ils ne sont jamais chargés par le site.
 
-### Supprimer des données
+1. Installer Node.js 22, puis, à la racine du dépôt : `npm ci` (installe jsdom à la version exacte de `package-lock.json`, dans `node_modules/`, qui n'est pas publié).
+2. Tout lancer : `bash qa/all.sh` (ou un seul contrôle : `node qa/run.mjs`). Un dossier peut être donné en argument ; par défaut, la racine du dépôt.
+3. Après un changement de contenu : `node tools/static/build.mjs`, puis vérifier que `git status` ne montre que les changements voulus.
 
-- **À la main :** Supabase > Table Editor > table `scores`, coche les lignes, puis Delete.
-- **En SQL :** le fichier `supabase/nettoyage.sql` donne des requêtes prêtes : voir la place utilisée, supprimer les scores d'un pseudo ou de plus de 90 jours, ne garder que les 20 meilleurs par jeu, et le faire automatiquement chaque nuit.
-
-Un score prend environ 100 octets : même 100 000 scores restent loin des 500 Mo de l'offre gratuite. Ce qui remplit vite un compte gratuit, ce sont les images : garde-les sous 300 Ko chacune (format JPG ou WebP).
+GitHub Actions lance les mêmes commandes à chaque push sur `main` et à chaque pull request (`.github/workflows/tests.yml`), en lecture seule, sans secret ni service tiers. Le résultat s'affiche dans l'onglet « Actions » du dépôt.
 
 ## Sécurité du site
 
-`index.html` déclare une politique de sécurité du contenu (CSP, balise `<meta http-equiv="Content-Security-Policy">`). Elle n'autorise que les fichiers du site lui-même, plus la base Supabase du projet pour les données et les images. Aucun script écrit directement dans le HTML ne s'exécute : tout le code est dans des fichiers `.js`.
+`index.html` déclare une politique de sécurité du contenu (CSP, balise `<meta http-equiv="Content-Security-Policy">`). Elle n'autorise que les fichiers du site lui-même (`'self'`) : aucune autre adresse. Aucun script écrit directement dans le HTML ne s'exécute : tout le code est dans des fichiers `.js`.
 
 Si tu ajoutes une ressource venue d'ailleurs, ajoute son adresse dans la bonne règle, sinon le navigateur la bloque :
 - une image hébergée ailleurs : `img-src` ;
-- un autre service appelé par le code : `connect-src` ;
-- si tu changes de projet Supabase, remplace son adresse dans `connect-src`.
+- un autre service appelé par le code : `connect-src`.
+
+Le site n'en a besoin d'aucun : ajouter un service tiers demande aussi de mettre à jour la page Confidentialité (`pro.js`).
 
 GitHub Pages ne permet pas d'envoyer des en-têtes de sécurité : la balise est la seule façon de poser cette politique. La règle `frame-ancestors` (interdire l'affichage du site dans un cadre) ne fonctionne qu'en en-tête, elle n'est donc pas posée.

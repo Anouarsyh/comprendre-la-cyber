@@ -537,7 +537,6 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 .tally > div{flex:1;min-width:80px;text-align:center;padding:12px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
 .tally b{display:block;font-size:26px;font-family:var(--mono)}.tally span{font-size:12.5px;color:var(--mute)}
 /* morpion, serpent, code, mémoire : styles dans game-memoire.css, chargée avec games.js */
-.lb{margin:8px 0;padding-left:22px}.lb li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
 
 /* images symboliques des outils et des jeux */
 .pic-card{padding:0 0 var(--space-5)}

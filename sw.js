@@ -6,7 +6,7 @@
      Leurs adresses portent ?v=… : une nouvelle publication change l'adresse, donc jamais de vieux fichier.
    - Deux caches par version (pages, fichiers) ; à l'activation, les caches des versions précédentes sont effacés.
    - Rien d'autre n'est gardé : seulement le site lui-même (même origine, dans son dossier), en GET,
-     sans paramètre inconnu dans l'adresse (utm_…, fbclid… : jamais gardés), jamais Supabase ni un autre site.
+     sans paramètre inconnu dans l'adresse (utm_…, fbclid… : jamais gardés), jamais un autre site.
    - Taille bornée : nombre d'entrées limité par cache, fichiers de plus de 5 Mo ignorés.
    Rien n'est envoyé nulle part : tout reste dans le navigateur du visiteur.
    ========================================================= */
@@ -122,7 +122,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;                                   // jamais de POST ni d'autre méthode
   if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
   let u; try { u = new URL(req.url); } catch (err) { return; }
-  if (u.origin !== self.location.origin || !u.href.startsWith(SCOPE)) return;   // autre site (Supabase…) : le navigateur s'en charge
+  if (u.origin !== self.location.origin || !u.href.startsWith(SCOPE)) return;   // autre site : le navigateur s'en charge
   if (req.headers && req.headers.get('range')) return;
   if (req.mode === 'navigate') { e.respondWith(page(e, req, u)); return; }
   if (!keepable(u)) return;                                           // paramètres inconnus : pas de copie

@@ -70,7 +70,7 @@ Préparé sur une branche, publié sur oui du propriétaire du site (décision 1
 | L1-14 | Retirer ou réutiliser les textes `paths` morts | EXP-25 | — | P3 | S | À faire |
 | L1-15 | Glossaire complété pour les jeux et outils à venir (SSVC, EDR, SIEM, IOC, faux positif, confinement, éradication, EOL/EOS, support étendu, RTO/RPO, TTP/ATT&CK) | CT-13 | D E P | P2 | M | À faire |
 | L1-16 | Service worker : précharger seulement l'accueil, modules en cache à la première ouverture, respect de `saveData`, contrôle « précache ≤ accueil » | TECH-04 | D E P | P1 | S | À faire |
-| L1-17 | Banc de tests versionné dans `tests/qa/`, chemins relatifs, `package.json` avec jsdom épinglé (développement seulement) ; scripts obsolètes retirés | TECH-05 | — | P1 | M | À faire |
+| L1-17 | Banc de tests versionné dans `qa/` (racine du site en argument, aucun chemin de machine), `package.json` avec jsdom épinglé (développement seulement), workflow GitHub Actions ; scripts obsolètes non repris | TECH-05 | — | P1 | M | Fait (lot R2, 19 déc. 2026, D-07) |
 | L1-18 | Budget de performance mesuré par un script versionné, polices et images comprises | TECH-27, TECH-12 (mesure), décision 5 | D E P | P2 | S | À faire |
 | L1-19 | Documentation : ARCHITECTURE.md (fait au Lot 0), ligne `pro.js` du README à corriger | TECH-26 | — | P2 | S | En cours |
 
@@ -136,7 +136,7 @@ Architecture : approche A, moteur de scénario commun construit avec Incident Ro
 | L5-15 | Poids : corps d'articles hors de data.js (TECH-08), outils sortis d'app.js (TECH-09), CSS morte retirée et Atelier fondu dans style.css (TECH-10), sous-ensemble de police mono (TECH-12), données d'article par langue (TECH-13) ; objectif accueil ≤ 250 Ko gzip tout compris | TECH-08, 09, 10, 12, 13, décision 5 | D E P | P2 | M chacun | À faire |
 | L5-16 | Migration de game-ia et game-verif sur le moteur commun, sous tests de non-régression | TECH-11, décision 3 | D E | P2 | M | À faire |
 | L5-17 | Fuzz XSS (`xss-fuzz`, `xss-stockee`) et contrôle des motifs de secrets dans le banc versionné | TECH-15, TECH-25 | — | P2 / P3 | S | À faire |
-| L5-18 | CSP : documenter, puis viser le retrait de `'unsafe-inline'` pour les styles ; retirer Supabase de `img-src` après 0B-02 | TECH-16 | — | P3 | M | À faire |
+| L5-18 | CSP : documenter, puis viser le retrait de `'unsafe-inline'` pour les styles (Supabase retiré de `img-src` et `connect-src` au lot R2) | TECH-16 | — | P3 | M | À faire |
 | L5-19 | Observateurs de mutations limités aux nœuds ajoutés ; zones de jeu en `data-notypo` | TECH-20 | D | P3 | S | À faire |
 | L5-20 | Noms de fichiers avec empreinte générés par le build (fin du mélange de versions et du cache vidé à chaque publication) | TECH-21 | D E P | P3 | M | À faire |
 | L5-21 | 404 au style Atelier (après fusion d'Atelier dans style.css) ; manifeste | TECH-22 | D | P3 | S | À faire |
@@ -193,6 +193,6 @@ Idées écartées par la veille : classements publics, séries quotidiennes culp
 
 | ID | Sujet | Options | Source | Statut |
 |---|---|---|---|---|
-| A-01 | Classements publics | (1) appliquer `supabase/protection.sql` (avec pg_cron) ; ou (2) retirer les classements publics et garder les records locaux, ce qui règle aussi TECH-01 et TECH-02. L'équipe recommande l'option 2. La base n'est pas modifiée sans lui. | TECH-01, TECH-03, décision 6 | En attente du propriétaire du site |
-| A-02 | Intégration continue GitHub Actions | Workflow qui lance la vérification de syntaxe, les tests unitaires, le banc jsdom et le contrôle du build à chaque push et PR. N'affecte pas GitHub Pages. | TECH-05, TECH-23 | En attente du propriétaire du site |
+| A-01 | Classements publics | Option 2 retenue : classements publics retirés du site, records locaux gardés ; la base n'est pas modifiée par l'équipe. | TECH-01, TECH-02, TECH-03, décision 6 | Décidé le 19 déc. 2026 (D-06), fait au lot R2 |
+| A-02 | Intégration continue GitHub Actions | Workflow `.github/workflows/tests.yml` : `npm ci`, contrôles `qa/`, tests unitaires, build statique et contrôle qu'il ne change rien, à chaque push sur `main` et à chaque PR. N'affecte pas GitHub Pages. | TECH-05, TECH-23 | Décidé le 19 déc. 2026 (D-07), fait au lot R2 |
 | A-03 | Délais NIS 2 | Aucun délai NIS 2 affiché tant que le texte de l'article 23 n'a pas été ouvert et daté par le CISO. Sources CISO en attente. | Audit contenus (NIS 2 non vérifié) | En attente du propriétaire du site |

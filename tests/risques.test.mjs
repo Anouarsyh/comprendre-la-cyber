@@ -20,7 +20,7 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
-['data.js', 'extras.js', 'config.js', 'ui-text.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
+['data.js', 'extras.js', 'ui-text.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
 const M = ctx.CY && ctx.CY.riskMigrate;
 assert.equal(typeof M, 'function', 'CY.riskMigrate is exposed');
 const plain = x => JSON.parse(JSON.stringify(x));

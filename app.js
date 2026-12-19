@@ -1306,7 +1306,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#th-men
 new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-l])').forEach(c => { const tb = c.closest('table'); c.dataset.l = tb.rows[0].cells[c.cellIndex]?.textContent || ''; })).observe(main, {childList:true, subtree:true});
 /* même page, autre section (#article-slug/s-…) : on défile sans redessiner la page */
 window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
-/* ---------- shared API for the extra modules (games.js, lab.js, db.js) ---------- */
+/* ---------- shared API for the extra modules (games.js, lab.js…) ---------- */
 /* Page hooks and search pages added by the modules run in the order of their <script> tags in index.html,
    even when a module arrives later on demand (lazy.js): an article is then built exactly as before. */
 const ordOf = () => {
