@@ -229,7 +229,7 @@ const T = {
  fr: {
   kick:'Jeu pédagogique', title:'Vérifier avant d’agir',
   lead:'Un SMS « de la banque », un appel « de la direction », une visio un peu floue, un email de fournisseur : on vous demande un virement, un code ou un changement de RIB. Exécuter, rappeler sur un numéro connu, demander une double validation ou signaler ?',
-  modeL:'Niveau', modes:{perso:'Vie perso', travail:'Travail'},
+  modeL:'Contexte', modes:{perso:'Vie perso', travail:'Travail'},
   modeD:{perso:'Banque, colis, proches, petites annonces : les demandes du quotidien.', travail:'Virements, fournisseurs, RIB, support informatique : les demandes au bureau.'},
   round:(a, b) => `Scénario ${a} sur ${b}`, score:'Score', pts:n => `${n.toLocaleString('fr-FR')} pts`, streak:'Série', best:'Record', none:'aucun',
   ch:{sms:'SMS', call:'Appel', video:'Visio', email:'Email', chat:'Message', app:'Application', popup:'Fenêtre du navigateur'},
@@ -246,7 +246,7 @@ const T = {
   sumT:'Les leçons à retenir', sumL:'Les scénarios où votre décision n’était pas la meilleure, avec le réflexe à garder.', sumAll:'Aucune leçon manquée. Les quatre réflexes que vous avez appliqués :',
   reflexes:['Une voix, une image ou une adresse peuvent être imitées : on vérifie par un autre canal.', 'On rappelle sur un numéro déjà connu, jamais sur celui donné dans le message.', 'Un code reçu par SMS ou dans une application ne se donne à personne.', 'Un changement de RIB ou un nouveau bénéficiaire passe par la double validation.'],
   recapT:'Vos huit scénarios', okL:'bonne procédure', midL:'prudent', koL:'à revoir',
-  again:'Rejouer avec d’autres scénarios', toOther:{perso:'Passer au niveau Travail', travail:'Passer au niveau Vie perso'},
+  again:'Rejouer avec d’autres scénarios', toOther:{perso:'Passer au contexte Travail', travail:'Passer au contexte Vie perso'},
   more:'Lire l’article sur la fraude au président', more2:'Lire l’article sur le faux conseiller bancaire',
   src:'Pour aller plus loin : les fiches « fraude au président » et « faux conseiller bancaire » de cybermalveillance.gouv.fr, et le guide du NCSC (Royaume-Uni) sur la compromission de messagerie d’entreprise.',
   fict:'Personnes, entreprises, adresses et montants fictifs, pour l’exercice. Aucun numéro de téléphone n’est affiché. Aucune donnée ne quitte votre navigateur.'
@@ -255,7 +255,7 @@ const T = {
  en: {
   kick:'Educational game', title:'Check before you act',
   lead:'A text “from the bank”, a call “from the boss”, a slightly blurry video call, a supplier’s email: you are asked for a transfer, a code or new bank details. Go ahead, call back on a known number, ask for a second approval, or report it?',
-  modeL:'Level', modes:{perso:'Personal life', travail:'Work'},
+  modeL:'Setting', modes:{perso:'Personal life', travail:'Work'},
   modeD:{perso:'Bank, parcels, family, classified ads: everyday requests.', travail:'Transfers, suppliers, bank details, IT support: requests at the office.'},
   round:(a, b) => `Scenario ${a} of ${b}`, score:'Score', pts:n => `${n.toLocaleString('en-GB')} pts`, streak:'Streak', best:'Best', none:'none',
   ch:{sms:'Text message', call:'Phone call', video:'Video call', email:'Email', chat:'Message', app:'App', popup:'Browser window'},
@@ -272,7 +272,7 @@ const T = {
   sumT:'Lessons to remember', sumL:'The scenarios where your decision was not the best one, with the reflex to keep.', sumAll:'No lesson missed. The four reflexes you applied:',
   reflexes:['A voice, a picture or an address can be imitated: check through another channel.', 'Call back on a number you already know, never the one given in the message.', 'A code received by text or in an app is given to nobody.', 'New bank details or a new payee go through a second approval.'],
   recapT:'Your eight scenarios', okL:'right procedure', midL:'careful', koL:'to review',
-  again:'Play again with other scenarios', toOther:{perso:'Switch to the Work level', travail:'Switch to the Personal life level'},
+  again:'Play again with other scenarios', toOther:{perso:'Switch to the Work setting', travail:'Switch to the Personal life setting'},
   more:'Read the article on CEO fraud', more2:'Read the article on fake bank advisers',
   src:'Further reading: the “CEO fraud” and “fake bank adviser” guidance from cybermalveillance.gouv.fr (France), and the NCSC (UK) guidance on business email compromise.',
   fict:'Fictional people, companies, addresses and amounts, for practice. No phone number is shown. No data leaves your browser.'

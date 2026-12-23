@@ -343,12 +343,17 @@ const Core = (() => {
     let grade = GRADES.find(([, min]) => score >= min)[0];
     /* A+ seulement si aucun contrôle principal ne manque */
     if (grade === 'A+' && main.some(c => c.status === 'missing')) grade = 'A';
-    const empty = !p.headers.length;
+    /* lot 0 : pas de note sous 2 en-têtes reconnus, ni pour une adresse web ou un domaine collés */
+    const known = p.headers.filter(h => KNOWN.has(h.name) || /^(x|sec|access-control|cross-origin)-/.test(h.name)).length;
+    const raw = typeof input === 'string' ? input.trim() : '';
+    const url = !!raw && raw.split(/\s+/).length <= 3 && raw.split(/\s+/).every(x => /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,63}\.?(?::\d{1,5})?(?:[\/?#]\S*)?$/i.test(x));
+    const empty = !p.headers.length || url;
+    const few = !empty && known < 2;
     const count = st => main.filter(c => c.status === st).length;
     /* protections présentes (même mal réglées) : le verdict F ne doit pas dire « aucune » s’il y en a.
        Un cookie ne compte que s’il porte au moins une protection ; la fuite d’informations n’est pas une protection. */
     const present = main.filter(c => c.id !== 'leak' && c.status !== 'missing' && (c.id !== 'cookies' || c.cookies.some(x => x.score > 0))).map(c => c.id);
-    return {parsed: p, checks, possible, earned, base, bonus, host, penalty, score, grade: empty ? null : grade, empty, present,
+    return {parsed: p, checks, possible, earned, base, bonus, host, penalty, score, grade: empty || few ? null : grade, empty, url, few, known, present,
       counts: {good: count('good'), warn: count('warn'), missing: count('missing')}};
   }
   return {parse, analyse, cspParse, cookieParse, GRADES, MAIN, HALF_YEAR};
@@ -461,6 +466,8 @@ const S = {
   empty: 'Aucun en-tête reconnu. Collez des lignes au format Nom: valeur, par exemple content-type: text/html.',
   announce: (g, s, c) => `Analyse terminée. Note ${g}, ${s} sur 100. ${c}.`,
   emptyAnn: 'Aucun en-tête reconnu.',
+  url: 'Cet outil ne visite aucun site : il lit seulement les en-têtes que vous collez. Copiez-les depuis votre navigateur (voir plus haut) ou avec cette commande :',
+  few: n => `${n ? 'Un seul en-tête reconnu' : 'Aucun en-tête reconnu'} : il en faut au moins 2 pour une note. Collez toute la réponse du serveur.`,
   notes: {
     status: (code, line) => `Ligne d’état lue : ${line}.`,
     redirect: code => `Code ${code} : c’est une redirection. Analysez aussi les en-têtes de la page finale, qui peuvent être différents.`,
@@ -625,6 +632,8 @@ const S = {
   empty: 'No header recognised. Paste lines formatted as Name: value, for example content-type: text/html.',
   announce: (g, s, c) => `Check complete. Grade ${g}, ${s} out of 100. ${c}.`,
   emptyAnn: 'No header recognised.',
+  url: 'This tool does not visit any site: it only reads the headers you paste. Copy them from your browser (see above) or with this command:',
+  few: n => `${n ? 'Only one header recognised' : 'No header recognised'}: at least 2 are needed for a grade. Paste the server’s whole response.`,
   notes: {
     status: (code, line) => `Status line read: ${line}.`,
     redirect: code => `Code ${code}: this is a redirect. Also check the headers of the final page, which may differ.`,
@@ -859,11 +868,13 @@ function analyse(announce){
   const r = LAST = Core.analyse(ta.value);
   STATE.done = true;
   const err = $('#se-errbox');
-  if (r.empty){
+  if (r.empty || r.few){
     /* état « erreur » : message relié au champ, notes de lecture dessous */
-    err.innerHTML = CY.tpAlert('err', 'se-err', esc(s('empty'))) + (r.parsed.junk.length ? `<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    const u = r.url ? (/^https?:\/\//i.test(ta.value.trim()) ? ta.value.trim().split(/\s+/)[0] : 'https://' + ta.value.trim().split(/\s+/)[0]) : '';
+    const msg = r.url ? `${esc(s('url'))}<br><code class="mono">curl -I ${esc(u)}</code>` : r.few ? esc(s('few')(r.known)) : esc(s('empty'));
+    err.innerHTML = CY.tpAlert('err', 'se-err', msg) + (!r.url && r.parsed.junk.length ? `<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
     CY.tpField(ta, 'se-err', true); zones(); CY.tstate('erreur');
-    if (announce) live(s('emptyAnn'));
+    if (announce) live(r.url ? s('url') : r.few ? s('few')(r.known) : s('emptyAnn'));
     return;
   }
   err.innerHTML = ''; CY.tpField(ta, 'se-err', false);

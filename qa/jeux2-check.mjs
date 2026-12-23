@@ -159,8 +159,11 @@ for (const lang of ['fr', 'en']) {
   ok($('#ao-mail svg.ao-mail-svg') && $$('#ao-mail .ao-gate').length === 3 && $$('#ao-mail .ao-dest').length === 3 && $$('#ao-mail .ao-env').length === 2, `${lang} 3 schéma : 3 contrôles, 3 destinations, 2 emails`);
   const sum = () => flat($('#ao-mail-sum').textContent);
   const DN = FR ? {inbox: 'boîte de réception', junk: 'courrier indésirable', reject: 'rejeté'} : {inbox: 'inbox', junk: 'junk folder', reject: 'rejected'};
-  const spoofTo = dn => flat($('#ao-mail-sum .ao-l1').textContent).includes('→ ' + dn);
-  ok(spoofTo(DN.inbox) && /décide seul|decides on its own/.test(sum()), `${lang} 3 champs vides : pas de DMARC, le serveur décide seul (« ${flat($('#ao-mail-sum .ao-l1').textContent)} »)`);
+  const spoofTo = dn => flat(($('#ao-mail-sum .ao-l1') || {textContent: ''}).textContent).includes('→ ' + dn);
+  /* lot 0 (23 déc.) : champs vides, aucun verdict (avant : « ne passe ni SPF ni DKIM ») ; le schéma reste neutre */
+  ok(!sum() && !/ni SPF ni DKIM|neither SPF nor DKIM/.test(flat($('#ao-mail-why').textContent)) && /Collez vos enregistrements|Paste your records/.test(flat($('#ao-mail-why').textContent)), `${lang} 3 champs vides : aucun verdict, schéma neutre (« ${flat($('#ao-mail-why').textContent)} »)`);
+  await (async () => { const e = $('#em-spf'); e.value = 'v=spf1 -all'; fire(w, e, 'input'); await sleep(520); })();
+  ok(spoofTo(DN.inbox) && /décide seul|decides on its own/.test(sum()), `${lang} 3 SPF seul : pas de DMARC, le serveur décide seul (« ${flat($('#ao-mail-sum .ao-l1').textContent)} »)`);
   $('.em-ex [data-ex="strong"]').click(); await sleep(30);
   ok(spoofTo(DN.reject) && flat($('#ao-mail-sum .ao-l0').textContent).includes('→ ' + DN.inbox), `${lang} 3 exemple solide (p=reject) : usurpation rejetée, email légitime livré`);
   $('.em-ex [data-ex="weak"]').click(); await sleep(30);
@@ -222,7 +225,7 @@ for (const lang of ['fr', 'en']) {
   ok(A.xOf(1) < A.xOf(86400) && A.xOf(86400) < A.xOf(3155760000) && Math.abs((A.xOf(10) - A.xOf(1)) - (A.xOf(100) - A.xOf(10))) < 1e-9, `${lang} 5 échelle logarithmique`);
   const before = race.textContent;
   $('#lb-pw').value = 'ZzTest-Visiteur-42'; fire(w, $('#lb-pw'), 'input');
-  ok(race.textContent === before && !race.textContent.includes('ZzTest') && !race.textContent.includes(FR ? 'Soleil2024' : 'Sunshine2024'), `${lang} 5 jamais le mot de passe tapé par le visiteur`);
+  ok(race.textContent === before && !race.textContent.includes('ZzTest') && !race.textContent.includes(FR ? 'soleil2026' : 'sunshine2026'), `${lang} 5 jamais le mot de passe tapé par le visiteur`);
 
   /* ---------- 6. Matrice des risques ---------- */
   await go('outil-risques');
@@ -261,7 +264,7 @@ for (const lang of ['fr', 'en']) {
   await sleep(300);
   ok($('.ao-orbit-cap').textContent === c1, 'fr 8 anneau immobile');
   pp.click();
-  ok($('.ao-orbit-cap').textContent !== c1 && /étape 2/.test(flat($('.ao-orbit-cap').textContent)), 'fr 8 « Étape suivante » avance d’une étape');
+  ok($('.ao-orbit-cap').textContent !== c1 && flat($('.ao-orbit-cap').textContent).endsWith(': ' + w.CY.D().CYCLE[1].nom) && !/étape \d/.test(flat($('.ao-orbit-cap').textContent)), 'fr 8 « Étape suivante » avance d’une étape (lot 0 : la légende nomme la phase, sans second compteur)');
   await go('outil-labo');
   ok($$('#ao-race .ao-run.done').length === 2 && $$('#ao-race .ao-val').every(t => t.textContent), 'fr 8 course : résultat final affiché sans animation');
   ok(!errors.length, `fr 8 aucune erreur JavaScript ${errors.slice(0, 2).join(' | ')}`);

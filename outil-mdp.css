@@ -17,3 +17,4 @@
 .pw-finds li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
 .pw-finds li .pill{flex:none;margin-top:1px}
 .pw-tip{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--a2);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;font-size:14px;color:var(--mute)}
+.pw-vd{margin:0 0 6px;font-weight:600}.pw-vd .pill{font-size:15px}

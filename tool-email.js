@@ -395,7 +395,12 @@ function analyse(inp){
   [S, D, K].forEach(x => x.f.sort((a, b) => SEV.indexOf(a.sev) - SEV.indexOf(b.sev)));
   return {domain, domainBad: !!String(inp.domain || '').trim() && !domain, spf: S, dmarc: D, dkim: K, grade: grade(S, D, K), issues: issuesOf(S, D, K)};
 }
-const Core = {analyse, spf, dmarc, dkim, lines, rsaBits};
+/* lot 0 : domaine ou adresse collés au lieu d’un enregistrement TXT : rien à noter */
+const looksAddr = v => { const x = String(v || '').trim(); return !!x && !/[\s=;"]/.test(x) && /^(?:[a-z][a-z0-9+.-]*:(?:\/\/)?)?(?:[^\s@\/:]+@)?(?:[a-z0-9_-]+\.)+[a-z]{2,63}\.?(?::\d{1,5})?(?:[\/?#]\S*)?$/i.test(x); };
+const addrFields = inp => ['spf', 'dmarc', 'dkim'].filter(k => looksAddr(inp[k]));
+const addrDomain = v => String(v || '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:(?:\/\/)?/, '').replace(/^[^@\/]*@/, '').replace(/[\/?#:].*$/, '').replace(/^_dmarc\.|^[^.]+\._domainkey\./, '').replace(/\.$/, '');
+const hasRecord = inp => ['spf', 'dmarc', 'dkim'].some(k => String(inp[k] || '').trim() && !looksAddr(inp[k]));
+const Core = {analyse, spf, dmarc, dkim, lines, rsaBits, looksAddr, addrFields, addrDomain, hasRecord};
 globalThis.EmailAuthCore = Core;
 
 /* Exemples fictifs (domaine réservé example.com, adresses de documentation 192.0.2.0/24, clés générées pour l’occasion) */
@@ -473,6 +478,7 @@ const S = {
   whyLimit: 'Limite : ces protections n’arrêtent pas un domaine sosie (entrepr1se.example au lieu de entreprise.example), ni un compte réellement piraté. Une procédure de vérification des virements reste indispensable.',
   whyRead: 'Lire : la fraude au président à l’heure des deepfakes', whyGame: 'S’entraîner à repérer le phishing', whyXray: 'Côté réception : radiographier un email suspect',
   emptyAll: 'Collez au moins un enregistrement (SPF ou DMARC), ou chargez un exemple.',
+  addr: 'Vous avez collé un domaine ou une adresse, pas un enregistrement : aucune note. Cet outil ne consulte pas le DNS. Collez la valeur TXT (v=spf1…, v=DMARC1… ou v=DKIM1…), affichée par votre hébergeur DNS ou par :',
   repT: 'Vérification SPF, DKIM et DMARC', repDom: 'Domaine', repSug: 'Proposition', repFoot: 'Rapport produit localement dans le navigateur, à partir des enregistrements collés : aucune requête n’a été envoyée.',
   f: {
     wrongBox: p => `Ce texte ressemble à un enregistrement ${({spf: 'SPF', dmarc: 'DMARC', dkim: 'DKIM'})[p.w]} : collez-le dans la case prévue pour lui.`,
@@ -666,6 +672,7 @@ const S = {
   whyLimit: 'Limit: these protections do not stop a lookalike domain (cornpany.example instead of company.example), nor a genuinely hacked account. A procedure to verify payment requests is still essential.',
   whyRead: 'Read: CEO fraud in the deepfake era', whyGame: 'Practise spotting phishing', whyXray: 'On the receiving end: X-ray a suspicious email',
   emptyAll: 'Paste at least one record (SPF or DMARC), or load an example.',
+  addr: 'You pasted a domain or an address, not a record: no grade. This tool does not query DNS. Paste the TXT value (v=spf1…, v=DMARC1… or v=DKIM1…), shown by your DNS host or by:',
   repT: 'SPF, DKIM and DMARC check', repDom: 'Domain', repSug: 'Suggestion', repFoot: 'Report produced locally in the browser from the pasted records: no request was sent.',
   f: {
     wrongBox: p => `This text looks like a ${({spf: 'SPF', dmarc: 'DMARC', dkim: 'DKIM'})[p.w]} record: paste it in the box meant for it.`,
@@ -885,7 +892,8 @@ function zones(res, int, act){
   [['#em-out', res], ['#em-int', int], ['#em-act', act]].forEach(([k, h]) => { const el = $(k); if (el) el.innerHTML = h || ''; });
   const n = $('#em-none'); if (n) n.hidden = !!res;
 }
-function errs(on){ ['spf', 'dmarc'].forEach(k => CY.tpField($('#em-' + k), 'em-err', on)); const b = $('#em-errbox'); if (b) b.innerHTML = on ? CY.tpAlert('err', 'em-err', esc(s('emptyAll'))) : ''; }
+function errs(on, keys, html){ ['spf', 'dmarc', 'dkim'].forEach(k => CY.tpField($('#em-' + k), 'em-err', on && (keys || ['spf', 'dmarc']).includes(k))); const b = $('#em-errbox'); if (b) b.innerHTML = on ? CY.tpAlert('err', 'em-err', html || esc(s('emptyAll'))) : ''; }
+const addrCmd = (k, d) => `nslookup -type=TXT ${k === 'dmarc' ? '_dmarc.' : k === 'dkim' ? 'selecteur._domainkey.' : ''}${d || 'example.com'}`;
 function run(announce){
   const out = $('#em-out'); if (!out) return;
   read();
@@ -893,6 +901,13 @@ function run(announce){
     LAST = null; STATE.done = false;
     zones(); errs(true); CY.tstate('erreur');
     if (announce) live(s('emptyAll'));
+    return;
+  }
+  const addr = Core.addrFields(STATE);
+  if (addr.length){
+    LAST = null; STATE.done = false;
+    zones(); errs(true, addr, `${esc(s('addr'))}${addr.map(k => `<br><code class="mono">${esc(addrCmd(k, Core.addrDomain(STATE[k])))}</code>`).join('')}`); CY.tstate('erreur');
+    if (announce) live(s('addr'));
     return;
   }
   errs(false);

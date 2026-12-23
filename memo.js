@@ -60,7 +60,7 @@ const SHEETS = [
      'Une urgence ou une menace : « compte suspendu », « dernier délai », « colis bloqué ».',
      'Une demande sensible : mot de passe, code reçu par SMS, coordonnées bancaires, virement.',
      'Un expéditeur ou un lien qui ne colle pas : une lettre changée, un domaine rallongé.',
-     'Une pièce jointe inattendue, surtout un fichier .html ou .zip, ou un document qui demande d’« activer le contenu ».']],
+     'Une pièce jointe inattendue, surtout un fichier .html ou .zip, ou un document qui demande d’« activer le contenu ».'], 'warn'],
     ['Avant de cliquer ou de répondre', [
      'Lisez la vraie adresse du lien (survol, ou appui long sur mobile). Un QR code est un lien caché.',
      'Passez par l’application ou le site que vous connaissez déjà, jamais par le lien reçu.',
@@ -78,7 +78,7 @@ const SHEETS = [
      'Urgency or a threat: “account suspended”, “final notice”, “parcel on hold”.',
      'A sensitive request: a password, a code sent by text, bank details, a transfer.',
      'A sender or a link that doesn’t fit: one letter changed, a stretched domain name.',
-     'An unexpected attachment, especially an .html or .zip file, or a document that asks you to “enable content”.']],
+     'An unexpected attachment, especially an .html or .zip file, or a document that asks you to “enable content”.'], 'warn'],
     ['Before you click or reply', [
      'Read the real address behind the link (hover, or long-press on mobile). A QR code is a hidden link.',
      'Go through the app or the website you already know, never through the link you received.',
@@ -141,7 +141,7 @@ const SHEETS = [
      'Gardez deux moyens de connexion, par exemple le téléphone et une clé de sécurité, pour ne pas rester bloqué en cas de perte.']],
     ['Les pièges à éviter', [
      'Ne donnez jamais un code reçu, ni au téléphone ni par message : un vrai service ne le demande pas.',
-     'Refusez une demande de validation que vous n’avez pas lancée, même si elle revient en boucle, puis changez votre mot de passe : quelqu’un le connaît.']]
+     'Refusez une demande de validation que vous n’avez pas lancée, même si elle revient en boucle, puis changez votre mot de passe : quelqu’un le connaît.'], 'warn']
    ],
    key: 'Un code peut être recopié sur une fausse page ; une passkey, elle, ne répond qu’au vrai site.'},
   {t: 'Two-step verification and passkeys', sub: 'A stolen password is no longer enough',
@@ -158,7 +158,7 @@ const SHEETS = [
      'Keep two ways to sign in, for example your phone and a security key, so a loss does not lock you out.']],
     ['Traps to avoid', [
      'Never give out a code you received, on the phone or by message: a genuine service never asks for it.',
-     'Reject any approval request you did not start, even if it keeps coming back, then change your password: someone knows it.']]
+     'Reject any approval request you did not start, even if it keeps coming back, then change your password: someone knows it.'], 'warn']
    ],
    key: 'A code can be copied into a fake page; a passkey only answers the real site.'}],
 
@@ -297,15 +297,16 @@ function sheetView(slug){
   const k = SHEETS.findIndex(s => s[0] === slug), x = sheet(SHEETS[k]), id = x.id;
   const links = x.links.map(i => CY.item && CY.item(i)).filter(Boolean);
   let n = 0;
-  const list = items => x.ordered
+  /* lot 0 : un bloc de signaux d’alerte ou de pièges (« warn ») porte un repère d’alerte, pas une coche */
+  const list = (items, warn) => x.ordered
     ? `<ol class="mm-items" start="${n + 1}">${items.map(v => `<li><span class="mm-no" aria-hidden="true">${++n}</span>${esc(typo(v))}</li>`).join('')}</ol>`
-    : `<ul class="mm-items">${items.map(v => `<li>${esc(typo(v))}</li>`).join('')}</ul>`;
+    : `<ul class="mm-items${warn ? ' mm-warn' : ''}">${items.map(v => `<li>${esc(typo(v))}</li>`).join('')}</ul>`;
   return `<article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
   ${phead(0, tx('kick')(k + 1, SHEETS.length), esc(typo(x.t)), '', `<p class="mm-sub">${esc(typo(x.sub))}</p><p class="lead mm-intro">${esc(typo(x.intro))}</p>
    <p class="mm-act"><button type="button" class="btn glow mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="tl" href="#fiches">${tx('all')}</a></p>
    <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>`).replace('<h1>', '<h1 id="mm-title">').replace('page-h ph', 'page-h ph mm-top')}
   <div class="wrap pg-b mm-wrap">
-   <div class="mm-blocks">${x.blocks.map(([h, items], b) => `<section class="mm-b" aria-labelledby="mm-b${b}"><h2 id="mm-b${b}">${esc(typo(h))}</h2>${list(items)}</section>`).join('')}</div>
+   <div class="mm-blocks">${x.blocks.map(([h, items, warn], b) => `<section class="mm-b" aria-labelledby="mm-b${b}"><h2 id="mm-b${b}">${esc(typo(h))}</h2>${list(items, warn === 'warn')}</section>`).join('')}</div>
    <p class="mm-key"><b>${tx('key')}</b><span>${esc(typo(x.key))}</span></p>
    ${links.length ? `<aside class="mm-more" aria-labelledby="mm-more-h"><h2 id="mm-more-h">${tx('more')}</h2><ul>${links.map(r => `<li><a href="${r.href}">${otag(r.type === 'article' ? 1 : 2, TX[L()].typ[r.type] || '')} ${esc(r.t)}</a><span class="mm-u">${esc(shortUrl(pageUrl(r.id)))}</span></li>`).join('')}</ul></aside>` : ''}
    <p class="mm-pf">${tx('printFoot')}</p>

@@ -6,7 +6,7 @@ Object.assign(CY.UI.fr, {
   labLink:'Tester la résistance de ce mot de passe au labo',
   pCmp:'Comparaison',
   pCommon:'Ce mot de passe figure parmi les plus courants : il serait deviné immédiatement.',
-  pHyp:'Hypothèse : la base du site a été volée et l’attaquant teste les combinaisons hors ligne avec une seule carte graphique haut de gamme (mêmes vitesses que le labo, mesures publiques hashcat de décembre 2022). Le temps dépend surtout de la façon dont le site stocke les mots de passe. C’est un temps moyen (la moitié des combinaisons) et la formule suppose un tirage au hasard : un mot de passe inventé par un humain est souvent bien plus faible.',
+  pHyp:'Hypothèse : la base du site a été volée et l’attaquant teste les combinaisons hors ligne avec une seule carte graphique haut de gamme (mêmes vitesses que le labo, mesures publiques hashcat de décembre 2022). Le temps dépend surtout de la façon dont le site stocke les mots de passe. C’est un temps moyen (la moitié des combinaisons) et la formule suppose un tirage au hasard : un mot de passe inventé par un humain est souvent bien plus faible. L’estimation retire donc ce que valent les motifs repérés (mot courant, année…), comme un attaquant avec un dictionnaire ; le labo montre ces étapes.',
   pInfo:(l,p)=>`${l} caractères, alphabet de ${p} symboles`,
   pLabel:'Mot de passe à tester',
   pPattern:'Mot suivi de chiffres et d’un symbole : un schéma très prévisible.',
@@ -33,6 +33,7 @@ Object.assign(CY.UI.fr, {
   pfSev:{high:'Élevée', med:'Moyenne', low:'Faible', ok:'Bon point'},
   pfSevLbl:'Gravité',
   pfT:'Ce que l’analyse a repéré',
+  pVd:'Verdict', pVdL:['Très faible','Faible','Moyen','Bon','Très bon'],
   pfTip:'Plutôt qu’un mot déguisé, choisissez une phrase de passe : 5 ou 6 mots tirés au hasard (avec des dés ou un gestionnaire de mots de passe), sans citation ni paroles de chanson, séparés par des espaces ou des tirets. Elle est longue, facile à retenir, et un gestionnaire peut s’occuper de tous les autres comptes.',
   refs:['8 caractères aléatoires','12 minuscules aléatoires','4 mots Diceware','6 mots Diceware','16 caractères aléatoires'],
   stdCols:['Référentiel','Exigence','Votre mot de passe'],
@@ -58,7 +59,7 @@ Object.assign(CY.UI.en, {
   labLink:'Test this password in the cracking lab',
   pCmp:'Comparison',
   pCommon:'This password is among the most common: it would be guessed instantly.',
-  pHyp:'Assumption: the site’s database was stolen and the attacker tests combinations offline with a single high-end graphics card (same speeds as the lab, public hashcat measurements from December 2022). The time depends mostly on how the site stores passwords. It is an average time (half of all combinations), and the formula assumes a random draw: a password invented by a human is often much weaker.',
+  pHyp:'Assumption: the site’s database was stolen and the attacker tests combinations offline with a single high-end graphics card (same speeds as the lab, public hashcat measurements from December 2022). The time depends mostly on how the site stores passwords. It is an average time (half of all combinations), and the formula assumes a random draw: a password invented by a human is often much weaker. So the estimate removes what the patterns found are worth (common word, year…), as an attacker with a dictionary would; the lab shows these steps.',
   pInfo:(l,p)=>`${l} characters, alphabet of ${p} symbols`,
   pLabel:'Password to test',
   pPattern:'A word followed by digits and a symbol: a very predictable pattern.',
@@ -85,6 +86,7 @@ Object.assign(CY.UI.en, {
   pfSev:{high:'High', med:'Medium', low:'Low', ok:'Good sign'},
   pfSevLbl:'Severity',
   pfT:'What the analysis found',
+  pVd:'Verdict', pVdL:['Very weak','Weak','Fair','Good','Very good'],
   pfTip:'Rather than a disguised word, choose a passphrase: 5 or 6 words picked at random (with dice or a password manager), no quotes or song lyrics, separated by spaces or hyphens. It is long and easy to remember, and a password manager can take care of all your other accounts.',
   refs:['8 random characters','12 random lowercase letters','4 Diceware words','6 Diceware words','16 random characters'],
   stdCols:['Framework','Requirement','Your password'],
@@ -188,12 +190,22 @@ function pwAnalyse(v){
   else if (ph && ph.kind === 'sense') push('high', PT.sense);
   else if (ph && ph.kind === 'random' && ph.words < 4) push('med', PT.short(ph.words));
   used.forEach(m => { subs.push(...m.subs); if (!(inPh && m.kind === 'word') && m.w !== disguised && !(exact && m.kind === 'word' && m.j - m.i === n)) push(m.sev, pf[m.kind](esc(m.w))); });
+  /* lot 0 : mot courant, mot du site ou suite du clavier repérés = dans les listes (NIST) ; whole : le mot de passe entier y est */
+  const whole = listed;
+  if (!inPh && used.some(m => m.kind === 'word' || m.kind === 'site' || m.kind === 'walk')) listed = true;
   if (/^[A-Za-z]+[0-9]+[^A-Za-z0-9]$/.test(v)) push('med', t('pPattern'));
   else if (/^[A-Za-z]+[0-9]+$/.test(v)) push('med', pf.digits);
   if (subs.length) push('low', pf.subs(esc([...new Set(subs)].join(', '))));
   if (phrase) push('ok', pf.phrase(ph ? ph.words : tok.length));
   const rank = {high:0, med:1, low:2, ok:3};
-  return {bits, raw, pool, listed, finds: F.sort((a, b) => rank[a.sev] - rank[b.sev])};
+  F.sort((a, b) => rank[a.sev] - rank[b.sev]);
+  return {bits, raw, pool, listed, inList: whole, finds: F, level: pwLevel(bits, whole, F)};
+}
+/* lot 0 : verdict sur 5 niveaux d’après les bits ; liste → Très faible, motif grave → Faible au plus */
+function pwLevel(bits, whole, F){
+  let k = bits < 28 ? 0 : bits < 40 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
+  if (whole) k = 0; else if (F.some(f => f.sev === 'high')) k = Math.min(k, 1);
+  return k;
 }
 function viewPwd(){
   return CY.tpage('outil-mdp', t('pT'), t('pL'), [
@@ -206,10 +218,10 @@ function viewPwd(){
 }
 function drawPwd(){
   const v = $('#pw').value, len = [...v].length;
-  const {bits, raw, pool, listed, finds} = pwAnalyse(v);
+  const {bits, raw, pool, listed, finds, level} = pwAnalyse(v);
   const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
   CY.tstate(len ? 'ok' : 'vide');
-  $('#pw-res').innerHTML = len ? `<div><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div class="pw-times"><p>${t('pTime')}</p><ul>${t('crack').map(([k, n]) => { const x = Math.pow(2, bits - 1) / CRACK[k]; return `<li><span>${n}</span><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${dur(bits, CRACK[k])}</span></li>`; }).join('')}</ul></div>` : `<div class="empty"><b>${t('pType')}</b></div>`;
+  $('#pw-res').innerHTML = len ? `<div><p class="pw-vd">${t('pVd')}${t('sep')}<span class="pill ${['c4', 'c4', 'c3', 'c2', 'c1'][level]}">${t('pVdL')[level]}</span></p><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div class="pw-times"><p>${t('pTime')}</p><ul>${t('crack').map(([k, n]) => { const x = Math.pow(2, bits - 1) / CRACK[k]; return `<li><span>${n}</span><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${dur(bits, CRACK[k])}</span></li>`; }).join('')}</ul></div>` : `<div class="empty"><b>${t('pType')}</b></div>`;
   const sevC = {high:'c4', med:'c3', low:'c2', ok:'c1'};
   $('#pw-finds').innerHTML = len ? `<h3>${t('pfT')}</h3>${finds.length ? `<ul>${finds.map(f => `<li><span class="pill ${sevC[f.sev]}"><span class="vp-sr">${t('pfSevLbl')}${t('sep')}</span>${t('pfSev')[f.sev]}</span><span>${f.x}</span></li>`).join('')}</ul>` : `<p class="note">${t('pfNone')}</p>`}` : '';
   const all = [...t('refs').map((n, k) => [n, REFBITS[k]]), [t('pYou'), bits]];
@@ -224,5 +236,6 @@ function initPwd(){
   drawPwd();
 }
 
+CY.pwAnalyse = pwAnalyse;
 CY.route('outil-mdp', viewPwd, initPwd);
 })();

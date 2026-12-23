@@ -212,15 +212,12 @@ a.back{display:none}
 
 
 /* mouvement : apparitions décalées, transitions entre pages */
-/* Le contenu est visible par défaut. app.js n’ajoute html.rv-on que si l’animation peut vraiment jouer
-   (IntersectionObserver présent, pas de « réduire les animations ») : sans JS, à l’impression ou sur une
-   capture pleine page, rien ne reste caché. */
-.rv{transition:opacity var(--dur3) var(--ease-out),transform var(--dur3) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
-.rv-on .rv:not(.in){opacity:0;transform:translateY(14px)}
-.rv.in{opacity:1;transform:none}
-.fade-up{animation:fadeUp .9s var(--ease-out) both}
+/* Lot 0 : le contenu (textes, cartes, sections) est visible dès le chargement, jamais masqué ni grisé en attendant le défilement.
+   Seul le décor bouge : le trait des en-têtes de section (html.rv-on, posé par app.js seulement si l’animation peut jouer)
+   et l’illustration d’en-tête, qui glisse sans jamais être transparente. Rien sous « réduire les animations ». */
+.ph-pic.fade-up,.ico.fade-up{animation:fadeUp .9s var(--ease-out) both}
 .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes fadeUp{from{transform:translateY(16px)}}
 .sec-h.rv::before{transform-origin:left;transition:transform 1s var(--ease-out) .15s}
 .rv-on .sec-h.rv:not(.in)::before{transform:scaleX(0)}
 .sec-h.rv.in::before{transform:none}

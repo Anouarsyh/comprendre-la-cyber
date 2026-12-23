@@ -42,9 +42,10 @@ fr: {
   wOpen: 'Votre SPF autorise tout Internet à envoyer en votre nom : l’usurpateur passe SPF, donc DMARC. C’est le SPF qu’il faut corriger.',
   wLegit: 'Attention : votre propre email ne passe ni SPF ni DKIM. Avec une politique stricte, il subirait le même sort que l’usurpation.',
   wDk: 'DKIM non vérifié : collez la clé publique de votre sélecteur pour voir ce contrôle.',
+  wEmpty: 'Collez vos enregistrements ci-dessus ou chargez un exemple pour voir le sort des emails.',
   wDkT: 'Clé DKIM en mode test (t=y) : un serveur peut traiter vos emails comme s’ils n’étaient pas signés.',
   /* vulns */
-  orbCap: (id, i, n, s) => `${id} · étape ${i} sur ${n} : ${s}`, pause: 'Pause', play: 'Lecture', step: 'Étape suivante',
+  orbCap: (id, i, n, s) => `${id} · phase en cours : ${s}`, pause: 'Pause', play: 'Lecture', step: 'Étape suivante',
   orbA: 'Animation : une faille fictive fait le tour des six étapes du cycle.',
   shiftUp: n => `monte de ${n}`, shiftDown: n => `descend de ${n}`, shiftSame: 'ne bouge pas',
   shiftSr: (id, w) => `${id} ${w}`,
@@ -80,8 +81,9 @@ en: {
   wOpen: 'Your SPF lets the whole Internet send in your name: the impostor passes SPF, and so DMARC. The SPF is what needs fixing.',
   wLegit: 'Careful: your own email passes neither SPF nor DKIM. With a strict policy, it would suffer the same fate as the spoofed one.',
   wDk: 'DKIM not checked: paste your selector’s public key to see this check.',
+  wEmpty: 'Paste your records above or load an example to see what happens to the emails.',
   wDkT: 'DKIM key in test mode (t=y): a server may treat your emails as if they were not signed.',
-  orbCap: (id, i, n, s) => `${id} · step ${i} of ${n}: ${s}`, pause: 'Pause', play: 'Play', step: 'Next step',
+  orbCap: (id, i, n, s) => `${id} · current phase: ${s}`, pause: 'Pause', play: 'Play', step: 'Next step',
   orbA: 'Animation: a fictional flaw goes around the six steps of the lifecycle.',
   shiftUp: n => `moves up ${n}`, shiftDown: n => `moves down ${n}`, shiftSame: 'stays put',
   shiftSr: (id, w) => `${id} ${w}`,
@@ -246,7 +248,10 @@ function initEmail(){
   let F = null, sig = '', stop = () => {};
   const read = () => {
     const v = k => { const e = $('#em-' + k); return e ? e.value : ''; };
-    return emailFlow(EmailAuthCore.analyse({domain: v('domain'), spf: v('spf'), dmarc: v('dmarc'), dkim: v('dkim')}));
+    const inp = {domain: v('domain'), spf: v('spf'), dmarc: v('dmarc'), dkim: v('dkim')};
+    /* lot 0 : rien à lire (vide, ou domaine collé) : schéma neutre, sans verdict */
+    if (EmailAuthCore.hasRecord && !EmailAuthCore.hasRecord(inp)) return null;
+    return emailFlow(EmailAuthCore.analyse(inp));
   };
   const lanes = () => [F.legit, F.spoof];
   const laneU = (p, k) => Math.max(0, Math.min(1, (p - k * 0.34) / 0.66 + 1e-9));
@@ -280,10 +285,20 @@ function initEmail(){
     why.textContent = '';
     emailNotes(F).forEach(n => why.appendChild(el('li', null, n)));
   };
-  const play = () => { stop(); stop = once(sec, 4200, paint); };
+  const play = () => { stop(); if (F) stop = once(sec, 4200, paint); };
+  /* schéma neutre : enveloppes au départ, aucun contrôle marqué, aucune destination */
+  const blank = () => {
+    stop();
+    [0, 1].forEach(k => { const env = $(`.ao-env${k}`, s), [ex, ey] = envAt(k, 'inbox', 0); env.setAttribute('transform', `translate(${r1(ex)} ${r1(ey)})`); env.classList.remove('moving', 'gone'); });
+    s.querySelectorAll('.ao-mk').forEach(m => { m.setAttribute('class', 'ao-mk'); m.querySelector('text').textContent = ''; });
+    s.querySelectorAll('.ao-dest').forEach(g => g.classList.remove('hit-l', 'hit-s'));
+    sum.textContent = ''; why.textContent = ''; why.appendChild(el('li', null, x('wEmpty')));
+  };
   const update = force => {
     if (!document.body.contains(sec)) return;
     F = read();
+    rep.disabled = !F;
+    if (!F){ sig = ''; blank(); return; }
     const k = JSON.stringify([F.legit, F.spoof]);
     const changed = k !== sig; sig = k;
     text();

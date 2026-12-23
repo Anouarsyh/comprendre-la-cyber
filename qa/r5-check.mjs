@@ -390,15 +390,17 @@ for (const lang of ['fr', 'en']) {
   ok(band && band.getAttribute('data-o') === 'decouvrir' && txt(band.querySelector('.otag b')) === W.words[0] && txt(band.querySelector('a.btn.glow')).startsWith(W.go) && band.querySelector('a.btn.glow').getAttribute('href') === '#debuter'
     && band.closest('section').nextElementSibling === main.querySelector('.doors').closest('.band'), `1 ${lang} bandeau « Débuter » entre le titre et les portes, repère Découvrir avec son mot, bouton « ${W.go} »`);
   const doors = $$('#main .doors > .door');
-  ok(doors.length === 3 && doors.every((s, k) => s.getAttribute('data-o') === ORIENT[k] && txt(s.querySelector('h3')) === W.doors[k] && txt(s.querySelector('.otag b')) === W.words[k] && s.querySelector('.otag').getAttribute('data-o') === ORIENT[k]
+  /* lot 0 (23 déc.) : une porte dont le titre est déjà le mot d'orientation n'a plus d'étiquette (le carré seul passait pour une étiquette vide) */
+  const tagOk = (s, k) => W.doors[k] === W.words[k] ? !s.querySelector('.otag') : txt(s.querySelector('.otag b')) === W.words[k] && s.querySelector('.otag').getAttribute('data-o') === ORIENT[k];
+  ok(doors.length === 3 && doors.every((s, k) => s.getAttribute('data-o') === ORIENT[k] && txt(s.querySelector('h3')) === W.doors[k] && tagOk(s, k)
     && s.querySelectorAll('.door-b li a').length === 3 && s.querySelector('a.door-all')),
     `1 ${lang} trois portes ${doors.map(s => `${txt(s.querySelector('h3'))} (${txt(s.querySelector('.otag b'))})`).join(', ')}`);
   /* lot R6 : un mot d'orientation identique au titre de sa porte (FR « Comprendre » ; EN « Understand », « Practise ») n'est pas
      affiché une deuxième fois : le carré de couleur reste, le mot est masqué à l'écran (classe sr) et pour les lecteurs d'écran
      (aria-hidden sur l'étiquette, le titre le dit déjà) ; les autres mots restent affichés et lus */
-  const same = s => txt(s.querySelector('h3')) === txt(s.querySelector('.otag b'));
-  ok(doors.filter(same).length === (lang === 'fr' ? 1 : 2) && doors.every(s => { const o = s.querySelector('.otag'); return same(s) ? o.getAttribute('aria-hidden') === 'true' && o.querySelector('b').classList.contains('sr') && o.querySelector('i') : !o.hasAttribute('aria-hidden') && !o.querySelector('b.sr'); }),
-    `1 ${lang} mot d'orientation identique au titre masqué (${doors.filter(same).map(s => txt(s.querySelector('h3'))).join(', ')}), carré gardé ; les autres mots affichés`);
+  const same = s => !s.querySelector('.otag');
+  ok(doors.filter(same).length === (lang === 'fr' ? 1 : 2) && doors.every(s => same(s) || (!s.querySelector('.otag').hasAttribute('aria-hidden') && !s.querySelector('.otag b.sr') && txt(s.querySelector('.otag b')) !== txt(s.querySelector('h3')))),
+    `1 ${lang} mot d'orientation identique au titre : pas d'étiquette du tout (lot 0, ${doors.filter(same).map(s => txt(s.querySelector('h3'))).join(', ')}) ; les autres mots affichés`);
   const une = $$('#main .une > .une-a');
   const okLinks = une.every(a => { const l = a.querySelector('h3 a'); return l && a.querySelectorAll('a').length === 1 && /^#article-/.test(l.getAttribute('href')); });
   ok(une.length === 3 && une[0].matches('.une-1') && une[0].querySelector('.cover img[alt=""][width][height]') && okLinks, `1 ${lang} trois articles à la une, le titre est le seul lien, illustration dimensionnée sur le premier`);
@@ -423,8 +425,8 @@ for (const lang of ['fr', 'en']) {
   /* lot R6 : par la cascade réelle, aucun mot d'orientation visible n'est identique au titre de sa porte, à 1280 et 390 px */
   const shown = b => [1280, 390].some(width => { const c = declared(b, 'clip-path', { width, scheme: 'dark' }), p = declared(b, 'position', { width, scheme: 'dark' }); return !(c && /inset\(50%\)/.test(c.v) && p && /absolute/.test(p.v)) && !hiddenAt(b, width); });
   const doorsV = [...V.querySelectorAll('.doors > .door')];
-  ok(doorsV.length === 3 && doorsV.every(s => { const b = s.querySelector('.otag b'); return txt(b) === txt(s.querySelector('h3')) ? !shown(b) : shown(b); }),
-    `2 ${lang} portes, cascade réelle : mot d'orientation visible seulement quand il diffère du titre (${doorsV.map(s => `${txt(s.querySelector('h3'))} : ${shown(s.querySelector('.otag b')) ? 'mot affiché' : 'mot masqué'}`).join(' ; ')})`);
+  ok(doorsV.length === 3 && doorsV.every(s => { const b = s.querySelector('.otag b'); return !b || (txt(b) !== txt(s.querySelector('h3')) && shown(b)); }),
+    `2 ${lang} portes, cascade réelle : mot d'orientation affiché quand il diffère du titre, absent sinon (${doorsV.map(s => `${txt(s.querySelector('h3'))} : ${s.querySelector('.otag b') ? (shown(s.querySelector('.otag b')) ? 'mot affiché' : 'mot masqué') : 'pas d’étiquette'}`).join(' ; ')})`);
   const cls = [...V.querySelectorAll('.btn.glow, button.glowb')].filter(el => !hiddenAt(el, 1280) || !hiddenAt(el, 390));
   ok(cls.length === 1 && cls[0].getAttribute('href') === '#debuter', `2 ${lang} une seule action principale par les classes (.btn.glow, button.glowb) : ${cls.map(e => txt(e)).join(', ')}`);
   for (const [theme, label, scheme] of THEMES) {
@@ -592,10 +594,10 @@ for (const lang of ['fr', 'en']) {
   const doors = [...d.querySelectorAll('#main .doors > .door')];
   const glow = [...d.querySelectorAll('.btn.glow, button.glowb')];
   ok(d.querySelectorAll('h1').length === 1 && glow.length === 1 && glow[0].getAttribute('href') === 'debuter/' && txt(glow[0]).startsWith(W.go)
-    && doors.length === 3 && doors.every((x, k) => txt(x.querySelector('h3')) === W.doors[k] && txt(x.querySelector('.otag b')) === W.words[k] && x.querySelectorAll('a[href]').length === 4
-      && (W.doors[k] === W.words[k]) === (x.querySelector('.otag').getAttribute('aria-hidden') === 'true' && !!x.querySelector('.otag b.sr')))
+    && doors.length === 3 && doors.every((x, k) => txt(x.querySelector('h3')) === W.doors[k] && x.querySelectorAll('a[href]').length === 4
+      && (W.doors[k] === W.words[k] ? !x.querySelector('.otag') : txt(x.querySelector('.otag b')) === W.words[k]))
     && !d.querySelector('#main em, #main i:not(:empty), script:not([type]):not([src])'),
-    `6 ${lang}/index.html (sans JavaScript) : un h1, bandeau « Débuter » (seule action principale, lien statique debuter/), trois portes avec leur mot (masqué quand il est le titre), sans italique`);
+    `6 ${lang}/index.html (sans JavaScript) : un h1, bandeau « Débuter » (seule action principale, lien statique debuter/), trois portes avec leur mot (absent quand il est le titre), sans italique`);
 }
 
 /* ====================================================================== 7. poids de l'accueil */

@@ -135,6 +135,13 @@ const Core = (() => {
     const max = T.reduce((s, id) => s + PTS * W[byId(g.week, id).crit], 0);
     return {total: T.length, blocked: blocked.length, incidents: comp.length, pivots, pts, max};
   }
+  /* lot 0 : points gagnés jusqu’ici (menaces déjà passées par au moins un soir) ; 0 au jour 1, égal à score() à la fin de la semaine */
+  function scoreSoFar(g){
+    const E = g.evenings.length, seen = threatIds(g.week.vulns).filter(id => { const v = byId(g.week, id); return v.day <= E && kevOn(v, E); });
+    const blocked = seen.filter(id => g.st[id].status !== 'comp');
+    const pivots = g.week.vulns.filter(v => g.st[v.id].status === 'comp' && v.expo === 'interne').length;
+    return {seen: seen.length, blocked: blocked.length, pts: Math.max(0, blocked.reduce((s, id) => s + PTS * W[byId(g.week, id).crit], 0) - PIVOT_COST * pivots)};
+  }
 
   /* ---------- stratégies (elles ne lisent que ce que le joueur voit) ---------- */
   /* ordre de référence : visée ce soir, puis bientôt visée (EPSS haute, contournement qui expire), puis probable, puis KEV interne */
@@ -192,7 +199,9 @@ const Core = (() => {
     return {seed, tries: k, ok: !!res, vulns, threats: threatIds(vulns), ref: res};
   }
   const newSeed = () => (Math.floor(Math.random() * 2 ** 32) >>> 0) || 7;
-  return {DAYS, FIX, MIT_NIGHTS, W, PTS, PIVOT_COST, COMP, rng, draft, generate, newSeed, start, open, news, endDay, score, kevOn, target, threatIds, urgency, expertPlan, cvssPlan, randomPlan, simulate, byId};
+  /* lot 0 : la première semaine est toujours la même (graine fixe) : même partie, même numéro à chaque visite */
+  const FIRST_SEED = 20261223;
+  return {DAYS, FIX, MIT_NIGHTS, W, PTS, PIVOT_COST, COMP, FIRST_SEED, rng, draft, generate, newSeed, start, open, news, endDay, score, scoreSoFar, kevOn, target, threatIds, urgency, expertPlan, cvssPlan, randomPlan, simulate, byId};
 })();
 globalThis.PatchTriage = Core;
 
@@ -217,7 +226,7 @@ const T = {
  fr: {
   kick: 'Jeu pédagogique', title: 'Trier les failles',
   lead: 'Une semaine dans une petite entreprise fictive. Chaque matin, de nouvelles failles arrivent. Vous ne pouvez en corriger que trois par jour : lesquelles choisir pour éviter les incidents du soir ?',
-  week: n => `Semaine n° ${n}`, day: (d, n) => `Jour ${d} sur ${n}`, fixes: (a, b) => `Corrections : ${a} sur ${b}`, mits: a => `Contournement : ${a} sur 1`,
+  week: n => `Semaine ${n}`, day: (d, n) => `Jour ${d} sur ${n}`, fixes: (a, b) => `Corrections : ${a} sur ${b}`, mits: a => `Contournement : ${a} sur 1`,
   blockedSoFar: (a, b) => `Menaces bloquées : ${a} sur ${b}`, pts: n => `${n} pts`, best: 'Record', none: 'aucun',
   comps: {
    internet: ['Portail client', 'VPN d’accès à distance', 'Messagerie web', 'Site vitrine', 'API des commandes', 'Passerelle de partage de fichiers', 'Interface d’administration du pare-feu', 'Serveur de visioconférence'],
@@ -236,6 +245,15 @@ const T = {
   listT: 'Failles à traiter', listN: n => `${n} faille${n > 1 ? 's' : ''} ouverte${n > 1 ? 's' : ''}`, empty: 'Aucune faille ouverte : tout est corrigé.',
   end: 'Terminer la journée', endHint: 'Les corrections et le contournement cochés sont appliqués, puis la soirée commence.',
   guideT: 'Jour 1 guidé',
+  /* lot 0 : le matin du jour 1, des questions sans les réponses ; l’explication (guide) vient le soir du jour 1 */
+  hintL: [
+   'Repérez la faille marquée KEV et exposée sur Internet : que se passera-t-il ce soir si elle reste ouverte ?',
+   'Une EPSS élevée annonce une exploitation probable : faut-il attendre qu’elle arrive au catalogue KEV ?',
+   'Le CVSS le plus haut est-il forcément le plus urgent ? Regardez aussi l’exposition et l’EPSS.',
+   'Une faille exploitée mais seulement interne : qui peut l’atteindre, et à partir de quand ?',
+   'Vous avez trois corrections et un contournement : choisissez, puis terminez la journée. L’explication viendra ce soir.'
+  ],
+  debT: 'Ce qu’il fallait voir au jour 1',
   guide: (u, h, dd, k) => [
    `${u} est au catalogue KEV et exposée sur Internet : elle sera visée ce soir. Corrigez-la (ou posez un contournement).`,
    `${h} a une EPSS élevée : dans ce jeu, elle entrera au catalogue KEV dès demain. La corriger aujourd’hui évite d’être pris de court.`,
@@ -270,7 +288,7 @@ const T = {
  en: {
   kick: 'Educational game', title: 'Patch triage',
   lead: 'One week in a fictional small company. Every morning, new vulnerabilities come in. You can only fix three a day: which ones do you pick to avoid the evening’s incidents?',
-  week: n => `Week no. ${n}`, day: (d, n) => `Day ${d} of ${n}`, fixes: (a, b) => `Fixes: ${a} of ${b}`, mits: a => `Workaround: ${a} of 1`,
+  week: n => `Week ${n}`, day: (d, n) => `Day ${d} of ${n}`, fixes: (a, b) => `Fixes: ${a} of ${b}`, mits: a => `Workaround: ${a} of 1`,
   blockedSoFar: (a, b) => `Threats blocked: ${a} of ${b}`, pts: n => `${n} pts`, best: 'Best', none: 'none',
   comps: {
    internet: ['Customer portal', 'Remote access VPN', 'Webmail', 'Public website', 'Orders API', 'File-sharing gateway', 'Firewall admin interface', 'Video meeting server'],
@@ -289,6 +307,14 @@ const T = {
   listT: 'Vulnerabilities to handle', listN: n => `${n} open vulnerabilit${n > 1 ? 'ies' : 'y'}`, empty: 'No open vulnerability: everything is fixed.',
   end: 'End the day', endHint: 'The ticked fixes and workaround are applied, then the evening starts.',
   guideT: 'Guided day 1',
+  hintL: [
+   'Find the vulnerability marked KEV and exposed to the Internet: what happens tonight if it stays open?',
+   'A high EPSS signals likely exploitation: should you wait until it reaches the KEV catalogue?',
+   'Is the highest CVSS always the most urgent? Look at exposure and EPSS too.',
+   'A vulnerability that is exploited but only internal: who can reach it, and from when?',
+   'You have three fixes and one workaround: choose, then end the day. The explanation comes tonight.'
+  ],
+  debT: 'What to spot on day 1',
   guide: (u, h, dd, k) => [
    `${u} is in the KEV catalogue and exposed to the Internet: it will be targeted tonight. Fix it (or put a workaround in place).`,
    `${h} has a high EPSS: in this game, it will be added to the KEV catalogue tomorrow. Fixing it today keeps you ahead.`,
@@ -326,13 +352,15 @@ const num = x => L() === 'fr' ? String(x).replace('.', ',') : String(x);
 const compName = v => g('comps')[v.expo][v.comp] || '';
 
 /* état de l'interface : la semaine, la partie du cœur, la phase, les choix du jour */
-let week = null, game = null, phase = 'day', fix = new Set(), mit = null, sort = 'arrivee', lastEve = null, newBest = false, liveMsg = '';
+let week = null, game = null, phase = 'day', fix = new Set(), mit = null, sort = 'arrivee', lastEve = null, newBest = false, liveMsg = '', weekN = 0;
+/* seed : rejouer la même semaine ; sans argument : semaine suivante (la première a une graine fixe) */
 function begin(seed){
-  week = Core.generate(seed == null ? Core.newSeed() : seed);
+  if (seed == null) weekN++;
+  week = Core.generate(seed != null ? seed : weekN === 1 ? Core.FIRST_SEED : Core.newSeed());
   game = Core.start(week); phase = 'day'; fix = new Set(); mit = null; lastEve = null; newBest = false; liveMsg = '';
 }
 const records = () => { const r = store.get(BK, null); return r && typeof r === 'object' && Number.isFinite(+r.pts) ? r : null; };
-const weekNo = () => String(week.seed % 10000).padStart(4, '0');
+const weekNo = () => String(weekN);
 
 function view(){
   return head(g('kick'), g('title'), g('lead'), 'jeu-triage') + `<div class="wrap game-wrap tr-wrap">
@@ -343,10 +371,8 @@ function view(){
   <p class="note">${esc(g('src'))}</p><p class="note">${esc(g('fict'))}</p></div>`;
 }
 function hud(){
-  const s = Core.score(game), r = records();
-  /* menaces déjà passées par au moins un soir, et celles qui ont été bloquées */
-  const E = game.evenings.length, seen = week.threats.filter(id => { const v = Core.byId(week, id); return v.day <= E && Core.kevOn(v, E); });
-  const seenN = seen.length, blockedSoFar = seen.filter(id => game.st[id].status !== 'comp').length;
+  /* lot 0 : menaces déjà passées par au moins un soir, celles qui ont été bloquées et les points gagnés jusqu’ici (0 au départ) */
+  const s = Core.scoreSoFar(game), r = records(), seenN = s.seen, blockedSoFar = s.blocked;
   return `<div class="tr-hud"><span class="tr-wk mono">${g('week')(weekNo())}</span><span class="tr-d"><b>${g('day')(Math.min(game.day, Core.DAYS), Core.DAYS)}</b></span>
    <span>${g('blockedSoFar')(blockedSoFar, seenN)}</span><span>${g('pts')(s.pts)}</span><span class="tr-best">${g('best')}${g('sep')}${r ? g('pts')(r.pts) : g('none')}</span></div>
    <div class="tr-days" aria-hidden="true">${Array.from({length: Core.DAYS}, (_, i) => `<i class="${i + 1 < game.day || game.over ? 'done' : i + 1 === game.day ? 'now' : ''}"></i>`).join('')}</div>`;
@@ -367,8 +393,13 @@ function card(v){
 }
 function guide(){
   if (game.day !== 1) return '';
+  return `<aside class="box tr-guide" aria-labelledby="tr-guide-h"><span class="kicker" id="tr-guide-h">${g('guideT')}</span><ol>${g('hintL').map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>`;
+}
+/* le soir du jour 1 : l’explication du jour guidé, une fois les choix faits (sans la dernière consigne) */
+function debrief(){
+  if (!lastEve || lastEve.day !== 1) return '';
   const v1 = week.vulns.filter(v => v.day === 1), id = k => (v1.find(v => v.kind === k) || {}).id || '';
-  return `<aside class="box tr-guide" aria-labelledby="tr-guide-h"><span class="kicker" id="tr-guide-h">${g('guideT')}</span><ol>${g('guide')(id('U'), id('H'), id('D'), id('K')).map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>`;
+  return `<aside class="box tr-guide tr-deb" aria-labelledby="tr-deb-h"><span class="kicker" id="tr-deb-h">${g('debT')}</span><ol>${g('guide')(id('U'), id('H'), id('D'), id('K')).slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>`;
 }
 function morning(){
   const d = game.day, nk = Core.news(game, d), nn = week.vulns.filter(v => v.day === d).length;
@@ -390,6 +421,7 @@ function evening(){
    <p class="tr-eve-sum"><b>${esc(g('eveSum')(e.events.length, blocked, inc))}</b></p>
    ${e.events.length ? `<ul class="tr-evlist">${e.events.map(x => { const v = Core.byId(week, x.id), ok = x.out !== 'incident'; return `<li class="${ok ? 'ok' : 'ko'}">${sv(ok ? IC.shield : IC.ko)}<span><span class="mono">${x.id}</span> (${esc(compName(v))})${g('sep')}${esc(outText(x))}</span></li>`; }).join('')}</ul>` : `<p class="muted">${g('eveNone')}</p>`}
    ${inc && !e.pivotBefore ? `<p class="tr-warn">${esc(g('evePivot'))}</p>` : ''}
+   ${debrief()}
    <button type="button" id="tr-next">${game.over ? g('toEnd') : g('next')} <span class="arrow" aria-hidden="true">→</span></button></section>`;
 }
 function summary(){
@@ -446,7 +478,7 @@ function toggle(inp){
 let prevRoute = '';
 CY.hooks.push(h => { prevRoute = h; });
 function init(){
-  if (prevRoute !== 'jeu-triage' || !game) begin();
+  if (prevRoute !== 'jeu-triage' || !game){ weekN = 0; begin(); }
   const box = $('#tr');
   box.addEventListener('change', e => {
     if (e.target.id === 'tr-sort'){ sort = e.target.value in SORTS ? e.target.value : 'arrivee'; render(null); const s = $('#tr-sort'); if (s) s.focus(); return; }

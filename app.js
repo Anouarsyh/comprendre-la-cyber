@@ -398,8 +398,8 @@ ICONS['jeu-cesar'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="
 ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><circle cx="18.25" cy="7.75" r="1.5"/><rect x="2.5" y="13" width="19" height="6.5" rx="3.25"/><circle cx="5.75" cy="16.25" r="1.5"/>';
 ['jeu-cablage', 'jeu-cesar', 'jeu-bits'].forEach(id => PICS.add(id));
 /* Lot jeux 1 : « Vérifier avant d’agir » (pédagogique, game-verif.js) et « Mots mêlés cyber » (détente, game-motsmeles.js), chargés à la demande */
-UI.fr.games.push(['jeu-verifier','Vérifier avant d’agir','Un SMS « de la banque », un appel « de la direction », un nouveau RIB : exécuter, rappeler, double validation ou signaler ? Deux niveaux, Vie perso et Travail.']);
-UI.en.games.push(['jeu-verifier','Check before you act','A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two levels, Personal life and Work.']);
+UI.fr.games.push(['jeu-verifier','Vérifier avant d’agir','Un SMS « de la banque », un appel « de la direction », un nouveau RIB : exécuter, rappeler, double validation ou signaler ? Deux contextes, Vie perso et Travail.']);
+UI.en.games.push(['jeu-verifier','Check before you act','A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two settings, Personal life and Work.']);
 UI.fr.fun.push(['jeu-mots-meles','Mots mêlés cyber','Retrouvez les mots du glossaire cachés dans la grille. Chaque mot trouvé affiche sa définition.']);
 UI.en.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hidden in the grid. Each word you find shows its definition.']);
 REL['fraude-president-deepfake'].unshift('jeu-verifier');
@@ -486,7 +486,7 @@ Object.assign(UI.en, {
 });
 /* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
-/* same : le mot est déjà le titre (porte « Comprendre ») ; seul le carré reste */
+/* same : le mot est déjà le titre ; lot 0 : les portes de l’accueil dans ce cas n’ont plus d’étiquette (plus de carré vide) */
 /* k < 0 : page neutre (à l'encre, mot « Le site ») : À propos, Contact, pages légales */
 const otag = (k, txt, same) => `<span class="otag"${k < 0 ? '' : ` data-o="${ORIENT[k][0]}"`}${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${k < 0 ? t('fSite') : t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
 /* article à la une : le titre est le seul lien (étiré sur toute la carte), métadonnées en clair */
@@ -504,7 +504,7 @@ function home(){
    <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
    <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><button type="button" class="hs-pause" data-l="${t('scenePause').join('|')}">${t('scenePause')[0]}</button><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
   </div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${otag(k, '', n === t(ORIENT[k][1]))}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${n === t(ORIENT[k][1]) ? '' : otag(k, '')}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h" data-o="comprendre"><div><span class="kicker">${t('oC')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="une">${A.slice(0,3).map(une).join('')}</div>
   <nav class="hub" aria-label="${t('hubLbl')}"><ul>${hub.map(([h, n, c]) => `<li><a href="${h}">${n}${c ? ` <small data-count="${c}">${c}</small>` : ''}</a></li>`).join('')}</ul></nav></div></section>`;
 }

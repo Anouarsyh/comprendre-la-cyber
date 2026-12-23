@@ -236,7 +236,12 @@ for (const L of ['fr', 'en']) {
         const errs = [...B.net, ...B.errors]; B.w.close();
         return { out, errs };
       };
-      const a = await snap(tmp), b = await snap(ROOT);
+      /* lot 0 (23 déc.) : descriptions de jeux corrigées (nombre de messages du jeu Phishing, contextes de Vérifier avant d'agir) ; on les ramène au texte d'avant */
+      const LOT0 = [['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro : à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes.', 'Eight emails: spot the fakes.'],
+        ['Deux contextes, Vie perso et Travail.', 'Deux niveaux, Vie perso et Travail.'], ['Two settings, Personal life and Work.', 'Two levels, Personal life and Work.']];
+      const forms = n => [n, n.replace(/ :/g, '&nbsp;:'), n.replace(/ :/g, '\u00a0:')];
+      const unlot0 = x => LOT0.reduce((t, [n, o]) => forms(n).reduce((u, m) => u.split(m).join(o).split(JSON.stringify(m).slice(1, -1)).join(JSON.stringify(o).slice(1, -1)), t), x);
+      const a = await snap(tmp), b = await snap(ROOT); b.out = b.out.map(unlot0);
       const diff = a.out.map((x, i) => x === b.out[i] ? -1 : i).filter(i => i >= 0);
       ok(a.out.length === b.out.length && !diff.length && !b.errs.length && !a.errs.length,
         `3 ${L} : #main identique à ${BASE} sur les ${slugs.length} articles à quiz, la page #glossaire, l'index de recherche, puis après passage en ${O} (article, glossaire, index) ${diff.slice(0, 5).join(' ')} ${[...a.errs, ...b.errs].slice(0, 2).join(' | ')}`);

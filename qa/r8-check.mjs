@@ -406,7 +406,7 @@ for (const lang of ['fr', 'en']) {
   ok(B.errors.length === 0 && !B.$('#main .oops'), `0 ${lang} : les dix outils rendus sans erreur ${B.errors.slice(0, 2).join(' | ')}`);
 }
 {
-  const UI = ALL.fr.w.CY.UI, keys = ['tpS', 'tpN', 'tpRail', 'tpE', 'tpErr', 'tpMiss'];
+  const UI = ALL.fr.w.CY.UI, keys = ['tpS', 'tpRail', 'tpE', 'tpErr', 'tpMiss'];   /* lot 0 (23 déc.) : tpN (« Étape n sur 6 ») retiré, il contredisait le rail */
   ok(keys.every(k => UI.fr[k] && UI.en[k] && typeof UI.fr[k] === typeof UI.en[k] && (!Array.isArray(UI.fr[k]) || UI.fr[k].length === UI.en[k].length)), '0 textes du gabarit (outil.js) présents en FR et en EN, de même forme');
   /* textes déplacés d'ui-text.js et d'app.js dans outil-vulns.js et outil-mdp.js : mêmes clés dans les deux langues */
   const fr = Object.keys(UI.fr), en = Object.keys(UI.en);
@@ -429,7 +429,7 @@ function structure(key, lang, r, main) {
   ok(ph && ph.matches('.wrap.page-h') && kids[0].matches('nav.crumbs') && kids[1].matches('p.kick') && kids[2].matches('h1') && kids[3] && kids[3].matches('p.lead') && txt(kids[0].querySelector('[aria-current="page"]')) === txt(kids[2]) && kids[0].querySelector('a[href="#outils"]')
     && tag && tag.getAttribute('data-o') === 'pratiquer' && txt(tag.querySelector('b')) === WORD[lang][0] && txt(tag) === `${WORD[lang][0]} · ${WORD[lang][1]}`, `1 ${key} : en-tête commun (fil d'Ariane par les outils, surtitre « ${txt(tag)} », h1 « ${txt(kids[2])} », chapô)`);
   const secs = [...main.querySelectorAll('.tp > .tp-b > section.tp-s')];
-  ok(secs.length === 6 && secs.every((s, k) => s.id === 'tp-' + k && s.getAttribute('aria-labelledby') === 'tp-h' + k && txt(s.querySelector(':scope > h2')) === STEPS[lang][k] && txt(s.querySelector(':scope > .tp-n')).includes(String(k + 1))) && ph.nextElementSibling === main.querySelector('.tp'),
+  ok(secs.length === 6 && secs.every((s, k) => s.id === 'tp-' + k && s.getAttribute('aria-labelledby') === 'tp-h' + k && txt(s.querySelector(':scope > h2')) === STEPS[lang][k] && !s.querySelector(':scope > .tp-n')) && ph.nextElementSibling === main.querySelector('.tp'),
     `1 ${key} : six blocs dans l'ordre ${secs.map(s => txt(s.querySelector('h2'))).join(' → ')}`);
   const rail = [...main.querySelectorAll('.tp-rail a')];
   ok(rail.length === 6 && rail.every((a, k) => a.getAttribute('href') === `#${r}/tp-${k}` && main.querySelector('#tp-' + k) && txt(a) === STEPS[lang][k]) && main.querySelectorAll('.tp-rail [aria-current="step"]').length === 1, `1 ${key} : rail des six étapes vers les ancres #${r}/tp-n, une étape en cours`);
@@ -504,13 +504,15 @@ for (const lang of ['fr', 'en']) {
 const strip = (el, sels) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll(sels).forEach(x => x.remove()); return txt(c); };
 const SIG = {
   'outil-vulns': $ => [txt($('#v-res .pill')), txt($('#v-res .big')), txt($('#v-res strong')), txt($('#v-res .v-why'))].join(' | '),
-  'outil-mdp': $ => ['#pw-res', '#pw-finds', '#pw-bars', '#pw-std'].map(s => txt($(s))).join(' | '),
+  /* lot 0 (23 déc.) : verdict en un mot ajouté (.pw-vd) et ligne NIST « absent des listes » corrigée (3e ligne) : hors comparaison, vérifiés par qa/lot0-check.mjs */
+  'outil-mdp': $ => [strip($('#pw-res'), '.pw-vd'), txt($('#pw-finds')), txt($('#pw-bars')), strip($('#pw-std'), 'tbody tr:nth-child(3)')].join(' | '),
   'outil-entetes': ($, $$) => [txt($('.se-grade')), txt($('.se-score')), txt($('.se-line')), $$('.se-sum-t .note').map(txt).join(' '), $$('.se-notes li').map(txt).join(' / '), txt($('#se-list'))].join(' | '),
   'outil-email': ($, $$) => [txt($('.em-grade')), txt($('.em-line')), $$('.em-sum-t .note').map(txt).join(' '), txt($('.em-recs'))].join(' | '),
   'outil-radiographie': ($, $$) => [strip($('.rx-ess'), '.rx-do, .rx-h4'), $$('.rx-res > .note').map(txt).join(' '), txt($('.rx-grid')), strip($('.rx-route'), '.ap-tl'), txt($('.rx-sigs'))].join(' | ')
 };
 const PW = ['a', 'soleil2026!', 'sunshine2026!', 'P@ssw0rd', 'correct horse battery staple', 'Tr0ub4dor&3', 'azerty123', '12/05/1998', 'qwertyuiop', 'Xk9#mQ2$vL7!pR4&', 'lune vélo orange piano', 'aaaaaaaa', 'Le petit chat est mort', 'marrakech2024', 'Motdepasse!2026', 'été-hiver-printemps-automne-x'];
-const HDR = ['x-frame-options: DENY', 'HTTP/1.1 301 Moved Permanently\nlocation: https://example.com/\nstrict-transport-security: max-age=31536000', 'set-cookie: a=b\nset-cookie: c=d; Secure; HttpOnly; SameSite=Strict\ncontent-security-policy: default-src *', 'pas un en-tête'];
+/* lot 0 (23 déc.) : un seul en-tête reconnu ne reçoit plus de note ; la première saisie en a donc deux */
+const HDR = ['x-frame-options: DENY\nx-content-type-options: nosniff', 'HTTP/1.1 301 Moved Permanently\nlocation: https://example.com/\nstrict-transport-security: max-age=31536000', 'set-cookie: a=b\nset-cookie: c=d; Secure; HttpOnly; SameSite=Strict\ncontent-security-policy: default-src *', 'pas un en-tête'];
 const MAIL = [{ domain: 'example.com', spf: 'v=spf1 +all', dmarc: '', dkim: '' }, { domain: '', spf: 'v=spf1 include:_spf.example.net ~all', dmarc: 'v=DMARC1; p=quarantine; pct=50', dkim: 'v=DKIM1; k=rsa; p=' }, { domain: 'example.org', spf: '', dmarc: 'v=DMARC1; p=none; rua=mailto:x@example.org', dkim: '' }];
 const XR = ['From: "Banque" <alerte@banque.example>\nReturn-Path: <bounce@autre.example>\nAuthentication-Results: mx.example; spf=fail smtp.mailfrom=autre.example; dkim=none; dmarc=fail header.from=banque.example\nSubject: Urgent\nReceived: from a.example ([192.0.2.1]) by mx.example; Tue, 15 Dec 2026 09:00:00 +0000', 'Subject: rien'];
 async function runAll(dir, lang) {
@@ -522,7 +524,9 @@ async function runAll(dir, lang) {
   out.prio = v;
   out.queue = txt($('#backlog'));
   const bc = []; for (const b of $$('.bc-tabs [role=tab]')) { b.click(); bc.push(txt($('#bc-why')) + ' :: ' + strip($('#bc-list'), '.bc-shift')); } out.bc = bc;
-  const st = []; for (let i = 0; i < 6; i++) { const seg = $(`#ring-box [data-i="${i}"]`); seg.dispatchEvent(new B.w.MouseEvent('click', { bubbles: true })); st.push(txt($('#stage'))); } out.stage = st;
+  /* lot 0 (23 déc.) : « Étape n sur 6 » de la roue devient « Phase n du cycle, sur 6 » ; numéro ramené à n/6 pour comparer */
+  const ph6 = x => x.replace(/^(?:Étape|Step|Phase|Lifecycle phase) (\d+)(?: du cycle,)? (?:sur|of) (\d+)/, '$1/$2');
+  const st = []; for (let i = 0; i < 6; i++) { const seg = $(`#ring-box [data-i="${i}"]`); seg.dispatchEvent(new B.w.MouseEvent('click', { bubbles: true })); st.push(ph6(txt($('#stage')))); } out.stage = st;
   const vec = []; for (const b of $$('#pf [data-cv]')) { b.click(); await sleep(30); vec.push(txt($('#v-vec-out')) + ' :: ' + SIG['outil-vulns']($) + ' :: ' + $('#v-expl').value); }
   setv('#v-vec', 'CVSS:3.1/AV:N/AC:L'); vec.push(txt($('#v-vec-out'))); setv('#v-vec', 'CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U'); vec.push(txt($('#v-vec-out')) + ' :: ' + SIG['outil-vulns']($)); out.vec = vec;
   const inj = [];
@@ -754,15 +758,21 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
 /* ====================================================================== 12. les cinq autres outils : inchangés */
 if (baseDir) {
   const play = async (dir, lang, r) => {
-    const B = await boot(dir, lang); await B.go(r); const snaps = [B.$('#main').innerHTML];
+    /* lot 0 (23 déc.) : le labo prend l'exemple de l'outil Mot de passe et n'affiche plus de temps avant l'attaque ; empreinte et tableau hors comparaison */
+    const B = await boot(dir, lang); await B.go(r); const cut = () => ['#lb-est', '#lb-hash'].forEach(q => { const e = B.$(q); if (e) e.innerHTML = ''; });
+    cut(); const snaps = [B.$('#main').innerHTML];
     /* labo : l'attaque chronométrée (#lb-run, #lb-slow) dépend de l'horloge, elle n'est pas rejouée */
     const pick = () => B.$$('#main button:not([disabled])').filter(x => !x.closest('.related, .crumbs') && !/^lb-(run|slow)$/.test(x.id));
     const n = Math.min(6, pick().length);
-    for (let i = 0; i < n; i++) { const b = pick()[i]; if (!b) break; b.click(); await sleep(40); snaps.push(txt(B.$('#main'))); }
+    for (let i = 0; i < n; i++) { const b = pick()[i]; if (!b) break; b.click(); await sleep(40); cut(); snaps.push(txt(B.$('#main'))); }
     return { snaps, errors: B.errors, net: B.net };
   };
   for (const lang of ['fr', 'en']) for (const r of OTHERS) {
     const a = await play(baseDir, lang, r), b = await play(ROOT, lang, r);
+    /* lot 0 : description du jeu Phishing corrigée (13 et 9 messages) et exemple du labo : ramenés au texte d'avant */
+    const L0 = [['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro&nbsp;: à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro\u00a0: à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro : à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'],
+      ['Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes.', 'Eight emails: spot the fakes.'], ['value="soleil2026!"', 'value="Soleil2024!"'], ['value="sunshine2026!"', 'value="Sunshine2024!"']];
+    b.snaps = b.snaps.map(x => L0.reduce((t, [n, o]) => t.split(n).join(o), x));
     const i = a.snaps.findIndex((x, k) => x !== b.snaps[k]);
     /* jsdom n'a ni window.print ni import() dynamique (vue 3D) : ces erreurs d'environnement doivent être les mêmes qu'avant */
     const norm = e => e.map(x => x.replace(/https:\/\/x\.test\/#\S*:\d+:\d+/g, '')).join('\n');

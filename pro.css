@@ -146,11 +146,12 @@
 .mm-items{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
 .mm-items li{position:relative;padding:10px 14px 10px 42px;border:1px solid var(--divider);border-radius:var(--radius);background:var(--surface)}
 ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14px;height:8px;border-left:2.4px solid currentColor;border-bottom:2.4px solid currentColor;transform:rotate(-45deg)}
+ul.mm-warn li::before{content:"!";left:13px;top:.7em;width:18px;height:18px;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;transform:none;display:grid;place-items:center;font:800 11px/1 var(--font-lab)}
 .mm-no{position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--text-primary);color:var(--background);font:700 12px/1 var(--font-lab)}
 .mm-key{margin:var(--space-5) 0 0;padding:var(--space-4) var(--space-5);border:1px solid var(--divider);border-top:4px solid var(--text-primary);border-radius:var(--radius);background:var(--surface);font-weight:550}
 .mm-key b{display:block;margin-bottom:4px;font:600 var(--fs-lab) var(--font-lab)}
 .mm-more{margin-top:var(--space-5)}
-@media(max-width:767px){.mm-items li{padding:9px 12px 9px 38px}ul.mm-items li::before{left:13px}.mm-no{left:8px}.mm-act .btn{width:100%}}
+@media(max-width:767px){.mm-items li{padding:9px 12px 9px 38px}ul.mm-items li::before{left:13px}ul.mm-warn li::before{left:11px}.mm-no{left:8px}.mm-act .btn{width:100%}}
 /* Impression : la fiche seule, sur une page A4, en noir sur blanc, avec le nom du site et l’adresse de la fiche */
 @page mm-a4{size:A4 portrait;margin:11mm 13mm}
 @media print{
@@ -177,6 +178,7 @@ ul.mm-items li::before{content:"";position:absolute;left:15px;top:.95em;width:14
   .mm-items{gap:2.5pt}
   .mm-items li{padding:2.5pt 6pt 2.5pt 20pt;border:.6pt solid #aaa!important;border-radius:3pt;line-height:1.35;break-inside:avoid}
   ul.mm-items li::before{left:6.5pt;top:5.5pt;width:7pt;height:3.6pt;border-color:#000!important;border-width:0 0 1.3pt 1.3pt}
+  ul.mm-warn li::before{left:5pt;top:3pt;width:10pt;height:10pt;border-width:1pt;font-size:6.5pt}
   .mm-fiche .mm-no{left:4pt;top:3pt;width:11pt;height:11pt;font-size:7pt;background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mm-key{margin:7pt 0 0;padding:4pt 8pt;border:0;border-left:2.5pt solid #000!important;border-radius:0;break-inside:avoid}
   .mm-key b{display:inline;margin-right:6pt}

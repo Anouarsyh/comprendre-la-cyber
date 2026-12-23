@@ -20,7 +20,8 @@ const TOP = ('123456 123456789 12345678 password motdepasse azerty azertyuiop qw
  'changeme secret secret123 root toor user guest default motdepasse1 azerty1 soleil123 bonjour123 loveyou chocolat pokemon naruto minecraft').split(' ');
 window.LAB_LIST = TOP;
 /* Dictionnaire de base : mots courants FR/EN, prénoms, villes, mois, sport, clavier */
-const DICT = [...new Set((
+/* lot 0 : les mots de TOP sont bien ajoutés (avant, new Set ne lisait que son premier argument : « sunshine » manquait au dictionnaire) */
+const DICT = [...new Set([...(
  'amour bonheur chocolat cheval chien chat lapin tigre lion soleil lune etoile ciel mer plage ete hiver printemps automne maison voiture moto ' +
  'paris lyon marseille lille nice nantes toulouse bordeaux casablanca marrakech rabat fes tanger agadir meknes oujda tetouan maroc france espagne london ' +
  'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre lundi mardi mercredi jeudi vendredi samedi dimanche ' +
@@ -32,7 +33,7 @@ const DICT = [...new Set((
  'michael jessica jennifer daniel david robert james john ashley charlie thomas jordan hunter ranger killer master dragon shadow monkey tiger ' +
  'admin root user guest login welcome hello secret pass password motdepasse azerty qwerty clavier ordinateur internet google facebook instagram ' +
  'iloveyou jetaime bisous coeur ange princesse prince roi reine famille maman papa bebe enfant ecole travail bureau projet ' +
- 'cyber hacker security securite reseau wifi linux windows apple samsung iphone android pokemon naruto goku minecraft fortnite zelda mario').split(' '), ...TOP.filter(w => /^[a-z]+$/.test(w)))];
+ 'cyber hacker security securite reseau wifi linux windows apple samsung iphone android pokemon naruto goku minecraft fortnite zelda mario').split(' '), ...TOP.filter(w => /^[a-z]+$/.test(w))])];
 const LEET = {a:'@', e:'3', i:'1', o:'0', s:'$', t:'7'};
 const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
 const leet = w => w.replace(/[aeiost]/g, c => LEET[c]);
@@ -54,7 +55,8 @@ const S = {
   estT:'Et avec du vrai matériel ?', estL:'Ordres de grandeur pour un attaquant équipé d’une carte graphique haut de gamme récente, selon la façon dont le site stocke les mots de passe. Plus l’algorithme est lent, mieux vous êtes protégé.',
   estCols:['Stockage du mot de passe','Vitesse approximative','Temps pour le trouver'],
   estNote:g => `Calcul fait pour ${g} essais nécessaires (${'{basis}'}). Chiffres arrondis, à prendre comme des ordres de grandeur.`,
-  basisFound:'le nombre d’essais réellement utilisés ci-dessus', basisEnt:'la moitié de toutes les combinaisons possibles pour sa longueur et ses types de caractères',
+  basisFound:'le nombre d’essais réellement utilisés ci-dessus', basisEnt:'la moitié de toutes les combinaisons possibles pour sa longueur et ses types de caractères : hypothèse de force brute pure, sans dictionnaire, donc un maximum ; l’outil Mot de passe, qui tient compte des motifs repérés, peut donner bien moins',
+  estWait:'Lancez l’attaque : ce tableau calculera le temps à partir du nombre d’essais réellement nécessaires. Compter d’avance toutes les combinaisons possibles (force brute pure) donnerait un temps trompeur pour un mot courant suivi d’une année, qu’un dictionnaire trouve en quelques milliers d’essais.',
   hashT:'Ce qu’un site stocke', hashL:'Un site sérieux ne garde pas votre mot de passe, mais son empreinte, calculée par une fonction à sens unique. Voici l’empreinte SHA-256 de ce que vous avez tapé :',
   hashNote:'Sans « sel » (une valeur aléatoire propre à chaque compte), deux personnes ayant le même mot de passe ont la même empreinte, et les attaquants utilisent des tables précalculées. D’où les algorithmes lents et salés : bcrypt, scrypt ou Argon2.',
   lessons:'À retenir', lessonsL:['Un mot connu + des chiffres + « ! » tombe en quelques secondes, même avec une majuscule.','Chaque caractère ajouté multiplie le travail de force brute.','Quatre ou cinq mots tirés au hasard battent un mot « compliqué » de 8 caractères.','La double authentification rend un mot de passe volé beaucoup moins utile.'],
@@ -86,7 +88,8 @@ const S = {
   estT:'And with real hardware?', estL:'Orders of magnitude for an attacker with a recent high-end graphics card, depending on how the site stores passwords. The slower the algorithm, the better you are protected.',
   estCols:['How the password is stored','Approximate speed','Time to find it'],
   estNote:g => `Calculated for ${g} guesses needed ({basis}). Rounded figures, to read as orders of magnitude.`,
-  basisFound:'the number of guesses actually used above', basisEnt:'half of all possible combinations for its length and character types',
+  basisFound:'the number of guesses actually used above', basisEnt:'half of all possible combinations for its length and character types: a pure brute-force assumption, with no dictionary, so a maximum; the Password tool, which accounts for the patterns it finds, can give far less',
+  estWait:'Start the attack: this table will then work out the time from the number of guesses actually needed. Counting every possible combination in advance (pure brute force) would give a misleading time for a common word followed by a year, which a dictionary finds in a few thousand guesses.',
   hashT:'What a site stores', hashL:'A serious site does not keep your password, only its fingerprint, computed by a one-way function. Here is the SHA-256 fingerprint of what you typed:',
   hashNote:'Without a “salt” (a random value unique to each account), two people with the same password get the same fingerprint, and attackers use precomputed tables. Hence slow, salted algorithms: bcrypt, scrypt or Argon2.',
   lessons:'Key points', lessonsL:['A known word + digits + “!” falls in seconds, even with a capital letter.','Every extra character multiplies the brute-force work.','Four or five randomly chosen words beat a “complicated” 8-character word.','Two-factor authentication makes a stolen password far less useful.'],
@@ -119,7 +122,7 @@ const ms = x => x < 1000 ? nf(x) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' 
 
 function view(){
   return head(s('K'), s('T'), s('Lead'), 'outil-labo') + `<div class="wrap" style="padding-bottom:56px"><p><a class="back" href="#outils">${s('back')}</a></p>
-  <div class="tool"><div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'Sunshine2024!' : 'Soleil2024!'}"></label>
+  <div class="tool"><div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label>
    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="lb-show" style="width:22px;min-height:22px"> ${s('show')}</label>
    <div class="btns" style="margin-top:14px"><button type="button" class="glowb" id="lb-run">${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
    <dl class="lab-prog" id="lb-prog"><div><dt>${s('pTries')}</dt><dd id="lb-pn">0</dd></div><div><dt>${s('pTime')}</dt><dd id="lb-pt">0 ms</dd></div><div><dt>${s('pStrat')}</dt><dd id="lb-ps">—</dd></div></dl>
@@ -281,6 +284,8 @@ function done(R, i, rule){
   for (let k = i + 1; k < 3 && i >= 0; k++) mark(k, 'c0', s('skipped'));
   const found = i >= 0;
   $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
+  /* lot 0 : avant toute attaque (i = -2), pas de temps calculé sur toutes les combinaisons : il contredirait l’outil Mot de passe */
+  if (i === -2){ lastG = 0; $('#lb-est').innerHTML = `<p class="note">${s('estWait')}</p>`; return; }
   const G = found ? R.total : entropyGuesses(R.pw);
   lastG = G;
   const cols = s('estCols');

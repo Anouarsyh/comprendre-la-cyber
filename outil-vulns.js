@@ -84,7 +84,7 @@ Object.assign(CY.UI.fr, {
   vQueue:'File d’attente d’exemple',
   vQueueP:'Triée par priorité calculée. Comparez avec le classement par score CVSS seul.',
   vScore:'score calculé',
-  vStep:(a,b)=>`Étape ${a} sur ${b}`,
+  vStep:(a,b)=>`Phase ${a} du cycle, sur ${b}`,
   vUrgent:'Urgence'
 });
 Object.assign(CY.UI.en, {
@@ -168,7 +168,7 @@ Object.assign(CY.UI.en, {
   vQueue:'Sample queue',
   vQueueP:'Sorted by calculated priority. Compare with the ranking by CVSS score alone.',
   vScore:'calculated score',
-  vStep:(a,b)=>`Step ${a} of ${b}`,
+  vStep:(a,b)=>`Lifecycle phase ${a} of ${b}`,
   vUrgent:'Urgent'
 });
 const {$, esc, store, t, D, fmt, svgi, calm} = CY;
