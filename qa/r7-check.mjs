@@ -472,7 +472,7 @@ function sig(r, h) {
     blocks: q('.mm-blocks').innerHTML.replace(/ class="mm-items mm-warn"/g, ' class="mm-items"'),   /* lot 0 (23 déc.) : repère d'alerte sur les listes de signaux d'alerte, contenu inchangé */ key: q('.mm-key').innerHTML, pf: T(q('.mm-pf')), moreH: T(q('.mm-more h2')), more: qa('.mm-more li').map(li => [...bare(li.querySelector('a')), T(li.querySelector('.mm-u'))]) });
   else if (r === 'a-propos') Object.assign(out, { note: T(q('.note') || q('.ph .lead')), dom: T(q('h2')), list: qa('h2 + ul li').map(T), contact: bare(q('a[href="#contact"]')) });
   else if (r === 'contact') Object.assign(out, { lead: T(q('.lead')), labels: qa('.three h3, .co-l h2').map(T), mail: T(q('.pm-show')), hint: T(q('.pm-h')), li: q('a[href*="linkedin.com"]').outerHTML, tipsH: T(q('.box h3, .co-tips h2')), tips: qa('.box li, .co-tips li').map(T) });
-  else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N')),   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
+  else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
   return out;
 }
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
@@ -674,7 +674,7 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
 /* ====================================================================== 9. sans offre, CSP, stockage local */
 {
   let diff = null;
-  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
+  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)apercu', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
   if (diff === null) note(`9 historique git (main ${BASE}) indisponible : contrôle « sans offre » des lignes ajoutées non fait`);
   else {
     const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++'));

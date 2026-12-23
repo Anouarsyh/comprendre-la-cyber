@@ -25,12 +25,12 @@ const UI = UI_TEXT;
 const t = k => UI[LANG][k];
 /* ---------- phase 6 strings: themes, games, articles (bac à sable des vulnérabilités et normes des mots de passe : outil-vulns.js, outil-mdp.js) ---------- */
 Object.assign(UI.fr, {
-  themes:[['dark','Nuit','Sombre et sobre, accent orange'],['light','Jour','Fond clair, texte foncé'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
+  themes:[['light','Clair','Fond clair, texte foncé'],['dark','Sombre','Sombre et sobre, accent orange'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
   essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article'});
 Object.assign(UI.en, {
-  themes:[['dark','Night','Dark and understated, orange accent'],['light','Day','Light background, dark text'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
+  themes:[['light','Light','Light background, dark text'],['dark','Dark','Dark and understated, orange accent'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
   essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration'});
@@ -868,11 +868,11 @@ function readProgress(){
 }
 addEventListener('scroll', readProgress, {passive:true});
 const TH_COLOR = {dark:'#121316', light:'#f6f4ef', terminal:'#03100a'}; /* = --background de tokens.css */
-/* Theme preference: dark, light, terminal, or auto (follows the device: light → light, anything else → dark).
+/* Theme preference: light (default), dark, terminal, or auto (follows the device: light → light, anything else → dark).
    The preference is stored raw in cyber-theme (theme.js reads it before first paint); the resolved theme goes in data-theme. */
 const lightQ = matchMedia('(prefers-color-scheme: light)');
 const thOk = v => v === 'auto' || !!TH_COLOR[v];
-let thPref = (() => { try { const v = localStorage.getItem('cyber-theme'); return thOk(v) ? v : document.documentElement.dataset.theme || 'dark'; } catch(e){ return document.documentElement.dataset.theme || 'dark'; } })();
+let thPref = (() => { try { const v = localStorage.getItem('cyber-theme'); return thOk(v) ? v : document.documentElement.dataset.theme || 'light'; } catch(e){ return document.documentElement.dataset.theme || 'light'; } })();
 const thResolve = p => p === 'auto' ? (lightQ.matches ? 'light' : 'dark') : p;
 function applyTheme(){
   const th = thResolve(thPref);
@@ -881,7 +881,7 @@ function applyTheme(){
   drawThemes();
 }
 function setTheme(th){
-  if (!thOk(th)) th = 'dark';
+  if (!thOk(th)) th = 'light';
   thPref = th;
   try { localStorage.setItem('cyber-theme', th); } catch(e){}
   applyTheme();
@@ -935,6 +935,7 @@ window.CY = {
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },
   here: here_, anchor: anchor_,
+  theme: setTheme, get THEME(){ return thPref; },
   route(id, view, init){ ROUTES[id] = [view, init]; }
 };
 document.addEventListener('DOMContentLoaded', () => {

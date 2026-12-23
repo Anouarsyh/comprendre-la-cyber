@@ -20,8 +20,8 @@ ok(!!man, 'manifest.webmanifest : JSON valide');
 man ||= {};
 ok(man.name === 'Comprendre la cyber' && typeof man.short_name === 'string' && man.short_name.length > 0 && man.short_name.length <= 12, `manifest : nom « ${man.name} », nom court « ${man.short_name} »`);
 ok(man.start_url === './' && man.scope === './' && man.display === 'standalone', 'manifest : start_url et scope « ./ », affichage standalone');
-const darkBg = '#121316';
-ok(man.theme_color === darkBg && man.background_color === darkBg, 'manifest : couleurs du thème Nuit par défaut');
+const lightBg = '#f6f4ef';   /* refonte F1 : thème clair par défaut (avant : Nuit #121316) */
+ok(man.theme_color === lightBg && man.background_color === lightBg, 'manifest : couleurs du thème clair par défaut (F1)');
 const pngSize = f => { const b = fs.readFileSync(f); return b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) && b.slice(12, 16).toString() === 'IHDR' ? [b.readUInt32BE(16), b.readUInt32BE(20), b[24], b[25]] : null; };
 const icons = man.icons || [];
 for (const ic of icons) {
@@ -49,7 +49,7 @@ ok((C['manifest-src'] || []).join(' ') === "'self'" && (C['worker-src'] || []).j
 ok((C['script-src'] || []).join(' ') === "'self'" && (C['default-src'] || []).join(' ') === "'self'" && !/unsafe-eval|\*/.test(JSON.stringify(C)), 'CSP index.html : script-src et default-src restent à self, rien de nouveau');
 const hosts = JSON.stringify(C).match(/https:\/\/[^"']+/g) || [];
 ok(hosts.length === 0, `CSP index.html : aucun domaine tiers (classement public retiré le 19 déc. 2026) ${hosts.join(' ')}`);
-ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html) && /<meta name="theme-color" content="#121316">/.test(html), 'index.html : lien manifest et theme-color');
+ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html) && /<meta name="theme-color" content="#f6f4ef">/.test(html), 'index.html : lien manifest et theme-color');
 ok(/<script src="pwa\.js\?v=[^"]+"><\/script>/.test(html) && /<link rel="stylesheet" href="pwa\.css\?v=[^"]+">/.test(html), 'index.html : pwa.js et pwa.css chargés');
 ok(/<link rel="manifest" href="\/comprendre-la-cyber\/manifest\.webmanifest">/.test(nf) && /<meta name="theme-color"/.test(nf), '404.html : lien manifest (chemin du dépôt) et theme-color');
 const C4 = csp(nf); ok(!C4['manifest-src'] || C4['manifest-src'].includes("'self'"), '404.html : la CSP permet le manifest (default-src self)');

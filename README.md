@@ -6,7 +6,7 @@ Trois thèmes visuels au choix (bouton palette en haut à droite) : Nuit, Jour e
 
 - `index.html` : la structure commune (menu, pied de page, lien d'évitement pour le clavier)
 - `style.css` : l'apparence et les trois thèmes (jetons de couleurs, d'espacements et de mouvement en tête de fichier, puis un composant par section)
-- `fonts/` : les polices (Inter, Instrument Serif, JetBrains Mono), hébergées sur le site pour qu'aucune requête ne parte vers un service tiers ; leurs licences libres sont dans `fonts/LICENCES.txt`
+- `fonts/` : les polices (Inter, Instrument Serif ; le texte mono utilise la police du système depuis le lot F1), hébergées sur le site pour qu'aucune requête ne parte vers un tiers ; leurs licences libres sont dans `fonts/LICENCES.txt`
 - `data.js` : tes informations (bloc SITE) et tous les contenus en français (articles, cycle, jeux pédagogiques)
 - `data-en.js` : les mêmes contenus en anglais
 - `extras.js` : pour chaque article, « L'essentiel en 3 points » et les sources (français et anglais)

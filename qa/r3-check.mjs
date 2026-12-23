@@ -335,11 +335,11 @@ const LI_URL = 'https://www.linkedin.com/in/sayahanouar/';
 const WANT = {
   fr: { nav: ['Débuter', 'Articles', 'Outils', 'Jeux', 'Plus'], more: [['glossaire', 'Glossaire'], ['fiches', 'Fiches mémo'], ['a-propos', 'À propos'], ['contact', 'Contact'], ['confidentialite', 'Confidentialité']],
         navLbl: 'Rubriques', tabLbl: 'Navigation principale', srch: 'Rechercher', base: 'sans traceur ni cookie', top: 'Haut de page', inst: 'Installer le site',
-        themes: { dark: 'Sombre et sobre, accent orange', light: 'Fond clair, texte foncé', terminal: 'Vert sur noir, façon console' }, auto: 'Suit le réglage de l’appareil', thName: 'Nuit',
+        themes: { dark: 'Sombre et sobre, accent orange', light: 'Fond clair, texte foncé', terminal: 'Vert sur noir, façon console' }, auto: 'Suit le réglage de l’appareil', thName: 'Clair', /* F1 : clair par défaut, Nuit renommé Sombre et Jour Clair */
         groups: ['Articles', 'Outils', 'Jeux', 'Pages'] },
   en: { nav: ['Start here', 'Articles', 'Tools', 'Games', 'More'], more: [['glossaire', 'Glossary'], ['fiches', 'Cheat sheets'], ['a-propos', 'About'], ['contact', 'Contact'], ['confidentialite', 'Privacy']],
         navLbl: 'Sections', tabLbl: 'Main navigation', srch: 'Search', base: 'no trackers, no cookies', top: 'Back to top', inst: 'Install the site',
-        themes: { dark: 'Dark and understated, orange accent', light: 'Light background, dark text', terminal: 'Green on black, console style' }, auto: 'Follows your device setting', thName: 'Night',
+        themes: { dark: 'Dark and understated, orange accent', light: 'Light background, dark text', terminal: 'Green on black, console style' }, auto: 'Follows your device setting', thName: 'Light',
         groups: ['Articles', 'Tools', 'Games', 'Pages'] }
 };
 async function boot(lang) {

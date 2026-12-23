@@ -1,5 +1,5 @@
-/* tokens.css · « Comprendre la cyber », design system Fusion (lot M0). Seule couche de jetons : Nuit (défaut, data-theme="dark"),
-   Jour ("light"), Terminal ("terminal", choix explicite), Auto (attribut absent ou "auto" : suit l'appareil, en CSS).
+/* tokens.css · « Comprendre la cyber », design system Fusion (lot M0). Seule couche de jetons : Nuit (data-theme="dark"),
+   Jour ("light", défaut), Terminal ("terminal", choix explicite), Auto (attribut absent ou "auto" : suit l'appareil, en CSS).
    theme.js et app.js résolvent le choix « auto » en dark/light (les règles [data-theme=light] des feuilles en dépendent).
    Chargé avant style.css, dont les anciens noms (--bg, --ink, --a1…) sont des alias. Valeurs, rôles et contrastes
    calculés : DESIGN-SYSTEM.md § 2 à 7. Orientation : orange Découvrir, violet Comprendre, sarcelle Pratiquer, jamais seules. */
@@ -7,7 +7,7 @@
 :root {
   --font-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-text: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-lab: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-lab: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --fs-display: clamp(2.25rem, 1.25rem + 3.6vw, 4rem);
   --fs-h1: clamp(2rem, 1.3rem + 2.5vw, 3.25rem);

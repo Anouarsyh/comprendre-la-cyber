@@ -193,7 +193,7 @@ ul.mm-warn li::before{content:"!";left:13px;top:.7em;width:18px;height:18px;box-
 
 /* === Atelier (déc. 2026), repris par Fusion (lots M0 et M1) ===
    Couleurs, rayons et ombres : plus aucune valeur ici, tout vient de tokens.css par les alias de style.css.
-   Titres : Instrument Serif (base de style.css), fin de la chasse fixe ; JetBrains Mono seulement pour les étiquettes.
+   Titres : Instrument Serif (base de style.css), fin de la chasse fixe ; police mono du système seulement pour les étiquettes.
    Couleurs d'orientation (DESIGN-SYSTEM.md § 3), toujours avec le mot à côté : rubrique active de l'en-tête,
    trois cartes d'entrée de l'accueil, liens de destination. Écran seulement (l'impression n'est pas touchée). */
 @media screen{

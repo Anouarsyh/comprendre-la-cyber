@@ -9,7 +9,6 @@
 /* 1. Polices : fichiers locaux, aucune requête vers un service tiers */
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-var.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
 
 /* 2. Jetons : couche d'alias (lot M0, déc. 2026).
    Les valeurs vivent dans tokens.css (chargé avant cette feuille) pour Nuit, Jour, Terminal et Auto.
@@ -53,7 +52,7 @@ a:hover{color:var(--ink)}
 :focus-visible{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
 [tabindex="-1"]:focus{outline:none}
 /* Typographie (lot M1, DESIGN-SYSTEM.md § 4) : éditorial pour lire (Instrument Serif, h1 et h2, jamais sous 22 px),
-   Inter pour le texte, JetBrains Mono pour les métadonnées et le registre labo. La taille suit la classe, pas la balise :
+   Inter pour le texte, la police mono du système (lot F1) pour les métadonnées et le registre labo. La taille suit la classe, pas la balise :
    un h2 de carte ou de panneau qui doit rester petit passe en Inter (voir les règles de composant). */
 h1,h2,h3{margin:0 0 .5em;text-wrap:balance}
 h1,h2{font-family:var(--font-editorial);font-weight:var(--fw-regular);line-height:var(--lh-title);letter-spacing:var(--tracking-title)}

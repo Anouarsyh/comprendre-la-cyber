@@ -1,0 +1,173 @@
+/* =========================================================
+   v2/tokens.css · « Comprendre la cyber », refonte v2 (lot F1, 23 déc. 2026)
+   SEULE source des valeurs du nouveau système : couleurs, police, tailles, espaces, rayons, élévations, durées.
+   Les fichiers v2 (composants, gabarits, pages) n'emploient que var(--…) ; qa/f1-check.mjs refuse toute autre valeur.
+   Portée : la classe .v2, posée sur un conteneur (jamais sur <html> tant que l'ancien CSS existe : les anciens jetons
+   de tokens.css portent parfois les mêmes noms). Chargé à la demande avec les pages v2 (aujourd'hui : #kit).
+   Thèmes : clair par défaut ; sombre quand <html data-theme="dark"> (ou "terminal", qui reprend le sombre v2) ;
+   Auto est résolu en clair ou sombre par theme.js et app.js. Un conteneur peut forcer son thème : <div class="v2" data-theme="dark">.
+   Espaces : data-space="pratique" (Outils, Jeux) passe l'accent en sarcelle ; data-space="principal" (défaut) en violet.
+   Référence visuelle : maquettes du 23 déc. (tokens.css, kit.html). Contrastes : qa/f1-check.mjs, section 1.
+   ========================================================= */
+
+/* ---------- 1. Valeurs communes et thème clair (défaut) ---------- */
+.v2 {
+  color-scheme: light;
+
+  /* Polices : Inter (interface et lecture), Instrument Serif (display et H1 seulement, >= 32 px), mono du système (0 Ko) */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-titre: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 9 tailles, pas une de plus */
+  --fs-12: 12px;   /* étiquettes, badges */
+  --fs-13: 13px;   /* fil d'Ariane, méta, aide */
+  --fs-14: 14px;   /* barre latérale, boutons, petit texte */
+  --fs-16: 16px;   /* texte d'interface, champs */
+  --fs-17: 17px;   /* corps de lecture (interligne 28 px) */
+  --fs-20: 20px;   /* titre de carte, H3 */
+  --fs-24: 24px;   /* H2 ; H1 sur mobile */
+  --fs-32: 32px;   /* H1 ; display sur mobile */
+  --fs-48: 48px;   /* display de l'accueil (ordinateur) */
+  --lh-ui: 1.45;
+  --lh-lecture: 28px;
+  --lh-titre: 1.15;
+  --lh-carte: 1.3;
+  --fw-normal: 400; --fw-moyen: 500; --fw-gras: 600; --fw-fort: 700;
+
+  /* Espaces : grille de 8 px (--s-4 : demi-pas, seulement à l'intérieur d'un composant : icône et texte, puces) */
+  --s-0: 0; --s-4: 4px; --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px;
+
+  /* Gabarit */
+  --page-max: 1200px;
+  --lecture-max: 720px;
+  --topbar-h: 56px;
+  --sidebar-w: 256px;
+  --rail-w: 64px;
+  --toc-w: 240px;
+  --drawer-w: 288px;
+  --cible: 44px;        /* cible tactile minimale */
+  --cible-jeu: 48px;    /* actions de jeu */
+  --h-badge: 24px; --h-ctl: 40px; --h-ctl-lg: 48px;
+  --trait: 1px; --trait-fort: 2px; --focus-w: 3px; --focus-off: 2px;
+
+  /* Rayons. --r-ctl : boutons et champs. Si Anouar choisit un rayon unique, une seule ligne change : --r-ctl: var(--r); */
+  --r: 12px;            /* surfaces : cartes, panneaux, verdicts, palette */
+  --r-ctl: 8px;         /* boutons, champs, puces, onglets */
+  --r-pill: 999px;      /* badges et pastilles */
+  --r-rond: 50%;        /* pastilles rondes, avatars */
+
+  /* Mouvement (coupé sous prefers-reduced-motion, plus bas) */
+  --t-court: 150ms;     /* survol */
+  --t-moyen: 200ms;     /* repli de barre, tiroir, accordéon */
+  --t-palette: 120ms;   /* ouverture de palette */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Couleurs fixes (identiques dans les deux thèmes) */
+  --on-accent: #FFFFFF;                 /* texte sur le dégradé : >= 5,4:1 sur chacune de ses deux couleurs */
+  --violet-600: #7C3AED;
+  --indigo-600: #4F46E5;
+  --teal-700: #0F766E;
+  --cyan-700: #0E7490;
+  /* Dégradés : un repli en couleur unie (--grad-*-uni), un dégradé sRGB, un dégradé perceptif (oklch) si le navigateur le sait */
+  --grad-violet-uni: #6D28D9;
+  --grad-violet: linear-gradient(135deg, #7C3AED, #4F46E5);
+  --grad-violet-p: linear-gradient(in oklch 135deg, #7C3AED, #4F46E5);
+  --grad-teal-uni: #0F766E;
+  --grad-teal: linear-gradient(135deg, #0F766E, #0E7490);
+  --grad-teal-p: linear-gradient(in oklch 135deg, #0F766E, #0E7490);
+
+  /* Thème clair : surfaces et textes */
+  --bg: #FFFFFF;          /* page */
+  --bg-2: #FAFAFC;        /* barre latérale, encadrés */
+  --bg-3: #F3F2F8;        /* survol d'entrée, piste de champ, squelette */
+  --surface: #FFFFFF;     /* carte */
+  --line: #ECEAF3;        /* filet décoratif */
+  --line-2: #DEDBE8;      /* bordure de carte au survol, puce */
+  --line-field: #8B869C;  /* bordure de champ et de bouton secondaire : >= 3:1 (WCAG 1.4.11) */
+  --text: #16131F;
+  --text-2: #5B5670;
+  --text-3: #6B6680;      /* méta */
+  --topbar-bg: rgb(255 255 255 / .85);
+
+  /* Accents par espace (sources ; l'accent courant est --accent, plus bas) */
+  --violet-text: #6D28D9;  --violet-soft: #F5F3FF;  --violet-line: #DDD6FE;
+  --teal-text: #0F766E;    --teal-soft: #F0FDFA;    --teal-line: #99F6E4;
+  --halo: radial-gradient(60% 55% at 82% 0%, rgb(139 92 246 / .20), transparent 70%),
+          radial-gradient(45% 45% at 8% 12%, rgb(99 102 241 / .12), transparent 70%);
+
+  /* Statuts : réservés aux résultats, toujours avec un mot et une icône */
+  --ok: #047857;      --ok-bg: #ECFDF5;      --ok-line: #6EE7B7;
+  --warn: #92400E;    --warn-bg: #FFFBEB;    --warn-line: #FCD34D;
+  --danger: #B91C1C;  --danger-bg: #FEF2F2;  --danger-line: #FCA5A5;
+  --neutral: #3F3A52; --neutral-bg: #F3F2F8; --neutral-line: #DEDBE8;
+
+  /* Focus : un seul anneau, bleu, distinct du violet de marque */
+  --focus: #0B57D0;
+
+  /* Élévations : 4 rôles, aucune autre ombre. Teintées violet très foncé, jamais noir pur. */
+  --e-0: none;
+  --e-survol: 0 4px 12px -2px rgb(30 20 80 / .10);
+  --e-menu: 0 8px 24px -4px rgb(30 20 80 / .14);
+  --e-fenetre: 0 24px 48px -12px rgb(30 20 80 / .22);
+
+  /* Accent courant : violet (site principal) */
+  --accent: var(--violet-text);
+  --accent-soft: var(--violet-soft);
+  --accent-line: var(--violet-line);
+  --accent-uni: var(--grad-violet-uni);
+  --accent-grad: var(--grad-violet);
+  --accent-grad-p: var(--grad-violet-p);
+}
+
+/* ---------- 2. Thème sombre ---------- */
+:is([data-theme="dark"], [data-theme="terminal"]) .v2:not([data-theme]),
+.v2:is([data-theme="dark"], [data-theme="terminal"]) {
+  color-scheme: dark;
+  --bg: #0E0C16;          /* jamais noir pur */
+  --bg-2: #120F1D;
+  --bg-3: #1E1A31;
+  --surface: #17142A;     /* un cran plus clair que la page */
+  --line: rgb(255 255 255 / .08);
+  --line-2: rgb(255 255 255 / .16);
+  --line-field: #7A7496;
+  --text: #EDEBF5;
+  --text-2: #ABA6C0;
+  --text-3: #9690AD;
+  --topbar-bg: rgb(14 12 22 / .85);
+  --violet-text: #B8A4FB;  --violet-soft: rgb(139 92 246 / .14);  --violet-line: rgb(139 92 246 / .40);
+  --teal-text: #5EEAD4;    --teal-soft: rgb(45 212 191 / .12);    --teal-line: rgb(45 212 191 / .36);
+  --halo: radial-gradient(60% 55% at 82% 0%, rgb(139 92 246 / .12), transparent 70%),
+          radial-gradient(45% 45% at 8% 12%, rgb(99 102 241 / .08), transparent 70%);
+  --ok: #34D399;      --ok-bg: rgb(52 211 153 / .10);    --ok-line: rgb(52 211 153 / .40);
+  --warn: #FBBF24;    --warn-bg: rgb(251 191 36 / .10);  --warn-line: rgb(251 191 36 / .40);
+  --danger: #F87171;  --danger-bg: rgb(248 113 113 / .10); --danger-line: rgb(248 113 113 / .40);
+  --neutral: #CFCBE0; --neutral-bg: rgb(255 255 255 / .06); --neutral-line: rgb(255 255 255 / .16);
+  --focus: #8ECBFF;
+  --e-survol: 0 4px 12px -2px rgb(0 0 0 / .45);
+  --e-menu: 0 8px 24px -4px rgb(0 0 0 / .55);
+  --e-fenetre: 0 24px 48px -12px rgb(0 0 0 / .65);
+}
+
+/* ---------- 3. Espaces : sarcelle pour Outils et Jeux, violet ailleurs ---------- */
+.v2[data-space="pratique"], .v2 [data-space="pratique"] {
+  --accent: var(--teal-text);
+  --accent-soft: var(--teal-soft);
+  --accent-line: var(--teal-line);
+  --accent-uni: var(--grad-teal-uni);
+  --accent-grad: var(--grad-teal);
+  --accent-grad-p: var(--grad-teal-p);
+}
+.v2 [data-space="principal"] {
+  --accent: var(--violet-text);
+  --accent-soft: var(--violet-soft);
+  --accent-line: var(--violet-line);
+  --accent-uni: var(--grad-violet-uni);
+  --accent-grad: var(--grad-violet);
+  --accent-grad-p: var(--grad-violet-p);
+}
+
+/* ---------- 4. Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v2 { --t-court: 0ms; --t-moyen: 0ms; --t-palette: 0ms; }
+}

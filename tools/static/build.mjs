@@ -113,7 +113,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   const hub = r => HUBS.includes(r) ? `${d2}${r}/` : spa(r);
   const altLang = lang === 'fr' ? 'en' : 'fr';
   return `<!DOCTYPE html>
-<html lang="${lang}" data-theme="dark">
+<html lang="${lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,7 +136,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#121316">
+<meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">

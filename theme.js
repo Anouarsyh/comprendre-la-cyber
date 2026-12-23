@@ -1,7 +1,6 @@
-/* Applique le thème choisi avant l'affichage, pour éviter un flash de l'autre thème.
-   Dans un fichier à part (et non en ligne) pour que la politique de sécurité du contenu puisse interdire tout script en ligne.
-   « auto » suit le réglage clair ou sombre de l'appareil (sombre → Nuit, clair → Jour) ; sans choix enregistré, le site reste en Nuit.
-   Les couleurs de la barre du navigateur sont les mêmes que TH_COLOR dans app.js et que --background dans tokens.css. */
+/* Applique le thème choisi avant l'affichage (pas de flash). Fichier à part : la CSP interdit le script en ligne.
+   Sans choix : clair (data-theme="light" de la page). « auto » : clair si l'appareil est en clair, sinon sombre, comme app.js.
+   Couleurs de la barre du navigateur = TH_COLOR d'app.js = --background de tokens.css. */
 try {
   var t = localStorage.getItem('cyber-theme'), c = {dark:'#121316', light:'#f6f4ef', terminal:'#03100a'};
   if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

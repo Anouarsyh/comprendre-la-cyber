@@ -735,7 +735,7 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
 /* ====================================================================== 11. sans offre, CSP, stockage local */
 {
   let diff = null;
-  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
+  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)apercu', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
   /* lignes déplacées telles quelles (textes et code des outils sortis d'app.js et d'ui-text.js) : on ne contrôle que les lignes vraiment nouvelles */
   if (diff === null) note(`11 historique git (main ${BASE}) indisponible : contrôle « sans offre » non fait`);
   else {

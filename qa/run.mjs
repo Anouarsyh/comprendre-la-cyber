@@ -18,11 +18,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* ======================================================================
    Outils communs
    ====================================================================== */
-function walk(dir, out = []) {
+function walk(dir, out = [], top = true) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name === '.git' || e.name === 'node_modules') continue;
+    if (top && e.name === 'apercu') continue;   /* aperçu caché de la refonte (tools/apercu.mjs) : copie d'une autre branche, contrôlée par qa/apercu-check.mjs */
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out); else out.push(p);
+    if (e.isDirectory()) walk(p, out, false); else out.push(p);
   }
   return out;
 }
