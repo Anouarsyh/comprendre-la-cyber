@@ -42,7 +42,7 @@ function pratiquer() {
 <ul class="cc-grid cc-grid--3">${JEUX.filter(id => E.includes(id)).map(id => { const x = item(id), f = F(id); return li(id, V().CARD.jeu(x, f.lv, dur(id), V().DECOR[id] || ill('320 180', CABLAGE))); }).join('')}</ul>
 <ul class="cc-u-lignes">${E.filter(id => !JEUX.includes(id)).map(id => ligne(id, CY.FMT(id))).join('')}</ul>${vide()}</section>
 <section class="cc-u-sec cc-u-detente" id="p-detente" aria-labelledby="p-d">${tete('p-d', X.dT, X.dL, X.dAll, '#jeux-detente')}
-<ul class="cc-grid cc-grid--3">${RELAX.map(id => { const x = item(id), f = F(id); return li(id, V().CARD.jeu(x, f.lv, dur(id), V().FUN_DECOR[id])); }).join('')}</ul>${vide()}</section>
+<ul class="cc-grid cc-grid--3">${RELAX.map(id => { const x = item(id), f = F(id); return li(id, V().CARD.jeu(x, f.lv, dur(id), V().funDecor(id))); }).join('')}</ul>${vide()}</section>
 </div></div>`;
 }
 CY.route('pratiquer', pratiquer, init);

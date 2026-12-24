@@ -46,6 +46,10 @@ const FUN_DECOR = {
  'jeu-code': ill('320 180', '<rect class="il-s il-t" x="62" y="28" width="196" height="124" rx="12"/><g class="il-a"><rect x="83" y="48" width="30" height="34" rx="5"/><rect x="123" y="48" width="30" height="34" rx="5"/><rect x="163" y="48" width="30" height="34" rx="5"/><rect x="203" y="48" width="30" height="34" rx="5"/></g><path class="il-t il-d" stroke-width="3" d="M83 101h150m-150 19h100"/><circle class="il-p" cx="239" cy="120" r="7"/>'),
  'jeu-memoire': ill('320 180', '<g class="il-t"><rect x="74" y="28" width="48" height="58" rx="7"/><rect x="136" y="28" width="48" height="58" rx="7"/><rect x="198" y="28" width="48" height="58" rx="7"/><rect x="74" y="99" width="48" height="58" rx="7"/><rect x="136" y="99" width="48" height="58" rx="7"/><rect x="198" y="99" width="48" height="58" rx="7"/></g><path class="il-a" stroke-width="4" d="m91 57 7 7 14-17m45 79 7 7 14-17"/>')
 };
+/* Phase 2 (stabilisation) : tous les jeux de détente n'ont pas encore de vignette propre ; repli sur un décor commun
+   au lieu d'afficher « undefined » (Mots mêlés, Pixels, Pare-feu, César, Bits…). */
+const FUN_GEN = ill('320 180', '<rect class="il-s il-t" x="62" y="28" width="196" height="124" rx="12"/><g class="il-t il-d"><rect x="88" y="54" width="36" height="36" rx="6"/><rect x="142" y="54" width="36" height="36" rx="6"/><rect x="196" y="54" width="36" height="36" rx="6"/></g><path class="il-a" stroke-width="4" d="M88 116h144"/><circle class="il-p" cx="160" cy="116" r="7"/>');
+const funDecor = id => FUN_DECOR[id] || DECOR[id] || FUN_GEN;
 function fill(h) {
   if (h !== 'accueil') return;
   const m = document.getElementById('main'), a = m && m.querySelector('[data-ill="accueil"]:empty'), b = m && m.querySelector('[data-ill="apercus"]:empty');
@@ -56,7 +60,7 @@ function fill(h) {
       + L(['jeu-phishing', 'jeu-fraude', 'jeu-mot'], (x, n, d) => CARD.jeu(x, n, d, DECOR[x.id]), 3);
     const relax = FUN().map(x => {
       const f = CY.FICHE ? CY.FICHE(x.id) : null;
-      return `<li>${CARD.jeu(x, f ? f.lv : 1, CY.durTxt ? CY.durTxt(x.id) : '', FUN_DECOR[x.id])}</li>`;
+      return `<li>${CARD.jeu(x, f ? f.lv : 1, CY.durTxt ? CY.durTxt(x.id) : '', funDecor(x.id))}</li>`;
     }).join('');
     const pause = `<section class="cc-acc-detente" aria-labelledby="h-detente" data-reveal><div class="cc-acc-tete"><div class="cc-stack"><p class="cc-label cc-label--univers">${CY.LANG === 'en' ? 'TAKE A BREAK' : 'FAIRE UNE PAUSE'}</p><h3 id="h-detente">${CY.LANG === 'en' ? 'Casual games' : 'Jeux de détente'}</h3><p class="cc-chapo">${CY.LANG === 'en' ? 'A few minutes of logic, memory and fun.' : 'Quelques minutes de logique, de mémoire et de jeu.'}</p></div><a class="cc-btn cc-btn--discret" href="#pratiquer/p-detente">${CY.LANG === 'en' ? 'Explore casual games' : 'Découvrir les jeux'} ${ARR}</a></div><ul class="cc-grid cc-grid--auto">${relax}</ul></section>`;
     b.innerHTML = featured;
@@ -68,5 +72,5 @@ function fill(h) {
   }
 }
 CY.hooks.push(fill);
-CY.VISUELS = { ill, FRAME, APERCU, DECOR, FUN_DECOR, CARD, mt };
+CY.VISUELS = { ill, FRAME, APERCU, DECOR, FUN_DECOR, funDecor, CARD, mt };
 })();
