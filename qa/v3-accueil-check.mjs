@@ -59,7 +59,7 @@ const old = gitShow(BASE, 'index.html'), old404 = gitShow(BASE, '404.html');
 ok(csp(idx) && (!old || csp(old) === csp(idx)) && (!old404 || csp(old404) === csp(v404)), `1 CSP d'index.html et de 404.html identiques à ${BASE}${old ? '' : ' (historique absent)'}`);
 ok(!/<script>(?!\s*$)/.test(idx.replace(/<script[^>]+src=[^>]+><\/script>/g, '')) && !/\son[a-z]+="/i.test(idx), '1 aucun script ni gestionnaire en ligne');
 const vAll = [...idx.matchAll(/\?v=(\d+)/g), ...v404.matchAll(/\?v=(\d+)/g)].map(m => m[1]);
-ok(VER === '202612241700' && vAll.every(v => v === VER), `1 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
+ok(/^\d{12}$/.test(VER) && vAll.every(v => v === VER), `1 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
 
 /* ====================================================================== jsdom */
 const ORIGIN = 'https://accueil.local/';

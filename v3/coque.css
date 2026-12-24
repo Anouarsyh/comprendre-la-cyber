@@ -59,6 +59,7 @@
 .v3 .cc-pied { margin-block-start: var(--sp-section); border-block-start: var(--trait) solid var(--line); background: var(--bg-creux); color: var(--text-2); font-size: var(--fs-meta); }
 .v3 .cc-pied__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--col-gap); padding-block: var(--sp-8) var(--sp-5); }
 .v3 .cc-pied__marque { grid-column: 1 / -1; display: grid; gap: var(--sp-1); align-content: start; }
+.v3 .cc-pied__cols { display: contents; }
 .v3 .cc-pied__marque p:not(.cc-marque) { max-inline-size: 36ch; }
 .v3 .cc-pied h2 { margin-block-end: var(--sp-05); font-family: var(--font-texte); font-size: var(--fs-label); line-height: 1.3; font-weight: var(--fw-gras); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-3); }
 .v3 .cc-pied a { display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text-2); text-decoration-color: transparent; }
