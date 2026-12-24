@@ -10,10 +10,9 @@
    3. #comprendre : bandeau, article à la une et sa couverture, index des articles, parcours, fiches, glossaire (termes existants),
       recherche et filtre par thème (vrai filtrage, message si vide), natures de cartes différentes
    4. #pratiquer : outils (2 outils phares + les autres), simulations et labos (seulement des contenus existants, ancre
-      #pratiquer/simulations), jeux et défis (mode de chaque jeu), filtres par niveau et par thème
+      #pratiquer/simulations), jeux pédagogiques et jeux de détente séparés, filtres par niveau et par thème
    5. liens : chaque lien interne des trois pages mène à une route existante
-   6. illustrations : SVG en ligne, texte alternatif FR et EN (role="img" + aria-label) ou décoratif (aria-hidden) ; aucune image,
-      aucun dégradé, aucun style en ligne, aucune adresse externe ; 41 isométriques (P-2) et images/accueil.svg supprimées, plus citées
+   6. illustrations : SVG au trait et scène Cyber Atlas locale avec texte alternatif FR/EN ; aucune image distante, aucun style en ligne, aucun service tiers ; 41 isométriques (P-2) et images/accueil.svg supprimées, plus citées
    7. mouvement : chorégraphie du héros (cascade, tracé), keyframes en transform / opacity / stroke-dashoffset seulement, durées
       des jetons, aucune animation infinie, tout coupé sous prefers-reduced-motion (règles et révélations)
    8. CSS des nouveaux fichiers : portée .v3, aucune couleur hors jetons, cibles de 44 px, aucun débordement à 360 px (calcul sur les
@@ -354,7 +353,7 @@ function opener(dir) {
     const H = rd(`${l}/index.html`), d = new JSDOM(H).window.document;
     const acc = d.querySelector('main .cc-acc');
     if (!acc || d.querySelectorAll('main h1').length !== 1 || !acc.querySelector('.cc-acc-hero p.cc-display') || acc.querySelectorAll('.cc-porte').length !== 2 || acc.querySelectorAll('.cc-acc-etapes li').length !== 4
-      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelector('form, input, button, .cc-acc-q')
+      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || acc.querySelector('form, input, button, .cc-acc-q')
       || !/v3\/accueil\.css/.test(H) || !/v3\/visuels\.css/.test(H)) bad.push(`${l}/`);
     for (const p of ['comprendre', 'pratiquer']) {
       const F = `${l}/${p}/index.html`;
