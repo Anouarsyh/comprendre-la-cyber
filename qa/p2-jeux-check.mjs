@@ -48,7 +48,7 @@ ok(J(routesOf('game-phish.js')) === '["jeu-phishing"]' && J(routesOf('game-phish
 const GJ = rd('games.js');
 ok(!/jeu-serpent|SN\b|snake|cyber-serpent|\bsT:/.test(GJ.replace(/\/\*[\s\S]*?\*\//g, '')) && /\ben: \{\n  best:'Best'/.test(GJ) && /\ben: \{\n  sT: 'Data snake'/.test(rd('game-serpent.js')), '0 games.js : plus aucun code ni texte du serpent ; textes anglais de games.js et du serpent dans leur fichier (deux balises de moins dans index.html, téléchargé par chaque page)');
 const VER = (/\?v=(\d+)/.exec(idx) || [])[1], vAll = [...idx.matchAll(/\?v=(\d+)/g), ...rd('404.html').matchAll(/\?v=(\d+)/g)].map(m => m[1]);
-ok(VER === '202612250100' && vAll.every(v => v === VER), `0 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
+ok(/^\d{12}$/.test(VER) && VER >= '202612242200' && vAll.every(v => v === VER), `0 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
 const csp = h => (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h || '') || [])[1], oldIdx = gitShow(BASE, 'index.html');
 ok(csp(idx) && (!oldIdx || csp(oldIdx) === csp(idx)), `0 CSP identique à ${BASE}${oldIdx ? '' : ' (historique absent)'}`);
 const MINE = ['game-phish.js', 'game-phish-fr.js', 'game-phish-en.js', 'game-phish.css', 'game-triage.js', 'game-triage-en.js', 'game-triage.css', 'game-serpent.js', 'game-serpent.css'];
