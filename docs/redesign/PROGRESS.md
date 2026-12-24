@@ -344,7 +344,7 @@ Barre latérale, demandée après l'affichage (hors accueil) : `v3/lateral.js` 2
 
 ### Tests
 
-Voir la fin de cette section (relancé après les commits).
+`bash qa/all.sh > /tmp/p3-nav-all.out` relancé le 25 déc. 2026 après les commits (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 40 contrôles `qa/` (dont le nouveau `p3-nav-check`) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec. Contrôles contredits adaptés : liste dans DECISIONS P3-10 (dont `v3-outils` et `p2-jeux` : `v2/catalogue.js` supprimé, catégories comparées à `#jeux`).
 
 ### Non vérifié (pas de navigateur)
 
