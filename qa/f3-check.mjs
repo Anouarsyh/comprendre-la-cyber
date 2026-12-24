@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612241100'; /* lot F3b, puis F4 : nouvelle version */
+const VER = '202612241300'; /* lot F3b, puis F4, puis F5 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -230,7 +230,8 @@ for (const lang of ['fr', 'en']) {
     let total = 0;
     for (const id of pages) {
       await B.go(id);
-      const L = B.$$('#main section.related .rel-card').map(a => a.getAttribute('href').slice(1)); total += L.length;
+      /* lot F5 : les articles portent leurs contenus liés en cartes v2 (.c-ar-card, article.js) */
+      const L = B.$$('#main section.related :is(a.rel-card, .c-ar-card .c-ar-ct a)').map(a => a.getAttribute('href').slice(1)); total += L.length;
       if (L.length > 3 || L.some(j => !F[j] || F[j].th !== F[id].th || F[j].ap || j === id)) bad.push(`${id} → ${L.join(',')}`);
       /* formats différents autant que possible : autant de formats distincts que le thème en offre (au plus 3) */
       const cand = Object.values(F).filter(f => f.id !== id && f.th === F[id].th && !f.ap), fm = new Set(cand.map(f => f.f));
@@ -240,7 +241,8 @@ for (const lang of ['fr', 'en']) {
     ok(!bad.length && total > 0, `6 ${lang} ${pages.length} pages, ${total} liens croisés : 3 au plus, tous du même thème, aucun contenu « ap » ${bad.slice(0, 3).join(' | ')}`);
     ok(!weak.length, `6 ${lang} formats différents autant que le thème le permet ${weak.join(' ')}`);
     await B.go('article-reperer-phishing');
-    ok(B.$$('#main .related .rel-card').map(a => a.getAttribute('href')).join() === '#fiche-faux-message,#outil-radiographie,#jeu-phishing', `6 ${lang} exemple : « Repérer un phishing » → fiche, outil, jeu (${B.$$('#main .related .rel-card').map(a => a.getAttribute('href')).join(' ')})`);
+    const RC = '#main .related :is(a.rel-card, .c-ar-card .c-ar-ct a)';
+    ok(B.$$(RC).map(a => a.getAttribute('href')).join() === '#fiche-faux-message,#outil-radiographie,#jeu-phishing', `6 ${lang} exemple : « Repérer un phishing » → fiche, outil, jeu (${B.$$(RC).map(a => a.getAttribute('href')).join(' ')})`);
     ok(B.errors.length === 0, `6 ${lang} aucune erreur JS ${B.errors.slice(0, 2).join(' | ')}`);
     B.w.close();
   }

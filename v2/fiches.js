@@ -67,15 +67,16 @@ jeu-mots-meles d arnaques 1 5 - ap
 jeu-pixels d comptes 1 5 - ap
 jeu-parefeu d reseaux 1 3 reseau
 `.trim().split('\n').forEach(l => { const [id, f, th, lv, min, tg, ap] = l.split(' '); F[id] = {f, th, lv: +lv, min: +min, tg: tg === '-' ? [] : tg.split(','), ap: ap === 'ap'}; });
-/* fiches mémo : [titre, sous-titre] FR et EN, repris de memo.js */
+/* fiches mémo : [titre, sous-titre] FR et EN, repris de memo.js ; ART : article dont la fiche reprend l'essentiel (lien « Fiche mémo de cet article », lot F5) */
 const MEMO = {
   'fiche-faux-message':[['Repérer un faux message', 'Email, SMS, appel'], ['Spot a fake message', 'Email, text, call']],
   'fiche-mots-de-passe':[['Mots de passe et gestionnaire', 'Un seul secret à retenir'], ['Passwords and password managers', 'Only one secret to remember']],
   'fiche-double-authentification':[['Double authentification et passkeys', 'Un mot de passe volé ne suffit plus'], ['Two-step verification and passkeys', 'A stolen password is no longer enough']],
   'fiche-sauvegardes':[['Sauvegardes : la règle simple qui sauve', 'La règle 3-2-1'], ['Backups: the simple rule that saves you', 'The 3-2-1 rule']],
-  'fiche-compte-pirate':[['Compte piraté : les 10 gestes dans l’ordre', 'La première heure'], ['Hacked account: the 10 steps in order', 'The first hour']],
+  'fiche-compte-pirate':[['Compte piraté : les 8 gestes dans l’ordre', 'La première heure'], ['Hacked account: the 8 steps in order', 'The first hour']],
   'fiche-assistant-ia':[['Utiliser un assistant IA sans risque', 'Ce qu’on lui confie, ce qu’on le laisse faire'], ['Using an AI assistant safely', 'What you give it, what you let it do']]
 };
+const ART = {'fiche-faux-message':'article-reperer-phishing', 'fiche-mots-de-passe':'article-mots-de-passe-longs', 'fiche-double-authentification':'article-passkeys-mfa', 'fiche-sauvegardes':'article-sauvegarde-rancongiciel', 'fiche-compte-pirate':'article-compte-pirate-premiere-heure', 'fiche-assistant-ia':'article-prompt-injection-ia'};
 const IDS = Object.keys(F), en = () => CY.LANG === 'en';
 const U = l => CY.UI[l] || {}, part = (l, k, id) => (U(l)[k] || {})[id] || '';
 const fiche = id => {
@@ -115,6 +116,8 @@ CY.LV = n => t('LV')[n - 1] || '';
 CY.minOf = minOf;
 CY.durTxt = id => { const m = minOf(id); return m ? t(m.about ? 'dAbout' : 'dMin')(m.n) : ''; };
 CY.REL = REL;
+/* fiche mémo d'un article (lot F5 : memo.js n'est plus chargé sur les articles) */
+CY.ficheOf = id => Object.keys(ART).find(k => ART[k] === id) || '';
 /* onglets de Lire (styles : v2/coque.css) */
 CY.lireTabs = cur => `<nav class="c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${[['articles', CY.D().ARTICLES.length], ['fiches', Object.keys(MEMO).length], ['glossaire']].map(([r, n], i) => `<a href="#${r}"${r === cur ? ' aria-current="page"' : ''}>${CY.esc(t('cTabs')[i])}${n ? ` <span>${n}</span>` : ''}</a>`).join('')}</nav>`;
 

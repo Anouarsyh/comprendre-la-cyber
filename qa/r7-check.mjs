@@ -123,7 +123,8 @@ function loadSheet(file, entries, custom) {
       else if (r.constructor && r.constructor.name === 'CSSContainerRule') walk(r.cssRules, [...media, 'container:' + (r.containerText || r.conditionText || '')]);
       else if (r.type === 1 /* style */) {
         const props = {};
-        for (let i = 0; i < r.style.length; i++) { const k = r.style[i]; props[k] = r.style.getPropertyValue(k).trim(); }
+        /* lot F5 : la priorité !important est gardée (declared() la compare ; getPropertyValue seule la perdait) */
+        for (let i = 0; i < r.style.length; i++) { const k = r.style[i]; props[k] = r.style.getPropertyValue(k).trim() + (r.style.getPropertyPriority(k) ? ' !important' : ''); }
         if (!Object.keys(props).length) continue;
         for (const sel of splitTop(r.selectorText, ',')) {
           const e = { file, sel, spec: specificity(sel), order: ORDER++, media, props };
@@ -249,8 +250,9 @@ function parseFont(v) {
 
 /* ---------------------------------------------------------------- repris de r1-check : cascade et couleurs effectives */
 const ENTRIES = [], CUSTOM = [];
-/* ces pages ne chargent aucune feuille de module (aucun data-css sur leurs routes) : seules les feuilles de l’accueil comptent */
-for (const f of SHELL) loadSheet(f, ENTRIES, CUSTOM);
+/* ces pages ne chargent aucune feuille de module (aucun data-css sur leurs routes) : seules les feuilles de l’accueil comptent ;
+   lot F5 : sauf #glossaire et les fiches, qui chargent v2/lire.css (et v2/fiche.css pour les fiches), au modèle v2 */
+for (const f of [...SHELL, 'v2/tokens.css', 'v2/coque.css', 'v2/lire.css', 'v2/fiche.css']) loadSheet(f, ENTRIES, CUSTOM);
 const vdom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>');
 const V = vdom.window.document;
 function themeCtx(theme, scheme = 'dark') {
@@ -413,6 +415,9 @@ const ids = h => { const V2 = new JSDOM('<main id="main">' + h + '</main>').wind
 const F3CAT = r => r === 'fiches';
 /* lot F4 : #debuter refait sur le modèle v2 (qa/f4-check.mjs) : ici, seulement un h1 et les niveaux de titres */
 const F4PAGE = r => r === 'debuter';
+/* lot F5 : #glossaire et les fiches (#fiche-…) refaits sur le modèle v2 de Lire (en-tête v2 : fil d'Ariane, puces, titre serif, chapô ;
+   jetons v2) : structure, contenu, contrastes et pages statiques contrôlés par qa/f5-check.mjs. Ici : un h1 et les niveaux de titres. */
+const F5PAGE = r => r === 'glossaire' || r.startsWith('fiche-');
 for (const lang of ['fr', 'en']) {
   const W = WORD[lang], D0 = DATA[lang];
   for (const r of ROUTES) {
@@ -420,7 +425,7 @@ for (const lang of ['fr', 'en']) {
     V.body.innerHTML = PAGES[`${lang}/${r}`]; const main = V.querySelector('#main'), $$ = s => [...main.querySelectorAll(s)];
     const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
     ok(V.querySelectorAll('h1').length === 1 && lv[0] === 1 && lv.every((n, i) => !i || n <= lv[i - 1] + 1) && !main.querySelector('.oops'), `1 ${lang} #${r} : un seul h1 dans la page, titres sans saut (${lv.join(' ')})`);
-    if (F4PAGE(r)) continue;
+    if (F4PAGE(r) || F5PAGE(r)) continue;
     const ph = main.querySelector('.ph'), kids = ph ? [...ph.children] : [];
     const o = ORIENT_OF(r), tag = ph && ph.querySelector(':scope > .kick > .otag');
     ok(ph && ph.matches('.wrap.page-h') && kids[0].matches('nav.crumbs') && kids[1].matches('p.kick') && kids[2].matches('h1') && kids[3] && kids[3].matches('p.lead, p.mm-sub') && txt(ph.querySelector('.lead'))
@@ -470,6 +475,12 @@ const bare = a => { if (!a) return null; const c = a.cloneNode(true); c.querySel
 function sig(r, h) {
   const D2 = new JSDOM('<main id="main">' + h + '</main>').window.document, m = D2.querySelector('#main'), q = s => m.querySelector(s), qa = s => [...m.querySelectorAll(s)];
   const out = { h1: T(q('h1')) };
+  /* lot F5 : glossaire et fiches au modèle v2 : on compare les textes (termes, définitions, autres noms, liens ; blocs, gestes, « À retenir »),
+     plus le balisage. La fiche « Compte piraté » change volontairement (CISO, ciso-f5.md : mêmes 8 gestes que l'article) : qa/f5-check.mjs, section 6 */
+  const item = li => { const c = li.cloneNode(true); c.querySelectorAll('.mm-no, .mm-ic').forEach(x => x.remove()); return T(c); };
+  if (r === 'glossaire') return Object.assign(out, { terms: qa('.gl-e').map(e => [e.id, T(e.querySelector('dt')), T(e.querySelector('dd > p:not(.gl-also):not(.gl-more):not(.c-gl-th)')), T(e.querySelector('.gl-also')), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href'))]), note: T(q('.gl-note')) });
+  if (r.startsWith('fiche-')) return r === 'fiche-compte-pirate' ? out : Object.assign(out, { sub: T(q('.mm-sub')), intro: T(q('.mm-intro') || q('.ph .lead')), print: T(q('.mm-print')),
+    blocks: qa('.mm-b').map(b => [T(b.querySelector('h2')), [...b.querySelectorAll('li')].map(item)]), key: T(q('.mm-key')), more: qa('.mm-more li a').map(x => x.getAttribute('href')) });
   if (r === 'glossaire') Object.assign(out, { lead: T(q('.lead')), label: T(q('.gl-search')), idx: T(q('.gl-idx')), count: T(q('#gl-count')), none: T(q('#gl-none')), note: T(q('.gl-note')), terms: qa('.gl-g').map(g => g.outerHTML) });
   /* lot F4 : chapô et note de confidentialité dans l'en-tête et le panneau v2 ; la méta des étapes (durée tirée des fiches F3, thème)
      et le libellé des ressources (format et durée de la fiche) changent volontairement : on compare titres, textes et liens */
@@ -492,6 +503,7 @@ function sig(r, h) {
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
 else for (const lang of ['fr', 'en']) for (const r of ROUTES) {
   if (F3CAT(r)) continue;
+  if (r === 'fiche-compte-pirate') { note(`2 ${lang} #${r} : titre et gestes changés volontairement au lot F5 (8 gestes comme l'article, ciso-f5.md) : qa/f5-check.mjs, section 6`); continue; }
   const a = sig(r, BASEPAGES[`${lang}/${r}`]), V2 = new JSDOM(PAGES[`${lang}/${r}`]).window.document, b = sig(r, V2.querySelector('#main').innerHTML);
   const keys = Object.keys(a), diff = keys.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
   const empty = keys.filter(k => !(k === 'sum' && r === 'mentions-legales')).filter(k => a[k] === '' || a[k] === null || (Array.isArray(a[k]) && !a[k].length));
@@ -532,7 +544,8 @@ for (const key of Object.keys(PAGES)) {
 const THEMES5 = [...THEMES, ['none', 'Auto (appareil sombre)', 'dark']];
 const lineColor = (el, prop, ctx, vars) => { const d = declared(el, prop, ctx); if (!d) return null; const v = resolveVars(d.v, varsFor(el, vars, ctx)); const c = splitTop(v, ' ').map(parseColor).filter(Boolean).pop(); return c || null; };
 /* lot F4 : #debuter (terminé ou non) passe aux jetons v2, contrastes contrôlés par qa/f4-check.mjs, section 8 */
-const C4 = ['glossaire', 'fiche-faux-message', 'fiche-compte-pirate', 'a-propos', 'contact', 'mentions-legales', 'confidentialite'];
+/* lot F5 : #glossaire et les fiches passent aux jetons v2, contrastes contrôlés par qa/f5-check.mjs, section 9, et qa/f1-check.mjs */
+const C4 = ['a-propos', 'contact', 'mentions-legales', 'confidentialite'];
 for (const lang of ['fr', 'en']) for (const r of C4) {
   const key = `${lang}/${r}`;
   for (const [theme, label, scheme] of THEMES5) {
@@ -635,7 +648,8 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
     /* lot F2 : barre du haut, barre latérale et barre du bas sont la coque v2, masquée à l'impression par v2/coque.css (contrôlée plus bas) */
     const gone = ['footer', '.mm-top .crumbs', '.mm-act', '.mm-print'].filter(s => $(s) && !hiddenAt($(s), P.width, true))
       .concat(/@media print \{ \.c-top, \.c-sb, \.c-bb, \.c-bbsp, \.c-scrim \{ display: none !important; \} \}/.test(rd('v2/coque.css')) ? [] : ['coque v2 (v2/coque.css, @media print)']);
-    const kept = ['.mm-ph', '.mm-top h1', '.mm-sub', '.mm-top .lead', '.mm-blocks', '.mm-key', '.mm-pf', '.mm-more', '.mm-u'].filter(s => !shown(s));
+    /* lot F5 : le chapô de la fiche est .mm-intro (en-tête v2) */
+    const kept = ['.mm-ph', '.mm-top h1', '.mm-sub', '.mm-top .mm-intro', '.mm-blocks', '.mm-key', '.mm-pf', '.mm-more', '.mm-u'].filter(s => !shown(s));
     const fiche = $('.mm-fiche'), pg = declared(fiche, 'page', P), ph = declared($('.mm-ph'), 'order', P), top = declared($('.mm-top'), 'flex-direction', P);
     const black = ['.mm-top h1', '.mm-items li', '.mm-key', '.mm-pf'].every(s => { const d = declared($(s), 'color', P); return d && /^#000/.test(d.v); });
     const scr = !hiddenAt($('.mm-ph'), 1280) || !hiddenAt($('.mm-u'), 1280) || hiddenAt($('.mm-act'), 1280);
@@ -661,14 +675,16 @@ for (const lang of ['fr', 'en']) {
     const scripts = [...d.querySelectorAll('script')].filter(x => !/theme\.js/.test(x.getAttribute('src') || '') && x.getAttribute('type') !== 'application/ld+json');
     const o = ORIENT_OF(r);
     /* lot F4 : #debuter a l'en-tête v2 (fil d'Ariane, surtitre, h1, chapô) au lieu de .ph */
-    const v2h = r === 'debuter' && main.querySelector('.c-pc-hd'), okHead = v2h ? v2h.querySelector('nav.crumbs') && txt(v2h.querySelector('.c-pc-k')) && txt(v2h.querySelector('.c-pc-l')) : ph && ph.querySelector('nav.crumbs') && txt(ph.querySelector('.kick .otag b')) === W[o] && txt(ph.querySelector('.lead'));
+    /* lot F5 : le glossaire et les fiches ont l'en-tête v2 de Lire (.c-ar-hd : fil d'Ariane, h1, chapô) */
+    const v2l = (r === 'glossaire' || r.startsWith('fiche-')) && main.querySelector('.c-ar-hd');
+    const v2h = r === 'debuter' && main.querySelector('.c-pc-hd'), okHead = v2l ? v2l.querySelector('nav.crumbs') && txt(v2l.querySelector('h1')) && txt(v2l.querySelector('.c-ar-chapo')) : v2h ? v2h.querySelector('nav.crumbs') && txt(v2h.querySelector('.c-pc-k')) && txt(v2h.querySelector('.c-pc-l')) : ph && ph.querySelector('nav.crumbs') && txt(ph.querySelector('.kick .otag b')) === W[o] && txt(ph.querySelector('.lead'));
     ok(d.querySelectorAll('h1').length === 1 && okHead
       && !main.querySelector('input, select, button, textarea, [role="status"], [role="progressbar"], .pc-side, .is-cur, .gl-tools') && !scripts.length && !d.querySelector('#main [style]') && !/Vous êtes ici|You are here/.test(main.textContent),
-      `7 ${lang}/${r}/ (sans JavaScript) : un h1, en-tête commun${r === 'debuter' ? ' (v2)' : ` avec « ${W[o]} »`}, ni champ, ni bouton, ni progression, ni script de page`);
+      `7 ${lang}/${r}/ (sans JavaScript) : un h1, en-tête commun${r === 'debuter' || v2l ? ' (v2)' : ` avec « ${W[o]} »`}, ni champ, ni bouton, ni progression, ni script de page`);
     if (r === 'debuter') ok(main.querySelectorAll('.pc-step').length === D0.steps.length && [...main.querySelectorAll('.pc-res a')].every(a => /^\.\.\/[a-z0-9-]+\/$/.test(a.getAttribute('href'))), `7 ${lang}/debuter/ : ${D0.steps.length} étapes, ressources en liens statiques`);
     if (r === 'glossaire') ok(main.querySelectorAll('.gl-e[id^="gl-"]').length === D0.terms && main.querySelector('.gl-idx a[href^="#gl-l-"]'), `7 ${lang}/glossaire/ : ${main.querySelectorAll('.gl-e').length} termes ancrés, index des lettres`);
     if (r === 'fiches') ok(D0.sheets.every(id => main.querySelector(`.mm-list a[href="../${id}/"]`)) && main.querySelectorAll('.mm-list > li.card').length === D0.sheets.length, `7 ${lang}/fiches/ : ${D0.sheets.length} cartes vers les pages statiques des fiches`);
-    if (r.startsWith('fiche-')) ok(ph.querySelector('a[href="../fiches/"]') && main.querySelector('.mm-blocks .mm-items li') && main.querySelector('.mm-key') && main.querySelector('.mm-ph'), `7 ${lang}/${r}/ : fil d'Ariane vers les fiches statiques, blocs, « À retenir », en-tête imprimé`);
+    if (r.startsWith('fiche-')) ok((v2l || ph).querySelector('a[href="../fiches/"]') && main.querySelector('.mm-blocks .mm-items li') && main.querySelector('.mm-key') && main.querySelector('.mm-ph'), `7 ${lang}/${r}/ : fil d'Ariane vers les fiches statiques, blocs, « À retenir », en-tête imprimé`);
     ok(d.querySelector('header .c-nav a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête et pied mènent aux pages statiques Débuter, Glossaire, Fiches`);
   }
 }

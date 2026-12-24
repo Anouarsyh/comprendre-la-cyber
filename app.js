@@ -29,13 +29,11 @@ const t = k => UI[LANG][k];
 Object.assign(UI.fr, {
   themes:[['light','Clair','Fond clair, texte foncé'],['dark','Sombre','Sombre et sobre, accent orange'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
-  fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']],
-  essentials:'L’essentiel en 3 points', sources:'Sources et pour aller plus loin', cover:'Illustration de l’article'});
+  fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']]});
 Object.assign(UI.en, {
   themes:[['light','Light','Light background, dark text'],['dark','Dark','Dark and understated, orange accent'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
-  fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']],
-  essentials:'The essentials in 3 points', sources:'Sources and further reading', cover:'Article illustration'});
+  fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]});
 /* === Thèmes et icônes : chaînes === */
 Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l’appareil (${now} en ce moment)`] });
 Object.assign(UI.en, { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] });
@@ -72,7 +70,6 @@ Object.assign(UI.en, {fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Lega
 /* Safety net (a view that fails to draw), publication dates and the visitor feedback links (GitHub issue, nothing sent by the site). */
 Object.assign(UI.fr, {
   errK:'Erreur', errT:'Cette page n’a pas pu s’afficher', errL:'Un problème est survenu pendant l’affichage. Rechargez la page ; si le souci persiste, revenez à l’accueil.', errReload:'Recharger la page',
-  pubOn:'Publié le',
   fbQ:'Cette page vous a-t-elle aidé ?', fbYes:'Oui', fbNo:'Non, il manque quelque chose', fbNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.',
   fbPage:'Page', fbLang:'Langue',
   fbBodyYes:'Ce qui vous a aidé (facultatif) :', fbBodyNo:'Ce qui manque ou n’est pas clair :',
@@ -81,16 +78,12 @@ Object.assign(UI.fr, {
 });
 Object.assign(UI.en, {
   errK:'Error', errT:'This page could not be displayed', errL:'Something went wrong while displaying it. Reload the page; if the problem persists, go back to the home page.', errReload:'Reload the page',
-  pubOn:'Published',
   fbQ:'Was this page helpful?', fbYes:'Yes', fbNo:'No, something is missing', fbNote:'Opens a public form on GitHub (account needed). This site sends nothing.',
   fbPage:'Page', fbLang:'Language',
   fbBodyYes:'What helped you (optional):', fbBodyNo:'What is missing or unclear:',
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 });
-/* Publication date of an article (optional field pub: 'YYYY-MM-DD'); new for 30 days. */
-const pubDate = a => { const m = a && /^(\d{4})-(\d{2})-(\d{2})$/.exec(a.pub || ''); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? null : d; };
-const pubLine = a => { const d = pubDate(a); return d ? `<span class="art-pub"><time datetime="${esc(a.pub)}">${t('pubOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'short', year:'numeric'}).format(d))}</time></span>` : ''; };
 /* Feedback without a tracker: a plain link to a pre-filled GitHub issue; the visitor sees and sends it there, or not.
    Issue titles stay in French in both languages (« [Retour] … : utile / à améliorer », « [Sujet] … ») so they sort together on GitHub. */
 const ISSUES = 'https://github.com/Anouarsyh/comprendre-la-cyber/issues/new';
@@ -117,7 +110,6 @@ const FAMS = () => [['edu', t('gEdu'), 'jeux-pedagogiques', GAMES().map(x => x.i
 const famOf = id => (FAMS().find(F => F[3].includes(id)) || [''])[0];
 const COVERS = {};
 const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
-const EX = slug => (typeof EXTRAS !== 'undefined' && EXTRAS[LANG] && EXTRAS[LANG][slug]) || null;
 
 /* ---------- static chrome (header, menus, footer) ---------- */
 /* Every page, tool, game and article as one list item, so menus and related blocks share one source. */
@@ -409,7 +401,7 @@ Object.assign(UI.fr, {
   qs:[['Qu’est-ce qui vous amène ?', ['Il m’arrive quelque chose maintenant', 'Je veux prendre de bons réflexes', 'Je travaille dans l’informatique ou la sécurité']], ['Combien de temps avez-vous ?', ['Quelques minutes', 'Une heure environ']], ['Vous préférez…', ['Lire', 'Essayer un outil', 'Jouer']]],
   qWait:'Répondez aux questions : la proposition s’affiche ici.', qMore:'Encore une question, et la proposition s’affiche.', qK:'Notre proposition', qReset:'Effacer mes réponses',
   qWhy:{aide:'Les situations urgentes, avec les gestes à faire dans l’ordre.', path:'Huit étapes courtes, dans l’ordre, environ une heure.', easy:'Un premier contenu de niveau Débutant, à faire en quelques minutes.', pro:'Pour le métier : un contenu de niveau Intermédiaire ou Avancé.'},
-  qPath:'Le parcours Débuter', qAide:'L’aide : ça m’arrive maintenant'
+  qPath:'Le parcours Débuter', qAide:'L’aide : ça m’arrive maintenant', dAboutH:n => `environ ${n} min`
 });
 Object.assign(UI.en, {
   oD:'Discover',
@@ -422,7 +414,7 @@ Object.assign(UI.en, {
   qs:[['What brings you here?', ['Something is happening to me right now', 'I want to pick up good habits', 'I work in IT or security']], ['How much time do you have?', ['A few minutes', 'About an hour']], ['You would rather…', ['Read', 'Try a tool', 'Play']]],
   qWait:'Answer the questions: the suggestion appears here.', qMore:'One more question and the suggestion appears.', qK:'Our suggestion', qReset:'Clear my answers',
   qWhy:{aide:'The urgent situations, with the steps to take in order.', path:'Eight short steps, in order, about an hour.', easy:'A first Beginner-level piece, done in a few minutes.', pro:'For professionals: an Intermediate or Advanced piece.'},
-  qPath:'The Start here path', qAide:'Help: it’s happening to me now'
+  qPath:'The Start here path', qAide:'Help: it’s happening to me now', dAboutH:n => `about ${n} min`
 });
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
 /* same : le mot est déjà le titre ; lot 0 : les portes de l’accueil dans ce cas n’ont plus d’étiquette (plus de carré vide) */
@@ -434,6 +426,9 @@ const pcDone = () => { const v = store.get('cyber-parcours', null); return v && 
 /* portes : [catalogue, espace, contenus de niveau Débutant (fiches F3)] */
 const DOORS = [['articles', 'principal', ['article-reperer-phishing', 'article-compte-pirate-premiere-heure', 'article-mots-de-passe-longs']],
   ['outils', 'pratique', ['outil-mdp', 'outil-3d']], ['jeux', 'pratique', ['jeu-phishing', 'jeu-verifier']]];
+/* lot F5 : durée des outils et des jeux des portes, reprise de leur fiche F3 (v2/fiches.js, que l'accueil ne charge pas ; accord
+   vérifié par qa/f5-check.mjs) ; les articles gardent leur durée calculée sur le texte */
+const DMIN = {'outil-mdp':2, 'outil-3d':5, 'jeu-phishing':10, 'jeu-verifier':8};
 /* réponses [raison, temps, préférence] → [lien, titre, raison], null s'il manque une réponse */
 const QPICK = {easy:['article-reperer-phishing', 'outil-mdp', 'jeu-phishing'], pro:['article-cycle-vulnerabilites', 'outil-vulns', 'jeu-triage']};
 function qProp(a){
@@ -446,7 +441,7 @@ function qProp(a){
 function home(){
   const A = D().ARTICLES, done = pcDone(), cur = PC_IDS.find(x => !done.includes(x)), n = [A.length, TOOLS().length, GAMES().length + FUN().length];
   const go = done.length && cur ? [`#debuter/pc-${cur}`, t('hGoOn')(PC_IDS.indexOf(cur) + 1, PC_IDS.length)] : ['#debuter', t('hGo')];
-  const meta = x => x.type === 'article' ? `${t('typ').article} · ${minutes(A.find(a => 'article-' + a.slug === x.id).corps)} ${t('min')}` : t('typ')[x.type];
+  const meta = x => x.type === 'article' ? `${t('typ').article} · ${minutes(A.find(a => 'article-' + a.slug === x.id).corps)} ${t('min')}` : `${t('typ')[x.type]}${DMIN[x.id] ? ` · ${t('dAboutH')(DMIN[x.id])}` : ''}`;
   const Q = t('qs');
   return `<div class="v2 c-home" data-space="principal">
   <section class="c-h-hero" aria-labelledby="h-t"><div class="c-h-txt"><h1 class="c-h-h1" id="h-t">${t('heroA')} ${t('heroB')}</h1><p class="c-h-lead">${t('hLead')}</p>
@@ -470,20 +465,10 @@ function homeInit(){
   x.addEventListener('click', () => { q.querySelectorAll('input:checked').forEach(r => { r.checked = false; }); upd(); const f = q.querySelector('input'); if (f) f.focus(); });
 }
 
+/* Article : vue v2 dans article.js (lot F5, chargé à la demande avec chaque article, CY.ARTICLE.view) */
 function article(slug){
-  const A = D().ARTICLES, i = A.findIndex(a => a.slug === slug);
-  if (i < 0) return notFound();
-  const a = A[i], x = EX(slug), li = l => l.map(p => `<li>${p}</li>`).join('');
-  /* gabarit de lecture (lot R4, labo.css) : en-tête, illustration, « L'essentiel », texte, « À essayer », sources ; article.js ajoute sommaire et partage */
-  return `<article class="art"><header class="ah">${crumbs(a.titre, a.maj)}
-  <ul class="meta pills"><li><span class="otag" data-o="comprendre"><i></i><b>${t('oC')}</b> · ${t('typ').article}</span></li><li class="pill">${svgi(slug)} ${esc(a.cat)}</li><li class="pill art-rt">${minutes(a.corps)} ${t('minRead')}</li>${pubDate(a) ? `<li class="pill">${pubLine(a)}</li>` : ''}</ul>
-  <h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></header>
-  <figure class="art-cover"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" width="1200" height="630" decoding="async"></figure>
-  ${x && x.pts ? `<section class="co keep essentials" aria-labelledby="art-ess"><h2 class="co-t" id="art-ess">${t('essentials')}</h2><ol>${li(x.pts)}</ol></section>` : ''}
-  ${a.corps}
-  ${a.outil ? `<section class="co prat lab" aria-labelledby="art-try"><p class="lab-k">${svgi('essayer')}${t('oP')} · ${t('tryIt')}</p><h2 class="co-t" id="art-try">${t('practice')}</h2><a class="btn glow" href="${a.outil[0]}">${esc(a.outil[1])}</a></section>` : ''}
-  ${x && x.src ? `<section class="srcs sources" aria-labelledby="art-src"><h2 class="co-t" id="art-src">${t('sources')}</h2><ul>${li(x.src)}</ul></section>` : ''}
-  </article>`;
+  const v = CY.ARTICLE && CY.ARTICLE.view(slug);
+  return v || notFound();
 }
 
 /* === Catalogues Lire, Outils et Jeux : v2/catalogue.js (lot F3), générés depuis les fiches de v2/fiches.js === */
@@ -570,7 +555,8 @@ function draw(keepScroll){
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : own || [notFound];
   const sub = /^(article-|outil-|jeu-)/.test(h) && (own || h.startsWith('article-'));
   try {
-    main.innerHTML = r[0]() + (sub ? feedback(h) + related(h) : '');
+    /* lot F5 : un article porte ses contenus liés et Précédent / Suivant (article.js) ; l'avis reste en dessous */
+    main.innerHTML = r[0]() + (sub ? feedback(h) + (h.startsWith('article-') ? '' : related(h)) : '');
     if (r[1]) r[1]();
   } catch(e){
     console.error('[' + h + ']', e);
@@ -693,7 +679,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, rubOf, THS, SHELL: {RUBS, RHREF, RIC}, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, readMin: minutes, TOOLS, GAMES, FUN, crumbs, cover, pubLine,
+  $, esc, store, t, D, S, fmt, head, rubOf, THS, SHELL: {RUBS, RHREF, RIC}, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, readMin: minutes, TOOLS, GAMES, FUN, crumbs, cover,
   /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },

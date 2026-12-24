@@ -45,7 +45,7 @@ let fail = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; return c; };
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
-const VER = '202612241100', BASE = 'cb80988';
+const VER = '202612241300', BASE = 'cb80988';   /* lot F5 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f3b-check.mjs) */
 const ORIGIN = 'https://site.test/';

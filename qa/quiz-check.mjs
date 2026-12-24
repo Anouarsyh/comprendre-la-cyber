@@ -140,11 +140,11 @@ const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 /* lot vitesse : quiz.js est chargé à la demande sur les pages d’article (balise inerte lue par lazy.js), toujours juste après parcours.js
    (lot F4 : parcours.js est lui aussi chargé à la demande, sur #debuter et les articles) */
 ok(/parcours\.js\?v=\d+"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*"[^>]*)?><\/script>\n<script src="quiz\.js\?v=(LOT|\d+)"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*" data-ready="CY\.QUIZ")?><\/script>/.test(idx), 'index.html : quiz.js juste après parcours.js (direct ou à la demande sur les articles)');
-/* lot R4 : les styles du quiz ont quitté pro.css (chargé sur l’accueil) pour labo.css, la feuille de lecture,
-   chargée avec article.js sur toutes les pages d’article (les mêmes que quiz.js) et liée aux pages statiques d’article */
-const css = fs.readFileSync(path.join(ROOT, 'labo.css'), 'utf8'), pr = (/@media print\{([\s\S]*?)\n\}/.exec(css) || [])[1] || '';
-ok(/[,\s]\.qz\{display:none!important\}/.test(pr) && /@media\(max-width:640px\)\{\.qz\{/.test(css) && !/\.qz\b/.test(fs.readFileSync(path.join(ROOT, 'pro.css'), 'utf8')), 'labo.css : quiz caché à l’impression, réglages mobile (plus rien dans pro.css)');
-ok(/<script src="article\.js\?v=(LOT|\d+)" type="text\/x-lazy" data-routes="article-\*" data-css="labo\.css"/.test(idx), 'index.html : labo.css chargée avec article.js sur toutes les pages d’article');
+/* lot R4 : les styles du quiz ont quitté pro.css pour la feuille de lecture ; lot F5 : labo.css est remplacée par v2/article.css
+   (modèle v2), chargée avec article.js sur toutes les pages d'article (les mêmes que quiz.js) et liée aux pages statiques d'article */
+const css = fs.readFileSync(path.join(ROOT, 'v2/article.css'), 'utf8'), pr = (/@media print \{([^\n]*)\}/.exec(css) || [])[1] || '';
+ok(/\.qz\b/.test(pr) && /display: none/.test(pr) && /\.v2 \.qz-o \{[^}]*min-height: var\(--cible\)/.test(css) && !/\.qz\b/.test(fs.readFileSync(path.join(ROOT, 'pro.css'), 'utf8')) && !fs.existsSync(path.join(ROOT, 'labo.css')), 'v2/article.css : quiz caché à l’impression, réponses de 44 px (plus rien dans pro.css, labo.css supprimée)');
+ok(/<script src="article\.js\?v=(LOT|\d+)" type="text\/x-lazy" data-routes="article-\*" data-css="v2\/lire\.css v2\/article\.css"/.test(idx), 'index.html : v2/lire.css et v2/article.css chargées avec article.js sur toutes les pages d’article');
 const qjs = fs.readFileSync(path.join(ROOT, 'quiz.js'), 'utf8');
 ok(!/fetch\(|XMLHttpRequest|sendBeacon|https?:\/\//.test(qjs), 'quiz.js : aucune requête réseau, aucune adresse externe');
 console.log(fail ? `\n${fail} ÉCHEC(S)` : '\nTOUT OK'); process.exit(fail ? 1 : 0);

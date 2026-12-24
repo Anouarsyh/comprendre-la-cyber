@@ -71,7 +71,7 @@ function body(slug){
    ${qs.map((q, i) => `<fieldset class="qz-q" data-q="${i}">
     <legend><span class="qz-n">${esc(tx('qn')(i + 1, n))}</span><span class="qz-t">${esc(q[0])}</span></legend>
     <div class="qz-opts">${q.slice(2).map((o, j) => `<label class="qz-o"><input type="radio" name="qz-a${i}" value="${j}"><span class="qz-ot">${esc(o[0])}</span></label>`).join('')}</div>
-    <p class="qz-act"><button type="button" class="btn alt qz-go">${esc(tx('check'))}</button></p>
+    <p class="qz-act"><button type="button" class="c-cta2 qz-go">${esc(tx('check'))}</button></p>
     <p class="qz-fb" id="qz-fb${i}" tabindex="-1" hidden></p>
    </fieldset>`).join('')}
    <div class="qz-res" role="status" aria-live="polite"></div>
@@ -118,11 +118,11 @@ function finish(sec, slug, s, n){
   best.textContent = tx('best')(b, n); best.hidden = false;
   /* parcours : proposer, sans le faire, de marquer l’étape comme faite */
   const mark = CY.PATH && s === n && document.querySelector('#main .pc-art .pc-mark');
-  const offer = mark && mark.getAttribute('aria-pressed') !== 'true';
-  end.innerHTML = (offer ? `<div class="qz-pc"><p>${esc(tx('pcAsk'))}</p><p class="qz-pc-a"><button type="button" class="btn alt qz-pc-go">${esc(tx('pcMark'))}</button></p></div>` : '') +
-    `<p class="qz-again-p"><button type="button" class="btn alt qz-again">${esc(tx('again'))}</button></p>`;
+  const askPc = mark && mark.getAttribute('aria-pressed') !== 'true';
+  end.innerHTML = (askPc ? `<div class="qz-pc"><p>${esc(tx('pcAsk'))}</p><p class="qz-pc-a"><button type="button" class="c-cta2 qz-pc-go">${esc(tx('pcMark'))}</button></p></div>` : '') +
+    `<p class="qz-again-p"><button type="button" class="c-cta2 qz-again">${esc(tx('again'))}</button></p>`;
   end.hidden = false;
-  if (offer){
+  if (askPc){
     const pc = end.querySelector('.qz-pc');
     pc.querySelector('.qz-pc-go').addEventListener('click', () => {
       const m = document.querySelector('#main .pc-art .pc-mark');

@@ -9,6 +9,9 @@
 .v2 .c-ai-t { flex: 1; margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-16); font-weight: var(--fw-gras); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); }
 .v2 .c-ai-n { flex: none; font-size: var(--fs-13); color: var(--text-2); }
 .v2 .c-ai-b { padding: var(--s-0) var(--s-16) var(--s-16); }
+/* lot F5 : préalable non numéroté (« Avant tout »), avant les gestes */
+.v2 .c-ai-pre { margin: var(--s-0) var(--s-0) var(--s-16); padding: var(--s-8) var(--s-16); border-left: var(--trait-fort) solid var(--accent); background: var(--accent-soft); font-size: var(--fs-16); line-height: var(--lh-ui); color: var(--text); }
+.v2 .c-ai-pre b { display: block; }
 .v2 .c-ai-g { display: grid; gap: var(--s-16); counter-reset: g; }
 .v2 .c-ai-g li { position: relative; padding-left: var(--s-32); font-size: var(--fs-16); line-height: var(--lh-ui); counter-increment: g; }
 .v2 .c-ai-g li::before { content: counter(g); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-rond); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-fort); }

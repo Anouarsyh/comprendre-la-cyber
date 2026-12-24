@@ -42,14 +42,17 @@ for (const lang of ['fr', 'en']) {
     await go('article-' + slug);
     const m = d.querySelector('#main');
     ok(m.querySelector('h1') && m.querySelector('h1').textContent.replace(/\u00a0/g, ' ') === a.titre, `${lang} ${slug} : titre affiché`);
-    const h2 = m.querySelectorAll('article.art > h2'); ok(h2.length >= 5, `${lang} ${slug} : ${h2.length} intertitres h2`);
-    const src = m.querySelectorAll('section.srcs.sources[aria-labelledby] li');   /* lot R4 : .box → encadrés de labo.css */ ok(src.length >= 3 && src.length <= 5, `${lang} ${slug} : ${src.length} sources`);
-    ok(m.querySelectorAll('section.co.keep.essentials[aria-labelledby] li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
-    const img = m.querySelector('.art-cover img'); ok(img && img.getAttribute('src') === X.cover && fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : illustration existante ${X.cover}`);
-    ok(!!m.querySelector(`section.co.prat a.btn[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
-    ok(!!m.querySelector(`.related a[href="#${X.rel}"]`) && [...m.querySelectorAll('.related .rel-card')].every(a => w.CY.themeOf(a.getAttribute('href').slice(1)) === w.CY.themeOf('article-' + slug)), `${lang} ${slug} : contenus liés (${X.rel}), tous du même thème`);
+    /* lot F5 : gabarit v2 (article.js) ; intertitres du corps dans .c-ar-corps (une section « Attention » est un encadré qui garde son h2) */
+    const h2 = m.querySelectorAll('article.art .c-ar-corps h2'); ok(h2.length >= 5, `${lang} ${slug} : ${h2.length} intertitres h2`);
+    const src = m.querySelectorAll('section.c-ar-src.sources[aria-labelledby] li');   /* lot R4 : .box → encadrés de labo.css ; lot F5 : v2/article.css */ ok(src.length >= 3 && src.length <= 5, `${lang} ${slug} : ${src.length} sources`);
+    ok(m.querySelectorAll('section.c-co-ess.essentials[aria-labelledby] li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
+    /* lot F5 : plus d'illustration en tête d'article (le texte commence dans le premier écran) ; le fichier reste (cartes, aperçus) */
+    ok(!m.querySelector('.art-cover') && fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : illustration ${X.cover} présente dans le site, plus en tête d'article`);
+    ok(!!m.querySelector(`section.c-co-try a.c-cta[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
+    ok(!!m.querySelector(`.related a[href="#${X.rel}"]`) && [...m.querySelectorAll('.related .c-ar-ct a')].every(a => w.CY.themeOf(a.getAttribute('href').slice(1)) === w.CY.themeOf('article-' + slug)), `${lang} ${slug} : contenus liés (${X.rel}), tous du même thème`);
     ok(m.querySelectorAll('.gl-term').length >= 1, `${lang} ${slug} : ${m.querySelectorAll('.gl-term').length} terme(s) du glossaire repéré(s)`);
-    ok(!!m.querySelector('.meta svg.i'), `${lang} ${slug} : icône de l’article`);
+    /* lot F5 : l'en-tête v2 n'a plus d'icône ; format, thème, niveau et durée en puces (qa/f5-check.mjs, section 1) */
+    ok(m.querySelectorAll('.c-ar-meta li').length === 4, `${lang} ${slug} : puces de l’en-tête (format, thème, niveau, durée)`);
     ok(!BAD.test(m.textContent), `${lang} ${slug} : pas de undefined/NaN`);
     ok(!/<\/?[a-z][^>]*>/i.test(m.querySelector('h1').textContent + a.chapo), `${lang} ${slug} : pas de balise dans titre ou chapô`);
   }
@@ -77,7 +80,7 @@ const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 for (const slug of Object.keys(NEW)) for (const lang of ['fr', 'en']) {
   const f = path.join(ROOT, lang, 'article-' + slug, 'index.html');
   const s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="srcs sources"') && s.includes('labo.css?v=') && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, labo.css, sans script ni bouton`);
+  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="c-ar-src sources"') && s.includes('v2/article.css?v=') && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, v2/article.css (lot F5), sans script ni bouton`);
   ok(sm.includes(`/${lang}/article-${slug}/`), `sitemap : ${lang}/article-${slug}`);
   const feed = fs.readFileSync(path.join(ROOT, lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), 'utf8');
   ok(feed.includes(`/${lang}/article-${slug}/`) && /2026-12-18/.test(feed), `flux ${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'} : ${slug}`);

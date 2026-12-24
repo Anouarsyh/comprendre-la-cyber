@@ -54,7 +54,8 @@ const ALL6 = ['quiz.js', 'glossaire.js', ...DATA.quiz, ...DATA.glossaire];
   }).map(([f]) => f);
   ok(!bad.length, `0 balises inertes des données : routes (quiz : article-* ; glossaire : glossaire article-* et recherche), data-lang, data-ready, après leur module ${bad.join(' ')}`);
   /* lot F3 : la page #articles (catalogue v2) remplace le bandeau du glossaire par l'onglet « Glossaire » de Lire : glossaire.js n'y est plus chargé */
-  ok(/data-routes="glossaire article-\*" data-need="search" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
+  /* lot F5 : glossaire.js porte v2/lire.css (page #glossaire au modèle v2) ; ses fonctions d'article sont dans glossaire-art.js */
+  ok(/data-routes="glossaire article-\*" data-need="search" data-css="v2\/lire\.css" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
     '0 balises de quiz.js et glossaire.js : glossaire.js sur #glossaire, les articles et la recherche (plus sur #articles, lot F3)');
   const net = ALL6.filter(f => /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(|https?:\/\//.test(rd(f)));
   ok(!net.length, `0 les 6 fichiers : aucune requête réseau, aucune adresse externe ${net.join(' ')}`);
@@ -156,7 +157,8 @@ async function popOf(B) {   // ouvre la définition du premier terme cliquable d
   return r;
 }
 const popOk = (l, p) => !!p && NEW.GL[l][p.id] && p.name === sp(NEW.GL[l][p.id][0]) && p.def === sp(NEW.GL[l][p.id][2]);
-const glOk = (B, l) => { const e = [...B.d.querySelectorAll('#main .gl-e')]; return e.length === SKEL.length && e.every(x => { const v = NEW.GL[l][x.id.slice(3)]; return v && sp(x.querySelector('dt').textContent) === sp(v[0]) && sp(x.querySelector('dd > p').textContent) === sp(v[2]); }); };
+/* lot F5 : une carte de terme commence par son thème (.c-gl-th) quand il en a un */
+const glOk = (B, l) => { const e = [...B.d.querySelectorAll('#main .gl-e')]; return e.length === SKEL.length && e.every(x => { const v = NEW.GL[l][x.id.slice(3)]; return v && sp(x.querySelector('dt').textContent) === sp(v[0]) && sp(x.querySelector('dd > p:not(.c-gl-th)').textContent) === sp(v[2]); }); };
 
 const SLUG = Object.keys(NEW.QZ.fr)[0];
 for (const L of ['fr', 'en']) {
@@ -224,16 +226,23 @@ for (const L of ['fr', 'en']) {
       /* page #glossaire : depuis le lot R7, l'en-tête de page (surtitre « Comprendre · Lexique », classes du conteneur) suit le
          design system ; on compare donc, caractère pour caractère, tout ce qui porte le contenu : h1, chapô, fil d'Ariane,
          chaque entrée (HTML complet), l'index des lettres, le champ et son étiquette, le compteur, le message « aucun terme » et la note */
-      const glSnap = m => JSON.stringify([...['h1', '.lead', '.crumbs', '.gl-idx', '.gl-search', '#gl-count', '#gl-none'].map(q => { const e = m.querySelector(q); return e ? (q === '.gl-idx' || q === '.gl-search' ? e.outerHTML : e.textContent) : null; }),
-        (m.querySelector('.gl-note') || {}).textContent, [...m.querySelectorAll('.gl-g')].map(g => g.outerHTML)]);
+      /* lot F5 : article et glossaire refaits au modèle v2 (gabarit, en-tête, cartes) : on compare le contenu, plus le balisage :
+         texte du corps de l'article, questions et réponses du quiz ; termes du glossaire (nom, définition, autres noms, liens), h1 et note ;
+         dans l'index de recherche, les entrées du glossaire et des articles (memo.js n'est plus chargé sur les articles) */
+      const bodyTxt = m => { const c = m.querySelector('.c-ar-corps'); if (c) { const k = c.cloneNode(true); k.querySelectorAll('.c-co-def, .c-co-k').forEach(x => x.remove()); return sp(k.textContent); }
+        const a = m.querySelector('article.art'); return a ? sp([...a.children].filter(x => /^(P|H2|OL|UL|BLOCKQUOTE)$/.test(x.tagName)).map(x => x.textContent).join(' ')) : ''; };
+      const artSnap = m => JSON.stringify([bodyTxt(m), quizShown(m.ownerDocument)]);
+      const glSnap = m => JSON.stringify([sp((m.querySelector('h1') || {}).textContent || ''), sp((m.querySelector('.gl-note') || {}).textContent || ''),
+        [...m.querySelectorAll('.gl-e')].map(e => [e.id, sp(e.querySelector('dt').textContent), sp(e.querySelector('dd > p:not(.c-gl-th)').textContent), sp((e.querySelector('.gl-also') || {}).textContent || ''), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href'))])]);
+      const idxSnap = P => JSON.stringify(P.filter(x => x[0] === 'glossaire' || /^article-/.test(x[0])));
       const snap = async dir => {
         const B = await boot(dir, L), out = [];
-        for (const s of slugs) { await B.go('article-' + s); out.push(B.main().innerHTML); }
+        for (const s of slugs) { await B.go('article-' + s); out.push(artSnap(B.main())); }
         await B.go('glossaire'); out.push(glSnap(B.main()));
-        out.push(JSON.stringify(B.w.CY.PAGES()));
-        await B.go('article-' + slugs[1]); await B.lang_(O); out.push(B.main().innerHTML);
+        out.push(idxSnap(B.w.CY.PAGES()));
+        await B.go('article-' + slugs[1]); await B.lang_(O); out.push(artSnap(B.main()));
         await B.go('glossaire'); out.push(glSnap(B.main()));
-        out.push(JSON.stringify(B.w.CY.PAGES()));
+        out.push(idxSnap(B.w.CY.PAGES()));
         const errs = [...B.net, ...B.errors]; B.w.close();
         return { out, errs };
       };

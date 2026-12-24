@@ -97,6 +97,9 @@ function clean(node, ctx) {
   node.querySelectorAll('a[data-glst]').forEach(a => { const id = a.getAttribute('data-glst'); a.removeAttribute('data-glst'); a.setAttribute('href', node.querySelector('[id="gl-' + id + '"]') ? '#gl-' + id : (ctx.pages.has('glossaire') ? (ctx.depth === 2 ? '../' : '') + 'glossaire/' : up(ctx.depth) + '?lang=' + ctx.lang + '#glossaire') + '#gl-' + id); });
   node.querySelectorAll('img[src], source[src]').forEach(e => e.setAttribute('src', rel(e.getAttribute('src'), ctx.depth)));
   node.querySelectorAll('[aria-controls], [aria-expanded], [aria-current]').forEach(e => { e.removeAttribute('aria-controls'); e.removeAttribute('aria-expanded'); });
+  /* lot F5 : sans défilement, aucune section d'article n'est « en cours » ; marque de rendu du gabarit inutile hors de l'application */
+  node.querySelectorAll('[aria-current="location"]').forEach(e => e.removeAttribute('aria-current'));
+  [node, ...node.querySelectorAll('[data-rich]')].forEach(e => e.removeAttribute && e.removeAttribute('data-rich'));
   return node;
 }
 const up = depth => '../'.repeat(depth);
@@ -156,7 +159,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
-${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}${/^(articles|fiches|glossaire|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -237,18 +240,18 @@ for (const lang of LANGS) {
     if (main.querySelector('.oops')) { allErrors.push(`${lang}/${id}: page d'erreur au rendu`); continue; }
     const title = doc.title;
     const h1 = (main.querySelector('h1') || {}).textContent || title;
-    const descEl = main.querySelector('.chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l');
+    const descEl = main.querySelector('.chapo') || main.querySelector('.c-ar-chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l');
     const desc = clip(descEl ? descEl.textContent : h1, 300);
     const k = kind(id);
     const ctx = { depth: 2, lang, pages: idSet };
     const scope = main.cloneNode(true);
     let body = '';
     if (k === 'art') {
-      const art = scope.querySelector('article.art'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
-      const wrapper = doc.createElement('div'); wrapper.className = 'art-lay';
-      wrapper.append(art);
-      clean(wrapper, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
-      body = wrapper.outerHTML + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
+      /* lot F5 : la page d'article v2 entière (en-tête, sommaire, texte, encadrés, sources, contenus liés, Précédent / Suivant),
+         sans quiz, partage, avis ni boutons (clean) */
+      const art = scope.querySelector('.c-ar');
+      if (!art) { allErrors.push(`${lang}/${id}: gabarit d'article v2 absent`); continue; }
+      body = clean(art, ctx).outerHTML;
     } else if (k === 'tool' || k === 'game') {
       const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
       clean(head, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);

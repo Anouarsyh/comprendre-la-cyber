@@ -39,8 +39,8 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const WANT = {
-  fr: { nav: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], TH: ['Comptes et mots de passe', 'Arnaques et e-mails', 'Failles et sites web', 'Réseaux et appareils', 'Risques et gouvernance', 'IA'], groups: { aide: 'Aide', lire: 'Lire', outil: 'Outils', jeu: 'Jeux' }, themes: ['Clair', 'Sombre', 'Auto (système)', 'Terminal'], next: 'Contenu suivant', upd: 'Mis à jour le', cmd: 'Aller à' },
-  en: { nav: ['Start here', 'Read', 'Tools', 'Games', 'Help'], TH: ['Accounts and passwords', 'Scams and emails', 'Flaws and websites', 'Networks and devices', 'Risk and governance', 'AI'], groups: { aide: 'Help', lire: 'Read', outil: 'Tools', jeu: 'Games' }, themes: ['Light', 'Dark', 'Auto (system)', 'Terminal'], next: 'Next up', upd: 'Updated', cmd: 'Go to' }
+  fr: { nav: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], TH: ['Comptes et mots de passe', 'Arnaques et e-mails', 'Failles et sites web', 'Réseaux et appareils', 'Risques et gouvernance', 'IA'], groups: { aide: 'Aide', lire: 'Lire', outil: 'Outils', jeu: 'Jeux' }, themes: ['Clair', 'Sombre', 'Auto (système)', 'Terminal'], next: 'Contenu suivant', nextArt: 'Suivant', upd: 'Mis à jour le', cmd: 'Aller à' },
+  en: { nav: ['Start here', 'Read', 'Tools', 'Games', 'Help'], TH: ['Accounts and passwords', 'Scams and emails', 'Flaws and websites', 'Networks and devices', 'Risk and governance', 'AI'], groups: { aide: 'Help', lire: 'Read', outil: 'Tools', jeu: 'Games' }, themes: ['Light', 'Dark', 'Auto (system)', 'Terminal'], next: 'Next up', nextArt: 'Next', upd: 'Updated', cmd: 'Go to' }
 };
 const HREF = ['#debuter', '#articles', '#outils', '#jeux', '#aide'];
 
@@ -323,14 +323,16 @@ for (const lang of ['fr', 'en']) {
   const { w, d, $, $$ } = B;
   const cr = $('#main nav.crumbs'), h1 = $('#main h1');
   ok(cr && h1 && cr.compareDocumentPosition(h1) & 4 && cr.querySelector('[aria-current="page"]'), `7 ${lang} article : fil d'Ariane au-dessus du H1`);
-  ok(!$('#main .c-upd'), `7 ${lang} sans date de mise à jour dans les données : rien d'affiché`);
+  /* lot F5 : sur un article, « Mis à jour le » est dans la ligne des dates de l'en-tête (.c-ar-dates), plus dans le fil d'Ariane */
+  ok(!$('#main :is(.c-upd, .c-ar-upd)'), `7 ${lang} sans date de mise à jour dans les données : rien d'affiché`);
   w.eval(`(${lang === 'fr' ? 'ARTICLES' : 'EN.ARTICLES'}).find(a => a.slug === 'reperer-phishing').maj = '2026-12-20'`);
   w.CY.render(true); await sleep(80);
-  const up = $('#main nav.crumbs .c-upd time');
-  ok(up && up.getAttribute('datetime') === '2026-12-20' && txt(up).startsWith(W.upd) && /20/.test(txt(up)), `7 ${lang} avec une date (maj) : « ${txt(up)} » dans le fil d'Ariane`);
+  const up = $('#main :is(nav.crumbs .c-upd time, .c-ar-dates time.c-ar-upd)');
+  ok(up && up.getAttribute('datetime') === '2026-12-20' && txt(up).startsWith(W.upd) && /20/.test(txt(up)), `7 ${lang} avec une date (maj) : « ${txt(up)} » dans l'en-tête`);
   const nx = $('#main .pager .nx');
   const th = w.CY.themeOf('article-reperer-phishing'), nid = nx && nx.getAttribute('href').slice(1);
-  ok(nx && txt(nx.querySelector('small')).startsWith(W.next) && w.CY.themeOf(nid) === th, `7 ${lang} « ${txt(nx && nx.querySelector('small'))} » → ${nid} (même thème : ${th})`);
+  /* lot F5 : Précédent / Suivant de l'article (article.js), dans le thème */
+  ok(nx && [W.next, W.nextArt].some(k => txt(nx.querySelector('small')).startsWith(k)) && w.CY.themeOf(nid) === th, `7 ${lang} « ${txt(nx && nx.querySelector('small'))} » → ${nid} (même thème : ${th})`);
   await B.go('outil-vulns');
   const nx2 = $('#main .pager .nx');
   ok(nx2 && w.CY.themeOf(nx2.getAttribute('href').slice(1)) === 'failles', `7 ${lang} outil Vulnérabilités : contenu suivant ${nx2 && nx2.getAttribute('href')} (Failles et sites web)`);
