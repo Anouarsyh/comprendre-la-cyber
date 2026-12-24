@@ -1,0 +1,78 @@
+/* =========================================================
+   Radiographie d’un email suspect (tool-radiographie.js)
+   Uniquement des jetons du thème : Nuit, Jour et Terminal.
+   ========================================================= */
+.rx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.rx-m0{margin:0}
+.rx-dim{color:var(--mute)}
+.rx-none{color:var(--mute)}
+
+/* saisie et aide (lot R8 : mise en page par le gabarit commun, outil.css) */
+.rx-form label{display:block;font-weight:600}
+.rx-ex{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.rx-ex .kicker{margin-bottom:8px}
+#rx-local{margin-top:16px;color:var(--mute)}
+.rx-help ol{margin:0 0 14px;padding-left:20px;color:var(--mute);font-size:14.5px}
+.rx-help li + li{margin-top:8px}
+
+/* valeurs venues du texte collé : toujours dans <code>, coupées si besoin */
+code.rx-v{font:12.5px/1.5 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.rx-u{color:var(--mute);font-size:13px}
+
+/* résultat */
+.rx-ess{border-top:4px solid var(--line2)}
+.rx-ess.rx-alert{border-top-color:var(--red)}
+.rx-ess.rx-check{border-top-color:var(--amber)}
+.rx-ess h4,.rx-card h3,.rx-sigs h3{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+.rx-res>h3{margin-top:0}
+.rx-dl{display:grid;gap:10px;margin:0}
+.rx-dl > div{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.rx-dl dt{color:var(--mute);font-size:14px}
+.rx-dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.rx-pills{display:flex;flex-wrap:wrap;gap:6px}
+.rx-count{margin:14px 0 4px}
+.rx-count .pill{white-space:normal}
+.rx-conc{font-weight:600;color:var(--ink);margin:6px 0 0}
+.rx-h4{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+.rx-h3{font-size:17px;margin:20px 0 8px}
+.rx-do{margin:0;padding-left:20px;font-size:14.5px}
+.rx-do li + li{margin-top:6px}
+.rx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rx-card{min-width:0}
+.rx-auth,.rx-al,.rx-arc{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.rx-auth li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}
+.rx-det{flex-basis:100%;font-size:13.5px}
+.rx-al li,.rx-arc li{font-size:14px}
+.rx-route{margin-top:16px}
+.rx-hops{margin:8px 0 0;padding-left:22px;display:grid;gap:10px}
+.rx-hops p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.rx-arrow{color:var(--mute)}
+
+/* signaux */
+.rx-sigs{margin-top:var(--s6)}
+.rx-fl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.rx-f{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card)}
+.rx-f.sv-alert{border-left:4px solid var(--red)}
+.rx-f.sv-check{border-left:4px solid var(--amber)}
+.rx-f.sv-good{border-left:4px solid var(--green)}
+.rx-f p{margin:0;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.rx-ref{margin-top:4px!important;font-size:13px!important;color:var(--mute)}
+.rx-mk{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:700 13px/1 var(--mono);border:1px solid currentColor}
+.rx-mk.c0{background:var(--card2);color:var(--mute);border-color:var(--line2)}
+.rx-lim ul{margin:0;padding-left:20px;font-size:14.5px}
+.rx-lim li + li{margin-top:6px}
+.rx-copy{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.rx-chk{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.rx-chk input{width:22px;min-height:22px}
+.rx-report{width:100%;box-sizing:border-box;margin-top:12px}
+
+.rx-src{margin:0;padding-left:20px;font-size:14px}
+.rx-src li + li{margin-top:4px}
+
+@media(max-width:900px){.rx-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .rx-dl > div{grid-template-columns:minmax(0,1fr)}
+  .rx-f{padding:10px 12px}
+  .rx-ex .btns button{flex:1 1 100%}
+}
+@media print{.rx-form,.rx-help,.rx-copy{display:none}}

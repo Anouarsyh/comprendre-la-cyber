@@ -674,7 +674,7 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
 /* ====================================================================== 9. sans offre, CSP, stockage local */
 {
   let diff = null;
-  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
+  try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)apercu', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
   if (diff === null) note(`9 historique git (main ${BASE}) indisponible : contrôle « sans offre » des lignes ajoutées non fait`);
   else {
     const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++'));

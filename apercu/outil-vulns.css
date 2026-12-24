@@ -1,0 +1,47 @@
+/* Outil Vulnérabilités (#outil-vulns), chargée avec outil-vulns.js (lot R8 : règles sorties de style.css). */
+.ring{width:100%;height:auto;display:block;overflow:visible}
+.ring .seg{fill:color-mix(in srgb,var(--a1) 30%,var(--bg2));stroke:color-mix(in srgb,var(--a2) 30%,transparent);stroke-width:1;cursor:pointer;transition:fill .3s,filter .3s}
+.ring .seg:nth-child(2n){fill:color-mix(in srgb,var(--a2) 24%,var(--bg2))}
+.ring .seg.on,.ring .seg:hover{fill:url(#ringgrad);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a1) 70%,transparent))}
+.ring .lbl{fill:var(--ink);font:600 13px var(--sans);pointer-events:none}
+:root[data-theme=light] .ring .seg{fill:color-mix(in srgb,var(--a1) 14%,#fff)}
+:root[data-theme=light] .ring .seg:nth-child(2n){fill:color-mix(in srgb,var(--a2) 12%,#fff)}
+:root[data-theme=light] .ring .lbl.on{fill:#fff}
+.ring .mid{fill:var(--ink);font:400 24px var(--font-editorial)}
+.ring .mid2{fill:var(--faint);font:500 var(--fs-micro) var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ring .orbit{fill:none;stroke:var(--line2);stroke-dasharray:2 6}
+.ring .spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+:root[data-theme=light] .ring .seg.on,:root[data-theme=light] .ring .seg:hover{fill:url(#ringgrad)}
+.walk-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.pill.urgent{box-shadow:0 0 0 2px currentColor inset;font-weight:700}
+.cv-ex{gap:8px}
+.cv-ex button{font-size:13px;padding:6px 12px}
+.cv-out:empty{display:none}
+.cv-out{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;background:var(--card2)}
+.cv-sum{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.cv-g{margin:12px 0 4px;font-size:14px}
+.cv-dl{margin:0;display:grid;gap:4px}
+.cv-dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:4px 0;border-top:1px solid var(--line)}
+.cv-dl dt{font-weight:600}
+.cv-dl dd{margin:0;color:var(--mute)}
+.cv-err ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:640px){.cv-dl div{grid-template-columns:1fr;gap:2px}}
+.bc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+@media(max-width:900px){.bc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc-tabs button{padding:8px 12px;line-height:1.25;text-align:center;white-space:normal}
+.bc-why{margin:0 0 14px;font-size:15px;min-height:3.2em}
+.bc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bc-row{position:relative;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);transition:transform .5s var(--ease-out)}
+.bc-rank{font:600 20px/1 var(--mono);color:var(--a2);text-align:center}
+.bc-id{display:block;font-size:12px;color:var(--faint)}
+.bc-main b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.bc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bc-tag.on,.bc-tag.kev.on{box-shadow:inset 0 0 0 1px currentColor}
+.bc-move{font:600 13px var(--mono);color:var(--mute);white-space:nowrap}
+.bc-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 24px;margin:10px 0 0}
+.bc-dl dt{font-weight:600;margin-bottom:4px}
+.bc-dl dd{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:560px){.bc-panel{padding:14px}.bc-row{grid-template-columns:1.6em minmax(0,1fr);gap:8px;padding:10px 12px}.bc-move{grid-column:2}}
+.ring .seg:focus{outline:none}
+.ring .seg:focus-visible{stroke:var(--a2);stroke-width:3}

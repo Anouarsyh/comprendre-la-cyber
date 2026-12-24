@@ -1,0 +1,3 @@
+/* apercu.css · bandeau de l'aperçu caché (produit par tools/apercu.mjs). Discret, au-dessus de l'en-tête, absent à l'impression. */
+.apercu-bandeau{position:relative;z-index:1000;margin:0;padding:6px 16px;background:#16131F;color:#FFFFFF;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;letter-spacing:.01em}
+@media print{.apercu-bandeau{display:none}}

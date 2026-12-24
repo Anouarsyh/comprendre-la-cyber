@@ -1,0 +1,100 @@
+/* =========================================================
+   Jeu « Trier les failles » (game-triage.js).
+   Uniquement des jetons du thème : Nuit, Jour et Terminal.
+   ========================================================= */
+.tr-wrap{padding-bottom:56px}
+.tr-game{display:grid;gap:18px}
+.tr-game .i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tr-h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(20px,2.2vw,26px);margin:0;outline:none}
+.tr-h2:focus-visible{outline:2px solid var(--a2);outline-offset:4px;border-radius:6px}
+.tr-h2 .i{width:22px;height:22px;color:var(--a2)}
+.tr-h2 small{font:500 13px/1.4 var(--mono);letter-spacing:0}
+
+/* bandeau d'état */
+.tr-hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:14.5px;color:var(--mute)}
+.tr-hud b{color:var(--ink)}
+.tr-wk{font-size:12.5px;letter-spacing:.04em}
+.tr-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:420px}
+.tr-days i{height:6px;border-radius:99px;background:var(--line2)}
+.tr-days i.done{background:var(--a1)}
+.tr-days i.now{background:var(--a2)}
+
+/* matin, guide */
+.tr-news ul,.tr-guide ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.tr-news li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.tr-news-kev{color:var(--ink);font-weight:600}
+.tr-news-kev .i{color:var(--red);margin-top:3px}
+.tr-guide{border-left:4px solid var(--a2)}
+.tr-guide ol{list-style:decimal;padding-left:22px}
+.tr-guide li{font-size:15px}
+
+/* liste des failles */
+.tr-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.tr-sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.tr-sort select{width:auto;min-width:150px}
+.tr-count{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tr-pill{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);font:600 13px/1.5 var(--mono);color:var(--ink)}
+.tr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tr-card{display:grid;gap:10px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:border-color var(--dur1),background var(--dur1)}
+.tr-card.is-fix{border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--card))}
+.tr-card.is-mit{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--card))}
+.tr-card-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tr-id{font-size:15.5px;margin:0;line-height:1.35}
+.tr-id .mono{font-size:13px;color:var(--mute);display:block;letter-spacing:.02em}
+.tr-new{font:700 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--a2);white-space:nowrap}
+.tr-arr{white-space:nowrap}
+.tr-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tr-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font:500 12.5px/1.5 var(--mono);color:var(--ink)}
+.tr-tag .i{width:14px;height:14px}
+.tr-epss.hi{border-color:var(--amber);font-weight:700}
+.tr-kev.on{border-color:var(--red);color:var(--ink);font-weight:700}
+.tr-kev.on .i{color:var(--red)}
+.tr-internet{border-style:solid;border-color:var(--line2)}
+.tr-isole{border-style:dashed}
+.tr-critique{font-weight:700}
+.tr-urg{flex-basis:100%;display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:650;color:var(--ink);padding:6px 10px;border-radius:8px;background:var(--c4)}
+.tr-urg .i{color:var(--red)}
+.tr-mitnote{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
+.tr-mitnote .i{color:var(--amber)}
+.tr-acts{display:flex;flex-wrap:wrap;gap:8px 16px}
+.tr-chk{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px}
+.tr-chk input{width:20px;height:20px;margin:0;accent-color:var(--a2)}
+.tr-chk:has(input:disabled){opacity:.6;cursor:not-allowed}
+.tr-endbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:6px}
+.tr-endbar button,.tr-eve button{display:inline-flex;align-items:center;gap:8px}
+.tr-endbar p{margin:0}
+
+/* soirée */
+.tr-eve{display:grid;gap:12px;padding:18px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+.tr-eve button{justify-self:start}
+.tr-eve-sum{margin:0}
+.tr-evlist,.tr-recap{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tr-evlist li,.tr-recap li{display:flex;gap:8px;align-items:flex-start;font-size:15px;overflow-wrap:anywhere}
+.tr-evlist .i,.tr-recap .i{margin-top:3px}
+.tr-evlist .ok .i,.tr-recap .ok .i{color:var(--green)}
+.tr-evlist .ko .i,.tr-recap .ko .i{color:var(--red)}
+.tr-evlist .ko,.tr-recap .ko{font-weight:600}
+.tr-warn{margin:0;padding:8px 12px;border-left:4px solid var(--amber);background:var(--c2);color:var(--ink);border-radius:0 8px 8px 0}
+
+/* bilan */
+.tr-res{display:grid;gap:12px}
+.tr-res h3{margin:12px 0 0;font-size:18px}
+.tr-result .big{font-variant-numeric:tabular-nums}
+.tr-newbest{color:var(--green)}
+.tr-cmp,.tr-lessons{margin:0;padding-left:20px;display:grid;gap:6px}
+.tr-rules ul{margin:8px 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.tr-gloss dl{margin:8px 0 0;display:grid;gap:8px}
+.tr-gloss dl div{display:grid;grid-template-columns:minmax(110px,20%) 1fr;gap:4px 12px}
+.tr-gloss dt{font:700 14px/1.5 var(--mono)}
+.tr-gloss dd{margin:0;font-size:15px}
+.tr-rules summary,.tr-gloss summary{cursor:pointer;font-weight:650}
+
+:root[data-theme=terminal] .tr-card,:root[data-theme=terminal] .tr-eve{border-radius:6px}
+@media(max-width:700px){
+  .tr-list{grid-template-columns:minmax(0,1fr)}
+  .tr-gloss dl div{grid-template-columns:1fr}
+  .tr-sort{width:100%}
+  .tr-sort select{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.tr-card{transition:none}}
+@media print{.tr-acts,.tr-endbar,.tr-sort,.tr-res .btns{display:none}}

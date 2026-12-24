@@ -5,7 +5,7 @@
    - Scripts, styles, images, polices du site : la copie gardée d'abord, sinon le réseau.
      Leurs adresses portent ?v=… : une nouvelle publication change l'adresse, donc jamais de vieux fichier.
    - Deux caches par version (pages, fichiers) ; à l'activation, les caches des versions précédentes sont effacés.
-   - Rien d'autre n'est gardé : seulement le site lui-même (même origine, dans son dossier), en GET,
+   - Rien d'autre n'est gardé : seulement le site lui-même (même origine, dans son dossier, hors aperçu caché /apercu/), en GET,
      sans paramètre inconnu dans l'adresse (utm_…, fbclid… : jamais gardés), jamais un autre site.
    - Taille bornée : nombre d'entrées limité par cache, fichiers de plus de 5 Mo ignorés.
    Rien n'est envoyé nulle part : tout reste dans le navigateur du visiteur.
@@ -16,6 +16,7 @@ const PREFIX = 'cyber-';
 const PAGES = PREFIX + 'pages-' + VER, FILES = PREFIX + 'files-' + VER;
 const MAX = {[PAGES]: 60, [FILES]: 160}, MAX_BYTES = 5 * 1024 * 1024;
 const SCOPE = new URL('./', self.location.href).href;           // dossier du site, ex. https://…/comprendre-la-cyber/
+const APERCU = new URL('apercu/', SCOPE).pathname;              // aperçu caché de la refonte : jamais intercepté ni gardé
 const KEEP_PARAMS = new Set(['v', 'lang']);                       // seuls paramètres admis dans une adresse gardée
 const FILE_RE = /\.(?:js|css|woff2?|png|svg|jpe?g|webp|gif|ico|webmanifest)$/i;
 const FILE_DEST = new Set(['script', 'style', 'image', 'font', 'worker', 'manifest']);
@@ -23,6 +24,7 @@ const FILE_DEST = new Set(['script', 'style', 'image', 'font', 'worker', 'manife
 /* l'adresse peut-elle être gardée ? */
 function keepable(u) {
   if (u.origin !== self.location.origin || !u.href.startsWith(SCOPE)) return false;
+  if (u.pathname.startsWith(APERCU)) return false;
   if (/\/sw\.js$/.test(u.pathname)) return false;
   for (const k of u.searchParams.keys()) if (!KEEP_PARAMS.has(k)) return false;
   return true;
@@ -123,6 +125,7 @@ self.addEventListener('fetch', e => {
   if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
   let u; try { u = new URL(req.url); } catch (err) { return; }
   if (u.origin !== self.location.origin || !u.href.startsWith(SCOPE)) return;   // autre site : le navigateur s'en charge
+  if (u.pathname.startsWith(APERCU)) return;                         // aperçu caché /apercu/ : le navigateur s'en charge, rien n'est gardé
   if (req.headers && req.headers.get('range')) return;
   if (req.mode === 'navigate') { e.respondWith(page(e, req, u)); return; }
   if (!keepable(u)) return;                                           // paramètres inconnus : pas de copie

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Radiographie d’un email suspect · Comprendre la cyber</title>
+<meta name="description" content="Collez les en-têtes d’un email reçu : l’outil montre qui prétend l’envoyer, qui l’a vraiment envoyé, ce qu’en a conclu votre messagerie et le chemin parcouru. Tout est analysé dans votre navigateur : rien n’est envoyé ni gardé.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre la cyber">
+<meta property="og:title" content="Radiographie d’un email suspect">
+<meta property="og:description" content="Collez les en-têtes d’un email reçu : l’outil montre qui prétend l’envoyer, qui l’a vraiment envoyé, ce qu’en a conclu votre messagerie et le chemin parcouru. Tout est analysé dans votre navigateur : rien n’est envoyé ni gardé.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/fr/outil-radiographie/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612240100">
+<link rel="stylesheet" href="../../ui.css?v=202612240100">
+<link rel="stylesheet" href="../../style.css?v=202612240100">
+<link rel="stylesheet" href="../../pro.css?v=202612240100">
+<link rel="stylesheet" href="../../static.css?v=202612240100">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612240100"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Radiographie d’un email suspect","description":"Collez les en-têtes d’un email reçu : l’outil montre qui prétend l’envoyer, qui l’a vraiment envoyé, ce qu’en a conclu votre messagerie et le chemin parcouru. Tout est analysé dans votre navigateur : rien n’est envoyé ni gardé.","inLanguage":"fr","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/fr/outil-radiographie/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="fr">Aperçu de la refonte, non publié</p>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../?lang=fr#accueil"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><span>Comprendre la cyber</span></a>
+    <nav class="mainnav st-nav" aria-label="Rubriques">
+      <a href="../debuter/">Débuter</a><a href="../articles/">Articles</a><a href="../outils/">Outils</a><a href="../jeux/">Jeux</a><a href="../glossaire/">Glossaire</a><a href="../../?lang=fr#a-propos">À propos</a><a href="../../?lang=fr#contact">Contact</a>
+    </nav>
+    <a class="st-lang" href="../../en/outil-radiographie/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap page-h ph"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../outils/">Outils</a></li><li><span aria-current="page">Radiographie d’un email suspect</span></li></ol></nav><p class="kick"><span class="otag" data-o="pratiquer"><i></i><b>Pratiquer</b> · Outil</span></p><h1>Radiographie d’un email suspect</h1><p class="lead">Collez les en-têtes d’un email reçu&nbsp;: l’outil montre qui prétend l’envoyer, qui l’a vraiment envoyé, ce qu’en a conclu votre messagerie et le chemin parcouru. Tout est analysé dans votre navigateur&nbsp;: rien n’est envoyé ni gardé.</p></div>
+<section class="wrap st-cta" aria-label="Radiographie d’un email suspect"><div class="st-cta-in"><p>Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.</p><a class="btn" href="../../?lang=fr#outil-radiographie">Ouvrir l’outil →</a></div></section>
+<div class="wrap tp-st"><section class="tp-s" id="tp-0" aria-labelledby="tp-h0"><h2 id="tp-h0">Contexte</h2><section class="rx-why" aria-labelledby="rx-why-h"><h3 id="rx-why-h">Lire un email comme un analyste</h3><p>Un nom affiché ne prouve rien&nbsp;: n’importe qui peut écrire «&nbsp;Votre banque&nbsp;». Les en-têtes ajoutés par votre messagerie, eux, disent quel serveur a remis le message et si le domaine affiché a été authentifié. Mais un fraudeur peut acheter un domaine qui ressemble au vrai et le configurer parfaitement&nbsp;: SPF, DKIM et DMARC réussissent alors, pour son domaine à lui.</p></section>
+   <section class="rx-help" aria-labelledby="rx-help-h"><h3 id="rx-help-h">Où trouver les en-têtes&nbsp;?</h3>
+    <ol><li>Ouvrez l’email dans votre messagerie, sur ordinateur de préférence.</li><li>Cherchez, souvent dans le menu «&nbsp;⋮&nbsp;», «&nbsp;…&nbsp;» ou «&nbsp;Plus&nbsp;», une option du type «&nbsp;Afficher l’original&nbsp;», «&nbsp;Afficher la source&nbsp;», «&nbsp;Afficher le message brut&nbsp;» ou «&nbsp;En-têtes&nbsp;». Le nom exact change d’une messagerie à l’autre.</li><li>Copiez le texte depuis la première ligne (souvent Delivered-To, Received ou Return-Path) jusqu’au corps du message, puis collez-le ici.</li></ol>
+    <p class="note">N’ouvrez ni lien ni pièce jointe pour trouver ces informations&nbsp;: les en-têtes suffisent.</p></section></section><section class="tp-s" id="tp-4" aria-labelledby="tp-h4"><h2 id="tp-h4">Interprétation</h2><section class="lim rx-lim" aria-labelledby="rx-lim-h"><h3 id="rx-lim-h">Ce que l’outil ne voit pas</h3><ul><li>Les liens, les pièces jointes et le texte du message&nbsp;: le corps est ignoré.</li><li>Si un en-tête du haut a été ajouté par votre propre messagerie&nbsp;: l’outil le suppose. Vérifiez que le serveur nommé dans Authentication-Results est bien celui de votre fournisseur.</li><li>La réputation d’un domaine ou d’une adresse IP&nbsp;: aucune base n’est consultée, rien ne sort de votre navigateur.</li><li>Un compte légitime piraté&nbsp;: un vrai collègue dont la boîte a été prise passe tous les contrôles.</li></ul></section>
+   <h3 class="rx-h3">Sources</h3>
+   <ul class="rx-src"><li><b>RFC 5322, format des messages (IETF, 2008)</b>&nbsp;: From, Reply-To, Date, Message-ID</li><li><b>RFC 5321, SMTP (IETF, 2008)</b>&nbsp;: enveloppe, Return-Path et Received</li><li><b>RFC 8601, Authentication-Results (IETF, 2019)</b>&nbsp;: résultats inscrits par la messagerie</li><li><b>RFC 7208, SPF (IETF, 2014)</b>&nbsp;: serveurs autorisés</li><li><b>RFC 6376, DKIM (IETF, 2011)</b>&nbsp;: signature du domaine</li><li><b>RFC 9989, DMARC (IETF, mai 2026)</b>&nbsp;: alignement et politique&nbsp;; remplace la RFC 7489 de 2015</li><li><b>RFC 8617, ARC (IETF, 2019, expérimentale)</b>&nbsp;: avis des intermédiaires</li><li><b>RFC 3492, Punycode (IETF, 2003)</b>&nbsp;: noms de domaine internationaux</li><li><b>Unicode UTS #39, mécanismes de sécurité</b>&nbsp;: caractères confusables</li><li><b>Cybermalveillance.gouv.fr, fiche réflexe hameçonnage (2026)</b>&nbsp;: ne pas cliquer, vérifier, signaler à Signal Spam</li></ul>
+   <p class="note">Normes publiques consultées en décembre 2026.</p></section><section class="tp-s" id="tp-5" aria-labelledby="tp-h5"><h2 id="tp-h5">Action</h2><h3>Les bons réflexes</h3><ul class="rx-do"><li>Ne cliquez sur aucun lien et n’ouvrez aucune pièce jointe tant que vous avez un doute.</li><li>Vérifiez par un autre canal&nbsp;: l’application officielle, le site tapé à la main, ou un numéro que vous connaissez déjà (jamais celui donné dans le message).</li><li>Signalez-le&nbsp;: bouton «&nbsp;Signaler comme spam&nbsp;» ou «&nbsp;hameçonnage&nbsp;» de votre messagerie&nbsp;; en France, aussi sur signal-spam.fr. Puis supprimez-le.</li><li>Si vous avez déjà cliqué ou donné un code&nbsp;: changez le mot de passe concerné depuis le site officiel et prévenez votre banque si de l’argent est en jeu.</li></ul><div id="rx-act"></div>
+   <div class="btns"><a class="btn alt" href="../article-reperer-phishing/">Lire&nbsp;: repérer un phishing</a><a class="btn alt" href="../outil-email/">Vérifier SPF, DKIM et DMARC de son domaine</a><a class="btn alt" href="../jeu-phishing/">Jouer&nbsp;: phishing ou pas&nbsp;?</a></div></section></div>
+<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Contenus liés</span><h2 id="rel-h">Pour aller plus loin</h2></div><a class="more" href="../outils/">Les outils <span class="arrow">→</span></a></div>
+  <div class="cards"><a class="card rel-card" href="../article-fraude-president-deepfake/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"></circle><path d="M3 21c.8-4 3.6-6 7-6 1 0 1.9.2 2.7.5"></path><path d="m18 13 4 7h-8z"></path><path d="M18 15.8v1.6M18 18.9v.01"></path></svg></span><span class="rel-t">Article</span><h3>Fraude au président à l’heure des deepfakes</h3><p>Une voix familière au téléphone, un visage connu en visioconférence, un virement urgent et confidentiel. Inutile de jouer au détecteur de faux&nbsp;: la parade, c’est une vérification que l’imitation ne peut pas passer.</p><span class="go">Lire</span></a><a class="card rel-card" href="../article-reperer-phishing/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="1.5"></circle><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"></path><path d="m3.8 14 2.2-2.2 2.2 2.2"></path></svg></span><span class="rel-t">Article</span><h3>Repérer un email de phishing en 30 secondes</h3><p>Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.</p><span class="go">Lire</span></a><a class="card rel-card" href="../article-faux-conseiller-bancaire/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path><path d="M12 7v5M12 14.5v.01"></path></svg></span><span class="rel-t">Article</span><h3>Faux conseiller bancaire&nbsp;: l’arnaque qui affiche le numéro de votre banque</h3><p>Le numéro affiché est celui de votre agence, la voix est calme, l’interlocuteur connaît votre nom. Tout semble vrai, sauf une chose&nbsp;: votre banque ne vous demanderait jamais ce qu’il vous demande.</p><span class="go">Lire</span></a></div>
+  <nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../outil-email/" rel="prev"><small>← Précédent</small><b>Vérificateur SPF, DKIM et DMARC</b></a><a class="nx" href="../outil-plan/" rel="next"><small>Suivant →</small><b>Plan de réponse à incident express</b></a></nav></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Comprendre la cyber</strong></p><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Apprendre</h2><ul><li><a href="../debuter/">Débuter</a></li><li><a href="../fiches/">Fiches mémo</a></li><li><a href="../glossaire/">Glossaire</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Contenus</h2><ul><li><a href="../">Tous les contenus</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Outils</a></li><li><a href="../jeux/">Jeux</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">Le site</h2><ul><li><a href="../../?lang=fr#a-propos">À propos</a></li><li><a href="../../?lang=fr#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Fait à la main, sans traceur ni cookie</span><nav class="foot-legal" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed.xml">Flux Atom des articles</a></nav></div>
+</footer>
+</body>
+</html>

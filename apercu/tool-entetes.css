@@ -1,0 +1,54 @@
+/* Analyseur d'en-têtes HTTP (#outil-entetes) · chargée à la demande avec sectest.js (lazy.js, attribut data-css), jamais sur l'accueil.
+   Lot M2 : règles sorties de style.css ; composants socle dans ui.css. Lot R8 : mise en page par le gabarit commun (outil.css). */
+.se label{font-weight:600}
+.se-ex{margin-top:20px}
+.se-ex .kicker{margin-bottom:2px}
+.se-help ol{margin:0 0 12px;padding-left:1.3em;display:grid;gap:6px;font-size:14.5px}
+.se-help ol li::marker{color:var(--a2);font-family:var(--mono)}
+.se-help p{font-size:14.5px;color:var(--mute)}
+.se-help strong{color:var(--ink)}
+.se-rule{margin:0;padding:12px 14px;border:1px solid var(--warning);border-left-width:4px;border-radius:var(--radius);background:var(--warning-tint)}
+.se-sum{align-items:center}
+.se-grade{flex:none;display:grid;place-items:center;width:96px;height:96px;margin:0;border-radius:var(--radius-l);font:700 52px/1 var(--sans);letter-spacing:-.04em;border:1px solid currentColor}
+.se-sum-t{flex:1 1 240px}
+.se-sum-t p{margin:0 0 4px}
+.se-score b{font:600 34px/1.1 var(--sans);letter-spacing:-.03em}
+.se-line{font-weight:500}
+.se-report{margin-top:12px;min-height:200px;white-space:pre;overflow-wrap:normal}
+.se-notes{margin:14px 0;padding-left:1.2em;display:grid;gap:2px}
+.se-how{margin:0 0 18px}
+.se-item > summary{font-weight:400;padding-block:10px}
+.se-body{padding:4px 18px 18px 38px}
+.se-body > p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.se-how-t{max-width:520px;margin:6px 0 12px}
+.se-how-t td:last-child,.se-how-t th:last-child{text-align:right;white-space:nowrap}
+.se-body ul:not(.se-f){padding-left:1.2em;font-size:14.5px;color:var(--mute)}
+.se-tools{margin:6px 0 12px}
+ul.se-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.se-item{border-left:3px solid var(--border)}
+.se-item.st-good{border-left-color:var(--green)}
+.se-item.st-warn{border-left-color:var(--amber)}
+.se-item.st-missing{border-left-color:var(--red)}
+.se-n{flex:1 1 auto;display:grid;gap:2px}
+.se-n b{font-weight:600;overflow-wrap:anywhere}
+.se-n small{font-size:12.5px;color:var(--mute)}
+.se-meta{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.se-pts{font-size:13px;color:var(--mute);white-space:nowrap}
+.se-pts small{font-size:var(--fs-micro)}
+.se-h3{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+ul.se-f{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.se-f li{position:relative;padding-left:26px}
+.se-f li::before{position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 var(--fs-micro)/1 var(--mono)}
+.se-f .sv-good::before{content:"✓";background:var(--c1);color:var(--c1t)}
+.se-f .sv-warn::before{content:"!";background:var(--c2);color:var(--c2t)}
+.se-f .sv-bad::before{content:"✕";background:var(--c4);color:var(--c4t)}
+.se-f .sv-info::before{content:"i";background:var(--card2);color:var(--slate);border:1px solid var(--line)}
+.se-adv{border-color:var(--success)}
+.se-ck{margin-top:12px}
+.se-ck td.mono{overflow-wrap:anywhere}
+@media(max-width:560px){
+  .se-body{padding-left:18px}
+  .se-item > summary{flex-wrap:wrap}
+  .se-meta{width:100%;justify-content:flex-start;padding-left:20px}
+  .se-grade{width:76px;height:76px;font-size:40px}
+}
