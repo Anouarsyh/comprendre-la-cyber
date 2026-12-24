@@ -41,3 +41,42 @@ mark.ph-hl{color:inherit}
 }
 @keyframes ph-glow{from{background:transparent;box-shadow:0 0 0 0 transparent}}
 @media print{.ph-lit .ph-hl{box-shadow:none;outline:1px solid currentColor}}
+/* Prototype phase 2 : enquête. Zones à inspecter (indices HL + expéditeur, objet, liens, pièce jointe), neutres avant la réponse :
+   un même soulignement pointillé pour toutes, sans couleur qui trahirait un indice ; marquée = fond teinté, trait plein et repère. */
+mark.ph-hl{background:none}
+.ph-z{cursor:pointer;border-radius:4px;text-decoration:underline dotted color-mix(in srgb,var(--u-accent) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}
+.mail-b.ph-z{text-decoration:none}
+.ph-z:hover{background:color-mix(in srgb,var(--u-accent) 8%,transparent)}
+.ph-z:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
+.ph-z.ph-on{background:var(--u-teinte);text-decoration:underline solid var(--u-accent);text-decoration-thickness:2px;box-shadow:0 0 0 2px var(--u-accent)}
+.mail-b.ph-z.ph-on{box-shadow:inset 3px 0 0 var(--u-accent);text-decoration:none}
+.ph-z.ph-on::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.3em;border-radius:50%;background:var(--u-accent);vertical-align:.1em}
+.ph-lit .ph-z{cursor:default}
+.ph-lit .ph-z.ph-on::after{display:none}
+.ph-lit .ph-hl.ph-miss{box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 70%,transparent),0 0 0 4px var(--surface),0 0 0 5px var(--line-strong)}
+.ph-inv{display:grid;gap:6px;margin:12px 0 0}
+.ph-ist{margin:0;font-size:var(--fs-meta);color:var(--text-2)}
+.ph-zl summary{cursor:pointer;min-height:var(--cible-jeu);display:flex;align-items:center;font-weight:600}
+.ph-zl ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.ph-zl button{width:100%;min-height:var(--cible-jeu);text-align:left;justify-content:flex-start;white-space:normal}
+.ph-zl button[aria-pressed="true"]{border-color:var(--u-accent);background:var(--u-teinte);font-weight:700}
+.ph-zl button[aria-pressed="true"]::before{content:"● ";color:var(--u-accent)}
+.ph-ans-w{margin-top:16px}
+.ph-lock{margin:0 0 8px}
+.ph-ans button[disabled]{opacity:.55;cursor:not-allowed}
+.ph-skip{background:none;border:1px dashed var(--line-strong);color:var(--text)}
+.ph-invr{margin:6px 0;font-weight:600}
+.fb .ph-tag{display:inline-block;margin-left:4px;padding:0 8px;border-radius:var(--r-pill);font-size:var(--fs-meta);font-weight:700;border:1px solid var(--line-strong)}
+.fb .ph-f .ph-tag{border-color:var(--succes-line);background:var(--succes-bg)}
+.fb .ph-m .ph-tag{border-style:dashed}
+.ph-bil{margin:16px 0}
+.ph-bil table{border-collapse:collapse;min-width:min(100%,360px)}
+.ph-bil :is(th,td){padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.ph-bil td{font-family:var(--font-mono)}
+@media (prefers-reduced-motion:no-preference){
+  .ph-z{transition:background-color var(--d-micro) var(--ease-sortie),box-shadow var(--d-micro) var(--ease-sortie)}
+  .ph-z.ph-on::after{animation:ph-pin var(--d-court) var(--ease-sortie) both}
+}
+@keyframes ph-pin{from{transform:scale(.3);opacity:0}}
+@media (forced-colors:active){.ph-z.ph-on{outline:2px solid Highlight}.ph-z.ph-on::after{background:Highlight}}
+@media print{.ph-inv,.ph-ans-w{display:none}}

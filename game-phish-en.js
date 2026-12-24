@@ -20,7 +20,17 @@ TX: {
   defi:'Challenge a friend', defiL:'Challenge link, to send to a friend', copy:'Copy the link', copied:'Link copied.', copyNo:'Automatic copy unavailable: the link is selected, copy it with Ctrl + C.',
   defiIn:(s, n, m) => `Challenge received: a friend scored ${s} out of ${n} (${m}). Now play the same game.`,
   defiSafe:'This link only holds the game’s name, the game played and that score: no name, nothing else, and nothing is sent. Unverified score: it is a friendly challenge.',
-  defiOut:h => `Before opening a challenge link, check that it starts with ${h}.`, defiCmp:(a, b, n) => `You: ${a} out of ${n} · your friend: ${b} out of ${n}.`, defiBad:'This challenge link is not valid: the usual game starts.'
+  defiOut:h => `Before opening a challenge link, check that it starts with ${h}.`, defiCmp:(a, b, n) => `You: ${a} out of ${n} · your friend: ${b} out of ${n}.`, defiBad:'This challenge link is not valid: the usual game starts.',
+  /* phase 2 prototype (investigation): inspection, clue notebook and summary by clue type */
+  invTip:'Investigate before deciding: tap the sender, a link, the attachment or a passage to inspect it and mark it as a clue.',
+  invList:n => `Items to inspect (${n}), as a list`, invState:(s, m) => `Items inspected: ${s} · clues marked: ${m}`,
+  skip:'I’ll decide without investigating', lock:'Inspect at least one item of the message, or choose “I’ll decide without investigating”, to unlock your answer.',
+  mk:'clue marked', unmk:'mark removed', T:{de:'Sender', lien:'Links and addresses', pj:'Attachment', ctx:'Context', ton:'Tone and request'},
+  deSee:'Displayed sender:', deDom:'After the “@”:', deH:'Compare it with what you already know about this sender. A displayed name or address can be imitated: when in doubt, check through another channel.',
+  pjSee:'Attachment:', pjExt:'File type:', pjH:'Nothing opens in this game. Were you expecting this file, and does its type make sense?',
+  found:'spotted', missed:'missed', invRes:(f, n, b) => b ? `Decided without investigating: ${n} clue${n > 1 ? 's' : ''} to discover below.` : `Clues spotted: ${f} of ${n}.`,
+  invOf:(f, n) => `clues spotted ${f} of ${n}`, bilT:'Investigation summary, by clue type', bilTyp:'Clue type', bilF:'Spotted',
+  bilBlind:n => `${n} message${n > 1 ? 's' : ''} decided without investigating.`, bilNote:'The score counts correct answers; clues spotted are a separate investigation bonus.'
 },
 NEW: {
   deb: [
