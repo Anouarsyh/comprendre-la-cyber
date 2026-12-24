@@ -106,7 +106,7 @@ function chrome(){
   html.lang = LANG;
   const name = S('nomSite'), N = t('nv'), A = ' <span aria-hidden="true">→</span>';
   document.title = name;
-  $('#site-name').textContent = name;
+  $('#site-name').innerHTML = `<img class="cc-ays-mark" src="images/v3/brand/ays-mark.svg" alt="" width="76" height="44" decoding="async"><span>${esc(name)}</span>`;
   $('#foot-name').innerHTML = `<img class="cc-ays-mark" src="images/v3/brand/ays-mark.svg" alt="" width="76" height="44" loading="lazy" decoding="async"><span>${esc(name)}</span>`;
   $('#skip').textContent = t('skip'); $('#skip-s').textContent = t('skipS');
   $('#mainnav').setAttribute('aria-label', t('tabLbl'));
