@@ -137,8 +137,9 @@ for (const lang of ['fr', 'en']) for (const dir of fs.readdirSync(path.join(ROOT
 }
 ok(st === fs.readdirSync(ROOT + '/fr').filter(x => x.startsWith('article-')).length * 2 && bad.length === 0, `pages statiques : ${st} articles, aucun reste de quiz ${bad.join(',')}`);
 const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-/* lot vitesse : quiz.js est chargé à la demande sur les pages d’article (balise inerte lue par lazy.js), toujours juste après parcours.js */
-ok(/parcours\.js\?v=\d+"><\/script>\n<script src="quiz\.js\?v=(LOT|\d+)"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*" data-ready="CY\.QUIZ")?><\/script>/.test(idx), 'index.html : quiz.js juste après parcours.js (direct ou à la demande sur les articles)');
+/* lot vitesse : quiz.js est chargé à la demande sur les pages d’article (balise inerte lue par lazy.js), toujours juste après parcours.js
+   (lot F4 : parcours.js est lui aussi chargé à la demande, sur #debuter et les articles) */
+ok(/parcours\.js\?v=\d+"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*"[^>]*)?><\/script>\n<script src="quiz\.js\?v=(LOT|\d+)"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*" data-ready="CY\.QUIZ")?><\/script>/.test(idx), 'index.html : quiz.js juste après parcours.js (direct ou à la demande sur les articles)');
 /* lot R4 : les styles du quiz ont quitté pro.css (chargé sur l’accueil) pour labo.css, la feuille de lecture,
    chargée avec article.js sur toutes les pages d’article (les mêmes que quiz.js) et liée aux pages statiques d’article */
 const css = fs.readFileSync(path.join(ROOT, 'labo.css'), 'utf8'), pr = (/@media print\{([\s\S]*?)\n\}/.exec(css) || [])[1] || '';

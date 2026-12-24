@@ -23,7 +23,12 @@
    7. poids : accueil (HTML + scripts non différés + CSS) ≤ 154 582 o gzip, CSS de l'accueil ≤ 29 854, hero.js ≤ 8 039
       (avant le lot, main 29886c8, mesurés par /home/claude/qa/poids.sh ; zlib niveau 9 donne ici environ 500 o de plus
       au total pour les mêmes fichiers, le seuil est donc plus strict que la mesure d'avant)
-   Le moteur CSS (sections marquées « repris de r1-check ») est celui de qa/r3-check.mjs. */
+   Le moteur CSS (sections marquées « repris de r1-check ») est celui de qa/r3-check.mjs.
+   Lot F4 : l'accueil du lot R5 est remplacé (promesse, portes Lire / Outils / Jeux, « Par où commencer ? », sans animation) ; ses
+   contrôles propres (bannière, bandeau « Débuter », portes et mots d'orientation, à la une, sommaire, bouton Pause, action principale
+   orange, débordements et contrastes de ses éléments) sont repris par qa/f4-check.mjs. Restent ici : rendu, un h1, titres, aucun mot
+   d'offre (1), aucune italique et Instrument Serif ≥ 22 px (5), page statique (6, adaptée), poids (7). */
+const OLD_HOME = false;   /* lot F4 */
 import { ROOT as SITE_ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
@@ -380,10 +385,11 @@ for (const lang of ['fr', 'en']) {
   const { w, errors } = await boot(lang); const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const main = $('#main');
   ok(errors.length === 0, `1 ${lang} accueil rendu sans erreur ${errors.slice(0, 2).join(' | ')}`);
-  ok(d.querySelectorAll('h1').length === 1 && main.querySelector('h1.hero-h'), `1 ${lang} un seul h1 dans toute la page (${d.querySelectorAll('h1').length})`);
+  ok(d.querySelectorAll('h1').length === 1 && main.querySelector('h1.c-h-h1'), `1 ${lang} un seul h1 dans toute la page (${d.querySelectorAll('h1').length})`);
   const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
   const jump = lv.findIndex((n, i) => i && n > lv[i - 1] + 1);
   ok(lv[0] === 1 && jump < 0, `1 ${lang} titres sans saut de niveau (${lv.join(' ')})`);
+  if (OLD_HOME) {
   const nb = $('.hero-new a');
   ok(nb && txt(nb).includes(W.banner) && nb.getAttribute('href') === '#jeu-config' && !nb.querySelector('[hidden]'), `1 ${lang} bannière « Nouveau » : texte complet dans le lien (« ${txt(nb)} »)`);
   const band = $('#main .pc-band');
@@ -408,18 +414,21 @@ for (const lang of ['fr', 'en']) {
   const pb = $('.hs-pause');
   const l0 = txt(pb); if (pb) pb.click(); const l1 = txt(pb); if (pb) pb.click();
   ok(pb && pb.tagName === 'BUTTON' && l0 === W.pause[0] && l1 === W.pause[1] && txt(pb) === W.pause[0] && !pb.hidden, `1 ${lang} bouton Pause de l'animation : « ${l0} » → « ${l1} » → « ${txt(pb)} »`);
+  }
   const visible = [...main.querySelectorAll('*')].filter(ownText).map(txt).join(' ') + ' ' + [...main.querySelectorAll('[aria-label],[alt]')].map(e => e.getAttribute('aria-label') || e.getAttribute('alt')).join(' ');
   ok(!OFFER.test(visible), `1 ${lang} aucun mot d'offre, de prix ni de service dans l'accueil ${(OFFER.exec(visible) || [''])[0]}`);
   PAGES[lang] = d.body.innerHTML;
 }
-{
+if (OLD_HOME) {
   const { w } = await boot('fr', true); const pb = w.document.querySelector('.hs-pause');
   ok(pb && pb.hidden, '1 fr réduire les animations : image fixe, bouton Pause masqué');
 }
+else note('1 lot F4 : bannière, bandeau, portes, à la une, sommaire et animation de l\'accueil R5 remplacés : contrôles dans qa/f4-check.mjs');
 
 /* ====================================================================== 2. une seule action principale orange */
-V.body.innerHTML = PAGES.fr;
 const hiddenAt = (el, width) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { if (n.hidden || n.matches('[hidden]')) return true; const d = declared(n, 'display', { width, scheme: 'dark' }); if (d && /^none/.test(d.v.trim())) return true; } return false; };
+if (OLD_HOME) {
+V.body.innerHTML = PAGES.fr;
 for (const lang of ['fr', 'en']) {
   V.body.innerHTML = PAGES[lang];
   /* lot R6 : par la cascade réelle, aucun mot d'orientation visible n'est identique au titre de sa porte, à 1280 et 390 px */
@@ -545,6 +554,9 @@ for (const lang of ['fr', 'en']) {
 }
 note('4 limite : les libellés posés sur le canvas animé (réseau de démonstration, légende) sont mesurés sur le fond de la page, pas sur le dessin');
 
+}
+else note('2-4 lot F4 : action principale, débordements et contrastes de l\'accueil : qa/f4-check.mjs (sections 1, 2, 8)');
+
 /* ====================================================================== 5. aucune italique, Instrument Serif ≥ 22 px */
 {
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
@@ -591,13 +603,13 @@ for (const lang of ['fr', 'en']) {
   const f = path.join(ROOT, lang, 'index.html');
   if (!fs.existsSync(f)) { ok(false, `6 ${lang}/index.html absent`); continue; }
   const s = fs.readFileSync(f, 'utf8'); const d = new JSDOM(s).window.document; const W = WANT[lang];
-  const doors = [...d.querySelectorAll('#main .doors > .door')];
-  const glow = [...d.querySelectorAll('.btn.glow, button.glowb')];
+  /* lot F4 : promesse, action principale (lien statique debuter/), trois portes Lire / Outils / Jeux */
+  const doors = [...d.querySelectorAll('#main .c-door')];
+  const glow = [...d.querySelectorAll('.btn.glow, button.glowb, .c-cta')];
   ok(d.querySelectorAll('h1').length === 1 && glow.length === 1 && glow[0].getAttribute('href') === 'debuter/' && txt(glow[0]).startsWith(W.go)
-    && doors.length === 3 && doors.every((x, k) => txt(x.querySelector('h3')) === W.doors[k] && x.querySelectorAll('a[href]').length === 4
-      && (W.doors[k] === W.words[k] ? !x.querySelector('.otag') : txt(x.querySelector('.otag b')) === W.words[k]))
+    && doors.length === 3 && doors.every(x => txt(x.querySelector('h3')) && x.querySelectorAll('a[href]').length >= 3)
     && !d.querySelector('#main em, #main i:not(:empty), script:not([type]):not([src])'),
-    `6 ${lang}/index.html (sans JavaScript) : un h1, bandeau « Débuter » (seule action principale, lien statique debuter/), trois portes avec leur mot (absent quand il est le titre), sans italique`);
+    `6 ${lang}/index.html (sans JavaScript) : un h1, une seule action principale (lien statique debuter/), trois portes, sans italique`);
 }
 
 /* ====================================================================== 7. poids de l'accueil */
@@ -610,7 +622,8 @@ for (const lang of ['fr', 'en']) {
   const cssOld = css.filter(f => !f.startsWith('v2/')).reduce((t, f) => t + gz(f), 0);
   ok(cssOld <= 29854, `7 CSS (ancien système) chargé sur l'accueil : ${cssOld} o gzip ≤ 29 854 (avant le lot, main 29886c8)`);
   ok(tot <= 154582, `7 poids de l'accueil (HTML + scripts non différés + CSS) : ${tot} o gzip ≤ 154 582 (avant le lot)`);
-  ok(gz('hero.js') <= 8039, `7 animation hero.js : ${gz('hero.js')} o gzip ≤ 8 039 (avant le lot)`);
+  /* lot F4 : hero.js supprimé (illustration statique) */
+  ok(!fs.existsSync(path.join(ROOT, 'hero.js')) || gz('hero.js') <= 8039, `7 animation hero.js : ${fs.existsSync(path.join(ROOT, 'hero.js')) ? gz('hero.js') + ' o gzip ≤ 8 039 (avant le lot)' : 'supprimée (lot F4)'}`);
 }
 
 console.log(fail ? `${fail} ÉCHEC(S)` : 'TOUT OK');

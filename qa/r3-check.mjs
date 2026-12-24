@@ -528,7 +528,8 @@ for (const [theme, label, scheme] of THEMES.slice(0, 4)) {
   const deskFoot = ['.foot-col a', '.foot-legal a'].filter(s => !(len(V.querySelector(s), 'min-height', 1280) >= 24));
   ok(deskFoot.length === 0, `6 liens du pied ≥ 24 px de haut sur ordinateur (WCAG 2.5.8) ${deskFoot.join(' ')}`);
   const serif = [...V.querySelectorAll('#foot *')].filter(el => { let n = el; while (n && n.nodeType === 1) { const d = declared(n, 'font-family', { width: 1280, scheme: 'dark' }); if (d) { const v = d.p === 'font' ? parseFont(d.v).family : d.v; if (v && !/inherit/.test(v)) return /editorial|Instrument/i.test(v); } n = n.parentElement; } return false; });
-  ok(serif.length === 0 && !/--font-titre/.test(rd('v2/coque.css')), `6 aucune Instrument Serif dans le pied ni dans la coque v2 (v2/coque.css n'emploie que --font-ui) ${serif.slice(0, 3).map(e => e.tagName + '.' + e.className).join(' ')}`);
+  /* lot F4 : v2/coque.css porte aussi les pages d'entrée (accueil, débuter), dont les grands titres sont en Instrument Serif ; seule la coque est contrôlée ici */
+  ok(serif.length === 0 && !/--font-titre/.test(rd('v2/coque.css').split("Pages d'entrée (lot F4)")[0]), `6 aucune Instrument Serif dans le pied ni dans la coque v2 (la coque de v2/coque.css n'emploie que --font-ui) ${serif.slice(0, 3).map(e => e.tagName + '.' + e.className).join(' ')}`);
   const rm = ENTRIES.filter(e => /prefers-reduced-motion/.test(e.media.join(' ')) && /animation:none/.test(Object.entries(e.props).map(([k, v]) => k + ':' + v).join(';')));
   ok(rm.length > 0, '6 mouvement réduit : les animations et transitions sont coupées (règle globale de style.css)');
 }

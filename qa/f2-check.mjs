@@ -16,7 +16,7 @@
       « phishing » → au moins un outil
    6. thème : 4 choix (Clair, Sombre, Auto, Terminal) dans le menu et dans le tiroir, appliqués et mémorisés
    7. fil d'Ariane au-dessus du H1 ; « Mis à jour le » seulement si la donnée existe ; « Contenu suivant » du même thème
-   8. #aide FR et EN : 6 situations, chacune vers une fiche et un article existants (sections qui existent), phrases reprises des fiches
+   8. #aide FR et EN : chaque situation vers une fiche et un article existants (sections qui existent) ; lot F4 : 5 situations, le reste dans qa/f4-check.mjs
    9. #kit : la carte « Vulnérabilités » porte le thème « Failles et sites web »
    10. pages statiques : même en-tête simplifié (5 entrées, FR | EN), barre du bas, feuilles v2, plus d'ancien en-tête
    11. aucune erreur JS sur 30 routes (FR, ordinateur et mobile) ni requête hors du site
@@ -95,7 +95,8 @@ const idx = rd('index.html');
   ok(/<nav class="v2 c-bb" id="tabbar" aria-label="[^"]+">/.test(idx), '1 barre du bas nommée');
   ok(/href="v2\/tokens\.css\?v=\d+"/.test(head) && /href="v2\/coque\.css\?v=\d+"/.test(head) && head.indexOf('v2/coque.css') < head.indexOf('theme.js'), '1 v2/tokens.css et v2/coque.css chargées en tête, avant theme.js');
   ok(/<script src="search\.js\?v=\d+" type="text\/x-lazy" data-need="palette" data-css="v2\/palette\.css" data-ready="CY\.PAL"><\/script>/.test(idx), '1 palette (search.js + v2/palette.css) chargée à la demande');
-  ok(/<script src="aide\.js\?v=\d+" type="text\/x-lazy" data-routes="aide" data-need="search" data-ready="CY\.AIDE"><\/script>/.test(idx) && idx.indexOf('aide.js') > idx.indexOf('memo.js?'), '1 page #aide (aide.js) à la demande, après memo.js dont elle reprend les phrases');
+  /* lot F4 : aide.js reprend ses gestes des articles (plus de memo.js) et a sa feuille v2/aide.css */
+  ok(/<script src="aide\.js\?v=\d+" type="text\/x-lazy" data-routes="aide" data-need="search"( data-css="v2\/aide\.css")? data-ready="CY\.AIDE"><\/script>/.test(idx), '1 page #aide (aide.js) à la demande');
   ok(!/<script>(?!<\/script>)/.test(idx) && !/<script(?![^>]*\bsrc=)[^>]*>[^<]/.test(idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), '1 aucun script en ligne');
 }
 
@@ -139,7 +140,8 @@ for (const lang of ['fr', 'en']) {
   await B.go('debuter');
   ok($$('#sb-b .c-sb-n').map(txt).join() === '1,2,3,4,5,6,7,8' && $$('#sb-b a[href^="#debuter/pc-"]').length === 8, `2 ${lang} Débuter : liste numérotée des 8 étapes`);
   await B.go('aide');
-  ok($$('#sb-b a[href^="#aide/aide-"]').length === 6 && $$('#sb-b a[href^="#fiche-"]').length === 6, `2 ${lang} Aide : 6 situations puis les fiches`);
+  /* lot F4 : 5 situations urgentes (au lieu de 6) */
+  ok($$('#sb-b a[href^="#aide/aide-"]').length === 5 && $$('#sb-b a[href^="#fiche-"]').length === 6, `2 ${lang} Aide : 5 situations puis les fiches`);
   ok($$('#sb .c-sb-f a').map(a => a.getAttribute('href')).join() === '#glossaire,#fiches,#a-propos', `2 ${lang} pied de barre : Glossaire, Fiches, À propos`);
 
   /* 3. Sujet */
@@ -339,18 +341,15 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 8. #aide */
-const memoSrc = rd('memo.js');
+/* lot F4 : #aide refaite (5 situations urgentes dans l'ordre, gestes repris des articles, recherche) : contrôlée par qa/f4-check.mjs,
+   section 5. Ici : rendue sans erreur, un h1, et les liens mènent à des pages et sections qui existent. */
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'aide');
   const { w, d, $, $$ } = B;
-  ok(B.errors.length === 0 && $$('#main h1').length === 1 && B.has('aide.js') && B.has('memo.js'), `8 ${lang} #aide : rendue sans erreur, un seul H1 (« ${txt($('#main h1'))} »), aide.js et memo.js chargés`);
-  const cards = $$('#main .aide-l > li');
-  ok(cards.length === 6 && cards.map(c => c.id).join() === 'aide-message,aide-appel,aide-compte,aide-code,aide-rancon,aide-lien', `8 ${lang} 6 situations : ${cards.map(c => txt(c.querySelector('h3'))).join(' · ')}`);
-  const leads = cards.map(c => txt(c.querySelector('p'))).filter(Boolean);
-  const norm = s => s.replace(/[\u00a0\u202f]/g, ' ');
-  ok(leads.length === 6 && leads.every(l => norm(memoSrc).includes(norm(l))), `8 ${lang} phrases reprises mot pour mot des fiches mémo (${leads.length}/6)`);
+  ok(B.errors.length === 0 && $$('#main h1').length === 1 && B.has('aide.js'), `8 ${lang} #aide : rendue sans erreur, un seul H1 (« ${txt($('#main h1'))} »)`);
+  const cards = $$('#main .c-ai-s');
   const links = cards.flatMap(c => [...c.querySelectorAll('a')].map(a => a.getAttribute('href')));
-  ok(cards.every(c => c.querySelector('a[href^="#fiche-"]') && c.querySelector('a[href^="#article-"]')), `8 ${lang} chaque situation : une fiche et un article`);
+  ok(cards.length === 5 && cards.every(c => c.querySelector('a[href^="#fiche-"]') && c.querySelector('a[href^="#article-"]')), `8 ${lang} chaque situation : une fiche et un article`);
   const R = w.CY.ROUTES, bad = [];
   for (const h of [...new Set(links)]) {
     const [route, an] = h.slice(1).split('/');
@@ -393,8 +392,9 @@ const ROUTES30 = ['accueil', 'debuter', 'articles', 'article-reperer-phishing', 
   'aide', 'a-propos', 'contact', 'confidentialite', 'page-qui-n-existe-pas'];
 {
   const H = await boot('fr', 'accueil'); await sleep(300);
-  const shown = H.$('#hero-scene') && H.$('#main h1');
-  ok(shown && H.has('hero.js') && H.w.CY.countTo && H.errors.length === 0, '11 accueil : affiché, puis animation (hero.js) chargée après l\'affichage, sans erreur');
+  /* lot F4 : l'animation (hero.js) est remplacée par une illustration statique ; l'accueil ne charge rien après l'affichage */
+  const shown = H.$('#main h1') && !H.$('#hero-scene');
+  ok(shown && !H.has('hero.js') && H.errors.length === 0, '11 accueil : affiché, sans animation chargée après l\'affichage (lot F4 : illustration statique), sans erreur');
   H.w.close();
   const O = await boot('fr', 'outils');
   ok(!O.has('hero.js') && O.errors.length === 0, '11 #outils ouverte directement : hero.js n\'est pas téléchargé');
@@ -492,8 +492,8 @@ function opener(dir) {
 }
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
-  note(`13 animation de l'accueil (hero.js, ${gz('hero.js')} o) chargée juste après l'affichage de l'accueil, comptée dans son poids, plus sur les autres pages ; barre latérale v2/nav.js : ${gz('v2/nav.js')} o sur les rubriques`);
-  note(`13 à l'ouverture de la palette : + ${gz('search.js') + gz('v2/palette.css')} o gzip (search.js ${gz('search.js')}, v2/palette.css ${gz('v2/palette.css')}) ; page #aide : + ${gz('aide.js')} o (aide.js) + memo.js`);
+  note(`13 barre latérale v2/nav.js : ${gz('v2/nav.js')} o sur les rubriques (lot F4 : plus d'animation sur l'accueil)`);
+  note(`13 à l'ouverture de la palette : + ${gz('search.js') + gz('v2/palette.css')} o gzip (search.js ${gz('search.js')}, v2/palette.css ${gz('v2/palette.css')}) ; page #aide : + ${gz('aide.js')} o (aide.js) + ${gz('v2/aide.css')} o (v2/aide.css)`);
 }
 
 /* ====================================================================== 14. stockage et CSP */

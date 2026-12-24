@@ -27,6 +27,9 @@
    9. sans offre : aucune ligne ajoutée depuis 5710cef (hors pages générées et tests) ne parle de tarif, prix, €, $
       chiffré, offre ou services ; CSP de index.html inchangée ; clés localStorage : aucune nouvelle
    Le moteur CSS (sections « repris de r1-check ») est celui de qa/r6-check.mjs ; mediaOk sait en plus simuler l'impression.
+   Lot F4 : #debuter est refait sur le modèle v2 (en-tête v2, durées et formats des fiches F3, jetons v2) ; sa structure, ses
+   contrastes et sa page statique sont contrôlés par qa/f4-check.mjs et qa/pc-check.mjs. Ici restent : un h1 et titres (1), textes
+   des étapes inchangés (2), au plus une action principale orange (3), impression (6), 8 étapes en statique (7).
    NE MESURE PAS : la mise en page réelle, le rendu des polices, l'aperçu d'impression d'un vrai navigateur. */
 import { ROOT as SITE_ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -408,6 +411,8 @@ const ids = h => { const V2 = new JSDOM('<main id="main">' + h + '</main>').wind
 /* lot F3 : #fiches (la liste) devient le catalogue « Fiches mémo » de Lire (v2/catalogue.js) ; sa structure, son contenu, ses contrastes
    et sa page statique sont contrôlés par qa/f3-check.mjs. Ici : les fiches elles-mêmes (#fiche-…) et les autres pages du lot R7. */
 const F3CAT = r => r === 'fiches';
+/* lot F4 : #debuter refait sur le modèle v2 (qa/f4-check.mjs) : ici, seulement un h1 et les niveaux de titres */
+const F4PAGE = r => r === 'debuter';
 for (const lang of ['fr', 'en']) {
   const W = WORD[lang], D0 = DATA[lang];
   for (const r of ROUTES) {
@@ -415,6 +420,7 @@ for (const lang of ['fr', 'en']) {
     V.body.innerHTML = PAGES[`${lang}/${r}`]; const main = V.querySelector('#main'), $$ = s => [...main.querySelectorAll(s)];
     const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
     ok(V.querySelectorAll('h1').length === 1 && lv[0] === 1 && lv.every((n, i) => !i || n <= lv[i - 1] + 1) && !main.querySelector('.oops'), `1 ${lang} #${r} : un seul h1 dans la page, titres sans saut (${lv.join(' ')})`);
+    if (F4PAGE(r)) continue;
     const ph = main.querySelector('.ph'), kids = ph ? [...ph.children] : [];
     const o = ORIENT_OF(r), tag = ph && ph.querySelector(':scope > .kick > .otag');
     ok(ph && ph.matches('.wrap.page-h') && kids[0].matches('nav.crumbs') && kids[1].matches('p.kick') && kids[2].matches('h1') && kids[3] && kids[3].matches('p.lead, p.mm-sub') && txt(ph.querySelector('.lead'))
@@ -465,12 +471,14 @@ function sig(r, h) {
   const D2 = new JSDOM('<main id="main">' + h + '</main>').window.document, m = D2.querySelector('#main'), q = s => m.querySelector(s), qa = s => [...m.querySelectorAll(s)];
   const out = { h1: T(q('h1')) };
   if (r === 'glossaire') Object.assign(out, { lead: T(q('.lead')), label: T(q('.gl-search')), idx: T(q('.gl-idx')), count: T(q('#gl-count')), none: T(q('#gl-none')), note: T(q('.gl-note')), terms: qa('.gl-g').map(g => g.outerHTML) });
-  else if (r === 'debuter') Object.assign(out, { lead: T(q('.lead')), reset: T(q('#pc-reset')), count: T(q('#pc-count')), end: qa('#pc-end p, #pc-end a').map(T),
-    privacy: T(q('.pc-foot .note') || q('.pc-prog > p:not(.pc-count)')),
+  /* lot F4 : chapô et note de confidentialité dans l'en-tête et le panneau v2 ; la méta des étapes (durée tirée des fiches F3, thème)
+     et le libellé des ressources (format et durée de la fiche) changent volontairement : on compare titres, textes et liens */
+  else if (r === 'debuter') Object.assign(out, { lead: T(q('.lead') || q('.c-pc-l')), reset: T(q('#pc-reset')), count: T(q('#pc-count')), end: qa('#pc-end p, #pc-end a').map(T),
+    privacy: T(q('.pc-foot .note') || q('.pc-prog > p:not(.pc-count)') || q('.c-pc-priv')),
     steps: qa('.pc-step').map(s => { const why = q('#' + s.id + ' .pc-why'), todo = q('#' + s.id + ' .pc-todo'), dd = [...s.querySelectorAll('dd')], cut = e => { if (!e) return ''; const c = e.cloneNode(true); c.querySelector('b') && c.querySelector('b').remove(); return T(c); };
       const meta = s.querySelector('.pc-meta').cloneNode(true); meta.querySelectorAll('.badge, b').forEach(x => x.remove());
       const lab = why ? [T(why.querySelector('b')), T(todo.querySelector('b'))] : [...s.querySelectorAll('dt')].map(T);
-      return [s.id, T(meta), T(s.querySelector('h2')), lab, why ? cut(why) : T(dd[0]), todo ? cut(todo) : T(dd[1]), [...s.querySelectorAll('.pc-res a')].map(bare), T(s.querySelector('label.pc-check'))]; }) });
+      return [s.id, T(s.querySelector('h2')), lab, why ? cut(why) : T(dd[0]), todo ? cut(todo) : T(dd[1]), [...s.querySelectorAll('.pc-res a')].map(a => a.getAttribute('href')), T(s.querySelector('label.pc-check'))]; }) });
   else if (r === 'fiches') Object.assign(out, { lead: T(q('.lead')), how: T(q('.mm-how')), cards: qa('.mm-list > li').map(c => [T(c.querySelector('h2')), T(c.querySelector('h2 + p')), T(c.querySelector('.mm-meta, .hc-m')), (c.querySelector('a[href]') || {}).getAttribute('href')]) });
   else if (r.startsWith('fiche-')) Object.assign(out, { sub: T(q('.mm-sub')), intro: T(q('.mm-intro') || q('.ph .lead')), print: T(q('.mm-print')), all: T(q('.mm-act a')), ph: T(q('.mm-ph')),
     blocks: q('.mm-blocks').innerHTML.replace(/ class="mm-items mm-warn"/g, ' class="mm-items"'),   /* lot 0 (23 déc.) : repère d'alerte sur les listes de signaux d'alerte, contenu inchangé */ key: q('.mm-key').innerHTML, pf: T(q('.mm-pf')), moreH: T(q('.mm-more h2')), more: qa('.mm-more li').map(li => [...bare(li.querySelector('a')), T(li.querySelector('.mm-u'))]) });
@@ -523,7 +531,8 @@ for (const key of Object.keys(PAGES)) {
 /* ====================================================================== 4. contrastes */
 const THEMES5 = [...THEMES, ['none', 'Auto (appareil sombre)', 'dark']];
 const lineColor = (el, prop, ctx, vars) => { const d = declared(el, prop, ctx); if (!d) return null; const v = resolveVars(d.v, varsFor(el, vars, ctx)); const c = splitTop(v, ' ').map(parseColor).filter(Boolean).pop(); return c || null; };
-const C4 = ['debuter', 'debuter (terminé)', 'glossaire', 'fiche-faux-message', 'fiche-compte-pirate', 'a-propos', 'contact', 'mentions-legales', 'confidentialite'];
+/* lot F4 : #debuter (terminé ou non) passe aux jetons v2, contrastes contrôlés par qa/f4-check.mjs, section 8 */
+const C4 = ['glossaire', 'fiche-faux-message', 'fiche-compte-pirate', 'a-propos', 'contact', 'mentions-legales', 'confidentialite'];
 for (const lang of ['fr', 'en']) for (const r of C4) {
   const key = `${lang}/${r}`;
   for (const [theme, label, scheme] of THEMES5) {
@@ -651,9 +660,11 @@ for (const lang of ['fr', 'en']) {
     const s = fs.readFileSync(f, 'utf8'), d = new JSDOM(s).window.document, main = d.querySelector('#main'), ph = main.querySelector('.ph');
     const scripts = [...d.querySelectorAll('script')].filter(x => !/theme\.js/.test(x.getAttribute('src') || '') && x.getAttribute('type') !== 'application/ld+json');
     const o = ORIENT_OF(r);
-    ok(d.querySelectorAll('h1').length === 1 && ph && ph.querySelector('nav.crumbs') && txt(ph.querySelector('.kick .otag b')) === W[o] && txt(ph.querySelector('.lead'))
+    /* lot F4 : #debuter a l'en-tête v2 (fil d'Ariane, surtitre, h1, chapô) au lieu de .ph */
+    const v2h = r === 'debuter' && main.querySelector('.c-pc-hd'), okHead = v2h ? v2h.querySelector('nav.crumbs') && txt(v2h.querySelector('.c-pc-k')) && txt(v2h.querySelector('.c-pc-l')) : ph && ph.querySelector('nav.crumbs') && txt(ph.querySelector('.kick .otag b')) === W[o] && txt(ph.querySelector('.lead'));
+    ok(d.querySelectorAll('h1').length === 1 && okHead
       && !main.querySelector('input, select, button, textarea, [role="status"], [role="progressbar"], .pc-side, .is-cur, .gl-tools') && !scripts.length && !d.querySelector('#main [style]') && !/Vous êtes ici|You are here/.test(main.textContent),
-      `7 ${lang}/${r}/ (sans JavaScript) : un h1, en-tête commun avec « ${W[o]} », ni champ, ni bouton, ni progression, ni script de page`);
+      `7 ${lang}/${r}/ (sans JavaScript) : un h1, en-tête commun${r === 'debuter' ? ' (v2)' : ` avec « ${W[o]} »`}, ni champ, ni bouton, ni progression, ni script de page`);
     if (r === 'debuter') ok(main.querySelectorAll('.pc-step').length === D0.steps.length && [...main.querySelectorAll('.pc-res a')].every(a => /^\.\.\/[a-z0-9-]+\/$/.test(a.getAttribute('href'))), `7 ${lang}/debuter/ : ${D0.steps.length} étapes, ressources en liens statiques`);
     if (r === 'glossaire') ok(main.querySelectorAll('.gl-e[id^="gl-"]').length === D0.terms && main.querySelector('.gl-idx a[href^="#gl-l-"]'), `7 ${lang}/glossaire/ : ${main.querySelectorAll('.gl-e').length} termes ancrés, index des lettres`);
     if (r === 'fiches') ok(D0.sheets.every(id => main.querySelector(`.mm-list a[href="../${id}/"]`)) && main.querySelectorAll('.mm-list > li.card').length === D0.sheets.length, `7 ${lang}/fiches/ : ${D0.sheets.length} cartes vers les pages statiques des fiches`);

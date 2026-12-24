@@ -156,7 +156,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
-${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}${/^(articles|fiches|glossaire|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}${/^(articles|fiches|glossaire|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -213,18 +213,24 @@ const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
 const kind = id => id.startsWith('article-') ? 'art' : id.startsWith('outil-') ? 'tool' : id.startsWith('jeu-') ? 'game' : 'page';
 const idSet = new Set(ids);
 const allErrors = [];
-const HOME = {};             // lang -> bandeau « Débuter » et trois portes de l'accueil, pour le sommaire statique
+const HOME = {};             // lang -> promesse, action principale et trois portes de l'accueil, pour le sommaire statique
 
 for (const lang of LANGS) {
   const { w, go, errors } = lang === 'fr' ? app : await boot(lang);
   const t = T[lang];
-  /* accueil (lot R5) : le bandeau « Débuter » et les trois portes, repris tels quels dans le sommaire de la langue */
+  /* accueil (lot F4) : la promesse, l'action principale (Débuter), « Ça m'arrive maintenant » et les trois portes, repris dans le
+     sommaire de la langue (son titre devient un paragraphe : le sommaire a son propre h1) ; le questionnaire demande JavaScript */
   await go('accueil');
   TABS[lang] = [...w.document.querySelectorAll('#tabbar a')].map(a => (a.querySelector('svg') || {}).outerHTML || '');
-  { const m = w.document.querySelector('#main'), band = m.querySelector('.pc-band-s'), doors = m.querySelector('.doors');
-    const sec = doors && doors.closest('.band');
-    if (!band || !sec) allErrors.push(`${lang}/accueil : bandeau « Débuter » ou portes absents`);
-    else HOME[lang] = [band, sec].map(n => clean(n.cloneNode(true), { depth: 1, lang, pages: idSet }).outerHTML).join('\n'); }
+  { const m = w.document.querySelector('#main'), home = m.querySelector('.c-home'), hero = home && home.querySelector('.c-h-hero'), doors = home && home.querySelector('.c-h-doors');
+    if (!hero || !doors) allErrors.push(`${lang}/accueil : promesse ou portes absentes`);
+    else {
+      const box = home.cloneNode(true), h1 = box.querySelector('h1'), p = w.document.createElement('p');
+      p.className = h1.className; p.innerHTML = h1.innerHTML; h1.replaceWith(p);
+      box.querySelectorAll('.c-h-q, .c-h-pic').forEach(n => n.remove());
+      box.querySelector('.c-h-hero').removeAttribute('aria-labelledby');
+      HOME[lang] = clean(box, { depth: 1, lang, pages: idSet }).outerHTML;
+    } }
   for (const id of ids) {
     await go(id);
     const doc = w.document, main = doc.querySelector('#main');
@@ -261,7 +267,7 @@ for (const lang of LANGS) {
       }
       body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
-      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .hub-f, .c-cat-f').forEach(n => n.remove());
+      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;

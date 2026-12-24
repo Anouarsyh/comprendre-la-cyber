@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612240900'; /* lot F3b : nouvelle version */
+const VER = '202612241100'; /* lot F3b, puis F4 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';

@@ -1,4 +1,5 @@
-/* Contrôle du parcours « Débuter en cyber » : page, cases, progression, encadré article, bandeau accueil, statique. */
+/* Contrôle du parcours « Débuter en cyber » : page, cases, progression, encadré article, accès depuis l'accueil, statique.
+   Lot F4 : le bandeau « Débuter » de l'accueil est remplacé par l'action principale de l'accueil (« Commencer le parcours »). */
 import { ROOT as SITE_ROOT, siteUrl, seeded } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import fs from 'fs'; import path from 'path';
@@ -30,7 +31,7 @@ for (const lang of ['fr', 'en']) {
   /* lot R3 : sur mobile, « Débuter » est le premier onglet de la barre basse (#tabbar) ; l'ancien menu mobile (#sheet) ne garde que les pages de « Plus » */
   ok(!!d.querySelector('#mainnav a[href="#debuter"]') && d.querySelector('#tabbar a')?.getAttribute('href') === '#debuter' && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Débuter : menu, premier onglet de la barre basse mobile, pied de page`);
   await go('accueil');
-  ok(!!d.querySelector('#main .pc-band a[href="#debuter"]'), `${lang} bandeau parcours sur l’accueil`);
+  ok(!!d.querySelector('#main .c-cta[href="#debuter"]'), `${lang} accueil : action principale vers le parcours (lot F4)`);
   await go('debuter');
   const steps = [...d.querySelectorAll('#main .pc-step')];
   ok(steps.length === 8, `${lang} page parcours : ${steps.length} étapes`);

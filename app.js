@@ -45,12 +45,10 @@ UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker gues
 UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit configurations fictives, une ligne dangereuse dans chacune : repérez-la et découvrez le bon réglage.']);
 UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
 Object.assign(UI.fr, {
-  gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'},
-  badgeT:'Repérez la ligne de configuration qui laisse la porte ouverte'
+  gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'}
 });
 Object.assign(UI.en, {
-  gEdu:'Educational', gFun:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'},
-  badgeT:'Spot the config line that leaves the door open'
+  gEdu:'Educational', gFun:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'}
 });
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content ---------- */
@@ -398,61 +396,78 @@ const head = (k, tt, l, ic) => {
 };
 
 /* ---------- pages ---------- */
-/* === Accueil (lot R5, design system Fusion, maquette 01) : structure « Atelier » validée gardée.
-   Titre, bandeau « Débuter » (ajouté par parcours.js avant .doors, porte la SEULE action principale orange),
-   trois portes par besoin (couleur d'orientation toujours doublée de son mot), trois articles à la une, sommaire court.
-   Aucune italique : le mot clé du titre est en romain, couleur --primary. === */
+/* === Accueil (lot F4) : promesse, UNE action principale (Débuter ou Reprendre), Aide, trois portes, « Par où commencer ? »
+   (calculé dans la page, rien d'envoyé ni d'enregistré). Rien n'apparaît au défilement. ARCHITECTURE.md, « Pages d'entrée ». === */
 Object.assign(UI.fr, {
-  trust:['Aucun traceur, aucun cookie', 'Des outils qui tournent dans votre navigateur', 'En français et en anglais'],
-  sceneAlt:'Illustration animée : un réseau mondial de machines échange des signaux. Quand l’une d’elles est repérée comme menace, une couche de défense l’isole avant qu’elle n’atteigne le reste du réseau.',
-  sceneTag:'réseau de démonstration', sceneCount:'Menaces contenues :', sceneLeg:['Signal', 'Menace repérée', 'Isolée'], sceneLink:'Voir le cycle des vulnérabilités',
-  scenePause:['Mettre l’animation en pause', 'Relancer l’animation'],
-  drK:'Par besoin', drT:'Que voulez-vous faire ?', drL:'Trois portes d’entrée. Chacune mène à quelques contenus choisis, à lire ou à essayer dans l’ordre.',
   oD:'Découvrir',
-  doors:[
-    ['Me protéger', 'Les bons réflexes du quotidien, et quoi faire si c’est déjà arrivé.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'Les fiches mémo'],
-    ['Comprendre', 'Comment naissent les attaques, et comment on les arrête, sans jargon.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'Tous les articles'],
-    ['M’entraîner', 'Des jeux et des outils pour tester vos réflexes, à votre rythme.', ['jeu-phishing','outil-mdp','jeu-attaque'], '#jeux', 'Tous les jeux']
-  ],
-  hubLbl:'Tout le site'
+  hLead:'Des gestes simples pour protéger vos comptes, repérer les arnaques et savoir quoi faire si ça arrive, sans jargon.',
+  hGo:'Commencer le parcours', hGoOn:(n, m) => `Reprendre le parcours · étape ${n} sur ${m}`, hHelp:'Ça m’arrive maintenant',
+  hTrust:'Sans compte ni traceur : tout se passe dans votre navigateur.',
+  dT:'Lire, essayer, jouer', dL:'Trois portes, chacune avec de quoi commencer en douceur.',
+  doors:[['Lire', 'Des articles courts et sourcés, sans jargon.', 'Tous les articles'], ['Outils', 'Des outils qui tournent dans votre navigateur : rien n’est envoyé.', 'Tous les outils'], ['Jeux', 'Des jeux pour prendre les bons réflexes, à votre rythme.', 'Tous les jeux']],
+  qT:'Par où commencer ?', qL:'Trois questions, une proposition. Vos réponses restent dans cette page : rien n’est envoyé ni enregistré.',
+  qs:[['Qu’est-ce qui vous amène ?', ['Il m’arrive quelque chose maintenant', 'Je veux prendre de bons réflexes', 'Je travaille dans l’informatique ou la sécurité']], ['Combien de temps avez-vous ?', ['Quelques minutes', 'Une heure environ']], ['Vous préférez…', ['Lire', 'Essayer un outil', 'Jouer']]],
+  qWait:'Répondez aux questions : la proposition s’affiche ici.', qMore:'Encore une question, et la proposition s’affiche.', qK:'Notre proposition', qReset:'Effacer mes réponses',
+  qWhy:{aide:'Les situations urgentes, avec les gestes à faire dans l’ordre.', path:'Huit étapes courtes, dans l’ordre, environ une heure.', easy:'Un premier contenu de niveau Débutant, à faire en quelques minutes.', pro:'Pour le métier : un contenu de niveau Intermédiaire ou Avancé.'},
+  qPath:'Le parcours Débuter', qAide:'L’aide : ça m’arrive maintenant'
 });
 Object.assign(UI.en, {
-  trust:['No trackers, no cookies', 'Tools that run in your browser', 'In English and French'],
-  sceneAlt:'Animated illustration: a worldwide network of machines exchanges signals. When one of them is flagged as a threat, a defence layer isolates it before it can reach the rest of the network.',
-  sceneTag:'demo network', sceneCount:'Threats contained:', sceneLeg:['Signal', 'Threat flagged', 'Contained'], sceneLink:'See the vulnerability lifecycle',
-  scenePause:['Pause the animation', 'Play the animation'],
-  drK:'By need', drT:'What would you like to do?', drL:'Three ways in. Each one leads to a few hand-picked pieces to read or try, in order.',
   oD:'Discover',
-  doors:[
-    ['Protect myself', 'Everyday habits that matter, and what to do if it has already happened.', ['article-reperer-phishing','article-passkeys-mfa','article-compte-pirate-premiere-heure'], '#fiches', 'The cheat sheets'],
-    ['Understand', 'How attacks start and how they are stopped, in plain words.', ['article-cycle-vulnerabilites','article-grc-en-5-minutes','article-histoire-chiffrement'], '#articles', 'All articles'],
-    ['Practise', 'Games and tools to test your reflexes, at your own pace.', ['jeu-phishing','outil-mdp','jeu-attaque'], '#jeux', 'All games']
-  ],
-  hubLbl:'The whole site'
+  hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',
+  hGo:'Start the path', hGoOn:(n, m) => `Pick up the path · step ${n} of ${m}`, hHelp:'It’s happening to me now',
+  hTrust:'No account, no tracker: everything happens in your browser.',
+  dT:'Read, try, play', dL:'Three ways in, each with an easy place to start.',
+  doors:[['Read', 'Short, sourced articles, without jargon.', 'All articles'], ['Tools', 'Tools that run in your browser: nothing is sent.', 'All tools'], ['Games', 'Games to build the right habits, at your own pace.', 'All games']],
+  qT:'Where should I start?', qL:'Three questions, one suggestion. Your answers stay on this page: nothing is sent or saved.',
+  qs:[['What brings you here?', ['Something is happening to me right now', 'I want to pick up good habits', 'I work in IT or security']], ['How much time do you have?', ['A few minutes', 'About an hour']], ['You would rather…', ['Read', 'Try a tool', 'Play']]],
+  qWait:'Answer the questions: the suggestion appears here.', qMore:'One more question and the suggestion appears.', qK:'Our suggestion', qReset:'Clear my answers',
+  qWhy:{aide:'The urgent situations, with the steps to take in order.', path:'Eight short steps, in order, about an hour.', easy:'A first Beginner-level piece, done in a few minutes.', pro:'For professionals: an Intermediate or Advanced piece.'},
+  qPath:'The Start here path', qAide:'Help: it’s happening to me now'
 });
-/* Home page. The animated scene in the hero is drawn by hero.js (it mounts on #hero-scene after each render). */
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
 /* same : le mot est déjà le titre ; lot 0 : les portes de l’accueil dans ce cas n’ont plus d’étiquette (plus de carré vide) */
 /* k < 0 : page neutre (à l'encre, mot « Le site ») : À propos, Contact, pages légales */
 const otag = (k, txt, same) => `<span class="otag"${k < 0 ? '' : ` data-o="${ORIENT[k][0]}"`}${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${k < 0 ? t('fSite') : t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
-/* article à la une : le titre est le seul lien (étiré sur toute la carte), métadonnées en clair */
-const une = (a, k) => `<article class="une-a${k ? '' : ' une-1'}">${k ? '' : `<span class="cover"><img src="${esc(cover(a.slug))}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>`}<p class="une-m">${esc(a.cat)}${pubDate(a) ? ' · ' + pubLine(a) : ''} · ${minutes(a.corps)} ${t('min')}</p><h3><a href="#article-${a.slug}">${esc(a.titre)}</a></h3><p>${esc(a.chapo)}</p></article>`;
+/* étapes de parcours.js, pour « Reprendre » (accord vérifié par qa/f4-check.mjs) */
+const PC_IDS = ['phishing', 'mdp', 'mfa', 'sauvegarde', 'piratage', 'fraude', 'ia', 'mots'];
+const pcDone = () => { const v = store.get('cyber-parcours', null); return v && Array.isArray(v.done) ? PC_IDS.filter(x => v.done.includes(x)) : []; };
+/* portes : [catalogue, espace, contenus de niveau Débutant (fiches F3)] */
+const DOORS = [['articles', 'principal', ['article-reperer-phishing', 'article-compte-pirate-premiere-heure', 'article-mots-de-passe-longs']],
+  ['outils', 'pratique', ['outil-mdp', 'outil-3d']], ['jeux', 'pratique', ['jeu-phishing', 'jeu-verifier']]];
+/* réponses [raison, temps, préférence] → [lien, titre, raison], null s'il manque une réponse */
+const QPICK = {easy:['article-reperer-phishing', 'outil-mdp', 'jeu-phishing'], pro:['article-cycle-vulnerabilites', 'outil-vulns', 'jeu-triage']};
+function qProp(a){
+  if (a[0] === 0) return ['#aide', t('qAide'), 'aide'];
+  if (a[0] === 1 && a[1] === 1) return ['#debuter', t('qPath'), 'path'];
+  if (a[0] == null || (a[0] === 1 && a[1] == null) || a[2] == null) return null;
+  const k = a[0] === 2 ? 'pro' : 'easy', x = item(QPICK[k][a[2]]);
+  return x && [x.href, x.t, k];
+}
 function home(){
-  const A = D().ARTICLES, nav = t('nav'), leg = t('sceneLeg');
-  const hub = [['#articles', nav[0], A.length], ['#outils', nav[1], TOOLS().length], ['#jeux', nav[2], GAMES().length + FUN().length], ['#fiches', t('navMemo')], ['#glossaire', t('navGl')]];
-  return `<section class="hero home-hero"><div class="wrap hero-g"><div class="hero-txt">
-  <p class="hero-new"><a href="#jeu-config"><span class="pill">${t('badge')}</span><span>${t('badgeT')} <span class="arrow" aria-hidden="true">→</span></span></a></p>
-  <h1 class="hero-h"><span class="ln">${t('heroA')}</span> <span class="ln hl">${t('heroB')}</span></h1>
-  <p class="lead">${t('heroLead')}</p>
-  <div class="btns"><a class="btn btn-2" href="#articles">${t('readArt')}</a><a class="btn btn-2" href="#outils">${t('tryTools')}</a></div>
-  <ul class="trust">${t('trust').map(x => `<li>${x}</li>`).join('')}</ul>
-  </div><div class="hero-scene" id="hero-scene"><canvas aria-hidden="true"></canvas><p class="sr">${t('sceneAlt')}</p>
-   <div class="hs-hud" aria-hidden="true"><span class="hs-live"><i></i>${t('sceneTag')}</span><span class="hs-count">${t('sceneCount')} <b data-hero-count>0</b></span></div>
-   <div class="hs-foot"><ul class="hs-leg"><li><i class="k1"></i>${leg[0]}</li><li><i class="k2"></i>${leg[1]}</li><li><i class="k3"></i>${leg[2]}</li></ul><button type="button" class="hs-pause" data-l="${t('scenePause').join('|')}">${t('scenePause')[0]}</button><a class="hs-link" href="#outil-vulns">${t('sceneLink')} <span class="arrow">→</span></a></div>
-  </div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><span class="kicker">${t('drK')}</span><h2>${t('drT')}</h2><p class="lead">${t('drL')}</p></div></div><div class="doors">${t('doors').map(([n, d, ids, to, all], k) => `<section class="door" data-o="${ORIENT[k][0]}" aria-labelledby="door-${k}"><div class="door-h">${icon(['outil-mdp','comprendre','jeux'][k])}<div><h3 id="door-${k}">${n}</h3>${n === t(ORIENT[k][1]) ? '' : otag(k, '')}</div></div><div class="door-b"><p>${d}</p><ul>${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><small>${x.fam ? t('famLbl')[x.fam] : t('typ')[x.type]}</small>${esc(x.t)}</a></li>`).join('')}</ul><a class="door-all" href="${to}">${all} <span class="arrow">→</span></a></div></section>`).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h" data-o="comprendre"><div><span class="kicker">${t('oC')}</span><h2>${t('latest')}</h2></div><a class="more" href="#articles">${t('allArt')} <span class="arrow">→</span></a></div><div class="une">${A.slice(0,3).map(une).join('')}</div>
-  <nav class="hub" aria-label="${t('hubLbl')}"><ul>${hub.map(([h, n, c]) => `<li><a href="${h}">${n}${c ? ` <small data-count="${c}">${c}</small>` : ''}</a></li>`).join('')}</ul></nav></div></section>`;
+  const A = D().ARTICLES, done = pcDone(), cur = PC_IDS.find(x => !done.includes(x)), n = [A.length, TOOLS().length, GAMES().length + FUN().length];
+  const go = done.length && cur ? [`#debuter/pc-${cur}`, t('hGoOn')(PC_IDS.indexOf(cur) + 1, PC_IDS.length)] : ['#debuter', t('hGo')];
+  const meta = x => x.type === 'article' ? `${t('typ').article} · ${minutes(A.find(a => 'article-' + a.slug === x.id).corps)} ${t('min')}` : t('typ')[x.type];
+  const Q = t('qs');
+  return `<div class="v2 c-home" data-space="principal">
+  <section class="c-h-hero" aria-labelledby="h-t"><div class="c-h-txt"><h1 class="c-h-h1" id="h-t">${t('heroA')} ${t('heroB')}</h1><p class="c-h-lead">${t('hLead')}</p>
+  <p class="c-h-act"><a class="c-cta" href="${go[0]}">${esc(go[1])} <span aria-hidden="true">→</span></a><a class="c-h-help" href="#aide">${svgi('aide')}<span>${t('hHelp')}</span></a></p><p class="c-h-trust">${t('hTrust')}</p></div>
+  <p class="c-h-pic"><img src="images/accueil.svg" alt="" width="240" height="200" loading="lazy" decoding="async"></p></section>
+  <section class="c-h-sec" aria-labelledby="h-d"><h2 class="c-h-h2" id="h-d">${t('dT')}</h2><p class="c-h-sl">${t('dL')}</p>
+  <ul class="c-h-doors">${DOORS.map(([r, sp, ids], k) => { const [nm, d, all] = t('doors')[k]; return `<li class="c-door" data-space="${sp}"><h3 class="c-door-t">${svgi(r)}${nm}</h3><p class="c-door-d">${d}</p><ul class="c-door-l">${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="c-door-m">${esc(meta(x))}</span>${esc(x.t)}</a></li>`).join('')}</ul><a class="c-door-all" href="#${r}">${all} <span class="c-door-n">${n[k]}</span> <span aria-hidden="true">→</span></a></li>`; }).join('')}</ul></section>
+  <section class="c-h-sec c-h-q" aria-labelledby="h-q"><h2 class="c-h-h2" id="h-q">${t('qT')}</h2><p class="c-h-sl">${t('qL')}</p>
+  <div class="c-q">${Q.map(([lg, O], i) => `<fieldset class="c-q-f"><legend>${i + 1}. ${lg}</legend><div class="c-q-o">${O.map((o, j) => `<label class="c-q-c"><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
+  <div class="c-q-r" role="status" aria-live="polite"><p class="c-q-w">${t('qWait')}</p></div><button type="button" class="c-cta2 c-q-x" hidden>${t('qReset')}</button></div></section></div>`;
+}
+function homeInit(){
+  const q = main.querySelector('.c-q'); if (!q) return;
+  const box = q.querySelector('.c-q-r'), x = q.querySelector('.c-q-x');
+  const upd = () => {
+    const a = [0, 1, 2].map(i => { const r = q.querySelector(`input[name="hq${i}"]:checked`); return r ? +r.value : null; }), p = qProp(a);
+    x.hidden = a.every(v => v == null);
+    box.innerHTML = p ? `<p class="c-q-k">${t('qK')}</p><p class="c-q-t"><a class="c-cta2" href="${p[0]}">${esc(p[1])} <span aria-hidden="true">→</span></a></p><p class="c-q-y">${t('qWhy')[p[2]]}</p>` : `<p class="c-q-w">${t(a.some(v => v != null) ? 'qMore' : 'qWait')}</p>`;
+  };
+  q.addEventListener('change', upd);
+  x.addEventListener('click', () => { q.querySelectorAll('input:checked').forEach(r => { r.checked = false; }); upd(); const f = q.querySelector('input'); if (f) f.focus(); });
 }
 
 function article(slug){
@@ -522,7 +537,7 @@ function related(h){
 
 /* ---------- router ---------- */
 const ROUTES = {
-  'accueil': [home],
+  'accueil': [home, homeInit],
   /* articles, outils, jeux, jeux-pedagogiques, jeux-detente : v2/catalogue.js, chargé à la demande (lot F3) */
   /* outil-risques, outil-vulns, outil-mdp : scripts chargés à la demande (outil-risques.js au lot F3 ; outil-vulns.js, outil-mdp.js au lot R8) ; clés réservées pour garder l’ordre des outils */
   'outil-risques': null,
@@ -580,7 +595,7 @@ function draw(keepScroll){
     if (!first && h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
   }
   last = h; first = false;
-  stagger(); reveal(); readProgress(); countUp();
+  stagger(); reveal(); readProgress();
   /* lot F2 : ce qui n'agrémente que cette page (animation de l'accueil, data-after) arrive après l'affichage, sans le retarder ;
      ses crochets tournent alors pour la page déjà affichée */
   if (window.CYLazy && CYLazy.after){ const had = new Set(hooks); CYLazy.after(h).then(n => { if (n && here_() === h) hooks.filter(f => !had.has(f)).forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } }); }); }
@@ -588,17 +603,7 @@ function draw(keepScroll){
 /* Section headers and card grids appear in sequence as they scroll into view. */
 function stagger(){
   main.querySelectorAll('.sec-h, .related .cards, .pager').forEach(el => el.classList.add('rv'));
-  main.querySelectorAll('.cards, .doors, .une').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
-}
-function countUp(){
-  if (calm()) return;
-  main.querySelectorAll('.stats b[data-n]').forEach(b => {
-    const n = +b.dataset.n; if (!n) return;
-    /* départ pris sur la première image, progression bornée : jamais de valeur hors de 0..n */
-    let t0 = null; const d = 1100;
-    const step = now => { if (t0 === null) t0 = now; const p = Math.min(1, Math.max(0, (now - t0) / d)); b.textContent = Math.min(n, Math.max(0, Math.round(n * (1 - Math.pow(1 - p, 3))))); if (p < 1 && document.body.contains(b)) requestAnimationFrame(step); else b.textContent = n; };
-    b.textContent = '0'; requestAnimationFrame(step);
-  });
+  main.querySelectorAll('.cards').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 6); }));
 }
 /* ---------- polish: reveal, spotlight, reading bar, theme ---------- */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;

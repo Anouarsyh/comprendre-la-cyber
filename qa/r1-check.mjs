@@ -432,16 +432,11 @@ const RULE_PAIRS = [
   ['.btn.glow', null, 'text', 'bouton principal (lien)'], ['button.glowb', null, 'text', 'bouton principal'], ['.hero-new .pill', null, 'text', 'pastille « Nouveau »'], ['.hero-new a > span:last-child', null, 'text', 'bannière « Nouveau »'], ['.btn.btn-2', null, 'text', 'bouton secondaire (lien)'],
   ['.btn.alt', null, 'text', 'bouton secondaire'], ['button.ghost', null, 'text', 'bouton discret'], ['form button, main > section button', null, 'text', 'bouton par défaut'],
   /* lot F2 : la barre du haut est dans v2/coque.css (jetons v2) ; ses contrastes sont contrôlés par qa/f2-check.mjs, section 12 */
-  ['.more[href="#articles"]', null, 'text', 'lien de destination Comprendre'], ['.doors .door:nth-child(1) .door-all', null, 'text', 'porte Découvrir'], ['.doors .door:nth-child(2) .door-all', null, 'text', 'porte Comprendre'], ['.doors .door:nth-child(3) .door-all', null, 'text', 'porte Pratiquer'],
-  ['.door:nth-child(1) .otag b', null, 'text', 'mot « Découvrir » sur le bandeau teinté'], ['.door:nth-child(2) .otag b', null, 'text', 'mot « Comprendre » sur le bandeau teinté'], ['.door:nth-child(3) .otag b', null, 'text', 'mot « Pratiquer » sur le bandeau teinté'], ['.door:nth-child(1) h3', null, 'text', 'titre de porte sur bandeau teinté'],
-  ['.pc-band .otag b', null, 'text', 'mot « Découvrir » du bandeau Débuter'], ['.pc-band p:last-child', null, 'text', 'texte du bandeau Débuter'], ['.door-b small', null, 'text', 'type de contenu (porte)'],
-  ['.hub a[href="#articles"] small', null, 'text', 'compteur Articles'], ['.hub a[href="#outils"] small', null, 'text', 'compteur Outils'], 
+  /* lot F4 : portes, bandeau « Débuter » et sommaire de l'ancien accueil supprimés avec leur CSS ; l'accueil v2 : qa/f4-check.mjs, section 8 */
   ['.card h3', null, 'text', 'titre de carte'], ['.card p', null, 'text', 'texte de carte'], ['.art .chapo', null, 'text', 'chapô d’article'], ['.art blockquote', null, 'text', 'citation'], ['.art p a', null, 'text', 'lien dans le texte'],
   ['.steps li', 'before', 'text', 'numéro d’étape'], ['.mc .back', null, 'text', 'dos de carte mémoire'], ['.muted.small', null, 'text', 'aide'], ['.mono', null, 'text', 'métadonnée'], ['.foot p', null, 'text', 'pied de page'],
   ['input', null, 'border', 'bord de champ'], ['select', null, 'border', 'bord de liste'], ['textarea', null, 'border', 'bord de zone de texte'],
   ['input', null, 'text', 'texte saisi'],
-  ['.doors .door:nth-child(1) .door-h', null, 'bborder', 'filet Découvrir'], ['.doors .door:nth-child(2) .door-h', null, 'bborder', 'filet Comprendre'], ['.doors .door:nth-child(3) .door-h', null, 'bborder', 'filet Pratiquer'],
-  ['.pc-band', null, 'tborder', 'filet du bandeau Débuter'], ['.pc-band .btn.glow', null, 'fill', 'bouton principal sur bandeau teinté'],
 ];
 const PROBE_W = 1280;
 for (const [theme, label, scheme] of THEMES.slice(0, 4)) {
@@ -509,7 +504,8 @@ const CMP_UI = [ // [id, propriété, libellé, fond = parent ?]
   ['b5', 'border-color', 'bord du bouton par défaut'], ['b7', 'border-color', 'bord du bouton destructeur'], ['b11', 'border-color', 'bord du lien en bouton'], ['c2', 'border-color', 'bord de pastille filtrante'],
   ['a1', 'border-color', 'filet d’alerte succès'], ['a2', 'border-color', 'filet d’alerte attention'], ['a3', 'border-color', 'filet d’alerte erreur'], ['a4', 'border-color', 'filet d’alerte info'],
   ['tb1', 'border-bottom-color', 'trait de l’onglet actif'], ['tb3', 'border-bottom-color', 'trait de l’onglet actif (tri)'], ['o1', 'border-color', 'bord de l’option choisie'], ['o2', 'border-color', 'bord de la bonne réponse'], ['o3', 'border-color', 'bord de la mauvaise réponse'],
-  ['in1', 'border-color', 'bord de champ'], ['se1', 'border-color', 'bord de liste'], ['in2', 'border-color', 'bord de champ invalide'], ['pgf', 'background-color', 'remplissage de barre (sur la piste)', 'track'], ['pbf', 'background-color', 'remplissage de barre du parcours (sur la piste)', 'track'],
+  ['in1', 'border-color', 'bord de champ'], ['se1', 'border-color', 'bord de liste'], ['in2', 'border-color', 'bord de champ invalide'], ['pgf', 'background-color', 'remplissage de barre (sur la piste)', 'track'],
+  /* lot F4 : la barre du parcours (pbf) est passée aux jetons v2 (v2/coque.css), contrôlée par qa/f4-check.mjs */
 ];
 const ORANGE_OK = new Set(['b1', 'b2', 'pbf']);   // seuls le bouton principal et la barre du parcours (Découvrir) portent l'orange
 for (const [theme, label, scheme] of THEMES.slice(0, 4)) {

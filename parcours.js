@@ -5,7 +5,7 @@
    - la progression se coche à la main et reste dans ce navigateur (localStorage),
      rien n’est envoyé ;
    - sur les articles du parcours, un encadré indique l’étape et propose la suivante ;
-   - sur l’accueil, un bandeau mène au parcours.
+   - lot F4 : modèle v2 (ARCHITECTURE.md, « Pages d'entrée »), chargé à la demande ; styles : v2/coque.css.
    ========================================================= */
 (function(){
 'use strict';
@@ -86,27 +86,27 @@ const TX = {
   k: 'Parcours', t: 'Débuter en cyber',
   l: 'Huit étapes courtes, dans l’ordre, pour prendre les bons réflexes sans jargon. Comptez une heure en tout, à faire en une fois ou étape par étape.',
   nav: 'Débuter', prog: (d, n) => `${d} étape${d > 1 ? 's' : ''} sur ${n} terminée${d > 1 ? 's' : ''}`,
-  progLbl: 'Progression du parcours', step: n => `Étape ${n}`, min: m => `${m} min`,
-  why: 'Pourquoi', todo: 'À faire', here: 'Vous êtes ici', done: 'J’ai fait cette étape', mark: 'Marquer comme faite', marked: 'Étape faite',
+  progLbl: 'Progression du parcours', step: n => `Étape ${n}`,
+  why: 'Pourquoi', todo: 'À faire', done: 'J’ai fait cette étape', mark: 'Marquer comme faite', marked: 'Étape faite',
   reset: 'Recommencer le parcours', resetOk: 'Progression effacée.', privacy: 'Vos cases cochées restent dans ce navigateur : rien n’est envoyé, et vous pouvez tout effacer à tout moment.',
   end: 'Bravo, vous avez fait tout le parcours. Pour aller plus loin, les outils et les autres articles vous attendent.',
   endTools: 'Voir les outils', endArt: 'Tous les articles',
   inPath: (n, m) => `Étape ${n} sur ${m} du parcours « Débuter en cyber »`, nextStep: 'Étape suivante :', lastStep: 'C’était la dernière étape.', seePath: 'Voir le parcours',
-  band: 'Vous débutez ? Suivez le parcours en huit étapes : les bons réflexes en une heure, sans jargon.', bandGo: 'Commencer le parcours',
-  glos: 'Glossaire', typ: {article: 'Article', tool: 'Outil', game: 'Jeu', page: 'Page'}
+  glos: 'Glossaire', typ: {article: 'Article', tool: 'Outil', game: 'Jeu', page: 'Page'},
+  kick: (n, m) => `${n} étapes · environ ${m} min`, about: m => `environ ${m} min`, go: 'Commencer l’étape 1', goOn: n => `Reprendre l’étape ${n}`, res: 'À ouvrir'
  },
  en: {
   k: 'Path', t: 'Getting started in cyber',
   l: 'Eight short steps, in order, to pick up the right habits without jargon. Allow about an hour in total, in one go or one step at a time.',
   nav: 'Start here', prog: (d, n) => `${d} of ${n} step${n > 1 ? 's' : ''} done`,
-  progLbl: 'Path progress', step: n => `Step ${n}`, min: m => `${m} min`,
-  why: 'Why', todo: 'To do', here: 'You are here', done: 'I’ve done this step', mark: 'Mark as done', marked: 'Step done',
+  progLbl: 'Path progress', step: n => `Step ${n}`,
+  why: 'Why', todo: 'To do', done: 'I’ve done this step', mark: 'Mark as done', marked: 'Step done',
   reset: 'Start the path again', resetOk: 'Progress cleared.', privacy: 'Your ticks stay in this browser: nothing is sent, and you can clear everything at any time.',
   end: 'Well done, you have finished the whole path. To go further, the tools and the other articles are waiting for you.',
   endTools: 'See the tools', endArt: 'All articles',
   inPath: (n, m) => `Step ${n} of ${m} in the “Getting started in cyber” path`, nextStep: 'Next step:', lastStep: 'That was the last step.', seePath: 'See the path',
-  band: 'New to cyber? Follow the eight-step path: the right habits in an hour, without jargon.', bandGo: 'Start the path',
-  glos: 'Glossary', typ: {article: 'Article', tool: 'Tool', game: 'Game', page: 'Page'}
+  glos: 'Glossary', typ: {article: 'Article', tool: 'Tool', game: 'Game', page: 'Page'},
+  kick: (n, m) => `${n} steps · about ${m} min`, about: m => `about ${m} min`, go: 'Start step 1', goOn: n => `Pick up step ${n}`, res: 'To open'
  }
 };
 const tx = k => TX[L()][k];
@@ -116,34 +116,37 @@ const IDS = STEPS.map(s => s[0]);
 const getDone = () => { const v = store.get(KEY, null); return new Set(v && Array.isArray(v.done) ? v.done.filter(x => IDS.includes(x)) : []); };
 const setDone = set => store.set(KEY, {v: 1, done: IDS.filter(x => set.has(x))});
 
-/* titre et lien d’une ressource (article, outil, jeu ou glossaire) */
+/* ressource : titre, lien, format et durée (fiches F3) */
 function res(id){
-  if (id === 'glossaire') return {href: '#glossaire', t: tx('glos'), type: 'page', ic: 'glossaire'};
+  if (id === 'glossaire') return {href: '#glossaire', t: tx('glos'), type: 'page', ic: 'glossaire', fmt: tx('glos'), min: 0};
   const x = CY.item && CY.item(id); if (!x) return null;
-  return {href: x.href, t: x.t, type: x.type, ic: x.ic};
+  const m = CY.minOf ? CY.minOf(id) : null;
+  return {href: x.href, t: x.t, type: x.type, ic: x.ic, fmt: (CY.FMT && CY.FMT(id)) || tx('typ')[x.type], dur: CY.durTxt ? CY.durTxt(id) : '', min: m ? m.n : 0};
 }
+/* durée d’une étape : au moins la somme de ses ressources */
+const stepMin = s => Math.max(s.min, s.res.map(res).filter(Boolean).reduce((n, r) => n + r.min, 0));
 
-/* ---------- la page (lot R7, maquette 08 : progression à côté, frise des étapes ; rubrique Découvrir) ---------- */
+/* ---------- la page ---------- */
+const goLink = (S, cur) => `<a class="c-cta" id="pc-go" href="#debuter/pc-${S[cur < 0 ? 0 : cur].id}">${esc(cur > 0 ? tx('goOn')(cur + 1) : tx('go'))} <span aria-hidden="true">→</span></a>`;
 function view(){
   const S = STEPS.map(step), done = getDone(), n = S.length, d = S.filter(s => done.has(s.id)).length, cur = S.findIndex(s => !done.has(s.id));
-  return phead(0, tx('k'), tx('t'), tx('l')) +
-  `<div class="wrap pg-b pc-page" data-o="decouvrir">
-   <aside class="pc-side"><div class="pc-prog">
-    <h2>${tx('progLbl')}</h2>
+  const TH = CY.t('TH') || {}, tot = S.reduce((k, s) => k + stepMin(s), 0);
+  return `<div class="v2 c-pc pc-page" data-space="principal"><header class="c-pc-hd">${CY.crumbs(tx('t'))}<p class="c-pc-k">${esc(tx('k'))} · ${esc(tx('kick')(n, tot))}</p><h1 class="c-pc-h1">${esc(tx('t'))}</h1><p class="c-pc-l">${esc(tx('l'))}</p></header>
+   <div class="c-pc-g"><aside class="pc-side c-pc-p" aria-labelledby="pc-ph"><h2 class="c-pc-ph" id="pc-ph">${tx('progLbl')}</h2>
     <p class="pc-count" id="pc-count" role="status" aria-live="polite">${tx('prog')(d, n)}</p>
     <div class="pc-bar" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}"><i style="width:${Math.round(d / n * 100)}%"></i></div>
-    <p>${tx('privacy')}</p>
-    <button type="button" class="tl" id="pc-reset">${tx('reset')}</button>
-   </div></aside>
-   <div><ol class="pc-steps">${S.map((s, k) => `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}${k === cur ? ' is-cur' : ''}" id="pc-${s.id}"><span class="pc-num" aria-hidden="true">${k + 1}</span>
-     <div class="card">
-      <p class="pc-meta">${tx('step')(k + 1)} · ${tx('min')(s.min)} <span class="badge ok">${tx('marked')}</span><b>${tx('here')}</b></p>
-      <h2>${esc(s.t)}</h2>
-      <dl><dt>${tx('why')}</dt><dd>${esc(s.why)}</dd><dt>${tx('todo')}</dt><dd>${esc(s.todo)}</dd></dl>
-      <ul class="pc-res">${s.res.map(res).filter(Boolean).map(r => `<li><a href="${r.href}">${otag(/tool|game/.test(r.type) ? 2 : 1, tx('typ')[r.type])} ${esc(r.t)}</a></li>`).join('')}</ul>
-      <label class="pc-check"><input type="checkbox" data-pc="${s.id}"${done.has(s.id) ? ' checked' : ''}>${tx('done')}</label>
-     </div></li>`).join('')}</ol>
-   <div class="pc-end" id="pc-end"${d === n ? '' : ' hidden'}><p>${tx('end')}</p><p class="btns"><a class="btn glow" href="#outils">${tx('endTools')} <span class="arrow">→</span></a><a class="btn-2" href="#articles">${tx('endArt')}</a></p></div></div>
+    <p class="c-pc-go"${d === n ? ' hidden' : ''}>${d < n ? goLink(S, cur) : ''}</p>
+    <p class="c-pc-priv">${tx('privacy')}</p>
+    <button type="button" class="c-cta2" id="pc-reset"${d ? '' : ' hidden'}>${tx('reset')}</button>
+   </aside>
+   <div class="c-pc-b"><ol class="pc-steps">${S.map((s, k) => { const th = CY.themeOf ? CY.themeOf(s.res[0]) : ''; return `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}${k === cur ? ' is-cur' : ''}" id="pc-${s.id}">
+     <div class="c-pc-c"><p class="pc-meta"><span class="pc-num" aria-hidden="true">${k + 1}</span><span>${tx('step')(k + 1)}</span><span>${esc(tx('about')(stepMin(s)))}</span>${th && TH[th] ? `<span>${esc(TH[th])}</span>` : ''}<span class="c-pc-ok">${tx('marked')}</span></p>
+      <h2 class="c-pc-t">${esc(s.t)}</h2>
+      <dl class="c-pc-dl"><dt>${tx('why')}</dt><dd>${esc(s.why)}</dd><dt>${tx('todo')}</dt><dd>${esc(s.todo)}</dd></dl>
+      <ul class="pc-res" aria-label="${esc(tx('res'))}">${s.res.map(res).filter(Boolean).map(r => `<li><a href="${r.href}"><span class="c-pc-f">${esc(r.fmt)}${r.dur ? ' · ' + esc(r.dur) : ''}</span>${esc(r.t)}</a></li>`).join('')}</ul>
+      <label class="pc-check"><input type="checkbox" data-pc="${s.id}"${done.has(s.id) ? ' checked' : ''}><span>${tx('done')}</span></label>
+     </div></li>`; }).join('')}</ol>
+   <div class="pc-end c-pc-end" id="pc-end"${d === n ? '' : ' hidden'}><p>${tx('end')}</p><p class="c-pc-ea"><a class="c-cta2" href="#outils">${tx('endTools')} <span aria-hidden="true">→</span></a><a class="c-cta2" href="#articles">${tx('endArt')}</a></p></div></div></div>
   </div>`;
 }
 function refresh(main){
@@ -155,6 +158,8 @@ function refresh(main){
   main.querySelectorAll('.pc-step').forEach((li, k) => { li.classList.toggle('is-done', done.has(IDS[k])); li.classList.toggle('is-cur', k === cur); });
   main.querySelectorAll('input[data-pc]').forEach(c => { c.checked = done.has(c.dataset.pc); });
   main.querySelector('#pc-end').hidden = d !== n;
+  main.querySelector('#pc-reset').hidden = !d;
+  const g = main.querySelector('.c-pc-go'); g.hidden = d === n; g.innerHTML = d < n ? goLink(STEPS.map(step), cur) : '';
 }
 function init(){
   const main = document.querySelector('#main'); if (!main.querySelector('.pc-page')) return;
@@ -164,6 +169,7 @@ function init(){
   main.querySelector('#pc-reset').addEventListener('click', () => {
     setDone(new Set()); refresh(main);
     main.querySelector('#pc-count').textContent = tx('resetOk') + ' ' + tx('prog')(0, IDS.length);
+    const g = main.querySelector('#pc-go'); if (g) g.focus();
   });
 }
 CY.route('debuter', view, init);
@@ -188,19 +194,7 @@ function inArticle(h){
   });
 }
 
-/* ---------- bandeau sur l’accueil ---------- */
-function homeBand(){
-  const main = document.querySelector('#main'); if (!main || main.querySelector('.pc-band')) return;
-  const doors = main.querySelector('.doors'), sec = doors && doors.closest('.band'); if (!sec) return;
-  const d = getDone().size, n = IDS.length;
-  /* repère Découvrir (orange) toujours avec son mot ; le bouton est la seule action principale de l’accueil */
-  sec.insertAdjacentHTML('beforebegin', `<section class="pc-band-s"><div class="wrap"><aside class="pc-band" data-o="decouvrir" aria-label="${esc(tx('t'))}"><span class="ico">${svgi('debuter')}</span><div><p class="otag"><i></i><b>${CY.t('oD')}</b> · ${tx('k')}</p><p class="pc-band-t">${esc(tx('t'))}</p><p>${tx('band')}${d ? ` <span class="pc-band-p">${tx('prog')(d, n)}</span>` : ''}</p></div><a class="btn glow" href="#debuter">${tx('bandGo')} <span class="arrow">→</span></a></aside></div></section>`);
-}
-
-CY.hooks.push(h => {
-  if (h === 'accueil') homeBand();
-  else if (h.startsWith('article-')) inArticle(h);
-});
+CY.hooks.push(h => { if (h.startsWith('article-')) inArticle(h); });
 
 /* ---------- recherche du site ---------- */
 CY.addPages(() => [['debuter', tx('t'), tx('l'), STEPS.map(step).map(s => s.t + ' ' + s.why + ' ' + s.todo).join(' ')]]);

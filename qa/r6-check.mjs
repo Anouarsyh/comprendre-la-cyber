@@ -697,7 +697,8 @@ for (const lang of ['fr', 'en']) {
 for (const lang of ['fr', 'en']) {
   V.body.innerHTML = PAGES[`${lang}/accueil`];
   const shown = b => [1280, 390].some(width => { const c = declared(b, 'clip-path', { width, scheme: 'dark' }), p = declared(b, 'position', { width, scheme: 'dark' }); return !(c && /inset\(50%\)/.test(c.v) && p && /absolute/.test(p.v)) && !hiddenAt(b, width); });
-  const doors = [...V.querySelectorAll('.doors > .door')];
+  /* lot F4 : portes de l'accueil v2 (.c-door) ; elles n'ont plus de mot d'orientation : le titre de la porte (Lire, Outils, Jeux) le dit */
+  const doors = [...V.querySelectorAll('.doors > .door, .c-h-doors > .c-door')];
   const dup = doors.filter(s => { const b = s.querySelector('.otag b'); return b && shown(b) && txt(b) === txt(s.querySelector('h3')); });
   /* lot 0 (23 déc.) : la porte dont le titre est déjà le mot n'a plus d'étiquette (le carré seul passait pour une étiquette vide) */
   const lost = doors.filter(s => { const b = s.querySelector('.otag b'); return b && txt(b) !== txt(s.querySelector('h3')) && !shown(b); });

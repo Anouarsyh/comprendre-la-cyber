@@ -212,8 +212,9 @@ for (const lang of ['fr', 'en']) {
   ok(TC && num(D['jeu-triage'], FR ? /(\S+) correctifs par jour/ : /(\S+) patches a day/) === TC.FIX, `${lang} 6 Trier les failles : ${TC && TC.FIX} correctifs par jour`);
 
   await ggo('accueil');
-  const doors = g$$('#main .door');
-  const empty = g$$('#main .door .otag').filter(o => !txt(o) || o.getAttribute('aria-hidden') === 'true' || o.querySelector('b.sr'));
+  /* lot F4 : portes de l'accueil v2 (.c-door), titre sans étiquette d'orientation */
+  const doors = g$$('#main .door, #main .c-door');
+  const empty = g$$('#main :is(.door, .c-door) .otag').filter(o => !txt(o) || o.getAttribute('aria-hidden') === 'true' || o.querySelector('b.sr'));
   ok(doors.length === 3 && !empty.length && doors.every(dd => !dd.querySelector('.otag') || txt(dd.querySelector('.otag')) !== txt(dd.querySelector('h3'))), `${lang} 7 accueil : 3 portes, aucune étiquette vide ni répétant le titre (${doors.map(dd => txt(dd.querySelector('h3')) + (dd.querySelector('.otag') ? ' [' + txt(dd.querySelector('.otag')) + ']' : '')).join(', ')})`);
 
   const STEP = /(É|E)tape \d+ sur \d+|\bStep \d+ of \d+/i;
