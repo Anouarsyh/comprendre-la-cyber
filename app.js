@@ -90,7 +90,7 @@ const RUBRICS = () => [
   ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
 Object.assign(UI.fr, {
-  nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
+  nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], aysL:'Signature AYS', menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
   updOn:'Mis à jour le', nextC:'Contenu suivant', fRes:'Ressources', fFeed:'Flux des articles', fAll:'Tout le contenu, sans JavaScript', uK:'Univers', uAll:'Tout voir', uVue:'Vue d’ensemble', uAide:'Aide : ça m’arrive maintenant',
   uC:['Comprendre', 'Lire, apprendre, retenir : des contenus courts et sourcés, sans jargon.', [['articles', 'Articles et dossiers', 'Des articles courts et sourcés, sans jargon.'], ['debuter', 'Parcours', 'Huit étapes pour débuter, dans l’ordre.'], ['fiches', 'Fiches', 'L’essentiel d’un sujet sur une page, à imprimer.'], ['glossaire', 'Glossaire', 'Les mots de la cyber, expliqués simplement.']]],
   uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.'], ['pratiquer/p-detente', 'Jeux de détente', 'Morpion, serpent, casse-code, mémoire : pour souffler.']]]
@@ -106,8 +106,8 @@ function chrome(){
   html.lang = LANG;
   const name = S('nomSite'), N = t('nv'), A = ' <span aria-hidden="true">→</span>';
   document.title = name;
-  $('#site-name').innerHTML = `<img class="cc-ays-mark" src="images/v3/brand/ays-mark.svg" alt="" width="76" height="44" decoding="async"><span>${esc(name)}</span>`;
-  $('#foot-name').innerHTML = `<img class="cc-ays-mark" src="images/v3/brand/ays-mark.svg" alt="" width="76" height="44" loading="lazy" decoding="async"><span>${esc(name)}</span>`;
+  $('#site-name').textContent = name;
+  $('#foot-name').innerHTML = `${esc(name)} <svg class="cc-ays" viewBox="0 0 84 40" role="img" aria-label="${t('aysL')}"><path d="M4 34 15 6l11 28M8 24h14M32 6l10 14 10-14M42 20v14M71.5 10A7 7 0 1 0 65 20a7 7 0 1 1-6.5 10"/><circle cx="79" cy="32" r="3.2"/></svg>`;
   $('#skip').textContent = t('skip'); $('#skip-s').textContent = t('skipS');
   $('#mainnav').setAttribute('aria-label', t('tabLbl'));
   UNIVS.forEach((k, i) => {

@@ -28,6 +28,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const clip = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…'; };
 /* lot 3 de la V3 : icônes de la barre du bas, reprises de l'application (Accueil, Comprendre, Pratiquer, recherche, Aide) */
 const TABS = {};             // lang -> [icône] de la barre du bas
+const AYSM = {};             // lang -> monogramme de signature (phase 2), repris de l'application
 
 const T = {
   fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Rubriques', fLearn: 'Apprendre', fContent: 'Contenus', fSite: 'Le site', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', about: 'À propos', contact: 'Contact', gl: 'Glossaire', pc: 'Débuter', mm: 'Fiches mémo',
@@ -166,7 +167,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
-${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|outils|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer|articles|fiches|outils)$/.test(id || '') ? ['v3/univers.css'] : []), ...(id === 'outils' ? ['v3/outils.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${id === 'jeux' ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v3/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|outils|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(id ? [] : ['v3/cyber-atlas.css', 'v3/detente.css']), ...(/^(comprendre|pratiquer|articles|fiches|outils)$/.test(id || '') ? ['v3/univers.css'] : []), ...(id === 'outils' ? ['v3/outils.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${id === 'jeux' ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v3/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -186,7 +187,7 @@ ${body}
 <div class="v3 cc-coque">
 <footer class="cc-pied">
   <div class="cc-container cc-container--large cc-pied__grille">
-    <div class="cc-pied__marque"><p class="cc-marque">${t.site}</p><p>${t.note}</p></div>
+    <div class="cc-pied__marque"><p class="cc-marque">${t.site} ${AYSM[lang] || ''}</p><p>${t.note}</p></div>
     ${col('c', t.u[0], UL[0].map((h, i) => [h, t.uL[0][i]]))}${col('p', t.u[1], UL[1].map((h, i) => [h, t.uL[1][i]]))}${col('r', t.res, [[st('aide'), t.aide], [BASE + (lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), t.feed], [d2 || './', t.fAll]])}${col('s', t.fSite, [[spa('a-propos'), t.about], [spa('contact'), t.contactMe], ...(LI ? [[esc(LI), 'LinkedIn']] : [])])}
   </div>
   <div class="cc-container cc-container--large cc-pied__base"><span>${t.base}</span><nav class="cc-pied__legal" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a></nav><a href="#top">${t.top}</a></div>
@@ -232,6 +233,7 @@ for (const lang of LANGS) {
   await go('accueil');
   TABS[lang] = [...w.document.querySelectorAll('#tabbar .cc-barre-bas__l')].map(a => (a.querySelector('svg') || {}).outerHTML || '');
   TABS[lang][3] = w.CY.svgi('formats');
+  AYSM[lang] = (w.document.querySelector('#foot-name .cc-ays') || {}).outerHTML || '';
   /* lot 4 de la V3 : l'accueil V3 (promesse, illustration, deux univers, quatre temps, sélection, aperçus) repris dans le sommaire ;
      son titre devient un paragraphe (le sommaire a son propre h1) ; « Par où commencer ? » demande JavaScript et n'est pas repris */
   { const m = w.document.querySelector('#main'), home = m.querySelector('.cc-acc');
