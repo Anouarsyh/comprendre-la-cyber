@@ -25,7 +25,8 @@ const TX = {
   count: n => n === 1 ? '1 terme' : `${n} termes`, none: 'Aucun terme ne correspond. Essayez un autre mot, ou un sigle comme MFA ou CVE.',
   also: 'Aussi appelé :', more: 'Pour aller plus loin :', see: 'Voir dans le glossaire', close: 'Fermer la définition',
   def: 'Définition', navGl: 'Glossaire', thL: 'Filtrer par thème', allTh: 'Tous',
-  note: 'Les définitions sont volontairement courtes. Elles donnent l’idée générale ; les articles et les sources citées précisent le détail.'
+  note: 'Les définitions sont volontairement courtes. Elles donnent l’idée générale ; les articles et les sources citées précisent le détail.',
+  lire: 'À lire :', voir: 'En pratique :', vois: 'Voir aussi :'
  },
  en: {
   k: 'Lexicon', t: 'Cyber glossary',
@@ -34,7 +35,8 @@ const TX = {
   count: n => n === 1 ? '1 term' : `${n} terms`, none: 'No term matches. Try another word, or an acronym such as MFA or CVE.',
   also: 'Also called:', more: 'Go further:', see: 'See in the glossary', close: 'Close the definition',
   def: 'Definition', navGl: 'Glossary', thL: 'Filter by theme', allTh: 'All',
-  note: 'The definitions are short on purpose. They give the general idea; the articles and the sources they cite give the detail.'
+  note: 'The definitions are short on purpose. They give the general idea; the articles and the sources they cite give the detail.',
+  lire: 'Read:', voir: 'In practice:', vois: 'See also:'
  }
 };
 /* typographie française : espace insécable avant « : », espace fine avant « ; ! ? », espaces insécables dans les guillemets */
@@ -135,29 +137,37 @@ function title(id){
 }
 const linksHtml = ids => { const l = ids.map(id => [id, title(id)]).filter(x => x[1]); return l.length ? `<p class="gl-more"><span>${tx('more')}</span> ${l.map(([id, tt]) => `<a href="#${id}">${esc(tt)}</a>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''; };
 
-/* ---------- page #glossaire (lot F5 : modèle v2 de Lire, v2/lire.css) ----------
-   Cartes de définition, recherche, filtres par thème (le thème d'un terme est celui du premier contenu lié qui a une fiche F3 :
-   rien d'inventé), index alphabétique. Lisible sans JavaScript (page statique : sans recherche ni filtres). */
+/* ---------- page #glossaire (lot 5 de la V3 : exploration ; styles : v3/lire.css) ----------
+   Index A–Z complet (lettres sans terme inactives), recherche instantanée, filtres par thème (le thème d'un terme est celui du premier
+   contenu lié qui a une fiche F3 : rien d'inventé), cartes de termes : définition, autres noms, « À lire » (articles), « En pratique »
+   (l'outil ou le jeu où l'on voit le terme à l'œuvre : l'exemple), « Voir aussi » (termes qui renvoient aux mêmes contenus).
+   Aucun texte nouveau : définitions et liens viennent de glossaire-fr.js / glossaire-en.js et de TERMS. Lisible sans JavaScript (page statique). */
 const thOf = x => { for (const id of x.links){ const t = CY.themeOf ? CY.themeOf(id) : ''; if (t) return t; } return ''; };
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+/* termes voisins : ceux qui partagent le plus de contenus liés, puis l'ordre alphabétique ; trois au plus */
+const near = (x, all) => all.filter(y => y.id !== x.id).map(y => [y, y.links.filter(l => x.links.includes(l)).length]).filter(p => p[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 3).map(p => p[0]);
+const lnk = ids => ids.map(id => [id, title(id)]).filter(x => x[1]).map(([id, tt]) => `<a href="#${id}">${esc(tt)}</a>`).join('<span aria-hidden="true"> · </span>');
 function view(){
   const all = items(), groups = new Map(), TH = CY.t('TH') || {};
   all.forEach(x => { const c = letter(x.name); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(x); });
   const letters = [...groups.keys()], ths = (CY.THEMES || []).map(k => [k, all.filter(x => thOf(x) === k).length]).filter(x => x[1]);
-  return `<div class="v2 c-gl" data-univers="comprendre"><header class="c-ar-hd c-gl-hd">${CY.crumbs(tx('t'))}<p class="c-ar-k">${tx('k')}</p><h1 class="c-ar-h1">${tx('t')}</h1><p class="c-ar-chapo">${tx('l')}</p>${CY.lireTabs ? CY.lireTabs('glossaire') : ''}</header>
-   <div class="c-gl-f gl-tools">
-    <label class="c-gl-q" for="gl-q"><span>${tx('filter')}</span><input type="search" id="gl-q" placeholder="${esc(tx('filterPh'))}" autocomplete="off" spellcheck="false"></label>
-    ${ths.length ? `<div class="c-gl-chips" role="group" aria-label="${esc(tx('thL'))}"><button type="button" class="c-gl-chip" data-th="all" aria-pressed="true">${tx('allTh')} <span class="c-gl-c">${all.length}</span></button>${ths.map(([k, n]) => `<button type="button" class="c-gl-chip" data-th="${k}" aria-pressed="false">${esc(TH[k] || k)} <span class="c-gl-c">${n}</span></button>`).join('')}</div>` : ''}
+  const az = [...AZ, ...letters.filter(c => !AZ.includes(c))];
+  return `<div class="v3 c-gl cc-gl" data-univers="comprendre"><header class="c-ar-hd c-gl-hd cc-gl__tete"><div class="cc-container cc-container--large cc-stack cc-stack--3">${CY.crumbs(tx('t'))}<p class="cc-label cc-label--univers c-ar-k">${tx('k')}</p><h1 class="c-ar-h1">${tx('t')}</h1><p class="c-ar-chapo cc-chapo">${tx('l')}</p>${CY.lireTabs ? CY.lireTabs('glossaire') : ''}</div></header>
+   <div class="cc-gl__outils"><div class="cc-container cc-container--large c-gl-f gl-tools">
+    <label class="c-gl-q cc-gl__q" for="gl-q"><span>${tx('filter')}</span><input type="search" id="gl-q" placeholder="${esc(tx('filterPh'))}" autocomplete="off" spellcheck="false"></label>
+    ${ths.length ? `<div class="c-gl-chips cc-filtres" role="group" aria-label="${esc(tx('thL'))}"><button type="button" class="c-gl-chip cc-filtre" data-th="all" aria-pressed="true">${tx('allTh')} <span class="c-gl-c cc-filtre__n">${all.length}</span></button>${ths.map(([k, n]) => `<button type="button" class="c-gl-chip cc-filtre" data-th="${k}" aria-pressed="false">${esc(TH[k] || k)} <span class="c-gl-c cc-filtre__n">${n}</span></button>`).join('')}</div>` : ''}
+    <nav class="c-gl-idx gl-idx cc-az" aria-label="${tx('idx')}"><ul>${az.map(c => groups.has(c) ? `<li><a href="#gl-l-${key(c)}" data-gl-l="${key(c)}">${c}</a></li>` : `<li><span class="cc-az__vide" aria-hidden="true">${c}</span></li>`).join('')}</ul></nav>
     <p class="c-gl-n gl-count" id="gl-count" role="status" aria-live="polite">${tx('count')(all.length)}</p>
-   </div>
-   <nav class="c-gl-idx gl-idx" aria-label="${tx('idx')}"><ul>${letters.map(c => `<li><a href="#gl-l-${key(c)}" data-gl-l="${key(c)}">${c}</a></li>`).join('')}</ul></nav>
-   <p class="c-gl-none gl-none" id="gl-none" hidden>${tx('none')}</p>
-   ${letters.map(c => `<section class="c-gl-g gl-g" id="gl-l-${key(c)}" aria-labelledby="gl-h-${key(c)}"><h2 id="gl-h-${key(c)}" class="c-gl-l">${c}</h2><dl class="c-gl-dl">${groups.get(c).map(x => {
+   </div></div>
+   <div class="cc-container cc-container--large cc-gl__corps">
+   <p class="c-gl-none gl-none cc-u-vide" id="gl-none" hidden>${tx('none')}</p>
+   ${letters.map(c => `<section class="c-gl-g gl-g cc-gl__g" id="gl-l-${key(c)}" aria-labelledby="gl-h-${key(c)}"><h2 id="gl-h-${key(c)}" class="c-gl-l">${c}</h2><dl class="c-gl-dl">${groups.get(c).map(x => {
       /* autres noms vraiment différents (pas un simple pluriel ni un nom déjà dans le titre) */
       const nm = norm(x.name), seen = new Set(), also = x.alias.filter(a => { const k = norm(a); if (!k || seen.has(k) || FORMS.has(strip(a)) || (' ' + nm + ' ').includes(' ' + k + ' ')) return false; seen.add(k); return true; });
-      const th = thOf(x);
-      return `<div class="c-gl-e gl-e" id="gl-${x.id}" data-k="${esc(strip([x.name, ...x.alias].join(' ')))}" data-th="${th}"><dt>${esc(x.name)}</dt><dd>${th && TH[th] ? `<p class="c-gl-th">${esc(TH[th])}</p>` : ''}<p>${esc(x.def)}</p>${also.length ? `<p class="gl-also"><span>${tx('also')}</span> ${also.map(esc).join(', ')}</p>` : ''}${linksHtml(x.links)}</dd></div>`; }).join('')}</dl></section>`).join('')}
+      const th = thOf(x), lire = lnk(x.links.filter(id => id.startsWith('article-'))), voir = lnk(x.links.filter(id => !id.startsWith('article-'))), vois = near(x, all);
+      return `<div class="c-gl-e gl-e cc-terme" id="gl-${x.id}" data-k="${esc(strip([x.name, ...x.alias].join(' ')))}" data-th="${th}"><dt>${esc(x.name)}</dt><dd>${th && TH[th] ? `<p class="c-gl-th cc-label">${esc(TH[th])}</p>` : ''}<p class="cc-terme__def">${esc(x.def)}</p>${also.length ? `<p class="gl-also"><span>${tx('also')}</span> ${also.map(esc).join(', ')}</p>` : ''}${lire ? `<p class="gl-more gl-lire"><span>${tx('lire')}</span> ${lire}</p>` : ''}${voir ? `<p class="gl-more gl-voir"><span>${tx('voir')}</span> ${voir}</p>` : ''}${vois.length ? `<p class="gl-vois"><span>${tx('vois')}</span> ${vois.map(y => `<a href="#glossaire/gl-${y.id}">${esc(y.name)}</a>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}</dd></div>`; }).join('')}</dl></section>`).join('')}
    <p class="c-gl-note gl-note">${tx('note')}</p>
-  </div>`;
+  </div></div>`;
 }
 let pending = '';
 function init(){

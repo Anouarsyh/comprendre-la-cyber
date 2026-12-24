@@ -5,7 +5,9 @@
    - la progression se coche à la main et reste dans ce navigateur (localStorage),
      rien n’est envoyé ;
    - sur les articles du parcours, un encadré indique l’étape et propose la suivante ;
-   - lot F4 : modèle v2 (ARCHITECTURE.md, « Pages d'entrée »), chargé à la demande ; styles : v2/coque.css.
+   - lot F4 : modèle v2 (ARCHITECTURE.md, « Pages d'entrée »), chargé à la demande ;
+   - lot 5 de la V3 : page V3 (présentation, niveau, objectifs = titres des étapes, prérequis, progression en 8 segments, ressources, bilan),
+     styles : v3/lire.css ; clé de stockage inchangée (cyber-parcours).
    ========================================================= */
 (function(){
 'use strict';
@@ -93,7 +95,9 @@ const TX = {
   endTools: 'Voir les outils', endArt: 'Tous les articles',
   inPath: (n, m) => `Étape ${n} sur ${m} du parcours « Débuter en cyber »`, nextStep: 'Étape suivante :', lastStep: 'C’était la dernière étape.', seePath: 'Voir le parcours',
   glos: 'Glossaire', typ: {article: 'Article', tool: 'Outil', game: 'Jeu', page: 'Page'},
-  kick: (n, m) => `${n} étapes · environ ${m} min`, about: m => `environ ${m} min`, go: 'Commencer l’étape 1', goOn: n => `Reprendre l’étape ${n}`, res: 'À ouvrir'
+  kick: (n, m) => `${n} étapes · environ ${m} min`, about: m => `environ ${m} min`, go: 'Commencer l’étape 1', goOn: n => `Reprendre l’étape ${n}`, res: 'À ouvrir',
+  lvl: 'Niveau', dur: 'Durée', nSteps: 'Étapes', pre: 'Prérequis', preV: 'Aucun : un navigateur suffit', obj: 'À la fin du parcours, vous saurez',
+  now: 'À faire maintenant', bilan: 'Bilan', resT: 'Pour la suite', mm: 'Fiches mémo', aide: 'Aide : ça m’arrive maintenant', aboutF: 'À propos de ce parcours'
  },
  en: {
   k: 'Path', t: 'Getting started in cyber',
@@ -106,7 +110,9 @@ const TX = {
   endTools: 'See the tools', endArt: 'All articles',
   inPath: (n, m) => `Step ${n} of ${m} in the “Getting started in cyber” path`, nextStep: 'Next step:', lastStep: 'That was the last step.', seePath: 'See the path',
   glos: 'Glossary', typ: {article: 'Article', tool: 'Tool', game: 'Game', page: 'Page'},
-  kick: (n, m) => `${n} steps · about ${m} min`, about: m => `about ${m} min`, go: 'Start step 1', goOn: n => `Pick up step ${n}`, res: 'To open'
+  kick: (n, m) => `${n} steps · about ${m} min`, about: m => `about ${m} min`, go: 'Start step 1', goOn: n => `Pick up step ${n}`, res: 'To open',
+  lvl: 'Level', dur: 'Time', nSteps: 'Steps', pre: 'Prerequisites', preV: 'None: a browser is all you need', obj: 'By the end of the path, you will know how to',
+  now: 'To do now', bilan: 'Summary', resT: 'What next', mm: 'Cheat sheets', aide: 'Help: it’s happening to me now', aboutF: 'About this path'
  }
 };
 const tx = k => TX[L()][k];
@@ -126,34 +132,41 @@ function res(id){
 /* durée d’une étape : au moins la somme de ses ressources */
 const stepMin = s => Math.max(s.min, s.res.map(res).filter(Boolean).reduce((n, r) => n + r.min, 0));
 
-/* ---------- la page ---------- */
-const goLink = (S, cur) => `<a class="c-cta" id="pc-go" href="#debuter/pc-${S[cur < 0 ? 0 : cur].id}">${esc(cur > 0 ? tx('goOn')(cur + 1) : tx('go'))} <span aria-hidden="true">→</span></a>`;
+/* ---------- la page (lot 5 de la V3 : présentation, niveau, objectifs, prérequis, étapes et progression, ressources, bilan ;
+   styles : v3/lire.css ; progression dans la même clé qu'avant, cyber-parcours) ---------- */
+const goLink = (S, cur) => `<a class="c-cta cc-btn cc-btn--primaire cc-btn--grand" id="pc-go" href="#debuter/pc-${S[cur < 0 ? 0 : cur].id}">${esc(cur > 0 ? tx('goOn')(cur + 1) : tx('go'))} <span aria-hidden="true">→</span></a>`;
+const segs = (S, done, cur) => S.map((s, k) => `<i${done.has(s.id) ? ' data-fait' : k === cur ? ' aria-current="step"' : ''}></i>`).join('');
 function view(){
   const S = STEPS.map(step), done = getDone(), n = S.length, d = S.filter(s => done.has(s.id)).length, cur = S.findIndex(s => !done.has(s.id));
   const TH = CY.t('TH') || {}, tot = S.reduce((k, s) => k + stepMin(s), 0);
-  return `<div class="v2 c-pc pc-page" data-univers="comprendre"><header class="c-pc-hd">${CY.crumbs(tx('t'))}<p class="c-pc-k">${esc(tx('k'))} · ${esc(tx('kick')(n, tot))}</p><h1 class="c-pc-h1">${esc(tx('t'))}</h1><p class="c-pc-l">${esc(tx('l'))}</p></header>
-   <div class="c-pc-g"><aside class="pc-side c-pc-p" aria-labelledby="pc-ph"><h2 class="c-pc-ph" id="pc-ph">${tx('progLbl')}</h2>
+  const dd = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const R = [['fiches', CY.MEMO ? CY.MEMO.title() : tx('mm')], ['glossaire', tx('glos')], ['aide', tx('aide')]];
+  return `<div class="v3 c-pc pc-page cc-pc" data-univers="comprendre"><header class="c-pc-hd cc-pc__tete"><div class="cc-container cc-container--large cc-stack cc-stack--3">${CY.crumbs(tx('t'))}<p class="cc-label cc-label--univers c-pc-k">${esc(tx('k'))} · ${esc(tx('kick')(n, tot))}</p><h1 class="c-pc-h1">${esc(tx('t'))}</h1><p class="c-pc-l cc-chapo">${esc(tx('l'))}</p>
+   <dl class="cc-fiche" aria-label="${esc(tx('aboutF'))}">${dd(tx('lvl'), CY.lvl ? CY.lvl(1) : esc(CY.LV(1)))}${dd(tx('dur'), esc(tx('about')(tot)))}${dd(tx('nSteps'), String(n))}${dd(tx('pre'), esc(tx('preV')))}</dl>${CY.lireTabs ? CY.lireTabs('debuter') : ''}</div></header>
+   <div class="cc-container cc-container--large c-pc-g cc-pc__grille"><aside class="pc-side c-pc-p cc-pc__suivi" aria-labelledby="pc-ph"><h2 class="c-pc-ph" id="pc-ph">${tx('progLbl')}</h2>
     <p class="pc-count" id="pc-count" role="status" aria-live="polite">${tx('prog')(d, n)}</p>
-    <div class="pc-bar" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}"><i style="width:${Math.round(d / n * 100)}%"></i></div>
+    <div class="pc-bar cc-etapes__barre" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}">${segs(S, done, cur)}</div>
     <p class="c-pc-go"${d === n ? ' hidden' : ''}>${d < n ? goLink(S, cur) : ''}</p>
-    <p class="c-pc-priv">${tx('privacy')}</p>
-    <button type="button" class="c-cta2" id="pc-reset"${d ? '' : ' hidden'}>${tx('reset')}</button>
+    <p class="c-pc-priv cc-meta">${tx('privacy')}</p>
+    <button type="button" class="c-cta2 cc-btn cc-btn--secondaire" id="pc-reset"${d ? '' : ' hidden'}>${tx('reset')}</button>
    </aside>
-   <div class="c-pc-b"><ol class="pc-steps">${S.map((s, k) => { const th = CY.themeOf ? CY.themeOf(s.res[0]) : ''; return `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}${k === cur ? ' is-cur' : ''}" id="pc-${s.id}">
-     <div class="c-pc-c"><p class="pc-meta"><span class="pc-num" aria-hidden="true">${k + 1}</span><span>${tx('step')(k + 1)}</span><span>${esc(tx('about')(stepMin(s)))}</span>${th && TH[th] ? `<span>${esc(TH[th])}</span>` : ''}<span class="c-pc-ok">${tx('marked')}</span></p>
+   <div class="c-pc-b cc-pc__corps"><section class="cc-objectifs cc-pc__obj" aria-labelledby="pc-obj"><h2 id="pc-obj">${tx('obj')}</h2><ul>${S.map(s => `<li>${esc(s.t)}</li>`).join('')}</ul></section>
+   <ol class="pc-steps">${S.map((s, k) => { const th = CY.themeOf ? CY.themeOf(s.res[0]) : ''; return `<li class="pc-step${done.has(s.id) ? ' is-done' : ''}${k === cur ? ' is-cur' : ''}" id="pc-${s.id}">
+     <div class="c-pc-c"><p class="pc-meta"><span class="pc-num" aria-hidden="true">${k + 1}</span><span>${tx('step')(k + 1)}</span><span>${esc(tx('about')(stepMin(s)))}</span>${th && TH[th] ? `<span>${esc(TH[th])}</span>` : ''}<span class="c-pc-ok">${tx('marked')}</span><span class="c-pc-now">${tx('now')}</span></p>
       <h2 class="c-pc-t">${esc(s.t)}</h2>
       <dl class="c-pc-dl"><dt>${tx('why')}</dt><dd>${esc(s.why)}</dd><dt>${tx('todo')}</dt><dd>${esc(s.todo)}</dd></dl>
       <ul class="pc-res" aria-label="${esc(tx('res'))}">${s.res.map(res).filter(Boolean).map(r => `<li><a href="${r.href}"><span class="c-pc-f">${esc(r.fmt)}${r.dur ? ' · ' + esc(r.dur) : ''}</span>${esc(r.t)}</a></li>`).join('')}</ul>
       <label class="pc-check"><input type="checkbox" data-pc="${s.id}"${done.has(s.id) ? ' checked' : ''}><span>${tx('done')}</span></label>
      </div></li>`; }).join('')}</ol>
-   <div class="pc-end c-pc-end" id="pc-end"${d === n ? '' : ' hidden'}><p>${tx('end')}</p><p class="c-pc-ea"><a class="c-cta2" href="#outils">${tx('endTools')} <span aria-hidden="true">→</span></a><a class="c-cta2" href="#articles">${tx('endArt')}</a></p></div></div></div>
+   <div class="pc-end c-pc-end cc-pc__bilan" id="pc-end"${d === n ? '' : ' hidden'}><p class="cc-label cc-label--univers">${tx('bilan')}</p><p>${tx('end')}</p><p class="c-pc-ea"><a class="c-cta2 cc-btn cc-btn--secondaire" href="#outils">${tx('endTools')} <span aria-hidden="true">→</span></a><a class="c-cta2 cc-btn cc-btn--discret" href="#articles">${tx('endArt')}</a></p></div>
+   <section class="cc-pc__res" aria-labelledby="pc-rh"><h2 id="pc-rh">${tx('resT')}</h2><ul>${R.map(([r, nm]) => `<li><a href="#${r}">${esc(nm)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section></div></div>
   </div>`;
 }
 function refresh(main){
   const done = getDone(), n = IDS.length, d = IDS.filter(x => done.has(x)).length, cur = IDS.findIndex(x => !done.has(x));
   const bar = main.querySelector('.pc-bar'); if (!bar) return;
   bar.setAttribute('aria-valuenow', d); bar.setAttribute('aria-valuetext', tx('prog')(d, n));
-  bar.querySelector('i').style.width = Math.round(d / n * 100) + '%';
+  bar.innerHTML = segs(STEPS.map(step), done, cur);
   main.querySelector('#pc-count').textContent = tx('prog')(d, n);
   main.querySelectorAll('.pc-step').forEach((li, k) => { li.classList.toggle('is-done', done.has(IDS[k])); li.classList.toggle('is-cur', k === cur); });
   main.querySelectorAll('input[data-pc]').forEach(c => { c.checked = done.has(c.dataset.pc); });
@@ -184,7 +197,7 @@ function inArticle(h){
   box.className = 'pc-art'; box.setAttribute('aria-label', tx('t'));
   box.innerHTML = `<p class="pc-art-k">${svgi('debuter')}<span>${esc(tx('inPath')(k + 1, STEPS.length))}</span></p>
    <p>${nr ? `${tx('nextStep')} <a href="${nr.href}">${esc(nx.t)}</a>` : tx('lastStep')}</p>
-   <p class="pc-art-a"><button type="button" class="c-cta2 pc-mark" aria-pressed="${done}">${done ? tx('marked') : tx('mark')}</button><a class="c-ar-lnk" href="#debuter">${tx('seePath')} <span aria-hidden="true">→</span></a></p>`;
+   <p class="pc-art-a"><button type="button" class="c-cta2 cc-btn cc-btn--secondaire pc-mark" aria-pressed="${done}">${done ? tx('marked') : tx('mark')}</button><a class="c-ar-lnk" href="#debuter">${tx('seePath')} <span aria-hidden="true">→</span></a></p>`;
   const share = art.querySelector('.art-share');
   share ? share.before(box) : art.append(box);
   const b = box.querySelector('.pc-mark');

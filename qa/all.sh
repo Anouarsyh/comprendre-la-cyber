@@ -7,7 +7,7 @@ set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SITE="$(cd "${1:-$REPO}" && pwd)"
 fail=0
-for t in run nocom-check2 email-check pc-check quiz-check articles-check pwa-check r1-check r3-check r4-check r5-check r5b-check r6-check r7-check r8-check f1-check f2-check f3-check f3b-check f4-check f5-check f6-check apercu-check lot0bis-check jeux1-check jeux2-check jeux3-check reseau-check lot0-check cas-check f7-check v3-tokens-check v3-shell-check v3-accueil-check; do
+for t in run nocom-check2 email-check pc-check quiz-check articles-check pwa-check r1-check r3-check r4-check r5-check r5b-check r6-check r7-check r8-check f1-check f2-check f3-check f3b-check f4-check f5-check f6-check apercu-check lot0bis-check jeux1-check jeux2-check jeux3-check reseau-check lot0-check cas-check f7-check v3-tokens-check v3-shell-check v3-accueil-check v3-contenus-check; do
   out="$(node "$REPO/qa/$t.mjs" "$SITE" 2>&1)"; rc=$?
   echo "$t (rc=$rc) : $(printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -1)"
   if [ "$rc" -ne 0 ]; then fail=1; printf '%s\n' "$out" | grep -E '^(✗|.*Error)' | head -20; fi

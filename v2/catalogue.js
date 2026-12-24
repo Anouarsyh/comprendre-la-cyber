@@ -1,4 +1,4 @@
-/* v2/catalogue.js · lots F3, F3b : catalogues #articles, #fiches, #outils, #jeux (ARCHITECTURE.md, « Catalogues »). Styles : v2/catalogue.css */
+/* v2/catalogue.js · lots F3, F3b : catalogues #outils, #jeux (ARCHITECTURE.md, « Catalogues ») ; #articles et #fiches : v3/bibliotheque.js depuis le lot 5 de la V3. Styles : v2/catalogue.css */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
@@ -104,7 +104,7 @@ function init(p){
 }
 /* filtre par thème changé : la liste ouverte suit */
 document.addEventListener('cy-sujet', () => { const h = CY.here(); const p = h.startsWith('jeux') ? 'jeux' : h; if (LIST[p] && document.querySelector('#main .c-cat')) upd(p); });
-CY.route('articles', () => view('articles'), () => init('articles'));
+/* lot 5 de la V3 : #articles et #fiches sont dans v3/bibliotheque.js (ce module ne sert plus qu'aux outils et aux jeux) */
 CY.route('outils', () => view('outils'), () => init('outils'));
 CY.route('jeux', () => view('jeux'), () => init('jeux'));
 /* #jeux-pedagogiques, #jeux-detente : les jeux, ouverts sur cette section */

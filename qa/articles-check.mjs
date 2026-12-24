@@ -54,16 +54,17 @@ for (const lang of ['fr', 'en']) {
     ok(!!m.querySelector(`.related a[href="#${X.rel}"]`) && [...m.querySelectorAll('.related .c-ar-ct a')].every(a => w.CY.themeOf(a.getAttribute('href').slice(1)) === w.CY.themeOf('article-' + slug)), `${lang} ${slug} : contenus liés (${X.rel}), tous du même thème`);
     ok(m.querySelectorAll('.gl-term').length >= 1, `${lang} ${slug} : ${m.querySelectorAll('.gl-term').length} terme(s) du glossaire repéré(s)`);
     /* lot F5 : l'en-tête v2 n'a plus d'icône ; format, thème, niveau et durée en puces (qa/f5-check.mjs, section 1) */
-    ok(m.querySelectorAll('.c-ar-meta li').length === 4, `${lang} ${slug} : puces de l’en-tête (format, thème, niveau, durée)`);
+    /* lot 5 de la V3 : la ligne de puces devient une fiche d'identité (dl.cc-fiche : type, thème, niveau, lecture, publication) */
+    ok(m.querySelectorAll('.c-ar-meta > div').length >= 5 && m.querySelector('.c-ar-meta .cc-niveau'), `${lang} ${slug} : fiche d’identité de l’en-tête (type, thème, niveau, lecture, publication)`);
     ok(!BAD.test(m.textContent), `${lang} ${slug} : pas de undefined/NaN`);
     ok(!/<\/?[a-z][^>]*>/i.test(m.querySelector('h1').textContent + a.chapo), `${lang} ${slug} : pas de balise dans titre ou chapô`);
   }
   await go('articles');
   const hrefs = [...d.querySelectorAll('#main a[href^="#article-"]')].map(x => x.getAttribute('href'));
   ok(Object.keys(NEW).every(s => hrefs.includes('#article-' + s)), `${lang} liste #articles : les 3 articles présents`);
-  /* lot F3 : plus de bloc « à la une » dans le catalogue Lire ; le plus récent est la première carte, son titre est son seul lien */
-  const feat = d.querySelector('#main .c-cat-grid > .c-cat-card');
-  ok(feat && feat.querySelectorAll('a').length === 1 && feat.querySelector('.c-cat-t a').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} liste #articles : première carte = faux conseiller (le plus récent)`);
+  /* lot F3 : le plus récent est la première carte ; lot 5 de la V3 : bibliothèque, le plus récent est « À la une » (un seul lien) */
+  const feat = d.querySelector('#main .cc-bib__une-in');
+  ok(feat && feat.querySelectorAll('a').length === 1 && feat.querySelector('h3 a').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} bibliothèque #articles : à la une = faux conseiller (le plus récent)`);
   /* lot R3 : le menu et le pied de page ne listent plus chaque article ; ils mènent à la rubrique Articles, qui les liste (contrôle ci-dessus) */
   ok(['#mainnav', '#tiroir', '#foot-cols'].every(z => d.querySelector(`${z} a[href="#articles"]`)), `${lang} panneau Comprendre, tiroir et pied de page : lien vers les articles`);
   ok(d.querySelector('#mainnav a[href="#articles"]').getAttribute('aria-current') === 'page' && d.querySelector('#nu-comprendre').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true', `${lang} articles marqués dans le panneau, univers Comprendre marqué (barre du haut et barre du bas)`);
@@ -82,7 +83,7 @@ const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 for (const slug of Object.keys(NEW)) for (const lang of ['fr', 'en']) {
   const f = path.join(ROOT, lang, 'article-' + slug, 'index.html');
   const s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="c-ar-src sources"') && s.includes('v2/article.css?v=') && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, v2/article.css (lot F5), sans script ni bouton`);
+  ok(/<h1[^>]*>/.test(s) && (s.match(/<h2 id="s-/g) || []).length >= 5 && s.includes('class="c-ar-src sources"') && s.includes('v3/lire.css?v=') /* lot 5 de la V3 : v3/lire.css remplace v2/article.css */ && !/<script(?![^>]*(theme\.js|ld\+json))/.test(s) && !/<button/.test(s) && !BAD.test(s.replace(/<[^>]+>/g, ' ')), `statique ${lang}/article-${slug} : titre, intertitres, sources, v3/lire.css (lot 5 de la V3), sans script ni bouton`);
   ok(sm.includes(`/${lang}/article-${slug}/`), `sitemap : ${lang}/article-${slug}`);
   const feed = fs.readFileSync(path.join(ROOT, lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), 'utf8');
   ok(feed.includes(`/${lang}/article-${slug}/`) && /2026-12-18/.test(feed), `flux ${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'} : ${slug}`);

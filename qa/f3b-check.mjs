@@ -75,7 +75,10 @@ async function boot(lang, hash, { wide = true, store = {} } = {}) {
 const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
 /* lot 3 de la V3 : le « Sujet » de la barre latérale est supprimé ; le réglage partagé (cyber-nav) et l'événement « cy-sujet » restent */
 const setSj = async (B, k) => { B.w.localStorage.setItem('cyber-nav', JSON.stringify({ v: 1, sj: k })); B.d.dispatchEvent(new B.w.CustomEvent('cy-sujet')); await sleep(30); };
-const CATS = { articles: ['a'], fiches: ['f'], outils: ['o'], jeux: ['p', 'd'] };
+/* lot 5 de la V3 : #articles et #fiches sont la bibliothèque et les feuillets (v3/bibliotheque.js, qa/v3-contenus-check.mjs) ; les
+   catalogues v2 contrôlés ici sont #outils et #jeux ; l'état vide renvoie toujours aux quatre rubriques (ALL) et la bibliothèque reprend
+   le thème partagé (cyber-nav) */
+const ALL = { articles: ['a'], fiches: ['f'], outils: ['o'], jeux: ['p', 'd'] }, CATS = { outils: ALL.outils, jeux: ALL.jeux };
 
 /* ====================================================================== 1 et 4. règles CSS des catalogues */
 const CC = rd('v2/catalogue.css');
@@ -105,7 +108,7 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'outils');
   const { w, d, $, $$ } = B, CY = w.CY, TH = CY.t('TH');
   const F = Object.fromEntries(CY.FICHES.map(id => [id, CY.FICHE(id)]));
-  const ids = p => Object.values(F).filter(f => CATS[p].includes(f.f)).map(f => f.id), n = (p, k) => ids(p).filter(id => F[id].th === k).length;
+  const ids = p => Object.values(F).filter(f => ALL[p].includes(f.f)).map(f => f.id), n = (p, k) => ids(p).filter(id => F[id].th === k).length;
   /* 4. composants.css absent de ces pages (d'où la remise à zéro dans catalogue.css) */
   ok(B.has('v2/catalogue.css') && !B.has('v2/composants.css'), `4 ${lang} #outils : v2/catalogue.css chargée, v2/composants.css non (sa remise à zéro des listes ne s'applique pas ici)`);
   /* jsdom ne calcule pas les var() : on vérifie que la règle de remise à zéro vise bien la grille rendue */
@@ -124,11 +127,12 @@ for (const lang of ['fr', 'en']) {
     if (n(p, k)) { note(`2 ${lang} #${p} : « ${TH[k]} » a maintenant du contenu, cas non contrôlé`); continue; }
     await B.go(p); await setSj(B, k);
     const E = $('#main .c-cat-empty'), L = E ? [...E.querySelectorAll('li')].map(li => [li.querySelector('a').getAttribute('href').slice(1), +txt(li.querySelector('span'))]) : [];
-    const want = Object.keys(CATS).filter(c => c !== p).map(c => [c, ids(c).filter(id => F[id].th === k && !F[id].ap).length]).filter(c => c[1]);
+    const want = Object.keys(ALL).filter(c => c !== p).map(c => [c, ids(c).filter(id => F[id].th === k && !F[id].ap).length]).filter(c => c[1]);
     ok(E && txt(E.querySelector('p')).includes(TH[k]) && JSON.stringify(L) === JSON.stringify(want) && E.querySelector('button[data-x="th"]') && !$$('#main .c-cat-chip[aria-pressed="true"]').length && $('#main .c-cat-sj'),
       `2 ${lang} #${p}, « ${TH[k]} » choisi dans le « Sujet » : « ${txt(E && E.querySelector('p'))} », liens ${L.map(x => x.join(' ')).join(', ')}, annonce du thème en tête`);
     await B.go(L[0][0]);
-    ok($(`#main .c-cat-chip[data-th="${k}"][aria-pressed="true"]`) && $$('#main .c-cat-card, #main .c-cat-row').length === L[0][1], `2 ${lang} lien « ${L[0][0]} » de l'état vide : catalogue filtré sur ce thème (${L[0][1]} entrées)`);
+    const bib = L[0][0] === 'articles' && $('#main .cc-bib');   /* lot 5 de la V3 : la bibliothèque reprend le thème partagé */
+    ok(bib ? $(`#main .cc-filtres[data-f="th"] .cc-filtre[data-v="${k}"][aria-pressed="true"]`) && $$('#main .cc-bib__lignes > li:not([hidden])').length === L[0][1] : $(`#main .c-cat-chip[data-th="${k}"][aria-pressed="true"]`) && $$('#main .c-cat-card, #main .c-cat-row').length === L[0][1], `2 ${lang} lien « ${L[0][0]} » de l'état vide : rubrique filtrée sur ce thème (${L[0][1]} entrées)`);
     await setSj(B, 'all');
   }
   /* 3. #jeux : simulations et détente */
@@ -155,7 +159,7 @@ for (const lang of ['fr', 'en']) {
   ok(!$('#sb') && !$('#sb-b'), `5 ${lang} plus de barre latérale (lot 3 de la V3)`);
   click(w, $('#main .c-cat-chip[data-th="failles"]')); await sleep(30);
   /* 6. annonce du thème partagé, d'une rubrique à l'autre */
-  for (const p of ['jeux', 'articles', 'fiches', 'outils']) {
+  for (const p of ['jeux', 'outils']) {   /* lot 5 de la V3 : la bibliothèque #articles reprend le thème sans annonce (contrôlée plus bas) */
     await B.go(p);
     const A = $('#main .c-cat-sj');
     ok(A && txt(A).includes(TH.failles) && (lang === 'fr' ? /Il reste choisi dans Lire, Outils et Jeux\./ : /It stays selected in Read, Tools and Games\./).test(txt(A)) && A.querySelector('button[data-x="th"]') && A.closest('.c-cat-f') && (A.compareDocumentPosition($('#main .c-cat-r')) & 4),
@@ -168,7 +172,8 @@ for (const lang of ['fr', 'en']) {
   B.w.close();
   /* 6. au chargement, avec un thème mémorisé */
   const C = await boot(lang, 'articles', { store: { 'cyber-nav': JSON.stringify({ v: 1, rail: false, sj: 'reseaux' }) } });
-  ok(C.$('#main .c-cat-sj') && txt(C.$('#main .c-cat-sj')).includes(TH.reseaux) && C.$('#main .c-cat-chip[data-th="reseaux"][aria-pressed="true"]') && C.errors.length === 0, `6 ${lang} #articles ouverte avec un thème mémorisé : annonce dès l'affichage (« ${txt(C.$('#main .c-cat-sj span'))} »)`);
+  /* lot 5 de la V3 : bibliothèque, le thème mémorisé est choisi dès l'affichage (filtre enfoncé, sommaire filtré) */
+  ok(C.$('#main .cc-filtres[data-f="th"] .cc-filtre[data-v="reseaux"][aria-pressed="true"]') && C.$$('#main .cc-bib__lignes > li:not([hidden])').every(li => F[li.dataset.id].th === 'reseaux') && C.errors.length === 0, `6 ${lang} #articles ouverte avec un thème mémorisé : thème choisi dès l'affichage (« ${txt(C.$('#main .c-cat-sj span'))} »)`);
   C.w.close();
   /* 1. mobile : même rangée de filtres, rendue sans erreur */
   const M = await boot(lang, 'jeux', { wide: false });

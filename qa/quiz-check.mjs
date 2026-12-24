@@ -144,7 +144,7 @@ ok(/parcours\.js\?v=\d+"( type="text\/x-lazy" data-routes="[^"]*article-\*[^"]*"
    (modèle v2), chargée avec article.js sur toutes les pages d'article (les mêmes que quiz.js) et liée aux pages statiques d'article */
 const css = fs.readFileSync(path.join(ROOT, 'v2/article.css'), 'utf8'), pr = (/@media print \{([^\n]*)\}/.exec(css) || [])[1] || '';
 ok(/\.qz\b/.test(pr) && /display: none/.test(pr) && /\.v2 \.qz-o \{[^}]*min-height: var\(--cible\)/.test(css) && !/\.qz\b/.test(fs.readFileSync(path.join(ROOT, 'pro.css'), 'utf8')) && !fs.existsSync(path.join(ROOT, 'labo.css')), 'v2/article.css : quiz caché à l’impression, réponses de 44 px (plus rien dans pro.css, labo.css supprimée)');
-ok(/<script src="article\.js\?v=(LOT|\d+)" type="text\/x-lazy" data-routes="article-\*" data-css="(v2\/tokens\.css v2\/coque\.css )?v2\/lire\.css v2\/article\.css"/.test(idx) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, 'index.html : v2/lire.css et v2/article.css chargées avec article.js sur toutes les pages d’article');
+ok(/<script src="article\.js\?v=(LOT|\d+)" type="text\/x-lazy" data-routes="article-\*" data-css="v3\/lire\.css"/.test(idx) /* lot 5 de la V3 : gabarit d'article V3, v3/lire.css remplace v2/lire.css et v2/article.css (qa/v3-contenus-check.mjs) */, 'index.html : v3/lire.css chargée avec article.js sur toutes les pages d’article (lot 5 de la V3)');
 const qjs = fs.readFileSync(path.join(ROOT, 'quiz.js'), 'utf8');
 ok(!/fetch\(|XMLHttpRequest|sendBeacon|https?:\/\//.test(qjs), 'quiz.js : aucune requête réseau, aucune adresse externe');
 console.log(fail ? `\n${fail} ÉCHEC(S)` : '\nTOUT OK'); process.exit(fail ? 1 : 0);

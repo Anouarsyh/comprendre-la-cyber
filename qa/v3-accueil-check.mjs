@@ -48,9 +48,9 @@ const tag = src => (new RegExp(`<script src="${src.replace(/[.*+?^${}()|[\]\\/]/
 ok(links.includes('v3/accueil.css') && links.indexOf('v3/accueil.css') > links.indexOf('v3/coque.css'), '1 v3/accueil.css chargée au démarrage, après la coque');
 ok(/type="text\/x-lazy"/.test(tag('v3/visuels.js')) && /data-after="accueil"/.test(tag('v3/visuels.js')) && /data-routes="pratiquer"/.test(tag('v3/visuels.js')) && /data-css="v3\/visuels\.css"/.test(tag('v3/visuels.js')),
   '1 v3/visuels.js (illustrations, aperçus) : après l\'affichage de l\'accueil, sans le retarder ; avec #pratiquer');
-ok(/data-routes="comprendre pratiquer"/.test(tag('v3/univers.js')) && /data-css="v3\/visuels\.css v3\/univers\.css"/.test(tag('v3/univers.js')) && /data-routes="comprendre"/.test(tag('v3/comprendre.js')) && /data-routes="pratiquer"/.test(tag('v3/pratiquer.js')),
+ok(/data-routes="comprendre pratiquer( articles fiches)?"/.test(tag('v3/univers.js')) /* lot 5 de la V3 : aussi la bibliothèque et les feuillets */ && /data-css="v3\/visuels\.css v3\/univers\.css"/.test(tag('v3/univers.js')) && /data-routes="comprendre"/.test(tag('v3/comprendre.js')) && /data-routes="pratiquer"/.test(tag('v3/pratiquer.js')),
   '1 socle v3/univers.js et pages v3/comprendre.js, v3/pratiquer.js à la demande de leur route');
-ok(!links.includes('v2/tokens.css') && !links.includes('v2/coque.css') && ['v2/outil.js', 'v2/jeu.js', 'v2/catalogue.js', 'article.js', 'aide.js', 'parcours.js', 'glossaire.js', 'memo.js', 'search.js', 'lab.js'].every(s => /data-css="v2\/tokens\.css v2\/coque\.css/.test(tag(s))),
+ok(!links.includes('v2/tokens.css') && !links.includes('v2/coque.css') && ['v2/outil.js', 'v2/jeu.js', 'v2/catalogue.js', 'aide.js', 'search.js', 'lab.js'] /* lot 5 de la V3 : article.js, parcours.js, glossaire.js, memo.js passent sur v3/lire.css (qa/v3-contenus-check.mjs) */.every(s => /data-css="v2\/tokens\.css v2\/coque\.css/.test(tag(s))),
   '1 v2/tokens.css et v2/coque.css chargées en premier par chaque module qui affiche une zone .v2 (plus au démarrage)');
 ok(!links.includes('v3/components-plus.css') && /data-css="v3\/components-plus\.css v3\/kit\.css"/.test(tag('v3/kit.js')) && !/^\.v3 \.cc-(verdict|modale|toc)\b/m.test(rd('v3/components.css')) && /cc-verdict/.test(rd('v3/components-plus.css')),
   '1 composants que nulle page refondue n\'emploie encore (verdict, modale, sommaire…) : v3/components-plus.css, chargée par la vitrine seulement');
@@ -250,7 +250,7 @@ for (const lang of ['fr', 'en']) {
   const left = fs.readdirSync(path.join(ROOT, 'images')).filter(f => f.endsWith('.svg') && f !== 'favicon.svg');
   ok(!left.length, `6 illustrations isométriques mortes supprimées (P-2) : il ne reste que favicon.svg et images/resultat/ ${left.join(', ')}`);
   let refs = '';
-  for (const f of execFileSync('git', ['-C', ROOT, 'ls-files', '*.js', '*.mjs', '*.html', '*.css', '*.json', '*.webmanifest'], { encoding: 'utf8' }).split('\n').filter(f => f && !/^(fr|en)\//.test(f) && !/qa\/(v3-accueil-check|articles-check)\.mjs$/.test(f))) refs += fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const f of execFileSync('git', ['-C', ROOT, 'ls-files', '*.js', '*.mjs', '*.html', '*.css', '*.json', '*.webmanifest'], { encoding: 'utf8' }).split('\n').filter(f => f && !/^(fr|en)\//.test(f) && !/qa\/(v3-accueil-check|articles-check)\.mjs$/.test(f) && fs.existsSync(path.join(ROOT, f)))) refs += fs.readFileSync(path.join(ROOT, f), 'utf8');
   const cited = [...refs.matchAll(/images\/([a-z0-9-]+)\.svg/g)].map(m => m[1]).filter(n => n !== 'favicon');
   ok(!cited.length, `6 plus aucune référence aux images supprimées dans le dépôt (code, outils, contrôles) ${[...new Set(cited)].slice(0, 4).join(', ')}`);
 }

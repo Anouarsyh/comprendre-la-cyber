@@ -339,8 +339,9 @@ for (const lang of ['fr', 'en']) {
   ok(!$('#main :is(.c-upd, .c-ar-upd)'), `7 ${lang} sans date de mise à jour dans les données : rien d'affiché`);
   w.eval(`(${lang === 'fr' ? 'ARTICLES' : 'EN.ARTICLES'}).find(a => a.slug === 'reperer-phishing').maj = '2026-12-20'`);
   w.CY.render(true); await sleep(80);
-  const up = $('#main :is(nav.crumbs .c-upd time, .c-ar-dates time.c-ar-upd)');
-  ok(up && up.getAttribute('datetime') === '2026-12-20' && txt(up).startsWith(W.upd) && /20/.test(txt(up)), `7 ${lang} avec une date (maj) : « ${txt(up)} » dans l'en-tête`);
+  /* lot 5 de la V3 : la date est dans la fiche d'identité de l'en-tête (dt « Mis à jour le », dd <time class="c-ar-upd">) */
+  const up = $('#main :is(nav.crumbs .c-upd time, .c-ar-dates time.c-ar-upd, .cc-fiche time.c-ar-upd)'), upl = up ? (up.closest('div') && up.closest('div').querySelector('dt') ? txt(up.closest('div').querySelector('dt')) + ' ' + txt(up) : txt(up)) : '';
+  ok(up && up.getAttribute('datetime') === '2026-12-20' && upl.startsWith(W.upd) && /20/.test(txt(up)), `7 ${lang} avec une date (maj) : « ${upl} » dans l'en-tête`);
   const nx = $('#main .pager .nx');
   const th = w.CY.themeOf('article-reperer-phishing'), nid = nx && nx.getAttribute('href').slice(1);
   /* lot F5 : Précédent / Suivant de l'article (article.js), dans le thème */

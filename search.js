@@ -1,6 +1,6 @@
 /* =========================================================
    Palette de recherche (lot F2) : articles, fiches, outils, jeux et pages du site.
-   L'index est construit dans le navigateur à partir des contenus déjà chargés (data.js, data-en.js, extras.js,
+   L'index est construit dans le navigateur à partir des contenus déjà chargés (data.js, data-en.js, articles/<langue>/<slug>.js chargés avec la palette (lot 5 de la V3),
    les textes de app.js et des modules) : rien n'est envoyé. Ce fichier est chargé à la demande (lazy.js, data-need="palette")
    à la première ouverture : bouton de la barre du haut, touche « / », Ctrl+K ou ⌘K (raccourcis tenus par app.js).
    - résultats groupés Aide / Lire / Outils / Jeux (puis « Le site »), le thème du contenu en pastille ;
@@ -98,7 +98,9 @@ function build(){
   out.forEach((x, i) => { x.o = i; x.th = th(x.id); x.ft = fold(x.t); x.fd = fold(x.d); x.fb = fold(x.b); x.fk = fold(x.k); });
   IDX = out; idxLang = L();
 }
-const index = () => { if (!IDX || idxLang !== L()) build(); return IDX; };
+const nCorps = () => Object.keys((globalThis.CORPS || {})[L()] || {}).length;   /* lot 5 de la V3 : corps chargés avec need('palette') */
+let idxN = -1;
+const index = () => { if (!IDX || idxLang !== L() || idxN !== nCorps()){ build(); idxN = nCorps(); } return IDX; };
 
 function words(q){
   let w = fold(q).split(/[\s,;:.!?«»"“”()[\]{}\/\\|+*=<>-]+/).map(x => x.replace(/^'+|'+$/g, '')).filter(Boolean);

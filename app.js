@@ -369,7 +369,7 @@ function home(){
 <section class="cc-section cc-section--creux" aria-labelledby="h-q"><div class="cc-container cc-container--large cc-acc-diag"><div class="cc-stack"><h2 id="h-q">${t('qT')}</h2><p class="cc-chapo">${t('qL')}</p></div>
 <div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>
-<section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${minutes(A.find(y => 'article-' + y.slug === x.id).corps)} ${t('min')}`, t('typ').article)).join('')}</div></section>
+<section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${A.find(y => 'article-' + y.slug === x.id).min} ${t('min')}`, t('typ').article)).join('')}</div></section>
 <section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('pT'), t('pAll'), '#pratiquer', t('pL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
 }
 function homeInit(){

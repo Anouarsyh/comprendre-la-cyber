@@ -57,7 +57,8 @@ const ALL6 = ['quiz.js', 'glossaire.js', ...DATA.quiz, ...DATA.glossaire];
   /* lot F3 : la page #articles (catalogue v2) remplace le bandeau du glossaire par l'onglet « Glossaire » de Lire : glossaire.js n'y est plus chargé */
   /* lot F5 : glossaire.js porte v2/lire.css (page #glossaire au modèle v2) ; ses fonctions d'article sont dans glossaire-art.js.
      Lot 4 de la V3 : il porte aussi, en tête, les couches v2 (v2/tokens.css, v2/coque.css), qui ne sont plus chargées au démarrage (V3-22) */
-  ok(/data-routes="glossaire article-\*" data-need="search" data-css="(v2\/tokens\.css v2\/coque\.css )?v2\/lire\.css" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
+  /* lot 5 de la V3 : glossaire.js porte v3/lire.css (page #glossaire et articles V3) */
+  ok(/data-routes="glossaire article-\*" data-need="search" data-css="v3\/lire\.css" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
     '0 balises de quiz.js et glossaire.js : glossaire.js sur #glossaire, les articles et la recherche (plus sur #articles, lot F3)');
   const net = ALL6.filter(f => /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(|https?:\/\//.test(rd(f)));
   ok(!net.length, `0 les 6 fichiers : aucune requête réseau, aucune adresse externe ${net.join(' ')}`);
@@ -235,7 +236,7 @@ for (const L of ['fr', 'en']) {
         const a = m.querySelector('article.art'); return a ? sp([...a.children].filter(x => /^(P|H2|OL|UL|BLOCKQUOTE)$/.test(x.tagName)).map(x => x.textContent).join(' ')) : ''; };
       const artSnap = m => JSON.stringify([bodyTxt(m), quizShown(m.ownerDocument)]);
       const glSnap = m => JSON.stringify([sp((m.querySelector('h1') || {}).textContent || ''), sp((m.querySelector('.gl-note') || {}).textContent || ''),
-        [...m.querySelectorAll('.gl-e')].map(e => [e.id, sp(e.querySelector('dt').textContent), sp(e.querySelector('dd > p:not(.c-gl-th)').textContent), sp((e.querySelector('.gl-also') || {}).textContent || ''), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href'))])]);
+        [...m.querySelectorAll('.gl-e')].map(e => [e.id, sp(e.querySelector('dt').textContent), sp(e.querySelector('dd > p:not(.c-gl-th)').textContent), sp((e.querySelector('.gl-also') || {}).textContent || ''), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href')).sort()])]);   /* lot 5 de la V3 : liens rangés en « À lire » puis « En pratique » : on compare l'ensemble des liens */
       const idxSnap = P => JSON.stringify(P.filter(x => x[0] === 'glossaire' || /^article-/.test(x[0])));
       const snap = async dir => {
         const B = await boot(dir, L), out = [];

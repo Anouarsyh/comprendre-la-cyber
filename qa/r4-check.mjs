@@ -377,7 +377,7 @@ async function boot(lang) {
    main 7b3b6c2 (5), poids (6). Les sections 1 et 4 (structure et contrastes du gabarit R4) n'ont plus d'objet. */
 note('1 et 4 : gabarit R4 remplacé au lot F5 (modèle v2) : structure et contrastes contrôlés par qa/f5-check.mjs');
 {
-  const files = ['data.js', 'data-en.js', 'extras.js'], base = files.map(atBase);
+  const files = ['data.js', 'data-en.js', 'extras.js'], base = files.map(atBase);   /* fichiers de main 7b3b6c2 */
   /* lot F3 : les données des pages de pratique (CYCLE, BACKLOG, PHISH, CHAIN) sont sorties telles quelles de data.js dans data-pratique.js ;
      data.js doit être le début exact de l'ancien fichier (articles inchangés) et ces données s'y retrouver mot pour mot */
   /* lot F6 : data-en.js reçoit à la fin les libellés anglais de l'interface (EN_UI, chargés seulement en anglais) ;
@@ -385,7 +385,20 @@ note('1 et 4 : gabarit R4 remplacé au lot F5 (modèle v2) : structure et contra
   const same = (f, i) => f === 'data-en.js' ? rd(f).startsWith(base[i]) && /\nconst EN_UI = \{/.test(rd(f).slice(base[i].length)) : f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && phOut(base[i].slice(cut + 1).trimEnd()); })();
   /* lot F7 : les emails français de « Phishing ou pas ? » (PHISH) sont sortis de data-pratique.js, tels quels, dans game-phish-fr.js */
   const phOut = old => { const m = old.match(/const PHISH = \[\n([\s\S]*?)\n\];\n\n/); return !!m && rd('data-pratique.js').includes(old.replace(m[0], '')) && rd('game-phish-fr.js').includes(m[1]); };
-  if (base.every(Boolean)) ok(files.every(same), `2 data.js (articles), data-pratique.js, data-en.js et extras.js identiques à main ${BASE} : aucun texte d'article modifié`);
+  /* lot 5 de la V3 : corps des articles (data.js, data-en.js), « L'essentiel » et sources (extras.js) sortis tels quels dans
+     articles/<langue>/<slug>.js (extras.js supprimé, data.js et data-en.js gardent les métadonnées et un champ « min ») : on compare
+     les textes évalués à ceux de main 7b3b6c2 (corps, titres, chapôs, catégories, dates, liens d'outil, « L'essentiel », sources),
+     et les données de pratique comme avant (data-pratique.js, game-phish-fr.js) */
+  const lot5 = () => {
+    const vm = createRequire(import.meta.url)('vm'), pick = A => JSON.stringify(A.map(a => ({ slug: a.slug, pub: a.pub, cat: a.cat, titre: a.titre, chapo: a.chapo, outil: a.outil, corps: a.corps })));
+    const run = src => { const c = vm.createContext({}); vm.runInContext('var window = this;' + src + ';this.R = {A: ARTICLES, E: EN.ARTICLES, X: JSON.stringify(EXTRAS)};', c); return c.R; };
+    const art = ['fr', 'en'].flatMap(l => fs.readdirSync(path.join(ROOT, 'articles', l)).sort().map(f => rd(`articles/${l}/${f}`))).join('\n');
+    const O = run(base[0] + '\n' + base[1] + '\n' + base[2]), N = run(rd('data.js') + '\n' + rd('data-en.js') + '\n' + art);
+    const order = x => { const o = JSON.parse(x); return JSON.stringify(Object.fromEntries(Object.keys(o).sort().map(l => [l, Object.fromEntries(Object.keys(o[l]).sort().map(k => [k, o[l][k]]))]))); };
+    const cut = base[0].indexOf('\nconst CYCLE = [');
+    return pick(O.A) === pick(N.A) && pick(O.E) === pick(N.E) && order(O.X) === order(N.X) && !fs.existsSync(path.join(ROOT, 'extras.js')) && cut > 0 && phOut(base[0].slice(cut + 1).trimEnd());
+  };
+  if (base.every(Boolean)) ok(lot5(), `2 textes des articles (corps, titres, chapôs, « L'essentiel », sources) et données de pratique identiques à main ${BASE}, désormais dans articles/<langue>/<slug>.js (lot 5 de la V3) : aucun texte d'article modifié`);
   else note(`2 historique git absent : comparaison avec main ${BASE} non faite (qa/f5-check.mjs compare le texte rendu aux données)`);
 }
 

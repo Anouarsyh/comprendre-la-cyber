@@ -254,7 +254,7 @@ function parseFont(v) {
 const ENTRIES = [], CUSTOM = [];
 /* ces pages ne chargent aucune feuille de module (aucun data-css sur leurs routes) : seules les feuilles de l’accueil comptent ;
    lot F5 : sauf #glossaire et les fiches, qui chargent v2/lire.css (et v2/fiche.css pour les fiches), au modèle v2 */
-for (const f of [...SHELL, 'v2/tokens.css', 'v2/coque.css', 'v2/lire.css', 'v2/fiche.css']) loadSheet(f, ENTRIES, CUSTOM);
+for (const f of [...SHELL, 'v2/tokens.css', 'v2/coque.css', 'v2/lire.css', 'v2/fiche.css', 'v3/lire.css']) loadSheet(f, ENTRIES, CUSTOM);   /* lot 5 de la V3 : fiches, glossaire et parcours sur v3/lire.css (impression des fiches comprise) */
 const vdom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>');
 const V = vdom.window.document;
 function themeCtx(theme, scheme = 'dark') {
@@ -480,13 +480,13 @@ function sig(r, h) {
   /* lot F5 : glossaire et fiches au modèle v2 : on compare les textes (termes, définitions, autres noms, liens ; blocs, gestes, « À retenir »),
      plus le balisage. La fiche « Compte piraté » change volontairement (CISO, ciso-f5.md : mêmes 8 gestes que l'article) : qa/f5-check.mjs, section 6 */
   const item = li => { const c = li.cloneNode(true); c.querySelectorAll('.mm-no, .mm-ic').forEach(x => x.remove()); return T(c); };
-  if (r === 'glossaire') return Object.assign(out, { terms: qa('.gl-e').map(e => [e.id, T(e.querySelector('dt')), T(e.querySelector('dd > p:not(.gl-also):not(.gl-more):not(.c-gl-th)')), T(e.querySelector('.gl-also')), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href'))]), note: T(q('.gl-note')) });
+  if (r === 'glossaire') return Object.assign(out, { terms: qa('.gl-e').map(e => [e.id, T(e.querySelector('dt')), T(e.querySelector('dd > p:not(.gl-also):not(.gl-more):not(.c-gl-th)')), T(e.querySelector('.gl-also')), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href')).sort()]), note: T(q('.gl-note')) });   /* lot 5 de la V3 : liens rangés en « À lire » puis « En pratique » : on compare l'ensemble */
   if (r.startsWith('fiche-')) return r === 'fiche-compte-pirate' ? out : Object.assign(out, { sub: T(q('.mm-sub')), intro: T(q('.mm-intro') || q('.ph .lead')), print: T(q('.mm-print')),
     blocks: qa('.mm-b').map(b => [T(b.querySelector('h2')), [...b.querySelectorAll('li')].map(item)]), key: T(q('.mm-key')), more: qa('.mm-more li a').map(x => x.getAttribute('href')) });
   if (r === 'glossaire') Object.assign(out, { lead: T(q('.lead')), label: T(q('.gl-search')), idx: T(q('.gl-idx')), count: T(q('#gl-count')), none: T(q('#gl-none')), note: T(q('.gl-note')), terms: qa('.gl-g').map(g => g.outerHTML) });
   /* lot F4 : chapô et note de confidentialité dans l'en-tête et le panneau v2 ; la méta des étapes (durée tirée des fiches F3, thème)
      et le libellé des ressources (format et durée de la fiche) changent volontairement : on compare titres, textes et liens */
-  else if (r === 'debuter') Object.assign(out, { lead: T(q('.lead') || q('.c-pc-l')), reset: T(q('#pc-reset')), count: T(q('#pc-count')), end: qa('#pc-end p, #pc-end a').map(T),
+  else if (r === 'debuter') Object.assign(out, { lead: T(q('.lead') || q('.c-pc-l')), reset: T(q('#pc-reset')), count: T(q('#pc-count')), end: qa('#pc-end p:not(.cc-label), #pc-end a').map(T) /* lot 5 de la V3 : surtitre « Bilan » ajouté */,
     privacy: T(q('.pc-foot .note') || q('.pc-prog > p:not(.pc-count)') || q('.c-pc-priv')),
     steps: qa('.pc-step').map(s => { const why = q('#' + s.id + ' .pc-why'), todo = q('#' + s.id + ' .pc-todo'), dd = [...s.querySelectorAll('dd')], cut = e => { if (!e) return ''; const c = e.cloneNode(true); c.querySelector('b') && c.querySelector('b').remove(); return T(c); };
       const meta = s.querySelector('.pc-meta').cloneNode(true); meta.querySelectorAll('.badge, b').forEach(x => x.remove());
@@ -541,7 +541,7 @@ for (const key of Object.keys(PAGES)) {
       }
     }
   }
-  ok(cls.length <= 1 && hits.size <= 1 && [...deco].every(e => e.matches('.is-done > .pc-num[aria-hidden="true"]')), `3 ${key} : au plus une action principale orange (classes : ${cls.length} ; lien ou bouton à fond orange effectif, 4 thèmes, 1280 et 390 px : ${hits.size}${[...hits].map(e => ` « ${txt(e)} »`).join('')}) ; autres fonds orange : ${deco.size} pastille(s) d'étape faite ${[...deco].filter(e => !e.matches('.pc-num')).map(e => e.className).join(' ')}`);
+  ok(cls.length <= 1 && hits.size <= 1 && [...deco].every(e => e.matches('.is-done .pc-num[aria-hidden="true"]')) /* lot 5 de la V3 : pastille d'étape faite à l'accent (frise du parcours V3), toujours un décor aria-hidden */, `3 ${key} : au plus une action principale orange (classes : ${cls.length} ; lien ou bouton à fond orange effectif, 4 thèmes, 1280 et 390 px : ${hits.size}${[...hits].map(e => ` « ${txt(e)} »`).join('')}) ; autres fonds orange : ${deco.size} pastille(s) d'étape faite ${[...deco].filter(e => !e.matches('.pc-num')).map(e => e.className).join(' ')}`);
 }
 
 /* ====================================================================== 4. contrastes */
@@ -645,7 +645,7 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
 /* ====================================================================== 6. impression */
 {
   const P = { width: 794, scheme: 'light', print: true };
-  const css = rd('pro.css');
+  const css = rd('v3/lire.css');   /* lot 5 de la V3 : l'impression A4 des fiches est dans v3/lire.css (plus dans pro.css) */
   ok(/@page\s+mm-a4\s*\{\s*size:\s*A4\s+portrait/.test(css), '6 @page mm-a4 : format A4 portrait déclaré');
   for (const lang of ['fr', 'en']) for (const r of ['fiche-faux-message', 'fiche-compte-pirate']) {
     V.body.innerHTML = PAGES[`${lang}/${r}`];

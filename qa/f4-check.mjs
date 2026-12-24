@@ -123,7 +123,7 @@ const idx = rd('index.html');
    principal en tête, l'aide en lien, le questionnaire (même table), aucune requête ni écriture, « Reprendre ». Seul module chargé
    après l'affichage : v3/visuels.js (illustrations) ; hero.js reste retiré. */
 ok(/<script src="v3\/visuels\.js\?v=\d+" type="text\/x-lazy"[^>]*data-after="accueil"/.test(idx) && (idx.match(/data-after="[^"]*accueil/g) || []).length === 1 && !/hero\.js/.test(idx) && !fs.existsSync(path.join(ROOT, 'hero.js')), '1 après l\'affichage de l\'accueil : v3/visuels.js seul (illustrations, lot 4 de la V3) ; hero.js retiré');
-ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" (?:data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/entrees\.css" )?data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide');
+ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" (?:data-css="(?:(?:v2\/tokens\.css v2\/coque\.css )?v2\/entrees\.css|v3\/lire\.css)" )?data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide'); /* lot 5 de la V3 : page Débuter sur v3/lire.css */
 /* questionnaire : réponses [raison, temps, préférence] → lien attendu (null : message d'attente) */
 const QT = [
   [[0, null, null], '#aide'], [[0, 1, 2], '#aide'], [[1, 1, null], '#debuter'], [[1, 1, 0], '#debuter'],

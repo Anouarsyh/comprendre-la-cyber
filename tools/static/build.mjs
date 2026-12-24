@@ -122,6 +122,8 @@ function link(h, scope, ctx) {
 }
 
 /* ---------- gabarit commun ---------- */
+/* lot 5 de la V3 : contenus de Comprendre (bibliothèque, feuillets, articles, fiches, glossaire, parcours) sur v3/lire.css */
+const LIRE = /^(articles|fiches|glossaire|debuter)$|^(article|fiche)-/;
 function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   const t = T[lang], u = up(depth), spa = r => `${u}?lang=${lang}#${r}`, d2 = depth === 2 ? '../' : '';
   const hub = r => HUBS.includes(r) ? `${d2}${r}/` : spa(r);
@@ -164,7 +166,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
-${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer)$/.test(id || '') ? ['v3/univers.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${/^(fiche-|fiches$)/.test(id || '') ? `<link rel="stylesheet" href="${u}pro.css?v=${VER}">\n` : ''}${/^(aide|debuter)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer|articles|fiches)$/.test(id || '') ? ['v3/univers.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^(outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -257,7 +259,8 @@ for (const lang of LANGS) {
       /* lot F5 : la page d'article v2 entière (en-tête, sommaire, texte, encadrés, sources, contenus liés, Précédent / Suivant),
          sans quiz, partage, avis ni boutons (clean) */
       const art = scope.querySelector('.c-ar');
-      if (!art) { allErrors.push(`${lang}/${id}: gabarit d'article v2 absent`); continue; }
+      if (!art) { allErrors.push(`${lang}/${id}: gabarit d'article absent`); continue; }
+      art.querySelectorAll('.cc-lecture, .cc-toc__quiz').forEach(n => n.remove());   /* lot 5 de la V3 : ni progression ni lien vers le quiz sans JavaScript */
       body = clean(art, ctx).outerHTML;
     } else if (k === 'tool' || k === 'game') {
       /* lot F7 : jeux sur le gabarit unique (v2/jeu.js) : en-tête avec la règle du jeu, lisible sans JavaScript ; ni « Jouer » ni zone de jeu */
@@ -295,7 +298,9 @@ for (const lang of LANGS) {
       if (t6) body = `<div class="v2 c-t6" data-univers="pratiquer">\n${body}\n</div>`;
       if (g7) body = `<div class="v2 c-g7" data-univers="pratiquer">\n${body}\n</div>`;
     } else {
-      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
+      /* lot 5 de la V3 : glossaire statique, l'index A–Z reste (liens vers les lettres), sans recherche ni filtres */
+      scope.querySelectorAll('.gl-tools').forEach(g => { [...g.children].filter(c => !c.matches('.gl-idx')).forEach(c => c.remove()); g.classList.remove('gl-tools', 'c-gl-f'); });
+      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;

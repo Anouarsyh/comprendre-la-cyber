@@ -247,10 +247,10 @@ const kf = /@keyframes fadeUp\{from\{([^}]*)\}/.exec(css);
 ok(!hides.length && kf && !/opacity/.test(kf[1]), `9 style.css : aucune règle de révélation qui masque le contenu (.rv, .fade-up), fondu d'en-tête sans transparence ${hides.map(h => h[0]).join(' | ')}`);
 ok(!rules.some(([sel]) => /^\.fade-up$/.test(sel)) && rules.some(([sel]) => /\.ph-pic\.fade-up/.test(sel)) && /prefers-reduced-motion:reduce\)\{[^@]*animation:none!important/.test(css), `9 style.css : l'animation ne reste que sur le décor (illustration, icône, trait des en-têtes), jamais sous « réduire les animations »`);
 const pro = fs.readFileSync(path.join(SITE, 'pro.css'), 'utf8');
-/* lot F5 : la fiche est au modèle v2 ; le repère « ! » est un élément de la liste d'alerte (memo.js, .mm-ic), stylé par v2/fiche.css
-   (écran) et pro.css (impression), et la coche n'est plus posée sur une liste d'alerte */
-const fic = fs.readFileSync(path.join(SITE, 'v2/fiche.css'), 'utf8'), mjs = fs.readFileSync(path.join(SITE, 'memo.js'), 'utf8');
-ok(/flag === 'warn' \? '<span class="mm-ic" aria-hidden="true">!<\/span>'/.test(mjs) && /\.mm-ic\b/.test(fic) && /ul\.mm-items:not\(\.mm-warn\) li::before/.test(fic) && /\.mm-fiche \.mm-ic\{/.test(pro), '10 fiches : repère « ! » pour les listes d’alerte, sans coche (écran : v2/fiche.css ; impression : pro.css)');
+/* lot F5 : la fiche est au modèle v2 ; le repère « ! » est un élément de la liste d'alerte (memo.js, .mm-ic), et la coche n'est plus
+   posée sur une liste d'alerte. Lot 5 de la V3 : la fiche passe au feuillet V3, écran et impression dans v3/lire.css (pro.css n'a plus de règle de fiche). */
+const fic = fs.readFileSync(path.join(SITE, 'v3/lire.css'), 'utf8'), mjs = fs.readFileSync(path.join(SITE, 'memo.js'), 'utf8');
+ok(/flag === 'warn' \? '<span class="mm-ic" aria-hidden="true">!<\/span>'/.test(mjs) && /\.mm-ic\b/.test(fic) && /ul\.mm-items:not\(\.mm-warn\) li::before/.test(fic) && /@media print[\s\S]*\.mm-fiche :is\(\.mm-ic, \.mm-no\)/.test(fic), '10 fiches : repère « ! » pour les listes d’alerte, sans coche (écran et impression : v3/lire.css)');
 const idx = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 ok(/content-security-policy/i.test(idx) && !/https?:\/\/(?!anouarsyh\.github\.io|www\.w3\.org)[a-z0-9.-]+\//i.test((idx.match(/<script[^>]*src="[^"]*"/g) || []).join(' ')), 'CSP présente, aucun script externe');
 

@@ -1,4 +1,4 @@
-/* pro.css · pages Contact, Mentions légales, Confidentialité (pro.js) et impression A4 des fiches mémo ; chargée avec ces pages seulement depuis le lot 3 de la V3 (data-css de pro.js et memo.js). */
+/* pro.css · pages Contact, Mentions légales, Confidentialité (pro.js) ; chargée avec ces pages seulement depuis le lot 3 de la V3. Impression A4 des fiches mémo : v3/lire.css depuis le lot 5. */
 :is(.co-l,.co-tips,.lg-sum) h2{font:650 var(--fs-h3)/var(--lh-card) var(--font-text);letter-spacing:-.01em;margin:var(--space-3) 0 var(--space-2)}
 :is(.co-l,.lg-sum){list-style:none;margin:0 0 var(--space-7);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--grid-gap)}
 :is(.co-l,.lg-sum)>li{min-width:0;padding:var(--space-5);border:1px solid var(--divider);border-radius:var(--radius);background:var(--surface)}
@@ -41,42 +41,6 @@
 .pk-ask{flex-basis:100%;margin:0;font-size:var(--fs-small)}
 @media(max-width:720px){.pk-t td:first-child{white-space:normal}.pk-t code{overflow-wrap:anywhere}}
 @media(max-width:600px){.pk .scroll-x{overflow:visible}.pk-t.stack td{padding:3px 0;padding-inline-start:8em;border:0}}
-@page mm-a4{size:A4 portrait;margin:11mm 13mm}
-@media print{
-  .mm-art,.mm-act,.mm-how,.mm-top .crumbs,.mm-top>ul{display:none!important}
-  :has(>.mm-fiche){padding:0!important;max-width:none!important}
-  body:has(.mm-fiche){font:9.6pt/1.38 var(--font-text)}
-  body:has(.mm-fiche) main{padding:0!important;margin:0!important}
-  .mm-fiche{page:mm-a4}
-  .mm-fiche,.mm-fiche *{color:#000!important;background:transparent!important;box-shadow:none!important}
-  .mm-top{display:flex;flex-direction:column;padding:0 0 7pt!important;margin:0 0 8pt!important;border-bottom:.75pt solid #999}
-  .mm-ph{order:-1;display:flex!important;justify-content:space-between;gap:12pt;align-items:baseline;margin:0 0 8pt;padding:0 0 5pt;border-bottom:1.5pt solid #000;font:8.5pt var(--font-lab)}
-  .mm-ph strong{font:700 10pt var(--font-text)}
-  .mm-ph span{word-break:break-all;text-align:right}
-  .mm-top h1{font:700 19pt/1.15 var(--font-text);letter-spacing:0;margin:0}
-  .mm-sub{margin:2pt 0 0;font-size:8.5pt}
-  .mm-top .mm-intro{margin:4pt 0 0;max-width:none;font-size:10pt;line-height:1.4}
-  .mm-wrap,.mm-wrap>*{max-width:none}
-  .mm-pre{margin:0;padding:2.5pt 6pt;border-left:2.5pt solid #000!important;font-size:9.6pt}
-  .mm-blocks{gap:7pt}
-  .mm-b{break-inside:avoid}
-  .mm-b h2{margin:0 0 3pt;font:700 11pt/1.25 var(--font-text);break-after:avoid}
-  .mm-items{gap:2.5pt}
-  .mm-items li{padding:2.5pt 6pt 2.5pt 20pt;border:.6pt solid #aaa!important;border-radius:3pt;line-height:1.35;break-inside:avoid}
-  ul.mm-items li::before{left:6.5pt;top:5.5pt;width:7pt;height:3.6pt;border-color:#000!important;border-width:0 0 1.3pt 1.3pt;transform:rotate(-45deg)}
-  ul.mm-warn li::before{left:5pt;top:3pt;width:10pt;height:10pt;border-width:1pt;font-size:6.5pt}
-  .mm-fiche .mm-ic{left:4pt;top:3pt;width:11pt;height:11pt;font-size:7pt;border:1pt solid #000!important;border-radius:50%;display:grid;place-items:center}
-  .mm-fiche .mm-no{left:4pt;top:3pt;width:11pt;height:11pt;font-size:7pt;background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .mm-key{margin:7pt 0 0;padding:4pt 8pt;border:0;border-left:2.5pt solid #000!important;border-radius:0;break-inside:avoid}
-  .mm-key b{display:inline;margin-right:6pt}
-  .mm-more{margin-top:7pt;break-inside:avoid}
-  .mm-more h2{margin:0 0 3pt;font-size:7.5pt}
-  .mm-more ul{display:block}
-  .mm-more li{display:flex;flex-wrap:wrap;gap:0 6pt;align-items:baseline;margin:0 0 1.5pt}
-  .mm-more a{display:inline;min-height:0;padding:0;border:0;font-weight:600}
-  .mm-u{display:inline!important;font:7.5pt var(--font-lab);word-break:break-all}
-  .mm-pf{display:block!important;margin:7pt 0 0;padding-top:4pt;border-top:.6pt solid #999;font-size:7.5pt}
-}
 @media screen{
 :root .kicker{font-family:var(--font-lab)}
 :root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}

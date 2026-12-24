@@ -27,6 +27,10 @@
    11. ?v=202612241600 partout (lot F6) ; aucune erreur JS sur 33 routes ; aucune requête hors du site ; ni « AYS », ni prix, ni traceur
       dans les fichiers du lot ; CSP inchangée
    Lot 3 V3 : jetons v2 devenus alias (contrastes via qa/v3-env.mjs, violet/sarcelle = Comprendre/Pratiquer), data-space → data-univers.
+   Lot 5 de la V3 (V3-10) : gabarit d'article, fiches, glossaire et parcours V3 (v3/lire.css, qa/v3-contenus-check.mjs) ; ici, contrôles
+   de forme adaptés : puces → fiche d'identité (dl.cc-fiche : type, thème, niveau, lecture, publication), colonne de lecture et polices
+   lues dans v3/base.css et v3/lire.css (titres et citations en serif par la charte V3, aucune mono), #fiches en feuillets, en-tête V3
+   des fiches, feuilles v3/lire.css ; corps, « L'essentiel » et sources lus dans articles/<langue>/<slug>.js (extras.js supprimé).
    NE MESURE PAS : le rendu réel (positions, retours à la ligne, polices chargées), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
 import { v2Env, resolveVar } from './v3-env.mjs';
@@ -86,7 +90,9 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
 const jumps = root => { let prev = 0; const bad = []; for (const h of root.querySelectorAll('h1, h2, h3, h4, h5, h6')) { const n = +h.tagName[1]; if (prev && n > prev + 1) bad.push(`${h.tagName} « ${txt(h).slice(0, 30)} »`); prev = n; } return bad; };
 
 /* données du site (dans un bac à sable sans DOM) */
-const DATA = (() => { const g = { window: {} }; const F = new Function('window', rd('data.js') + '\n' + rd('data-en.js') + '\n' + rd('extras.js') + ';return {ARTICLES, EN: typeof EN !== "undefined" ? EN : null, EXTRAS};'); return F(g.window); })();
+/* lot 5 de la V3 : corps, « L'essentiel » et sources dans articles/<langue>/<slug>.js (globalThis.CORPS, globalThis.EXTRAS) */
+const ARTFILES = ['fr', 'en'].flatMap(l => fs.readdirSync(path.join(ROOT, 'articles', l)).sort().map(f => rd(`articles/${l}/${f}`))).join('\n');
+const DATA = (() => { const g = { window: {} }; const F = new Function('window', rd('data.js') + '\n' + rd('data-en.js') + '\n' + ARTFILES + ';return {ARTICLES, EN: typeof EN !== "undefined" ? EN : null, EXTRAS: globalThis.EXTRAS};'); return F(g.window); })();
 const ARTS = DATA.ARTICLES, ARTS_EN = (DATA.EN && DATA.EN.ARTICLES) || [];
 const words = h => String(h).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const plainOf = h => { const D = new JSDOM('<body>' + h + '</body>'); return txt(D.window.document.body); };
@@ -158,8 +164,8 @@ const INTER = (() => {
 })();
 
 const W = {
-  fr: { fmt: 'Article', minRead: n => `${n} min de lecture`, pub: 'Publié le', upd: 'Mis à jour le', ess: 'L’essentiel', tryK: 'À essayer', src: 'Sources', def: 'Définition', warn: /^Attention/, fiche: 'Fiche mémo', print: 'Imprimer ou enregistrer en PDF', aideN: '8 gestes', door: ['Outil', 'Jeu'], about: n => `environ ${n} min` },
-  en: { fmt: 'Article', minRead: n => `${n} min read`, pub: 'Published', upd: 'Updated', ess: 'Key points', tryK: 'Try it', src: 'Sources', def: 'Definition', warn: /^Beware/, fiche: 'Cheat sheet', print: 'Print or save as PDF', aideN: '8 steps', door: ['Tool', 'Game'], about: n => `about ${n} min` }
+  fr: { typ: ['Article', 'Dossier'], fmt: 'Article', minRead: n => `${n} min de lecture`, pub: 'Publié le', upd: 'Mis à jour le', ess: 'L’essentiel', tryK: 'À essayer', src: 'Sources', def: 'Définition', warn: /^Attention/, fiche: 'Fiche mémo', print: 'Imprimer ou enregistrer en PDF', aideN: '8 gestes', door: ['Outil', 'Jeu'], about: n => `environ ${n} min` },
+  en: { typ: ['Article', 'In-depth guide'], fmt: 'Article', minRead: n => `${n} min read`, pub: 'Published', upd: 'Updated', ess: 'Key points', tryK: 'Try it', src: 'Sources', def: 'Definition', warn: /^Beware/, fiche: 'Cheat sheet', print: 'Print or save as PDF', aideN: '8 steps', door: ['Tool', 'Game'], about: n => `about ${n} min` }
 };
 
 /* ====================================================================== 1. articles FR et EN */
@@ -170,13 +176,14 @@ for (const lang of ['fr', 'en']) {
   for (const a0 of ARTS) {
     const slug = a0.slug, id = 'article-' + slug, a = L.find(x => x.slug === slug) || a0;
     await B.go(id);
-    const m = B.$('#main'), c = m.querySelector('.v2.c-ar'), hd = c && c.querySelector('header.c-ar-hd'), F = B.w.CY.FICHE(id), TH = B.w.CY.t('TH');
+    const m = B.$('#main'), c = m.querySelector('.c-ar'), hd = c && c.querySelector('header.c-ar-hd'), F = B.w.CY.FICHE(id), TH = B.w.CY.t('TH');
     if (!c || !hd) { bad.h1.push(slug + ' (gabarit absent)'); continue; }
     if (m.querySelectorAll('h1').length !== 1 || !hd.querySelector('h1.c-ar-h1') || txt(hd.querySelector('h1')) !== norm(a.titre) || !hd.querySelector('nav.crumbs') || txt(hd.querySelector('.c-ar-chapo')) !== norm(a.chapo)) bad.h1.push(slug);
-    const li = [...hd.querySelectorAll('.c-ar-meta > li')].map(txt), n = Math.max(1, Math.round(words(a.corps) / 220));
-    if (li[0] !== `${W[lang].fmt} · ${a.cat}` || li[1] !== TH[F.th] || !li[2] || !li[2].endsWith(B.w.CY.LV(F.lv)) || li[3] !== W[lang].minRead(n) || !hd.querySelector('.c-ar-meta li.c-ar-fmt')) bad.meta.push(`${slug} [${li.join(' | ')}]`);
-    const tm = [...hd.querySelectorAll('.c-ar-dates time')];
-    if (!tm.length || tm[0].getAttribute('datetime') !== a.pub || !txt(tm[0]).startsWith(W[lang].pub) || (a.maj ? !(tm[1] && tm[1].getAttribute('datetime') === a.maj && txt(tm[1]).startsWith(W[lang].upd)) : tm.length !== 1)) bad.dates.push(slug);
+    /* lot 5 de la V3 : fiche d'identité (dl.cc-fiche) : type (article d'introduction ou dossier, selon le niveau F3), thème, niveau, lecture, dates */
+    const li = [...hd.querySelectorAll('.c-ar-meta > div > dd')].map(txt), n = Math.max(1, Math.round(words(a.corps) / 220));
+    if (li[0] !== W[lang].typ[F.lv > 1 ? 1 : 0] || li[1] !== TH[F.th] || !li[2] || !li[2].endsWith(B.w.CY.LV(F.lv)) || li[3] !== W[lang].minRead(n) || !hd.querySelector('.c-ar-meta .c-ar-fmt')) bad.meta.push(`${slug} [${li.join(' | ')}]`);
+    const tm = [...hd.querySelectorAll('.c-ar-meta time')], dt = t => txt(t.closest('div').querySelector('dt'));
+    if (!tm.length || tm[0].getAttribute('datetime') !== a.pub || !dt(tm[0]).startsWith(W[lang].pub) || (a.maj ? !(tm[1] && tm[1].getAttribute('datetime') === a.maj && dt(tm[1]).startsWith(W[lang].upd)) : tm.length !== 1)) bad.dates.push(slug);
     const h2 = [...m.querySelectorAll('.c-ar-corps h2')], toc = c.querySelector('details.c-ar-toc'), links = toc ? [...toc.querySelectorAll('a[data-to]')] : [];
     if (h2.length >= 3 ? !(toc && links.length === h2.length && links.every((l, i) => l.dataset.to === h2[i].id && l.getAttribute('href') === `#${id}/${h2[i].id}`) && toc.compareDocumentPosition(c.querySelector('article.c-ar-body')) & 4 && toc.open) : toc) bad.toc.push(slug);
     tocIds[lang + slug] = h2.map(h => h.id).join();
@@ -205,15 +212,15 @@ for (const lang of ['fr', 'en']) {
     if (fid ? !(mm && mm.getAttribute('href') === '#' + fid) : mm) bad.mm.push(slug);
   }
   ok(!bad.h1.length, `1 ${lang} 16 articles : un h1 (titre), fil d'Ariane, chapô ${bad.h1.join(', ')}`);
-  ok(!bad.meta.length, `1 ${lang} puces : format · catégorie héritée, thème F3, niveau, durée (mots ÷ 220) ${bad.meta.join(', ')}`);
+  ok(!bad.meta.length, `1 ${lang} fiche d'identité : type (lot 5 de la V3), thème F3, niveau, durée (mots ÷ 220) ${bad.meta.join(', ')}`);
   ok(!bad.dates.length, `1 ${lang} « Publié le » (champ pub), « Mis à jour le » seulement avec un champ maj (aucun aujourd'hui) ${bad.dates.join(', ')}`);
   ok(!bad.toc.length, `1 ${lang} sommaire : une entrée par intertitre, avant le texte, ouvert à partir de 1200 px ${bad.toc.join(', ')}`);
   ok(!bad.ess.length && !bad.warn.length && !bad.def.length, `1 ${lang} encadrés : L'essentiel en tête, Attention (intertitre qui l'annonce), Définition du 1er terme (texte du glossaire) ${[...bad.ess, ...bad.warn, ...bad.def].join(', ')}`);
   ok(!bad.cta.length, `1 ${lang} « À essayer » : la seule action principale de la page, vers une route qui existe ${bad.cta.join(', ')}`);
-  ok(!bad.src.length, `1 ${lang} sources : autant que dans extras.js, aucune date de consultation inventée ${bad.src.join(', ')}`);
+  ok(!bad.src.length, `1 ${lang} sources : autant que dans le fichier de l'article, aucune date de consultation inventée ${bad.src.join(', ')}`);
   ok(!bad.qz.length && !bad.mm.length, `1 ${lang} quiz (3 questions) et lien vers la fiche mémo de l'article quand elle existe ${[...bad.qz, ...bad.mm].join(', ')}`);
   ok(!bad.rel.length && !bad.pg.length, `1 ${lang} contenus liés du même thème, Précédent / Suivant dans le thème ${[...bad.rel, ...bad.pg].join(', ')}`);
-  ok(!bad.text.length, `1 ${lang} texte du corps identique à ${lang === 'fr' ? 'data.js' : 'data-en.js'} ${bad.text.join(', ')}`);
+  ok(!bad.text.length, `1 ${lang} texte du corps identique à articles/${lang}/<slug>.js ${bad.text.join(', ')}`);
   ok(!bad.lvl.length && !bad.style.length, `1 ${lang} titres sans saut de niveau, aucun attribut style ${[...bad.lvl, ...bad.style].join(', ')}`);
   /* sous 1200 px : sommaire replié, toujours avant le texte */
   const M = await boot(lang, 'article-passkeys-mfa', { wide: false });
@@ -228,10 +235,11 @@ ok(ARTS.every(a => tocIds['fr' + a.slug] === tocIds['en' + a.slug]), '1 ancres d
 
 /* ====================================================================== 2. largeur de lecture */
 {
-  const A = rulesOf(['v2/article.css', 'v2/lire.css']), body = A.find(r => /^\.v2 \.c-ar-body$/.test(r.sel) && r.props['max-width']);
-  const fs17 = parseFloat(LIGHT['--fs-17']);
-  ok(body && body.props['max-width'][0] === '34em' && body.props['font-size'][0] === 'var(--fs-17)' && fs17 === 17, `2 colonne de lecture : max-width ${body && body.props['max-width'][0]} sur un corps de ${fs17} px (${body ? 34 * fs17 : '?'} px)`);
-  const wid = A.filter(r => /c-ar-(corps|body)/.test(r.sel) && !/::?(before|after)/.test(r.sel) && /\b(p|li|ul|ol)\b/.test(r.sel) && (r.props['max-width'] || r.props.width));
+  /* lot 5 de la V3 : colonne de lecture .c-ar-corps (v3/lire.css) dans .cc-prose (v3/base.css, --fs-corps de v3/tokens.css) */
+  const A = rulesOf(['v3/base.css', 'v3/lire.css']), body = A.find(r => /^\.v3 \.c-ar-corps$/.test(r.sel) && r.props['max-inline-size']), pr = A.find(r => /^\.v3 \.cc-prose$/.test(r.sel) && r.props['font-size']);
+  const fs17 = parseFloat((/--fs-corps:\s*([\d.]+)rem/.exec(rd('v3/tokens.css')) || [])[1]) * 16;
+  ok(body && body.props['max-inline-size'][0] === '34em' && pr && pr.props['font-size'][0] === 'var(--fs-corps)' && fs17 === 17, `2 colonne de lecture : max-inline-size ${body && body.props['max-inline-size'][0]} sur un corps de ${fs17} px (${body ? 34 * fs17 : '?'} px)`);
+  const wid = A.filter(r => /c-ar-(corps|body)/.test(r.sel) && !/::?(before|after)/.test(r.sel) && /\b(p|li|ul|ol)\b/.test(r.sel) && (r.props['max-width'] || r.props.width || r.props['max-inline-size'] || r.props['inline-size']));
   ok(!wid.length, `2 aucun paragraphe ni liste plus large que la colonne ${wid.map(r => r.sel).join(', ')}`);
   if (!INTER) note('2 chasses d\'Inter illisibles (hmtx transformée) : estimation sautée');
   else {
@@ -244,34 +252,35 @@ ok(ARTS.every(a => tocIds['fr' + a.slug] === tocIds['en' + a.slug]), '1 ancres d
 
 /* ====================================================================== 3. aucune police mono dans l'en-tête (ni le corps) */
 {
-  const R = rulesOf(ART_CSS), bad = [];
+  /* lot 5 de la V3 : polices de la charte V3 (v3/base.css) : texte en --font-texte (Inter), titres h1 et h2 et citations en --font-titre (serif) ; aucune mono */
+  const R = rulesOf(SHELL_CSS.concat(['v3/lire.css'])), bad = [];
   for (const lang of ['fr', 'en']) {
     const B = await boot(lang, 'article-faux-conseiller-bancaire');
     const hd = B.$('#main .c-ar-hd'), els = [hd, ...hd.querySelectorAll('*')].filter(e => !e.closest('svg'));
     for (const width of [390, 1280]) for (const e of els) {
-      const [v] = famOf(R, e, width), want = e.matches('h1') ? 'var(--font-titre)' : 'var(--font-ui)';
+      const [v] = famOf(R, e, width), want = e.matches('h1') ? 'var(--font-titre)' : 'var(--font-texte)';
       if (v !== want) bad.push(`${lang} ${width} ${e.tagName.toLowerCase()}${e.className ? '.' + String(e.className).split(' ')[0] : ''} : ${v || '(aucune)'}`);
     }
-    for (const e of [...B.$$('#main .c-ar-corps :is(p, li, h2, strong, blockquote)')].slice(0, 40)) { const [v] = famOf(R, e, 1280); if (v !== 'var(--font-ui)') bad.push(`${lang} corps ${e.tagName.toLowerCase()} : ${v}`); }
+    for (const e of [...B.$$('#main .c-ar-corps :is(p, li, h2, strong, blockquote)')].slice(0, 40)) { const [v] = famOf(R, e, 1280), want = e.matches('h2, blockquote') ? 'var(--font-titre)' : 'var(--font-texte)'; if (v !== want) bad.push(`${lang} corps ${e.tagName.toLowerCase()} : ${v}`); }
   }
-  ok(!bad.length, `3 en-tête et corps : Inter (--font-ui), titre en serif (--font-titre), aucune police mono, à 390 et 1280 px ${[...new Set(bad)].slice(0, 6).join(' | ')}`);
+  ok(!bad.length, `3 en-tête et corps : Inter (--font-texte), titres et citations en serif (--font-titre), aucune police mono, à 390 et 1280 px ${[...new Set(bad)].slice(0, 6).join(' | ')}`);
 }
 
 /* ====================================================================== 4. fiches mémo */
 const MEMO_IDS = ['fiche-faux-message', 'fiche-mots-de-passe', 'fiche-double-authentification', 'fiche-sauvegardes', 'fiche-compte-pirate', 'fiche-assistant-ia'];
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'fiches'), bad = [];
-  ok(B.$$('#main .c-cat-card').length === 6 && B.$('#main .c-cat-chips') && !B.errors.length, `4 ${lang} #fiches : catalogue F3, 6 cartes et filtres par thème`);
+  ok(B.$$('#main .cc-feuillets > li').length === 6 && !B.errors.length, `4 ${lang} #fiches : 6 feuillets (lot 5 de la V3, v3/bibliotheque.js)`);
   for (const id of MEMO_IDS) {
     await B.go(id);
-    const m = B.$('#main'), hd = m.querySelector('.v2.c-mm header.c-ar-hd'), F = B.w.CY.FICHE(id), li = hd ? [...hd.querySelectorAll('.c-ar-meta li')].map(txt) : [];
+    const m = B.$('#main'), hd = m.querySelector('.c-mm header.c-ar-hd'), F = B.w.CY.FICHE(id), li = hd ? [...hd.querySelectorAll('.c-ar-meta > div > dd')].map(txt) : [];
     const okk = hd && m.querySelectorAll('h1').length === 1 && txt(hd.querySelector('h1')) === norm(F.t) && li[0] === W[lang].fiche && li[1] === B.w.CY.t('TH')[F.th] && li[2] === B.w.CY.LV(F.lv) && /\d+ min$/.test(li[3] || '')
       && m.querySelectorAll('.c-cta').length === 1 && txt(m.querySelector('.c-cta')) === W[lang].print && m.querySelectorAll('.mm-b').length >= 2 && !jumps(m).length && !m.querySelector('[style]');
     if (!okk) bad.push(`${id} [${li.join(' | ')}]`);
   }
-  ok(!bad.length && !B.errors.length, `4 ${lang} 6 fiches : en-tête v2 (Fiche mémo, thème, niveau, durée), un h1, une seule action principale (imprimer) ${bad.join(', ')} ${B.errors.join(' ').slice(0, 120)}`);
+  ok(!bad.length && !B.errors.length, `4 ${lang} 6 fiches : en-tête V3 (fiche d'identité : Fiche mémo, thème, niveau, durée), un h1, une seule action principale (imprimer) ${bad.join(', ')} ${B.errors.join(' ').slice(0, 120)}`);
   const other = lang === 'fr' ? 'memo-en.js' : 'memo-fr.js';
-  ok(B.has('memo-' + lang + '.js') && !B.has(other) && B.has('v2/lire.css') && B.has('v2/fiche.css') && !B.has('v2/article.css'), `4 ${lang} textes des fiches dans la seule langue affichée (memo-${lang}.js), feuilles v2/lire.css et v2/fiche.css`);
+  ok(B.has('memo-' + lang + '.js') && !B.has(other) && B.has('v3/lire.css') && !B.has('v2/fiche.css') && !B.has('pro.css'), `4 ${lang} textes des fiches dans la seule langue affichée (memo-${lang}.js), feuille v3/lire.css (lot 5 de la V3)`);
 }
 
 /* ====================================================================== 5. glossaire */
@@ -279,13 +288,13 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'glossaire'), m = B.$('#main'), E = [...m.querySelectorAll('.c-gl-e')], G = B.w.CY.GLOSSARY.items();
   const chips = [...m.querySelectorAll('.c-gl-chip')], counts = chips.map(c => +txt(c.querySelector('.c-gl-c')));
   const sum = E.length === G.length && chips[0] && chips[0].dataset.th === 'all' && counts[0] === E.length && chips.slice(1).every((c, i) => counts[i + 1] === E.filter(e => e.dataset.th === c.dataset.th).length);
-  ok(m.querySelectorAll('h1').length === 1 && m.querySelector('.v2.c-gl input#gl-q') && sum && m.querySelectorAll('.c-gl-idx a').length >= 10 && !B.errors.length && !jumps(m).length, `5 ${lang} glossaire : un h1, recherche, ${chips.length - 1} filtres par thème aux compteurs justes, index A-Z, ${E.length} cartes (${G.length} termes)`);
+  ok(m.querySelectorAll('h1').length === 1 && m.querySelector('.c-gl input#gl-q') && sum && m.querySelectorAll('.c-gl-idx a').length >= 10 && !B.errors.length && !jumps(m).length, `5 ${lang} glossaire : un h1, recherche, ${chips.length - 1} filtres par thème aux compteurs justes, index A-Z, ${E.length} cartes (${G.length} termes)`);
   const ch = chips[2]; click(B.w, ch); await sleep(30);
   const vis = E.filter(e => !e.hidden);
   const okF = ch.getAttribute('aria-pressed') === 'true' && vis.length === counts[2] && vis.every(e => e.dataset.th === ch.dataset.th) && txt(m.querySelector('#gl-count')).startsWith(String(counts[2]));
   const q = m.querySelector('#gl-q'); click(B.w, chips[0]); q.value = 'phishing'; q.dispatchEvent(new B.w.Event('input')); await sleep(20);
   ok(okF && E.filter(e => !e.hidden).length >= 1 && E.filter(e => !e.hidden).length < E.length, `5 ${lang} filtre par thème et recherche : la liste et le compteur suivent`);
-  ok(!B.has('glossaire-art.js') && !B.has('v2/article.css') && B.has('v2/lire.css'), `5 ${lang} #glossaire : ni le code des articles (glossaire-art.js) ni v2/article.css`);
+  ok(!B.has('glossaire-art.js') && !B.has('article.js') && B.has('v3/lire.css'), `5 ${lang} #glossaire : ni le code des articles (glossaire-art.js, article.js) ; v3/lire.css (lot 5 de la V3)`);
 }
 
 /* ====================================================================== 6. cohérence « Compte piraté » : 8 gestes */
@@ -324,15 +333,15 @@ for (const lang of ['fr', 'en']) {
     for (const a of ARTS) {
       const f = path.join(ROOT, lang, 'article-' + a.slug, 'index.html'); if (!fs.existsSync(f)) { bad.push(`${lang}/${a.slug} absente`); continue; }
       const h = fs.readFileSync(f, 'utf8'), D = new JSDOM(h).window.document, m = D.querySelector('main');
-      const okk = D.querySelectorAll('h1').length === 1 && m.querySelector('.c-ar-hd .c-ar-meta li.c-ar-fmt') && m.querySelector('.c-ar-dates time') && m.querySelector('.c-co-ess li') && m.querySelector('.c-ar-src li') && m.querySelector('.c-ar-rel') && m.querySelector('nav.c-ar-pg')
+      const okk = D.querySelectorAll('h1').length === 1 && m.querySelector('.c-ar-hd .c-ar-meta .c-ar-fmt') && m.querySelector('.c-ar-meta time') && m.querySelector('.c-co-ess li') && m.querySelector('.c-ar-src li') && m.querySelector('.c-ar-rel') && m.querySelector('nav.c-ar-pg')
         && (m.querySelectorAll('.c-ar-corps h2').length < 3 || m.querySelector('details.c-ar-toc a[href^="#s-"]')) && !m.querySelector('button, input, form, .qz, .art-share') && D.querySelectorAll('script:not([type="application/ld+json"])').length === 1
-        && /v2\/lire\.css/.test(h) && /v2\/article\.css/.test(h) && !/labo\.css/.test(h) && !m.querySelector('[aria-current="location"], [data-rich]');
+        && /v3\/lire\.css/.test(h) && !/v2\/(lire|article)\.css/.test(h) && !/labo\.css/.test(h) && !m.querySelector('[aria-current="location"], [data-rich]');
       if (!okk) bad.push(`${lang}/${a.slug}`);
     }
     for (const id of [...MEMO_IDS, 'glossaire']) {
       const f = path.join(ROOT, lang, id, 'index.html'); if (!fs.existsSync(f)) { bad.push(`${lang}/${id} absente`); continue; }
       const h = fs.readFileSync(f, 'utf8'), D = new JSDOM(h).window.document, m = D.querySelector('main');
-      const okk = D.querySelectorAll('h1').length === 1 && m.querySelector('.c-ar-hd') && /v2\/lire\.css/.test(h) && !m.querySelector('button, input, form') && (id === 'glossaire' ? m.querySelectorAll('.c-gl-e').length > 50 && m.querySelector('.c-gl-idx') : m.querySelector('.c-ar-meta li') && m.querySelectorAll('.mm-b').length >= 2 && /v2\/fiche\.css/.test(h));
+      const okk = D.querySelectorAll('h1').length === 1 && m.querySelector('.c-ar-hd') && /v3\/lire\.css/.test(h) && !m.querySelector('button, input, form') && (id === 'glossaire' ? m.querySelectorAll('.c-gl-e').length > 50 && m.querySelector('.c-gl-idx') : m.querySelector('.c-ar-meta dd') && m.querySelectorAll('.mm-b').length >= 2 && !/v2\/fiche\.css/.test(h)); /* lot 5 de la V3 : v3/lire.css remplace v2/fiche.css */
       if (!okk) bad.push(`${lang}/${id}`);
     }
   }
@@ -404,7 +413,7 @@ const FALLBACK = { accueil: [102283, 133614], aide: [115251, 146582], debuter: [
     ok(!bad.length && !B.net.some(u => !u.startsWith('local ')), `11 ${lang} ${ROUTES.length} routes : aucune erreur JS, un h1 chacune, aucune requête hors du site ${bad.join(', ')}`);
     /* l'article n'a plus besoin de memo.js ni de labo.css */
     const A = await boot(lang, 'article-reperer-phishing');
-    ok(!A.has('memo.js') && !A.has('labo.css') && A.has('v2/lire.css') && A.has('v2/article.css') && A.has('glossaire-art.js'), `11 ${lang} un article charge v2/lire.css, v2/article.css et glossaire-art.js, ni memo.js ni labo.css`);
+    ok(!A.has('memo.js') && !A.has('labo.css') && A.has('v3/lire.css') && !A.has('v2/article.css') && A.has('glossaire-art.js'), `11 ${lang} un article charge v3/lire.css (lot 5 de la V3) et glossaire-art.js, ni memo.js ni labo.css`);
   }
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]), nf = rd('404.html');
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(nf).length > 0 && vs(nf).every(v => v === VER), `11 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(nf).length})`);

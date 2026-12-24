@@ -2,7 +2,7 @@
    Glossaire dans les articles (lot F5 : sorti de glossaire.js, chargé avec les articles seulement).
    - la première apparition de chaque terme devient un bouton discret : un clic affiche la définition dans une petite bulle ;
    - encadré « Définition » du premier terme repéré dans le corps (texte du glossaire, rien de nouveau).
-   Termes et textes : glossaire.js (CY.GLOSSARY), glossaire-fr.js ou glossaire-en.js. Styles : v2/article.css.
+   Termes et textes : glossaire.js (CY.GLOSSARY), glossaire-fr.js ou glossaire-en.js. Styles : v3/lire.css (lot 5 de la V3).
    Rien n'est envoyé ni enregistré : tout se passe dans la page.
    ========================================================= */
 (function(){
@@ -12,7 +12,7 @@ const {esc} = CY;
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 const G = CY.GLOSSARY, tx = k => G.tx(k), items = () => G.items(), byId = id => G.byId(id);
 
-const SKIP = 'h1, h2, h3, h4, a, button, code, pre, kbd, figure, .meta, .crumbs, .sources, .kicker, .art-share, .gl-term, .c-co-def, .c-co-k, script, style';
+const SKIP = 'h1, h2, h3, h4, a, button, code, pre, kbd, figure, .meta, .crumbs, .sources, .kicker, .art-share, .gl-term, .c-co-def, .c-co-k, .cc-objectifs, script, style';
 const MAX = 12;
 const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, '[\'’]').replace(/\s+/g, '[\\s\\u00a0\\u202f]+').replace(/-/g, '[-\\u2011]');
 function pattern(x){
@@ -70,7 +70,7 @@ function openPop(b){
   closePop(false);
   opener = b; b.setAttribute('aria-expanded', 'true');
   pop = document.createElement('div');
-  pop.className = 'v2 c-gl-pop gl-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', tx('def') + ' : ' + x.name);
+  pop.className = 'v3 c-gl-pop gl-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', tx('def') + ' : ' + x.name);
   pop.innerHTML = `<div class="c-gl-poph"><strong>${esc(x.name)}</strong><button type="button" class="gl-x c-gl-x" aria-label="${esc(tx('close'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>${esc(x.def)}</p><a class="c-ar-lnk" href="#glossaire" data-gl-go="${x.id}">${tx('see')} <span aria-hidden="true">→</span></a>`;
   document.body.appendChild(pop);
   const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, m = 16;

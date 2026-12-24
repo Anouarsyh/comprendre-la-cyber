@@ -94,7 +94,7 @@ const t = k => CY.t(k);
 function minOf(id){
   const x = F[id]; if (!x) return null;
   if (x.min) return {n: x.min, about: true};
-  if (x.f === 'a'){ const a = CY.D().ARTICLES.find(y => 'article-' + y.slug === id); return a ? {n: CY.readMin(a.corps), about: false} : null; }
+  if (x.f === 'a'){ const a = CY.D().ARTICLES.find(y => 'article-' + y.slug === id); return a ? {n: a.min, about: false} : null; }
   const s = CY.MEMO && CY.MEMO.sheet && CY.MEMO.sheet(id);
   return s ? {n: CY.readMin([s.t, s.sub, s.intro, ...s.blocks.map(b => b[0] + ' ' + b[1].join(' ')), s.key].join(' ')), about: false} : null;
 }
@@ -123,11 +123,6 @@ CY.REL = REL;
 /* lot F7 : jeux à deux ou en défi par lien (CY.PLAY) et libellés des niveaux (LV) : dans app.js depuis le lot 4 de la V3 (accueil) */
 /* fiche mémo d'un article (lot F5 : memo.js n'est plus chargé sur les articles) */
 CY.ficheOf = id => Object.keys(ART).find(k => ART[k] === id) || '';
-/* onglets de Lire (styles : v2/coque.css) */
-CY.lireTabs = cur => `<nav class="c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${[['articles', CY.D().ARTICLES.length], ['fiches', Object.keys(MEMO).length], ['glossaire']].map(([r, n], i) => `<a href="#${r}"${r === cur ? ' aria-current="page"' : ''}>${CY.esc(t('cTabs')[i])}${n ? ` <span>${n}</span>` : ''}</a>`).join('')}</nav>`;
-
-CY.hooks.push(h => {
-  const hd = h === 'glossaire' && document.querySelector('#main .page-h'); if (!hd || document.querySelector('#main .c-tabl')) return;
-  hd.insertAdjacentHTML('afterend', `<div class="v2 c-tabw" data-univers="comprendre">${CY.lireTabs('glossaire')}</div>`);
-});
+/* lot 5 de la V3 : sous-navigation de Comprendre (articles, parcours, fiches, glossaire), sur #articles, #fiches, #glossaire et #debuter (styles : v3/components.css, .cc-filtres) */
+CY.lireTabs = cur => { const n = {articles: CY.D().ARTICLES.length, debuter: (CY.PC_IDS || []).length, fiches: Object.keys(MEMO).length}; return `<nav class="cc-filtres cc-lire-nav c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${t('uC')[2].map(([r, nm]) => `<a class="cc-filtre" href="#${r}"${r === cur ? ' aria-current="page"' : ''}>${CY.esc(nm)}${n[r] ? ` <span class="cc-filtre__n">${n[r]}</span>` : ''}</a>`).join('')}</nav>`; };
 })();

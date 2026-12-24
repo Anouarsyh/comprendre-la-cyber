@@ -23,11 +23,12 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
+/* lot 5 de la V3 : extras.js n'existe plus (« L'essentiel » et sources dans articles/<langue>/<slug>.js, sans effet sur ces tests). */
 /* Les scripts partagent le même contexte, comme les balises <script> de index.html. */
 /* lot F6 : les libellés français du gabarit d'outil sont dans v2/outil.js (chargé avec les pages d'outil), les anglais dans data-en.js. */
 /* lot F7 : data-en.js après app.js, comme dans le navigateur (chargé à la demande) : il complète aussi la liste anglaise des jeux pédagogiques
    (« Désamorcez la fraude »), qui n'existe qu'une fois ui-text.js chargé ; v2/jeu.js : libellés du gabarit de jeu, dans les deux langues. */
-['data.js', 'ui-text.js', 'app.js', 'data-en.js', 'extras.js', 'v2/outil.js', 'v2/jeu.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
+['data.js', 'ui-text.js', 'app.js', 'data-en.js', 'v2/outil.js', 'v2/jeu.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
 const UI = ctx.CY && ctx.CY.UI;
 assert.ok(UI && UI.fr && UI.en, 'app.js exposes CY.UI with fr and en');
 /* copies made in this realm, so assert.deepEqual compares plain arrays */
