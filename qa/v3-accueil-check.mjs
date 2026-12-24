@@ -210,7 +210,9 @@ for (const lang of ['fr', 'en']) {
   const sims = $$('#simulations .cc-u-lignes > li').map(li => li.dataset.id);
   ok(sims.length >= 7 && sims.every(id => SIM.includes(id) && CY.ROUTES[id]), `4 ${lang} simulations et labos : ${sims.length} contenus existants (${sims.join(', ')})`);
   const games = $('#p-jeux li[data-id]'), modes = $('#p-jeux .cc-card-jeu .cc-mode').map(m => m.dataset.mode), casual = $('#p-detente li[data-id]');
-  ok($$('#p-jeux .cc-card-jeu').length === 3 && modes.includes('defi') && games.length >= 10 && games.every(li => /Solo|duo|défi|challenge/i.test(txt(li))), `4 ${lang} jeux et défis : ${games.length} jeux, chacun avec son mode (solo, duo ou défi)`);
+  ok($('#p-jeux .cc-card-jeu').length === 3 && modes.includes('defi') && games.length >= 10 && games.every(li => /Solo|duo|défi|challenge/i.test(txt(li))), `4 ${lang} jeux pédagogiques : ${games.length} jeux, chacun avec son mode`);
+  ok(casual.length === 4 && casual.every(li => li.querySelector('.cc-card-jeu__decor svg') && li.querySelector('.cc-card-jeu__titre a')) && $('#main .cc-u-bandeau nav a[href="#pratiquer/p-detente"]').length === 1,
+    `4 ${lang} jeux de détente : ${casual.length} expériences distinctes, section séparée et accès direct`);
   const box = $('#main .cc-u-outils'), lv = box.querySelector('[data-f="lv"]');
   const vis = () => $$('#main li[data-id]:not([hidden])').map(li => li.dataset.id);
   ok(lv && lv.querySelectorAll('.cc-filtre').length === 4 && box.querySelector('[data-f="th"]'), `4 ${lang} filtres par niveau (${[...lv.querySelectorAll('.cc-filtre')].map(b => txt(b).replace(/\s*\d+$/, '')).join(', ')}) et par thème`);
