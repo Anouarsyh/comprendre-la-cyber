@@ -1,14 +1,9 @@
-/* v3/coque.css · Refonte V3, lot 3 « Expérience globale » : la coque commune à toutes les routes, sur les composants de
-   components.css (barre du haut, panneau d'univers, tiroir, menu). Zones .v3.cc-coque en display: contents (la barre reste
-   collante au défilement de la page). Ici seulement ce qui est propre à la coque : disposition de la barre, langue, menu du thème,
-   barre du bas (mobile), tiroir, pied de page, bloc d'avis, pages d'entrée provisoires #comprendre et #pratiquer.
-   Valeurs : v3/tokens.css. Contrôle : qa/v3-shell-check.mjs. Charte : docs/redesign/DESIGN-SYSTEM.md § 6.5, § 9, § 10. */
+/* v3/coque.css · V3 : coque commune (barre du haut, panneaux, tiroir, barre du bas, pied, avis). Explications : docs/redesign/DESIGN-SYSTEM.md, qa/v3-shell-check.mjs */
 .v3.cc-coque { display: contents; }
 :root { scroll-padding-block-start: calc(var(--h-topbar) + var(--sp-3)); }
 :root.cc-sans-defil { overflow: hidden; }
 :root .cc-fondu { animation: cc-vt-sort var(--d-moyen) var(--ease-sortie) reverse both; }
 
-/* ---------- barre du haut ---------- */
 .v3 .cc-topbar { view-transition-name: cc-haut; }
 .v3 .cc-topbar__in { gap: var(--sp-2); }
 .v3 .cc-marque { flex: none; }
@@ -43,7 +38,6 @@
   .v3 .cc-marque { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 6em; white-space: normal; line-height: 1; font-size: 1.125rem; }
 }
 
-/* ---------- barre du bas (moins de 1 024 px) ---------- */
 .v3 .cc-barre-bas { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--z-collant); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block-end: env(safe-area-inset-bottom); background: var(--bg); border-block-start: var(--trait) solid var(--line); view-transition-name: cc-bas; }
 .v3 .cc-barre-bas__l { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-inline-size: 0; min-block-size: 56px; padding: var(--sp-05) 2px; border: 0; border-radius: 0; background: none; color: var(--text-2); font-size: var(--fs-label); font-weight: var(--fw-moyen); line-height: 1.2; text-decoration: none; }
 .v3 .cc-barre-bas__l span { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -55,7 +49,6 @@
 :root:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, [contenteditable="true"]):focus) .v3 .cc-barre-bas { display: none; }
 @media (min-width: 1024px) { .v3 :is(.cc-barre-bas, .cc-barre-bas__espace, .cc-tiroir, .cc-voile) { display: none; } }
 
-/* ---------- tiroir (moins de 1 024 px) ---------- */
 .v3 .cc-tiroir__hd .cc-marque { font-size: 1.25rem; }
 .v3 .cc-tiroir__groupe .cc-label { padding-inline: var(--sp-1); margin-block-end: var(--sp-05); }
 .v3 .cc-tiroir__groupe a[aria-current] { background: var(--u-teinte); font-weight: var(--fw-gras); box-shadow: inset var(--trait-fort) 0 0 var(--u-accent); }
@@ -63,7 +56,6 @@
 .v3 .cc-tiroir .cc-segment button { min-block-size: calc(var(--cible) - 2 * var(--sp-05)); padding: 0 var(--sp-2); border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); font-size: var(--fs-meta); font-weight: var(--fw-moyen); }
 .v3 .cc-tiroir .cc-segment button[aria-pressed="true"] { background: var(--text); color: var(--text-inverse); }
 
-/* ---------- pied de page ---------- */
 .v3 .cc-pied { margin-block-start: var(--sp-section); border-block-start: var(--trait) solid var(--line); background: var(--bg-creux); color: var(--text-2); font-size: var(--fs-meta); }
 .v3 .cc-pied__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--col-gap); padding-block: var(--sp-8) var(--sp-5); }
 .v3 .cc-pied__marque { grid-column: 1 / -1; display: grid; gap: var(--sp-1); align-content: start; }
@@ -80,7 +72,6 @@
   .v3 .cc-pied a { min-block-size: 32px; }
 }
 
-/* ---------- avis sous un contenu (lien vers un formulaire public, rien n'est envoyé par le site) ---------- */
 .v3.vf { margin-block-start: var(--sp-8); }
 .v3 .vf-in { display: grid; gap: var(--sp-2); padding-block: var(--sp-4) 0; border-block-start: var(--trait) solid var(--line); }
 .v3 .vf-q { font-weight: var(--fw-gras); }
@@ -89,17 +80,6 @@
 .v3 .vf-btn:hover { background: var(--bg-creux); border-color: var(--text); color: var(--text); text-decoration: none; }
 .v3 .vf-note { font-size: var(--fs-meta); color: var(--text-3); }
 
-/* ---------- pages d'entrée provisoires des univers (refaites au lot 4) ---------- */
-.v3.cc-univers { padding-block: var(--sp-5) 0; }
-.v3 .cc-univers__hd { display: grid; gap: var(--sp-2); padding-block: var(--sp-4) var(--sp-8); }
-.v3 .cc-univers__liste { display: grid; gap: var(--sp-6) var(--col-gap); }
-.v3 .cc-univers__sim { margin-block-start: var(--sp-section); display: grid; gap: var(--sp-2); }
-.v3 .cc-univers__sim ul { display: grid; gap: 0; border-block-start: var(--trait) solid var(--line); }
-.v3 .cc-univers__sim a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-2); align-items: center; min-block-size: var(--cible); padding-block: var(--sp-1); border-block-end: var(--trait) solid var(--line); color: var(--text); text-decoration: none; }
-.v3 .cc-univers__sim a:hover { color: var(--u-accent-texte); text-decoration: underline; }
-.v3 .cc-univers__sim a span { color: var(--text-3); font-size: var(--fs-meta); }
-@media (min-width: 768px) { .v3 .cc-univers__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* ---------- mouvement réduit, impression ---------- */
 @media (prefers-reduced-motion: reduce) { :root .cc-fondu { animation: none; } }
 @media print { .v3 :is(.cc-topbar, .cc-barre-bas, .cc-barre-bas__espace, .cc-tiroir, .cc-voile, .cc-pied), .v3.vf { display: none !important; } }
+.v3 .c-fill { fill: currentColor; stroke: none; }

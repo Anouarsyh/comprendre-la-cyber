@@ -1,7 +1,4 @@
-/* v3/tokens.css · Refonte V3 : seule source des valeurs (lot 2), branchée sur tout le site au lot 3.
-   Déclarés sur :root (tout le site, couches v1 et v2 en alias) et sur chaque zone .v3. Thème : data-theme de <html>
-   (light par défaut, dark, auto ; « terminal » encore enregistré = dark, P-1). Univers : data-univers de <html> ou d'un bloc.
-   Rôles, raisons et contrastes : docs/redesign/DESIGN-SYSTEM.md · contrôles : qa/v3-tokens-check.mjs, qa/v3-shell-check.mjs */
+/* v3/tokens.css · V3 : seule source des valeurs (thèmes light, dark, auto ; univers ; mouvement). Charte : docs/redesign/DESIGN-SYSTEM.md ; contrastes : qa/v3-contrastes.txt */
 :root, .v3 {
   color-scheme: light;
   --font-titre: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -191,59 +188,6 @@
   }
 }
 
-/* Contrastes vérifiés (clair, sombre, auto-sombre × Comprendre, Pratiquer) :
-   @contraste --text / --bg 4.5
-   @contraste --text / --bg-creux 4.5
-   @contraste --text / --surface 4.5
-   @contraste --text / --surface-haute 4.5
-   @contraste --text / --u-teinte 4.5
-   @contraste --text / --u-surface 4.5
-   @contraste --text-2 / --bg 4.5
-   @contraste --text-2 / --bg-creux 4.5
-   @contraste --text-2 / --surface 4.5
-   @contraste --text-2 / --u-teinte 4.5
-   @contraste --text-2 / --u-surface 4.5
-   @contraste --text-3 / --bg 4.5
-   @contraste --text-3 / --bg-creux 4.5
-   @contraste --text-3 / --surface 4.5
-   @contraste --text-3 / --u-teinte 4.5
-   @contraste --text-3 / --u-surface 4.5
-   @contraste --u-accent-texte / --bg 4.5
-   @contraste --u-accent-texte / --bg-creux 4.5
-   @contraste --u-accent-texte / --surface 4.5
-   @contraste --u-accent-texte / --u-teinte 4.5
-   @contraste --u-accent-texte / --u-surface 4.5
-   @contraste --u-accent-fort / --bg 4.5
-   @contraste --u-accent-fort / --surface 4.5
-   @contraste --on-accent / --u-accent 4.5
-   @contraste --on-accent / --u-accent-fort 4.5
-   @contraste --u-accent / --bg 3
-   @contraste --u-accent / --surface 3
-   @contraste --line-strong / --bg 3
-   @contraste --line-strong / --surface 3
-   @contraste --line-strong / --bg-creux 3
-   @contraste --focus / --bg 3
-   @contraste --focus / --surface 3
-   @contraste --focus / --bg-creux 3
-   @contraste --focus / --u-teinte 3
-   @contraste --focus / --u-surface 3
-   @contraste --succes / --succes-bg 4.5
-   @contraste --succes / --bg 4.5
-   @contraste --succes / --surface 4.5
-   @contraste --alerte / --alerte-bg 4.5
-   @contraste --alerte / --bg 4.5
-   @contraste --alerte / --surface 4.5
-   @contraste --erreur / --erreur-bg 4.5
-   @contraste --erreur / --bg 4.5
-   @contraste --erreur / --surface 4.5
-   @contraste --info / --info-bg 4.5
-   @contraste --info / --bg 4.5
-   @contraste --info / --surface 4.5
-   @contraste --text / --succes-bg 4.5
-   @contraste --text / --alerte-bg 4.5
-   @contraste --text / --erreur-bg 4.5
-   @contraste --text / --info-bg 4.5
-   @contraste --text-inverse / --text 4.5 */
 
 [data-univers="comprendre"], :where([data-univers="comprendre"]) .v3:not([data-univers]) {
   --u-accent: var(--bleu);

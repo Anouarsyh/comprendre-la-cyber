@@ -1,6 +1,4 @@
-/* tokens.css · couche v1 « Fusion », réduite au lot 3 de la V3 à des alias vers v3/tokens.css (seule source des valeurs) :
-   les feuilles pas encore refaites prennent la palette, les thèmes et l'univers V3 sans être réécrites. Retrait : lot 8.
-   Noms partagés avec la V3 (--surface, --focus, --fs-h1…, --lh-ui, --ease-standard, --z-toast) : définis par v3/tokens.css seul. */
+/* tokens.css · couche v1 réduite à des alias vers v3/tokens.css (lot 3 de la V3) ; retrait au lot 8. */
 :root {
   --font-editorial: var(--font-titre); --font-text: var(--font-texte); --font-lab: var(--font-mono);
   --fs-h2-article: clamp(1.625rem, 1.45rem + .6vw, 2rem);

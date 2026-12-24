@@ -71,7 +71,11 @@ async function boot(lang) {
   w.fetch = () => Promise.reject(new Error('offline'));
   w.scrollTo = () => {}; w.Worker = class { postMessage() {} terminate() {} }; w.Element.prototype.scrollIntoView = function () {};
   w.localStorage.setItem('cyber-lang', JSON.stringify(lang));
-  for (const m of html.matchAll(/<script src="([^"?]+)/g)) {
+  /* comme dans le navigateur, data-en.js (chargé à la demande) s'exécute après ui-text.js : sinon les ajouts anglais qui supposent UI_TEXT
+     (Désamorcez la fraude) manquaient aux pages statiques anglaises (corrigé au lot 4 de la V3) */
+  const srcs = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]), en = srcs.indexOf('data-en.js');
+  if (en >= 0 && srcs.indexOf('ui-text.js') > en) { srcs.splice(en, 1); srcs.splice(srcs.indexOf('ui-text.js') + 1, 0, 'data-en.js'); }
+  for (const m of srcs.map(s => [, s])) {
     const sc = w.document.createElement('script');
     sc.textContent = fs.readFileSync(path.join(ROOT, m[1]), 'utf8');
     w.document.body.appendChild(sc);
@@ -125,11 +129,11 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   /* lot 3 de la V3 : même coque que l'application (barre du haut, univers, langue, pied de page, barre du bas), lisible sans JavaScript ;
      univers de la page fixé ici (data-statique : theme.js ne le recalcule pas) */
   const st = r => idSet.has(r) ? `${d2}${r}/` : spa(r);
-  const univ = /^(articles|fiches|glossaire|debuter)$|^(article|fiche)-/.test(id || '') ? 'comprendre' : /^(outils|jeux)$|^(outil|jeu)-/.test(id || '') ? 'pratiquer' : 'transverse';
-  const UL = [[hub('articles'), st('debuter'), st('fiches'), st('glossaire')], [hub('outils'), hub('jeux'), spa('pratiquer/simulations')]];
+  const univ = /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-/.test(id || '') ? 'comprendre' : /^(pratiquer|outils|jeux)$|^(outil|jeu)-/.test(id || '') ? 'pratiquer' : 'transverse';
+  const UL = [[hub('articles'), st('debuter'), st('fiches'), st('glossaire')], [hub('outils'), hub('jeux'), idSet.has('pratiquer') ? `${d2}pratiquer/#simulations` : spa('pratiquer/simulations')]];
   const cur = (k, h) => h === id ? ' aria-current="page"' : k === univ ? ' aria-current="true"' : '';
   const col = (k, h, L) => `<nav aria-labelledby="fc-${k}"><h2 id="fc-${k}">${h}</h2><ul class="cc-pied__l">${L.map(([href, n]) => `<li><a href="${href}"${/^https:/.test(href) ? ' rel="noopener noreferrer"' : ''}>${n}</a></li>`).join('')}</ul></nav>`;
-  const bb = [[spa('accueil'), ''], [spa('comprendre'), 'comprendre'], [spa('pratiquer'), 'pratiquer'], [d2 || './', 'sommaire'], [st('aide'), 'aide']];
+  const bb = [[spa('accueil'), ''], [st('comprendre'), 'comprendre'], [st('pratiquer'), 'pratiquer'], [d2 || './', 'sommaire'], [st('aide'), 'aide']];
   const langHref = depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/';
   const langs = ['fr', 'en'].map(l => l === lang ? `<span aria-current="true" lang="${l}">${l.toUpperCase()}</span>` : `<a href="${langHref}" hreflang="${l}" lang="${l}">${l.toUpperCase()}<span class="sr">, ${t.other}</span></a>`).join('<span class="cc-langue__sep" aria-hidden="true">|</span>');
   return `<!DOCTYPE html>
@@ -160,7 +164,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
-${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css'].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${/^(fiche-|fiches$)/.test(id || '') ? `<link rel="stylesheet" href="${u}pro.css?v=${VER}">\n` : ''}${/^(aide|debuter)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer)$/.test(id || '') ? ['v3/univers.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${/^(fiche-|fiches$)/.test(id || '') ? `<link rel="stylesheet" href="${u}pro.css?v=${VER}">\n` : ''}${/^(aide|debuter)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -169,7 +173,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
   <a class="cc-skip" href="#main">${t.skip}</a>
   <div class="cc-container cc-container--large"><div class="cc-topbar__in">
     <a class="cc-marque" href="${spa('accueil')}">${t.site}</a>
-    <nav class="cc-nav" aria-label="${t.tab}"><a class="cc-nav__univers" href="${spa('comprendre')}"${cur('comprendre', '')}>${t.u[0]}</a><a class="cc-nav__univers" href="${spa('pratiquer')}"${cur('pratiquer', '')}>${t.u[1]}</a><a class="cc-nav__univers" href="${st('aide')}"${id === 'aide' ? ' aria-current="page"' : ''}>${t.nv[4]}</a></nav>
+    <nav class="cc-nav" aria-label="${t.tab}"><a class="cc-nav__univers" href="${st('comprendre')}"${cur('comprendre', 'comprendre')}>${t.u[0]}</a><a class="cc-nav__univers" href="${st('pratiquer')}"${cur('pratiquer', 'pratiquer')}>${t.u[1]}</a><a class="cc-nav__univers" href="${st('aide')}"${id === 'aide' ? ' aria-current="page"' : ''}>${t.nv[4]}</a></nav>
     <div class="cc-topbar__outils"><div class="cc-langue" role="group" aria-label="${t.langLbl}">${langs}</div></div>
   </div></div>
 </header>
@@ -210,6 +214,8 @@ const ids = [
   ...(R.glossaire ? ['glossaire'] : []),
   ...(R.debuter ? ['debuter'] : []),
   ...(R.aide ? ['aide'] : []),
+  /* lot 4 de la V3 : pages d'entrée des univers, sans recherche ni filtres */
+  ...['comprendre', 'pratiquer'].filter(r => R[r]),
   ...(R.fiches ? ['fiches', ...Object.keys(R).filter(r => r.startsWith('fiche-'))] : [])
 ];
 const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
@@ -221,18 +227,18 @@ const HOME = {};             // lang -> promesse, action principale et trois por
 for (const lang of LANGS) {
   const { w, go, errors } = lang === 'fr' ? app : await boot(lang);
   const t = T[lang];
-  /* accueil (lot F4) : la promesse, l'action principale (Débuter), « Ça m'arrive maintenant » et les trois portes, repris dans le
-     sommaire de la langue (son titre devient un paragraphe : le sommaire a son propre h1) ; le questionnaire demande JavaScript */
   await go('accueil');
   TABS[lang] = [...w.document.querySelectorAll('#tabbar .cc-barre-bas__l')].map(a => (a.querySelector('svg') || {}).outerHTML || '');
   TABS[lang][3] = w.CY.svgi('formats');
-  { const m = w.document.querySelector('#main'), home = m.querySelector('.c-home'), hero = home && home.querySelector('.c-h-hero'), doors = home && home.querySelector('.c-h-doors');
-    if (!hero || !doors) allErrors.push(`${lang}/accueil : promesse ou portes absentes`);
+  /* lot 4 de la V3 : l'accueil V3 (promesse, illustration, deux univers, quatre temps, sélection, aperçus) repris dans le sommaire ;
+     son titre devient un paragraphe (le sommaire a son propre h1) ; « Par où commencer ? » demande JavaScript et n'est pas repris */
+  { const m = w.document.querySelector('#main'), home = m.querySelector('.cc-acc');
+    if (!home || !home.querySelector('.cc-acc-hero') || !home.querySelector('.cc-acc-portes') || !home.querySelector('[data-ill="apercus"] .cc-card-jeu')) allErrors.push(`${lang}/accueil : promesse, univers ou aperçus absents`);
     else {
       const box = home.cloneNode(true), h1 = box.querySelector('h1'), p = w.document.createElement('p');
       p.className = h1.className; p.innerHTML = h1.innerHTML; h1.replaceWith(p);
-      box.querySelectorAll('.c-h-q, .c-h-pic').forEach(n => n.remove());
-      box.querySelector('.c-h-hero').removeAttribute('aria-labelledby');
+      const q = box.querySelector('.cc-acc-q'); if (q) q.closest('section').remove();
+      box.querySelector('.cc-acc-hero').removeAttribute('aria-labelledby');
       HOME[lang] = clean(box, { depth: 1, lang, pages: idSet }).outerHTML;
     } }
   for (const id of ids) {
@@ -241,7 +247,7 @@ for (const lang of LANGS) {
     if (main.querySelector('.oops')) { allErrors.push(`${lang}/${id}: page d'erreur au rendu`); continue; }
     const title = doc.title;
     const h1 = (main.querySelector('h1') || {}).textContent || title;
-    const descEl = main.querySelector('.chapo') || main.querySelector('.c-ar-chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l');
+    const descEl = main.querySelector('.chapo') || main.querySelector('.c-ar-chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l') || main.querySelector('.cc-u-bandeau .cc-chapo');
     const desc = clip(descEl ? descEl.textContent : h1, 300);
     const k = kind(id);
     const ctx = { depth: 2, lang, pages: idSet };
@@ -289,7 +295,7 @@ for (const lang of LANGS) {
       if (t6) body = `<div class="v2 c-t6" data-univers="pratiquer">\n${body}\n</div>`;
       if (g7) body = `<div class="v2 c-g7" data-univers="pratiquer">\n${body}\n</div>`;
     } else {
-      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
+      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;

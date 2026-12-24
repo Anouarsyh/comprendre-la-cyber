@@ -1,7 +1,4 @@
-/* Applique le réglage d'affichage et l'univers avant le premier affichage (pas de flash). Fichier à part : la CSP interdit le script en ligne.
-   Réglages (lot 3 de la V3) : Clair (défaut, data-theme="light" de la page), Sombre, Auto (résolu ici comme dans app.js).
-   Terminal est retiré : une valeur « terminal » encore enregistrée devient « dark » (P-1). Couleurs de la barre du navigateur
-   = TH_COLOR d'app.js = --bg de v3/tokens.css. Univers d'après l'adresse (même table que univOf d'app.js, en plus court) ; pages statiques et 404.html : fixé dans la page (data-statique). */
+/* theme.js · réglage d'affichage (light, dark, auto ; « terminal » enregistré → dark) et univers posés avant le premier affichage, sans flash ; la CSP interdit le script en ligne. Détails : ARCHITECTURE.md, V3-18. */
 try {
   var d = document.documentElement, t = localStorage.getItem('cyber-theme'), c = {light: '#F7F6F2', dark: '#12161F'};
   if (t === 'terminal') { t = 'dark'; localStorage.setItem('cyber-theme', t); }

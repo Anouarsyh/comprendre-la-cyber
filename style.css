@@ -1,6 +1,4 @@
 /* style.css · couche v1 (pages pas encore refaites), alias vers les jetons V3 (tokens.css). Coque, pied de page et transitions : v3/coque.css, v3/motion.js (lot 3). Retrait : lot 8. */
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg2:var(--surface); --bg3:var(--surface-elevated);
   --ink:var(--text-primary); --mute:var(--text-secondary); --faint:var(--text-secondary);

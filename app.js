@@ -73,8 +73,6 @@ const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
 const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
 const FAMS = () => [['edu', t('gEdu'), 'jeux-pedagogiques', GAMES().map(x => x.id)], ['fun', t('gFun'), 'jeux-detente', FUN().map(x => x.id)]];
 const famOf = id => (FAMS().find(F => F[3].includes(id)) || [''])[0];
-const COVERS = {};
-const cover = slug => COVERS[slug] || 'images/' + slug + '.svg';
 
 function item(id){
   if (id.startsWith('article-')){
@@ -224,8 +222,6 @@ const ICONS = {
  'outil-mdp':'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>',
  'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>',
  'outil-labo':'<path d="M9 3h6M10 3v6L4.5 18.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
- 'fam-edu':'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2.5 2.2 9.5 2.2 12 0v-5"/><path d="M22 9v5"/>',
- 'fam-fun':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.9 2 5.1 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
  'articles':'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
  'outils':'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
  'jeux':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
@@ -249,7 +245,6 @@ Object.assign(ICONS, {
 Object.assign(ICONS, {
  'essayer':'<path d="m5 4 6.5 16 2.3-6.7L20.5 11z"/><path d="m14 14 5.5 5.5"/>',
  'decouvrir':'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
- 'entreprise':'<path d="M4 21V6l7-3v18M11 9h8v12M3 21h18"/><path d="M7 8v.01M7 12v.01M7 16v.01M15 13v.01M15 17v.01"/>',
  'reperer-phishing':'<circle cx="15" cy="4" r="1.5"/><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"/><path d="m3.8 14 2.2-2.2 2.2 2.2"/>',
  'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
  'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>'
@@ -330,9 +325,11 @@ Object.assign(UI.fr, {
   oD:'Découvrir',
   hLead:'Des gestes simples pour protéger vos comptes, repérer les arnaques et savoir quoi faire si ça arrive, sans jargon.',
   hGo:'Commencer le parcours', hGoOn:(n, m) => `Reprendre le parcours · étape ${n} sur ${m}`, hHelp:'Ça m’arrive maintenant',
-  hTrust:'Sans compte ni traceur : tout se passe dans votre navigateur.',
-  dT:'Lire, essayer, jouer', dL:'Trois portes, chacune avec de quoi commencer en douceur.',
-  doors:[['Lire', 'Des articles courts et sourcés, sans jargon.', 'Tous les articles'], ['Outils', 'Des outils qui tournent dans votre navigateur : rien n’est envoyé.', 'Tous les outils'], ['Jeux', 'Des jeux pour prendre les bons réflexes, à votre rythme.', 'Tous les jeux']],
+  hTrust:'Sans compte ni traceur : tout se passe dans votre navigateur.', hK:'Contenus personnels, à visée pédagogique',
+  uLbl:'Les deux univers', uGo:n => `Explorer ${n}`, uSt:['articles', 'étapes de parcours', 'outils', 'jeux et simulations'],
+  eT:'Une progression en quatre temps',
+  eL:[['Découvrir', 'Trois questions pour savoir par où commencer.', 'accueil/h-q'], ['Comprendre', 'Des articles courts et sourcés, à lire en quelques minutes.', 'comprendre'], ['Expérimenter', 'L’outil ou le jeu qui va avec, juste après la lecture.', 'pratiquer'], ['Maîtriser', 'Un quiz à la fin de chaque article, puis les simulations.', 'pratiquer/simulations']],
+  sT:'À lire', sAll:'Tous les articles', pT:'Pour pratiquer', pL:'Deux outils et trois jeux pour commencer. Tout se passe dans votre navigateur.', pAll:'Tout Pratiquer', LV:['Débutant', 'Intermédiaire', 'Avancé'],
   qT:'Par où commencer ?', qL:'Trois questions, une proposition. Vos réponses restent dans cette page : rien n’est envoyé ni enregistré.',
   qs:[['Qu’est-ce qui vous amène ?', ['Il m’arrive quelque chose maintenant', 'Je veux prendre de bons réflexes', 'Je travaille dans l’informatique ou la sécurité']], ['Combien de temps avez-vous ?', ['Quelques minutes', 'Une heure environ']], ['Vous préférez…', ['Lire', 'Essayer un outil', 'Jouer']]],
   qWait:'Répondez aux questions : la proposition s’affiche ici.', qMore:'Encore une question, et la proposition s’affiche.', qK:'Notre proposition', qReset:'Effacer mes réponses',
@@ -343,9 +340,9 @@ const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
 const otag = (k, txt, same) => `<span class="otag"${k < 0 ? '' : ` data-o="${ORIENT[k][0]}"`}${same ? ' aria-hidden="true"' : ''}><i></i><b${same ? ' class="sr"' : ''}>${k < 0 ? t('fSite') : t(ORIENT[k][1])}</b>${txt ? ' · ' + txt : ''}</span>`;
 const PC_IDS = ['phishing', 'mdp', 'mfa', 'sauvegarde', 'piratage', 'fraude', 'ia', 'mots'];
 const pcDone = () => { const v = store.get('cyber-parcours', null); return v && Array.isArray(v.done) ? PC_IDS.filter(x => v.done.includes(x)) : []; };
-const DOORS = [['articles', 'comprendre', ['article-reperer-phishing', 'article-compte-pirate-premiere-heure', 'article-mots-de-passe-longs']],
-  ['outils', 'pratiquer', ['outil-mdp', 'outil-3d']], ['jeux', 'pratiquer', ['jeu-phishing', 'jeu-verifier']]];
-const DMIN = {'outil-mdp':2, 'outil-3d':5, 'jeu-phishing':10, 'jeu-verifier':8};
+const pcGo = () => { const done = pcDone(), cur = PC_IDS.find(x => !done.includes(x)); return done.length && cur ? [`#debuter/pc-${cur}`, t('hGoOn')(PC_IDS.indexOf(cur) + 1, PC_IDS.length)] : ['#debuter', t('hGo')]; };
+const SEL = ['article-reperer-phishing', 'article-compte-pirate-premiere-heure', 'article-faux-conseiller-bancaire'];
+const PLAY = {'jeu-fraude':'duo', 'jeu-phishing':'defi'};
 const QPICK = {easy:['article-reperer-phishing', 'outil-mdp', 'jeu-phishing'], pro:['article-cycle-vulnerabilites', 'outil-vulns', 'jeu-triage']};
 function qProp(a){
   if (a[0] === 0) return ['#aide', t('qAide'), 'aide'];
@@ -354,28 +351,34 @@ function qProp(a){
   const k = a[0] === 2 ? 'pro' : 'easy', x = item(QPICK[k][a[2]]);
   return x && [x.href, x.t, k];
 }
+const ARR = '<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const lvl = n => n ? `<span class="cc-niveau" data-n="${n}"><span class="cc-niveau__reperes" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('LV')[n - 1])}</span>` : '';
+const edito = (x, n, dur, lbl, hn = 'h3', fig = '') => `<article class="cc-card-edito">${fig ? `<div class="cc-card-edito__fig">${fig}</div>` : ''}<p class="cc-label cc-label--univers">${esc(lbl)}</p><${hn} class="cc-card-edito__titre"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="cc-card-edito__chapo">${esc(x.d)}</p><p class="cc-meta">${lvl(n)}${dur ? `<span>${esc(dur)}</span>` : ''}</p></article>`;
+const tete = (id, h, all, href, l) => `<div class="cc-acc-tete"><div class="cc-stack"><h2 id="${id}">${esc(h)}</h2>${l ? `<p class="cc-chapo">${esc(l)}</p>` : ''}</div>${all ? `<a class="cc-btn cc-btn--discret" href="${href}">${esc(all)} ${ARR}</a>` : ''}</div>`;
 function home(){
-  const A = D().ARTICLES, done = pcDone(), cur = PC_IDS.find(x => !done.includes(x)), n = [A.length, TOOLS().length, GAMES().length + FUN().length];
-  const go = done.length && cur ? [`#debuter/pc-${cur}`, t('hGoOn')(PC_IDS.indexOf(cur) + 1, PC_IDS.length)] : ['#debuter', t('hGo')];
-  const meta = x => x.type === 'article' ? `${t('typ').article} · ${minutes(A.find(a => 'article-' + a.slug === x.id).corps)} ${t('min')}` : `${t('typ')[x.type]}${DMIN[x.id] ? ` · ${t('dAboutH')(DMIN[x.id])}` : ''}`;
-  const Q = t('qs');
-  return `<div class="v2 c-home" data-univers="comprendre">
-  <section class="c-h-hero" aria-labelledby="h-t"><div class="c-h-txt"><h1 class="c-h-h1" id="h-t">${t('heroA')} ${t('heroB')}</h1><p class="c-h-lead">${t('hLead')}</p>
-  <p class="c-h-act"><a class="c-cta" href="${go[0]}">${esc(go[1])} <span aria-hidden="true">→</span></a><a class="c-h-help" href="#aide">${svgi('aide')}<span>${t('hHelp')}</span></a></p><p class="c-h-trust">${t('hTrust')}</p></div>
-  <p class="c-h-pic"><img src="images/accueil.svg" alt="" width="240" height="200" loading="lazy" decoding="async"></p></section>
-  <section class="c-h-sec" aria-labelledby="h-d"><h2 class="c-h-h2" id="h-d">${t('dT')}</h2><p class="c-h-sl">${t('dL')}</p>
-  <ul class="c-h-doors">${DOORS.map(([r, sp, ids], k) => { const [nm, d, all] = t('doors')[k]; return `<li class="c-door" data-univers="${sp}"><h3 class="c-door-t">${svgi(r)}${nm}</h3><p class="c-door-d">${d}</p><ul class="c-door-l">${ids.map(item).filter(Boolean).map(x => `<li><a href="${x.href}"><span class="c-door-m">${esc(meta(x))}</span>${esc(x.t)}</a></li>`).join('')}</ul><a class="c-door-all" href="#${r}">${all} <span class="c-door-n">${n[k]}</span> <span aria-hidden="true">→</span></a></li>`; }).join('')}</ul></section>
-  <section class="c-h-sec c-h-q" aria-labelledby="h-q"><h2 class="c-h-h2" id="h-q">${t('qT')}</h2><p class="c-h-sl">${t('qL')}</p>
-  <div class="c-q">${Q.map(([lg, O], i) => `<fieldset class="c-q-f"><legend>${i + 1}. ${lg}</legend><div class="c-q-o">${O.map((o, j) => `<label class="c-q-c"><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
-  <div class="c-q-r" role="status" aria-live="polite"><p class="c-q-w">${t('qWait')}</p></div><button type="button" class="c-cta2 c-q-x" hidden>${t('qReset')}</button></div></section></div>`;
+  const A = D().ARTICLES, go = pcGo(), S = t('uSt'), N = [A.length, PC_IDS.length, TOOLS().length, GAMES().length + FUN().length], Q = t('qs');
+  const porte = (k, i) => { const [n, d, L] = uTx(k);
+    return `<div class="cc-porte" data-univers="${k}"><p class="cc-label cc-label--univers">${esc(t('uK'))} ${i + 1}</p><h2 class="cc-porte__titre">${esc(n)}</h2><p class="cc-chapo">${esc(d)}</p><p class="cc-porte__stats">${[0, 1].map(j => `<span><b>${N[2 * i + j]}</b> ${esc(S[2 * i + j])}</span>`).join('')}</p><ul class="cc-porte__entrees">${L.slice(0, 3).map(([h, tt, l]) => `<li><a href="#${h}"><strong>${esc(tt)}</strong><span>${esc(l)}</span></a></li>`).join('')}</ul><p><a class="cc-btn cc-btn--secondaire" href="#${k}">${esc(t('uGo')(n))} ${ARR}</a></p></div>`; };
+  return `<div class="v3 cc-acc">
+<section class="cc-container cc-container--large cc-acc-hero" aria-labelledby="h-t"><div class="cc-hero"><div class="cc-stack cc-stack--4"><p class="cc-label cc-entree">${esc(t('hK'))}</p>
+<h1 class="cc-display cc-hero__titre" id="h-t"><span class="cc-entree cc-d1">${t('heroA')}</span> <span class="cc-entree cc-d2">${t('heroB')}</span></h1><p class="cc-chapo cc-entree cc-d3">${t('hLead')}</p>
+<div class="cc-acc-act cc-entree cc-d4"><a class="cc-btn cc-btn--primaire cc-btn--grand" href="${go[0]}">${esc(go[1])} ${ARR}</a><a class="cc-btn cc-btn--discret" href="#aide">${svgi('aide')}<span>${t('hHelp')}</span></a></div><p class="cc-meta cc-entree cc-d4">${t('hTrust')}</p></div>
+<div class="cc-acc-ill" data-ill="accueil"></div></div></section>
+<section class="cc-container cc-container--large cc-acc-portes" aria-label="${esc(t('uLbl'))}">${UNIVS.map(porte).join('')}</section>
+<section class="cc-section cc-container cc-container--large" aria-labelledby="h-e"><h2 id="h-e">${esc(t('eT'))}</h2><ol class="cc-acc-etapes" data-reveal>${t('eL').map(([n, l, h], i) => `<li><span aria-hidden="true">0${i + 1}</span><a href="#${h}">${esc(n)}</a><p>${esc(l)}</p></li>`).join('')}</ol></section>
+<section class="cc-section cc-section--creux" aria-labelledby="h-q"><div class="cc-container cc-container--large cc-acc-diag"><div class="cc-stack"><h2 id="h-q">${t('qT')}</h2><p class="cc-chapo">${t('qL')}</p></div>
+<div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
+<div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>
+<section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${minutes(A.find(y => 'article-' + y.slug === x.id).corps)} ${t('min')}`, t('typ').article)).join('')}</div></section>
+<section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('pT'), t('pAll'), '#pratiquer', t('pL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
 }
 function homeInit(){
-  const q = main.querySelector('.c-q'); if (!q) return;
-  const box = q.querySelector('.c-q-r'), x = q.querySelector('.c-q-x');
+  const q = main.querySelector('.cc-acc-q'); if (!q) return;
+  const box = q.querySelector('[role=status]'), x = q.querySelector('button');
   const upd = () => {
     const a = [0, 1, 2].map(i => { const r = q.querySelector(`input[name="hq${i}"]:checked`); return r ? +r.value : null; }), p = qProp(a);
     x.hidden = a.every(v => v == null);
-    box.innerHTML = p ? `<p class="c-q-k">${t('qK')}</p><p class="c-q-t"><a class="c-cta2" href="${p[0]}">${esc(p[1])} <span aria-hidden="true">→</span></a></p><p class="c-q-y">${t('qWhy')[p[2]]}</p>` : `<p class="c-q-w">${t(a.some(v => v != null) ? 'qMore' : 'qWait')}</p>`;
+    box.innerHTML = p ? `<p class="cc-label cc-label--univers">${t('qK')}</p><p><a class="cc-btn cc-btn--discret" href="${p[0]}">${esc(p[1])} ${ARR}</a></p><p>${t('qWhy')[p[2]]}</p>` : `<p>${t(a.some(v => v != null) ? 'qMore' : 'qWait')}</p>`;
   };
   q.addEventListener('change', upd);
   x.addEventListener('click', () => { q.querySelectorAll('input:checked').forEach(r => { r.checked = false; }); upd(); const f = q.querySelector('input'); if (f) f.focus(); });
@@ -529,7 +532,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, cover,
+  $, esc, store, t, D, S, fmt, head, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },

@@ -1,5 +1,4 @@
-/* v2/coque.css · gabarits v2 des pages d'entrée (accueil, aide, débuter), onglets de Lire, boutons c-cta. La coque (barre du haut, panneaux, tiroir, barre du bas, pied de page) est passée en V3 au lot 3 : v3/coque.css ; barre latérale supprimée. */
-.c-fill { fill: currentColor; stroke: none; }
+/* v2/coque.css · chargée à la demande avec v2/tokens.css (v2/fiches.js et search.js : pages qui ont une zone .v2, lot 4 de la V3) · gabarits v2 des pages d'entrée (aide, débuter ; l'accueil est passé en V3 au lot 4 : v3/accueil.css), onglets de Lire, boutons c-cta. La coque (barre du haut, panneaux, tiroir, barre du bas, pied de page) est passée en V3 au lot 3 : v3/coque.css ; barre latérale supprimée. */
 .c-upd { margin: 0; color: var(--text-3); font-size: var(--fs-13); }
 .v2.c-tabw { background: none; max-width: var(--page-max); margin: var(--s-0) auto; padding: var(--s-0) var(--s-24); }
 .v2 .c-tabl { display: flex; gap: var(--s-8); margin-top: var(--s-16); border-bottom: var(--trait) solid var(--line); overflow-x: auto; }
@@ -16,56 +15,9 @@
 .v2 .c-cta:hover { background: var(--u-accent-fort); color: var(--on-accent); }
 .v2 .c-cta2 { border: var(--trait) solid var(--line-field); background: var(--surface); color: var(--text); }
 .v2 .c-cta2:hover { background: var(--bg-3); }
-.v2 :is(.c-cta, .c-cta2, .c-h-help, .c-door-l a, .c-door-all, .c-ai-go a, .pc-res a):focus-visible, .v2 .c-ai-s > summary:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.v2 :is(.c-h-help, .c-door-t) .i { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.v2 .c-door-t .i { color: var(--accent); }
-.v2.c-home { max-width: var(--page-max); margin: var(--s-0) auto; padding: var(--s-0) var(--s-24) var(--s-64); color: var(--text); }
-.v2 .c-h-hero { display: grid; gap: var(--s-32); align-items: center; padding: var(--s-48) var(--s-0); }
-.v2 .c-h-h1 { margin: var(--s-0); font-family: var(--font-titre); font-weight: var(--fw-normal); font-size: var(--fs-48); line-height: var(--lh-titre); letter-spacing: normal; color: var(--text); text-wrap: balance; }
-.v2 .c-h-lead { margin: var(--s-16) var(--s-0) var(--s-0); max-width: 56ch; font-size: var(--fs-17); line-height: var(--lh-lecture); color: var(--text-2); text-wrap: pretty; }
-.v2 .c-h-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-24); margin: var(--s-24) var(--s-0) var(--s-0); }
-.v2 .c-h-help { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); color: var(--accent); font-size: var(--fs-16); font-weight: var(--fw-gras); text-decoration: underline; text-underline-offset: 4px; }
-.v2 .c-h-trust { margin: var(--s-16) var(--s-0) var(--s-0); font-size: var(--fs-13); color: var(--text-2); }
-.v2 .c-h-pic { display: none; margin: var(--s-0); }
-.v2 .c-h-pic img { display: block; width: 100%; height: auto; }
-:is([data-theme="dark"], [data-theme="terminal"]) .v2 .c-h-pic img { filter: invert(.9) hue-rotate(180deg); }
-.v2 .c-h-sec { padding: var(--s-48) var(--s-0) var(--s-0); border-top: var(--trait) solid var(--line); }
-.v2 :is(.c-h-h2, .c-ai-h2) { margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-24); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); }
-.v2 .c-h-sl { margin: var(--s-8) var(--s-0) var(--s-24); font-size: var(--fs-16); color: var(--text-2); }
-.v2 :is(.c-h-doors, .c-door-l, .c-ai-list, .c-ai-g, .c-ai-go, .pc-steps, .pc-res) { margin: var(--s-0); padding: var(--s-0); list-style: none; }
-.v2 .c-h-doors { display: grid; gap: var(--s-24); grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); }
-.v2 .c-door { display: flex; flex-direction: column; gap: var(--s-8); padding: var(--s-24); border: var(--trait) solid var(--line-2); border-top: var(--trait-fort) solid var(--accent); border-radius: var(--r); background: var(--surface); }
-.v2 .c-door-t { display: flex; align-items: center; gap: var(--s-8); margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-20); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; color: var(--accent); }
-.v2 .c-door-d { margin: var(--s-0); font-size: var(--fs-14); color: var(--text-2); }
-.v2 .c-door-l { margin: var(--s-8) var(--s-0); border-top: var(--trait) solid var(--line); }
-.v2 .c-door-l a { display: grid; gap: var(--s-4); min-height: var(--cible); padding: var(--s-8) var(--s-0); border-bottom: var(--trait) solid var(--line); color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-gras); line-height: var(--lh-carte); text-decoration: none; }
-.v2 .c-door-l a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.v2 :is(.c-door-m, .c-pc-f) { font-size: var(--fs-13); font-weight: var(--fw-normal); color: var(--text-2); }
-.v2 .c-door-all { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); margin-top: auto; color: var(--accent); font-size: var(--fs-14); font-weight: var(--fw-gras); text-decoration: none; }
-.v2 .c-door-all:hover { text-decoration: underline; text-underline-offset: 4px; }
-.v2 .c-door-n { display: inline-flex; align-items: center; min-height: var(--h-badge); padding: var(--s-0) var(--s-8); border-radius: var(--r-pill); background: var(--accent-soft); font-size: var(--fs-12); }
-.v2 .c-q { display: grid; gap: var(--s-24); max-width: var(--lecture-max); }
-.v2 .c-q-f { min-width: 0; margin: var(--s-0); padding: var(--s-0); border: 0; }
-.v2 .c-q-f legend { margin: var(--s-0) var(--s-0) var(--s-8); padding: var(--s-0); font-size: var(--fs-16); font-weight: var(--fw-gras); color: var(--text); }
-.v2 .c-q-o { display: flex; flex-wrap: wrap; gap: var(--s-8); }
-.v2 .c-q-c { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); margin: var(--s-0); padding: var(--s-8) var(--s-16); border: var(--trait) solid var(--line-field); border-radius: var(--r-ctl); background: var(--surface); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-moyen); cursor: pointer; }
-.v2 .c-q-c input { width: 20px; height: 20px; margin: var(--s-0); accent-color: var(--accent); }
-.v2 .c-q-c:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.v2 .c-q-c:has(input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-.v2 .c-q-r { display: grid; gap: var(--s-8); padding: var(--s-16) var(--s-24); border: var(--trait) dashed var(--line-field); border-radius: var(--r); background: var(--bg-2); }
-.v2 .c-q-r p { margin: var(--s-0); font-size: var(--fs-14); color: var(--text-2); }
-.v2 .c-q-r .c-q-k { font-size: var(--fs-13); font-weight: var(--fw-gras); color: var(--accent); }
-.v2 .c-q-x { justify-self: start; }
-@media (min-width: 1024px) {
-  .v2 .c-h-hero { grid-template-columns: minmax(0, 1fr) 320px; padding: var(--s-64) var(--s-0); }
-  .v2 .c-h-pic { display: block; padding: var(--s-24); }
-}
-@media (max-width: 767px) {
-  .v2.c-home { padding: var(--s-0) var(--s-16) var(--s-48); }
-  .v2 .c-h-hero { padding: var(--s-24) var(--s-0) var(--s-32); }
-  .v2 .c-h-h1 { font-size: var(--fs-32); }
-  .v2 .c-h-act .c-cta { width: 100%; }
-  .v2 .c-h-sec { padding-top: var(--s-32); }
-}
-@media (forced-colors: active) { .v2 :is(.c-cta, .c-cta2, .c-q-c, .c-door, .c-ai-s, .c-pc-c, .pc-bar) { border-color: ButtonText; } .v2 .pc-bar i { background: Highlight; } }
-@media print { .v2 :is(.c-q, .c-ai-q) { display: none; } }
+.v2 :is(.c-cta, .c-cta2, .c-ai-go a, .pc-res a):focus-visible, .v2 .c-ai-s > summary:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v2 .c-ai-h2 { margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-24); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); }
+.v2 :is(.c-ai-list, .c-ai-g, .c-ai-go, .pc-steps, .pc-res) { margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.v2 .c-pc-f { font-size: var(--fs-13); font-weight: var(--fw-normal); color: var(--text-2); }
+@media (forced-colors: active) { .v2 :is(.c-cta, .c-cta2, .c-ai-s, .c-pc-c, .pc-bar) { border-color: ButtonText; } .v2 .pc-bar i { background: Highlight; } }
+@media print { .v2 .c-ai-q { display: none; } }
