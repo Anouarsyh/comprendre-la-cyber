@@ -58,7 +58,7 @@ function fill(h) {
       const f = CY.FICHE ? CY.FICHE(x.id) : null;
       return `<li>${CARD.jeu(x, f ? f.lv : 1, CY.durTxt ? CY.durTxt(x.id) : '', FUN_DECOR[x.id])}</li>`;
     }).join('');
-    const pause = `<section class="cc-acc-detente" aria-labelledby="h-detente" data-reveal><div class="cc-acc-tete"><div class="cc-stack"><p class="cc-label cc-label--univers">${LANG === 'en' ? 'TAKE A BREAK' : 'FAIRE UNE PAUSE'}</p><h3 id="h-detente">${LANG === 'en' ? 'Casual games' : 'Jeux de détente'}</h3><p class="cc-chapo">${LANG === 'en' ? 'A few minutes of logic, memory and fun.' : 'Quelques minutes de logique, de mémoire et de jeu.'}</p></div><a class="cc-btn cc-btn--discret" href="#pratiquer/p-detente">${LANG === 'en' ? 'Explore casual games' : 'Découvrir les jeux'} ${ARR}</a></div><ul class="cc-grid cc-grid--4">${relax}</ul></section>`;
+    const pause = `<section class="cc-acc-detente" aria-labelledby="h-detente" data-reveal><div class="cc-acc-tete"><div class="cc-stack"><p class="cc-label cc-label--univers">${LANG === 'en' ? 'TAKE A BREAK' : 'FAIRE UNE PAUSE'}</p><h3 id="h-detente">${LANG === 'en' ? 'Casual games' : 'Jeux de détente'}</h3><p class="cc-chapo">${LANG === 'en' ? 'A few minutes of logic, memory and fun.' : 'Quelques minutes de logique, de mémoire et de jeu.'}</p></div><a class="cc-btn cc-btn--discret" href="#pratiquer/p-detente">${LANG === 'en' ? 'Explore casual games' : 'Découvrir les jeux'} ${ARR}</a></div><ul class="cc-grid cc-grid--auto">${relax}</ul></section>`;
     b.innerHTML = featured + pause;
   }
 }
