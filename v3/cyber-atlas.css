@@ -15,8 +15,8 @@
 .v3 .cc-atlas__overlay { position:absolute; inset:0; inline-size:100%; block-size:100%; pointer-events:none; }
 .v3 .cc-atlas__path { fill:none; stroke:var(--u-accent); stroke-width:4; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:.88; }
 .v3 .cc-atlas__path--gold { stroke:var(--warning); stroke-width:3; }
-.v3 .cc-atlas__node { fill:#fffaf0; stroke:#536bc5; stroke-width:4; transform-box:fill-box; transform-origin:center; opacity:.36; }
-.v3 .cc-atlas__node--gold { stroke:#d6ad6d; }
+.v3 .cc-atlas__node { fill:var(--surface); stroke:var(--u-accent); stroke-width:4; transform-box:fill-box; transform-origin:center; opacity:.36; }
+.v3 .cc-atlas__node--gold { stroke:var(--warning); }
 .v3 .cc-atlas__visual[data-stage="0"] [data-node="0"],
 .v3 .cc-atlas__visual[data-stage="1"] [data-node="1"],
 .v3 .cc-atlas__visual[data-stage="2"] [data-node="2"],
