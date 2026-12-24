@@ -120,21 +120,34 @@ function secs(x){
 }
 const ms = x => x < 1000 ? nf(x) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' s';
 
+/* lot F6 : gabarit unique (v2/outil.js) : saisie, verdict (mot + icône) puis déroulé de l'attaque, explications ; calculs inchangés */
+const F6 = {
+ fr: {fW: 'Trouvé', nW: 'Pas trouvé', stW: 'Attaque arrêtée', runW: 'Attaque en cours…',
+  todo: [['Choisissez une phrase de passe de 5 ou 6 mots tirés au hasard, ou laissez un gestionnaire créer le mot de passe.', '#fiche-mots-de-passe', 'Fiche mémo : mots de passe et gestionnaire'],
+   ['Activez la double authentification : même un mot de passe deviné ne suffit plus.', '#fiche-double-authentification', 'Fiche mémo : double authentification'],
+   ['Mesurez l’entropie et comparez aux recommandations publiées.', '#outil-mdp', 'Force d’un mot de passe']]},
+ en: {fW: 'Found', nW: 'Not found', stW: 'Attack stopped', runW: 'Attack running…',
+  todo: [['Choose a passphrase of 5 or 6 randomly picked words, or let a password manager create the password.', '#fiche-mots-de-passe', 'Cheat sheet: passwords and managers'],
+   ['Turn on two-step verification: even a guessed password is no longer enough.', '#fiche-double-authentification', 'Cheat sheet: two-step verification'],
+   ['Measure the entropy and compare with published recommendations.', '#outil-mdp', 'Password strength']]}
+};
+const f6 = k => F6[L() === 'en' ? 'en' : 'fr'][k];
 function view(){
-  return head(s('K'), s('T'), s('Lead'), 'outil-labo') + `<div class="wrap" style="padding-bottom:56px"><p><a class="back" href="#outils">${s('back')}</a></p>
-  <div class="tool"><div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label>
-   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400"><input type="checkbox" id="lb-show" style="width:22px;min-height:22px"> ${s('show')}</label>
-   <div class="btns" style="margin-top:14px"><button type="button" class="glowb" id="lb-run">${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
-   <dl class="lab-prog" id="lb-prog"><div><dt>${s('pTries')}</dt><dd id="lb-pn">0</dd></div><div><dt>${s('pTime')}</dt><dd id="lb-pt">0 ms</dd></div><div><dt>${s('pStrat')}</dt><dd id="lb-ps">—</dd></div></dl>
-   <p class="note" style="margin-top:14px">${s('warn')}</p></div>
-   <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div></div>
-  <div class="result lab-res" id="lb-res" aria-live="polite"><p style="margin:0">${s('empty')}</p></div>
-  <h2 style="margin-top:40px">${svgi('outil-labo')} ${s('estT')}</h2><p>${s('estL')}</p><div id="lb-est"></div>
-  <h2 style="margin-top:40px" id="lb-slow-h">${svgi('outil-labo')} ${s('slowT')}</h2><p>${s('slowL')}</p>
+  return CY.tpage('outil-labo', s('T'), s('Lead'), [
+  '',
+  `<div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label>
+   <label class="chk"><input type="checkbox" id="lb-show"> ${s('show')}</label>
+   <div class="btns"><button type="button" class="glowb" id="lb-run" data-t6-main>${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
+   <p class="note">${s('warn')}</p></div>`,
+  `<dl class="lab-prog" id="lb-prog"><div><dt>${s('pTries')}</dt><dd id="lb-pn">0</dd></div><div><dt>${s('pTime')}</dt><dd id="lb-pt">0 ms</dd></div><div><dt>${s('pStrat')}</dt><dd id="lb-ps">—</dd></div></dl>
+   <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div>`,
+  `<div class="result lab-res" id="lb-res"><p>${s('empty')}</p></div>`,
+  `<h3>${s('estT')}</h3><p>${s('estL')}</p><div id="lb-est"></div>
+  <h3 id="lb-slow-h">${s('slowT')}</h3><p>${s('slowL')}</p>
   <div class="btns"><button type="button" class="alt" id="lb-slow">${s('slowRun')}</button></div>
   <div id="lb-slow-out" aria-live="polite"></div>
-  <h2 style="margin-top:40px">${svgi('outil-mdp')} ${s('hashT')}</h2><p>${s('hashL')}</p><pre class="hash mono" id="lb-hash">…</pre><p class="note">${s('hashNote')}</p>
-  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-mdp">${s('std')}</a></div></div></div>`;
+  <h3>${s('hashT')}</h3><p>${s('hashL')}</p><pre class="hash mono" id="lb-hash">…</pre><p class="note">${s('hashNote')}</p>
+  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul></div>`], {todo: f6('todo')});
 }
 
 /* ---------- candidate generators (each yields [candidate, ruleLabel]) ---------- */
@@ -168,12 +181,12 @@ function masks(){
 let RUN = null;
 function start(){
   const pw = $('#lb-pw').value;
-  if (!pw){ $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`; return; }
+  if (!pw){ $('#lb-res').innerHTML = `<p>${s('empty')}</p>`; CY.tstate('vide'); return; }
   stopRun(false);
   const R = RUN = {pw, stop: false, total: 0, shown: 0, t0: performance.now(), stage: 0, found: null, box: $('#lb-steps')};
   [0, 1, 2].forEach(i => { $('#lb-st' + i).textContent = s('wait'); $('#lb-st' + i).className = 'pill c0'; $('#lb-bar' + i).style.width = '0'; $('#lb-n' + i).textContent = '0 ' + s('tries'); });
   $('#lb-run').disabled = true; $('#lb-stop').disabled = false;
-  $('#lb-res').innerHTML = `<p style="margin:0">${s('running')}</p>`;
+  $('#lb-res').innerHTML = `<p>${s('running')}</p>`; CY.tverdict('vide', f6('runW'), '');
   hash(pw);
   /* a main-thread ticker: it keeps counting while the work runs elsewhere, so the page stays visibly alive */
   R.timer = setInterval(() => prog(R), 100); prog(R);
@@ -223,7 +236,7 @@ function stopRun(ui){
   if (!ui || !document.body.contains(R.box)) return;
   prog(R); mark(R.stage, 'c0', s('stopped'));
   $('#lb-run').disabled = false; $('#lb-stop').disabled = true; $('#lb-run').focus();
-  $('#lb-res').innerHTML = `<p style="margin:0">${s('resStop')(nf(R.shown), ms(performance.now() - R.t0))}</p>`;
+  $('#lb-res').innerHTML = `<p>${s('resStop')(nf(R.shown), ms(performance.now() - R.t0))}</p>`; CY.tverdict('info', f6('stW'), s('resStop')(nf(R.shown), ms(performance.now() - R.t0)));
 }
 function estDict(){ return DICT.length * 6 * suffixes().length * 0.85 + 60 * 59 * 8; }
 function mark(i, cls, txt){ const p = $('#lb-st' + i); if (p){ p.className = 'pill ' + cls; p.textContent = txt; } }
@@ -285,6 +298,7 @@ function done(R, i, rule){
   const found = i >= 0;
   $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
   /* lot 0 : avant toute attaque (i = -2), pas de temps calculé sur toutes les combinaisons : il contredirait l’outil Mot de passe */
+  if (i !== -2) CY.tverdict(found ? 'bad' : 'ok', found ? f6('fW') : f6('nW'), found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total)));
   if (i === -2){ lastG = 0; $('#lb-est').innerHTML = `<p class="note">${s('estWait')}</p>`; return; }
   const G = found ? R.total : entropyGuesses(R.pw);
   lastG = G;
@@ -340,7 +354,7 @@ function init(){
   $('#lb-pw').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
   hash($('#lb-pw').value);
   done({total: 0, t0: performance.now(), pw: $('#lb-pw').value}, -2);
-  $('#lb-res').innerHTML = `<p style="margin:0">${s('empty')}</p>`;
+  $('#lb-res').innerHTML = `<p>${s('empty')}</p>`;
 }
 CY.route('outil-labo', view, init);
 CY.hooks.push(h => { if (RUN && (h !== 'outil-labo' || !document.body.contains(RUN.box))) stopRun(false); });

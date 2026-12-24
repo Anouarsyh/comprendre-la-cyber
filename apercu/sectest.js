@@ -786,7 +786,16 @@ const ST_CLS = {good: 'c1', warn: 'c2', missing: 'c4', na: 'c0'};
 const gradeCls = g => !g ? 'c0' : /^[AB]/.test(g) ? 'c1' : g === 'C' ? 'c2' : g === 'D' ? 'c3' : 'c4';
 const pts = c => c.status === 'na' || c.info ? '—' : c.penalty ? (c.pts ? '−' + (-c.pts) : '0') : c.bonus ? '+' + c.pts : `${c.pts} / ${c.max}`;
 
-/* Lot R8 : gabarit commun des outils (CY.tpage, app.js) : contexte, saisie, analyse, résultat, interprétation, action */
+/* lot F6 : gabarit unique (v2/outil.js) : verdict en mot + icône, 1 à 3 actions ; calcul inchangé */
+const F6 = {
+ fr: {w: g => `Note ${g}`, todo: [['Commencez par les protections marquées « manquant » : chaque fiche ci-dessus donne la ligne à ajouter.'],
+   ['Essayez d’abord une politique CSP en mode Content-Security-Policy-Report-Only : une politique trop stricte peut casser des pages.'],
+   ['Ces en-têtes limitent les dégâts mais ne corrigent pas une faille : gardez aussi vos logiciels à jour.', '#outil-vulns', 'Prioriser une faille']]},
+ en: {w: g => `Grade ${g}`, todo: [['Start with the protections marked “missing”: each item above gives the line to add.'],
+   ['Try a CSP first in Content-Security-Policy-Report-Only mode: a policy that is too strict can break pages.'],
+   ['These headers limit the damage but do not fix a flaw: keep your software up to date too.', '#outil-vulns', 'Prioritise a flaw']]}
+};
+const f6 = k => F6[L() === 'en' ? 'en' : 'fr'][k];
 function view(){
   const ex = s('ex'), help = s('help');
   return CY.tpage('outil-entetes', s('T'), s('Lead'), [
@@ -797,15 +806,15 @@ function view(){
   `<div class="panelbox se">
     <label for="se-in">${s('label')}</label>
     <p class="note" id="se-hint">${s('hint')}</p>
-    <textarea id="se-in" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200000" aria-describedby="se-hint se-local" placeholder="${esc(s('ph'))}">${esc(STATE.text)}</textarea>
+    <textarea id="se-in" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200000" aria-describedby="se-hint se-local" placeholder="${esc(s('ph'))}">${esc(STATE.text)}</textarea>
     <div id="se-errbox"></div>
-    <div class="btns"><button type="button" class="glowb" id="se-run">${s('run')}</button><button type="button" class="alt" id="se-clear">${s('clear')}</button></div>
+    <div class="btns c-t6-bar"><button type="button" class="glowb" id="se-run" data-t6-main>${s('run')}</button><button type="button" class="alt" id="se-clear">${s('clear')}</button></div>
     <div class="se-ex" role="group" aria-labelledby="se-exk"><span class="kicker" id="se-exk">${s('exK')}</span><div class="btns">${['bad', 'mid', 'good'].map(k => `<button type="button" class="alt" data-ex="${k}">${ex[k]}</button>`).join('')}</div></div>
     <p class="note" id="se-local">${s('local')}</p></div>`,
   `<div id="se-an"></div>`,
   `<p class="se-sr" id="se-live" role="status" aria-live="polite"></p><div id="se-out"></div><div id="se-none">${CY.tpEmpty()}</div>`,
   `${howTable()}<div id="ap-slot" data-dyn></div><div id="se-int"></div>`,
-  `<div id="se-act"></div><div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="btns"><a class="btn alt" href="#outil-vulns">${s('vulns')}</a></div></div>`]);
+  `<div id="se-act"></div><div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`], {todo: f6('todo')});
 }
 
 function notes(p){
@@ -880,7 +889,7 @@ function analyse(announce){
   err.innerHTML = ''; CY.tpField(ta, 'se-err', false);
   const g = r.grade, cl = countLine(r);
   zones(`<ul class="se-notes note">${notes(r.parsed).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`,
-   `<section class="se-res" id="se-res-h" aria-labelledby="tp-h3">
+   `<section class="se-res" id="se-res-h" aria-label="${esc(s('resT'))}">
    <div class="result se-sum"><p class="se-grade ${gradeCls(g)}"><span class="se-sr">${s('gradeLbl')} </span>${g}</p>
     <div class="se-sum-t"><p class="se-score"><b>${r.score}</b> <span class="muted">${s('outOf')}</span></p><p class="se-line">${esc(sub('sum', sumKey(r)))}</p><p class="note">${esc(cl)}</p></div></div></section>`,
    `<div class="btns se-tools"><button type="button" class="alt" id="se-all" aria-controls="se-list">${s('openAll')}</button></div>
@@ -891,6 +900,7 @@ function analyse(announce){
   $('#se-copy').addEventListener('click', copy);
   $('#se-all').addEventListener('click', toggleAll);
   CY.tstate('ok');
+  CY.tverdict(/^[AB]/.test(g) ? 'ok' : g === 'C' ? 'warn' : 'bad', f6('w')(g), esc(sub('sum', sumKey(r))));
   if (announce) live(s('announce')(g, r.score, cl));
 }
 function live(msg){ const el = $('#se-live'); if (!el) return; el.textContent = ''; setTimeout(() => { if (document.body.contains(el)) el.textContent = msg; }, 60); }

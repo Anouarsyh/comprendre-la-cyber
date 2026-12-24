@@ -4,7 +4,7 @@
    Expose CY.riskMigrate (lecture validée des registres enregistrés, tests/risques.test.mjs). */
 (() => {
 if (!window.CY) return;
-const {$, esc, store, t, head} = CY;
+const {$, esc, store, t} = CY;
 /* textes de l'outil (lot F3 : déplacés tels quels d'ui-text.js) */
 Object.assign(CY.UI.fr, {
   rNew:'Nouveau risque', rName:'Risque', rPh:'Ex. : rançongiciel sur le serveur de fichiers', rAsset:'Actif concerné', rOwner:'Responsable', rP:'Probabilité (1 à 5)', rI:'Impact (1 à 5)', rTreat:'Traitement', rAct:'Action prévue', rAdd:'Ajouter', rCancel:'Annuler', rSave:'Enregistrer', rEdit:'Modifier',
@@ -83,13 +83,31 @@ const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString(CY.LANG === 'en
 const RKE = 'cyber-risques-modifie';
 const edited = v => store.set(RKE, v);
 
+/* lot F6 : gabarit unique (v2/outil.js) : saisie, puis verdict (vue d'ensemble du registre, mot + icône), matrice et registre ;
+   calculs et stockage inchangés */
+const F6 = {
+ fr: {crit: n => `${n} risque${n > 1 ? 's' : ''} critique${n > 1 ? 's' : ''}`, high: n => `${n} risque${n > 1 ? 's' : ''} élevé${n > 1 ? 's' : ''}`, none: 'Aucun risque élevé ou critique',
+  s: (n, c, h, d) => `Sur ${n} risque${n > 1 ? 's' : ''} : ${c} critique${c > 1 ? 's' : ''}, ${h} élevé${h > 1 ? 's' : ''} (score avant traitement)${d ? `, ${d} revue${d > 1 ? 's' : ''} à faire` : ''}.`, empty: 'Registre vide',
+  todo: [['Traitez d’abord les risques critiques et élevés : une action, un responsable, une date.'], ['Faites accepter chaque risque résiduel par son propriétaire, et fixez une date de revue pour qu’il ne vieillisse pas sans qu’on le voie.'],
+   ['Reliez le registre à vos décisions : la gouvernance, la conformité et le risque en cinq minutes.', '#article-grc-en-5-minutes', 'Lire : la GRC en 5 minutes']]},
+ en: {crit: n => `${n} critical risk${n === 1 ? '' : 's'}`, high: n => `${n} high risk${n === 1 ? '' : 's'}`, none: 'No high or critical risk',
+  s: (n, c, h, d) => `Out of ${n} risk${n === 1 ? '' : 's'}: ${c} critical, ${h} high (score before treatment)${d ? `, ${d} review${d === 1 ? '' : 's'} due` : ''}.`, empty: 'Empty register',
+  todo: [['Deal with critical and high risks first: one action, one owner, one date.'], ['Have each residual risk accepted by its owner, and set a review date so it does not age unnoticed.'],
+   ['Connect the register to your decisions: governance, compliance and risk in five minutes.', '#article-grc-en-5-minutes', 'Read: GRC in 5 minutes']]}
+};
+const f6 = k => F6[CY.LANG === 'en' ? 'en' : 'fr'][k];
+function riskVerdict(){
+  const n = risks.length, c = risks.filter(r => r.p * r.i >= 17).length, h = risks.filter(r => r.p * r.i >= 10 && r.p * r.i < 17).length, d = risks.filter(revDue).length;
+  if (!n){ CY.tverdict('info', f6('empty'), ''); return; }
+  CY.tverdict(c ? 'bad' : h ? 'warn' : 'ok', c ? f6('crit')(c) : h ? f6('high')(h) : f6('none'), f6('s')(n, c, h, d));
+}
 function viewRisks(){
   const opt = sel => [1,2,3,4,5].map(v => `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`).join('');
   const optRes = () => `<option value="">${t('rResNone')}</option>` + opt(0);
-  return head(t('rK'), t('rT'), t('rL'), 'outil-risques') +
-  `<div class="wrap" style="padding-bottom:48px"><div class="tool">
-  <form class="panelbox form" id="rf"><h3 class="full" id="rf-t">${t('rNew')}</h3>
-   <label class="full">${t('rName')}<input id="r-nom" required placeholder="${t('rPh')}"></label>
+  return CY.tpage('outil-risques', t('rT'), t('rL'), [
+  '',
+  `<form class="panelbox form" id="rf"><h3 class="full" id="rf-t">${t('rNew')}</h3>
+   <label class="full">${t('rName')}<input id="r-nom" required placeholder="${t('rPh')}" data-t6-main></label>
    <label>${t('rAsset')}<input id="r-actif"></label>
    <label>${t('rOwner')}<input id="r-own"></label>
    <label>${t('rP')}<select id="r-p">${opt(3)}</select></label>
@@ -102,14 +120,14 @@ function viewRisks(){
     <label>${t('rRev')}<input id="r-rev" type="date"></label>
     <label>${t('rAcc')}<input id="r-acc" placeholder="${t('rAccPh')}"></label>
    </fieldset>
-   <div class="full btns"><button type="submit" id="r-save">${t('rAdd')}</button><button type="button" class="alt" id="r-cancel" hidden>${t('rCancel')}</button></div>
-  </form>
-  <div class="panelbox"><h3>${t('rMatrix')}</h3><div class="heat" id="heat"></div><p class="note" style="margin-top:8px">${t('rScore')}</p></div>
-  </div>
-  <h2 style="margin-top:36px">${t('rReg')}</h2>
+   <div class="full btns c-t6-bar"><button type="submit" id="r-save">${t('rAdd')}</button><button type="button" class="alt" id="r-cancel" hidden>${t('rCancel')}</button></div>
+  </form>`,
+  '',
+  `<div class="panelbox"><h3>${t('rMatrix')}</h3><div class="heat" id="heat"></div><p class="note">${t('rScore')}</p></div>
+  <h3>${t('rReg')}</h3>
   <div class="toolbar"><input id="r-q" type="search" placeholder="${t('rSearch')}" aria-label="${t('rSearchA')}"><button type="button" class="alt" id="r-undo" hidden>${t('rUndo')}</button><button type="button" class="alt" id="r-csv">${t('rCsv')}</button><button type="button" class="ghost" id="r-reset">${t('rReset')}</button></div>
-  <p class="note">${t('rNote')}</p>
-  <div id="r-table"></div><textarea id="r-out" rows="6" hidden readonly aria-label="${t('rCsvA')}"></textarea></div>`;
+  <div id="r-table"></div><textarea id="r-out" rows="6" hidden readonly aria-label="${t('rCsvA')}"></textarea>`,
+  `<p>${t('rNote')}</p>`], {todo: f6('todo')});
 }
 const resCell = r => { if (!r.rp) return `<span class="muted">${t('rResNone')}</span>`; const [l, c] = lvl(r.rp * r.ri); return `<span class="pill ${c}">${r.rp * r.ri} · ${l}</span>`; };
 function drawRisks(){
@@ -128,6 +146,7 @@ function drawRisks(){
   $('#r-table').innerHTML = rows.length ? `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => { const [l,c] = lvl(r.p * r.i); return `<tr class="click" data-id="${r.id}"><td>R${r.id}</td><td>${esc(r.nom)}</td><td>${esc(r.actif)}</td><td><span class="pill ${c}">${r.p * r.i} · ${l}</span></td><td>${resCell(r)}</td><td>${esc(treatName(r.t))}${r.acc ? `<br><span class="note">${t('rAccBy')(esc(r.acc))}</span>` : ''}</td><td>${esc(r.own)}</td><td>${esc(r.act)}</td><td>${r.rev ? `<span class="${revDue(r) ? 'r-due' : ''}">${fmtDay(r.rev)}${revDue(r) ? ` · ${t('rDue')}` : ''}</span>` : '<span class="muted">—</span>'}</td><td><span class="r-acts"><button type="button" class="alt" data-edit="${r.id}" aria-label="${t('rEdit')} R${r.id}">${t('rEdit')}</button><button type="button" class="ghost" data-del="${r.id}" aria-label="${t('rDel')} R${r.id}">${t('rDel')}</button></span></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('rNone')}</p>`;
   $('#r-undo').hidden = !lastDel;
   store.set(RK, risks);
+  riskVerdict();
 }
 function resetForm(){
   editId = null; $('#rf').reset(); $('#r-p').value = 3; $('#r-i').value = 3; $('#r-rp').value = ''; $('#r-ri').value = '';

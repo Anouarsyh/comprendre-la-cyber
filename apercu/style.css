@@ -1,19 +1,10 @@
-/* =========================================================
-   Comprendre la cyber · système visuel v2
-   1. Polices (hébergées sur le site)   2. Jetons (couleurs, échelles)
-   3. Base   4. Fond   5. En-tête et navigation   6. Boutons et champs
-   7. Titres de section   8. Accueil   9. Cartes   10. Pages de rubrique
-   Les thèmes Jour et Terminal ne redéfinissent que des jetons.
-   ========================================================= */
+/* ========================================================= Comprendre la cyber · système visuel v2 1 (détail : ARCHITECTURE.md) */
 
 /* 1. Polices : fichiers locaux, aucune requête vers un service tiers */
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
-/* 2. Jetons : couche d'alias (lot M0, déc. 2026).
-   Les valeurs vivent dans tokens.css (chargé avant cette feuille) pour Nuit, Jour, Terminal et Auto.
-   Les anciens noms renvoient aux nouveaux (DESIGN-SYSTEM.md § 14) : aucune règle existante ne casse.
-   À retirer au lot M7, quand plus aucune règle n'emploie un ancien nom. */
+/* 2. Jetons : couche d'alias (lot M0, déc (détail : ARCHITECTURE.md) */
 :root{
   --bg:var(--background); --bg2:var(--surface); --bg3:var(--surface-elevated);
   --ink:var(--text-primary); --mute:var(--text-secondary); --faint:var(--text-secondary);
@@ -51,9 +42,7 @@ a{color:var(--text-primary);text-decoration-thickness:1px;text-underline-offset:
 a:hover{color:var(--ink)}
 :focus-visible{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
 [tabindex="-1"]:focus{outline:none}
-/* Typographie (lot M1, DESIGN-SYSTEM.md § 4) : éditorial pour lire (Instrument Serif, h1 et h2, jamais sous 22 px),
-   Inter pour le texte, la police mono du système (lot F1) pour les métadonnées et le registre labo. La taille suit la classe, pas la balise :
-   un h2 de carte ou de panneau qui doit rester petit passe en Inter (voir les règles de composant). */
+/* Typographie (lot M1, DESIGN-SYSTEM.md § 4) (détail : ARCHITECTURE.md) */
 h1,h2,h3{margin:0 0 .5em;text-wrap:balance}
 h1,h2{font-family:var(--font-editorial);font-weight:var(--fw-regular);line-height:var(--lh-title);letter-spacing:var(--tracking-title)}
 h1{font-size:var(--fs-h1);line-height:var(--lh-tight);letter-spacing:var(--tracking-display)}
@@ -205,9 +194,7 @@ tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:v
 @media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:auto}}
 a.back{display:none}
 /* mouvement : apparitions décalées, transitions entre pages */
-/* Lot 0 : le contenu (textes, cartes, sections) est visible dès le chargement, jamais masqué ni grisé en attendant le défilement.
-   Seul le décor bouge : le trait des en-têtes de section (html.rv-on, posé par app.js seulement si l’animation peut jouer)
-   et l’illustration d’en-tête, qui glisse sans jamais être transparente. Rien sous « réduire les animations ». */
+/* Lot 0 : le contenu (textes, cartes, sections) est visible dès le chargement, jamais masqué ni grisé en attendant le défilement (détail : ARCHITECTURE.md) */
 .ph-pic.fade-up,.ico.fade-up{animation:fadeUp .9s var(--ease-out) both}
 .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
 @keyframes fadeUp{from{transform:translateY(16px)}}
@@ -232,12 +219,8 @@ a.back{display:none}
   .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--faint);font:500 var(--fs-micro) var(--mono);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
   .stack td:empty{display:none}
 }
-/* =========================================================
-   Phase 6 : thème Terminal, menu des thèmes, icônes, couvertures,
-   bac à sable, normes, labo, jeux.
-   ========================================================= */
-/* Terminal : ses couleurs, polices et rayons sont dans tokens.css ([data-theme="terminal"]).
-   Ici, seulement les lignes de balayage de l'écran (décor, sous le texte en contraste calculé) ; aucune lueur. */
+/* ========================================================= Phase 6 (détail : ARCHITECTURE.md) */
+/* Terminal : ses couleurs, polices et rayons sont dans tokens.css ([data-theme="terminal"]) (détail : ARCHITECTURE.md) */
 :root[data-theme=terminal] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
 /* inline icons */
 .i{width:1.05em;height:1.05em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -314,10 +297,7 @@ h2 .i{color:var(--a2);width:.9em;height:.9em}
 /* === Thèmes et icônes === */
 /* Icônes des groupes des rubriques et des intertitres */
 h3 .i{color:var(--a2);width:.95em;height:.95em}
-/* =========================================================
-   Familles de jeux : pédagogiques et détente
-   (badge, menus, pied de page, accueil) et jeu « erreur de configuration »
-   ========================================================= */
+/* ========================================================= Familles de jeux (détail : ARCHITECTURE.md) */
 .fam-edu{--fam:var(--fam-edu)}.fam-fun{--fam:var(--fam-fun)}
 /* badge : carré et trait plein pour apprendre, pilule et pointillés pour se détendre */
 .fam-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:4px 10px 4px 8px;font:600 var(--fs-micro)/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fam);background:color-mix(in srgb,var(--fam) 11%,transparent);border:1px solid color-mix(in srgb,var(--fam) 45%,transparent);border-radius:var(--radius)}
@@ -355,9 +335,7 @@ a.card:focus-visible .go::after{transform:translateX(4px);background:color-mix(i
   @media(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}}
 }
 
-/* Couleurs forcées (Windows contraste élevé, DESIGN-SYSTEM.md § 2.2) : les teintes et les décors disparaissent,
-   les filets d'orientation passent à la couleur du texte, le focus à Highlight, les pastilles gardent un bord.
-   Le mot écrit (« Articles », « Comprendre »…) porte seul l'information, comme partout ailleurs. */
+/* Couleurs forcées (Windows contraste élevé, DESIGN-SYSTEM.md § 2.2) (détail : ARCHITECTURE.md) */
 @media (forced-colors:active){
   .bg,.readbar{display:none}
   :focus-visible,input:focus,select:focus,textarea:focus{outline:var(--stroke-focus) solid Highlight;outline-offset:var(--focus-offset)}

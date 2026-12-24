@@ -1,18 +1,9 @@
-/* =========================================================
-   Outil « Défenses en 3D » (pédagogique, 100 % local).
-   Deux scènes : la défense en profondeur (six couches autour de vos données,
-   huit attaques fictives qui s'arrêtent à la première couche capable de les arrêter)
-   et un réseau segmenté (une attaque type rançongiciel et trois mesures à activer).
-   Ce fichier porte les textes, la logique et la version sans 3D (schéma SVG et listes),
-   toujours lisible au clavier et par un lecteur d'écran. La vue 3D (scene3d.js et
-   vendor/three-r187.min.js, ≈ 140 Ko compressés) n'est chargée que sur cette page,
-   tout de suite sur ordinateur, sur demande sur mobile ou en mode économie de données.
-   Aucune requête vers un autre site. Les scénarios sont illustratifs, pas des statistiques.
-   ========================================================= */
+/* Outil « Défenses en 3D » (100 % local) : défense en profondeur et réseau segmenté ; version sans 3D (SVG + listes) toujours lisible.
+   La 3D (scene3d.js, three.js) n'est chargée que sur cette page. Scénarios illustratifs, pas des statistiques. */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const {$, esc, head} = CY;
+const {$, esc} = CY;
 const L = () => CY.LANG;
 const typo = x => L() === 'fr' && typeof x === 'string' ? x.replace(/ ([:;!?»])/g, '\u202f$1').replace(/« /g, '«\u202f') : x;
 const mq = q => window.matchMedia && matchMedia(q).matches;
@@ -21,124 +12,10 @@ const KEY = 'cyber-3d';
 
 /* ---------- textes ---------- */
 const TX = {
-fr: {
-  K: 'Outil', T: 'Défenses en 3D', back: '← Tous les outils',
-  Lead: 'Faites tourner deux maquettes en 3D pour voir comment les protections s’empilent, et ce qui se passe quand on en retire une.',
-  tabs: 'Choisir la maquette', tDid: 'Défense en profondeur', tNet: 'Réseau segmenté',
-  view: 'Affichage', v3d: 'Vue 3D', v2d: 'Vue simple', pause: 'Mettre en pause', offline: 'La vue 3D n’est pas disponible hors ligne : la vue simple montre la même chose.',
-  load: 'Afficher la vue 3D', loadNote: n => `Environ ${n} Ko à télécharger, une seule fois.`, loading: 'Chargement de la vue 3D…',
-  no3d: 'Votre navigateur n’affiche pas la 3D : la vue simple montre la même chose.', fail: 'La vue 3D n’a pas pu démarrer : la vue simple montre la même chose.',
-  help: 'Faites glisser pour tourner. Au clavier, sélectionnez la maquette puis utilisez les flèches.',
-  sceneLbl: 'Maquette en 3D, décrite par la liste à côté',
-  illus: 'Scénarios fictifs et simplifiés, à but pédagogique : aucune protection n’est parfaite, et ces proportions ne sont pas des statistiques.',
-  didH: 'Six couches autour de vos données', didLead: 'Chaque attaque fictive s’arrête à la première couche active capable de la stopper ou d’en limiter les dégâts. Désactivez une couche pour voir ce qui passe.',
-  core: 'Vos données', layersH: 'Les couches, de l’extérieur vers le centre', threatsH: 'Huit attaques fictives',
-  on: 'Active', off: 'Retirée', allOn: 'Tout activer',
-  stopBy: n => `Arrêtée par la couche ${n}`, reach: 'Atteint vos données',
-  score: (k, n) => k === 0 ? `Aucune des ${n} attaques n’atteint vos données.` : `${k} attaque${k > 1 ? 's' : ''} sur ${n} ${k > 1 ? 'atteignent' : 'atteint'} vos données.`,
-  layers: [
-    ['Personnes', 'Savoir reconnaître un message piégé et le signaler tout de suite, sans crainte d’être blâmé.'],
-    ['Identités', 'Double authentification, de préférence résistante au phishing (clé de sécurité, passkey), et le moins de droits possible pour chaque compte.'],
-    ['Réseau', 'Pare-feu, aucun service exposé à Internet sans raison, et des zones séparées pour qu’un appareil infecté ne voie pas tout.'],
-    ['Appareils', 'Mises à jour appliquées vite, réglages durcis et un outil de détection sur les postes et les serveurs.'],
-    ['Applications', 'Logiciels à jour, configuration sûre, et tout ce qu’un formulaire reçoit traité comme de simples données (requêtes préparées) et vérifié.'],
-    ['Données', 'Chiffrement des disques et des fichiers sensibles, et au moins une sauvegarde hors ligne, testée régulièrement.']
-  ],
-  threats: [
-    ['Faux lien de connexion', 'Un email imite votre messagerie pour voler un mot de passe. Le repérer l’arrête ; sinon, une double authentification résistante au phishing rend le mot de passe volé inutilisable.'],
-    ['Pièce jointe piégée', 'Un document infecté arrive par email. Ne pas l’ouvrir et le signaler l’arrête ; sinon, l’outil de détection et les mises à jour du poste peuvent le bloquer.'],
-    ['Mot de passe déjà fuité', 'Un mot de passe réutilisé circule après la fuite d’un autre site. La double authentification l’empêche de suffire.'],
-    ['Faille connue sur un service exposé', 'Un service visible depuis Internet a une faille publiée. Ne pas l’exposer l’arrête ; sinon, le correctif la ferme.'],
-    ['Injection dans un formulaire', 'Un formulaire du site transmet du code à la base de données. Une application qui traite ces saisies comme de simples données (requêtes préparées) l’arrête.'],
-    ['Rançongiciel qui se propage', 'Un logiciel malveillant passe d’une machine à l’autre. Des comptes sans droits d’administration et des zones séparées le freinent ; un outil de détection peut l’arrêter sur l’appareil.'],
-    ['Ordinateur portable volé', 'Un portable est oublié dans un train. Si son disque est chiffré et l’appareil verrouillé, ses données restent illisibles.'],
-    ['Données chiffrées par une attaque', 'Vos fichiers sont rendus illisibles. Une sauvegarde hors ligne et testée permet de les restaurer tels qu’ils étaient lors de cette sauvegarde.']
-  ],
-  netH: 'Une attaque type rançongiciel', netLead: 'Suivez l’attaque d’une étape à l’autre. Activez une mesure pour voir où elle s’arrête.',
-  meas: 'Mesures', stepsH: 'Les étapes de l’attaque',
-  m: [['priv', 'Double authentification et moindre privilège', 'Les comptes du quotidien n’ont pas de droits d’administration, et les accès sensibles demandent une double authentification.'],
-      ['seg', 'Segmentation du réseau', 'Un pare-feu sépare les postes de travail des serveurs : seuls les échanges nécessaires passent.'],
-      ['bak', 'Sauvegarde hors ligne', 'Une copie des données est déconnectée du réseau ou ne peut pas être modifiée, ses accès ne passent pas par l’annuaire des comptes, et sa restauration est testée.']],
-  zones: {inet: 'Internet', dmz: 'Zone exposée', off: 'Postes de travail', srv: 'Serveurs', bk: 'Sauvegardes'},
-  nodes: {inet: 'Attaquant', mail: 'Messagerie', web: 'Site web', pc1: 'Poste A', pc2: 'Poste B', pc3: 'Poste C', ad: 'Annuaire des comptes', files: 'Fichiers partagés', bak: 'Sauvegardes'},
-  steps: [
-    'Un email piégé arrive dans la messagerie.',
-    'Une personne ouvre la pièce jointe : le poste A est infecté.',
-    'L’attaquant vole des identifiants sur le poste A et passe sur le poste B.',
-    'Depuis le poste B, il atteint les serveurs et prend la main sur l’annuaire des comptes.',
-    'Il chiffre les fichiers partagés.',
-    'Il efface ou chiffre les sauvegardes encore reliées au réseau.'
-  ],
-  stepBlock: {2: 'Bloqué : sans droits d’administration et avec la double authentification, les identifiants volés ne suffisent pas.', 3: 'Bloqué : le pare-feu entre les postes et les serveurs ne laisse pas passer.', 5: 'Bloqué : la sauvegarde hors ligne reste hors d’atteinte.'},
-  done: 'Réussie', blocked: 'Bloquée', notReached: 'Pas atteinte',
-  out: [
-    'L’attaque reste sur le poste A : un seul appareil à nettoyer.',
-    'L’attaque reste dans les postes de travail : l’annuaire des comptes et les serveurs sont intacts.',
-    'Les fichiers sont chiffrés, mais la sauvegarde hors ligne est intacte : vous pouvez restaurer.',
-    'Fichiers et sauvegardes perdus : c’est le pire cas.'
-  ],
-  netNote: 'Aucune de ces mesures ne rend une attaque impossible : elles la ralentissent et limitent les dégâts. Même arrêtée tôt, l’attaque peut chiffrer les dossiers partagés que le compte piégé peut modifier. La détection, un plan de réponse et la sauvegarde restent indispensables.',
-  more: 'Pour aller plus loin', plan: 'Préparer la première heure d’une attaque', bakArt: 'Lire : sauvegardes et rançongiciels', mfaArt: 'Lire : passkeys et double authentification',
-},
-en: {
-  K: 'Tool', T: 'Cyber defences in 3D', back: '← All tools',
-  Lead: 'Turn two 3D models to see how protections stack up, and what happens when you take one away.',
-  tabs: 'Choose the model', tDid: 'Defence in depth', tNet: 'Segmented network',
-  view: 'Display', v3d: '3D view', v2d: 'Simple view', pause: 'Pause', offline: 'The 3D view is not available offline: the simple view shows the same thing.',
-  load: 'Show the 3D view', loadNote: n => `About ${n} KB to download, only once.`, loading: 'Loading the 3D view…',
-  no3d: 'Your browser does not display 3D: the simple view shows the same thing.', fail: 'The 3D view could not start: the simple view shows the same thing.',
-  help: 'Drag to turn. With a keyboard, select the model, then use the arrow keys.',
-  sceneLbl: '3D model, described by the list next to it',
-  illus: 'Fictional, simplified scenarios for learning: no protection is perfect, and these proportions are not statistics.',
-  didH: 'Six layers around your data', didLead: 'Each fictional attack stops at the first active layer able to stop it or limit the damage. Turn a layer off to see what gets through.',
-  core: 'Your data', layersH: 'The layers, from the outside in', threatsH: 'Eight fictional attacks',
-  on: 'On', off: 'Removed', allOn: 'Turn all on',
-  stopBy: n => `Stopped by layer ${n}`, reach: 'Reaches your data',
-  score: (k, n) => k === 0 ? `None of the ${n} attacks reaches your data.` : `${k} of ${n} attack${n > 1 ? 's' : ''} reach${k > 1 ? '' : 'es'} your data.`,
-  layers: [
-    ['People', 'Knowing how to spot a trapped message and reporting it straight away, without fear of blame.'],
-    ['Identities', 'Multi-factor authentication, ideally phishing-resistant (security key, passkey), and as few rights as possible for each account.'],
-    ['Network', 'Firewalls, no service exposed to the internet without a reason, and separate zones so an infected device cannot see everything.'],
-    ['Devices', 'Updates applied quickly, hardened settings and a detection tool on workstations and servers.'],
-    ['Applications', 'Up-to-date software, secure configuration, and everything a form receives handled as plain data (prepared statements) and checked.'],
-    ['Data', 'Encrypted disks and sensitive files, and at least one offline backup, tested regularly.']
-  ],
-  threats: [
-    ['Fake sign-in link', 'An email imitates your mailbox to steal a password. Spotting it stops it; otherwise, phishing-resistant MFA makes the stolen password useless.'],
-    ['Trapped attachment', 'An infected document arrives by email. Not opening it and reporting it stops it; otherwise, the device’s detection tool and updates can block it.'],
-    ['Password already leaked', 'A reused password circulates after another site’s breach. MFA means it is no longer enough.'],
-    ['Known flaw in an exposed service', 'A service visible from the internet has a published flaw. Not exposing it stops it; otherwise, the patch closes it.'],
-    ['Injection through a form', 'A form on the site passes code to the database. An application that handles this input as plain data (prepared statements) stops it.'],
-    ['Ransomware spreading', 'Malware moves from one machine to the next. Accounts without admin rights and separate zones slow it down; a detection tool can stop it on the device.'],
-    ['Stolen laptop', 'A laptop is left on a train. If its disk is encrypted and the device is locked, its data stays unreadable.'],
-    ['Data encrypted by an attack', 'Your files are made unreadable. A tested, offline backup lets you restore them as they were when it was made.']
-  ],
-  netH: 'A typical ransomware attack', netLead: 'Follow the attack from one step to the next. Turn a measure on to see where it stops.',
-  meas: 'Measures', stepsH: 'The steps of the attack',
-  m: [['priv', 'MFA and least privilege', 'Everyday accounts have no admin rights, and sensitive access requires multi-factor authentication.'],
-      ['seg', 'Network segmentation', 'A firewall separates workstations from servers: only the traffic that is needed gets through.'],
-      ['bak', 'Offline backup', 'A copy of the data is disconnected from the network or cannot be changed, its access does not go through the account directory, and restoring it is tested.']],
-  zones: {inet: 'Internet', dmz: 'Exposed zone', off: 'Workstations', srv: 'Servers', bk: 'Backups'},
-  nodes: {inet: 'Attacker', mail: 'Mail', web: 'Website', pc1: 'PC A', pc2: 'PC B', pc3: 'PC C', ad: 'Account directory', files: 'Shared files', bak: 'Backups'},
-  steps: [
-    'A trapped email arrives in the mailbox.',
-    'Someone opens the attachment: PC A is infected.',
-    'The attacker steals credentials on PC A and moves to PC B.',
-    'From PC B, they reach the servers and take over the account directory.',
-    'They encrypt the shared files.',
-    'They delete or encrypt the backups still connected to the network.'
-  ],
-  stepBlock: {2: 'Blocked: without admin rights and with MFA, the stolen credentials are not enough.', 3: 'Blocked: the firewall between workstations and servers does not let it through.', 5: 'Blocked: the offline backup stays out of reach.'},
-  done: 'Succeeded', blocked: 'Blocked', notReached: 'Not reached',
-  out: [
-    'The attack stays on PC A: one device to clean.',
-    'The attack stays among the workstations: the account directory and the servers are intact.',
-    'The files are encrypted, but the offline backup is intact: you can restore.',
-    'Files and backups lost: this is the worst case.'
-  ],
-  netNote: 'None of these measures makes an attack impossible: they slow it down and limit the damage. Even when stopped early, the attack can encrypt the shared folders that the trapped account can change. Detection, a response plan and backups are still essential.',
-  more: 'Go further', plan: 'Prepare the first hour of an attack', bakArt: 'Read: backups and ransomware', mfaArt: 'Read: passkeys and MFA',
-}};
+ /* lot F6 : textes français dans outil-3d-fr.js et anglais dans outil-3d-en.js (balises data-lang : chacun chargé dans sa langue seulement) */
+ get fr(){ return (window.CY_TX || {})['d3Fr'] || {}; },
+ get en(){ return (window.CY_TX || {})['d3'] || this.fr; }
+};
 const s = (k, ...a) => { const v = (TX[L()] || TX.fr)[k]; return typeof v === 'function' ? typo(v(...a)) : typeof v === 'string' ? typo(v) : v; };
 
 /* ---------- logique : qui arrête quoi (indices des couches, de l'extérieur vers le centre) ---------- */
@@ -189,30 +66,35 @@ function netSvg(){
 /* ---------- listes (la version accessible, toujours affichée) ---------- */
 function didPanel(){
   const hits = BY.filter((_, i) => stopOf(i) < 0).length;
-  return `<h2 class="d3-h">${s('didH')}</h2><p class="muted">${s('didLead')}</p>
+  return `<h3 class="d3-h">${s('didH')}</h3><p class="muted">${s('didLead')}</p>
   <p class="d3-score${hits ? ' bad' : ''}" id="d3-score">${s('score', hits, BY.length)}</p>
-  <h3 class="d3-sh">${s('layersH')}</h3>
+  <h4 class="d3-sh">${s('layersH')}</h4>
   <ul class="d3-layers">${s('layers').map(([n, d], i) => `<li><button type="button" class="d3-tog" data-l="${i}" aria-pressed="${!!st.on[i]}"><span class="d3-n" aria-hidden="true">${i + 1}</span><span><b>${esc(typo(n))}</b><small>${esc(typo(d))}</small></span><span class="d3-st">${st.on[i] ? s('on') : s('off')}</span></button></li>`).join('')}</ul>
   ${st.on.some(x => !x) ? `<p><button type="button" class="alt d3-all" id="d3-all">${s('allOn')}</button></p>` : ''}
-  <h3 class="d3-sh">${s('threatsH')}</h3>
+  <h4 class="d3-sh">${s('threatsH')}</h4>
   <ol class="d3-threats">${s('threats').map(([n, d], i) => { const k = stopOf(i); return `<li class="${k < 0 ? 'hit' : ''}"><span class="d3-ab" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span><b>${esc(typo(n))}</b> <span class="d3-res">${k < 0 ? s('reach') : s('stopBy', k + 1) + ' (' + esc(typo(s('layers')[k][0])) + ')'}</span><small>${esc(typo(d))}</small></span></li>`; }).join('')}</ol>`;
 }
 function netPanel(){
   const r = reach();
-  return `<h2 class="d3-h">${s('netH')}</h2><p class="muted">${s('netLead')}</p>
+  return `<h3 class="d3-h">${s('netH')}</h3><p class="muted">${s('netLead')}</p>
   <p class="d3-score${r === 6 ? ' bad' : ''}" id="d3-score">${s('out')[outcome(r)]}</p>
-  <h3 class="d3-sh">${s('meas')}</h3>
+  <h4 class="d3-sh">${s('meas')}</h4>
   <ul class="d3-layers">${s('m').map(([k, n, d]) => `<li><button type="button" class="d3-tog" data-m="${k}" aria-pressed="${!!st.m[k]}"><span><b>${esc(typo(n))}</b><small>${esc(typo(d))}</small></span><span class="d3-st">${st.m[k] ? s('on') : s('off')}</span></button></li>`).join('')}</ul>
-  <h3 class="d3-sh">${s('stepsH')}</h3>
+  <h4 class="d3-sh">${s('stepsH')}</h4>
   <ol class="d3-steps">${s('steps').map((x, i) => { const b = i === r && r < 6, done = i < r; return `<li class="${done ? 'hit' : b ? 'stop' : 'no'}"><span class="d3-ab" aria-hidden="true">${i + 1}</span><span>${esc(typo(x))} <span class="d3-res">${done ? s('done') : b ? s('blocked') : s('notReached')}</span>${b ? `<small>${esc(typo(s('stepBlock')[i]))}</small>` : ''}</span></li>`; }).join('')}</ol>
   <p class="muted d3-note">${s('netNote')}</p>`;
 }
 
-/* ---------- vue ---------- */
+/* ---------- vue (lot F6 : gabarit unique, v2/outil.js ; verdict en mot + icône ; maquettes et calculs inchangés) ---------- */
+function verdict3d(){
+  if (st.tab === 'did'){ const k = BY.filter((_, i) => stopOf(i) < 0).length; CY.tverdict(k ? 'bad' : 'ok', k ? s('did', k, BY.length) : s('none'), s('didS', k)); return; }
+  const o = outcome(reach()); CY.tverdict(['ok', 'ok', 'warn', 'bad'][o], s('net')[o], s('out')[o]);
+}
 function view(){
-  return head(s('K'), s('T'), s('Lead'), 'outil-3d') + `<div class="wrap d3-wrap"><p><a class="back" href="#outils">${s('back')}</a></p>
-  <div class="d3-bar">
-    <div class="d3-tabs" role="tablist" aria-label="${esc(s('tabs'))}">${[['did', s('tDid')], ['net', s('tNet')]].map(([k, n]) => `<button type="button" role="tab" id="d3-tab-${k}" data-t="${k}" aria-controls="d3-panel" aria-selected="${st.tab === k}" tabindex="${st.tab === k ? 0 : -1}">${esc(n)}</button>`).join('')}</div>
+  return CY.tpage('outil-3d', s('T'), s('Lead'), [
+  '',
+  `<div class="d3-wrap"><div class="d3-bar">
+    <div class="d3-tabs" role="tablist" aria-label="${esc(s('tabs'))}">${[['did', s('tDid')], ['net', s('tNet')]].map(([k, n], i) => `<button type="button" role="tab" id="d3-tab-${k}" data-t="${k}" aria-controls="d3-panel" aria-selected="${st.tab === k}" tabindex="${st.tab === k ? 0 : -1}"${i === 0 ? ' data-t6-main' : ''}>${esc(n)}</button>`).join('')}</div>
     <div class="d3-view" role="group" aria-label="${esc(s('view'))}" id="d3-view" hidden><button type="button" data-v="3d" aria-pressed="true">${s('v3d')}</button><button type="button" data-v="2d" aria-pressed="false">${s('v2d')}</button><button type="button" id="d3-pause" aria-pressed="false">${s('pause')}</button></div>
   </div>
   <div class="d3-grid" id="d3-panel" role="tabpanel" aria-labelledby="d3-tab-${st.tab}">
@@ -222,18 +104,16 @@ function view(){
       <p class="d3-help muted" id="d3-help">${s('help')}</p>
       <p class="d3-msg" id="d3-msg" role="status"></p>
       <p class="sr" id="d3-live" aria-live="polite"></p>
-      <p class="d3-illus">${s('illus')}</p>
     </div>
     <div class="d3-side" id="d3-side">${st.tab === 'did' ? didPanel() : netPanel()}</div>
-  </div>
-  <div class="d3-more"><h2 class="d3-sh">${s('more')}</h2><div class="btns"><a class="btn alt" href="#outil-plan">${s('plan')}</a><a class="btn alt" href="#article-sauvegarde-rancongiciel">${s('bakArt')}</a><a class="btn alt" href="#article-passkeys-mfa">${s('mfaArt')}</a></div></div>
-  </div>`;
+  </div></div>`,
+  '', '',
+  `<p class="d3-illus">${s('illus')}</p>`], {todo: s('todo')});
 }
 
 /* ---------- chargement de la 3D ---------- */
 const KB = 140;
 let api = null, loadP = null, obs = null;
-/* test fait une seule fois, et son contexte est rendu tout de suite (le navigateur n'en garde que quelques-uns) */
 let gl2 = null;
 const webgl = () => { if (gl2 !== null) return gl2; try { const g = window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2'); gl2 = !!g; const x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch(e){ gl2 = false; } return gl2; };
 const saveData = () => !!(navigator.connection && navigator.connection.saveData) || mq('(prefers-reduced-data: reduce)');
@@ -275,9 +155,9 @@ function refresh(rebuild, say){
   if (f){ const el = side.querySelector(f) || side.querySelector('.d3-tog'); if (el) el.focus(); }
   flat();
   if (api) rebuild ? api.show(st.tab, st.tab === 'did' ? didData() : netData()) : api.update(st.tab === 'did' ? didData() : netData());
-  /* annonce du résultat pour les lecteurs d'écran (zone hors du panneau réécrit) */
   if (say){ const lv = $('#d3-live'), sc = $('#d3-score'); if (lv && sc){ lv.textContent = ''; setTimeout(() => { lv.textContent = sc.textContent; }, 60); } }
   save();
+  verdict3d();
 }
 
 function init(){
@@ -302,6 +182,7 @@ function init(){
     save();
   });
   $('#d3-go').addEventListener('click', () => { delete st.view; save(); start3d(); });
+  verdict3d();
   if (!webgl()){ msg(s('no3d')); return; }
   if (st.view === '2d'){ setView(false); return; }
   if (saveData() || small()){ $('#d3-load').hidden = false; $('#d3-weight').textContent = s('loadNote', KB); $('#d3-help').hidden = true; return; }

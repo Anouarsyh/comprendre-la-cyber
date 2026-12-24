@@ -30,20 +30,8 @@
 .ao-mail-sum li,.ao-race-sum li{padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:var(--r-s);background:var(--card)}
 .ao-mail-sum .ao-l1{border-left-color:var(--amber)}
 
-/* 2. vulnérabilités */
-#ring-box{position:relative}
-.ao-orbit{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;pointer-events:none;overflow:visible}
-.ao-arc{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
-.ao-bug circle{fill:var(--amber);stroke:var(--bg);stroke-width:2}
-.ao-orbit .ao-bug text{font:700 14px var(--mono);fill:var(--bg)}
-.ao-orbit-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
-.ao-orbit-bar button{min-height:40px;padding:6px 14px}
-.ao-orbit-cap{font:500 13px var(--mono);color:var(--mute)}
-.bc-shift{position:absolute;top:-9px;right:10px;padding:1px 8px;border-radius:var(--r-pill);font:600 12px var(--mono);border:1px solid var(--line2);background:var(--bg);color:var(--mute);pointer-events:none}
-.bc-shift.up{color:var(--green);border-color:var(--green)}
-.bc-shift.down{color:var(--red);border-color:var(--red)}
 
-/* 3. labo */
+/* 2. labo */
 .ao-race-ex [aria-pressed=true]{border-color:var(--a2);box-shadow:inset 0 0 0 1px var(--a2)}
 .ao-axis{stroke:var(--line2);stroke-width:1.5}
 .ao-tk{stroke:var(--line2)}
@@ -60,7 +48,7 @@
 .ao-race-sum{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .ao-race-sum .ao-l0{border-left-color:var(--red)}
 
-/* 4. risques */
+/* 3. risques */
 .ao-rel{position:relative}
 .ao-risk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0}
 .ao-risk.on{opacity:1}
@@ -76,9 +64,7 @@
   .ao-mk circle,.ao-dest rect{transition:fill .3s,stroke .3s}
   .ao-env{transition:opacity .4s}
   .ao-env.moving rect{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a2) 60%,transparent))}
-  .bc-shift{animation:ao-shift 2.6s var(--ease-out) both}
   .ao-risk{transition:opacity .3s}
 }
-@keyframes ao-shift{0%{transform:translateY(6px) scale(.6);opacity:0}12%{transform:none;opacity:1}80%{opacity:1}100%{opacity:.55}}
-@media (max-width:560px){.ao-fig{padding:8px}.ao svg text,.ao svg .ao-mark-t,.ao svg .ao-val{font-size:17px}.ao svg .ao-rl{font-size:14px}.bc-shift{top:-8px;right:6px}}
-@media print{.ao-bar,.ao-orbit-bar button,.ao-race-ex{display:none}}
+@media (max-width:560px){.ao-fig{padding:8px}.ao svg text,.ao svg .ao-mark-t,.ao svg .ao-val{font-size:17px}.ao svg .ao-rl{font-size:14px}}
+@media print{.ao-bar,.ao-race-ex{display:none}}

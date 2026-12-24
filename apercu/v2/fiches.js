@@ -50,6 +50,8 @@ outil-email o arnaques 3 5 email,dns
 outil-radiographie o arnaques 2 5 email,phish
 outil-plan o risques 2 15 incident,ranc
 outil-3d o reseaux 1 5 segmentation,ranc
+outil-hygiene o comptes 1 5 mdp,mfa,maj,sauvegarde
+outil-recuperation o comptes 1 10 compte,mfa,mdp
 jeu-phishing p arnaques 1 10 phish,email
 jeu-attaque p reseaux 2 5 segmentation,ranc,sauvegarde,maj
 jeu-config p failles 3 10 web,config

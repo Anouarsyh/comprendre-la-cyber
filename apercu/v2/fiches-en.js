@@ -35,6 +35,8 @@ Object.assign(CY.UI.en, {
     'outil-radiographie':'suspicious email, headers, Return-Path, Received, Authentication-Results, Reply-To, punycode, lookalike domain, phishing',
     'outil-plan':'incident, response, crisis, cyberattack, plan, contacts, ransomware',
     'outil-3d':'defence in depth, segmentation, network, ransomware',
+    'outil-hygiene':'hygiene score, habits, good practice, updates, two-step verification, backup, getting started',
+    'outil-recuperation':'account recovery, hacked account, backup codes, two-step verification, plan, digital legacy',
     'jeu-phishing':'phishing, suspicious email, text, QR code',
     'jeu-attaque':'attack chain, defence in depth, segmentation, backup',
     'jeu-config':'misconfiguration, firewall, website, cloud',
@@ -62,7 +64,9 @@ Object.assign(CY.UI.en, {
     'outil-email':'Grade from A to F and fixes',
     'outil-radiographie':'Real sender and warning signs',
     'outil-plan':'One-page plan to print',
-    'outil-3d':'What gets through when a defence is missing'
+    'outil-3d':'What gets through when a defence is missing',
+    'outil-hygiene':'Score, radar chart and 3 priorities',
+    'outil-recuperation':'Checklist to tick and print'
   },
   cLire:'Read',
   cThL:'Filter by topic', cAll:'All', cSrch:{articles:'Search the articles', fiches:'Search the cheat sheets', outils:'Search the tools', jeux:'Search the games'},
@@ -84,7 +88,9 @@ Object.assign(CY.UI.en, {
     'outil-email':'Example result, fictional data: SPF valid, DKIM valid, DMARC to strengthen, grade B.',
     'outil-radiographie':'Example result, fictional data: the displayed sender and the real return address do not match, SPF fails, DMARC to check, four servers crossed.',
     'outil-plan':'Example result, fictional data: a one-page plan with its boxes ticked, the numbers to call and a warning.',
-    'outil-3d':'Example result, fictional data: six layers of defence around the data, one layer removed and the attack getting through that gap.'
+    'outil-3d':'Example result, fictional data: six layers of defence around the data, one layer removed and the attack getting through that gap.',
+    'outil-hygiene':'Example result, fictional data: a score of 13 out of 20, a five-axis radar chart (accounts, recovery, devices, data, reflexes) and three numbered priorities.',
+    'outil-recuperation':'Example result, fictional data: a list of two accounts, with ticked items and one item to fix, without any password or code.'
   }
 });
 })();

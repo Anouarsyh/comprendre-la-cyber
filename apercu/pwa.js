@@ -1,13 +1,4 @@
-/* =========================================================
-   Site installable et lisible hors ligne.
-   - enregistre sw.js (seulement en https et si le navigateur le permet) avec la version
-     de la publication, lue dans le ?v= des scripts de index.html : une nouvelle publication
-     installe un nouveau service worker, qui efface les anciennes copies ;
-   - aucun message, aucune fenêtre : un petit bouton « Installer le site » apparaît dans le
-     pied de page seulement si le navigateur annonce que l'installation est possible
-     (événement beforeinstallprompt), et disparaît une fois l'installation faite ou refusée.
-   Rien n'est envoyé : les copies restent dans le navigateur du visiteur.
-   ========================================================= */
+/* ========================================================= Site installable et lisible hors ligne (détail : ARCHITECTURE.md) */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || typeof document === 'undefined') return;

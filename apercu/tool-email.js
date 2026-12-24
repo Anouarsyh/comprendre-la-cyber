@@ -841,7 +841,16 @@ const SEV_MARK = {fail: '✕', warn: '!', minor: '~', good: '✓', info: 'i'};
 const gradeCls = g => /^[AB]$/.test(g) ? 'c1' : g === 'C' ? 'c2' : g === 'D' ? 'c3' : 'c4';
 const FIELDS = [['spf', 'spfL', 'spfH', 'v=spf1 include:_spf.example.net -all', 3], ['dmarc', 'dmL', 'dmH', 'v=DMARC1; p=reject; rua=mailto:dmarc@example.com', 3], ['dkim', 'dkL', 'dkH', 'v=DKIM1; k=rsa; p=MIIBIjANBgkqh…', 4]];
 
-/* Lot R8 : gabarit commun des outils (CY.tpage, app.js) : contexte, saisie, analyse, résultat, interprétation, action */
+/* lot F6 : gabarit unique (v2/outil.js) : verdict en mot + icône, 1 à 3 actions ; calcul inchangé */
+const F6 = {
+ fr: {w: g => `Note ${g}`, todo: [['Corrigez d’abord les points marqués « Problème » dans les cartes SPF, DMARC et DKIM ci-dessus.'],
+   ['Montez DMARC par étapes : p=none avec des rapports (rua), puis quarantine, puis reject quand tous vos expéditeurs légitimes (messagerie, outil d’emailing, logiciels métier…) sont authentifiés.'],
+   ['Côté réception, apprenez à lire les en-têtes d’un email suspect.', '#outil-radiographie', 'Radiographie d’un email suspect']]},
+ en: {w: g => `Grade ${g}`, todo: [['Fix the items marked “Problem” in the SPF, DMARC and DKIM cards above first.'],
+   ['Raise DMARC step by step: p=none with reports (rua), then quarantine, then reject once all your legitimate senders (email, mailing tool, business software…) are authenticated.'],
+   ['On the receiving side, learn to read the headers of a suspicious email.', '#outil-radiographie', 'Suspicious email X-ray']]}
+};
+const f6 = k => F6[L() === 'en' ? 'en' : 'fr'][k];
 function view(){
   const help = s('help');
   return CY.tpage('outil-email', esc(s('T')), esc(s('Lead')), [
@@ -859,7 +868,7 @@ dig +short TXT example.com</code></pre>
     <p class="note" id="em-domain-h">${esc(s('domainHint'))}</p>
     ${FIELDS.map(([k, lb, hn, ph, rows]) => `<label for="em-${k}">${esc(s(lb))}<textarea id="em-${k}" rows="${rows}" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="20000" placeholder="${esc(ph)}" aria-describedby="em-${k}-h em-local">${esc(STATE[k])}</textarea></label><p class="note" id="em-${k}-h">${esc(s(hn))}</p>`).join('')}
     <div id="em-errbox"></div>
-    <div class="btns"><button type="submit" class="glowb" id="em-run">${esc(s('run'))}</button><button type="button" class="alt" id="em-clear">${esc(s('clear'))}</button></div>
+    <div class="btns c-t6-bar"><button type="submit" class="glowb" id="em-run" data-t6-main>${esc(s('run'))}</button><button type="button" class="alt" id="em-clear">${esc(s('clear'))}</button></div>
     <div class="em-ex" role="group" aria-labelledby="em-exk"><span class="kicker" id="em-exk">${esc(s('exK'))}</span><div class="btns"><button type="button" class="alt" data-ex="weak">${esc(s('exWeak'))}</button><button type="button" class="alt" data-ex="strong">${esc(s('exStrong'))}</button></div><p class="note">${esc(s('exNote'))}</p></div>
     <p class="note" id="em-local">${esc(s('local'))}</p>
     <p class="note em-kbd">${esc(s('shortcut'))}</p>
@@ -867,7 +876,7 @@ dig +short TXT example.com</code></pre>
   `<div id="ao-slot" data-dyn></div>`,
   `<p class="em-sr" id="em-live" role="status" aria-live="polite"></p><div id="em-out"></div><div id="em-none">${CY.tpEmpty()}</div>`,
   `${howBox()}<div id="em-int"></div><p class="lim">${esc(s('whyLimit'))}</p>`,
-  `<div id="em-act"></div><div class="btns"><a class="btn alt" href="#article-fraude-president-deepfake">${esc(s('whyRead'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a><a class="btn alt" href="#outil-radiographie">${esc(s('whyXray'))}</a></div>`]);
+  `<div id="em-act"></div>`], {todo: f6('todo')});
 }
 
 function finding(x){
@@ -914,7 +923,7 @@ function run(announce){
   const r = LAST = Core.analyse(STATE);
   STATE.done = true;
   const g = r.grade;
-  zones(`<section class="em-res" id="em-res-h" aria-labelledby="tp-h3">
+  zones(`<section class="em-res" id="em-res-h" aria-label="${esc(s('resT'))}">
    <div class="result em-sum"><p class="em-grade ${gradeCls(g)}"><span class="em-sr">${esc(s('gradeLbl'))} </span>${g}</p>
     <div class="em-sum-t"><p class="em-line">${esc(sumOf(r))}</p><p class="note">${esc(vLine(r))}</p>${r.dkim.verdict === 'na' ? `<p class="note">${esc(s('dkimSkipped'))}</p>` : ''}${r.domainBad ? `<p class="note">${esc(s('domainBad'))}</p>` : ''}</div></div></section>`,
    `<div class="em-recs">${['spf', 'dmarc', 'dkim'].map(k => card(r[k], r.domain)).join('')}</div>`,
@@ -923,9 +932,10 @@ function run(announce){
    <label class="em-sr" for="em-report">${esc(s('copy'))}</label><textarea id="em-report" class="em-report mono" rows="10" readonly hidden></textarea>`);
   $('#em-copy').addEventListener('click', copy);
   CY.tstate('ok');
+  CY.tverdict(/^[AB]$/.test(g) ? 'ok' : g === 'C' ? 'warn' : 'bad', f6('w')(g), esc(sumOf(r)));
   if (announce){
     live(s('ann')(g, vLine(r)));
-    const h = $('#tp-3'); if (h && h.scrollIntoView) h.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'});
+    const h = $('#t6-res'); if (h && h.scrollIntoView) h.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'});
   }
 }
 function live(msg){ const el = $('#em-live'); if (!el) return; el.textContent = ''; setTimeout(() => { if (document.body.contains(el)) el.textContent = msg; }, 60); }

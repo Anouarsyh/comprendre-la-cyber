@@ -35,15 +35,15 @@
 .dg-fn{margin:0 0 var(--s7)}
 .dg-fh{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
 .dg-code{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font-size:14px;font-weight:600;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a2) 18%,transparent));border:1px solid var(--line2)}
-.dg-fh h2{font-size:clamp(24px,2.6vw,32px);margin:2px 0 4px;outline:none}
-.dg-fh h2 small{font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--mute);vertical-align:middle;margin-left:6px}
+.dg-fh :is(h2,h3){font-size:clamp(24px,2.6vw,32px);margin:2px 0 4px;outline:none}
+.dg-fh :is(h2,h3) small{font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--mute);vertical-align:middle;margin-left:6px}
 .dg-fh p{margin:0;font-size:15px}
 .dg-q{margin:0 0 14px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);min-width:0}
 .dg-q legend{float:left;width:100%;padding:0;margin:0 0 6px;color:var(--ink)}
 .dg-q legend + *{clear:both}
 .dg-qn{display:block;color:var(--mute);margin-bottom:4px}
 .dg-qt{display:block;font-weight:600;font-size:16px;line-height:1.45}
-.dg-hint{margin:0 0 12px;font-size:13.5px;color:var(--mute)}
+.dg-hint{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
 .dg-ref{display:inline-block;padding:1px 7px;margin-right:4px;border-radius:6px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:11.5px;white-space:nowrap}
 .dg-opts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 label.dg-opt{display:block;position:relative;gap:0;font-size:inherit;font-weight:400;color:inherit;cursor:pointer}
@@ -143,7 +143,9 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
 
 /* rapport imprimable : seul le rapport sort sur papier quand l’outil est affiché */
 @media print{
-  body:has(.dg-report) main > :not(.dg-wrap),.dg-wrap > :not(.dg-report){display:none!important}
+  /* lot F6 : le rapport est dans le bloc Résultat du gabarit (v2/outil.js) */
+  body:has(.dg-report) main > :not(.c-t6),body:has(.dg-report) .c-t6 > :not(#t6-res),#t6-res > :not(.dg-wrap:has(.dg-report)),.dg-wrap > :not(.dg-report){display:none!important}
+  body:has(.dg-report) .c-t6,body:has(.dg-report) #t6-res{padding:0!important;border:0!important;max-width:none!important}
   .dg-wrap{padding:0!important;max-width:none!important}
   .dg-report{display:block!important;color:#000;font:10.5pt/1.5 Georgia,"Times New Roman",serif}
   .dg-report *{color:#000!important;background:transparent!important}

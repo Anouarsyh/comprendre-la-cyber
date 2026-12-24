@@ -35,6 +35,8 @@ Object.assign(CY.UI.fr, {
     'outil-radiographie':'email suspect, en-têtes, Return-Path, Received, Authentication-Results, Reply-To, punycode, domaine sosie, phishing',
     'outil-plan':'incident, réponse, crise, cyberattaque, plan, contacts, rançongiciel',
     'outil-3d':'défense en profondeur, segmentation, réseau, rançongiciel',
+    'outil-hygiene':'score d’hygiène, habitudes, bonnes pratiques, mises à jour, double authentification, sauvegarde, débuter',
+    'outil-recuperation':'récupération de compte, compte piraté, codes de secours, double authentification, plan, héritage numérique',
     'jeu-phishing':'phishing, email suspect, SMS, QR code',
     'jeu-attaque':'chaîne d’attaque, défense en profondeur, segmentation, sauvegarde',
     'jeu-config':'erreur de configuration, pare-feu, site web, cloud',
@@ -62,7 +64,9 @@ Object.assign(CY.UI.fr, {
     'outil-email':'Note de A à F et corrections',
     'outil-radiographie':'Expéditeur réel et signaux d’alerte',
     'outil-plan':'Plan d’une page à imprimer',
-    'outil-3d':'Ce qui passe quand une défense manque'
+    'outil-3d':'Ce qui passe quand une défense manque',
+    'outil-hygiene':'Score, radar et 3 priorités',
+    'outil-recuperation':'Plan à cocher et à imprimer'
   },
   cLire:'Lire',
   cThL:'Filtrer par thème', cAll:'Tous', cSrch:{articles:'Rechercher un article', fiches:'Rechercher une fiche', outils:'Rechercher un outil', jeux:'Rechercher un jeu'},
@@ -84,7 +88,9 @@ Object.assign(CY.UI.fr, {
     'outil-email':'Exemple de résultat, données fictives : SPF valide, DKIM valide, DMARC à renforcer, note B.',
     'outil-radiographie':'Exemple de résultat, données fictives : l’expéditeur affiché et l’adresse de retour réelle ne correspondent pas, SPF en échec, DMARC à vérifier, quatre serveurs traversés.',
     'outil-plan':'Exemple de résultat, données fictives : un plan d’une page avec ses cases cochées, les numéros à appeler et une alerte.',
-    'outil-3d':'Exemple de résultat, données fictives : six couches de défense autour des données, une couche retirée et l’attaque qui passe par ce trou.'
+    'outil-3d':'Exemple de résultat, données fictives : six couches de défense autour des données, une couche retirée et l’attaque qui passe par ce trou.',
+    'outil-hygiene':'Exemple de résultat, données fictives : un score de 13 sur 20, un radar à cinq branches (comptes, récupération, appareils, données, réflexes) et trois priorités numérotées.',
+    'outil-recuperation':'Exemple de résultat, données fictives : une liste de deux comptes, avec des points faits cochés et un point à régler, sans aucun mot de passe ni code.'
   }
 });
 })();

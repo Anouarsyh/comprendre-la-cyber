@@ -723,7 +723,14 @@ const RES_CLS = r => r === 'pass' || r === 'bestguesspass' ? 'c1' : r === 'fail'
 const code = v => `<code class="rx-v">${esc(v)}</code>`;
 const dash = () => `<span class="rx-none">${esc(s('none'))}</span>`;
 
-/* Lot R8 : gabarit commun des outils (CY.tpage, app.js) : contexte, saisie, analyse, résultat, interprétation, action */
+/* lot F6 : gabarit unique (v2/outil.js) : verdict en mot + icône (des signaux, jamais « sûr »), 1 à 3 actions ; analyse inchangée */
+const F6 = {
+ fr: {aW: n => `${n} signal${n > 1 ? 'aux' : ''} d’alerte`, cW: n => `${n} point${n > 1 ? 's' : ''} à vérifier`, nW: 'Aucun signal d’alerte repéré', aS: 'Ne cliquez sur rien avant d’avoir vérifié par un autre canal.',
+  nS: 'Ce n’est pas une garantie : un email peut passer tous les contrôles et rester une arnaque. Au moindre doute, vérifiez par un autre canal.', all: 'Ça m’arrive : que faire maintenant ?'},
+ en: {aW: n => `${n} warning sign${n === 1 ? '' : 's'}`, cW: n => `${n} point${n === 1 ? '' : 's'} to check`, nW: 'No warning sign found', aS: 'Do not click anything before checking through another channel.',
+  nS: 'This is no guarantee: an email can pass every check and still be a scam. If in any doubt, check through another channel.', all: 'It’s happening to me: what do I do now?'}
+};
+const f6 = k => F6[L() === 'en' ? 'en' : 'fr'][k];
 function view(){
   return CY.tpage('outil-radiographie', esc(s('T')), esc(s('Lead')), [
   `<section class="rx-why" aria-labelledby="rx-why-h"><h3 id="rx-why-h">${esc(s('whyT'))}</h3><p>${esc(s('whyP'))}</p></section>
@@ -732,10 +739,10 @@ function view(){
     <p class="note">${esc(s('helpWarn'))}</p></section>`,
   `<form class="panelbox rx-form" id="rx-form" novalidate>
     <label for="rx-in">${esc(s('inL'))}</label>
-    <textarea id="rx-in" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="${LIMITS.chars}" placeholder="${esc(s('inPh'))}" aria-describedby="rx-in-h rx-local">${esc(STATE.raw)}</textarea>
+    <textarea id="rx-in" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="${LIMITS.chars}" placeholder="${esc(s('inPh'))}" aria-describedby="rx-in-h rx-local">${esc(STATE.raw)}</textarea>
     <p class="note" id="rx-in-h">${esc(s('inH'))}</p>
     <div id="rx-errbox"></div>
-    <div class="btns"><button type="submit" class="glowb" id="rx-run">${esc(s('run'))}</button><button type="button" class="alt" id="rx-clear">${esc(s('clear'))}</button></div>
+    <div class="btns c-t6-bar"><button type="submit" class="glowb" id="rx-run" data-t6-main>${esc(s('run'))}</button><button type="button" class="alt" id="rx-clear">${esc(s('clear'))}</button></div>
     <div class="rx-ex" role="group" aria-labelledby="rx-exk"><span class="kicker" id="rx-exk">${esc(s('exK'))}</span><div class="btns"><button type="button" class="alt" data-ex="legit">${esc(s('exLegit'))}</button><button type="button" class="alt" data-ex="spoof">${esc(s('exSpoof'))}</button><button type="button" class="alt" data-ex="lookalike">${esc(s('exLook'))}</button></div><p class="note">${esc(s('exNote'))}</p></div>
     <p class="note" id="rx-local">${esc(s('local'))}</p>
     <p class="note rx-kbd">${esc(s('shortcut'))}</p>
@@ -746,8 +753,7 @@ function view(){
    <h3 class="rx-h3">${esc(s('srcT'))}</h3>
    <ul class="rx-src">${s('src').map(([n, d]) => `<li><b>${esc(n)}</b>${esc(sep())}${esc(d)}</li>`).join('')}</ul>
    <p class="note">${esc(s('srcNote'))}</p>`,
-  `<h3>${esc(s('doT'))}</h3><ul class="rx-do">${s('do').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div id="rx-act"></div>
-   <div class="btns"><a class="btn alt" href="#article-reperer-phishing">${esc(s('whyRead'))}</a><a class="btn alt" href="#outil-email">${esc(s('whyTool'))}</a><a class="btn alt" href="#jeu-phishing">${esc(s('whyGame'))}</a></div>`]);
+  `<p class="pw-tip">${esc(s('do')[0])}</p><div id="rx-act"></div>`], {todo: [[esc(s('do')[1])], [esc(s('do')[2])], [esc(s('do')[3]), '#aide', f6('all')]]});
 }
 
 /* ---------- résultat (une chaîne HTML : toute valeur collée passe par esc) ---------- */
@@ -850,6 +856,7 @@ function run(announce){
   const msg = s(STATE.raw.trim() ? 'noHead' : 'empty');
   CY.tpField($('#rx-in'), 'rx-err', r.empty); $('#rx-errbox').innerHTML = r.empty ? CY.tpAlert('err', 'rx-err', esc(msg)) : '';
   CY.tstate(r.empty ? 'erreur' : 'ok');
+  if (!r.empty){ const a = r.counts.alert, c = r.counts.check; CY.tverdict(a ? 'bad' : c ? 'warn' : 'info', a ? f6('aW')(a) : c ? f6('cW')(c) : f6('nW'), a || c ? esc(s('cnt')(a, c)) + '. ' + f6('aS') : f6('nS')); }
   if (!r.empty){
     $('#rx-copy').addEventListener('click', copy);
     $('#rx-mask').addEventListener('change', e => { STATE.mask = e.target.checked; const ta = $('#rx-report'); if (!ta.hidden) ta.value = report(LAST, STATE.mask); });

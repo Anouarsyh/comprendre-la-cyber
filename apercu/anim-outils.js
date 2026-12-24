@@ -1,17 +1,14 @@
 /* =========================================================
    Lot jeux 2 : « les outils deviennent réactifs ».
-   Animations ajoutées à quatre outils existants, chargées à la demande
-   (balise inerte dans index.html, routes outil-email, outil-vulns, outil-labo, outil-risques) :
+   Animations ajoutées à trois outils existants, chargées à la demande (lot F6 : après l'affichage, quand leur repère devient
+   visible, par v2/outil.js ; balise inerte data-need="anim-outils" ; l'anneau de l'outil Vulnérabilités n'existe plus) :
      1. Vérificateur SPF/DKIM/DMARC : un email légitime puis un email usurpé passent les trois contrôles ;
         le sort de l’usurpation suit la politique DMARC lue dans les enregistrements collés.
-     2. Cycle des vulnérabilités : une faille fictive fait le tour de l’anneau ; au changement de tri
-        de la file « au-delà du CVSS », chaque ligne montre de combien de places elle a bougé.
-     3. Labo de cassage : course sur une échelle logarithmique (SHA-256 contre PBKDF2 à 600 000 itérations),
+     2. Labo de cassage : course sur une échelle logarithmique (SHA-256 contre PBKDF2 à 600 000 itérations),
         pour trois mots de passe d’exemple, jamais celui tapé par le visiteur. Vitesses : CY.CRACK (app.js).
-     4. Matrice des risques : flèche du risque inhérent vers le risque résiduel.
+     3. Matrice des risques : flèche du risque inhérent vers le risque résiduel.
    Rien n’est envoyé, rien n’est enregistré. Sans ce fichier, les outils fonctionnent comme avant.
    Mouvement réduit : image finale tout de suite, rien ne démarre seul.
-   Boucle de plus de 5 s (anneau) : bouton Pause, arrêt hors écran et quand l’onglet est caché.
    ========================================================= */
 (() => {
 if (!window.CY) return;
@@ -45,11 +42,7 @@ fr: {
   wEmpty: 'Collez vos enregistrements ci-dessus ou chargez un exemple pour voir le sort des emails.',
   wDkT: 'Clé DKIM en mode test (t=y) : un serveur peut traiter vos emails comme s’ils n’étaient pas signés.',
   /* vulns */
-  orbCap: (id, i, n, s) => `${id} · phase en cours : ${s}`, pause: 'Pause', play: 'Lecture', step: 'Étape suivante',
-  orbA: 'Animation : une faille fictive fait le tour des six étapes du cycle.',
-  shiftUp: n => `monte de ${n}`, shiftDown: n => `descend de ${n}`, shiftSame: 'ne bouge pas',
-  shiftSr: (id, w) => `${id} ${w}`,
-  /* labo */
+          /* labo */
   raceT: 'La course : hachage rapide contre hachage lent', raceL: 'Même mot de passe, même carte graphique haut de gamme : seul le hachage change. L’échelle est logarithmique, chaque graduation multiplie le temps par 10. Le calcul porte sur des mots de passe d’exemple, jamais sur celui que vous avez tapé.',
   raceEx: [['low', '8 minuscules'], ['mix', '8 caractères variés'], ['words', '6 mots au hasard']], raceExA: 'Mot de passe d’exemple',
   raceDesc: {low: b => `Exemple : 8 lettres minuscules tirées au hasard, soit environ ${b} bits.`, mix: b => `Exemple : 8 caractères tirés au hasard parmi les 94 du clavier, soit environ ${b} bits.`, words: b => `Exemple : 6 mots tirés au hasard dans une liste de 7 776, soit environ ${b} bits.`},
@@ -83,11 +76,7 @@ en: {
   wDk: 'DKIM not checked: paste your selector’s public key to see this check.',
   wEmpty: 'Paste your records above or load an example to see what happens to the emails.',
   wDkT: 'DKIM key in test mode (t=y): a server may treat your emails as if they were not signed.',
-  orbCap: (id, i, n, s) => `${id} · current phase: ${s}`, pause: 'Pause', play: 'Play', step: 'Next step',
-  orbA: 'Animation: a fictional flaw goes around the six steps of the lifecycle.',
-  shiftUp: n => `moves up ${n}`, shiftDown: n => `moves down ${n}`, shiftSame: 'stays put',
-  shiftSr: (id, w) => `${id} ${w}`,
-  raceT: 'The race: fast hashing against slow hashing', raceL: 'Same password, same high-end graphics card: only the hashing changes. The scale is logarithmic, each mark multiplies the time by 10. The figures use sample passwords, never the one you typed.',
+          raceT: 'The race: fast hashing against slow hashing', raceL: 'Same password, same high-end graphics card: only the hashing changes. The scale is logarithmic, each mark multiplies the time by 10. The figures use sample passwords, never the one you typed.',
   raceEx: [['low', '8 lowercase'], ['mix', '8 mixed characters'], ['words', '6 random words']], raceExA: 'Sample password',
   raceDesc: {low: b => `Sample: 8 random lowercase letters, about ${b} bits.`, mix: b => `Sample: 8 characters picked at random from the 94 on a keyboard, about ${b} bits.`, words: b => `Sample: 6 words picked at random from a list of 7,776, about ${b} bits.`},
   lanesR: ['SHA-256', 'PBKDF2 600,000 it.'], lanesRN: ['SHA-256 (fast)', 'PBKDF2, 600,000 iterations (slow)'],
@@ -121,29 +110,6 @@ function once(root, ms, frame){
   };
   frame(0); raf = requestAnimationFrame(step);
   return stop;
-}
-/* Boucle : tick(dt en secondes). Tourne seulement si elle est lancée, pas en pause, visible à l’écran et onglet affiché. */
-function loop(root, tick){
-  let raf = 0, last = 0, on = false, vis = true;
-  const io = window.IntersectionObserver ? new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); sync(); }) : null;
-  if (io) io.observe(root);
-  const onVis = () => sync();
-  document.addEventListener('visibilitychange', onVis);
-  function kill(){ on = false; if (raf) cancelAnimationFrame(raf); raf = 0; if (io) io.disconnect(); document.removeEventListener('visibilitychange', onVis); }
-  function frame(t){
-    raf = 0;
-    if (!document.body.contains(root)){ kill(); return; }
-    const dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
-    tick(dt);
-    sync();
-  }
-  function sync(){
-    if (!document.body.contains(root)){ kill(); return; }
-    const go = on && vis && !document.hidden && !!window.requestAnimationFrame;
-    if (go && !raf){ if (!last) last = 0; raf = requestAnimationFrame(frame); }
-    else if (!go && raf){ cancelAnimationFrame(raf); raf = 0; last = 0; }
-  }
-  return {start(){ on = true; last = 0; sync(); }, stop(){ on = false; sync(); }, get on(){ return on; }, kill};
 }
 
 /* =========================================================
@@ -322,84 +288,7 @@ function initEmail(){
 }
 
 /* =========================================================
-   2. Cycle des vulnérabilités
-   ========================================================= */
-const IK = 'cyber-vulns-injectees', DEMO_ID = 'DEMO-2026-0420';
-const DWELL = 1.4, MOVE = 0.8;
-/* position de la faille sur l’anneau intérieur (rayon 100) : t en secondes depuis le début du tour */
-function orbitPos(t, n){
-  const per = DWELL + MOVE, cyc = per * n, tt = ((t % cyc) + cyc) % cyc;
-  const i = Math.floor(tt / per), f = tt - i * per;
-  const m = f <= DWELL ? 0 : (f - DWELL) / MOVE, e = m < 0.5 ? 2 * m * m : 1 - Math.pow(-2 * m + 2, 2) / 2;
-  const a = -90 + (i + 0.5 + e) * 360 / n;
-  return {stage: m > 0.5 ? (i + 1) % n : i, a, x: 200 + 100 * Math.cos(a * Math.PI / 180), y: 200 + 100 * Math.sin(a * Math.PI / 180)};
-}
-function arcPath(i, n){
-  const a0 = (-90 + i * 360 / n + 2) * Math.PI / 180, a1 = (-90 + (i + 1) * 360 / n - 2) * Math.PI / 180, R = 191;
-  return `M${r1(200 + R * Math.cos(a0))} ${r1(200 + R * Math.sin(a0))}A${R} ${R} 0 0 1 ${r1(200 + R * Math.cos(a1))} ${r1(200 + R * Math.sin(a1))}`;
-}
-/* déplacement de chaque ligne entre deux ordres : positif = monte */
-function shifts(before, after){ const o = {}; after.forEach((id, i) => { const j = before.indexOf(id); o[id] = j < 0 ? 0 : j - i; }); return o; }
-function initVulns(){
-  const box = $('#ring-box'); if (!box || $('#ao-orbit')) return;
-  const C = (CY.D().CYCLE || []), n = C.length || 6;
-  const ov = svg('svg', {viewBox: '0 0 400 400', class: 'ao-orbit', id: 'ao-orbit', 'aria-hidden': 'true', focusable: 'false'});
-  const arc = svg('path', {class: 'ao-arc', d: arcPath(0, n)});
-  const bug = svg('g', {class: 'ao-bug'});
-  bug.appendChild(svg('circle', {r: 11})); const bt = svg('text', {y: 4, 'text-anchor': 'middle'}); bt.textContent = '!'; bug.appendChild(bt);
-  ov.append(arc, bug);
-  const bar = el('div', 'ao-orbit-bar');
-  const pp = el('button', 'alt ao-pp'); pp.type = 'button';
-  const cap = el('span', 'ao-orbit-cap'); bar.append(pp, cap);
-  const desc = el('span', 'vp-sr', x('orbA')); bar.appendChild(desc);
-  let t = 0, shown = -1;
-  const idOf = () => { const L0 = CY.store.get(IK, []); const v = Array.isArray(L0) && L0.length ? L0[L0.length - 1] : null; return v && v.id ? String(v.id).slice(0, 24) : DEMO_ID; };
-  let fid = idOf();
-  const draw = () => {
-    const p = orbitPos(t, n);
-    bug.setAttribute('transform', `translate(${r1(p.x)} ${r1(p.y)})`);
-    if (p.stage !== shown){ shown = p.stage; arc.setAttribute('d', arcPath(p.stage, n)); cap.textContent = x('orbCap')(fid, p.stage + 1, n, C[p.stage] ? C[p.stage].nom : ''); }
-  };
-  const L0 = loop(box, dt => { t += dt; draw(); });
-  const label = () => { pp.textContent = calm() ? x('step') : L0.on ? x('pause') : x('play'); };
-  pp.addEventListener('click', () => {
-    if (calm()){ const per = DWELL + MOVE; t = (Math.floor(t / per + 1e-6) + 1) * per; draw(); }
-    else if (L0.on) L0.stop(); else L0.start();
-    label();
-  });
-  const attach = () => { if (ov.parentNode !== box) box.appendChild(ov); if (bar.parentNode !== box) box.appendChild(bar); };
-  attach(); draw(); label();
-  if (!calm()) { L0.start(); label(); }
-  new MutationObserver(() => { if (document.body.contains(box)) attach(); }).observe(box, {childList: true});
-  const inj = $('#inj');
-  if (inj) inj.addEventListener('click', e => { if (e.target.closest('#i-go, #i-clear')){ fid = idOf(); shown = -1; draw(); } });
-
-  /* file « au-delà du CVSS » : flèche de mouvement par rapport à l’ordre précédent */
-  const bc = $('#main section.bc'), list = $('#bc-list');
-  if (bc && list){
-    let before = null;
-    const ids = () => [...list.children].map(li => li.getAttribute('data-id'));
-    const note = e => { if (e.target.closest('.bc-tabs [role=tab]')) before = ids(); };
-    const mark = () => {
-      if (!before) return;
-      const after = ids(), d = shifts(before, after); before = null;
-      if (after.every((id, i) => d[id] === 0)) return;
-      list.querySelectorAll('.bc-row').forEach(li => {
-        const id = li.getAttribute('data-id'), k = d[id] || 0;
-        li.querySelectorAll('.bc-shift').forEach(b => b.remove());
-        const b = el('span', 'bc-shift ' + (k > 0 ? 'up' : k < 0 ? 'down' : 'same'));
-        b.setAttribute('aria-hidden', 'true');
-        b.textContent = k > 0 ? '↑' + k : k < 0 ? '↓' + -k : '=';
-        b.title = x('shiftSr')(id, k > 0 ? x('shiftUp')(k) : k < 0 ? x('shiftDown')(-k) : x('shiftSame'));
-        li.appendChild(b);
-      });
-    };
-    ['click', 'keydown'].forEach(ev => { bc.addEventListener(ev, note, true); bc.addEventListener(ev, mark); });
-  }
-}
-
-/* =========================================================
-   3. Labo de cassage : la course
+   2. Labo de cassage : la course
    ========================================================= */
 const EXB = {low: 8 * Math.log2(26), mix: 8 * Math.log2(94), words: 6 * Math.log2(7776)};
 const AX = {lo: -1, hi: 20, x0: 168, x1: 620}, RLANE = [78, 128];
@@ -411,7 +300,7 @@ function initLabo(){
   const after = $('#lb-slow-out'); if (!after || $('#ao-race') || !CY.CRACK) return;
   const C = CY.CRACK;
   const sec = el('section', 'ao ao-race'); sec.id = 'ao-race'; sec.setAttribute('aria-labelledby', 'ao-race-h');
-  const h = el('h2'); h.id = 'ao-race-h'; h.innerHTML = (CY.svgi ? CY.svgi('outil-labo') + ' ' : ''); h.appendChild(document.createTextNode(x('raceT')));
+  const h = el($('#main .c-t6') ? 'h3' : 'h2'); h.id = 'ao-race-h';   /* lot F6 : sous-titre dans le bloc Interprétation du gabarit */ h.innerHTML = (CY.svgi ? CY.svgi('outil-labo') + ' ' : ''); h.appendChild(document.createTextNode(x('raceT')));
   const ex = el('div', 'btns ao-race-ex'); ex.setAttribute('role', 'group'); ex.setAttribute('aria-label', x('raceExA'));
   x('raceEx').forEach(([k, n]) => { const b = el('button', 'alt', n); b.type = 'button'; b.setAttribute('data-ex', k); ex.appendChild(b); });
   const desc = el('p', 'note ao-race-desc');
@@ -472,7 +361,7 @@ function initLabo(){
 }
 
 /* =========================================================
-   4. Matrice des risques : flèche inhérent → résiduel
+   3. Matrice des risques : flèche inhérent → résiduel
    ========================================================= */
 const RK = 'cyber-risques-v1';
 /* index de la case (probabilité p, impact i) dans la grille #heat : 5 lignes (impact 5 → 1) de 6 enfants (axe + 5 cases) */
@@ -551,8 +440,8 @@ function initRisks(){
   addEventListener('resize', onR);
 }
 
-const INIT = {'outil-email': initEmail, 'outil-vulns': initVulns, 'outil-labo': initLabo, 'outil-risques': initRisks};
-CY.ANIM = {emailFlow, emailNotes, orbitPos, shifts, race, xOf, cellIndex, EXB, TICKS};
+const INIT = {'outil-email': initEmail, 'outil-labo': initLabo, 'outil-risques': initRisks};   /* lot F6 : l'anneau de l'ancien outil Vulnérabilités est retiré */
+CY.ANIM = {emailFlow, emailNotes, race, xOf, cellIndex, EXB, TICKS};
 const initOf = h => Object.prototype.hasOwnProperty.call(INIT, h) ? INIT[h] : null;   // Lot 0-bis : #__proto__ n'est pas une route
 CY.hooks.push(h => { const f = initOf(h); if (f) f(); });
 /* le script peut arriver après le premier rendu de la page (chargement à la demande) : on l’applique tout de suite */

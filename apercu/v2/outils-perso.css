@@ -1,0 +1,58 @@
+/* v2/outils-perso.css · lot F6 : outils « Mon score d'hygiène numérique » (outil-hygiene.js, classes c-hy-…) et « Mon plan de
+   récupération de comptes » (outil-recuperation.js, classes c-rc-…), dans le gabarit v2/outil.js. Jetons de v2/tokens.css
+   seulement (qa/f1-check.mjs). Choix marqués par un trait épais et une coche, jamais la couleur seule. */
+.v2 :is(.c-hy, .c-rc) { display: grid; gap: var(--s-16); }
+.v2 :is(.c-hy, .c-rc) .note { margin: var(--s-0); }
+.v2 .c-hy-prog { margin: var(--s-0); font-size: var(--fs-14); font-weight: var(--fw-gras); color: var(--accent); }
+.v2 :is(.c-hy-qs, .c-hy-dl, .c-rc-list, .c-rc-dl, .c-rc-dg) { margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.v2 .c-hy-qs { display: grid; gap: var(--s-16); }
+.v2 .c-hy-q { min-width: 0; margin: var(--s-0); padding: var(--s-16); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .c-hy-q legend { display: flex; gap: var(--s-8); align-items: baseline; padding: var(--s-0); font-size: var(--fs-16); font-weight: var(--fw-gras); color: var(--text); }
+.v2 .c-hy-n { display: inline-grid; flex: none; place-items: center; width: var(--s-24); height: var(--s-24); border-radius: var(--r-rond); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-12); font-weight: var(--fw-fort); }
+.v2 .c-hy-opts { display: grid; gap: var(--s-8); margin-top: var(--s-16); }
+.v2 .c-hy-o { position: relative; display: block; margin: var(--s-0); font-size: var(--fs-14); font-weight: var(--fw-moyen); color: var(--text); }
+.v2 .c-hy-o input { position: absolute; inset: var(--s-0); width: 100%; height: 100%; margin: var(--s-0); opacity: 0; cursor: pointer; }
+.v2 .c-hy-o span { display: flex; align-items: center; gap: var(--s-8); min-height: var(--cible); padding: var(--s-8) var(--s-16); border: var(--trait) solid var(--line-field); border-radius: var(--r-ctl); background: var(--surface); }
+.v2 .c-hy-o:hover span { background: var(--bg-3); }
+.v2 .c-hy-o input:checked + span { border: var(--trait-fort) solid var(--accent); background: var(--accent-soft); font-weight: var(--fw-gras); }
+.v2 .c-hy-o input:checked + span::before { content: "✓"; color: var(--accent); font-weight: var(--fw-fort); }
+.v2 .c-hy-o input:focus-visible + span { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v2 :is(.c-hy-keep, .c-rc-keep) { display: grid; gap: var(--s-8); padding: var(--s-16); border: var(--trait) dashed var(--line-field); border-radius: var(--r); }
+.v2 :is(.c-hy-keep, .c-rc-keep) .btns { margin: var(--s-0); }
+.v2 .c-hy-res { display: grid; gap: var(--s-8); justify-items: start; margin-bottom: var(--s-24); }
+.v2 .c-hy-score { margin: var(--s-0); font-size: var(--fs-20); color: var(--text-2); }
+.v2 .c-hy-score b { font-family: var(--font-titre); font-size: var(--fs-48); font-weight: var(--fw-normal); color: var(--text); }
+.v2 .c-hy-radar { display: block; width: 100%; max-width: 420px; height: auto; overflow: visible; }
+.v2 .c-hy-ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.v2 .c-hy-ax { stroke: var(--line-2); stroke-width: 1; }
+.v2 .c-hy-val { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.v2 .c-hy-lb { fill: var(--text); font-family: var(--font-ui); font-size: var(--fs-13); font-weight: var(--fw-gras); }
+.v2 .c-hy-dl { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-16); font-size: var(--fs-14); }
+.v2 .c-hy-share { padding: var(--s-16); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--bg-2); }
+.v2 .c-hy-share h3 { margin-top: var(--s-0); }
+
+.v2 .c-rc-never { margin: var(--s-0); padding: var(--s-16); border: var(--trait) solid var(--warn-line); border-left-width: var(--s-4); border-radius: var(--r-ctl); background: var(--warn-bg); color: var(--text); font-size: var(--fs-14); }
+.v2 .c-rc-list { display: grid; gap: var(--s-16); counter-reset: rc; }
+.v2 .c-rc-a fieldset { min-width: 0; margin: var(--s-0); padding: var(--s-16); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .c-rc-top { display: flex; align-items: end; gap: var(--s-8); }
+.v2 .c-rc-f { display: grid; gap: var(--s-4); font-size: var(--fs-14); font-weight: var(--fw-gras); color: var(--text); }
+.v2 .c-rc-nm { flex: 1 1 auto; }
+.v2 .c-rc-del { min-width: var(--cible); min-height: var(--cible); }
+.v2 .c-rc-bad { margin: var(--s-8) var(--s-0) var(--s-0); padding: var(--s-8); border-left: var(--s-4) solid var(--danger-line); background: var(--danger-bg); font-size: var(--fs-14); color: var(--text); }
+.v2 .c-rc-bad[hidden] { display: none; }
+.v2 .c-rc-g { display: grid; gap: var(--s-16); margin-top: var(--s-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.v2 .c-rc-chk { display: flex; align-items: flex-start; gap: var(--s-8); min-height: var(--cible); font-size: var(--fs-14); font-weight: var(--fw-normal); color: var(--text); }
+.v2 .c-rc-doc { display: grid; gap: var(--s-8); margin-bottom: var(--s-16); padding: var(--s-24); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .c-rc-doc p { margin: var(--s-0); }
+.v2 .c-rc-dt { font-family: var(--font-titre); font-size: var(--fs-24); }
+.v2 .c-rc-dl { display: grid; gap: var(--s-16); }
+.v2 .c-rc-dl ul, .v2 .c-rc-dg { display: grid; gap: var(--s-4); margin: var(--s-4) var(--s-0) var(--s-0); padding-left: var(--s-16); font-size: var(--fs-14); }
+.v2 .c-rc-m { margin-left: var(--s-8); font-weight: var(--fw-gras); white-space: nowrap; }
+.v2 .c-rc-ok { color: var(--ok); }
+.v2 .c-rc-to { color: var(--warn); }
+@media (forced-colors: active) { .v2 :is(.c-hy-q, .c-hy-o span, .c-rc-a fieldset, .c-rc-doc) { border-color: CanvasText; } .v2 :is(.c-hy-o input:checked + span) { border-color: Highlight; } }
+/* impression du plan de récupération : seul le plan sort sur papier */
+@media print {
+  body:has(.c-rc-doc) main > :not(.c-t6), body:has(.c-rc-doc) .c-t6 > :not(#t6-res), body:has(.c-rc-doc) #t6-res > :not(.c-rc-doc) { display: none; }
+  .v2 .c-rc-doc { border: 0; padding: var(--s-0); }
+}
