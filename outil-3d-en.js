@@ -1,6 +1,7 @@
 /* outil-3d-en.js · lot F6 : textes anglais de l'outil « Défenses en 3D » (outil-3d.js), chargés seulement en anglais
    (balise data-lang="en" de index.html) : la page française ne les télécharge plus. */
 (window.CY_TX = window.CY_TX || {})['d3'] = {
+  intro: ['See how layers of defence and network segmentation stop an attack.', 'Two models to handle, in a simple view or in 3D, and what gets through when a protection is missing.', 'Nothing is sent; your settings stay in this browser. The 3D view only loads if you ask for it.'],
   T: 'Cyber defences in 3D',
   Lead: 'Turn two 3D models to see how protections stack up, and what happens when you take one away.',
   tabs: 'Choose the model', tDid: 'Defence in depth', tNet: 'Segmented network',

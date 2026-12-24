@@ -161,8 +161,8 @@ function view(){
    <div class="dg-qs">${sections}</div>
    <div class="panelbox dg-start">
     <p class="dg-local"><span class="dg-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>${esc(s('local'))}</p>
-    <label class="dg-org" for="dg-org">${esc(s('org'))}<input id="dg-org" type="text" maxlength="80" autocomplete="organization" placeholder="${esc(s('orgPh'))}" value="${esc(ST.org)}" aria-describedby="dg-org-h"></label>
-    <p class="note" id="dg-org-h">${esc(s('orgHint'))}</p>
+    ${CY.tavance(`<label class="dg-org" for="dg-org">${esc(s('org'))}<input id="dg-org" type="text" maxlength="80" autocomplete="organization" placeholder="${esc(s('orgPh'))}" value="${esc(ST.org)}" aria-describedby="dg-org-h"></label>
+    <p class="note" id="dg-org-h">${esc(s('orgHint'))}</p>`)}
     <div class="dg-prog"><span class="dg-bar" aria-hidden="true"><i id="dg-bar"></i></span><span class="dg-prog-t mono" id="dg-prog"></span></div>
     <p class="note" id="dg-saved"></p>
     <div class="btns"><a class="btn alt" href="#dg-res" id="dg-to-res">${esc(s('toResults'))}</a><button type="button" class="alt" id="dg-clear">${esc(s('clear'))}</button></div>
@@ -187,7 +187,7 @@ function view(){
    </div>
   </section>
   <section class="dg-report" id="dg-report" aria-hidden="true"></section></div>`,
-  `<div class="box"><span class="kicker">${esc(s('lessons'))}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`], {todo: f6('todo')});
+  `<div class="box"><span class="kicker">${esc(s('lessons'))}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`], {intro: s('intro'), todo: f6('todo')});
 }
 
 /* ---------- mise à jour des résultats ---------- */

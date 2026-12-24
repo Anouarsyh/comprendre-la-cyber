@@ -10,25 +10,20 @@ const mq = q => window.matchMedia && matchMedia(q).matches;
 const calm = () => mq('(prefers-reduced-motion: reduce)');
 const KEY = 'cyber-3d';
 
-/* ---------- textes ---------- */
 const TX = {
- /* lot F6 : textes français dans outil-3d-fr.js et anglais dans outil-3d-en.js (balises data-lang : chacun chargé dans sa langue seulement) */
  get fr(){ return (window.CY_TX || {})['d3Fr'] || {}; },
  get en(){ return (window.CY_TX || {})['d3'] || this.fr; }
 };
 const s = (k, ...a) => { const v = (TX[L()] || TX.fr)[k]; return typeof v === 'function' ? typo(v(...a)) : typeof v === 'string' ? typo(v) : v; };
 
-/* ---------- logique : qui arrête quoi (indices des couches, de l'extérieur vers le centre) ---------- */
 const BY = [[0, 1], [0, 3], [1], [2, 3, 4], [4], [1, 2, 3], [5], [5]];
 const st = { tab: 'did', on: [1, 1, 1, 1, 1, 1], m: {priv: 0, seg: 0, bak: 0} };
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') { if (v.tab === 'net') st.tab = 'net'; if (Array.isArray(v.on) && v.on.length === 6) st.on = v.on.map(x => x ? 1 : 0); if (v.m) ['priv', 'seg', 'bak'].forEach(k => st.m[k] = v.m[k] ? 1 : 0); if (v.view === '2d') st.view = '2d'; } } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
 const stopOf = i => { for (let k = 0; k < 6; k++) if (st.on[k] && BY[i].includes(k)) return k; return -1; };
-/* réseau : nombre d'étapes réussies (0 à 6) */
 const reach = () => !st.m.priv ? (!st.m.seg ? (!st.m.bak ? 6 : 5) : 3) : 2;
 const outcome = r => r === 2 ? 0 : r === 3 ? 1 : r === 5 ? 2 : 3;
 
-/* ---------- données des scènes ---------- */
 const NET = {
   zones: [['inet', -4.7, 0, 1.6, 2.4], ['dmz', -2.4, 0, 1.8, 3], ['off', 0.6, 0, 3, 3.4], ['srv', 3.8, -0.8, 2.2, 2], ['bk', 3.8, 1.6, 2.2, 1.4]],
   nodes: [['inet', 'inet', -4.9, 0, 'cloud'], ['mail', 'dmz', -2.4, -0.9, 'srv'], ['web', 'dmz', -2.4, 1.0, 'srv'], ['pc1', 'off', -0.3, -0.9, 'pc'], ['pc2', 'off', 1.5, -0.9, 'pc'], ['pc3', 'off', 0.6, 1, 'pc'], ['ad', 'srv', 3.3, -1.2, 'srv'], ['files', 'srv', 4.3, -0.4, 'srv'], ['bak', 'bk', 3.8, 1.6, 'srv']],
@@ -44,7 +39,6 @@ const netData = () => ({
   path: NET.path, reach: reach(), offline: !!st.m.bak, backup: 'bak'
 });
 
-/* ---------- vue simple (SVG) : les couches en anneaux, les attaques posées là où elles s'arrêtent ---------- */
 function didSvg(){
   const cx = 160, cy = 160, R = [150, 128, 106, 84, 62, 40];
   const rings = R.map((r, i) => `<circle class="d3-ring${st.on[i] ? '' : ' off'}" style="--k:${i}" cx="${cx}" cy="${cy}" r="${r}"/><text class="d3-rn${st.on[i] ? '' : ' off'}" x="${cx}" y="${cy - r + 13}" text-anchor="middle">${i + 1}</text>`).join('');
@@ -63,7 +57,6 @@ function netSvg(){
   return `<svg viewBox="0 0 350 220" class="d3-svg net" aria-hidden="true">${zones}${links}${path}${walls}${nodes}</svg>`;
 }
 
-/* ---------- listes (la version accessible, toujours affichée) ---------- */
 function didPanel(){
   const hits = BY.filter((_, i) => stopOf(i) < 0).length;
   return `<h3 class="d3-h">${s('didH')}</h3><p class="muted">${s('didLead')}</p>
@@ -85,7 +78,6 @@ function netPanel(){
   <p class="muted d3-note">${s('netNote')}</p>`;
 }
 
-/* ---------- vue (lot F6 : gabarit unique, v2/outil.js ; verdict en mot + icône ; maquettes et calculs inchangés) ---------- */
 function verdict3d(){
   if (st.tab === 'did'){ const k = BY.filter((_, i) => stopOf(i) < 0).length; CY.tverdict(k ? 'bad' : 'ok', k ? s('did', k, BY.length) : s('none'), s('didS', k)); return; }
   const o = outcome(reach()); CY.tverdict(['ok', 'ok', 'warn', 'bad'][o], s('net')[o], s('out')[o]);
@@ -108,10 +100,9 @@ function view(){
     <div class="d3-side" id="d3-side">${st.tab === 'did' ? didPanel() : netPanel()}</div>
   </div></div>`,
   '', '',
-  `<p class="d3-illus">${s('illus')}</p>`], {todo: s('todo')});
+  `<p class="d3-illus">${s('illus')}</p>`], {intro: s('intro'), todo: s('todo')});
 }
 
-/* ---------- chargement de la 3D ---------- */
 const KB = 140;
 let api = null, loadP = null, obs = null;
 let gl2 = null;
@@ -133,7 +124,6 @@ function start3d(){
     obs = new MutationObserver(() => api && api.theme()); obs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   }).catch(e => { console.error('[outil-3d]', e); loadP = null; dispose(); flat(); msg(navigator.onLine === false ? s('offline') : s('fail')); });
 }
-/* la scène n'est un arrêt de tabulation (flèches pour tourner) que si la 3D est affichée */
 function stage3d(on){
   const el = $('#d3-stage'); if (!el) return;
   el.classList.toggle('is3d', on);
@@ -189,6 +179,5 @@ function init(){
   start3d();
 }
 CY.route('outil-3d', view, init);
-/* quitter la page libère la carte graphique */
 CY.hooks.push(h => { if (h !== 'outil-3d') dispose(); });
 })();

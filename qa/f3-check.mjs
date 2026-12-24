@@ -93,9 +93,9 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
   /* lot 3 de la V3 : v2/nav.js (barre latérale) supprimé ; v2/fiches.js reste à la demande sur les rubriques et avec la palette */
   ok(/type="text\/x-lazy"/.test(fi) && /data-need="palette"/.test(fi) && /data-ready="CY\.FICHE"/.test(fi) && !tagOf('v2/nav.js') && /\barticles\b/.test((/data-routes="([^"]*)"/.exec(fi) || [])[1] || ''),
     '1 v2/fiches.js à la demande (rubriques et palette) ; plus de v2/nav.js');
-  ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="outils jeux jeux-pedagogiques jeux-detente"/.test(t); }) /* lot 5 de la V3 : #articles et #fiches passent à v3/bibliotheque.js */,
+  ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="jeux jeux-pedagogiques jeux-detente"/.test(t); }) /* lot 5 de la V3 : #articles et #fiches passent à v3/bibliotheque.js ; lot 6 de la V3 : #outils passe à v3/outils.js */,
     '1 parts FR et EN des fiches (mots-clés, résultats, textes des catalogues) : seulement dans la langue affichée, avec les catalogues et la palette');
-  ok(/type="text\/x-lazy"/.test(cat) && /data-routes="outils jeux jeux-pedagogiques jeux-detente"/.test(cat) /* lot 5 de la V3 */ && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/catalogue\.css"/.test(cat) /* lot 4 de la V3 : couches v2 chargées avec le module */, '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
+  ok(/type="text\/x-lazy"/.test(cat) && /data-routes="jeux jeux-pedagogiques jeux-detente"/.test(cat) /* lot 5 de la V3 ; lot 6 de la V3 : sans #outils */ && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/catalogue\.css"/.test(cat) /* lot 4 de la V3 : couches v2 chargées avec le module */, '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les routes des catalogues de jeux (lot 6 de la V3)');
   /* lot F6 : l'outil Vulnérabilités refait n'utilise plus CYCLE ni BACKLOG : data-pratique.js ne sert plus qu'aux deux jeux ;
      lot F7 : les emails de Phishing sont dans game-phish-fr.js, data-pratique.js ne sert plus qu'à la chaîne d'attaque */
   ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="(outil-vulns )?(jeu-phishing )?jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');
@@ -108,8 +108,9 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
 /* ====================================================================== 2 et 3. fiches */
 const DATA = {};
 for (const lang of ['fr', 'en']) {
-  /* lot 5 de la V3 : parts FR / EN des fiches (mots-clés) chargées avec #outils (plus avec #articles) ; corps des articles chargés par la palette */
-  const B = await boot(lang, 'outils');
+  /* lot 5 de la V3 : parts FR / EN des fiches (mots-clés) chargées avec #outils (plus avec #articles) ; corps des articles chargés par la palette
+     lot 6 de la V3 : #outils passe à v3/outils.js ; les parts FR / EN des fiches viennent avec #jeux */
+  const B = await boot(lang, 'jeux');
   const { w } = B, CY = w.CY;
   await B.go('fiches');      /* memo.js : durée des fiches mémo */
   await w.CYLazy.need('palette');
@@ -148,10 +149,11 @@ for (const lang of ['fr', 'en']) {
 
 /* ====================================================================== 4 et 5. catalogues et filtres */
 /* lot 5 de la V3 : #articles et #fiches deviennent la bibliothèque et les feuillets (v3/bibliotheque.js), contrôlés par qa/v3-contenus-check.mjs (section 5) */
-const CATS = { outils: ['o'], jeux: ['p', 'd'] }, FMTS = { articles: ['a'], fiches: ['f'], ...CATS };
+/* lot 6 de la V3 : #outils devient le catalogue V3 (v3/outils.js), contrôlé par qa/v3-outils-check.mjs (section 2) ; restent ici les jeux */
+const CATS = { jeux: ['p', 'd'] }, FMTS = { articles: ['a'], fiches: ['f'], outils: ['o'], ...CATS };
 for (const lang of ['fr', 'en']) {
   const { D, F } = DATA[lang];
-  const B = await boot(lang, 'outils');
+  const B = await boot(lang, 'jeux');
   const { w, d, $, $$ } = B, CY = w.CY, TH = CY.t('TH');
   for (const p of Object.keys(CATS)) {
     await B.go(p);
@@ -188,40 +190,29 @@ for (const lang of ['fr', 'en']) {
     ok(nav(w).sj === k, `5 ${lang} #${p} : thème mémorisé (cyber-nav ; le « Sujet » de la barre latérale est supprimé au lot 3 de la V3)`);
     click(w, chips[0]); await sleep(30);
   }
-  /* d'un catalogue à l'autre, et dans l'autre sens (Sujet → catalogue) */
-  await B.go('outils'); click(w, $('#main .c-cat-chip[data-th="arnaques"]')); await sleep(30);
+  /* lot 6 de la V3 : « d'un catalogue à l'autre (#outils → #jeux) » retiré : #outils n'est plus un catalogue v2 */
   await B.go('jeux');
-  ok($('#main .c-cat-chip[data-th="arnaques"]').getAttribute('aria-pressed') === 'true' && $$('#main .c-cat-card, #main .c-cat-row').every(li => F[li.querySelector('a').getAttribute('href').slice(1)].th === 'arnaques'), `5 ${lang} le thème choisi suit d'un catalogue à l'autre (#outils → #jeux)`);
   /* lot 3 de la V3 : réglage changé ailleurs (autre onglet, autre catalogue) : même clé, même événement « cy-sujet » */
   const setSj = k => { w.localStorage.setItem('cyber-nav', JSON.stringify({ v: 1, sj: k })); d.dispatchEvent(new w.CustomEvent('cy-sujet')); };
   setSj('failles'); await sleep(30);
   ok($('#main .c-cat-chip[data-th="failles"]').getAttribute('aria-pressed') === 'true' && $$('#main .c-cat-card, #main .c-cat-row').length === Object.values(F).filter(f => /[pd]/.test(f.f) && f.th === 'failles').length, `5 ${lang} réglage changé (cyber-nav, « cy-sujet ») → le catalogue ouvert suit`);
-  /* état vide : un thème sans outil */
-  await B.go('outils');
-  const empty = THEMES.find(x => !D.tools.some(id => F[id].th === x));
-  if (empty) {
-    /* lot F3b : plus de bouton pour un thème absent ; on le choisit dans le « Sujet » ; l'état vide mène aux autres catalogues */
-    setSj(empty); await sleep(30);
-    const E = $('#main .c-cat-empty'), links = E ? [...E.querySelectorAll('a')].map(a => a.getAttribute('href').slice(1)) : [];
-    ok(E && links.length > 0 && links.every(c => ['articles', 'fiches', 'jeux'].includes(c) && Object.values(F).some(f => f.th === empty && !f.ap && FMTS[c].includes(f.f))) && E.querySelector('button[data-x="th"]') && /^(Aucun outil|No tools)/.test(txt($('#main .c-cat-n'))), `5 ${lang} #outils, thème « ${TH[empty]} » sans outil : état vide, ${links.length} autres catalogues qui en ont (${links.join(', ')}), « ${txt(E && E.querySelector('button'))} »`);
-    click(w, E.querySelector('button')); await sleep(30);
-    ok($('#main .c-cat-chip[data-th="all"]').getAttribute('aria-pressed') === 'true' && d.activeElement === $('#main .c-cat-chip[data-th="all"]') && $$('#main .c-cat-card').length === D.tools.length, `5 ${lang} « Voir tout » : tous les outils, focus sur « ${txt($('#main .c-cat-chip[data-th="all"]'))} »`);
-  } else note(`5 ${lang} chaque thème a un outil : pas d'état vide de thème à contrôler sur #outils`);
+  /* lot 6 de la V3 : état vide d'un thème sans outil retiré (#outils contrôlé par qa/v3-outils-check.mjs) */
+  setSj(''); await B.go('jeux'); click(w, $('#main .c-cat-chip[data-th="all"]')); await sleep(30);
   /* recherche locale */
   const inp = $('#main .c-cat-q input'), q = async v => { inp.value = v; inp.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(30); };
   ok(inp && inp.type === 'search' && txt(inp.closest('label')), `5 ${lang} champ de recherche étiqueté (« ${txt(inp.closest('label'))} »)`);
-  await q('cvss');
-  ok($$('#main .c-cat-card').map(li => li.querySelector('a').getAttribute('href')).join() === '#outil-vulns', `5 ${lang} recherche « cvss » → l'outil Vulnérabilités seul (mots-clés de la fiche)`);
+  /* lot 6 de la V3 : la recherche « cvss » sur #outils est contrôlée par qa/v3-outils-check.mjs ; ici, recherche sur #jeux */
+  const nAll = $$('#main .c-cat-card').length;
   await q('zzqx');
   const E2 = $('#main .c-cat-empty');
   ok(E2 && E2.querySelector('button[data-x="q"]') && !$$('#main .c-cat-card').length, `5 ${lang} recherche sans résultat : état vide et « ${txt(E2 && E2.querySelector('button'))} »`);
   click(w, E2.querySelector('button')); await sleep(30);
-  ok(inp.value === '' && d.activeElement === inp && $$('#main .c-cat-card').length === D.tools.length, `5 ${lang} « Effacer la recherche » : liste complète, focus rendu au champ`);
+  ok(inp.value === '' && d.activeElement === inp && $$('#main .c-cat-card').length === nAll, `5 ${lang} « Effacer la recherche » : liste complète, focus rendu au champ`);
   /* changement de langue sur un catalogue : la part de l'autre langue arrive avant le nouvel affichage */
   if (lang === 'fr') {
     click(w, $('#lang button[data-l="en"]')); for (let i = 0; i < 40 && !(w.CY.LANG === 'en' && $('#main .c-cat') && !$('#main[aria-busy]')); i++) await sleep(50); await sleep(80);
-    const im = $('#main .c-cat-pv img');
-    ok(w.CY.LANG === 'en' && B.has('v2/fiches-en.js') && im && /^Example result/.test(im.getAttribute('alt')) && txt($('#main .c-cat-n')).startsWith(String($$('#main .c-cat-card').length)), `5 fr → en sur #outils : v2/fiches-en.js chargé, catalogue en anglais (« ${txt($('#main .c-cat-n'))} »)`);
+    /* lot 6 de la V3 : contrôlé sur #jeux (plus d'aperçu image : #outils est le catalogue V3) */
+    ok(w.CY.LANG === 'en' && B.has('v2/fiches-en.js') && txt($('#main .c-cat-n')).startsWith(String($$('#main .c-cat-card').length)), `5 fr → en sur #jeux : v2/fiches-en.js chargé, catalogue en anglais (« ${txt($('#main .c-cat-n'))} »)`);
     click(w, $('#lang button[data-l="fr"]')); for (let i = 0; i < 40 && w.CY.LANG !== 'fr'; i++) await sleep(50); await sleep(120);
   }
   /* onglets sur #glossaire */
@@ -270,18 +261,13 @@ for (const lang of ['fr', 'en']) {
   const A = await boot('fr', 'accueil');
   ok(!A.$('#main img[src*="images/resultat/"]') && !A.has('v2/catalogue.js') && !A.has('v2/fiches-fr.js') && !A.net.some(u => /images\/resultat\//.test(u)), '7 accueil : ni aperçu ni code des catalogues chargé');
   A.w.close();
-  for (const lang of ['fr', 'en']) {
-    const B = await boot(lang, 'outils'), alt = B.w.CY.UI[lang].cAlt || {};
-    ok(tools.every(id => (lang === 'fr' ? /^Exemple de résultat, données fictives : .{40,}$/ : /^Example result, fictional data: .{40,}$/).test(alt[id] || '') && B.$(`#main img[src="images/resultat/${id}.svg"]`).getAttribute('alt') === alt[id]),
-      `7 ${lang} texte alternatif de chaque aperçu, qui décrit le résultat d'exemple (« ${(alt['outil-email'] || '').slice(0, 80)} »)`);
-    B.w.close();
-  }
+  note('7 lot 6 de la V3 : #outils montre des aperçus SVG en ligne (v3/outils.js, qa/v3-outils-check.mjs § 2) ; les fichiers images/resultat/ restent servis');
 }
 
 /* ====================================================================== 8. pages statiques */
 for (const lang of ['fr', 'en']) {
   const TH = Object.values(lang === 'fr' ? { a: 'Comptes et mots de passe', b: 'Arnaques et e-mails', c: 'Failles et sites web', d: 'Réseaux et appareils', e: 'Risques et gouvernance', f: 'IA' } : { a: 'Accounts and passwords', b: 'Scams and emails', c: 'Flaws and websites', d: 'Networks and devices', e: 'Risk and governance', f: 'AI' });
-  for (const p of ['outils', 'jeux']) {   /* lot 5 de la V3 : articles/ et fiches/ statiques contrôlées par qa/v3-contenus-check.mjs (section 11) */
+  for (const p of ['jeux']) {   /* lot 5 de la V3 : articles/ et fiches/ statiques contrôlées par qa/v3-contenus-check.mjs (section 11) ; lot 6 de la V3 : outils/ par qa/v3-outils-check.mjs (section 11) */
     const f = path.join(ROOT, lang, p, 'index.html'); if (!ok(fs.existsSync(f), `8 ${lang}/${p}/ existe`)) continue;
     const doc = new JSDOM(fs.readFileSync(f, 'utf8')).window.document, main = doc.querySelector('#main');
     const cards = [...main.querySelectorAll('.c-cat-card, .c-cat-row')];

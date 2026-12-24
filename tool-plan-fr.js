@@ -1,6 +1,7 @@
 /* tool-plan-fr.js · lot F6 : textes français de l'outil « Plan de réponse à incident express » (tool-plan.js), chargés seulement en français
    (balise data-lang="fr" de index.html) : la page anglaise ne les télécharge pas. */
 (window.CY_TX = window.CY_TX || {})['planFr'] = {
+  intro: ['Préparer, avant une attaque, la première heure de réponse d’une petite structure.', 'Un plan d’une page à imprimer : premiers gestes, qui appeler, qui prévenir et les points faibles à traiter.', 'Vos réponses restent enregistrées dans ce navigateur ; rien n’est envoyé.'],
   K: 'Boîte à outils', T: 'Plan de réponse à incident express',
   Lead: 'Treize questions en quatre étapes, environ cinq minutes : vous repartez avec un plan d’une page à imprimer, pour savoir quoi faire dans la première heure d’une cyberattaque. Pensé pour les petites structures sans équipe de sécurité.',
   back: '← Tous les outils',

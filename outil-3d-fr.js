@@ -1,6 +1,7 @@
 /* outil-3d-fr.js · lot F6 : textes français de l'outil « Défenses en 3D » (outil-3d.js), chargés seulement en français
    (balise data-lang="fr" de index.html) : la page anglaise ne les télécharge pas. */
 (window.CY_TX = window.CY_TX || {})['d3Fr'] = {
+  intro: ['Voir comment des couches de défense et la segmentation du réseau arrêtent une attaque.', 'Deux maquettes à manipuler, en vue simple ou en 3D, et ce qui passe quand une protection manque.', 'Rien n’est envoyé ; vos réglages restent dans ce navigateur. La vue 3D ne se charge que si vous la demandez.'],
   T: 'Défenses en 3D',
   Lead: 'Faites tourner deux maquettes en 3D pour voir comment les protections s’empilent, et ce qui se passe quand on en retire une.',
   tabs: 'Choisir la maquette', tDid: 'Défense en profondeur', tNet: 'Réseau segmenté',

@@ -500,108 +500,9 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Chaque explication de signal reçoit v (valeurs à afficher, déjà prêtes) et p (valeurs brutes, pour la logique).
    Références : clé de REFS, affichée sous l’explication. */
 const S = {
- fr: {
-  K:'Boîte à outils', T:'Radiographie d’un email suspect',
-  Lead:'Collez les en-têtes d’un email reçu : l’outil montre qui prétend l’envoyer, qui l’a vraiment envoyé, ce qu’en a conclu votre messagerie et le chemin parcouru. Tout est analysé dans votre navigateur : rien n’est envoyé ni gardé.',
-  back:'← Tous les outils',
-  inL:'En-têtes de l’email (texte brut)', inPh:'Delivered-To: …\nReceived: from …\nAuthentication-Results: …\nFrom: …\nSubject: …',
-  inH:'Collez tout, du début jusqu’au corps du message : l’outil s’arrête à la première ligne vide et ignore le corps.',
-  run:'Radiographier', clear:'Effacer',
-  exK:'Exemples fictifs', exLegit:'Email légitime', exSpoof:'Usurpation grossière', exLook:'Domaine sosie',
-  exNote:'Banque et adresses inventées (domaines réservés .example, adresses IP de documentation).',
-  local:'Analyse 100 % locale : le texte n’est ni envoyé, ni enregistré, et disparaît quand vous quittez la page. Vous pouvez remplacer vos propres adresses par des x avant de coller.',
-  shortcut:'Raccourci : Ctrl + Entrée (ou Cmd + Entrée) lance l’analyse depuis la zone de texte.',
-  helpT:'Où trouver les en-têtes ?',
-  help:['Ouvrez l’email dans votre messagerie, sur ordinateur de préférence.', 'Cherchez, souvent dans le menu « ⋮ », « … » ou « Plus », une option du type « Afficher l’original », « Afficher la source », « Afficher le message brut » ou « En-têtes ». Le nom exact change d’une messagerie à l’autre.', 'Copiez le texte depuis la première ligne (souvent Delivered-To, Received ou Return-Path) jusqu’au corps du message, puis collez-le ici.'],
-  helpWarn:'N’ouvrez ni lien ni pièce jointe pour trouver ces informations : les en-têtes suffisent.',
-  resT:'Résultat de la radiographie', empty:'Collez des en-têtes (ou chargez un exemple) puis lancez l’analyse.', noHead:'Aucun en-tête reconnu. Collez les lignes du type « Nom: valeur » qui précèdent le corps du message.',
-  essT:'L’essentiel',
-  claims:'Se présente comme', sentBy:'Envoyé techniquement par', verdictBy:'Avis de votre messagerie',
-  noName:'(sans nom affiché)', unknown:'inconnu', envL:'enveloppe', sigL:'signature DKIM', noAuthShort:'aucun résultat d’authentification trouvé',
-  cnt:(a, c) => `${a} signal${a > 1 ? 'aux' : ''} d’alerte, ${c} point${c > 1 ? 's' : ''} à vérifier`,
-  concAlert:'Des signaux d’alerte : traitez ce message comme une tentative d’hameçonnage tant que vous ne l’avez pas vérifié par un autre moyen.',
-  concCheck:'Pas de signal d’alerte, mais des points à vérifier : restez prudent et contrôlez-les avant d’agir.',
-  concNone:'Aucun signal d’alerte dans les en-têtes. Ce n’est pas un feu vert : les en-têtes ne disent rien des liens, des pièces jointes ni du texte du message.',
-  doT:'Les bons réflexes',
-  do:['Ne cliquez sur aucun lien et n’ouvrez aucune pièce jointe tant que vous avez un doute.', 'Vérifiez par un autre canal : l’application officielle, le site tapé à la main, ou un numéro que vous connaissez déjà (jamais celui donné dans le message).', 'Signalez-le : bouton « Signaler comme spam » ou « hameçonnage » de votre messagerie ; en France, aussi sur signal-spam.fr. Puis supprimez-le.', 'Si vous avez déjà cliqué ou donné un code : changez le mot de passe concerné depuis le site officiel et prévenez votre banque si de l’argent est en jeu.'],
-  detT:'Le détail',
-  idT:'Identité de l’expéditeur', idL:['Nom affiché', 'Adresse affichée (From)', 'Répondre à (Reply-To)', 'Adresse de retour (Return-Path)', 'Domaine de signature (DKIM d=)', 'Objet', 'Date', 'Domaine du Message-ID'],
-  none:'aucun', nullPath:'vide (message de retour automatique)',
-  authT:'Ce qu’a conclu la messagerie', authBy:id => `Contrôles inscrits par le serveur ${id}.`, authByNone:'Le serveur qui a inscrit ces contrôles ne s’est pas nommé.',
-  authNo:'Aucun en-tête Authentication-Results n’a été trouvé.', authTop:n => `${n} en-têtes Authentication-Results : seul le plus haut est lu.`,
-  mSpf:'SPF', mDkim:'DKIM', mDmarc:'DMARC', mDesc:{spf:'serveur autorisé par le domaine de l’enveloppe', dkim:'signature du domaine, message intact', dmarc:'le domaine affiché est-il celui authentifié ?'},
-  alT:'Alignement avec le domaine affiché (calcul approché)', al:{strict:'aligné (même domaine)', relaxed:'aligné (même domaine organisationnel)', no:'non aligné', fail:'pas de réussite à aligner', na:'non évaluable'},
-  alNote:'L’outil compare les domaines sans la liste officielle des suffixes publics : c’est une approximation. Le résultat DMARC de votre messagerie fait foi.',
-  otherM:'Autres contrôles inscrits',
-  arcT:'Chaîne ARC (intermédiaires)', arcRow:(i, id) => `Maillon ${i}${id ? ` (${id})` : ''}`,
-  hopT:'Trajet des serveurs', hopL:'Du premier serveur (en haut) à votre messagerie (en bas). Seules les dernières lignes, écrites par votre messagerie, sont fiables : celles du début peuvent être inventées.',
-  hopFrom:'de', hopBy:'reçu par', hopWith:'protocole', hopNoDate:'date illisible', hopNone:'Aucun en-tête Received.',
-  ipK:{doc:'adresse de documentation', private:'réseau interne', public:'adresse publique'},
-  sigT:'Signaux relevés', sev:{alert:'Signal d’alerte', check:'À vérifier', info:'Pour information', good:'Bon signe'}, sevPl:{alert:'Signaux d’alerte', check:'À vérifier', info:'Pour information', good:'Bons signes'},
-  refW:'Référence', noSig:'Aucun signal.',
-  limT:'Ce que l’outil ne voit pas',
-  lim:['Les liens, les pièces jointes et le texte du message : le corps est ignoré.', 'Si un en-tête du haut a été ajouté par votre propre messagerie : l’outil le suppose. Vérifiez que le serveur nommé dans Authentication-Results est bien celui de votre fournisseur.', 'La réputation d’un domaine ou d’une adresse IP : aucune base n’est consultée, rien ne sort de votre navigateur.', 'Un compte légitime piraté : un vrai collègue dont la boîte a été prise passe tous les contrôles.'],
-  copy:'Copier le rapport', mask:'Masquer les adresses dans le rapport', copied:'Rapport copié.', copyFail:'Copie impossible : le rapport est affiché ci-dessous, sélectionnez-le et copiez-le.',
-  repT:'Radiographie d’un email', repFoot:'Analyse locale, sans verdict : des signaux à vérifier, pas une garantie.',
-  ann:(a, c) => `Analyse terminée : ${a} signal${a > 1 ? 'aux' : ''} d’alerte, ${c} point${c > 1 ? 's' : ''} à vérifier.`,
-  truncNote:'Texte tronqué à la limite de l’outil.', junkNote:n => `${n} ligne${n > 1 ? 's' : ''} qui ne ressemblai${n > 1 ? 'ent' : 't'} pas à un en-tête ont été ignorée${n > 1 ? 's' : ''}.`,
-  whyK:'Pour aller plus loin', whyT:'Lire un email comme un analyste',
-  whyP:'Un nom affiché ne prouve rien : n’importe qui peut écrire « Votre banque ». Les en-têtes ajoutés par votre messagerie, eux, disent quel serveur a remis le message et si le domaine affiché a été authentifié. Mais un fraudeur peut acheter un domaine qui ressemble au vrai et le configurer parfaitement : SPF, DKIM et DMARC réussissent alors, pour son domaine à lui.',
-  whyRead:'Lire : repérer un phishing', whyTool:'Vérifier SPF, DKIM et DMARC de son domaine', whyGame:'Jouer : phishing ou pas ?',
-  srcT:'Sources', srcNote:'Normes publiques consultées en décembre 2026.',
-  src:[['RFC 5322, format des messages (IETF, 2008)', 'From, Reply-To, Date, Message-ID'], ['RFC 5321, SMTP (IETF, 2008)', 'enveloppe, Return-Path et Received'], ['RFC 8601, Authentication-Results (IETF, 2019)', 'résultats inscrits par la messagerie'], ['RFC 7208, SPF (IETF, 2014)', 'serveurs autorisés'], ['RFC 6376, DKIM (IETF, 2011)', 'signature du domaine'], ['RFC 9989, DMARC (IETF, mai 2026)', 'alignement et politique ; remplace la RFC 7489 de 2015'], ['RFC 8617, ARC (IETF, 2019, expérimentale)', 'avis des intermédiaires'], ['RFC 3492, Punycode (IETF, 2003)', 'noms de domaine internationaux'], ['Unicode UTS #39, mécanismes de sécurité', 'caractères confusables'], ['Cybermalveillance.gouv.fr, fiche réflexe hameçonnage (2026)', 'ne pas cliquer, vérifier, signaler à Signal Spam']]
- },
- en: {
-  K:'Toolbox', T:'Suspicious email X-ray',
-  Lead:'Paste the headers of an email you received: the tool shows who claims to send it, who really sent it, what your email provider concluded and the route it took. Everything is analysed in your browser: nothing is sent or kept.',
-  back:'← All tools',
-  inL:'Email headers (raw text)', inPh:'Delivered-To: …\nReceived: from …\nAuthentication-Results: …\nFrom: …\nSubject: …',
-  inH:'Paste everything from the top down to the message body: the tool stops at the first blank line and ignores the body.',
-  run:'X-ray it', clear:'Clear',
-  exK:'Fictitious examples', exLegit:'Legitimate email', exSpoof:'Crude spoofing', exLook:'Lookalike domain',
-  exNote:'Made-up bank and addresses (reserved .example domains, documentation IP addresses).',
-  local:'100% local analysis: the text is neither sent nor saved, and disappears when you leave the page. You can replace your own addresses with x before pasting.',
-  shortcut:'Shortcut: Ctrl + Enter (or Cmd + Enter) runs the analysis from the text box.',
-  helpT:'Where are the headers?',
-  help:['Open the email in your mail app, ideally on a computer.', 'Look, often in the “⋮”, “…” or “More” menu, for an option such as “Show original”, “View source”, “View raw message” or “Headers”. The exact name varies from one email service to another.', 'Copy the text from the first line (often Delivered-To, Received or Return-Path) down to the message body, then paste it here.'],
-  helpWarn:'Do not open any link or attachment to find this information: the headers are enough.',
-  resT:'X-ray result', empty:'Paste some headers (or load an example), then run the analysis.', noHead:'No header recognised. Paste the “Name: value” lines that come before the message body.',
-  essT:'The essentials',
-  claims:'Presents itself as', sentBy:'Technically sent by', verdictBy:'Your email provider’s view',
-  noName:'(no display name)', unknown:'unknown', envL:'envelope', sigL:'DKIM signature', noAuthShort:'no authentication result found',
-  cnt:(a, c) => `${a} warning sign${a === 1 ? '' : 's'}, ${c} point${c === 1 ? '' : 's'} to check`,
-  concAlert:'Warning signs found: treat this message as a phishing attempt until you have checked it some other way.',
-  concCheck:'No warning sign, but some points to check: stay careful and check them before acting.',
-  concNone:'No warning sign in the headers. This is not a green light: headers say nothing about the links, attachments or text of the message.',
-  doT:'Good habits',
-  do:['Do not click any link or open any attachment while in doubt.', 'Check through another channel: the official app, the website typed by hand, or a phone number you already know (never the one given in the message).', 'Report it: use your email service’s “Report spam” or “Report phishing” button (in France, also on signal-spam.fr), then delete it.', 'If you already clicked or gave a code: change the password concerned from the official website, and warn your bank if money is involved.'],
-  detT:'The details',
-  idT:'Sender identity', idL:['Display name', 'Displayed address (From)', 'Reply to (Reply-To)', 'Return address (Return-Path)', 'Signing domain (DKIM d=)', 'Subject', 'Date', 'Message-ID domain'],
-  none:'none', nullPath:'empty (automatic bounce message)',
-  authT:'What your email provider concluded', authBy:id => `Checks written by the server ${id}.`, authByNone:'The server that wrote these checks did not name itself.',
-  authNo:'No Authentication-Results header was found.', authTop:n => `${n} Authentication-Results headers: only the top one is read.`,
-  mSpf:'SPF', mDkim:'DKIM', mDmarc:'DMARC', mDesc:{spf:'server authorised by the envelope domain', dkim:'domain signature, message unchanged', dmarc:'is the displayed domain the authenticated one?'},
-  alT:'Alignment with the displayed domain (approximate calculation)', al:{strict:'aligned (same domain)', relaxed:'aligned (same organisational domain)', no:'not aligned', fail:'no pass to align', na:'cannot be assessed'},
-  alNote:'The tool compares domains without the official public suffix list: this is an approximation. Your email provider’s DMARC result is what counts.',
-  otherM:'Other checks recorded',
-  arcT:'ARC chain (intermediaries)', arcRow:(i, id) => `Link ${i}${id ? ` (${id})` : ''}`,
-  hopT:'Server route', hopL:'From the first server (top) to your email provider (bottom). Only the last lines, written by your provider, can be trusted: the first ones can be made up.',
-  hopFrom:'from', hopBy:'received by', hopWith:'protocol', hopNoDate:'unreadable date', hopNone:'No Received header.',
-  ipK:{doc:'documentation address', private:'internal network', public:'public address'},
-  sigT:'Signals found', sev:{alert:'Warning sign', check:'To check', info:'For information', good:'Good sign'}, sevPl:{alert:'Warning signs', check:'To check', info:'For information', good:'Good signs'},
-  refW:'Reference', noSig:'No signal.',
-  limT:'What the tool cannot see',
-  lim:['The links, attachments and text of the message: the body is ignored.', 'Whether a top header was really added by your own email provider: the tool assumes so. Check that the server named in Authentication-Results belongs to your provider.', 'The reputation of a domain or IP address: no database is queried, nothing leaves your browser.', 'A hacked legitimate account: a real colleague whose mailbox was taken over passes every check.'],
-  copy:'Copy the report', mask:'Hide addresses in the report', copied:'Report copied.', copyFail:'Copy failed: the report is shown below; select it and copy it.',
-  repT:'Email X-ray', repFoot:'Local analysis with no verdict: signals to check, not a guarantee.',
-  ann:(a, c) => `Analysis complete: ${a} warning sign${a === 1 ? '' : 's'}, ${c} point${c === 1 ? '' : 's'} to check.`,
-  truncNote:'Text cut at the tool’s limit.', junkNote:n => `${n} line${n === 1 ? ' that did' : 's that did'} not look like a header ${n === 1 ? 'was' : 'were'} ignored.`,
-  whyK:'Going further', whyT:'Reading an email like an analyst',
-  whyP:'A display name proves nothing: anyone can write “Your bank”. The headers added by your email provider, however, say which server delivered the message and whether the displayed domain was authenticated. But a fraudster can buy a domain that looks like the real one and configure it perfectly: SPF, DKIM and DMARC then pass, for the fraudster’s own domain.',
-  whyRead:'Read: spotting phishing', whyTool:'Check your domain’s SPF, DKIM and DMARC', whyGame:'Play: phishing or not?',
-  srcT:'Sources', srcNote:'Public standards consulted in December 2026.',
-  src:[['RFC 5322, Internet Message Format (IETF, 2008)', 'From, Reply-To, Date, Message-ID'], ['RFC 5321, SMTP (IETF, 2008)', 'envelope, Return-Path and Received'], ['RFC 8601, Authentication-Results (IETF, 2019)', 'results written by the email provider'], ['RFC 7208, SPF (IETF, 2014)', 'authorised servers'], ['RFC 6376, DKIM (IETF, 2011)', 'domain signature'], ['RFC 9989, DMARC (IETF, May 2026)', 'alignment and policy; replaces RFC 7489 from 2015'], ['RFC 8617, ARC (IETF, 2019, experimental)', 'intermediaries’ view'], ['RFC 3492, Punycode (IETF, 2003)', 'internationalised domain names'], ['Unicode UTS #39, Security Mechanisms', 'confusable characters'], ['Cybermalveillance.gouv.fr, phishing quick guide (2026, French)', 'do not click, check, report to Signal Spam']]
- }
+ /* lot 6 de la V3 : textes dans tool-radiographie-fr.js et tool-radiographie-en.js (chacun chargé dans sa langue seulement) */
+ get fr(){ return (window.CY_TX || {})['radioFr'] || {}; },
+ get en(){ return (window.CY_TX || {})['radioEn'] || this.fr; }
 };
 const REFS = {'5322':'RFC 5322', '5321':'RFC 5321', '8601':'RFC 8601', '7208':'RFC 7208 (SPF)', '6376':'RFC 6376 (DKIM)', 'dmarc':'RFC 9989 (DMARC)', '8617':'RFC 8617 (ARC)', '3492':'RFC 3492 (Punycode)', 'uts39':'Unicode UTS #39'};
 const durFr = s => s < 90 ? `${s} s` : s < 5400 ? `${Math.round(s / 60)} min` : s < 172800 ? `${Math.round(s / 360) / 10} h` : `${Math.round(s / 8640) / 10} j`;
@@ -725,9 +626,9 @@ const dash = () => `<span class="rx-none">${esc(s('none'))}</span>`;
 
 /* lot F6 : gabarit unique (v2/outil.js) : verdict en mot + icône (des signaux, jamais « sûr »), 1 à 3 actions ; analyse inchangée */
 const F6 = {
- fr: {aW: n => `${n} signal${n > 1 ? 'aux' : ''} d’alerte`, cW: n => `${n} point${n > 1 ? 's' : ''} à vérifier`, nW: 'Aucun signal d’alerte repéré', aS: 'Ne cliquez sur rien avant d’avoir vérifié par un autre canal.',
+ fr: {intro: ['Lire les en-têtes d’un email reçu pour repérer une usurpation avant de cliquer.', 'L’expéditeur réel face à l’expéditeur affiché, les avis SPF, DKIM et DMARC, le trajet des serveurs et les signaux d’alerte.', 'Rien n’est envoyé : les en-têtes collés restent dans cette page.'], aW: n => `${n} signal${n > 1 ? 'aux' : ''} d’alerte`, cW: n => `${n} point${n > 1 ? 's' : ''} à vérifier`, nW: 'Aucun signal d’alerte repéré', aS: 'Ne cliquez sur rien avant d’avoir vérifié par un autre canal.',
   nS: 'Ce n’est pas une garantie : un email peut passer tous les contrôles et rester une arnaque. Au moindre doute, vérifiez par un autre canal.', all: 'Ça m’arrive : que faire maintenant ?'},
- en: {aW: n => `${n} warning sign${n === 1 ? '' : 's'}`, cW: n => `${n} point${n === 1 ? '' : 's'} to check`, nW: 'No warning sign found', aS: 'Do not click anything before checking through another channel.',
+ en: {intro: ['Read the headers of an email you received to spot spoofing before you click.', 'The real sender against the displayed sender, the SPF, DKIM and DMARC results, the server route and the warning signs.', 'Nothing is sent: the pasted headers stay in this page.'], aW: n => `${n} warning sign${n === 1 ? '' : 's'}`, cW: n => `${n} point${n === 1 ? '' : 's'} to check`, nW: 'No warning sign found', aS: 'Do not click anything before checking through another channel.',
   nS: 'This is no guarantee: an email can pass every check and still be a scam. If in any doubt, check through another channel.', all: 'It’s happening to me: what do I do now?'}
 };
 const f6 = k => F6[L() === 'en' ? 'en' : 'fr'][k];
@@ -753,7 +654,7 @@ function view(){
    <h3 class="rx-h3">${esc(s('srcT'))}</h3>
    <ul class="rx-src">${s('src').map(([n, d]) => `<li><b>${esc(n)}</b>${esc(sep())}${esc(d)}</li>`).join('')}</ul>
    <p class="note">${esc(s('srcNote'))}</p>`,
-  `<p class="pw-tip">${esc(s('do')[0])}</p><div id="rx-act"></div>`], {todo: [[esc(s('do')[1])], [esc(s('do')[2])], [esc(s('do')[3]), '#aide', f6('all')]]});
+  `<p class="pw-tip">${esc(s('do')[0])}</p><div id="rx-act"></div>`], {intro: f6('intro'), todo: [[esc(s('do')[1])], [esc(s('do')[2])], [esc(s('do')[3]), '#aide', f6('all')]]});
 }
 
 /* ---------- résultat (une chaîne HTML : toute valeur collée passe par esc) ---------- */

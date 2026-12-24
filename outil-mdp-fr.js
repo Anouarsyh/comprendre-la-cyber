@@ -1,6 +1,7 @@
 /* outil-mdp-fr.js · lot F6 : textes français de l'outil « Force d'un mot de passe » (outil-mdp.js), chargés seulement en français
    (balise data-lang="fr" de index.html) : la page anglaise ne les télécharge pas. */
 if (window.CY) Object.assign(CY.UI.fr, {
+  pIntro: ['Estimer la résistance d’un mot de passe ou d’une phrase de passe face à une attaque hors ligne.', 'Un verdict, l’entropie estimée et le temps moyen pour le deviner selon la façon dont il est stocké.', 'Rien n’est envoyé ni enregistré : le mot de passe ne quitte pas cette page.'],
   labLink:'Tester la résistance de ce mot de passe au labo',
   pCmp:'Comparaison',
   pCommon:'Ce mot de passe figure parmi les plus courants : il serait deviné immédiatement.',

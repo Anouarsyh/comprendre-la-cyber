@@ -145,7 +145,7 @@ function view(){
    <div class="pl-doc" id="pl-doc"></div>
   </section></div>`,
   `<div class="box pl-lessons"><span class="kicker">${esc(s('lessons'))}</span><ul>${s('lessonsL').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-   <div class="btns"><a class="btn alt" href="#article-sauvegarde-rancongiciel">${esc(s('readBak'))}</a><a class="btn alt" href="#outil-diagnostic">${esc(s('diag'))}</a></div></div>`], {todo: f6('todo')});
+   <div class="btns"><a class="btn alt" href="#article-sauvegarde-rancongiciel">${esc(s('readBak'))}</a><a class="btn alt" href="#outil-diagnostic">${esc(s('diag'))}</a></div></div>`], {intro: s('intro'), todo: f6('todo')});
 }
 function planVerdict(){
   if (!ST.done){ CY.tverdict('vide', f6('wait'), f6('waitS')); return; }

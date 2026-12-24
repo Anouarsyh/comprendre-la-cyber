@@ -9,7 +9,6 @@
 if (!window.CY) return;
 const {$, esc, store} = CY;
 const KEY = 'cyber-hygiene';
-/* domaines (axes du radar) et questions : [id, domaine, ordre d'effet (1 = le plus utile d'abord), contenu lié] */
 const DOM = ['comptes', 'recup', 'appareils', 'donnees', 'reflexes'];
 const Q = [
   ['maj', 'appareils', 2, '#article-mettre-a-jour-ses-appareils'],
@@ -25,6 +24,7 @@ const Q = [
 ];
 const TX = {
  fr: {
+  intro: ['Faire le point sur dix habitudes numériques du quotidien.', 'Un score sur 20, un radar en cinq domaines et vos trois priorités, chacune avec le contenu qui explique quoi faire.', 'Rien n’est envoyé ; vos réponses ne sont gardées dans ce navigateur que si vous cochez la case.'],
   T: 'Mon score d’hygiène numérique',
   L: 'Dix questions sur vos habitudes, un radar et vos trois priorités, chacune avec le contenu du site qui explique quoi faire. Vos réponses restent dans cette page.',
   D: {comptes: 'Comptes', recup: 'Récupération', appareils: 'Appareils', donnees: 'Données', reflexes: 'Réflexes'},
@@ -65,6 +65,7 @@ const TX = {
   lim: 'Ce score mesure des habitudes, pas votre niveau de sécurité. Un bon score ne garantit rien : une arnaque bien faite peut tromper tout le monde, et la règle qui protège reste de vérifier par un autre canal.'
  },
  en: {
+  intro: ['Take stock of ten everyday digital habits.', 'A score out of 20, a radar chart across five areas and your top three priorities, each with the content that explains what to do.', 'Nothing is sent; your answers are only kept in this browser if you tick the box.'],
   T: 'My digital hygiene score',
   L: 'Ten questions about your habits, a radar chart and your top three priorities, each with the site content that explains what to do. Your answers stay in this page.',
   D: {comptes: 'Accounts', recup: 'Recovery', appareils: 'Devices', donnees: 'Data', reflexes: 'Reflexes'},
@@ -108,7 +109,6 @@ const TX = {
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 const x = k => TX[L()][k];
 const N = Q.length, MAX = N * 2;
-/* lecture validée de la clé (seulement si l'utilisateur a choisi de garder ses réponses) */
 function read(){
   const o = store.get(KEY, null); if (!o || typeof o !== 'object' || o.v !== 1 || !o.a || typeof o.a !== 'object') return null;
   const a = {}; Q.forEach(([id]) => { const v = o.a[id]; if (v === 0 || v === 1 || v === 2) a[id] = v; });
@@ -116,19 +116,16 @@ function read(){
 }
 let A = {}, KEEP = false;
 const save = () => { if (KEEP) store.set(KEY, {v: 1, a: A}); };
-/* calcul : points par domaine (sur 4), total (sur 20), 3 priorités */
 function compute(a = A){
   const dom = Object.fromEntries(DOM.map(d => [d, 0])), done = Q.filter(([id]) => a[id] !== undefined).length;
   Q.forEach(([id, d]) => { if (a[id] !== undefined) dom[d] += a[id]; });
   const total = Q.reduce((t, [id]) => t + (a[id] || 0), 0);
   const order = [...Q].sort((p, q) => p[2] - q[2]);
   const weak = order.filter(([id]) => a[id] !== undefined && a[id] < 2).sort((p, q) => a[p[0]] - a[q[0]] || p[2] - q[2]);
-  /* compléter avec les questions sans réponse (de la plus utile à la moins utile), puis les bonnes réponses, « à entretenir » */
   const rest = order.filter(([id]) => !weak.some(w => w[0] === id)).sort((p, q) => (a[p[0]] === 2) - (a[q[0]] === 2) || p[2] - q[2]);
   const prio = [...weak, ...rest].slice(0, 3).map(([id, , , href]) => ({id, href, keep: a[id] === 2}));
   return {dom, total, done, prio, band: total < 10 ? 0 : total < 15 ? 1 : 2};
 }
-/* radar SVG : 5 axes, valeur 0 à 4 ; décoratif pour les lecteurs d'écran, la liste qui suit donne les mêmes chiffres */
 function radar(dom){
   const cx = 160, cy = 150, R = 110, pt = (i, r) => { const a = (-90 + i * 72) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)].map(n => Math.round(n * 10) / 10); };
   const ring = k => DOM.map((_, i) => pt(i, R * k / 4).join(',')).join(' ');
@@ -152,7 +149,7 @@ function view(){
   '',
   `<div class="c-hy-res"><p class="c-hy-score"><span class="sr">${x('score')} : </span><b id="hy-total">—</b> <span>/ ${MAX}</span></p><div id="hy-radar"></div><p class="note">${x('radarD')}</p><ul class="c-hy-dl" id="hy-dl"></ul></div>
    <div class="c-hy-share"><h3>${x('share')}</h3><p>${x('shareL')}</p><div class="btns"><button type="button" class="alt" id="hy-png">${x('shareB')}</button></div><p class="note" id="hy-png-st" role="status"></p></div>`,
-  `<p class="lim">${x('lim')}</p>`], {todo: [], dyn: true});
+  `<p class="lim">${x('lim')}</p>`], {intro: x('intro'), todo: [], dyn: true});
 }
 function draw(){
   if (!$('#hy')) return;
@@ -167,7 +164,6 @@ function draw(){
   const lo = t => t.charAt(0).toLowerCase() + t.slice(1);
   CY.ttodo(r.prio.map(p => [(p.keep ? x('keepP') + lo(x('p')[p.id][0]) : x('p')[p.id][0]) + '.', p.href, x('p')[p.id][1]]));
 }
-/* image à partager : dessinée dans un <canvas> du navigateur, puis téléchargée (blob local) ; score et domaines seulement */
 function png(){
   const st = $('#hy-png-st'), r = compute();
   if (r.done < N){ st.textContent = x('shareWait'); return; }
