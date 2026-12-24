@@ -22,14 +22,16 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../tokens.css?v=202612240100">
-<link rel="stylesheet" href="../../ui.css?v=202612240100">
-<link rel="stylesheet" href="../../style.css?v=202612240100">
-<link rel="stylesheet" href="../../pro.css?v=202612240100">
-<link rel="stylesheet" href="../../labo.css?v=202612240100">
-<link rel="stylesheet" href="../../static.css?v=202612240100">
+<link rel="stylesheet" href="../../tokens.css?v=202612240400">
+<link rel="stylesheet" href="../../ui.css?v=202612240400">
+<link rel="stylesheet" href="../../style.css?v=202612240400">
+<link rel="stylesheet" href="../../pro.css?v=202612240400">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612240400">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612240400">
+<link rel="stylesheet" href="../../labo.css?v=202612240400">
+<link rel="stylesheet" href="../../static.css?v=202612240400">
 <script src="../../apercu.js"></script>
-<script src="../../theme.js?v=202612240100"></script>
+<script src="../../theme.js?v=202612240400"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fake bank adviser: the scam call that shows your bank’s number","description":"The number on screen is your branch’s, the voice is calm, the caller knows your name. Everything looks real except one thing: your bank would never ask you for what this person is asking.","inLanguage":"en","datePublished":"2026-12-18","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/article-faux-conseiller-bancaire/","image":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png","isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
 <link rel="stylesheet" href="../../apercu.css">
 </head>
@@ -37,15 +39,12 @@
 <p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="logo" href="../../?lang=en#accueil"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><span>Understanding Cyber</span></a>
-    <nav class="mainnav st-nav" aria-label="Sections">
-      <a href="../debuter/">Start here</a><a href="../articles/">Articles</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
-    </nav>
-    <a class="st-lang" href="../../fr/article-faux-conseiller-bancaire/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a>
-  </div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/article-faux-conseiller-bancaire/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
 </header>
+<div class="c-shell c-nosb"><div class="c-main">
 <main id="main" tabindex="-1">
 <div class="art-lay"><article class="art" data-rich="1"><header class="ah"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Fake bank adviser: the scam call that shows your bank’s number</span></li></ol></nav>
   <ul class="meta pills"><li><span class="otag" data-o="comprendre"><i></i><b>Understand</b> · Article</span></li><li class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path><path d="M12 7v5M12 14.5v.01"></path></svg> Cybersecurity</li><li class="pill art-rt" title="Estimated reading time: 5 minutes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>5 min read</li><li class="pill"><span class="art-pub"><time datetime="2026-12-18">Published 18 Dec 2026</time></span></li></ul>
@@ -111,7 +110,7 @@
   </article></div>
 <section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Related content</span><h2 id="rel-h">Go further</h2></div><a class="more" href="../articles/">All articles <span class="arrow">→</span></a></div>
   <div class="cards"><a class="card rel-card" href="../jeu-verifier/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path><path d="m14 6 2 2 4-4"></path></svg></span><span class="rel-t">Educational game</span><h3>Check before you act</h3><p>A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two settings, Personal life and Work.</p><span class="go">Open</span></a><a class="card rel-card" href="../jeu-phishing/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path><path d="M17 15.5h.01"></path></svg></span><span class="rel-t">Educational game</span><h3>Phishing or not?</h3><p>Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes. Every answer is explained.</p><span class="go">Open</span></a><a class="card rel-card" href="../outil-radiographie/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="2"></rect><path d="m3.5 6 6.5 5 6.5-5"></path><circle cx="16.5" cy="16.5" r="4"></circle><path d="m19.4 19.4 2.1 2.1"></path><path d="M15 16.5h3M16.5 15v3"></path></svg></span><span class="rel-t">Tool</span><h3>Suspicious email X-ray</h3><p>Paste the headers of an email you received: displayed sender versus real sender, SPF, DKIM and DMARC results, server route and lookalike domains. Nothing is sent.</p><span class="go">Open</span></a></div>
-  <nav class="pager" aria-label="Previous / Next"><a class="pv" href="../article-mots-de-passe-longs/" rel="prev"><small>← Previous</small><b>Why a long password beats a complicated one</b></a><a class="nx" href="../article-mettre-a-jour-ses-appareils/" rel="next"><small>Next →</small><b>Updates: why you should stop putting them off</b></a></nav></section>
+  <nav class="pager" aria-label="Previous / Next"><a class="pv" href="../article-reperer-phishing/" rel="prev"><small>← Previous</small><b>Spot a phishing email in 30 seconds</b></a><a class="nx" href="../article-fraude-president-deepfake/" rel="next"><small>Next up · Scams and emails →</small><b>CEO fraud in the deepfake era</b></a></nav></section>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
@@ -124,5 +123,8 @@
   </div>
   <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
 </footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
 </body>
 </html>

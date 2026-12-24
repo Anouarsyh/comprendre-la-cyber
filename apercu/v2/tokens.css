@@ -89,6 +89,7 @@
   --text-2: #5B5670;
   --text-3: #6B6680;      /* méta */
   --topbar-bg: rgb(255 255 255 / .85);
+  --scrim: rgb(14 12 22 / .40);   /* voile derrière le tiroir et la palette */
 
   /* Accents par espace (sources ; l'accent courant est --accent, plus bas) */
   --violet-text: #6D28D9;  --violet-soft: #F5F3FF;  --violet-line: #DDD6FE;
@@ -135,6 +136,7 @@
   --text-2: #ABA6C0;
   --text-3: #9690AD;
   --topbar-bg: rgb(14 12 22 / .85);
+  --scrim: rgb(0 0 0 / .60);
   --violet-text: #B8A4FB;  --violet-soft: rgb(139 92 246 / .14);  --violet-line: rgb(139 92 246 / .40);
   --teal-text: #5EEAD4;    --teal-soft: rgb(45 212 191 / .12);    --teal-line: rgb(45 212 191 / .36);
   --halo: radial-gradient(60% 55% at 82% 0%, rgb(139 92 246 / .12), transparent 70%),

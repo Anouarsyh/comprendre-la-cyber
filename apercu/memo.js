@@ -339,5 +339,6 @@ CY.addPages(() => [
   ['fiches', tx('t'), tx('l'), SHEETS.map(sheet).map(x => x.t).join(' ')],
   ...SHEETS.map(sheet).map(x => [x.id, typo(x.t), typo(x.intro), x.blocks.map(b => b[0] + ' ' + b[1].join(' ')).join(' ') + ' ' + x.key])]);
 
-CY.MEMO = {label: () => tx('nav'), ids: () => SHEETS.map(s => 'fiche-' + s[0])};
+/* lot F2 : la barre latérale (Lire, Aide) liste les fiches ; la page Aide reprend leurs phrases */
+CY.MEMO = {label: () => tx('nav'), ids: () => SHEETS.map(s => 'fiche-' + s[0]), list: () => SHEETS.map(sheet).map(x => [x.id, typo(x.t)]), sheet: id => { const s = SHEETS.find(x => 'fiche-' + x[0] === id); return s ? sheet(s) : null; }, typo};
 })();

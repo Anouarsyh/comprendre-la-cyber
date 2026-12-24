@@ -160,75 +160,82 @@ const RUBRICS = () => [
   ['outils', t('nav')[1], '', TOOLS().map(x => x.id)],
   ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
-/* Lot R3 (M3) : quatre rubriques dans l'en-tête et dans la barre basse mobile ; le reste sous « Plus »
-   (pages existantes seulement : glossaire, fiches mémo, à propos, contact, confidentialité). */
-const NAV = () => [['debuter', t('navPc'), 'debuter'], ['articles', t('nav')[0], 'articles'], ['outils', t('nav')[1], 'outils'], ['jeux', t('nav')[2], 'jeux']];
-const MORE = () => [['glossaire', t('navGl')], ['fiches', t('navMemo')], ['a-propos', t('nav')[3]], ['contact', t('nav')[4]], ['confidentialite', t('fPrivacy')]];
-const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-const DOTS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg>';
-const langBtns = () => ['fr', 'en'].map(l => `<button type="button" data-l="${l}" lang="${l}">${l.toUpperCase()}</button>`).join('');
+/* === Lot F2 : la coque v2 (barre du haut, barre latérale ou tiroir, barre du bas), sur toutes les pages ===
+   Cinq rubriques : Débuter, Lire, Outils, Jeux, Aide. Styles : v2/coque.css (jetons v2/tokens.css). Chargés à la demande :
+   la barre latérale et le tiroir (v2/nav.js, avec les rubriques ou au premier appui sur ☰), la palette de recherche (search.js). */
+Object.assign(UI.fr, {nv:['Débuter','Lire','Outils','Jeux','Aide'], menuO:'Ouvrir le menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', updOn:'Mis à jour le', nextC:'Contenu suivant', fRub:'Rubriques', fRes:'Ressources'});
+Object.assign(UI.en, {nv:['Start here','Read','Tools','Games','Help'], menuO:'Open the menu', srchV:'Search…', srchL:'Search the site', updOn:'Updated', nextC:'Next up', fRub:'Sections', fRes:'Resources'});
+/* rubrique d'une route : lire, outils, jeux, debuter, aide, ou '' (accueil, pages du site : pas de barre latérale) */
+const rubOf = h => /^(articles?|fiches?|glossaire)/.test(h) ? 'lire' : /^outil/.test(h) ? 'outils' : /^jeu/.test(h) ? 'jeux' : h === 'debuter' || h === 'aide' ? h : '';
+const RUBS = ['debuter', 'lire', 'outils', 'jeux', 'aide'], RHREF = r => r === 'lire' ? 'articles' : r;
+const RIC = {debuter:'decouvrir', lire:'articles', outils:'outils', jeux:'jeux', aide:'aide'};
+const THS = () => { const L = t('themes'); return [L[0], L[1], ['auto', t('thAuto')[0]], L[2]]; };
+const thOf = id => window.CY && CY.themeOf ? CY.themeOf(id) : '';
+const navNeed = () => window.CY && CY.NAV ? Promise.resolve() : window.CYLazy && CYLazy.need ? CYLazy.need('nav').catch(() => 0) : Promise.resolve();
 function chrome(){
   document.documentElement.lang = LANG;
-  const name = S('nomSite'), lk = ([k, n]) => `<li><a href="#${k}">${n}</a></li>`;
+  const name = S('nomSite'), lk = ([k, n]) => `<li><a href="#${k}">${n}</a></li>`, N = t('nv');
   document.title = name;
   $('#site-name').textContent = name;
   $('#foot-name').textContent = SITE.nom ? name + ' · ' + SITE.nom : name;
   $('#skip').textContent = t('skip');
   const nv = $('#mainnav');
   nv.setAttribute('aria-label', t('navLbl'));
-  nv.innerHTML = NAV().map(([k, n], i) => `<div class="nav-item${i ? '' : ' nav-pro'}"><a href="#${k}">${n}</a></div>`).join('') +
-    `<div class="nav-item nav-more"><button type="button" class="nav-more-b" aria-expanded="false" aria-controls="nav-more-p">${t('navMore')}${CHEV}</button><ul class="nav-more-p" id="nav-more-p" hidden>${MORE().map(lk).join('')}</ul></div>`;
-  /* mobile : barre basse à cinq onglets ; « Plus » ouvre un panneau au-dessus d'elle (pages, langue) */
-  const tb = $('#tabbar');
+  nv.innerHTML = RUBS.map((k, i) => `<a href="#${RHREF(k)}">${N[i]}${k === 'aide' ? '<span class="c-adot" aria-hidden="true"></span>' : ''}</a>`).join('');
   document.body.classList.add('has-tb');
-  tb.setAttribute('aria-label', t('tabLbl'));
-  tb.innerHTML = NAV().map(([k, n, ic]) => `<a href="#${k}">${svgi(ic)}<span>${n}</span></a>`).join('') +
-    `<button type="button" class="tb-more" id="tb-more" aria-expanded="false" aria-controls="sheet">${DOTS}<span>${t('navMore')}</span></button>`;
-  $('#sheet').innerHTML = `<nav class="sheet-in" aria-label="${t('moreLbl')}"><ul class="sheet-more">${MORE().map(lk).join('')}</ul><div class="lang" role="group" aria-label="${t('langLbl')}">${langBtns()}</div></nav>`;
-  /* pied de page léger : trois colonnes de liens au lieu du plan complet du site */
+  $('#tabbar').setAttribute('aria-label', t('tabLbl'));
+  $('#tabbar').innerHTML = RUBS.map((k, i) => `<a href="#${RHREF(k)}">${svgi(RIC[k])}<span>${N[i]}</span></a>`).join('');
+  const mac = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent || ''), sb = $('#srch-btn');
+  sb.setAttribute('aria-label', t('srchL')); sb.setAttribute('aria-keyshortcuts', mac ? 'Meta+K /' : 'Control+K /');
+  sb.innerHTML = `${svgi('srch')}<span class="c-srch-v">${t('srchV')}</span><kbd aria-hidden="true">${mac ? '⌘K' : 'Ctrl K'}</kbd>`;
+  $('#menu-b').setAttribute('aria-label', t('menuO'));
+  /* pied de page : rubriques, ressources, le site */
   const col = (id, h, L) => `<nav class="foot-col" aria-labelledby="fc-${id}"><h2 id="fc-${id}">${h}</h2><ul>${L.map(lk).join('')}</ul></nav>`;
   const li = /^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? `<li><a href="${esc(SITE.linkedin)}" rel="noopener noreferrer">LinkedIn</a></li>` : '';
-  $('#foot-cols').innerHTML = col('a', t('fLearn'), [['debuter', t('navPc')], ['fiches', t('navMemo')], ['glossaire', t('navGl')]]) +
-    col('c', t('fContent'), [['articles', t('nav')[0]], ['outils', t('nav')[1]], ['jeux', t('nav')[2]]]) +
+  $('#foot-cols').innerHTML = col('a', t('fRub'), RUBS.map((k, i) => [RHREF(k), N[i]])) +
+    col('c', t('fRes'), [['fiches', t('navMemo')], ['glossaire', t('navGl')]]) +
     col('s', t('fSite'), [['a-propos', t('fAbout')], ['contact', t('fContact')]]).replace('</ul>', li + '</ul>');
   $('#foot-note').textContent = t('footNote');
   $('#foot-base').textContent = t('footBase');
   $('#to-top').textContent = t('top');
   const lg = $('#foot-legal'); if (lg){ lg.setAttribute('aria-label', t('fLegalLbl')); lg.innerHTML = `<a href="#mentions-legales">${t('fLegal')}</a><a href="#confidentialite">${t('fPrivacy')}</a>`; }
   $('#th-menu').setAttribute('aria-label', t('themeLbl'));
-  setMenu(false);
+  if (window.CY && CY.NAV) CY.NAV.drawer(false);
   if (typeof drawThemes === 'function') drawThemes();
   $('#lang').setAttribute('aria-label', t('langLbl'));
-  document.querySelectorAll('.lang button[data-l]').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  langOn();
 }
-/* panneau « Plus » de la barre basse : bouton à déroulement (aria-expanded) ; le panneau suit le bouton dans l'ordre du clavier ;
-   Échap (retour au bouton), un lien ou un clic ailleurs le ferment */
-function setMenu(open, back){
-  const b = $('#tb-more'), sh = $('#sheet');
-  if (b) b.setAttribute('aria-expanded', open);
-  sh.hidden = !open;
-  if (!open && back && b) b.focus();
-}
-document.addEventListener('click', e => {
-  if (e.target.closest('#tb-more')) return setMenu($('#sheet').hidden);
-  if (!$('#sheet').hidden && (e.target.closest('#sheet a') || !e.target.closest('#sheet'))) setMenu(false);
+const langOn = () => document.querySelectorAll('.lang button[data-l]').forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+/* ☰ : la barre latérale de la rubrique devient le tiroir (v2/nav.js, chargé au besoin) */
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#menu-b')) navNeed().then(() => { if (!CY.NAV) return; if (!$('#sb').firstChild) CY.NAV.draw(here_()); CY.NAV.drawer(true); }); });
+const mobile = () => matchMedia('(max-width: 1023px)').matches;
+/* mobile : la barre du haut se cache en descendant et revient en remontant (jamais sous « réduire les animations ») */
+let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY, top = $('#top'), hide = mobile() && !calm() && y > 120 && y > lastY && !document.documentElement.classList.contains('c-drawer');
+  if (Math.abs(y - lastY) > 4 || y < 120){ top.classList.toggle('c-hide', hide); lastY = y; }
+}, {passive:true});
+document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#top')) $('#top').classList.remove('c-hide'); });
+/* recherche : bouton de la barre du haut, touche « / », Ctrl+K ou ⌘K (jamais pendant une saisie) ; palette chargée à la demande */
+const palNeed = () => window.CYLazy && CYLazy.need ? CYLazy.need('palette').catch(() => 0) : Promise.resolve(0);
+const palOpen = () => Promise.all([palNeed(), navNeed()]).then(() => { if (CY.PAL) CY.PAL.open(); });
+['pointerover', 'pointerdown', 'focus'].forEach(ev => $('#srch-btn').addEventListener(ev, () => { palNeed(); }, {passive:true, once:true}));
+$('#srch-btn').addEventListener('click', palOpen);
+document.addEventListener('keydown', e => {
+  const el = e.target, k = (e.key || '').toLowerCase();
+  if ((CY.PAL && CY.PAL.isOpen()) || e.defaultPrevented || el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName || ''))) return;
+  if ((k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || (k === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey)){ e.preventDefault(); palOpen(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden){ setMenu(false, true); } });
-/* menu « Plus » (bureau) : bouton déroulant, au clavier comme à la souris ; se ferme sur Échap, au clic ailleurs ou sur un lien */
-const setMore = (open, focus) => { const b = $('.nav-more-b'), p = $('#nav-more-p'); if (!b || !p) return; b.setAttribute('aria-expanded', open); p.hidden = !open; if (!open && focus) b.focus(); };
-document.addEventListener('click', e => { const b = e.target.closest('.nav-more-b'); if (b) return setMore(b.getAttribute('aria-expanded') !== 'true'); if (!e.target.closest('#nav-more-p a') && e.target.closest('.nav-more')) return; setMore(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav-more-b[aria-expanded="true"]')) setMore(false, true); });
-$('#mainnav').addEventListener('focusout', e => { const m = e.target.closest('.nav-more'); if (m && !(e.relatedTarget && m.contains(e.relatedTarget))) setMore(false); });
 /* skip link and back-to-top: these targets are not routes, so they are handled here instead of by the hash router */
 $('#skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
 $('#to-top').addEventListener('click', e => { e.preventDefault(); scrollTo({top:0, behavior: calm() ? 'auto' : 'smooth'}); $('#main').focus({preventScroll:true}); });
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#year').textContent = new Date().getFullYear();
-/* langue : boutons de l'en-tête (ordinateur) et du panneau « Plus » (mobile) */
+/* langue : boutons de la barre du haut et du tiroir (le focus revient au bouton de la langue choisie) */
 document.addEventListener('click', e => {
   const b = e.target.closest('.lang button[data-l]'); if (!b || b.dataset.l === LANG) return;
-  const sheet = !!b.closest('#sheet');
-  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); if (sheet) $('#tb-more').focus(); };
+  const inDr = !!b.closest('#sb');
+  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); if (inDr && CY.NAV){ CY.NAV.drawer(true); const nb = $(`#sb .lang button[data-l="${l}"]`); if (nb) nb.focus(); } };
   if (l === 'en' && typeof EN === 'undefined' && window.CYLazy){
     if (b.getAttribute('aria-busy')) return;
     b.setAttribute('aria-busy', 'true');
@@ -270,6 +277,14 @@ const ICONS = {
 };
 const icon = id => ICONS[id] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>` : '';
 const svgi = id => ICONS[id] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>` : '';
+/* icônes de la coque (lot F2) : Aide, recherche, thèmes (celles de la barre latérale : v2/nav.js) */
+Object.assign(ICONS, {
+  aide:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"/>',
+  srch:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', auto:'<circle cx="12" cy="12" r="9"/><path class="c-fill" d="M12 3a9 9 0 0 1 0 18z"/>',
+  terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m5 0h5"/>'
+});
 /* === Thèmes et icônes : icônes complémentaires (24 × 24, trait seul, même épaisseur et mêmes bouts arrondis que les autres) === */
 Object.assign(ICONS, {
  'essayer':'<path d="m5 4 6.5 16 2.3-6.7L20.5 11z"/><path d="m14 14 5.5 5.5"/>',
@@ -435,7 +450,7 @@ function toAnchor(id, instant){
   el.focus({preventScroll: true});
   return true;
 }
-function crumbs(here){
+function crumbs(here, upd){
   const h = here_(), parts = [['#accueil', t('crumbHome')]];
   const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
   if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
@@ -443,7 +458,9 @@ function crumbs(here){
   if (F) parts.push(['#' + F[2], F[1]]);
   if (h.startsWith('fiche-')) parts.push(['#fiches', t('navMemo')]);
   if (h === 'accueil') return '';
-  return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol></nav>`;
+  /* « Mis à jour le » (lot F2) : seulement si le contenu porte une date de mise à jour (champ maj: 'AAAA-MM-JJ') */
+  const u = upd && /^\d{4}-\d{2}-\d{2}$/.test(upd) ? `<p class="c-upd"><time datetime="${upd}">${t('updOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'}).format(new Date(upd + 'T12:00:00')))}</time></p>` : '';
+  return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol>${u}</nav>`;
 }
 const head = (k, tt, l, ic) => {
   const f = ic ? famOf(ic) : '';
@@ -514,7 +531,7 @@ function article(slug){
   if (i < 0) return notFound();
   const a = A[i], x = EX(slug), li = l => l.map(p => `<li>${p}</li>`).join('');
   /* gabarit de lecture (lot R4, labo.css) : en-tête, illustration, « L'essentiel », texte, « À essayer », sources ; article.js ajoute sommaire et partage */
-  return `<article class="art"><header class="ah">${crumbs(a.titre)}
+  return `<article class="art"><header class="ah">${crumbs(a.titre, a.maj)}
   <ul class="meta pills"><li><span class="otag" data-o="comprendre"><i></i><b>${t('oC')}</b> · ${t('typ').article}</span></li><li class="pill">${svgi(slug)} ${esc(a.cat)}</li><li class="pill art-rt">${minutes(a.corps)} ${t('minRead')}</li>${pubDate(a) ? `<li class="pill">${pubLine(a)}</li>` : ''}</ul>
   <h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></header>
   <figure class="art-cover"><img src="${esc(cover(slug))}" alt="${t('cover')}${t('sep')}${esc(a.titre)}" width="1200" height="630" decoding="async"></figure>
@@ -765,10 +782,12 @@ function related(h){
   if (F) rel = rel.filter(id => !id.startsWith('jeu-') || list.includes(id));
   rel = rel.slice(0, 3).map(item).filter(Boolean);
   if (rel.length < 3) rel.push(...list.filter(id => id !== h && !rel.some(r => r.id === id)).slice(0, 3 - rel.length).map(item));
-  const pv = item(list[(i + n - 1) % n]), nx = item(list[(i + 1) % n]);
+  /* lot F2 : « Contenu suivant » suit le thème du contenu dans sa rubrique (ordre du catalogue), sinon toute la rubrique */
+  const th = thOf(h), same = th ? list.filter(id => thOf(id) === th) : [], seq = same.length > 1 ? same : list, j = seq.indexOf(h), m = seq.length;
+  const pv = item(seq[(j + m - 1) % m]), nx = item(seq[(j + 1) % m]);
   return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${F ? F[2] : x.rub}">${F ? t('inFam')[F[0]] : x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
   <div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${r.fam ? t('famLbl')[r.fam] : t('typ')[r.type]}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${r.type === 'article' ? t('read') : t('open')}</span></a>`).join('')}</div>
-  <nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextItem')} →</small><b>${esc(nx.t)}</b></a></nav></section>`;
+  <nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextC')}${th && seq === same && t('TH') ? ' · ' + esc(t('TH')[th]) : ''} →</small><b>${esc(nx.t)}</b></a></nav></section>`;
 }
 
 /* ---------- router ---------- */
@@ -814,13 +833,15 @@ function draw(keepScroll){
   }
   document.querySelectorAll('.stack').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent); tb.querySelectorAll('tbody tr').forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || '')); });
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
-  const sec = h.startsWith('article') ? 'articles' : h.startsWith('outil') ? 'outils' : h.startsWith('jeu') ? 'jeux' : h.startsWith('fiche-') ? 'fiches' : h;
-  document.querySelectorAll('.mainnav .nav-item > a, .nav-more-p a, .tabbar a, .sheet-more a').forEach(a => { const on = a.getAttribute('href') === '#' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-  const more = MORE().some(([k]) => k === sec);
-  document.querySelectorAll('.nav-more-b, #tb-more').forEach(b => b.classList.toggle('on', more));
-  setMenu(false);
+  /* coque (lot F2) : rubrique active (barre du haut et du bas), barre latérale ou tiroir, accent sarcelle pour Outils et Jeux */
+  const rb = rubOf(h);
+  document.querySelectorAll('#mainnav a, #tabbar a').forEach(a => { const on = !!rb && a.getAttribute('href') === '#' + RHREF(rb); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  ['#top', '#sb', '#tabbar'].forEach(s => $(s).dataset.space = rb === 'outils' || rb === 'jeux' ? 'pratique' : 'principal');
+  if (CY.NAV) CY.NAV.draw(h); else $('#shell').classList.add('c-nosb');
   const h1 = main.querySelector('h1'), name = S('nomSite');
-  document.title = h === 'accueil' || !h1 ? name : h1.textContent.replace(/\s+/g, ' ').trim() + ' · ' + name;
+  const ttl = h === 'accueil' || !h1 ? '' : h1.textContent.replace(/\s+/g, ' ').trim();
+  document.title = ttl ? ttl + ' · ' + name : name;
+  $('#top-ttl').textContent = ttl || name;
   /* lien direct vers une section : la page s’affiche puis défile jusqu’à elle */
   const an = keepScroll !== true && anchor_();
   if (!(an && toAnchor(an, true)) && h !== last && keepScroll !== true){
@@ -829,6 +850,9 @@ function draw(keepScroll){
   }
   last = h; first = false;
   stagger(); reveal(); readProgress(); countUp();
+  /* lot F2 : ce qui n'agrémente que cette page (animation de l'accueil, data-after) arrive après l'affichage, sans le retarder ;
+     ses crochets tournent alors pour la page déjà affichée */
+  if (window.CYLazy && CYLazy.after){ const had = new Set(hooks); CYLazy.after(h).then(n => { if (n && here_() === h) hooks.filter(f => !had.has(f)).forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } }); }); }
 }
 /* Section headers and card grids appear in sequence as they scroll into view. */
 function stagger(){
@@ -889,14 +913,18 @@ function setTheme(th){
 const thLive = () => thPref === 'auto' ? applyTheme() : drawThemes();
 if (lightQ.addEventListener) lightQ.addEventListener('change', thLive); else if (lightQ.addListener) lightQ.addListener(thLive);
 addEventListener('storage', e => { if (e.key === 'cyber-theme' && thOk(e.newValue)){ thPref = e.newValue; applyTheme(); } });
+/* menu du thème (barre du haut) et boutons du tiroir : Clair, Sombre, Auto, Terminal */
 function drawThemes(){
   const box = $('#th-menu'); if (!box) return;
-  const list = t('themes'), now = list.find(x => x[0] === thResolve('auto')), auto = t('thAuto');
+  const L = THS(), D = Object.fromEntries(t('themes').map(x => [x[0], x[2]])), now = L.find(x => x[0] === thResolve('auto'));
+  D.auto = t('thAuto')[1](now ? now[1] : '');
   const open = box.contains(document.activeElement) ? document.activeElement.dataset.th : null;
   box.setAttribute('role', 'menu');
-  const cur = thPref === 'auto' ? auto[0] : (list.find(x => x[0] === thPref) || list[0])[1];
-  $('#theme').setAttribute('aria-label', t('themeLbl') + t('sep') + cur + '. ' + t('theme'));
-  box.innerHTML = [...list, ['auto', auto[0], auto[1](now ? now[1] : '')]].map(([k, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${k === thPref}" data-th="${k}" class="${k === thPref ? 'on' : ''}"><i class="sw sw-${k}" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  const tb = $('#theme');
+  tb.setAttribute('aria-label', t('themeLbl') + t('sep') + (L.find(x => x[0] === thPref) || L[0])[1] + '. ' + t('theme'));
+  tb.innerHTML = svgi(thPref);
+  box.innerHTML = L.map(([k, n]) => `<button type="button" role="menuitemradio" aria-checked="${k === thPref}" data-th="${k}" class="${k === thPref ? 'on' : ''}">${svgi(k)}<span><b>${n}</b><small>${D[k]}</small></span></button>`).join('');
+  document.querySelectorAll('.c-thseg [data-th]').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === thPref));
   if (open){ const b = box.querySelector(`[data-th="${open}"]`); if (b) b.focus(); }
 }
 function thClose(back){ $('#th-menu').classList.remove('open'); $('#theme').setAttribute('aria-expanded', 'false'); if (back) $('#theme').focus(); }
@@ -929,7 +957,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
+  $, esc, store, t, D, S, fmt, head, rubOf, THS, SHELL: {RUBS, RHREF, RIC}, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, riskMigrate,
   /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },

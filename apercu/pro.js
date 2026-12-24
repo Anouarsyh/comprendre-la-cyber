@@ -74,7 +74,8 @@ const TX = {
   upd: d => `<p>Cette politique peut évoluer avec le site. Dernière mise à jour : ${d}.</p>`,
   kCols: ['Clé', 'À quoi elle sert', 'Dans ce navigateur'], kYes: 'présente', kNo: 'absente',
   keys: {
-   'cyber-theme': 'Thème choisi (Nuit, Jour, Terminal ou Auto).',
+   'cyber-theme': 'Thème choisi (Clair, Sombre, Auto ou Terminal).',
+   'cyber-nav': 'Réglages de la navigation : barre latérale repliée ou non, sujet choisi dans la barre latérale.',
    'cyber-lang': 'Langue choisie (français ou anglais).',
    'cyber-risques-v1': 'Votre registre des risques (outil « Registre et matrice des risques »).',
    'cyber-risques-modifie': 'Indique que vous avez modifié le registre d’exemple.',
@@ -147,7 +148,8 @@ const TX = {
   upd: d => `<p>This policy may change along with the site. Last updated: ${d}.</p>`,
   kCols: ['Key', 'What it is for', 'In this browser'], kYes: 'present', kNo: 'absent',
   keys: {
-   'cyber-theme': 'Chosen theme (Night, Day, Terminal or Auto).',
+   'cyber-theme': 'Chosen theme (Light, Dark, Auto or Terminal).',
+   'cyber-nav': 'Navigation settings: whether the sidebar is collapsed, and the topic chosen in the sidebar.',
    'cyber-lang': 'Chosen language (French or English).',
    'cyber-risques-v1': 'Your risk register (“Risk register and matrix” tool).',
    'cyber-risques-modifie': 'Records that you edited the example register.',

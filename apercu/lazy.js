@@ -3,7 +3,7 @@
    <script src="…?v=…" type="text/x-lazy" data-…>, que le navigateur ne télécharge pas ; ce fichier ajoute
    le vrai <script> (même origine, même ?v=) quand la page en a besoin. Attributs (détail : ARCHITECTURE.md) :
    data-routes (routes, ou préfixe « article-* »), data-css, data-ready (ce que le module crée : présent = chargé),
-   data-need (« search » : à l'ouverture de la recherche), data-lib, et data-lang : données d'une seule langue
+   data-need (« search » : à l'ouverture de la recherche), data-after (après l'affichage d'une route, sans l'attendre), data-lib, et data-lang : données d'une seule langue
    (data-en.js ; questions du quiz et termes du glossaire), chargées seulement quand le site est dans cette langue.
    Les outils de build et de test qui insèrent tous les scripts de index.html fonctionnent toujours : rien n'est rechargé.
    ========================================================= */
@@ -85,5 +85,11 @@ function intent(e){
 }
 ['pointerover', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, intent, {passive:true}));
 
-window.CYLazy = {load, routes, en, pending, ready, need};
+/* Lot F2 : modules d'agrément d'une page (data-after : animation de l'accueil), chargés APRÈS son affichage, sans le retarder ;
+   résolu avec le nombre de modules ajoutés. */
+function after(h){
+  const w = tags().filter(t => !t.failed && list(t, 'data-after').some(r => r === h) && !ready(t));
+  return Promise.all(w.map(t => load(t).catch(e => { t.failed = true; console.warn(e.message); }))).then(() => w.length);
+}
+window.CYLazy = {load, routes, en, pending, ready, need, after};
 })();

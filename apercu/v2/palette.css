@@ -1,0 +1,52 @@
+/* =========================================================
+   v2/palette.css · lot F2 : palette de recherche (Ctrl K, ⌘K, « / »), chargée avec search.js à sa première ouverture.
+   Fenêtre de 640 px, résultats groupés Aide / Lire / Outils / Jeux avec le thème en pastille. Jetons v2 seulement.
+   ========================================================= */
+html.c-noscroll { overflow: hidden; }
+.v2.c-pal { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--s-64) var(--s-16) var(--s-16); border: 0; background: transparent; color: var(--text); font-family: var(--font-ui); font-size: var(--fs-14); line-height: var(--lh-ui); overflow: hidden; }
+.v2.c-pal[open] { display: flex; justify-content: center; align-items: flex-start; }
+.c-pal::backdrop { background: var(--scrim, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.c-pal .srch-box { display: flex; flex-direction: column; width: min(640px, 100%); max-height: 100%; overflow: hidden; border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); box-shadow: var(--e-fenetre); animation: c-pal-in var(--t-palette) var(--ease); }
+@keyframes c-pal-in { from { opacity: 0; transform: scale(.98); } }
+.c-pal .srch-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.c-pal .srch-f { display: flex; align-items: center; gap: var(--s-8); padding: var(--s-8) var(--s-8) var(--s-8) var(--s-16); border-bottom: var(--trait) solid var(--line); }
+.c-pal .srch-f:focus-within { border-bottom-color: var(--focus); }
+.c-pal .srch-ic { flex: none; width: 20px; height: 20px; color: var(--text-3); }
+.c-pal .i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.c-pal .srch-f input, .c-pal .srch-f input:focus { flex: 1; width: auto; min-height: var(--h-ctl-lg); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; color: var(--text); font: inherit; font-size: var(--fs-16); -webkit-appearance: none; appearance: none; }
+.c-pal .srch-f input::placeholder { color: var(--text-3); opacity: 1; }
+.c-pal .srch-f input::-webkit-search-cancel-button, .c-pal .srch-f input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.c-pal .srch-x, .c-pal .srch-x:hover { display: inline-grid; place-items: center; flex: none; width: var(--cible); height: var(--cible); min-height: var(--cible); padding: 0; border: 0; border-radius: var(--r-ctl); background: none; color: var(--text-2); transform: none; box-shadow: none; }
+.c-pal .srch-x:hover { background: var(--bg-3); color: var(--text); }
+.c-pal .srch-x .i { width: 18px; height: 18px; }
+.c-pal :focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.c-pal .srch-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-8); }
+.c-pal .srch-lh { margin: var(--s-4) var(--s-8); color: var(--text-3); font-size: var(--fs-12); font-weight: var(--fw-gras); }
+.c-pal .srch-g { display: grid; gap: var(--s-4); margin: 0 0 var(--s-8); padding: 0; list-style: none; }
+.c-pal .srch-gh { display: flex; justify-content: space-between; margin: var(--s-8) var(--s-8) var(--s-4); color: var(--text-3); font-size: var(--fs-12); font-weight: var(--fw-gras); }
+.c-pal .srch-o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-16); align-items: center; min-height: var(--cible); padding: var(--s-8); border: var(--trait) solid transparent; border-radius: var(--r-ctl); cursor: pointer; }
+.c-pal .srch-o.on { background: var(--accent-soft); border-color: var(--accent-line); }
+.c-pal .srch-tx b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-gras); line-height: 20px; }
+.c-pal .srch-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: var(--s-4); color: var(--text-2); font-size: var(--fs-13); line-height: 1.5; }
+.c-pal .srch-m { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-8); margin-top: var(--s-4); }
+.c-pal .c-thp, .c-pal .c-cmd { display: inline-flex; align-items: center; gap: var(--s-4); height: var(--h-badge); padding: 0 var(--s-8); border: var(--trait) solid var(--line-2); border-radius: var(--r-pill); color: var(--text-2); font-size: var(--fs-12); font-weight: var(--fw-moyen); white-space: nowrap; }
+.c-pal .c-cmd { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.c-pal mark { background: none; color: var(--text); font-weight: var(--fw-fort); text-decoration: underline; text-underline-offset: 3px; }
+.c-pal .srch-go { width: 16px; height: 16px; color: var(--accent); opacity: 0; }
+.c-pal .srch-o.on .srch-go { opacity: 1; }
+.c-pal .srch-near { margin: var(--s-4) var(--s-8) var(--s-8); color: var(--text-2); font-size: var(--fs-13); }
+.c-pal .srch-none { padding: var(--s-16) var(--s-8); }
+.c-pal .srch-none p { margin: 0 0 var(--s-8); color: var(--text-2); }
+.c-pal .srch-none .srch-none-t { color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-gras); }
+.c-pal .srch-rub { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.c-pal .srch-rub a, .c-pal .srch-rub a:hover { display: inline-flex; align-items: center; min-height: var(--cible); padding: 0 var(--s-16); border: var(--trait) solid var(--line-field); border-radius: var(--r-ctl); color: var(--text); text-decoration: none; }
+.c-pal .srch-rub a:hover { background: var(--bg-3); }
+.c-pal .srch-prop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-16); margin-top: var(--s-16); }
+.c-pal .srch-prop small { color: var(--text-3); font-size: var(--fs-12); }
+.c-pal .srch-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4) var(--s-16); padding: var(--s-8) var(--s-16); border-top: var(--trait) solid var(--line); color: var(--text-3); font-size: var(--fs-12); }
+.c-pal .srch-foot p { margin: 0; }
+.c-pal .srch-st:empty { display: none; }
+.c-pal .srch-st.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.c-pal [hidden] { display: none !important; }
+@media (hover: none), (max-width: 600px) { .c-pal .srch-hint { display: none; } }
+@media (max-width: 600px) { .v2.c-pal { padding: var(--s-8); } .c-pal .srch-box { max-height: calc(100dvh - 16px); } }
