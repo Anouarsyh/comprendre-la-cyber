@@ -45,6 +45,8 @@ function section(a, k){
   return {h: h.textContent, body};
 }
 const clean = s => String(s).replace(/\s+/g, ' ').trim();
+/* lot 5 de la V3 : en anglais, le corps français n'est plus chargé ; ancres des sections françaises (articles/en/<slug>.js) */
+const ID = slug => ((globalThis.CORPS || {}).ids || {})[slug] || [];
 /* gestes : [début en gras, suite] ; la suite garde son espace (ou sa ponctuation) de tête, comme dans l'article.
    Les éléments de la liste de la section (début en gras s'il l'est dans l'article),
    sinon les paires « question ? réponse. » du premier paragraphe (une phrase qui suit la dernière réponse compte aussi) */
@@ -72,7 +74,7 @@ function sit(S){
   const afr = typeof ARTICLES !== 'undefined' ? ARTICLES.find(x => x.slug === slug) : a;
   const sec = section(a, k), sfr = section(afr, k), f = CY.FICHE ? CY.FICHE(fid) : null;
   return {id, t: L() === 'en' ? en : fr, g: gestures(sec), pre: pre(a, P), f: f && f.t ? {href: '#' + fid, t: f.t} : null,
-    a: a && {href: '#article-' + slug + (sec && sfr ? '/' + slugId(sfr.h) : ''), t: a.titre + (sec ? ' › ' + sec.h : '')}};
+    a: a && {href: '#article-' + slug + (sec && sfr ? '/' + slugId(sfr.h) : sec && ID(slug)[k] ? '/' + ID(slug)[k] : ''), t: a.titre + (sec ? ' › ' + sec.h : '')}};
 }
 const link = (k, x) => x ? `<li><a href="${x.href}"><small>${tx(k)}</small> ${esc(x.t)} <span aria-hidden="true">→</span></a></li>` : '';
 const FICHES = () => (CY.FICHES || []).filter(id => id.startsWith('fiche-')).map(id => [id, (CY.FICHE(id) || {}).t]).filter(x => x[1]);

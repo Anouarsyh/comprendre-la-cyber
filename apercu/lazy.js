@@ -30,7 +30,7 @@ function load(tag){
   return jobs[src] = Promise.all([js, ...styles]).then(() => {});
 }
 const list = (t, a) => (t.getAttribute(a) || '').split(/\s+/).filter(Boolean);
-const routes = () => tags().flatMap(t => list(t, 'data-routes').filter(r => !r.endsWith('*')).map(r => [r, t]));
+const routes = () => tags().filter(t => !t.hasAttribute('data-corps')).flatMap(t => list(t, 'data-routes').filter(r => !r.endsWith('*')).map(r => [r, t]));
 const fits = (t, h) => list(t, 'data-routes').some(r => r.endsWith('*') ? h.startsWith(r.slice(0, -1)) : r === h);
 function ready(t){
   if (loaded.has(t.getAttribute('src'))) return true;
@@ -68,7 +68,7 @@ function intent(e){
 ['pointerover', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, intent, {passive:true}));
 
 function after(h){
-  const w = tags().filter(t => !t.failed && list(t, 'data-after').some(r => r === h) && !ready(t));
+  const w = tags().filter(t => !t.failed && list(t, 'data-after').some(r => r.endsWith('*') ? h.startsWith(r.slice(0, -1)) : r === h) && !ready(t));
   return Promise.all(w.map(t => load(t).catch(e => { t.failed = true; console.warn(e.message); }))).then(() => w.length);
 }
 window.CYLazy = {load, routes, en, pending, ready, need, after};

@@ -5,8 +5,9 @@
      qui ouvre simplement la fenêtre d’impression du navigateur (window.print) :
      aucun fichier n’est créé ni envoyé par le site ;
    - à l’impression, la fiche tient sur une page A4, avec le nom du site et son adresse,
-     sans menu ni pied de page (voir le bloc « Fiches » de pro.css) ;
-   - lot F5 : page au modèle v2 de Lire (v2/lire.css) ; le lien sous les articles concernés est posé par article.js.
+     sans menu ni pied de page (bloc « Impression » de v3/lire.css) ;
+   - lot F5 : page au modèle de Lire ; le lien sous les articles concernés est posé par article.js ;
+   - lot 5 de la V3 : feuillet V3 (troisième mise en page de Comprendre, v3/lire.css), impression A4 dans v3/lire.css (pro.css n'est plus chargé).
    ========================================================= */
 (function(){
 'use strict';
@@ -29,7 +30,8 @@ const TX = {
   key: 'À retenir', more: 'Pour aller plus loin',
   how: 'Chaque fiche tient sur une page A4. Pour la garder, imprimez-la ou enregistrez-la en PDF depuis votre navigateur : le fichier est créé sur votre appareil, rien n’est envoyé.',
   printFoot: 'Fiche pédagogique. Les conseils sont généraux : en cas de doute, demandez de l’aide à une personne de confiance.',
-  typ: {article: 'Article', tool: 'Outil', game: 'Jeu'}
+  typ: {article: 'Article', tool: 'Outil', game: 'Jeu'},
+  fType: 'Type', fTh: 'Thème', fLv: 'Niveau', fDur: 'Durée', fFmt: 'Format', fPage: 'Une page A4', about: 'À propos de cette fiche'
  },
  en: {
   k: 'Cheat sheets', t: 'Cheat sheets to keep',
@@ -39,7 +41,8 @@ const TX = {
   key: 'Remember', more: 'Go further',
   how: 'Each sheet fits on one A4 page. To keep it, print it or save it as a PDF from your browser: the file is created on your device and nothing is sent.',
   printFoot: 'A learning sheet. The advice is general: when in doubt, ask someone you trust for help.',
-  typ: {article: 'Article', tool: 'Tool', game: 'Game'}
+  typ: {article: 'Article', tool: 'Tool', game: 'Game'},
+  fType: 'Type', fTh: 'Topic', fLv: 'Level', fDur: 'Time', fFmt: 'Format', fPage: 'One A4 page', about: 'About this sheet'
  }
 };
 /* typographie française : espace insécable avant « : », espace fine avant « ; ! ? », espaces insécables dans les guillemets */
@@ -78,30 +81,31 @@ function sheetView(slug){
     : x.ordered
     ? `<ol class="mm-items" start="${n + 1}">${items.map(v => `<li><span class="mm-no" aria-hidden="true">${++n}</span>${esc(typo(v))}</li>`).join('')}</ol>`
     : `<ul class="mm-items${flag === 'warn' ? ' mm-warn' : ''}">${items.map(v => `<li>${flag === 'warn' ? '<span class="mm-ic" aria-hidden="true">!</span>' : ''}${esc(typo(v))}</li>`).join('')}</ul>`;
-  const meta = f ? [`<li class="c-ar-fmt">${esc(CY.FMT(id))}</li>`, `<li>${esc(CY.t('TH')[f.th])}</li>`, `<li>${esc(CY.LV(f.lv))}</li>`, CY.durTxt(id) ? `<li>${esc(CY.durTxt(id))}</li>` : ''].join('') : '';
-  return `<div class="v2 c-mm" data-univers="comprendre"><article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
-  <header class="c-ar-hd mm-top">${CY.crumbs(typo(x.t))}
+  const dd = (k, val) => val ? `<div><dt>${k}</dt><dd>${val}</dd></div>` : '';
+  const meta = f ? [dd(tx('fType'), `<span class="c-ar-fmt">${esc(CY.FMT(id))}</span>`), dd(tx('fTh'), esc(CY.t('TH')[f.th])), dd(tx('fLv'), CY.lvl ? CY.lvl(f.lv) : esc(CY.LV(f.lv))), dd(tx('fDur'), esc(CY.durTxt(id))), dd(tx('fFmt'), esc(tx('fPage')))].join('') : '';
+  return `<div class="v3 c-mm cc-mm" data-univers="comprendre" data-variante="fiche"><div class="cc-container cc-mm__in"><article class="mm-fiche cc-feuillet${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
+  <header class="c-ar-hd mm-top cc-feuillet__tete">${CY.crumbs(typo(x.t))}
    <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>
-   ${meta ? `<ul class="c-ar-meta">${meta}</ul>` : ''}
-   <h1 class="c-ar-h1" id="mm-title">${esc(typo(x.t))}</h1><p class="mm-sub">${esc(typo(x.sub))}</p><p class="c-ar-chapo mm-intro">${esc(typo(x.intro))}</p>
-   <p class="mm-act"><button type="button" class="c-cta mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="c-ar-lnk" href="#fiches">${tx('all')}</a></p>
+   <p class="cc-label cc-label--univers mm-k">${esc(tx('kick')(k + 1, SHEETS.length))}</p>
+   <h1 class="c-ar-h1 cc-feuillet__titre" id="mm-title">${esc(typo(x.t))}</h1><p class="mm-sub">${esc(typo(x.sub))}</p><p class="c-ar-chapo mm-intro cc-chapo">${esc(typo(x.intro))}</p>
+   ${meta ? `<dl class="cc-fiche c-ar-meta" aria-label="${esc(tx('about'))}">${meta}</dl>` : ''}
+   <p class="mm-act"><button type="button" class="c-cta cc-btn cc-btn--primaire mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="c-ar-lnk cc-btn cc-btn--discret" href="#fiches">${tx('all')} <span aria-hidden="true">→</span></a></p>
   </header>
   <div class="mm-wrap">
-   <div class="mm-blocks">${x.blocks.map(([h, items, flag], b) => `<section class="mm-b${flag === 'pre' ? ' mm-b-pre' : ''}" aria-labelledby="mm-b${b}"><h2 id="mm-b${b}">${esc(typo(h))}</h2>${list(items, flag)}</section>`).join('')}</div>
+   <div class="mm-blocks">${x.blocks.map(([h, items, flag], b) => `<section class="mm-b${flag === 'pre' ? ' mm-b-pre' : ''}${flag === 'warn' ? ' mm-b-warn' : ''}" aria-labelledby="mm-b${b}"><h2 id="mm-b${b}">${esc(typo(h))}</h2>${list(items, flag)}</section>`).join('')}</div>
    <p class="mm-key"><b>${tx('key')}</b><span>${esc(typo(x.key))}</span></p>
    ${links.length ? `<aside class="mm-more" aria-labelledby="mm-more-h"><h2 id="mm-more-h">${tx('more')}</h2><ul>${links.map(r => `<li><a href="${r.href}"><span class="c-ar-fmt">${esc(CY.FMT ? CY.FMT(r.id) : TX[L()].typ[r.type] || '')}</span> ${esc(r.t)}</a><span class="mm-u">${esc(shortUrl(pageUrl(r.id)))}</span></li>`).join('')}</ul></aside>` : ''}
    <p class="mm-how">${tx('how')}</p>
    <p class="mm-pf">${tx('printFoot')}</p>
   </div>
-  </article></div>`;
+  </article></div></div>`;
 }
 function sheetInit(){
   const b = document.querySelector('#main .mm-print'); if (!b) return;
   b.addEventListener('click', () => { if (typeof window.print === 'function') window.print(); });
 }
 
-/* lot F3 : la liste des fiches est le catalogue « Fiches mémo » de Lire (v2/catalogue.js, chargé avec cette route) */
-CY.route('fiches', () => CY.CAT.view('fiches'), () => CY.CAT.init('fiches'));
+/* lot 5 de la V3 : la liste des fiches (#fiches) est dans v3/bibliotheque.js (feuillets), chargé avec cette route */
 SHEETS.forEach(s => { const id = 'fiche-' + s[0]; CY.route(id, () => sheetView(s[0]), sheetInit); });
 /* lot F5 : le lien « Fiche mémo de cet article » est posé par article.js (memo.js n'est plus chargé sur les articles) */
 

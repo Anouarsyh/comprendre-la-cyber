@@ -1,0 +1,20 @@
+/* articles/en/histoire-chiffrement.js · corps de l'article, « L'essentiel » et sources (textes inchangés), sortis de data-en.js et extras.js au lot 5 de la V3 (V3-24) ; chargé avec sa route ou par la recherche (lazy.js). */
+(globalThis.CORPS = globalThis.CORPS || {fr: {}, en: {}, ids: {}}).en['histoire-chiffrement'] = `
+<p>Hiding a message so that only the intended reader can understand it is a problem as old as writing, and almost every method eventually fell. Here is a quick journey to the padlock in your browser.</p>
+<h2>Caesar and the shifted letters</h2>
+<p>According to the Roman historian Suetonius, Julius Caesar encrypted his letters by shifting each letter three places down the alphabet: A becomes D, B becomes E. Simple, and effective as long as the enemy doesn’t know the trick.</p>
+<h2>Al-Kindi invents cryptanalysis</h2>
+<p>In 9th-century Baghdad, the scholar Al-Kindi described a decisive idea: in any language, some letters appear more often than others. By counting the symbols in an encrypted message, you can work out which letters they stand for. This is frequency analysis, and it leaves every simple substitution cipher exposed.</p>
+<h2>The “indecipherable” cipher</h2>
+<p>The 16th century brought a cipher that changes its shift with every letter, following a keyword. First described by Giovan Battista Bellaso in 1553, it went down in history under the name of Blaise de Vigenère. It held out for three centuries, until the work of Charles Babbage (never published) and then Friedrich Kasiski, who published his method in 1863.</p>
+<h2>Enigma and the birth of computing</h2>
+<p>The German military’s Enigma machine seemed unbreakable. Yet by the end of 1932, the Polish mathematician Marian Rejewski had worked out how it was wired. In July 1939, the Poles shared their results with French and British intelligence. At Bletchley Park, Alan Turing and Gordon Welchman designed machines, the “bombes,” to recover the daily settings. Colossus, one of the first electronic computers, also went into service at Bletchley Park in 1944, to break a different German cipher.</p>
+<h2>The public-key revolution</h2>
+<p>In 1976, Whitfield Diffie and Martin Hellman showed that two strangers can agree on a shared secret while exchanging only public messages. In 1977, Rivest, Shamir and Adleman introduced RSA, which can also be used to sign messages. In 2001, the Rijndael algorithm, designed by the Belgian cryptographers Joan Daemen and Vincent Rijmen, became the AES standard.</p>
+<p>These ideas work together behind every padlock in your browser: a key exchange descended from Diffie-Hellman, a signature (RSA or elliptic curves) that proves the website’s identity, and fast encryption such as AES for the data.</p>
+<h2>What comes next?</h2>
+<p>A powerful enough quantum computer could break RSA and elliptic curves, and traffic recorded today could then be decrypted. That is why NIST published its first post-quantum cryptography standards (FIPS 203, 204 and 205) in August 2024. The migration is underway: several major browsers already use a hybrid key exchange that pairs a classic algorithm with a post-quantum one (ML-KEM).</p>
+<blockquote>Auguste Kerckhoffs’ lesson from 1883 still holds: a system’s security must rest on keeping the key secret, not the method.</blockquote>
+`;
+CORPS.ids['histoire-chiffrement'] = ['s-cesar-et-le-decalage-des-lettres', 's-al-kindi-invente-la-cryptanalyse', 's-le-chiffre-indechiffrable', 's-enigma-et-la-naissance-de-l-informatique', 's-la-revolution-de-la-cle-publique', 's-et-demain'];
+(globalThis.EXTRAS = globalThis.EXTRAS || {fr: {}, en: {}}).en['histoire-chiffrement'] = {"pts":["From ancient substitutions to the Enigma machine, every method fell once someone found a pattern to exploit.","In 1976, public-key cryptography solved the problem of exchanging a key between strangers.","The next step is already here: algorithms designed to resist future quantum computers."],"src":["Simon Singh, “The Code Book” (1999).","Whitfield Diffie and Martin Hellman, “New Directions in Cryptography” (1976).","NIST FIPS 203, 204 and 205 (2024): the first standardized post-quantum algorithms."]};
