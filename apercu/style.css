@@ -416,31 +416,12 @@ h3 .i{color:var(--a2);width:.95em;height:.95em}
 .une .une-m{font:500 var(--fs-lab)/1.5 var(--font-lab)}
 @media(max-width:899px){.une{grid-template-columns:minmax(0,1fr)}.une-1{grid-row:auto}}
 
-/* === Pages-carrefours (lot R6) : cartes dont le titre est le seul lien, étiré ; détente en simples lignes */
-.sbox{display:flex;flex-direction:column;gap:6px;max-width:34rem;font-weight:600}
-.cats{margin:var(--space-4) 0 0}
-.cats small{font:500 var(--fs-micro) var(--font-lab)}
-.res-n{margin:var(--space-3) 0 0;font:500 13px var(--font-lab);color:var(--text-secondary)}
-.hub-s{padding:var(--space-6) 0;border-top:1px solid var(--divider)}
-.hub-s:first-child{border:0}
-.hub-sh{margin-bottom:var(--space-5)}
-.hub-sh h2{margin:0}
-.hub-sh p{margin:6px 0 0;color:var(--text-secondary)}
-.hub-s .cards{margin:0}
-.hub-r>.empty{margin:var(--space-6) 0}
-.hc .cover{margin:calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-2)}
-.hc :is(h2,h3) a,.fun-l a{text-decoration:none}
-.hc :is(h2,h3) a::after,.fun-l a::after{content:"";position:absolute;inset:0;z-index:1}
-.hc :is(h2,h3) a:focus-visible,.fun-l a:focus-visible{outline:none}
-.hc:hover :is(h2,h3) a,.fun-l li:hover a{text-decoration:underline;text-underline-offset:4px}
-.hc-t{display:flex;align-items:center;gap:var(--space-3)}
-.hc .ico{margin:0;background:var(--surface-elevated);color:var(--o)}
+/* === Cartes .hc (fiches, aide : lot R6) ; les catalogues sont passés à v2/catalogue.css au lot F3 === */
+.hc :is(h2,h3) a{text-decoration:none}
+.hc :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:1}
+.hc :is(h2,h3) a:focus-visible{outline:none}
+.hc:hover :is(h2,h3) a{text-decoration:underline;text-underline-offset:4px}
 .card .hc-m{margin-top:auto;padding-top:var(--space-2);font:500 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
-.fun-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:var(--space-6)}
-.fun-l li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--divider)}
-.fun-l li:focus-within{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
-.fun-l a{font-weight:600}
-.fun-l span{color:var(--text-secondary);font-size:var(--fs-small)}
 
 /* === Lot 4 : finitions de design === */
 /* Focus clavier : les liens de texte gardent un contour arrondi ; les cartes et les piliers ont le même retour qu'au survol */

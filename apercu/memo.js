@@ -24,7 +24,7 @@ const TX = {
  fr: {
   k: 'Fiches mémo', t: 'Fiches mémo à garder',
   l: 'Six fiches d’une page qui résument les bons réflexes. Lisez-les à l’écran, ou imprimez-les pour les garder près de l’ordinateur ou les donner à un proche.',
-  nav: 'Fiches mémo', kick: (n, m) => `Fiche mémo ${n} sur ${m}`, count: n => `${n} réflexes`,
+  nav: 'Fiches mémo', kick: (n, m) => `Fiche mémo ${n} sur ${m}`,
   print: 'Imprimer ou enregistrer en PDF', all: 'Toutes les fiches',
   key: 'À retenir', more: 'Pour aller plus loin', fromArt: 'Fiche mémo de cet article',
   fromArtL: 'L’essentiel de cet article sur une page, à garder ou à imprimer.',
@@ -35,7 +35,7 @@ const TX = {
  en: {
   k: 'Cheat sheets', t: 'Cheat sheets to keep',
   l: 'Six one-page sheets that sum up the right habits. Read them on screen, or print them to keep next to your computer or give to someone close to you.',
-  nav: 'Cheat sheets', kick: (n, m) => `Cheat sheet ${n} of ${m}`, count: n => `${n} habits`,
+  nav: 'Cheat sheets', kick: (n, m) => `Cheat sheet ${n} of ${m}`,
   print: 'Print or save as PDF', all: 'All the sheets',
   key: 'Remember', more: 'Go further', fromArt: 'Cheat sheet for this article',
   fromArtL: 'The essentials of this article on one page, to keep or print.',
@@ -271,26 +271,11 @@ const SHEETS = [
    key: 'Assume it can be tricked, and limit what it can do if it is.'}]
 ];
 const sheet = s => { const [slug, art, links, ordered, fr, en] = s; return Object.assign({slug, id: 'fiche-' + slug, art, links, ordered}, L() === 'en' ? en : fr); };
-const nItems = x => x.blocks.reduce((n, b) => n + b[1].length, 0);
 
 /* adresse lisible de la fiche (sa page statique), pour l’en-tête imprimé */
 const base = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
 const pageUrl = id => base() + L() + '/' + id + '/';
 const shortUrl = u => u.replace(/^https?:\/\//, '');
-
-/* ---------- la liste des fiches ---------- */
-function listView(){
-  const S = SHEETS.map(sheet);
-  /* lot R7 : rubrique Découvrir (DESIGN-SYSTEM.md § 3) ; le titre de chaque carte est son seul lien */
-  return phead(0, tx('k'), tx('t'), tx('l')) +
-  `<div class="wrap pg-b">
-   <ol class="cards mm-list">${S.map((x, k) => `<li class="card hc o" data-o="decouvrir">${otag(0, tx('kick')(k + 1, S.length))}
-     <h2><a href="#${x.id}">${esc(typo(x.t))}</a></h2>
-     <p>${esc(typo(x.intro))}</p>
-     <p class="hc-m">${esc(typo(x.sub))} · ${tx('count')(nItems(x))}</p></li>`).join('')}</ol>
-   <p class="mm-how">${tx('how')}</p>
-  </div>`;
-}
 
 /* ---------- une fiche : en-tête commun (fil d'Ariane, surtitre Découvrir, h1, chapô), puis la fiche à imprimer ---------- */
 function sheetView(slug){
@@ -318,7 +303,8 @@ function sheetInit(){
   b.addEventListener('click', () => { if (typeof window.print === 'function') window.print(); });
 }
 
-CY.route('fiches', listView);
+/* lot F3 : la liste des fiches est le catalogue « Fiches mémo » de Lire (v2/catalogue.js, chargé avec cette route) */
+CY.route('fiches', () => CY.CAT.view('fiches'), () => CY.CAT.init('fiches'));
 SHEETS.forEach(s => { const id = 'fiche-' + s[0]; CY.route(id, () => sheetView(s[0]), sheetInit); });
 
 /* ---------- lien sous les articles concernés ---------- */
@@ -340,5 +326,5 @@ CY.addPages(() => [
   ...SHEETS.map(sheet).map(x => [x.id, typo(x.t), typo(x.intro), x.blocks.map(b => b[0] + ' ' + b[1].join(' ')).join(' ') + ' ' + x.key])]);
 
 /* lot F2 : la barre latérale (Lire, Aide) liste les fiches ; la page Aide reprend leurs phrases */
-CY.MEMO = {label: () => tx('nav'), ids: () => SHEETS.map(s => 'fiche-' + s[0]), list: () => SHEETS.map(sheet).map(x => [x.id, typo(x.t)]), sheet: id => { const s = SHEETS.find(x => 'fiche-' + x[0] === id); return s ? sheet(s) : null; }, typo};
+CY.MEMO = {label: () => tx('nav'), title: () => tx('t'), lead: () => tx('l'), how: () => tx('how'), ids: () => SHEETS.map(s => 'fiche-' + s[0]), list: () => SHEETS.map(sheet).map(x => [x.id, typo(x.t)]), sheet: id => { const s = SHEETS.find(x => 'fiche-' + x[0] === id); return s ? sheet(s) : null; }, typo};
 })();
