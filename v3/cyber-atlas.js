@@ -35,6 +35,7 @@
       const p = clamp((window.scrollY - start) / span);
       const stage = Math.min(3, Math.floor(Math.min(.99999, p) * 4));
       root.dataset.stage = String(stage);
+      visual.dataset.stage = String(stage);
       chapters.forEach((chapter, i) => {
         const active = i === stage;
         chapter.toggleAttribute('data-active', active);
