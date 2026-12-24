@@ -63,4 +63,5 @@
     };
   }
   window.CY.hooks.push(mount);
+  window.CY.ATLAS = { mount };
 })();
