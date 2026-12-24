@@ -1,4 +1,5 @@
 /* Contrôle du lot « nouveaux articles grand public » (18 décembre 2026) : 3 articles FR et EN, liste, recherche, glossaire, statique, sitemap, flux. */
+/*    Lot 3 de la V3 (V3-10) : la coque change (deux univers, panneau d'univers, tiroir, barre du bas Accueil / Comprendre / Pratiquer / Recherche / Aide) ; liens et état actif vérifiés dans le panneau Comprendre, le tiroir et la barre du bas. */
 import { ROOT as SITE_ROOT, siteUrl, seeded } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import fs from 'fs'; import path from 'path';
@@ -63,8 +64,8 @@ for (const lang of ['fr', 'en']) {
   const feat = d.querySelector('#main .c-cat-grid > .c-cat-card');
   ok(feat && feat.querySelectorAll('a').length === 1 && feat.querySelector('.c-cat-t a').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} liste #articles : première carte = faux conseiller (le plus récent)`);
   /* lot R3 : le menu et le pied de page ne listent plus chaque article ; ils mènent à la rubrique Articles, qui les liste (contrôle ci-dessus) */
-  ok(['#mainnav', '#tabbar', '#foot-cols'].every(z => d.querySelector(`${z} a[href="#articles"]`)), `${lang} menu, barre basse et pied de page : lien vers la rubrique Articles`);
-  ok(d.querySelector('#mainnav a[href="#articles"]').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar a[href="#articles"]').getAttribute('aria-current') === 'true', `${lang} rubrique Articles signalée active (menu et barre basse)`);
+  ok(['#mainnav', '#tiroir', '#foot-cols'].every(z => d.querySelector(`${z} a[href="#articles"]`)), `${lang} panneau Comprendre, tiroir et pied de page : lien vers les articles`);
+  ok(d.querySelector('#mainnav a[href="#articles"]').getAttribute('aria-current') === 'page' && d.querySelector('#nu-comprendre').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true', `${lang} articles marqués dans le panneau, univers Comprendre marqué (barre du haut et barre du bas)`);
   d.querySelector('#srch-btn').click(); await sleep(30);
   for (const [slug, X] of Object.entries(NEW)) {
     const q = d.querySelector('#srch-q'); q.value = X['q' + lang]; q.dispatchEvent(new w.Event('input')); await sleep(20);

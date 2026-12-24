@@ -14,6 +14,8 @@
       par défaut, et le thème choisi dans l'aperçu ne change pas celui du site principal
    7. site principal : aucun lien vers apercu/ (pages, scripts, plan du site, flux)
    Options : --apercu <dossier> (aperçu déjà produit, par exemple dans le site principal), --main <dossier> (site principal).
+   Lot 3 V3 : vitrine v3/kit.js (#kit → #kit-v3), thème choisi par le menu d'affichage. Construit depuis les fichiers suivis :
+   à lancer après le commit des nouveaux fichiers.
    NE MESURE PAS : le rendu réel dans un navigateur, le comportement réel d'un service worker installé. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -39,7 +41,7 @@ const all = walk(OUT).map(f => f.split(path.sep).join('/'));
 /* 1. contenu */
 const banned = all.filter(f => /^(sw\.js|manifest\.webmanifest|sitemap\.xml|feed(-en)?\.xml|robots\.txt|404\.html)$/.test(f) || /^(qa|tests|tools|supabase|node_modules|\.github)\//.test(f) || /\.md$/i.test(f) || /(^|\/)\./.test(f));
 ok(banned.length === 0, `1 aucun fichier interdit dans l'aperçu ${banned.slice(0, 5).join(', ')}`);
-ok(['apercu.js', 'apercu.css', 'source.txt', 'index.html', 'v2/kit.js', 'fonts/inter-latin-var.woff2'].every(f => all.includes(f)), '1 apercu.js, apercu.css, source.txt, index.html, kit et polices présents');
+ok(['apercu.js', 'apercu.css', 'source.txt', 'index.html', 'v3/kit.js', 'fonts/inter-latin-var.woff2'].every(f => all.includes(f)), '1 apercu.js, apercu.css, source.txt, index.html, kit et polices présents');
 
 /* 2. pages */
 const pages = all.filter(f => f.endsWith('.html'));
@@ -145,13 +147,13 @@ async function boot(hash, preset) {
   await sleep(200);
   return { w, d: w.document, errors, net };
 }
-for (const [hash, want] of [['accueil', null], ['kit', '#kit'], ['outil-vulns', null]]) {
+for (const [hash, want] of [['accueil', null], ['kit', null], ['outil-vulns', null]]) {
   const { w, d, errors, net } = await boot(hash, { 'cyber-theme': 'dark' });
   ok(errors.length === 0 && d.querySelector('#main h1') && (!want || d.querySelector(want)), `6 #${hash} : rendu sans erreur JS (h1 « ${(d.querySelector('#main h1') || {}).textContent || ''} ») ${errors.slice(0, 2).join(' | ')}`);
   ok(net.length === 0, `6 #${hash} : aucune requête hors de l'aperçu ${net.slice(0, 3).join(', ')}`);
   ok(d.documentElement.dataset.theme === 'light' && d.querySelector('body > p.apercu-bandeau:first-child'), `6 #${hash} : clair par défaut malgré « sombre » choisi sur le site principal (stockage séparé), bandeau en tête`);
   if (hash === 'kit') {
-    const b = d.querySelector('[data-kit-theme="dark"]'); b && b.click(); await sleep(20);
+    const b = d.querySelector('#th-menu [data-th="dark"]'); b && b.click(); await sleep(400); /* lot 3 V3 : #kit mène à #kit-v3 ; « Sombre » choisi dans le menu d'affichage de la coque */
     const keys = Object.keys(w.localStorage);
     ok(d.documentElement.dataset.theme === 'dark' && keys.includes('apercu:cyber-theme') && w.Storage.prototype.getItem.call(w.localStorage, 'cyber-theme') === 'dark' && keys.includes('cyber-theme'),
       `6 #kit : « Sombre » choisi dans l'aperçu est gardé sous apercu:cyber-theme, la clé du site principal reste à part (${keys.join(', ')})`);

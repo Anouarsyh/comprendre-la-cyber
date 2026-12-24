@@ -235,7 +235,8 @@ async function worker() {
     const UNKNOWN = 'route-inconnue-qa';
     routes.push(UNKNOWN);
 
-    const expectTheme = theme === 'auto' ? 'light' : theme;
+    /* lot 3 de la V3 : Terminal retiré, une valeur « terminal » enregistrée s'affiche en sombre et coche « Sombre » (P-1) */
+    const expectTheme = theme === 'auto' ? 'light' : theme === 'terminal' ? 'dark' : theme, expectChk = theme === 'terminal' ? 'dark' : theme;
     let views = 0;
 
     function inspect(r, l) {
@@ -278,7 +279,7 @@ async function worker() {
       // thème
       if (doc.documentElement.dataset.theme !== expectTheme) add('error', `data-theme="${doc.documentElement.dataset.theme}" au lieu de "${expectTheme}"`);
       const chk = doc.querySelector('#th-menu [aria-checked="true"]');
-      if (!chk || chk.dataset.th !== theme) add('error', `Menu des thèmes : choix coché « ${chk ? chk.dataset.th : 'aucun'} » au lieu de « ${theme} »`);
+      if (!chk || chk.dataset.th !== expectChk) add('error', `Menu des thèmes : choix coché « ${chk ? chk.dataset.th : 'aucun'} » au lieu de « ${expectChk} »`);
       // texte visible : undefined / NaN
       const tw = doc.createTreeWalker(doc.body, w.NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
@@ -314,7 +315,8 @@ async function worker() {
             add('error', `Lien interne vers une route inconnue : ${href} (« ${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)} »)`);
           } else if (!/^(https?:|mailto:|tel:|data:)/i.test(href)) {
             const u = new URL(href, w.location.href);
-            if (u.origin === ORIGIN && !readCached(localFile(u.href))) add('error', `Lien vers un fichier absent : ${href}`);
+            /* lot 3 de la V3 : un dossier (fr/, en/) vaut son index.html, comme sur GitHub Pages */
+            if (u.origin === ORIGIN && !readCached(localFile(u.href)) && !(u.pathname.endsWith('/') && readCached(localFile(u.href) + 'index.html'))) add('error', `Lien vers un fichier absent : ${href}`);
           }
           if (!el.textContent.trim() && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.getAttribute('title') && !el.querySelector('img[alt]:not([alt=""])')) add('error', `Lien sans texte ni aria-label : ${href}`);
         } else if (tag === 'img') {

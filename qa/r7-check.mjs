@@ -1,4 +1,6 @@
 /* Contrôle du lot R7 (refonte M5, fin des pages : #debuter, #glossaire, #fiches et #fiche-…, #a-propos, #contact,
+   Lot 3 de la V3 (V3-10) : la coque est V3 (impression masquée par v3/coque.css, en-tête statique par univers) ; pro.css
+   n'est plus chargée qu'avec ses pages ; « cyber-theme » décrit Clair, Sombre, Auto (Terminal retiré).
    #mentions-legales, #confidentialite ; maquette 08 du design system Fusion pour le parcours).
    Usage : node qa/r7-check.mjs <dossier du site>
    1. structure FR et EN de chaque page : rendu sans erreur, un seul h1 dans toute la page, titres sans saut de niveau,
@@ -48,7 +50,7 @@ const forced = (sel, ctx) => ctx && ctx.state ? sel.replace(/:(hover|focus-visib
 const note = m => { console.log('· ' + m); };
 
 /* ====================================================================== moteur CSS minimal */
-const SHELL = ['tokens.css', 'ui.css', 'style.css', 'pro.css', 'retours.css', 'pwa.css'];
+const SHELL = ['v3/tokens.css', 'tokens.css', 'ui.css', 'style.css', 'pro.css', 'pwa.css'];   /* lot 3 de la V3 : jetons V3 (seule source des valeurs, la couche v1 en alias), retours.css retirée */
 
 function splitTop(s, sep) {            // découpe au niveau 0 des parenthèses
   const out = []; let d = 0, cur = '', q = null;
@@ -498,7 +500,8 @@ function sig(r, h) {
   else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
       /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms ;
          lot F6 : cyber-hygiene et cyber-recup (seulement si le visiteur le choisit) s'ajoutent, cyber-vulns-injectees n'est plus écrite */
-      .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees)<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
+      .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees)<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Affichage choisi \(Clair, Sombre ou Auto\)/g, 'Thème choisi (Clair, Sombre, Auto ou Terminal)').replace(/Chosen display \(Light, Dark or Auto\)/g, 'Chosen theme (Light, Dark, Auto or Terminal)')   /* lot 3 de la V3 : Terminal retiré, « Affichage » */
+      .replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
   return out;
 }
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
@@ -632,8 +635,9 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
     ok(ital.length === 0, `5 ${key} : aucun texte en italique, à 1280 et 390 px ${[...new Set(ital)].slice(0, 3).join(' | ')}`);
     ok(nSerif > 0 && small.length === 0, `5 ${key} : Instrument Serif jamais sous 22 px (${nSerif} mesures, 320 à 1280 px, Nuit, Jour et Terminal) ${[...new Set(small)].slice(0, 3).join(' | ')}`);
   }
-  const css = rd('pro.css'), a = css.indexOf('/* === Pages du lot R7'), b = css.indexOf('/* === Atelier', a), blk = css.slice(a, b);
-  ok(a >= 0 && b > a && !/animation|@keyframes|transition/.test(blk.replace(/\/\*[\s\S]*?\*\//g, '')) && /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\*,\*::before,\*::after\{animation:none!important;transition:none!important/.test(rd('style.css').replace(/\s+(?=[{*])/g, '')),
+  /* lot 3 de la V3 : pro.css ne porte plus que ces pages et l'impression des fiches (chargée avec elles) : contrôlée en entier */
+  const blk = rd('pro.css');
+  ok(!/animation|@keyframes|transition/.test(blk.replace(/\/\*[\s\S]*?\*\//g, '')) && /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\*,\*::before,\*::after\{animation:none!important;transition:none!important/.test(rd('style.css').replace(/\s+(?=[{*])/g, '')),
     '5 mouvement : le bloc CSS du lot (pro.css) ne déclare ni animation ni transition ; « réduire les animations » coupe toutes les transitions et animations (style.css)');
   for (const r of ['glossaire', 'debuter']) { const { errors } = await boot(ROOT, 'fr', r, true); await sleep(60); ok(!errors.length, `5 fr #${r} sous « réduire les animations » : rendu sans erreur ${errors.slice(0, 2).join(' | ')}`); }
 }
@@ -648,7 +652,7 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
     const $ = s => V.querySelector(s), shown = s => { const e = $(s); return e && !hiddenAt(e, P.width, true); };
     /* lot F2 : barre du haut, barre latérale et barre du bas sont la coque v2, masquée à l'impression par v2/coque.css (contrôlée plus bas) */
     const gone = ['footer', '.mm-top .crumbs', '.mm-act', '.mm-print'].filter(s => $(s) && !hiddenAt($(s), P.width, true))
-      .concat(/@media print \{ \.c-top, \.c-sb, \.c-bb, \.c-bbsp, \.c-scrim \{ display: none !important; \} \}/.test(rd('v2/coque.css')) ? [] : ['coque v2 (v2/coque.css, @media print)']);
+      .concat(/@media print \{ \.v3 :is\(\.cc-topbar, \.cc-barre-bas, \.cc-barre-bas__espace, \.cc-tiroir, \.cc-voile, \.cc-pied\)/.test(rd('v3/coque.css')) ? [] : ['coque V3 (v3/coque.css, @media print)']);   /* lot 3 de la V3 : coque V3 */
     /* lot F5 : le chapô de la fiche est .mm-intro (en-tête v2) */
     const kept = ['.mm-ph', '.mm-top h1', '.mm-sub', '.mm-top .mm-intro', '.mm-blocks', '.mm-key', '.mm-pf', '.mm-more', '.mm-u'].filter(s => !shown(s));
     const fiche = $('.mm-fiche'), pg = declared(fiche, 'page', P), ph = declared($('.mm-ph'), 'order', P), top = declared($('.mm-top'), 'flex-direction', P);
@@ -686,7 +690,7 @@ for (const lang of ['fr', 'en']) {
     if (r === 'glossaire') ok(main.querySelectorAll('.gl-e[id^="gl-"]').length === D0.terms && main.querySelector('.gl-idx a[href^="#gl-l-"]'), `7 ${lang}/glossaire/ : ${main.querySelectorAll('.gl-e').length} termes ancrés, index des lettres`);
     if (r === 'fiches') ok(D0.sheets.every(id => main.querySelector(`.mm-list a[href="../${id}/"]`)) && main.querySelectorAll('.mm-list > li.card').length === D0.sheets.length, `7 ${lang}/fiches/ : ${D0.sheets.length} cartes vers les pages statiques des fiches`);
     if (r.startsWith('fiche-')) ok((v2l || ph).querySelector('a[href="../fiches/"]') && main.querySelector('.mm-blocks .mm-items li') && main.querySelector('.mm-key') && main.querySelector('.mm-ph'), `7 ${lang}/${r}/ : fil d'Ariane vers les fiches statiques, blocs, « À retenir », en-tête imprimé`);
-    ok(d.querySelector('header .c-nav a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête et pied mènent aux pages statiques Débuter, Glossaire, Fiches`);
+    ok(d.querySelector('header .cc-nav a[href*="#comprendre"]') && d.querySelector('footer a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête vers l'univers Comprendre, pied vers les pages statiques Débuter, Glossaire, Fiches (lot 3 de la V3)`);
   }
 }
 const sm = rd('sitemap.xml');

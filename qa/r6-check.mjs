@@ -44,7 +44,7 @@ const forced = (sel, ctx) => ctx && ctx.state ? sel.replace(/:(hover|focus-visib
 const note = m => { console.log('· ' + m); };
 
 /* ====================================================================== moteur CSS minimal */
-const SHELL = ['tokens.css', 'ui.css', 'style.css', 'pro.css', 'retours.css', 'pwa.css'];
+const SHELL = ['v3/tokens.css', 'tokens.css', 'ui.css', 'style.css', 'pro.css', 'pwa.css'];   /* lot 3 de la V3 : jetons V3 (seule source des valeurs, la couche v1 en alias), retours.css retirée */
 
 function splitTop(s, sep) {            // découpe au niveau 0 des parenthèses
   const out = []; let d = 0, cur = '', q = null;

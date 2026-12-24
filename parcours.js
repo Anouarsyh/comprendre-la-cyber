@@ -131,7 +131,7 @@ const goLink = (S, cur) => `<a class="c-cta" id="pc-go" href="#debuter/pc-${S[cu
 function view(){
   const S = STEPS.map(step), done = getDone(), n = S.length, d = S.filter(s => done.has(s.id)).length, cur = S.findIndex(s => !done.has(s.id));
   const TH = CY.t('TH') || {}, tot = S.reduce((k, s) => k + stepMin(s), 0);
-  return `<div class="v2 c-pc pc-page" data-space="principal"><header class="c-pc-hd">${CY.crumbs(tx('t'))}<p class="c-pc-k">${esc(tx('k'))} · ${esc(tx('kick')(n, tot))}</p><h1 class="c-pc-h1">${esc(tx('t'))}</h1><p class="c-pc-l">${esc(tx('l'))}</p></header>
+  return `<div class="v2 c-pc pc-page" data-univers="comprendre"><header class="c-pc-hd">${CY.crumbs(tx('t'))}<p class="c-pc-k">${esc(tx('k'))} · ${esc(tx('kick')(n, tot))}</p><h1 class="c-pc-h1">${esc(tx('t'))}</h1><p class="c-pc-l">${esc(tx('l'))}</p></header>
    <div class="c-pc-g"><aside class="pc-side c-pc-p" aria-labelledby="pc-ph"><h2 class="c-pc-ph" id="pc-ph">${tx('progLbl')}</h2>
     <p class="pc-count" id="pc-count" role="status" aria-live="polite">${tx('prog')(d, n)}</p>
     <div class="pc-bar" role="progressbar" aria-label="${esc(tx('progLbl'))}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-valuetext="${esc(tx('prog')(d, n))}"><i style="width:${Math.round(d / n * 100)}%"></i></div>

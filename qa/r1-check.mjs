@@ -28,7 +28,7 @@ const forced = (sel, ctx) => ctx && ctx.state ? sel.replace(/:(hover|focus-visib
 const note = m => { console.log('· ' + m); };
 
 /* ====================================================================== moteur CSS minimal */
-const SHELL = ['tokens.css', 'ui.css', 'style.css', 'pro.css', 'retours.css', 'pwa.css'];
+const SHELL = ['v3/tokens.css', 'tokens.css', 'ui.css', 'style.css', 'pro.css', 'pwa.css'];   /* lot 3 de la V3 : jetons V3 (seule source des valeurs, la couche v1 en alias), retours.css retirée */
 const MODULES = fs.readdirSync(ROOT).filter(f => f.endsWith('.css') && !SHELL.includes(f) && f !== 'static.css').sort();
 function splitTop(s, sep) {            // découpe au niveau 0 des parenthèses
   const out = []; let d = 0, cur = '', q = null;
@@ -249,8 +249,8 @@ note(`polices préchargées : ${preloads.map(p => `${p} ${fsz(p)} o`).join(' + '
 const statics = [];
 for (const lang of ['fr', 'en']) { const d = path.join(ROOT, lang); if (!fs.existsSync(d)) continue; const w = p => { for (const e of fs.readdirSync(p, { withFileTypes: true })) { const q = path.join(p, e.name); if (e.isDirectory()) w(q); else if (e.name === 'index.html') statics.push(q); } }; w(d); }
 ok(statics.length > 50, `pages statiques construites : ${statics.length}`);
-const badSt = statics.filter(f => { const h = fs.readFileSync(f, 'utf8'); return !linkOrder(h) || !uiOrder(h) || /preload[^>]+italic/.test(h) || !/<meta name="theme-color" content="#f6f4ef">/.test(h); });   /* refonte F1 : thème clair par défaut (décision d'Anouar du 23 déc.), la barre suit le fond Jour */
-ok(badSt.length === 0, `pages statiques : tokens.css avant style.css, pas d'italique préchargée, barre #f6f4ef (clair par défaut, F1) ${badSt.slice(0, 3).map(f => path.relative(ROOT, f)).join(' ')}`);
+const badSt = statics.filter(f => { const h = fs.readFileSync(f, 'utf8'); return !linkOrder(h) || !uiOrder(h) || /preload[^>]+italic/.test(h) || !/<meta name="theme-color" content="#F7F6F2">/.test(h); });   /* lot 3 de la V3 : ivoire #F7F6F2 */   /* refonte F1 : thème clair par défaut (décision d'Anouar du 23 déc.), la barre suit le fond Jour */
+ok(badSt.length === 0, `pages statiques : tokens.css avant style.css, pas d'italique préchargée, barre #F7F6F2 (clair par défaut, palette V3) ${badSt.slice(0, 3).map(f => path.relative(ROOT, f)).join(' ')}`);
 
 /* ====================================================================== 2. CSP, ressources externes */
 const cspOf = h => (/http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1];
@@ -283,9 +283,10 @@ function themeCtx(theme, scheme = 'dark') {
 const THEMES = [['dark', 'Nuit', 'dark'], ['light', 'Jour', 'light'], ['terminal', 'Terminal', 'dark'], ['none', 'Auto (appareil clair)', 'light'], ['none', 'Auto (appareil sombre)', 'dark'], ['auto', 'Auto (data-theme=auto, clair)', 'light']];
 const BG = {}; for (const t of ['dark', 'light', 'terminal']) BG[t] = themeCtx(t).get('--background');
 const tjs = rd('theme.js'), ajs = rd('app.js');
-const objOf = s => { const o = {}; for (const m of s.matchAll(/(\w+):'(#[0-9a-f]{6})'/gi)) o[m[1]] = m[2].toLowerCase(); return o; };
+const objOf = s => { const o = {}; for (const m of s.matchAll(/(\w+):\s*'(#[0-9a-f]{6})'/gi)) o[m[1]] = m[2].toLowerCase(); return o; };
 const TJ = objOf((/c = \{([^}]+)\}/.exec(tjs) || [])[1] || ''), TA = objOf((/TH_COLOR = \{([^}]+)\}/.exec(ajs) || [])[1] || '');
-ok(['dark', 'light', 'terminal'].every(t => TJ[t] === BG[t] && TA[t] === BG[t]), `theme.js et TH_COLOR = --background : Nuit ${BG.dark}, Jour ${BG.light}, Terminal ${BG.terminal} (theme.js ${JSON.stringify(TJ)})`);
+/* lot 3 de la V3 : Terminal retiré (P-1) : theme.js réécrit « terminal » en « dark » ; couleurs = --bg de v3/tokens.css */
+ok(['dark', 'light'].every(t => TJ[t] === BG[t].toLowerCase() && TA[t] === BG[t].toLowerCase()) && !TJ.terminal && !TA.terminal && /t === 'terminal'/.test(tjs) && BG.terminal === BG.dark, `theme.js et TH_COLOR = --background : Sombre ${BG.dark}, Clair ${BG.light} ; « terminal » enregistré → sombre (theme.js ${JSON.stringify(TJ)})`);
 ok([idx, nf].every(h => h.includes(`<meta name="theme-color" content="${BG.light}">`)), 'balise theme-color (index, 404) = fond Jour (clair par défaut depuis F1)');
 const man = JSON.parse(rd('manifest.webmanifest'));
 ok(man.theme_color === BG.light && man.background_color === BG.light, 'manifeste : couleurs = fond Jour (clair par défaut depuis F1)');

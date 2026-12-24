@@ -1,154 +1,110 @@
-/* =========================================================================
-   v3/tokens.css · Refonte V3, lot 2 « Fondations visuelles » (24 déc. 2026)
-   Seule source des valeurs V3. Tout est déclaré sous .v3 : le fichier n'agit sur aucune page actuelle.
-   Charte : docs/redesign/DESIGN-SYSTEM.md · Contrôle : qa/v3-tokens-check.mjs
-   Thèmes : clair (défaut), sombre conçu (pas une inversion), auto (suit l'appareil).
-   Une valeur « terminal » encore enregistrée est lue comme « sombre » (décision P-1).
-   Lignes « @contraste A / B seuil » : paires vérifiées par qa/v3-tokens-check.mjs dans chaque thème et chaque univers.
-   ========================================================================= */
-
-/* ---------- 1. Valeurs communes et thème clair (défaut) ---------- */
-.v3 {
+/* v3/tokens.css · Refonte V3 : seule source des valeurs (lot 2), branchée sur tout le site au lot 3.
+   Déclarés sur :root (tout le site, couches v1 et v2 en alias) et sur chaque zone .v3. Thème : data-theme de <html>
+   (light par défaut, dark, auto ; « terminal » encore enregistré = dark, P-1). Univers : data-univers de <html> ou d'un bloc.
+   Rôles, raisons et contrastes : docs/redesign/DESIGN-SYSTEM.md · contrôles : qa/v3-tokens-check.mjs, qa/v3-shell-check.mjs */
+:root, .v3 {
   color-scheme: light;
-
-  /* Polices : deux familles et la mono du système (aucun fichier pour la mono) */
   --font-titre: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
-
-  /* Échelle typographique fluide (360 px → 1440 px). Titres d'affichage : Instrument Serif 400 seulement. */
-  --fs-display: clamp(2.75rem, 1.6rem + 4.9vw, 5.5rem);   /* 44 → 88 px · hero de l'accueil */
-  --fs-h1: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);       /* 36 → 56 px */
-  --fs-h2: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);        /* 28 → 40 px */
-  --fs-h3: clamp(1.25rem, 1.18rem + .3vw, 1.5rem);        /* 20 → 24 px · Inter 600 */
-  --fs-carte: clamp(1.125rem, 1.08rem + .2vw, 1.25rem);   /* 18 → 20 px · titres de carte outil / jeu */
-  --fs-carte-edito: clamp(1.5rem, 1.38rem + .5vw, 1.875rem); /* 24 → 30 px · titres de carte éditoriale (serif) */
-  --fs-chapo: clamp(1.125rem, 1.06rem + .3vw, 1.3125rem); /* 18 → 21 px */
-  --fs-corps: 1.0625rem;   /* 17 px · lecture */
-  --fs-ui: 1rem;           /* 16 px · interface, champs (jamais moins dans un champ : pas de zoom iOS) */
-  --fs-meta: .875rem;      /* 14 px · métadonnées, fil d'Ariane, aide */
-  --fs-legende: .8125rem;  /* 13 px · légendes de figure */
-  --fs-label: .75rem;      /* 12 px · surtitres en capitales espacées */
-  --fs-code: .9375rem;     /* 15 px · code et données techniques */
-
+  --fs-display: clamp(2.75rem, 1.6rem + 4.9vw, 5.5rem);
+  --fs-h1: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.18rem + .3vw, 1.5rem);
+  --fs-carte: clamp(1.125rem, 1.08rem + .2vw, 1.25rem);
+  --fs-carte-edito: clamp(1.5rem, 1.38rem + .5vw, 1.875rem);
+  --fs-chapo: clamp(1.125rem, 1.06rem + .3vw, 1.3125rem);
+  --fs-corps: 1.0625rem;
+  --fs-ui: 1rem;
+  --fs-meta: .875rem;
+  --fs-legende: .8125rem;
+  --fs-label: .75rem;
+  --fs-code: .9375rem;
   --lh-display: 1.02;
   --lh-titre: 1.1;
   --lh-h3: 1.3;
   --lh-chapo: 1.5;
-  --lh-corps: 1.65;        /* 17 × 1,65 ≈ 28 px */
+  --lh-corps: 1.65;
   --lh-ui: 1.45;
   --lh-meta: 1.45;
-
   --ls-display: -.018em;
   --ls-titre: -.012em;
   --ls-h3: -.008em;
   --ls-label: .08em;
   --ls-corps: 0;
-
   --fw-texte: 400; --fw-moyen: 500; --fw-gras: 600; --fw-fort: 700;
-
-  --mesure: 68ch;          /* longueur de ligne de lecture */
+  --mesure: 68ch;
   --mesure-chapo: 56ch;
   --mesure-titre: 20ch;
   --mesure-display: 14ch;
-
-  /* Espaces : grille de 8 px (--sp-05 = demi-pas, seulement à l'intérieur d'un composant) */
   --sp-0: 0; --sp-05: 4px; --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 40px;
   --sp-6: 48px; --sp-8: 64px; --sp-10: 80px; --sp-12: 96px; --sp-16: 128px;
-  --sp-section: clamp(64px, 4rem + 4vw, 128px);   /* entre deux sections d'une page */
-  --sp-bloc: clamp(32px, 1.5rem + 2vw, 48px);     /* entre deux blocs d'une section */
-  --gouttiere: clamp(16px, 1rem + 2vw, 40px);     /* marges latérales de page */
-
-  /* Conteneurs et grilles */
-  --w-page: 1200px;        /* contenu courant */
-  --w-large: 1360px;       /* hero, bandeaux d'univers */
-  --w-texte: 680px;        /* colonne de lecture (≈ 68 caractères en 17 px) */
-  --w-etroit: 560px;       /* formulaires courts, modales */
-  --w-toc: 232px;          /* sommaire d'article */
-  --w-nav: 248px;          /* arbre de dossier */
+  --sp-section: clamp(64px, 4rem + 4vw, 128px);
+  --sp-bloc: clamp(32px, 1.5rem + 2vw, 48px);
+  --gouttiere: clamp(16px, 1rem + 2vw, 40px);
+  --w-page: 1200px;
+  --w-large: 1360px;
+  --w-texte: 680px;
+  --w-etroit: 560px;
+  --w-toc: 232px;
+  --w-nav: 248px;
   --cols: 12;
   --col-gap: clamp(16px, 1rem + 1vw, 32px);
-
-  /* Dimensions d'interface */
   --h-topbar: 64px;
-  --cible: 44px;           /* cible minimale (WCAG 2.5.8 demande 24 px ; le projet vise 44) */
+  --cible: 44px;
   --cible-jeu: 48px;
   --h-ctl: 44px; --h-ctl-lg: 52px;
   --trait: 1px; --trait-fort: 2px;
   --focus-w: 3px; --focus-off: 2px;
   --icone: 20px; --icone-lg: 24px; --icone-trait: 1.5;
-
-  /* Rayons : quatre, chacun son rôle */
-  --r-0: 0;                /* cartes éditoriales, citations : pas de boîte */
-  --r-ctl: 8px;            /* boutons, champs, onglets, puces */
-  --r-surface: 14px;       /* cartes d'outil, panneaux, modales */
-  --r-jeu: 20px;           /* environnements de jeu */
-  --r-pill: 999px;         /* étiquette de niveau, interrupteur */
-
-  /* Mouvement (tout passe à 0 sous prefers-reduced-motion, section 6) */
-  --d-micro: 120ms;        /* survol, appui, changement de couleur */
-  --d-court: 200ms;        /* menus, onglets, tiroir, accordéon */
-  --d-moyen: 320ms;        /* transition de page, révélation */
-  --d-entree: 560ms;       /* chorégraphie d'entrée du hero (durée d'un élément) */
-  --d-decalage: 70ms;      /* décalage entre deux éléments d'une entrée */
-  --ease-sortie: cubic-bezier(.2, .7, .2, 1);     /* entrées, ouvertures */
-  --ease-entree: cubic-bezier(.4, 0, 1, 1);       /* sorties, fermetures */
-  --ease-standard: cubic-bezier(.4, 0, .2, 1);    /* changements d'état */
-  --deplacement: 12px;     /* amplitude maximale d'une entrée (jamais plus) */
-
-  /* Couches */
+  --r-0: 0;
+  --r-ctl: 8px;
+  --r-surface: 14px;
+  --r-jeu: 20px;
+  --r-pill: 999px;
+  --d-micro: 120ms;
+  --d-court: 200ms;
+  --d-moyen: 320ms;
+  --d-entree: 560ms;
+  --d-decalage: 70ms;
+  --ease-sortie: cubic-bezier(.2, .7, .2, 1);
+  --ease-entree: cubic-bezier(.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);
+  --deplacement: 12px;
   --z-base: 0; --z-collant: 20; --z-panneau: 40; --z-voile: 60; --z-modale: 70; --z-toast: 80;
-
-  /* ---- Palette du thème clair ---- */
-  /* Matières */
-  --bg: #F7F6F2;           /* ivoire : fond de page */
-  --bg-creux: #EFEDE6;     /* sections alternées, code, piste de champ */
-  --surface: #FFFFFF;      /* cartes d'outil, champs, panneaux */
-  --surface-haute: #FFFFFF;/* menus, modales (séparés par l'ombre) */
-  --line: #DEDBD2;         /* filet décoratif (aucun contraste exigé) */
-  --line-strong: #737A89;  /* bordure de champ, de bouton secondaire, de case : ≥ 3:1 */
+  --bg: #F7F6F2;
+  --bg-creux: #EFEDE6;
+  --surface: #FFFFFF;
+  --surface-haute: #FFFFFF;
+  --line: #DEDBD2;
+  --line-strong: #737A89;
   --voile: rgb(23 29 41 / .45);
-
-  /* Encre */
   --text: #171D29;
-  --text-2: #4A5163;       /* chapô, texte secondaire */
-  --text-3: #596072;       /* métadonnées, légendes */
+  --text-2: #4A5163;
+  --text-3: #596072;
   --text-inverse: #F7F6F2;
-
-  /* Bleu (Comprendre, marque) */
-  --bleu: #536BC5;         /* aplats, grands textes, traits d'illustration ; texte sur ivoire 4,54:1 seulement */
-  --bleu-texte: #4259B5;   /* liens et texte d'accent sur toutes les surfaces claires */
-  --bleu-fort: #3B51A8;    /* survol des liens, bouton appuyé */
-  --bleu-2: #B9C8E8;       /* bleu secondaire : aplats d'illustration, fond de sélection, jamais du texte */
-  --bleu-teinte: #E8EDF7;  /* fond d'univers Comprendre */
-  --bleu-surface: #DCE4F3; /* encadré « Vous saurez » */
-
-  /* Vert-gris (Pratiquer) */
-  --vert: #2D6548;         /* aplats et texte d'accent de Pratiquer */
+  --bleu: #536BC5;
+  --bleu-texte: #4259B5;
+  --bleu-fort: #3B51A8;
+  --bleu-2: #B9C8E8;
+  --bleu-teinte: #E8EDF7;
+  --bleu-surface: #DCE4F3;
+  --vert: #2D6548;
   --vert-texte: #2D6548;
   --vert-fort: #24553C;
-  --vert-2: #B5CBB8;       /* traits d'illustration secondaires */
-  --vert-teinte: #E7EEE7;  /* fond d'univers Pratiquer */
-  --vert-surface: #D9E4D9; /* surface vert-gris de la mission : environnements, encadrés « Essayez » */
-
-  --on-accent: #FFFFFF;    /* texte sur un aplat d'accent */
-
-  /* Couleurs fonctionnelles : jamais seules, toujours avec un mot ou une icône */
+  --vert-2: #B5CBB8;
+  --vert-teinte: #E7EEE7;
+  --vert-surface: #D9E4D9;
+  --on-accent: #FFFFFF;
   --succes: #166A55;  --succes-bg: #E3F0EC;  --succes-line: #8CC2B0;
   --alerte: #7D5200;  --alerte-bg: #FBF0D9;  --alerte-line: #E2BF6E;
   --erreur: #B3261E;  --erreur-bg: #FBE7E5;  --erreur-line: #EAA39C;
   --info: #3B51A8;    --info-bg: #E8EDF7;    --info-line: #A9B8E4;
-
-  /* Focus : un anneau, plus foncé que le bleu de marque, décollé de 2 px */
   --focus: #3B51A8;
-
-  /* Ombres sobres : trois rôles, teintées encre, jamais noir pur */
   --ombre-0: none;
-  --ombre-1: 0 1px 2px rgb(23 29 41 / .06), 0 2px 8px -4px rgb(23 29 41 / .08);     /* carte d'outil au survol */
-  --ombre-2: 0 12px 32px -12px rgb(23 29 41 / .20), 0 2px 6px -2px rgb(23 29 41 / .06); /* menus, panneau d'univers, infobulle */
-  --ombre-3: 0 28px 64px -20px rgb(23 29 41 / .30), 0 4px 12px -4px rgb(23 29 41 / .08); /* modale, palette de recherche */
-
-  /* Univers courant : Comprendre par défaut (section 5) */
+  --ombre-1: 0 1px 2px rgb(23 29 41 / .06), 0 2px 8px -4px rgb(23 29 41 / .08);
+  --ombre-2: 0 12px 32px -12px rgb(23 29 41 / .20), 0 2px 6px -2px rgb(23 29 41 / .06);
+  --ombre-3: 0 28px 64px -20px rgb(23 29 41 / .30), 0 4px 12px -4px rgb(23 29 41 / .08);
   --u-accent: var(--bleu);
   --u-accent-texte: var(--bleu-texte);
   --u-accent-fort: var(--bleu-fort);
@@ -157,7 +113,7 @@
   --u-surface: var(--bleu-surface);
 }
 
-/* ---------- 2. Thème sombre (conçu : encre bleutée profonde, texte ivoire, accents éclaircis) ---------- */
+:root:is([data-theme="dark"], [data-theme="terminal"]),
 :is([data-theme="dark"], [data-theme="terminal"]) .v3:not([data-theme]),
 .v3:is([data-theme="dark"], [data-theme="terminal"]) {
   color-scheme: dark;
@@ -195,8 +151,8 @@
   --ombre-3: 0 28px 64px -20px rgb(0 0 0 / .70), 0 4px 12px -4px rgb(0 0 0 / .40);
 }
 
-/* ---------- 3. Thème auto : mêmes valeurs que le sombre quand l'appareil est en sombre ---------- */
 @media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"],
   [data-theme="auto"] .v3:not([data-theme]),
   .v3[data-theme="auto"] {
     color-scheme: dark;
@@ -235,7 +191,7 @@
   }
 }
 
-/* ---------- 4. Contrastes déclarés (vérifiés en clair, en sombre et en auto-sombre, dans les deux univers) ----------
+/* Contrastes vérifiés (clair, sombre, auto-sombre × Comprendre, Pratiquer) :
    @contraste --text / --bg 4.5
    @contraste --text / --bg-creux 4.5
    @contraste --text / --surface 4.5
@@ -287,11 +243,9 @@
    @contraste --text / --alerte-bg 4.5
    @contraste --text / --erreur-bg 4.5
    @contraste --text / --info-bg 4.5
-   @contraste --text-inverse / --text 4.5
-*/
+   @contraste --text-inverse / --text 4.5 */
 
-/* ---------- 5. Univers : Comprendre (bleu, base ivoire) et Pratiquer (vert-gris) ---------- */
-.v3[data-univers="comprendre"], .v3 [data-univers="comprendre"] {
+[data-univers="comprendre"], :where([data-univers="comprendre"]) .v3:not([data-univers]) {
   --u-accent: var(--bleu);
   --u-accent-texte: var(--bleu-texte);
   --u-accent-fort: var(--bleu-fort);
@@ -299,7 +253,7 @@
   --u-teinte: var(--bleu-teinte);
   --u-surface: var(--bleu-surface);
 }
-.v3[data-univers="pratiquer"], .v3 [data-univers="pratiquer"] {
+[data-univers="pratiquer"], :where([data-univers="pratiquer"]) .v3:not([data-univers]) {
   --u-accent: var(--vert);
   --u-accent-texte: var(--vert-texte);
   --u-accent-fort: var(--vert-fort);
@@ -308,10 +262,9 @@
   --u-surface: var(--vert-surface);
 }
 
-/* ---------- 6. Préférences de l'appareil ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .v3 { --d-micro: 0ms; --d-court: 0ms; --d-moyen: 0ms; --d-entree: 0ms; --d-decalage: 0ms; --deplacement: 0px; }
+  :root, .v3 { --d-micro: 0ms; --d-court: 0ms; --d-moyen: 0ms; --d-entree: 0ms; --d-decalage: 0ms; --deplacement: 0px; }
 }
 @media (prefers-contrast: more) {
-  .v3 { --text-2: var(--text); --text-3: var(--text); --line: var(--line-strong); --ombre-1: none; --ombre-2: none; --ombre-3: none; }
+  :root, .v3 { --text-2: var(--text); --text-3: var(--text); --line: var(--line-strong); --ombre-1: none; --ombre-2: none; --ombre-3: none; }
 }

@@ -29,7 +29,7 @@
 .ph-safe{--hl:var(--green)}
 .ph-lit .ph-hl{background:color-mix(in srgb,var(--hl) 22%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 70%,transparent);border-radius:4px;color:inherit;padding:0 2px}
 mark.ph-hl{color:inherit}
-.ph-n{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin:0 .35em 0 0;padding:0 .3em;border-radius:var(--r-pill);background:var(--hl,var(--a2));color:var(--bg);font:700 12px/1 var(--mono);vertical-align:.12em;text-decoration:none}
+.ph-n{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin:0 .35em 0 0;padding:0 .3em;border-radius:var(--r-ctl);background:var(--hl,var(--a2));color:var(--bg);font:700 12px/1 var(--mono);vertical-align:.12em;text-decoration:none}
 .fb .ph-cl{list-style:none;margin-left:-1.2em;padding:4px 6px;border-radius:var(--r-s);cursor:default}
 .fb .ph-cl:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
 .ph-lit .ph-hl.hot,.fb .ph-cl.hot{box-shadow:0 0 0 3px var(--hl);background:color-mix(in srgb,var(--hl) 32%,transparent)}

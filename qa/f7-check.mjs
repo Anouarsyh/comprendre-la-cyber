@@ -35,7 +35,7 @@ let fail = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; return c; };
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241900', BASE = 'b146974', MAIN = '33f4a7e';
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */, BASE = 'b146974', MAIN = '33f4a7e';
 const idx = rd('index.html');
 const GAMES = ['jeu-phishing', 'jeu-attaque', 'jeu-config', 'jeu-ia', 'jeu-verifier', 'jeu-triage', 'jeu-fraude', 'jeu-morpion', 'jeu-serpent', 'jeu-code', 'jeu-memoire', 'jeu-cablage', 'jeu-cesar', 'jeu-bits', 'jeu-mots-meles', 'jeu-pixels', 'jeu-parefeu', 'jeu-mot'];
 const gitShow = (ref, f) => { try { return execFileSync('git', ['-C', ROOT, 'show', `${ref}:${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch { return null; } };

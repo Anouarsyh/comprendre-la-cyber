@@ -15,7 +15,12 @@
    Lot F2 (refonte v2) : la barre du haut, la barre du bas et le tiroir sont remplacés (5 rubriques Débuter, Lire, Outils,
    Jeux, Aide ; plus de menu « Plus » ni de panneau). Les sections 1, 2 et 6 ne gardent ici que ce qui reste vrai (rubriques,
    recherche, langue, thème, barre du bas, pied de page) ; le détail de la nouvelle coque (tiroir, rail, contrastes et cibles
-   de v2/coque.css) est contrôlé par qa/f2-check.mjs. */
+   de v2/coque.css) est contrôlé par qa/f2-check.mjs.
+   Lot 3 de la V3 (V3-10) : la coque devient V3 (Comprendre / Pratiquer / Aide, panneaux d'univers, tiroir, barre du bas
+   Accueil / Comprendre / Pratiquer / Recherche / Aide, pied de page à quatre colonnes, réglage d'affichage sans Terminal).
+   Les sections 1, 2 et 4 vérifient la nouvelle coque (le détail est dans qa/v3-shell-check.mjs) ; la section 3 suit le
+   nouveau pied ; la section 6 ne garde que la règle globale de mouvement réduit : contrastes du pied calculés sur les jetons
+   (qa/v3-tokens-check.mjs : --text-2 et --text-3 sur --bg-creux) et cibles de 44 px (qa/v3-shell-check.mjs). */
 import { ROOT as SITE_ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
@@ -33,7 +38,7 @@ const forced = (sel, ctx) => ctx && ctx.state ? sel.replace(/:(hover|focus-visib
 const note = m => { console.log('· ' + m); };
 
 /* ====================================================================== moteur CSS minimal */
-const SHELL = ['tokens.css', 'ui.css', 'style.css', 'pro.css', 'retours.css', 'pwa.css'];
+const SHELL = ['v3/tokens.css', 'tokens.css', 'ui.css', 'style.css', 'pro.css', 'pwa.css'];   /* lot 3 de la V3 : jetons V3 (seule source des valeurs, la couche v1 en alias), retours.css retirée */
 const MODULES = fs.readdirSync(ROOT).filter(f => f.endsWith('.css') && !SHELL.includes(f) && f !== 'static.css').sort();
 function splitTop(s, sep) {            // découpe au niveau 0 des parenthèses
   const out = []; let d = 0, cur = '', q = null;
@@ -337,13 +342,13 @@ function effBg(el, vars, ctx, pseudo) {      // premier fond opaque en remontant
 const html = rd('index.html');
 const LI_URL = 'https://www.linkedin.com/in/sayahanouar/';
 const WANT = {
-  fr: { nav: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], /* lot F2 : « Lire » et « Aide », plus de « Plus » */
-        navLbl: 'Rubriques', tabLbl: 'Navigation principale', srch: 'Rechercher', base: 'sans traceur ni cookie', top: 'Haut de page', inst: 'Installer le site',
-        themes: { dark: 'Sombre et sobre, accent orange', light: 'Fond clair, texte foncé', terminal: 'Vert sur noir, façon console' }, auto: 'Suit le réglage de l’appareil', thName: 'Clair', /* F1 : clair par défaut, Nuit renommé Sombre et Jour Clair */
+  fr: { univ: ['Comprendre', 'Pratiquer', 'Aide'], tab: ['Accueil', 'Comprendre', 'Pratiquer', 'Recherche', 'Aide'],
+        navLbl: 'Navigation principale', tabLbl: 'Navigation principale', srch: 'Rechercher', base: 'sans traceur ni cookie', top: 'Haut de page', inst: 'Installer le site',
+        themes: { dark: 'Fond encre, texte ivoire', light: 'Fond ivoire, texte encre' }, auto: 'Suit le réglage de l’appareil', thName: 'Clair',
         groups: ['Aide', 'Lire', 'Outils', 'Jeux', 'Le site'] },
-  en: { nav: ['Start here', 'Read', 'Tools', 'Games', 'Help'],
-        navLbl: 'Sections', tabLbl: 'Main navigation', srch: 'Search', base: 'no trackers, no cookies', top: 'Back to top', inst: 'Install the site',
-        themes: { dark: 'Dark and understated, orange accent', light: 'Light background, dark text', terminal: 'Green on black, console style' }, auto: 'Follows your device setting', thName: 'Light',
+  en: { univ: ['Understand', 'Practise', 'Help'], tab: ['Home', 'Understand', 'Practise', 'Search', 'Help'],
+        navLbl: 'Main navigation', tabLbl: 'Main navigation', srch: 'Search', base: 'no trackers, no cookies', top: 'Back to top', inst: 'Install the site',
+        themes: { dark: 'Ink background, ivory text', light: 'Ivory background, ink text' }, auto: 'Follows your device setting', thName: 'Light',
         groups: ['Help', 'Read', 'Tools', 'Games', 'The site'] }
 };
 async function boot(lang) {
@@ -374,42 +379,40 @@ for (const lang of ['fr', 'en']) {
   const W = WANT[lang];
   const { w, go, errors } = await boot(lang); const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const routes = w.CY.ROUTES;
-  /* ---------- 1. en-tête (lot F2 : 5 rubriques, plus de menu « Plus ») */
+  /* ---------- 1. en-tête (lot 3 de la V3 : Comprendre et Pratiquer, boutons à panneau, puis l'Aide) */
   const nav = $('#mainnav');
   ok(nav && nav.tagName === 'NAV' && nav.getAttribute('aria-label') === W.navLbl, `${lang} 1 en-tête : nav nommée « ${W.navLbl} »`);
-  const navT = $$('#mainnav a').map(txt);
-  ok(JSON.stringify(navT) === JSON.stringify(W.nav), `${lang} 1 rubriques dans l'ordre : ${navT.join(' · ')}`);
-  ok($$('#mainnav a').map(a => a.getAttribute('href')).join() === '#debuter,#articles,#outils,#jeux,#aide', `${lang} 1 liens des rubriques : #debuter, #articles, #outils, #jeux, #aide`);
-  ok(!$('.nav-more-b') && !$('#nav-more-p') && !$('#sheet') && !$('#tb-more'), `${lang} 1 plus de menu ni de panneau « Plus » (remplacés par la barre latérale et le tiroir, lot F2)`);
-  ok(['glossaire', 'fiches', 'a-propos', 'contact', 'confidentialite'].every(k => routes[k] && $(`#foot a[href="#${k}"]`)), `${lang} 1 les anciennes pages de « Plus » restent atteignables (pied de page)`);
+  const navT = $$('#mainnav > :is(button, a)').map(txt);
+  ok(JSON.stringify(navT) === JSON.stringify(W.univ), `${lang} 1 univers dans l'ordre : ${navT.join(' · ')}`);
+  ok(['#comprendre', '#articles', '#debuter', '#fiches', '#glossaire', '#pratiquer', '#outils', '#jeux', '#aide'].every(h => $(`#mainnav a[href="${h}"]`)), `${lang} 1 panneaux d'univers et Aide : #comprendre, #articles, #debuter, #fiches, #glossaire, #pratiquer, #outils, #jeux, #aide`);
+  ok(!$('.nav-more-b') && !$('#nav-more-p') && !$('#sheet') && !$('#tb-more') && !$('#sb'), `${lang} 1 ni menu « Plus », ni barre latérale (supprimée au lot 3 de la V3)`);
+  ok(['glossaire', 'fiches', 'a-propos', 'contact', 'confidentialite'].every(k => routes[k] && $(`#foot a[href="#${k}"]`)), `${lang} 1 glossaire, fiches, à propos, contact, confidentialité atteignables (pied de page)`);
   ok(!/carnet|notebook/i.test(txt($('#top')) + txt($('#tabbar')) + txt($('#foot'))) && !$('a[href="#carnet"]'), `${lang} 1 pas de « Carnet » (la page n'existe pas encore)`);
   const sb = $('#srch-btn');
-  ok(sb && sb.closest('#top') && txt(sb.querySelector('.c-srch-v')).startsWith(W.srch) && sb.querySelector('kbd') && (sb.getAttribute('aria-label') || '').startsWith(W.srch), `${lang} 1 recherche visible : libellé « ${txt(sb.querySelector('.c-srch-v'))} », touche ${txt(sb.querySelector('kbd'))}, nom accessible qui commence par le libellé visible`);
+  ok(sb && sb.closest('#top') && txt(sb.querySelector('.cc-recherche__texte')).startsWith(W.srch) && sb.querySelector('kbd') && (sb.getAttribute('aria-label') || '').startsWith(W.srch), `${lang} 1 recherche visible : libellé « ${txt(sb.querySelector('.cc-recherche__texte'))} », touche ${txt(sb.querySelector('kbd'))}, nom accessible qui commence par le libellé visible`);
   ok($$('#lang button[data-l]').length === 2 && $('#lang').closest('#top'), `${lang} 1 langue dans l'en-tête`);
   const th = $('#theme');
-  ok(th && (th.getAttribute('aria-label') || '').includes(W.thName), `${lang} 1 bouton thème : annonce le thème courant (« ${th.getAttribute('aria-label')} »)`);
-  ok(!$('#menu-btn') && !$('.mega'), `${lang} 1 plus de bouton « Menu » ni de méga-menu`);
-  ok(!$$('#top a').some(a => /^#(article|outil|jeu)-/.test(a.getAttribute('href') || '')), `${lang} 1 l'en-tête ne liste plus chaque contenu`);
+  ok(th && (th.getAttribute('aria-label') || '').includes(W.thName), `${lang} 1 bouton d'affichage : annonce le réglage courant (« ${th.getAttribute('aria-label')} »)`);
+  ok(!$('#menu-btn') && !$('.mega'), `${lang} 1 plus de bouton « Menu » v1 ni de méga-menu`);
+  ok(!$$('#top a').some(a => /^#(article|outil|jeu)-/.test(a.getAttribute('href') || '')), `${lang} 1 l'en-tête ne liste pas chaque contenu`);
 
-  /* ---------- 2. barre basse (lot F2 : 5 liens, Aide à la place de « Plus ») */
+  /* ---------- 2. barre du bas (lot 3 de la V3 : Accueil, Comprendre, Pratiquer, Recherche, Aide) */
   const tb = $('#tabbar');
   ok(tb && tb.tagName === 'NAV' && tb.getAttribute('aria-label') === W.tabLbl, `${lang} 2 barre basse : nav nommée « ${W.tabLbl} »`);
   const tbT = $$('#tabbar > a, #tabbar > button').map(txt);
-  ok(JSON.stringify(tbT) === JSON.stringify(W.nav), `${lang} 2 cinq onglets dans l'ordre : ${tbT.join(' · ')}`);
+  ok(JSON.stringify(tbT) === JSON.stringify(W.tab), `${lang} 2 cinq onglets dans l'ordre : ${tbT.join(' · ')}`);
   ok($$('#tabbar svg').every(s => s.getAttribute('aria-hidden') === 'true') && $$('#tabbar svg').length === 5, `${lang} 2 icônes décoratives (aria-hidden), libellé écrit sous chacune`);
-  ok(d.body.classList.contains('has-tb') && $('.c-bbsp'), `${lang} 2 corps marqué (has-tb) et cale sous la page : la barre ne masque pas la fin de la page`);
+  ok($('.cc-barre-bas__espace'), `${lang} 2 cale sous la page : la barre ne masque pas la fin de la page`);
   await go('outil-mdp');
-  ok($('#tabbar a[href="#outils"]').getAttribute('aria-current') === 'true' && $('#mainnav a[href="#outils"]').getAttribute('aria-current') === 'true' && $$('#tabbar [aria-current]').length === 1, `${lang} 2 page d'outil : « ${W.nav[2]} » actif (aria-current), un seul onglet actif`);
+  ok($('#tabbar [data-bb="pratiquer"]').getAttribute('aria-current') === 'true' && $('#nu-pratiquer').getAttribute('aria-current') === 'true' && $$('#tabbar [aria-current]').length === 1, `${lang} 2 page d'outil : « ${W.tab[2]} » actif (aria-current), un seul onglet actif`);
   await go('fiches');
-  ok($('#tabbar a[href="#articles"]').getAttribute('aria-current') === 'true' && $('#sb a[href="#fiches"]'), `${lang} 2 page des fiches : rubrique « ${W.nav[1]} » active, fiches dans la barre latérale`);
-  await go('fiche-mots-de-passe');
-  ok($('#sb a[href="#fiche-mots-de-passe"]') && $('#sb a[href="#fiche-mots-de-passe"]').getAttribute('aria-current') === 'page', `${lang} 2 une fiche mémo : repérée dans la barre latérale (aria-current)`);
+  ok($('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true' && $('#mainnav a[href="#fiches"]').getAttribute('aria-current') === 'page' && $('#tiroir a[href="#fiches"]').getAttribute('aria-current') === 'page', `${lang} 2 page des fiches : univers « ${W.tab[1]} » actif, fiches marquées dans le panneau et le tiroir`);
   await go('articles');
   if (lang === 'fr') CHROME = $('#foot').outerHTML;
 
   /* ---------- 3. pied de page */
   const fa = $$('#foot a');
-  ok(fa.length >= 10 && fa.length <= 14, `${lang} 3 pied léger : ${fa.length} liens (référence : environ 12)`);
+  ok(fa.length >= 10 && fa.length <= 20, `${lang} 3 pied léger : ${fa.length} liens (lot 3 de la V3 : deux univers, ressources, le site, mentions)`);
   ok(!fa.some(a => /^#(article|outil|jeu)-/.test(a.getAttribute('href') || '')), `${lang} 3 plus de plan complet (aucun lien vers un article, un outil ou un jeu précis)`);
   const href = h => fa.find(a => a.getAttribute('href') === h);
   ok(['#mentions-legales', '#confidentialite', '#contact', '#a-propos', '#articles', '#outils', '#jeux', '#debuter', '#glossaire', '#fiches'].every(href), `${lang} 3 liens : mentions légales, confidentialité, contact, à propos, rubriques`);
@@ -417,19 +420,19 @@ for (const lang of ['fr', 'en']) {
   ok(li && li.getAttribute('href') === LI_URL && /\bnoopener\b/.test(li.rel) && li.closest('#foot-cols'), `${lang} 3 LinkedIn (${LI_URL}), rel="noopener"`);
   ok(txt($('#foot-base')).includes(W.base), `${lang} 3 mention « ${W.base} »`);
   ok($('#to-top') && txt($('#to-top')).startsWith(W.top) && $('#to-top').closest('.foot-base'), `${lang} 3 « ${W.top} »`);
-  ok($$('#foot-cols .foot-col').length === 3 && $$('#foot-cols .foot-col').every(n => n.tagName === 'NAV' && d.getElementById(n.getAttribute('aria-labelledby'))?.tagName === 'H2'), `${lang} 3 trois colonnes, chacune une nav nommée par son titre`);
+  ok($$('#foot-cols > nav').length === 4 && $$('#foot-cols > nav').every(n => d.getElementById(n.getAttribute('aria-labelledby'))?.tagName === 'H2'), `${lang} 3 quatre colonnes (Comprendre, Pratiquer, Ressources, Le site), chacune une nav nommée par son titre`);
   const ev = new w.Event('beforeinstallprompt'); ev.prompt = async () => {}; ev.userChoice = Promise.resolve({}); w.dispatchEvent(ev); await sleep(10);
   const pi = $('#pwa-inst');
   ok(pi && !pi.hidden && txt(pi) === W.inst && pi.parentElement.classList.contains('foot-base') && pi.nextElementSibling === $('#to-top'), `${lang} 3 « ${W.inst} » dans le pied, juste avant « ${W.top} »`);
 
-  /* ---------- 4. thèmes */
+  /* ---------- 4. réglage d'affichage (lot 3 de la V3 : Clair, Sombre, Auto ; plus de Terminal) */
   const thm = Object.fromEntries($$('#th-menu [data-th]').map(b => [b.dataset.th, txt(b.querySelector('small'))]));
-  ok(['dark', 'light', 'terminal'].every(k => thm[k] === W.themes[k]) && (thm.auto || '').startsWith(W.auto), `${lang} 4 descriptions des thèmes : ${Object.values(thm).join(' | ')}`);
-  ok(!/violet|cyan/i.test(Object.values(thm).join(' ')), `${lang} 4 plus de « violet » ni de « cyan » dans le menu des thèmes`);
+  ok(Object.keys(thm).join() === 'light,dark,auto' && ['dark', 'light'].every(k => thm[k] === W.themes[k]) && (thm.auto || '').startsWith(W.auto), `${lang} 4 descriptions : ${Object.values(thm).join(' | ')}`);
+  ok(!/violet|cyan|orange|terminal|console/i.test(Object.values(thm).join(' ')), `${lang} 4 plus de « violet », « cyan », « orange » ni de Terminal dans le menu`);
   th.click(); await sleep(5);
-  ok(th.getAttribute('aria-expanded') === 'true', `${lang} 4 menu des thèmes ouvert`);
+  ok(th.getAttribute('aria-expanded') === 'true', `${lang} 4 menu d'affichage ouvert`);
   key(w, d.activeElement, 'Escape'); await sleep(5);
-  ok(th.getAttribute('aria-expanded') === 'false' && d.activeElement === th, `${lang} 4 Échap : menu des thèmes fermé, focus rendu`);
+  ok(th.getAttribute('aria-expanded') === 'false' && d.activeElement === th, `${lang} 4 Échap : menu fermé, focus rendu`);
 
   /* ---------- 5. recherche groupée */
   sb.focus(); sb.click(); await sleep(30);
@@ -451,11 +454,10 @@ for (const lang of ['fr', 'en']) {
   key(w, q, 'Escape'); await sleep(5);
   ok(!$('#srch').open && d.activeElement === sb, `${lang} 5 Échap : recherche fermée, focus rendu au bouton`);
 
-  /* ---------- langue depuis le tiroir mobile (lot F2) */
-  w.CY.NAV.drawer(true); await sleep(5);
+  /* ---------- langue depuis la barre du haut (lot 3 de la V3 : FR | EN toujours visibles, aussi sur mobile) */
   const other = lang === 'fr' ? 'en' : 'fr';
-  $(`#sb .lang button[data-l="${other}"]`).click(); await sleep(250);
-  ok(d.documentElement.lang === other && JSON.stringify($$('#tabbar > a, #tabbar > button').map(txt)) === JSON.stringify(WANT[other].nav) && d.activeElement === $(`#sb .lang button[data-l="${other}"]`), `${lang}→${other} 2 langue changée depuis le tiroir : onglets traduits, focus sur la langue choisie`);
+  $(`#lang button[data-l="${other}"]`).click(); await sleep(250);
+  ok(d.documentElement.lang === other && JSON.stringify($$('#tabbar > a, #tabbar > button').map(txt)) === JSON.stringify(WANT[other].tab) && d.activeElement === $(`#lang button[data-l="${other}"]`), `${lang}→${other} 2 langue changée : onglets traduits, focus sur la langue choisie`);
   ok(errors.length === 0, `${lang} aucune erreur JS ${errors.slice(0, 3).join(' | ')}`);
 }
 
@@ -466,70 +468,13 @@ ok(oldTxt.length === 0, `4 aucun fichier .js ne décrit encore Nuit en « violet
 /* ---------- 3b. pages statiques : pied léger, liens obligatoires */
 {
   const files = []; for (const l of ['fr', 'en']) { const dd = path.join(ROOT, l); if (!fs.existsSync(dd)) continue; const walk = p => { for (const e of fs.readdirSync(p, { withFileTypes: true })) { const q = path.join(p, e.name); if (e.isDirectory()) walk(q); else if (e.name === 'index.html') files.push(q); } }; walk(dd); }
-  const bad = files.filter(f => { const h = fs.readFileSync(f, 'utf8'); const foot = (/<footer class="foot">([\s\S]*?)<\/footer>/.exec(h) || [])[1] || ''; const n = (foot.match(/<a /g) || []).length;
-    return n > 15 || !/#mentions-legales"/.test(foot) || !/#confidentialite"/.test(foot) || !/#contact"/.test(foot) || !foot.includes(LI_URL) || !/sans traceur ni cookie|no trackers, no cookies/.test(foot) || /class="tabbar"/.test(h); });
-  ok(files.length > 50 && bad.length === 0, `3 ${files.length} pages statiques : pied léger (≤ 15 liens) avec mentions, confidentialité, contact, LinkedIn et « sans traceur » ${bad.slice(0, 3).map(f => path.relative(ROOT, f)).join(' ')}`);
+  const bad = files.filter(f => { const h = fs.readFileSync(f, 'utf8'); const foot = (/<footer class="cc-pied">([\s\S]*?)<\/footer>/.exec(h) || [])[1] || ''; const n = (foot.match(/<a /g) || []).length;
+    return n > 20 || !/#mentions-legales"/.test(foot) || !/#confidentialite"/.test(foot) || !/#contact"/.test(foot) || !foot.includes(LI_URL) || !/sans traceur ni cookie|no trackers, no cookies/.test(foot) || /class="tabbar"/.test(h); });
+  ok(files.length > 50 && bad.length === 0, `3 ${files.length} pages statiques : pied léger (≤ 20 liens) avec mentions, confidentialité, contact, LinkedIn et « sans traceur » ${bad.slice(0, 3).map(f => path.relative(ROOT, f)).join(' ')}`);
 }
 
-/* ====================================================================== 6. contrastes et cibles (cascade réelle) */
-V.body.innerHTML = CHROME;
-V.body.className = 'has-tb';
-/* lot F2 : en-tête, barre basse, tiroir et menu des thèmes sont stylés par v2/coque.css (jetons v2) : leurs contrastes et leurs
-   cibles sont contrôlés par qa/f2-check.mjs (section 12). Ce moteur (ancien CSS) ne mesure plus que le pied de page. */
-const CHECKS = [
-  // [sélecteur, pseudo, type, libellé, largeur]
-  ['.foot-brand p:not(.foot-logo)', null, 'text', 'phrase du pied', 1280], ['.foot-col h2', null, 'text', 'titre de colonne du pied', 1280], ['.foot-col a', null, 'text', 'lien du pied', 1280],
-  ['.foot-legal a', null, 'text', 'mentions et confidentialité', 1280], ['#to-top', null, 'text', '« Haut de page »', 1280], ['.foot-base > span', null, 'text', '« sans traceur ni cookie »', 1280],
-  ['.foot-logo', null, 'text', 'nom du site (pied)', 1280], ['.mark-s', null, 'stroke', 'logo du pied (contour)', 1280],
-];
-for (const [theme, label, scheme] of THEMES.slice(0, 4)) {
-  const T = themeCtx(theme, scheme);
-  const bad = []; let wT = [99, ''], wU = [99, ''];
-  for (const [sel, ps, kind, lbl, width, minOver] of CHECKS) {
-    const ctx = { width, scheme };
-    const el = V.querySelector(sel); if (!el) { bad.push(`${lbl} : élément absent (${sel})`); continue; }
-    let fg, bg, min = kind === 'text' ? TXT : UI;
-    if (minOver !== undefined) min = minOver;
-    if (kind === 'text') { fg = effColor(el, T.vars, ctx, ps); bg = effBg(el, T.vars, ctx, ps); }
-    else if (kind === 'border' || kind === 'border-top') { const d = declared(el, 'border-color', ctx); const c = colorFromDecl(d, 'border', varsFor(el, T.vars, ctx)); fg = c && c.color; bg = effBg(el.parentElement, T.vars, ctx); }
-    else if (kind === 'shadow') { const d = declared(el, 'box-shadow', ctx, ps); const v = d && resolveVars(d.v, varsFor(el, T.vars, ctx)); fg = v && splitTop(v.replace(/^inset\s+/, ''), ' ').map(parseColor).filter(Boolean)[0]; bg = effBg(el, T.vars, ctx); }
-    else if (kind === 'stroke') { fg = effColor(el, T.vars, ctx); bg = effBg(el, T.vars, ctx); }
-    else { const d = declared(el, 'background-color', ctx, ps); const c = colorFromDecl(d, 'bg', varsFor(el, T.vars, ctx)); fg = c && c.color; bg = effBg(el, T.vars, ctx); }
-    if (!fg || !bg) { if (min) bad.push(`${lbl} : couleur introuvable`); continue; }
-    if (fg[3] < 1) fg = over(fg, bg);
-    const r = ratio(fg, bg);
-    if (r < min) bad.push(`${lbl} ${hex(fg)} sur ${hex(bg)} = ${r.toFixed(2)} < ${min}`);
-    if (min === TXT && r < wT[0]) wT = [r, lbl]; if (min === UI && r < wU[0]) wU = [r, lbl];
-  }
-  ok(bad.length === 0, `6 ${label} : ${CHECKS.length} éléments du pied ≥ seuil ; texte le plus juste : ${wT[1]} ${wT[0].toFixed(2)}:1 ; graphique le plus juste : ${wU[1]} ${wU[0].toFixed(2)}:1 ${bad.slice(0, 6).join(' | ')}`);
-}
-/* orange : seulement « Débuter » (orientation Découvrir), le coin du logo et le trait de l'onglet Débuter actif */
+/* ====================================================================== 6. mouvement réduit (lot 3 de la V3 : contrastes du pied par les jetons, cibles par qa/v3-shell-check.mjs) */
 {
-  const T = themeCtx('dark'); const orange = parseColor(T.get('--primary'));
-  const same = c => c && Math.abs(c[0] - orange[0]) + Math.abs(c[1] - orange[1]) + Math.abs(c[2] - orange[2]) < 3;
-  const hits = [];
-  for (const el of V.querySelectorAll('#foot *')) {
-    if ((el.closest('svg') && !el.matches('.mark-c')) || el.matches('.sw')) continue;   // .sw : aperçu des couleurs de chaque thème dans le menu des thèmes
-    const ctx = { width: 1280, scheme: 'dark' };
-    const c = effColor(el, T.vars, ctx); const d = declared(el, 'background-color', ctx); const b = colorFromDecl(d, 'bg', varsFor(el, T.vars, ctx));
-    if ((same(c) && el.childNodes.length && [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) || (b && same(b.color))) hits.push(el.matches('.mark-c') ? 'mark-c' : (el.getAttribute('href') || el.className || el.tagName));
-  }
-  const allowed = h => h === '#debuter' || h === 'mark-c';
-  ok(hits.every(allowed), `6 orange réservé : seulement le coin du logo dans le pied (${[...new Set(hits)].join(', ')})`);
-}
-/* cibles ≥ 44 px, affichage selon la largeur, pas d'Instrument Serif */
-{
-  const T = themeCtx('dark');
-  const len = (el, prop, width) => { const d = declared(el, prop, { width, scheme: 'dark' }); if (!d) return null; const v = resolveVars(d.v, varsFor(el, T.vars, { width })); try { return evalLen(v, { width, parent: 16, cq: width }); } catch { return v; } };
-  const dsp = (sel, width) => { const el = V.querySelector(sel); const d = el && declared(el, 'display', { width, scheme: 'dark' }); return d ? d.v.trim() : null; };
-  const T44 = [['.foot-col a', 390], ['.foot-legal a', 390], ['#to-top', 390]];
-  const small = T44.filter(([s, w]) => { const el = V.querySelector(s); const h = Math.max(len(el, 'min-height', w) || 0, len(el, 'height', w) || 0); return !(h >= 44); }).map(([s, w]) => `${s}@${w}`);
-  ok(small.length === 0, `6 cibles ≥ 44 px du pied sur mobile (en-tête, barre basse, tiroir : qa/f2-check.mjs) ${small.join(' ')}`);
-  const deskFoot = ['.foot-col a', '.foot-legal a'].filter(s => !(len(V.querySelector(s), 'min-height', 1280) >= 24));
-  ok(deskFoot.length === 0, `6 liens du pied ≥ 24 px de haut sur ordinateur (WCAG 2.5.8) ${deskFoot.join(' ')}`);
-  const serif = [...V.querySelectorAll('#foot *')].filter(el => { let n = el; while (n && n.nodeType === 1) { const d = declared(n, 'font-family', { width: 1280, scheme: 'dark' }); if (d) { const v = d.p === 'font' ? parseFont(d.v).family : d.v; if (v && !/inherit/.test(v)) return /editorial|Instrument/i.test(v); } n = n.parentElement; } return false; });
-  /* lot F4 : v2/coque.css porte aussi les pages d'entrée (accueil, débuter), dont les grands titres sont en Instrument Serif ; seule la coque est contrôlée ici */
-  ok(serif.length === 0 && !/--font-titre/.test(rd('v2/coque.css').split("Pages d'entrée (lot F4)")[0]), `6 aucune Instrument Serif dans le pied ni dans la coque v2 (la coque de v2/coque.css n'emploie que --font-ui) ${serif.slice(0, 3).map(e => e.tagName + '.' + e.className).join(' ')}`);
   const rm = ENTRIES.filter(e => /prefers-reduced-motion/.test(e.media.join(' ')) && /animation:none/.test(Object.entries(e.props).map(([k, v]) => k + ':' + v).join(';')));
   ok(rm.length > 0, '6 mouvement réduit : les animations et transitions sont coupées (règle globale de style.css)');
 }

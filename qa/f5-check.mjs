@@ -26,8 +26,10 @@
    10. poids (méthode de qa/f4-check.mjs) : aucune page plus lourde qu'en 07e77b5 (FR et EN), la page d'article plus légère
    11. ?v=202612241600 partout (lot F6) ; aucune erreur JS sur 33 routes ; aucune requête hors du site ; ni « AYS », ni prix, ni traceur
       dans les fichiers du lot ; CSP inchangée
+   Lot 3 V3 : jetons v2 devenus alias (contrastes via qa/v3-env.mjs, violet/sarcelle = Comprendre/Pratiquer), data-space → data-univers.
    NE MESURE PAS : le rendu réel (positions, retours à la ligne, polices chargées), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
+import { v2Env, resolveVar } from './v3-env.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -41,7 +43,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 const norm = s => String(s).replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241900', BASE = '07e77b5';   /* lots F6 et F7 : nouvelle version */
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */, BASE = '07e77b5';   /* lots F6 et F7 : nouvelle version */
 const idx = rd('index.html');
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f4-check.mjs) */
@@ -131,8 +133,11 @@ const famOf = (R, el, width) => { for (let e = el; e && e.nodeType === 1; e = e.
 
 /* ====================================================================== jetons v2 et contrastes */
 const TOK = rd('v2/tokens.css');
-const tokBlock = re => { const m = re.exec(TOK); const o = {}; for (const x of m[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) o[x[1]] = x[2].trim(); return o; };
-const LIGHT = tokBlock(/^\.v2 \{([\s\S]*?)^\}/m), DARK = Object.assign({}, LIGHT, tokBlock(/^\.v2:is\(\[data-theme="dark"\][^{]*\{([\s\S]*?)^\}/m));
+const _strip = E => Object.fromEntries(Object.entries(E).map(([k, v]) => [k, resolveVar(E, v)]));
+/* lot 3 V3 : v2/tokens.css n'est plus qu'une couche d'alias vers v3/tokens.css ; tables résolues par qa/v3-env.mjs. Les anciens noms
+   violet / sarcelle désignent désormais les accents des univers Comprendre / Pratiquer. */
+const envT = th => { const C = _strip(v2Env(th, 'comprendre')), P = _strip(v2Env(th, 'pratiquer')); return { ...C, '--violet-text': C['--accent'], '--violet-soft': C['--accent-soft'], '--teal-text': P['--accent'], '--teal-soft': P['--accent-soft'], '--grad-violet-uni': C['--accent-uni'], '--grad-teal-uni': P['--accent-uni'] }; };
+const LIGHT = envT('light'), DARK = envT('dark');
 const hex = s => { s = s.replace('#', ''); if (s.length === 3) s = [...s].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16)); };
 const col = (v, under) => { v = v.trim(); if (v.startsWith('#')) return hex(v); const m = /rgba?\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+))?\)/.exec(v); const c = [+m[1], +m[2], +m[3]], a = m[4] ? +m[4] : 1; return a === 1 || !under ? c : c.map((x, i) => Math.round(x * a + under[i] * (1 - a))); };
 const lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -305,8 +310,8 @@ for (const lang of ['fr', 'en']) {
   for (const lang of ['fr', 'en']) {
     const B = await boot(lang, 'accueil'), doors = B.$$('#main .c-door');
     for (const [k, d] of doors.entries()) {
-      const ic = d.querySelector('.c-door-t svg.i'), wcol = ic && winner(R, ic, 'color', 1280), want = k === 0 ? 'principal' : 'pratique';
-      if (!ic || !wcol || wcol.v !== 'var(--accent)' || d.dataset.space !== want) bad.push(`${lang} porte ${k + 1} : ${wcol ? wcol.v + ' (' + wcol.r.f + ' « ' + wcol.r.sel + ' »)' : 'aucune couleur'} ${d.dataset.space}`);
+      const ic = d.querySelector('.c-door-t svg.i'), wcol = ic && winner(R, ic, 'color', 1280), want = k === 0 ? 'comprendre' : 'pratiquer';
+      if (!ic || !wcol || wcol.v !== 'var(--accent)' || d.dataset.univers !== want) bad.push(`${lang} porte ${k + 1} : ${wcol ? wcol.v + ' (' + wcol.r.f + ' « ' + wcol.r.sel + ' »)' : 'aucune couleur'} ${d.dataset.univers}`);
     }
     for (const [T, th] of [[LIGHT, 'clair'], [DARK, 'sombre']]) for (const sp of ['violet', 'teal']) { const surf = col(res(T, '--surface')), r = cr(col(res(T, `--${sp}-text`), surf), surf); if (r < 4.5) bad.push(`${th} ${sp} ${r.toFixed(2)}`); }
     const F = new Function('window', 'const CY = window.CY;' + rd('v2/fiches.js').replace(/^[\s\S]*?const F = \{\};/, 'const F = {};').replace(/\/\* fiches mémo[\s\S]*$/, 'return F;'));

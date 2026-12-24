@@ -8,7 +8,7 @@ const rel = id => { const x = CY.item(id), f = CY.FICHE(id); return x && f ? `<l
 /* page de jeu : en-tête (fil d'Ariane, puces, titre, règle en 1 ou 2 phrases, « Jouer »), zone de jeu, fin de partie, contenus liés */
 function gpage(id, tt, rule, body){
   const g = t('g7'), f = CY.FICHE && CY.FICHE(id), d = CY.durTxt ? CY.durTxt(id) : '', R = (CY.REL ? CY.REL(id) : []).map(rel).join(''), pg = CY.pager ? CY.pager(id) : '';
-  return `<div class="v2 c-g7" data-space="pratique" data-game="${id}" id="g7">
+  return `<div class="v2 c-g7" data-univers="pratiquer" data-game="${id}" id="g7">
   <header class="c-g7-hd page-h">${CY.crumbs(tt)}<ul class="c-g7-meta" aria-label="${g.meta}"><li class="c-g7-fmt">${esc(CY.FMT ? CY.FMT(id) : '')}</li>${f ? `<li>${esc(t('TH')[f.th])}</li><li>${esc(CY.LV(f.lv))}</li>` : ''}${d ? `<li>${esc(d)}</li>` : ''}<li class="c-g7-pl">${g.pl[CY.PLAY[id] || 'solo']}</li></ul><h1 class="c-g7-h1">${tt}</h1><p class="c-g7-rule lead" id="g7-rule">${rule}</p><p class="c-g7-go"><button type="button" class="c-cta" data-g7-play>${g.play} <span aria-hidden="true">▶</span></button></p></header>
   <section class="c-g7-zone" id="g7-zone" aria-label="${g.zone}" tabindex="-1">${body}</section>
   <section class="c-g7-s" id="g7-end" aria-labelledby="g7-h-end" hidden><h2 id="g7-h-end" tabindex="-1">${g.end}</h2><div id="g7-end-b"></div></section>

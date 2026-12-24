@@ -143,7 +143,7 @@ function view(){
   const all = items(), groups = new Map(), TH = CY.t('TH') || {};
   all.forEach(x => { const c = letter(x.name); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(x); });
   const letters = [...groups.keys()], ths = (CY.THEMES || []).map(k => [k, all.filter(x => thOf(x) === k).length]).filter(x => x[1]);
-  return `<div class="v2 c-gl" data-space="principal"><header class="c-ar-hd c-gl-hd">${CY.crumbs(tx('t'))}<p class="c-ar-k">${tx('k')}</p><h1 class="c-ar-h1">${tx('t')}</h1><p class="c-ar-chapo">${tx('l')}</p>${CY.lireTabs ? CY.lireTabs('glossaire') : ''}</header>
+  return `<div class="v2 c-gl" data-univers="comprendre"><header class="c-ar-hd c-gl-hd">${CY.crumbs(tx('t'))}<p class="c-ar-k">${tx('k')}</p><h1 class="c-ar-h1">${tx('t')}</h1><p class="c-ar-chapo">${tx('l')}</p>${CY.lireTabs ? CY.lireTabs('glossaire') : ''}</header>
    <div class="c-gl-f gl-tools">
     <label class="c-gl-q" for="gl-q"><span>${tx('filter')}</span><input type="search" id="gl-q" placeholder="${esc(tx('filterPh'))}" autocomplete="off" spellcheck="false"></label>
     ${ths.length ? `<div class="c-gl-chips" role="group" aria-label="${esc(tx('thL'))}"><button type="button" class="c-gl-chip" data-th="all" aria-pressed="true">${tx('allTh')} <span class="c-gl-c">${all.length}</span></button>${ths.map(([k, n]) => `<button type="button" class="c-gl-chip" data-th="${k}" aria-pressed="false">${esc(TH[k] || k)} <span class="c-gl-c">${n}</span></button>`).join('')}</div>` : ''}

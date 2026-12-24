@@ -15,7 +15,7 @@ const li = a => `<li>${a[0]}${a[1] && /^#[a-z0-9-]+$/.test(a[1]) ? ` <a class="c
 function tpage(id, tt, lead, b, o = {}){
   const f = CY.FICHE && CY.FICHE(id), S = t('t6S'), d = CY.durTxt ? CY.durTxt(id) : '', rel = (CY.REL ? CY.REL(id) : []).map(card).filter(Boolean), pg = CY.pager ? CY.pager(id) : '';
   const sec = (k, body, c = '') => `<section class="c-t6-s c-t6-${k}${c}" id="t6-${k}" aria-labelledby="t6-h-${k}"><h2 class="c-t6-h2" id="t6-h-${k}" tabindex="-1">${S[k]}</h2>${body}</section>`;
-  return `<div class="v2 c-t6" data-space="pratique" data-tool="${id}" id="tp" data-st="vide">
+  return `<div class="v2 c-t6" data-univers="pratiquer" data-tool="${id}" id="tp" data-st="vide">
   <header class="c-t6-hd page-h">${CY.crumbs(tt)}<ul class="c-t6-meta" aria-label="${t('t6Meta')}"><li class="c-t6-fmt">${esc(CY.FMT ? CY.FMT(id) : t('typ').tool)}</li>${f ? `<li>${esc(t('TH')[f.th])}</li><li><span class="sr">${t('t6Lvl')}${t('sep')}</span>${esc(CY.LV(f.lv))}</li>` : ''}${d ? `<li>${esc(d)}</li>` : ''}</ul><h1 class="c-t6-h1">${tt}</h1><p class="c-t6-ctx lead" id="t6-ctx">${lead}</p></header>
   ${sec('in', (b[1] || '') + (b[0] ? `<details class="c-t6-aide" id="t6-aide"><summary>${S.aide}</summary><div class="c-t6-aide-b">${b[0]}</div></details>` : ''))}
   ${sec('res', `<div class="c-t6-v c-t6-v-vide" id="t6-v" data-v="vide" role="status" aria-live="polite" aria-atomic="true">${vh('vide', ...t('t6Wait'))}</div>${b[3] || ''}${b[2] || ''}`)}

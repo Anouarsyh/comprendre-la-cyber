@@ -31,8 +31,10 @@
       plus lourde non plus, FR et EN
    10. ?v=202612241100 partout ; aucune erreur JS sur 31 routes ; aucune requête hors du site ; ni « AYS », ni prix, ni traceur
       dans les fichiers du lot ; CSP inchangée
+   Lot 3 V3 : jetons v2 devenus alias (contrastes via qa/v3-env.mjs, violet/sarcelle = Comprendre/Pratiquer), data-space → data-univers.
    NE MESURE PAS : le rendu réel (positions, retours à la ligne, polices), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
+import { v2Env, resolveVar } from './v3-env.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -45,7 +47,7 @@ let fail = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; return c; };
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
-const VER = '202612241900', BASE = 'cb80988';   /* lots F5, F6 et F7 : nouvelle version */
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */, BASE = 'cb80988';   /* lots F5, F6 et F7 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f3b-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -100,9 +102,12 @@ const jumps = root => { let prev = 0; const bad = []; for (const h of root.query
 
 /* ====================================================================== jetons et règles CSS */
 const TOK = rd('v2/tokens.css'), COQ = rd('v2/coque.css');
-const F4 = COQ.slice(COQ.indexOf('Pages d\'entrée (lot F4)')) + '\n' + rd('v2/aide.css');
-const tokBlock = re => { const m = re.exec(TOK); const o = {}; for (const x of m[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) o[x[1]] = x[2].trim(); return o; };
-const LIGHT = tokBlock(/^\.v2 \{([\s\S]*?)^\}/m), DARK = Object.assign({}, LIGHT, tokBlock(/^\.v2:is\(\[data-theme="dark"\][^{]*\{([\s\S]*?)^\}/m));
+const F4 = COQ + '\n' + rd('v2/entrees.css') + '\n' + rd('v2/aide.css'); /* lot 3 V3 : coque v2 retirée, styles des pages d'entrée dans v2/coque.css et v2/entrees.css */
+const _strip = E => Object.fromEntries(Object.entries(E).map(([k, v]) => [k, resolveVar(E, v)]));
+/* lot 3 V3 : v2/tokens.css n'est plus qu'une couche d'alias vers v3/tokens.css ; tables résolues par qa/v3-env.mjs. Les anciens noms
+   violet / sarcelle désignent désormais les accents des univers Comprendre / Pratiquer. */
+const envT = th => { const C = _strip(v2Env(th, 'comprendre')), P = _strip(v2Env(th, 'pratiquer')); return { ...C, '--violet-text': C['--accent'], '--violet-soft': C['--accent-soft'], '--teal-text': P['--accent'], '--teal-soft': P['--accent-soft'], '--grad-violet-uni': C['--accent-uni'], '--grad-teal-uni': P['--accent-uni'] }; };
+const LIGHT = envT('light'), DARK = envT('dark');
 const px = (T, k) => parseFloat(T[k]);
 const rules = [];
 (function walk(list, media) { for (const r of list) { if (r.type === 4) walk(r.cssRules, r.media.mediaText); else if (r.type === 12) walk(r.cssRules, media); else if (r.type === 1) rules.push({ sel: r.selectorText, media, st: r.style }); } })(cssom.parse(F4).cssRules, '');
@@ -114,7 +119,7 @@ const PC_HOME = (() => { const m = /const PC_IDS = \[([^\]]*)\]/.exec(rd('app.js
 ok(PC_HOME.length === 8 && PC_HOME.join() === PC_PARCOURS.join(), `1 étapes connues de l'accueil (« Reprendre ») = étapes de parcours.js : ${PC_HOME.join(', ')}`);
 const idx = rd('index.html');
 ok(!/data-after="[^"]*accueil/.test(idx) && !/hero\.js/.test(idx) && !fs.existsSync(path.join(ROOT, 'hero.js')), '1 plus d\'animation d\'accueil chargée après l\'affichage (hero.js retiré, illustration statique)');
-ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide');
+ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" (?:data-css="v2\/entrees\.css" )?data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide');
 /* questionnaire : réponses [raison, temps, préférence] → lien attendu (null : message d'attente) */
 const QT = [
   [[0, null, null], '#aide'], [[0, 1, 2], '#aide'], [[1, 1, null], '#debuter'], [[1, 1, 0], '#debuter'],
@@ -137,7 +142,7 @@ for (const lang of ['fr', 'en']) for (const wide of [false, true]) {
   /* 3. portes */
   const doors = $$('#main .c-door');
   ok(doors.length === 3 && doors.map(x => txt(x.querySelector('h3'))).join() === w.doors.join(), `3 ${tag} trois portes : ${doors.map(x => txt(x.querySelector('h3'))).join(' / ')}`);
-  ok(doors.map(x => x.querySelector('.c-door-all').getAttribute('href')).join() === '#articles,#outils,#jeux' && doors.map(x => x.dataset.space).join() === 'principal,pratique,pratique', `3 ${tag} portes vers #articles, #outils, #jeux ; violet pour Lire, sarcelle pour Outils et Jeux`);
+  ok(doors.map(x => x.querySelector('.c-door-all').getAttribute('href')).join() === '#articles,#outils,#jeux' && doors.map(x => x.dataset.univers).join() === 'comprendre,pratiquer,pratiquer', `3 ${tag} portes vers #articles, #outils, #jeux ; violet pour Lire, sarcelle pour Outils et Jeux`);
   const counts = doors.map(x => +txt(x.querySelector('.c-door-n'))), real = [B.w.CY.D().ARTICLES.length, B.w.CY.TOOLS().length, B.w.CY.GAMES().length + B.w.CY.FUN().length];
   ok(counts.join() === real.join(), `3 ${tag} compteurs exacts : ${counts.join(' / ')}`);
   const items = doors.map(x => [...x.querySelectorAll('.c-door-l a')].map(a => a.getAttribute('href').slice(1)));
@@ -306,12 +311,12 @@ for (const lang of ['fr', 'en']) {
     const pairs = [['--text', '--surface'], ['--text-2', '--surface'], ['--text-2', '--bg-2'], ['--text-2', '--bg-3'], ['--accent', '--surface'], ['--accent', '--accent-soft'], ['--ok', '--ok-bg'], ['--on-accent', '--accent-uni'], ['--text', '--accent-soft']];
     for (const [f, b] of pairs) { const r = cr(C(f), col(res(S, b), surf)); if (r < 4.5) bad.push(`${th} ${sp} ${f} sur ${b} ${r.toFixed(2)}`); }
     const r2 = cr(col(res(S, '--text-2'), page), page); if (r2 < 4.5) bad.push(`${th} --text-2 sur la page ${r2.toFixed(2)}`);
-    for (const g of (sp === 'violet' ? ['#7C3AED', '#4F46E5'] : ['#0F766E', '#0E7490'])) { const r3 = cr(col(T['--on-accent']), hex(g)); if (r3 < 4.5) bad.push(`blanc sur ${g} ${r3.toFixed(2)}`); }
+    for (const g of [S['--accent-uni']]) { const r3 = cr(col(T['--on-accent']), hex(g)); if (r3 < 4.5) bad.push(`blanc sur ${g} ${r3.toFixed(2)}`); }
   }
   ok(!bad.length, `8 contrastes AA des textes des pages d'entrée (clair, sombre ; violet, sarcelle ; dégradé du bouton) ${bad.join(' | ')}`);
   /* les pages v2 n'ont pas de fond propre (comme les catalogues F3) : titres, chapôs et liens posés sur le fond de page de tokens.css */
   const OT = rd('tokens.css'), bgOf = re => { const m = re.exec(OT); return m && /--background:\s*(#[0-9a-fA-F]{3,8})/.exec(m[1])[1]; };
-  const OLD = [['clair', bgOf(/:root\[data-theme="light"\]\s*\{([^}]*)\}/), LIGHT], ['sombre', bgOf(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/), DARK], ['terminal', bgOf(/:root\[data-theme="terminal"\]\s*\{([^}]*)\}/), DARK]];
+  const OLD = [['clair', LIGHT['--bg'], LIGHT], ['sombre', DARK['--bg'], DARK], ['terminal (migré en sombre)', DARK['--bg'], DARK]];
   const bad2 = [];
   for (const [th, bg, T] of OLD) { if (!bg) { bad2.push(th + ' : fond introuvable'); continue; } for (const k of ['--text', '--text-2', '--violet-text', '--teal-text']) { const r = cr(col(res(T, k), hex(bg)), hex(bg)); if (r < 4.5) bad2.push(`${th} ${k} sur ${bg} ${r.toFixed(2)}`); } }
   ok(!bad2.length, `8 contrastes AA sur le fond de page de la coque (clair, sombre, Terminal : ${OLD.map(o => o[1]).join(', ')}) ${bad2.join(' | ')}`);

@@ -9,6 +9,7 @@
      sans paramètre inconnu dans l'adresse (utm_…, fbclid… : jamais gardés), jamais un autre site.
    - Taille bornée : nombre d'entrées limité par cache, fichiers de plus de 5 Mo ignorés.
    Rien n'est envoyé nulle part : tout reste dans le navigateur du visiteur.
+   Lot 3 de la V3 : page « hors ligne » aux couleurs V3 (ivoire et encre, sombre si l'appareil l'est) ; précache lu dans index.html (coque V3 comprise).
    ========================================================= */
 'use strict';
 const VER = (new URL(self.location.href).searchParams.get('v') || '0').replace(/[^\w.-]/g, '').slice(0, 40) || '0';
@@ -51,8 +52,8 @@ function offline() {
   const home = new URL('./', SCOPE).pathname;
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#121316"><title>Hors ligne · Comprendre la cyber</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121316;color:#f1eee8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:34rem;padding:32px 22px}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .6em}p{margin:0 0 1em;color:#b9bfd0}a{color:#7ee6f7;font-weight:600}a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}hr{border:0;border-top:1px solid #23283a;margin:1.6em 0}</style></head>
+<meta name="theme-color" content="#F7F6F2"><title>Hors ligne · Comprendre la cyber</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F6F2;color:#171D29;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:34rem;padding:32px 22px}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .6em;font-weight:600}p{margin:0 0 1em;color:#4A5163}a{color:#4259B5;font-weight:600}a:focus-visible{outline:3px solid #3B51A8;outline-offset:2px}hr{border:0;border-top:1px solid #DEDBD2;margin:1.6em 0}@media(prefers-color-scheme:dark){body{background:#12161F;color:#EEECE6}p{color:#B7BCC7}a{color:#93A6EC}a:focus-visible{outline-color:#B4C3F5}hr{border-top-color:#2A3142}}</style></head>
 <body><main>
 <h1>Vous êtes hors ligne</h1>
 <p>Cette page n’a pas encore été ouverte sur cet appareil, elle n’est donc pas disponible sans connexion. Les pages que vous avez déjà lues restent accessibles.</p>

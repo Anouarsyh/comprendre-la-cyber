@@ -1,4 +1,6 @@
 /* Contrôle du lot F3b de la refonte (défauts des catalogues relevés sur l'aperçu en ligne).
+   Lot 3 de la V3 (V3-10) : barre latérale (groupes, rail, « Sujet ») supprimée, section 5 réduite ; le filtre par thème des
+   catalogues et son réglage partagé restent contrôlés ; contrastes sur les jetons V3 (qa/v3-env.mjs).
    Usage : node qa/f3b-check.mjs <dossier du site>
    Rendu dans jsdom (fichiers lus sur disque, balises « text/x-lazy » chargées à la demande), hors ligne. jsdom ne fait aucune mise en
    page : la largeur des boutons et l'alignement sont contrôlés sur les règles CSS, pas mesurés à l'écran.
@@ -20,6 +22,7 @@
    8. ?v=202612240900 partout ; aucune erreur JS ni requête hors du site ; ni « AYS », ni prix dans les fichiers du lot
    NE MESURE PAS : le rendu réel (largeurs, défilement, fondu, alignement au pixel), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
+import { v2Env } from './v3-env.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -33,7 +36,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612241900'; /* lot F4, puis F5, F6 et F7 : nouvelle version */
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */; /* lot F4, puis F5, F6 et F7 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f3-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -70,7 +73,8 @@ async function boot(lang, hash, { wide = true, store = {} } = {}) {
   return { w, d, errors, net, go, has, $: s => d.querySelector(s), $$: s => [...d.querySelectorAll(s)] };
 }
 const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
-const setSj = async (B, k) => { const s = B.$('#sujet'); s.value = k; s.dispatchEvent(new B.w.Event('change', { bubbles: true })); await sleep(30); };
+/* lot 3 de la V3 : le « Sujet » de la barre latérale est supprimé ; le réglage partagé (cyber-nav) et l'événement « cy-sujet » restent */
+const setSj = async (B, k) => { B.w.localStorage.setItem('cyber-nav', JSON.stringify({ v: 1, sj: k })); B.d.dispatchEvent(new B.w.CustomEvent('cy-sujet')); await sleep(30); };
 const CATS = { articles: ['a'], fiches: ['f'], outils: ['o'], jeux: ['p', 'd'] };
 
 /* ====================================================================== 1 et 4. règles CSS des catalogues */
@@ -88,7 +92,7 @@ const MOB = (rules.find(r => /max-width:\s*767px/.test(r.media)) || {}).media ||
   ok(MOB && decl(chips, 'flex-wrap', MOB) === 'nowrap' && decl(chips, 'overflow-x', MOB) === 'auto' && /calc\(-1 \* var\(--s-16\)\)/.test(decl(chips, 'margin-inline', MOB))
     && /linear-gradient\(to right, currentColor calc\(100% - var\(--s-48\)\), transparent\)/.test(fade) && decl(chips, '-webkit-mask-image', MOB) === fade && pr[1] === 'var(--s-48)',
     `1 mobile (${MOB}) : rangée défilante bord à bord (nowrap, overflow-x auto, marge ${decl(chips, 'margin-inline', MOB)}), fondu à droite (${fade}), marge de fin ${pr[1]} pour sortir la dernière puce du fondu`);
-  ok(/\.v2 :is\(\.c-cat-chip, \.c-cat-btn\) \{[^}]*min-height: var\(--cible\)/.test(CC) && /--cible:\s*44px/.test(rd('v2/tokens.css')), '1 cibles de 44 px (puces et boutons, dont « Tout afficher »)');
+  ok(/\.v2 :is\(\.c-cat-chip, \.c-cat-btn\) \{[^}]*min-height: var\(--cible\)/.test(CC) && /--cible:\s*44px/.test(rd('v3/tokens.css')), '1 cibles de 44 px (puces et boutons, dont « Tout afficher »)');
   const lst = /^\.v2 :is\(\.c-cat-grid, \.c-cat-rows, \.c-cat-empty ul\)$/;
   ok(decl(lst, 'padding') === 'var(--s-0)' && decl(lst, 'margin') === 'var(--s-0)' && decl(lst, 'list-style') === 'none',
     `4 listes du catalogue remises à zéro (marge ${decl(lst, 'margin')}, retrait ${decl(lst, 'padding')}, puces ${decl(lst, 'list-style')}) : plus de retrait de 40 px par défaut sous l'en-tête`);
@@ -145,17 +149,11 @@ for (const lang of ['fr', 'en']) {
   const inp = $('#main .c-cat-q input'); inp.value = lang === 'fr' ? 'serpent' : 'snake'; inp.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(30);
   ok($('#main .c-cat-none') && $('#main #g-fun').open && /^(Aucune simulation pour cette recherche|No simulation for this search)/.test(txt($('#main .c-cat-none'))), `3 ${lang} recherche « ${inp.value} » (détente seulement) : « ${txt($('#main .c-cat-none'))} », détente ouverte`);
   inp.value = ''; inp.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(30);
-  /* 5. barre latérale de #outils par thème */
+  /* 5. barre latérale de #outils par thème : supprimée au lot 3 de la V3 (navigation par univers, qa/v3-shell-check.mjs) ;
+     le filtre par thème du catalogue reste (sections 2 à 4 et 6) */
   await B.go('outils');
-  const tools = ids('outils'), withT = THEMES.filter(k => n('outils', k));
-  const G = $$('#sb-b details.c-sb-g'), names = G.map(x => txt(x.querySelector('summary')));
-  ok(names.join('|') === withT.map(k => TH[k]).join('|') && G.every((x, i) => [...x.querySelectorAll('.c-sb-l')].every(a => a.dataset.sj === withT[i])) && $$('#sb-b details .c-sb-l').map(a => a.getAttribute('href').slice(1)).sort().join() === [...tools].sort().join(),
-    `5 ${lang} barre latérale de #outils : ${G.length} groupes par thème (${names.join(', ')}), chaque outil sous son thème, les ${tools.length} outils`);
-  ok(!/Vérifier|Évaluer|Préparer|Expérimenter|\bCheck\b|\bAssess\b|\bPrepare\b|\bExperiment\b/.test(txt($('#sb-b'))) && !/gTool|TGRP/.test(rd('v2/nav.js')), `5 ${lang} plus d'anciennes familles (Vérifier / Évaluer / Préparer / Expérimenter)`);
-  const rail = $$('#sb .c-rail-l a').slice(1).map(a => a.querySelector('svg').innerHTML);
-  ok(rail.length === withT.length && new Set(rail).size === rail.length, `5 ${lang} rail : une icône distincte par groupe de thème (${rail.length})`);
+  ok(!$('#sb') && !$('#sb-b'), `5 ${lang} plus de barre latérale (lot 3 de la V3)`);
   click(w, $('#main .c-cat-chip[data-th="failles"]')); await sleep(30);
-  ok($$('#sb-b details.c-sb-g:not([hidden])').map(x => txt(x.querySelector('summary'))).join() === TH.failles, `5 ${lang} filtre « ${TH.failles} » : la barre latérale ne garde que ce groupe`);
   /* 6. annonce du thème partagé, d'une rubrique à l'autre */
   for (const p of ['jeux', 'articles', 'fiches', 'outils']) {
     await B.go(p);
@@ -164,8 +162,8 @@ for (const lang of ['fr', 'en']) {
       `6 ${lang} #${p} : thème gardé annoncé en tête, « ${txt(A)} »`);
   }
   const btn = $('#main .c-cat-sj button'); btn.focus(); click(w, btn); await sleep(30);
-  ok(!$('#main .c-cat-sj') && $('#main .c-cat-chip[data-th="all"][aria-pressed="true"]') && d.activeElement === $('#main .c-cat-chip[data-th="all"]') && $$('#main .c-cat-card').length === ids('outils').length && $('#sujet').value === 'all' && JSON.parse(w.localStorage.getItem('cyber-nav')).sj === 'all',
-    `6 ${lang} « ${txt(btn)} » : thème effacé partout (Sujet, réglage), liste complète, focus sur « ${txt($('#main .c-cat-chip[data-th="all"]'))} »`);
+  ok(!$('#main .c-cat-sj') && $('#main .c-cat-chip[data-th="all"][aria-pressed="true"]') && d.activeElement === $('#main .c-cat-chip[data-th="all"]') && $$('#main .c-cat-card').length === ids('outils').length && JSON.parse(w.localStorage.getItem('cyber-nav')).sj === 'all',
+    `6 ${lang} « ${txt(btn)} » : thème effacé partout (réglage cyber-nav), liste complète, focus sur « ${txt($('#main .c-cat-chip[data-th="all"]'))} »`);
   ok(B.errors.length === 0 && !B.net.some(u => !u.startsWith('local ')), `8 ${lang} aucune erreur JS, aucune requête hors du site ${B.errors.slice(0, 2).join(' | ')}`);
   B.w.close();
   /* 6. au chargement, avec un thème mémorisé */
@@ -180,11 +178,8 @@ for (const lang of ['fr', 'en']) {
 
 /* ====================================================================== 6. contraste de l'annonce ; pages statiques */
 {
-  const TOK = rd('v2/tokens.css');
-  const decls = rule => { const o = {}; for (let i = 0; i < rule.style.length; i++) { const k = rule.style[i]; o[k] = rule.style.getPropertyValue(k).trim(); } return o; };
-  const bl = { base: {}, dark: {} };
-  for (const r of cssom.parse(TOK).cssRules) if (r.type === 1) { const s = r.selectorText; if (s.trim() === '.v2') bl.base = decls(r); else if (/data-theme="dark"/.test(s)) bl.dark = decls(r); else if (/data-space="pratique"/.test(s) && s.startsWith('.v2[')) bl.prat = decls(r); }
-  const env = (th, sp) => Object.assign({}, bl.base, th === 'dark' ? bl.dark : {}, sp === 'pratique' ? bl.prat : {});
+  /* lot 3 de la V3 (V3-10) : jetons v2 en alias de v3/tokens.css, table par qa/v3-env.mjs */
+  const env = (th, sp) => v2Env(th, sp);
   const res = (E, v, k = 0) => v.replace(/var\(\s*(--[\w-]+)\s*\)/g, (m, x) => k > 20 ? m : res(E, E[x] || 'MANQUANT', k + 1));
   const col = s => { s = s.trim(); let m = /^#([0-9a-f]{6})$/i.exec(s); if (m) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)).concat(1); m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*(?:[/,]\s*([\d.]+))?\s*\)$/i.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
   const over = (f, b) => [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);
@@ -238,7 +233,7 @@ const FALLBACK = { accueil: [117619, 148950], articles: [126816, 158015], fiches
 {
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]), idx = rd('index.html'), nf = rd('404.html');
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(nf).length > 0 && vs(nf).every(v => v === VER), `8 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(nf).length})`);
-  const LOT = ['v2/catalogue.js', 'v2/catalogue.css', 'v2/nav.js', 'v2/fiches-fr.js', 'v2/fiches-en.js'].map(rd).join('\n');
+  const LOT = ['v2/catalogue.js', 'v2/catalogue.css', 'v2/fiches-fr.js', 'v2/fiches-en.js'].map(rd).join('\n');   /* lot 3 de la V3 : v2/nav.js supprimé */
   ok(!/\bAYS\b/.test(LOT) && !/\d+[,.]\d{2}\s*(\$|€)|\b(tarif|prix|price)\b/i.test(LOT), '8 ni « AYS », ni prix dans les fichiers du lot');
 }
 

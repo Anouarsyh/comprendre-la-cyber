@@ -1,4 +1,5 @@
 /* Contrôle du lot « site installable et lisible hors ligne » :
+   Lot 3 de la V3 (V3-10) : theme-color ivoire #F7F6F2 (palette V3) au lieu de #f6f4ef.
    manifest et icônes, CSP, sw.js (logique de cache simulée : pages réseau d'abord, fichiers cache d'abord,
    versionnage, nettoyage, bornes, ce qui n'est jamais gardé), pwa.js dans jsdom (FR et EN, sans erreur),
    texte de la page Confidentialité, pages statiques.
@@ -49,7 +50,7 @@ ok((C['manifest-src'] || []).join(' ') === "'self'" && (C['worker-src'] || []).j
 ok((C['script-src'] || []).join(' ') === "'self'" && (C['default-src'] || []).join(' ') === "'self'" && !/unsafe-eval|\*/.test(JSON.stringify(C)), 'CSP index.html : script-src et default-src restent à self, rien de nouveau');
 const hosts = JSON.stringify(C).match(/https:\/\/[^"']+/g) || [];
 ok(hosts.length === 0, `CSP index.html : aucun domaine tiers (classement public retiré le 19 déc. 2026) ${hosts.join(' ')}`);
-ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html) && /<meta name="theme-color" content="#f6f4ef">/.test(html), 'index.html : lien manifest et theme-color');
+ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html) && /<meta name="theme-color" content="#F7F6F2">/.test(html), 'index.html : lien manifest et theme-color');
 ok(/<script src="pwa\.js\?v=[^"]+"><\/script>/.test(html) && /<link rel="stylesheet" href="pwa\.css\?v=[^"]+">/.test(html), 'index.html : pwa.js et pwa.css chargés');
 ok(/<link rel="manifest" href="\/comprendre-la-cyber\/manifest\.webmanifest">/.test(nf) && /<meta name="theme-color"/.test(nf), '404.html : lien manifest (chemin du dépôt) et theme-color');
 const C4 = csp(nf); ok(!C4['manifest-src'] || C4['manifest-src'].includes("'self'"), '404.html : la CSP permet le manifest (default-src self)');

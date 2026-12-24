@@ -1,4 +1,4 @@
-/* ========================================================= Site installable et lisible hors ligne (détail : ARCHITECTURE.md) */
+/* pwa.js · enregistrement du service worker (sw.js?v=) et bouton discret « Installer le site » du pied de page : ARCHITECTURE.md. */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -7,18 +7,15 @@ const TX = {fr: {inst: 'Installer le site', lbl: 'Installer le site sur cet appa
             en: {inst: 'Install the site', lbl: 'Install the site on this device, to open it like an app and reread pages you have already read offline'}};
 const L = () => (window.CY && CY.LANG === 'en') ? 'en' : 'fr';
 
-/* ---------- version de la publication ---------- */
 function version(){
   const from = el => { try { return el ? new URL(el.getAttribute('src') || el.getAttribute('href'), location.href).searchParams.get('v') : null; } catch(e){ return null; } };
   const v = from(document.querySelector('script[src*="app.js?v="]')) || from(document.querySelector('link[rel="stylesheet"][href*="style.css?v="]')) || from(me) || '0';
   return /^[\w.-]{1,40}$/.test(v) ? v : '0';
 }
-/* adresse de base : le dossier de ce script (ex. /comprendre-la-cyber/), pour rester dans le bon chemin */
 function base(){
   try { return new URL('./', me && me.src ? me.src : location.href).href; } catch(e){ return './'; }
 }
 
-/* ---------- enregistrement ---------- */
 function register(){
   try {
     const b = base();
@@ -27,10 +24,9 @@ function register(){
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:'){
   if (document.readyState === 'complete') register();
-  else window.addEventListener('load', register, {once: true});   // après l'affichage, pour ne pas le ralentir
+  else window.addEventListener('load', register, {once: true});
 }
 
-/* ---------- bouton discret « Installer le site » ---------- */
 let deferred = null;
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e){ return false; } };
 function button(){
@@ -57,5 +53,5 @@ function refresh(){
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; refresh(); });
 window.addEventListener('appinstalled', () => { deferred = null; refresh(); });
-if (window.CY && Array.isArray(CY.hooks)) CY.hooks.push(refresh);   // langue changée : libellé à jour
+if (window.CY && Array.isArray(CY.hooks)) CY.hooks.push(refresh);
 })();

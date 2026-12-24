@@ -658,7 +658,7 @@ EN.CHAIN = [
 /* lot F6 : textes d'interface anglais sortis d'ui-text.js (seuls tools et games y restent, complétés par app.js) : chargés seulement
    en anglais, avant le premier affichage (app.js, needEn) ; une clé déjà posée par app.js ou un module garde sa valeur. */
 const EN_UI = {
-  nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Switch theme', langLbl:'Language', loading:'Loading…',
+  nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Change the display', langLbl:'Language', loading:'Loading…',
   sep:': ', oC:'Understand', oP:'Practise', read:'Read', min:'min', open:'Open', all:'All',
   heroA:'Cybersecurity,', heroB:'without the fog.',
   allArt:'All articles',
@@ -694,7 +694,7 @@ const EN_UI = {
 /* lot F6 : compléments anglais venus de app.js (même ordre ; le dernier l’emporte) */
 Object.assign(EN_UI,
 {
-  themes:[['light','Light','Light background, dark text'],['dark','Dark','Dark and understated, orange accent'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
+  themes:[['light','Light','Ivory background, ink text'],['dark','Dark','Ink background, ivory text']], themeLbl:'Display',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]},
 { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] },
@@ -717,7 +717,10 @@ Object.assign(EN_UI,
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 },
-{nv:['Start here','Read','Tools','Games','Help'], menuO:'Open the menu', srchV:'Search…', srchL:'Search the site', updOn:'Updated', nextC:'Next up', fRub:'Sections', fRes:'Resources'},
+{nv:['Home','Understand','Practise','Search','Help'], menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
+  updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
+  uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',

@@ -1,11 +1,4 @@
-/* =========================================================
-   Contact, mentions légales et confidentialité.
-   - #contact : coordonnées (email affiché au clic, LinkedIn, GitHub) ;
-   - #mentions-legales et #confidentialite : décrivent le fonctionnement réel du site.
-   Rien n’est envoyé ni enregistré par ce module : pas de requête réseau, pas de stockage
-   (sauf l’effacement, à la demande, des réglages gardés dans ce navigateur).
-   Les champs personnels (nom, ville, email) sont masqués tant qu’ils sont vides.
-   ========================================================= */
+/* pro.js · pages Contact (adresse au clic), Mentions légales et Confidentialité (liste des clés du stockage local) : ARCHITECTURE.md. Commentaires détaillés retirés au lot 3 de la V3 (budget de poids, V3-15). */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
@@ -14,12 +7,10 @@ const $ = s => document.querySelector(s);
 const L = () => CY.LANG;
 const S = k => CY.S(k);
 const SITE_ = () => (typeof SITE !== 'undefined' ? SITE : {});
-/* typographie française : espace insécable avant « : » et dans les guillemets, espace fine avant « ; ! ? » */
 const typo = x => x.replace(/ :/g, ' :').replace(/ ([;!?])/g, ' $1').replace(/« /g, '« ').replace(/ »/g, ' »');
 const deep = v => typeof v === 'string' ? typo(v) : typeof v === 'function' ? (...a) => deep(v(...a)) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
 const okMail = e => /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(e || ''));
 const email = () => okMail(SITE_().email) ? SITE_().email : '';
-/* profils publics : seulement des adresses https sur le bon domaine (sinon la ligne reste masquée) */
 const okUrl = (u, re) => { u = String(u || '').trim(); return re.test(u) && !/["'<>\s]/.test(u) ? u : ''; };
 const linkedin = () => okUrl(SITE_().linkedin, /^https:\/\/(www\.)?linkedin\.com\//);
 const github = () => okUrl(SITE_().github, /^https:\/\/github\.com\//);
@@ -27,14 +18,12 @@ const hasContact = () => !!(email() || linkedin() || github());
 const MSG_MIN = 20, MSG_MAX = 1500;
 const UPDATED = {fr: '19 décembre 2026', en: '19 December 2026'};
 
-/* ---------- icônes (24 × 24, trait seul, même épaisseur et mêmes bouts arrondis que les autres) ---------- */
 Object.assign(ICONS, {
   'confidentialite': '<path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10V5.6z"/><rect x="9" y="11" width="6" height="5" rx="1.2"/><path d="M10.3 11V9.7a1.7 1.7 0 0 1 3.4 0V11"/>',
   'pro-notrack': '<path d="m3 3 18 18"/><path d="M10.6 6.1Q11.3 6 12 6c5 0 8.5 4 9.5 6-.4.9-1.3 2.2-2.6 3.4M6.6 7.6C4.6 8.9 3.1 10.8 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   'pro-local': '<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m9.5 10.5 2 2 3.5-3.5"/>'
 });
 
-/* ---------- textes ---------- */
 const TX = {
  fr: {
   mailShow: 'Afficher l’adresse email', mailCopy: 'Copier l’adresse', mailCopied: 'Adresse copiée dans le presse-papiers.',
@@ -74,8 +63,8 @@ const TX = {
   upd: d => `<p>Cette politique peut évoluer avec le site. Dernière mise à jour : ${d}.</p>`,
   kCols: ['Clé', 'À quoi elle sert', 'Dans ce navigateur'], kYes: 'présente', kNo: 'absente',
   keys: {
-   'cyber-theme': 'Thème choisi (Clair, Sombre, Auto ou Terminal).',
-   'cyber-nav': 'Réglages de la navigation : barre latérale repliée ou non, sujet choisi dans la barre latérale.',
+   'cyber-theme': 'Affichage choisi (Clair, Sombre ou Auto).',
+   'cyber-nav': 'Thème choisi dans le filtre des catalogues (articles, fiches, outils, jeux).',
    'cyber-lang': 'Langue choisie (français ou anglais).',
    'cyber-risques-v1': 'Votre registre des risques (outil « Registre et matrice des risques »).',
    'cyber-risques-modifie': 'Indique que vous avez modifié le registre d’exemple.',
@@ -150,8 +139,8 @@ const TX = {
   upd: d => `<p>This policy may change along with the site. Last updated: ${d}.</p>`,
   kCols: ['Key', 'What it is for', 'In this browser'], kYes: 'present', kNo: 'absent',
   keys: {
-   'cyber-theme': 'Chosen theme (Light, Dark, Auto or Terminal).',
-   'cyber-nav': 'Navigation settings: whether the sidebar is collapsed, and the topic chosen in the sidebar.',
+   'cyber-theme': 'Chosen display (Light, Dark or Auto).',
+   'cyber-nav': 'Topic chosen in the catalogue filter (articles, cheat sheets, tools, games).',
    'cyber-lang': 'Chosen language (French or English).',
    'cyber-risques-v1': 'Your risk register (“Risk register and matrix” tool).',
    'cyber-risques-modifie': 'Records that you edited the example register.',
@@ -192,14 +181,9 @@ const TX = {
 const CACHE = {};
 const tx = k => { const l = L(); CACHE[l] = CACHE[l] || (l === 'fr' ? deep(TX.fr) : TX.en); return CACHE[l][k]; };
 
-/* libellé du type « Page » dans la recherche */
-UI.fr.typ.page = 'Page'; if (UI.en.typ) UI.en.typ.page = 'Page';   /* lot F6 : en anglais, typ arrive avec data-en.js */
+UI.fr.typ.page = 'Page'; if (UI.en.typ) UI.en.typ.page = 'Page';
 
 
-/* ---------- email affiché au clic ----------
-   L’adresse n’est jamais écrite dans le HTML de la page : le bouton l’assemble au clic
-   (partie locale + domaine, lus dans SITE.email), puis affiche un lien mailto: et un bouton « Copier ».
-   Limite : l’adresse reste lisible dans data.js ; cela freine seulement les robots qui lisent les pages. */
 let mailN = 0;
 const mailWidget = () => { if (!email()) return ''; const n = ++mailN; return `<div class="pro-mail" data-mail><button type="button" class="btn-2 pm-show" aria-expanded="false" aria-controls="pm-o-${n}" aria-describedby="pm-h-${n}">${svgi('email')}<span>${tx('mailShow')}</span></button><div class="pm-out" id="pm-o-${n}" hidden></div><p class="pm-h" id="pm-h-${n}">${tx('mailHint')}</p><p class="pm-st" role="status" aria-live="polite"></p></div>`; };
 function bindMail(root){
@@ -228,7 +212,6 @@ function bindMail(root){
   });
 }
 
-/* ---------- #contact : coordonnées (email affiché au clic, LinkedIn, GitHub) ---------- */
 function contactView(){
   const t = CY.t, li = linkedin(), gh = github(), bare = u => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
   const items = [
@@ -236,14 +219,12 @@ function contactView(){
     li ? ['linkedin', 'LinkedIn', `<a href="${esc(li)}" rel="noopener noreferrer" aria-label="${esc(tx('liOpen'))}">${esc(bare(li))}</a>`] : null,
     gh ? ['github', 'GitHub', `<a href="${esc(gh)}" rel="noopener noreferrer" aria-label="${esc(tx('ghOpen'))}">${esc(bare(gh))}</a>`] : null
   ].filter(Boolean);
-  /* lot R7 : en-tête commun, page neutre ; h1 puis h2 (plus de saut vers h3) */
   return phead(-1, t('coK'), t('coT'), items.length ? t('coL') : '') +
   `<div class="wrap pg-b">${items.length ? `<ul class="co-l">${items.map(([ic, h, b]) => `<li>${icon(ic)}<h2>${h}</h2><div class="pc-v">${b}</div></li>`).join('')}</ul>` : `<p class="muted">${t('coSoon')}</p>`}
   <section class="co-tips" aria-labelledby="co-t"><h2 id="co-t">${t('coTips')}</h2><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></section></div>`;
 }
 CY.route('contact', contactView, () => bindMail($('#main')));
 
-/* ---------- pages légales ---------- */
 function publisher(){
   const s = SITE_(), m = email(), city = S('ville');
   if (!s.nom) return `<p>${tx('pubNone')}</p>`;
@@ -274,7 +255,6 @@ function legalPage(kind){
 function initLegal(){
   const m = $('#main');
   bindMail(m);
-  /* sommaire : les ancres # sont réservées au routeur, on fait défiler jusqu’à la section sans changer l’adresse */
   m.querySelectorAll('.lg-toc a[data-to]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const h = document.getElementById(a.dataset.to); if (!h) return;
@@ -304,7 +284,6 @@ function initLegal(){
 CY.route('mentions-legales', () => legalPage('mentions'), initLegal);
 CY.route('confidentialite', () => legalPage('privacy'), initLegal);
 
-/* ---------- recherche : les pages, avec leur texte ---------- */
 CY.addPages(() => {
   const P = tx('pageT'), strip = h => String(h).replace(/@\w+/g, ' ');
   return [
@@ -312,6 +291,5 @@ CY.addPages(() => {
     ['confidentialite', P.privacy, tx('pL'), [...tx('pSum').flat(), ...tx('pSec').map(([h, b]) => h + ' ' + strip(b))].join(' ')]
   ];
 });
-/* présent = module exécuté (lazy.js : data-ready) */
 CY.PRO = {bindMail};
 })();

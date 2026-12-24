@@ -1,4 +1,5 @@
 /* Contrôle jsdom du lot jeux 1, FR et EN :
+      Lot 3 de la V3 (V3-10) : la coque change (deux univers, panneau d'univers, tiroir, barre du bas Accueil / Comprendre / Pratiquer / Recherche / Aide) ; le lien vers les jeux est cherché dans le panneau Pratiquer, le tiroir et le pied de page.
    - chargement à la demande : rien de nouveau sur l’accueil ; game-verif.js, game-motsmeles.js et game-chaine.js
      (et leurs feuilles de style) chargés seulement sur leur page ; three.js jamais chargé sans demande ;
    - « Vérifier avant d’agir » : 14 scénarios par niveau, mêmes réponses FR/EN, contenu fictif (domaines .example,
@@ -82,7 +83,7 @@ for (const lang of ['fr', 'en']) {
   ok(!$('#main a[href="#jeu-verifier"].card'), `${lang} accueil : la vitrine des jeux garde ses quatre cartes`);
   ok(/mots mêlés|word search/.test($('#main').textContent) || !!$('#main a[href="#jeux"], #main a[href="#jeux-detente"]'), `${lang} accueil : les jeux (dont les mots mêlés) sont accessibles depuis l’accueil`);
   /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
-  ok($('#foot-cols a[href="#jeux"]') && $('#tabbar a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} menu, barre basse et pied de page : lien vers la rubrique Jeux`);
+  ok($('#foot-cols a[href="#jeux"]') && $('#tiroir a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
 
   /* ---------- 1. hub Jeux ---------- */
   await go('jeux');

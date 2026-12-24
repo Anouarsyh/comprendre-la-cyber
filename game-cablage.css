@@ -50,7 +50,7 @@
 .cb-msg{text-align:center}
 .cb-won{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:10px;padding:14px 18px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--a2) 45%,var(--line));background:color-mix(in srgb,var(--a2) 9%,var(--card))}
 .cb-won p{margin:0;flex:1 1 260px}
-.cb-rec{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:var(--r-pill);font:600 12.5px/1.6 var(--mono);color:var(--c1t);background:var(--c1)}
+.cb-rec{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:var(--r-ctl);font:600 12.5px/1.6 var(--mono);color:var(--c1t);background:var(--c1)}
 .cb-tip{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--a1);border-radius:0 10px 10px 0;background:var(--panel);font-size:14.5px;color:var(--mute)}
 
 /* Jour : des câbles un peu plus marqués sur fond clair */

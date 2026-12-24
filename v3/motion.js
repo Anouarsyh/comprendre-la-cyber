@@ -1,28 +1,17 @@
-/* =========================================================================
-   v3/motion.js · Refonte V3, lot 2 « Fondations visuelles » (24 déc. 2026)
-   Petit module de mouvement, sans dépendance. N'est chargé par aucune page actuelle (seulement #kit-v3).
-   1. transition(update, {type})  : change de vue avec document.startViewTransition si le navigateur le sait,
-                                    sinon applique le changement puis un simple fondu ; rien du tout sous mouvement réduit.
-                                    type « page » (défaut) ou « univers » (passage Comprendre ↔ Pratiquer).
-   2. reveal(racine)              : révélation au défilement des blocs [data-reveal] SITUÉS SOUS L'ÉCRAN au chargement,
-                                    par IntersectionObserver. Sans script, sans l'API ou sous mouvement réduit : tout est
-                                    visible d'emblée. Un bloc reçoit le focus ou la page s'imprime : il est révélé aussitôt.
-                                    Jamais sur le texte de lecture (règle de DESIGN-SYSTEM.md).
-   3. reduced()                   : vrai si l'appareil demande moins de mouvement.
-   Expose window.CYMotion. Aucune requête réseau, aucun stockage, aucun style en ligne écrit.
-   ========================================================================= */
+/* v3/motion.js · Refonte V3 : mouvement sans dépendance, branché sur le routeur au lot 3. Expose window.CYMotion :
+   transition(maj, {type}) : View Transitions si présentes (type page, univers ou theme), sinon fondu court ; rien sous mouvement réduit.
+   reveal(racine) : seuls les blocs [data-reveal] situés sous l'écran attendent (IntersectionObserver) ; sans l'API, sous mouvement
+   réduit, au focus ou à l'impression, tout est visible (V3-13). reduced() : l'appareil demande moins de mouvement.
+   Aucune requête, aucun stockage, aucun style en ligne. Charte : docs/redesign/DESIGN-SYSTEM.md § 9 */
 (function () {
 'use strict';
 if (typeof window === 'undefined' || typeof document === 'undefined') return;
-
 const RM = '(prefers-reduced-motion: reduce)';
 function reduced() {
   try { return !!(window.matchMedia && window.matchMedia(RM).matches); } catch (e) { return false; }
 }
-
-/* ---------- 1. Transitions de vue ---------- */
 function transition(update, opts) {
-  const type = opts && opts.type === 'univers' ? 'univers' : 'page';
+  const type = opts && /^(univers|theme)$/.test(opts.type) ? opts.type : 'page';
   const target = (opts && opts.target) || document.getElementById('main');
   const run = () => { try { update(); } catch (e) { console.error('[CYMotion]', e); } };
   if (reduced()) { run(); return Promise.resolve(); }
@@ -35,18 +24,15 @@ function transition(update, opts) {
     const done = t && t.finished ? t.finished : Promise.resolve();
     return done.catch(() => {}).then(() => root.removeAttribute('data-vt'));
   }
-  /* Repli : la vue change d'abord, puis un fondu court sur la zone principale (classe de components.css) */
   run();
-  if (target && target.classList) {
+  if (type !== 'theme' && target && target.classList) {
     target.classList.remove('cc-fondu');
-    void target.offsetWidth;   // relance l'animation si elle vient de jouer
+    void target.offsetWidth;
     target.classList.add('cc-fondu');
     target.addEventListener('animationend', () => target.classList.remove('cc-fondu'), { once: true });
   }
   return Promise.resolve();
 }
-
-/* ---------- 2. Révélation au défilement ---------- */
 let io = null;
 const show = el => { el.classList.remove('cc-reveal-attente'); el.classList.add('cc-reveal-in'); if (io) io.unobserve(el); };
 function reveal(root) {
@@ -59,17 +45,14 @@ function reveal(root) {
   for (const el of items) {
     if (el.classList.contains('cc-reveal-in')) continue;
     const top = el.getBoundingClientRect ? el.getBoundingClientRect().top : 0;
-    if (!h || top < h) continue;   // déjà à l'écran (ou taille inconnue) : on ne cache rien
+    if (!h || top < h) continue;
     el.classList.add('cc-reveal-attente');
     io.observe(el); n++;
   }
   return n;
 }
-/* Un bloc encore en attente qui reçoit le focus (clavier) est révélé tout de suite ; à l'impression, tout l'est. */
 document.addEventListener('focusin', e => { const el = e.target && e.target.closest && e.target.closest('.cc-reveal-attente'); if (el) show(el); });
 window.addEventListener('beforeprint', () => document.querySelectorAll('.cc-reveal-attente').forEach(show));
-/* L'appareil passe en mouvement réduit en cours de visite : tout ce qui attendait apparaît. */
 try { const mq = window.matchMedia && window.matchMedia(RM); if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (mq.matches) document.querySelectorAll('.cc-reveal-attente').forEach(show); }); } catch (e) {}
-
 window.CYMotion = { transition, reveal, reduced };
 })();

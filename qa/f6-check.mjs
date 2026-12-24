@@ -27,8 +27,10 @@
    9. accessibilité : contrastes AA des verdicts (clair, sombre), feuilles du lot sans animation hors « réduire les animations »
    10. poids (méthode de qa/f5-check.mjs) : aucune page plus lourde à l'ouverture qu'en f89455c en FR ; EN et nouveaux outils notés
    11. aucune erreur JS sur 36 routes FR et EN ; aucune requête hors du site ; ?v= ; CSP ; ni « AYS », ni prix, ni traceur
+   Lot 3 V3 : data-space → data-univers (« pratiquer ») ; contrastes de la section 9 lus via qa/v3-env.mjs (jetons V3).
    NE MESURE PAS : la mise en page réelle (positions, retours à la ligne), un lecteur d'écran, un vrai téléphone, l'impression. */
 import { ROOT } from './site.mjs';
+import { v2Env, resolveVar } from './v3-env.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -40,7 +42,7 @@ let fail = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; return c; };
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241900', BASE = 'f89455c';   /* lot F7 : nouvelle version */
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */, BASE = 'f89455c';   /* lot F7 : nouvelle version */
 const idx = rd('index.html');
 const TOOLS = ['outil-risques', 'outil-vulns', 'outil-mdp', 'outil-labo', 'outil-entetes', 'outil-diagnostic', 'outil-email', 'outil-radiographie', 'outil-plan', 'outil-3d', 'outil-hygiene', 'outil-recuperation'];
 const atBase = f => { try { return execFileSync('git', ['-C', ROOT, 'show', `${BASE}:${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch { return null; } };
@@ -123,7 +125,7 @@ for (const lang of ['fr', 'en']) {
     const root = $('#main .c-t6');
     if (!root) { bad.order.push(id + ' (pas de .c-t6)'); B.w.close(); continue; }
     const kids = [...root.children].map(c => c.id || [...c.classList].find(k => k === 'c-t6-hd') || c.className);
-    if (kids.join() !== ORDER.join() || root.dataset.space !== 'pratique' || !root.classList.contains('v2')) bad.order.push(`${id} (${kids.join(' ')})`);
+    if (kids.join() !== ORDER.join() || root.dataset.univers !== 'pratiquer' || !root.classList.contains('v2')) bad.order.push(`${id} (${kids.join(' ')})`);
     if ($$('#main h1').length !== 1 || !$('.c-t6-hd nav.crumbs') || $$('.c-t6-meta li').length < 3) bad.order.push(id + ' (en-tête)');
     const lead = txt($('#t6-ctx')), n = (lead.match(/[.!?…](?=\s|$)/g) || []).length;
     if (!lead || n > 2) bad.lead.push(`${id} (${n})`);
@@ -397,9 +399,9 @@ for (const lang of ['fr', 'en']) {
 
 /* ====================================================================== 9. accessibilité : contrastes des verdicts, mouvement */
 {
-  const tok = rd('v2/tokens.css');
-  const block = sel => { const i = tok.indexOf(sel + ' {'); if (i < 0) return {}; const b = tok.slice(i, tok.indexOf('\n}', i)); return Object.fromEntries([...b.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()])); };
-  const L0 = block('.v2'), DK = { ...L0, ...block('.v2:is([data-theme="dark"], [data-theme="terminal"])') }, PR = block('.v2[data-space="pratique"], .v2 [data-space="pratique"]');
+  /* lot 3 V3 : v2/tokens.css n'est plus qu'une couche d'alias ; table résolue par qa/v3-env.mjs (univers Pratiquer) */
+  const strip = E => Object.fromEntries(Object.entries(E).map(([k, v]) => [k.replace(/^--/, ''), resolveVar(E, v)]));
+  const L0 = strip(v2Env('light', 'pratiquer')), DK = strip(v2Env('dark', 'pratiquer')), PR = {};
   const res = (T, v, n = 0) => { const m = /^var\(--([\w-]+)\)$/.exec(v); return m && n < 9 ? res(T, T[m[1]], n + 1) : v; };
   const rgb = v => { let m = /^#([0-9a-f]{6})$/i.exec(v); if (m) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)).concat(1); m = /^rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)(?:\s*[/,]\s*([\d.]+))?\)$/.exec(v); return m ? [+m[1], +m[2], +m[3], m[4] ? +m[4] : 1] : null; };
   const over = (f, b) => f[3] >= 1 ? f : [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);

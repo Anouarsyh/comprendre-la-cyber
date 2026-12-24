@@ -11,7 +11,11 @@ const LIST = {
   jeux: () => [...CY.GAMES(), ...CY.FUN()].map(x => x.id)
 };
 const Q = {articles:'', fiches:'', outils:'', jeux:''};
-const sj = () => CY.NAV && CY.NAV.sj ? CY.NAV.sj() : 'all';
+/* lot 3 de la V3 : la barre latérale et son « Sujet » sont supprimés ; le filtre par thème reste ici, mémorisé dans la même clé
+   versionnée qu'avant (cyber-nav, {v:1, sj}), lue et validée à chaque fois */
+const THM = () => Object.fromEntries((CY.THEMES || []).map(k => [k, 1]));
+const sj = () => { const o = CY.store.get('cyber-nav', null); return o && typeof o === 'object' && o.v === 1 && THM()[o.sj] ? o.sj : 'all'; };
+const setSj = k => { CY.store.set('cyber-nav', {v: 1, sj: THM()[k] ? k : 'all'}); document.dispatchEvent(new CustomEvent('cy-sujet')); };
 const one = s => { s = String(s || ''); const m = /^[\s\S]+?[.!?…](?=\s+[A-ZÀ-ÖØ-Þ«“"]|$)/.exec(s); return m ? m[0] : s; };
 function info(id){
   const x = CY.item(id), f = CY.FICHE(id); if (!x || !f) return null;
@@ -69,7 +73,7 @@ const HEAD = {
 };
 function view(p){
   const [k, tt, lead] = HEAD[p](), {R, h, status, kept} = results(p), lire = p === 'articles' || p === 'fiches';
-  return `<div class="v2 c-cat" data-space="${lire ? 'principal' : 'pratique'}"><header class="c-cat-hd">${CY.crumbs(tt)}<p class="c-cat-k">${esc(k)}</p><h1 class="c-cat-h1">${esc(tt)}</h1><p class="c-cat-l">${esc(lead)}</p>${lire ? CY.lireTabs(p) : ''}</header>
+  return `<div class="v2 c-cat" data-univers="${lire ? 'comprendre' : 'pratiquer'}"><header class="c-cat-hd">${CY.crumbs(tt)}<p class="c-cat-k">${esc(k)}</p><h1 class="c-cat-h1">${esc(tt)}</h1><p class="c-cat-l">${esc(lead)}</p>${lire ? CY.lireTabs(p) : ''}</header>
   <div class="c-cat-f"><label class="c-cat-q"><span>${esc(t('cSrch')[p])}</span><input type="search" value="${esc(Q[p])}" placeholder="${esc(t('cPh'))}" autocomplete="off"></label>
   <div class="c-cat-chips" role="group" aria-label="${esc(t('cThL'))}">${chips(R)}</div><div class="c-cat-kw" data-th="${R.th}">${kept}</div><p class="c-cat-n" role="status">${esc(status)}</p></div>
   <div class="c-cat-r">${h}</div>${p === 'outils' || p === 'fiches' ? `<p class="c-cat-fict">${esc(p === 'fiches' ? CY.MEMO.how() : t('cFict'))}</p>` : ''}</div>`;
@@ -91,14 +95,14 @@ function init(p){
   inp.addEventListener('input', () => { Q[p] = inp.value; upd(p); });
   m.addEventListener('click', e => {
     const b = e.target.closest('.c-cat-chip');
-    /* le réglage partagé change ; l'événement « cy-sujet » redessine la liste (et la barre latérale) */
-    if (b){ if (CY.NAV && CY.NAV.setSj) CY.NAV.setSj(b.dataset.th); return; }
+    /* le réglage change ; l'événement « cy-sujet » redessine la liste */
+    if (b){ setSj(b.dataset.th); return; }
     const x = e.target.closest('[data-x]'); if (!x) return;
     if (x.dataset.x === 'q'){ inp.value = Q[p] = ''; upd(p); inp.focus(); }
-    else { if (CY.NAV && CY.NAV.setSj) CY.NAV.setSj('all'); const a = m.querySelector('.c-cat-chip[data-th="all"]'); if (a) a.focus(); }
+    else { setSj('all'); const a = m.querySelector('.c-cat-chip[data-th="all"]'); if (a) a.focus(); }
   });
 }
-/* « Sujet » changé dans la barre latérale : la liste ouverte suit */
+/* filtre par thème changé : la liste ouverte suit */
 document.addEventListener('cy-sujet', () => { const h = CY.here(); const p = h.startsWith('jeux') ? 'jeux' : h; if (LIST[p] && document.querySelector('#main .c-cat')) upd(p); });
 CY.route('articles', () => view('articles'), () => init('articles'));
 CY.route('outils', () => view('outils'), () => init('outils'));

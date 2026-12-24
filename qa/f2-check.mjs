@@ -24,6 +24,8 @@
        cibles tactiles ≥ 44 px sur mobile (règles de v2/coque.css)
    13. poids de l'accueil (gzip niveau 9 des fichiers chargés au premier affichage) ≤ origin/main et ≤ 7c2d86e (lot F1)
    14. stockage : une seule clé nouvelle (cyber-nav), décrite dans la page Confidentialité ; CSP inchangée
+   Lot 3 de la V3 (V3-10) : la coque v2 est remplacée par la coque V3 ; les sections de forme 1, 2, 3, 4, 6, 9, 10 et 12 sont
+   désactivées ici (if (!V3)) et contrôlées par qa/v3-shell-check.mjs ; les sections de fond (5, 7, 8, 11, 13, 14) restent.
    NE MESURE PAS : le rendu réel (mise en page, flou, animations), le comportement d'un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -81,7 +83,10 @@ async function boot(lang, hash, { wide = true, store = {}, wait = 'h1' } = {}) {
 const key = (w, el, k, o = {}) => { const e = new w.KeyboardEvent('keydown', Object.assign({ key: k, bubbles: true, cancelable: true }, o)); el.dispatchEvent(e); return e; };
 const navStore = w => { try { return JSON.parse(w.localStorage.getItem('cyber-nav')); } catch { return null; } };
 
+const V3 = true, idx = rd('index.html');
+note('lot 3 de la V3 (V3-10) : la coque v2 (barre du haut à 5 rubriques, barre latérale, rail, tiroir, barre du bas, 4 thèmes, contrastes de v2/coque.css) est remplacée : sections 1, 2, 3, 4, 6, 9, 10 et 12 contrôlées par qa/v3-shell-check.mjs ; restent ici la palette, le fil d\'Ariane, « Contenu suivant », l\'aide, les erreurs JS, le poids et le stockage');
 /* ====================================================================== 1. index.html */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 const idx = rd('index.html');
 {
   const head = idx.slice(0, idx.indexOf('</head>'));
@@ -100,7 +105,9 @@ const idx = rd('index.html');
   ok(!/<script>(?!<\/script>)/.test(idx) && !/<script(?![^>]*\bsrc=)[^>]*>[^<]/.test(idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), '1 aucun script en ligne');
 }
 
+}
 /* ====================================================================== 2 et 3. ordinateur */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 const ROUTE_RUB = [['accueil', -1], ['debuter', 0], ['articles', 1], ['article-reperer-phishing', 1], ['fiches', 1], ['fiche-compte-pirate', 1], ['glossaire', 1], ['outils', 2], ['outil-vulns', 2], ['jeux', 3], ['jeu-phishing', 3], ['jeu-serpent', 3], ['aide', 4], ['a-propos', -1], ['contact', -1]];
 for (const lang of ['fr', 'en']) {
   const W = WANT[lang];
@@ -189,7 +196,9 @@ for (const lang of ['fr', 'en']) {
   dom.window.close();
 }
 
+}
 /* ====================================================================== 4. mobile */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 for (const lang of ['fr', 'en']) {
   const W = WANT[lang];
   const B = await boot(lang, 'outil-vulns', { wide: false });
@@ -240,6 +249,7 @@ for (const lang of ['fr', 'en']) {
   B.w.close();
 }
 
+}
 /* ====================================================================== 5. palette */
 for (const lang of ['fr', 'en']) {
   const W = WANT[lang];
@@ -297,6 +307,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 6. thème */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 {
   const B = await boot('fr', 'accueil');
   const { w, d, $, $$ } = B;
@@ -316,6 +327,7 @@ for (const lang of ['fr', 'en']) {
   E.w.close();
 }
 
+}
 /* ====================================================================== 7. fil d'Ariane, « Mis à jour le », « Contenu suivant » */
 for (const lang of ['fr', 'en']) {
   const W = WANT[lang];
@@ -364,6 +376,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 9. #kit */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'kit');
   for (let i = 0; i < 40 && !B.d.getElementById('kit'); i++) await sleep(100);
@@ -373,7 +386,9 @@ for (const lang of ['fr', 'en']) {
   B.w.close();
 }
 
+}
 /* ====================================================================== 10. pages statiques */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 {
   const files = execFileSync('bash', ['-c', 'ls "$1"/fr/*/index.html "$1"/en/*/index.html "$1"/fr/index.html "$1"/en/index.html 2>/dev/null', '_', ROOT], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const bad = [];
@@ -388,6 +403,7 @@ for (const lang of ['fr', 'en']) {
   ok(fs.existsSync(path.join(ROOT, 'fr/aide/index.html')) && fs.existsSync(path.join(ROOT, 'en/aide/index.html')) && /\/fr\/aide\/<\/loc>/.test(rd('sitemap.xml')), '10 page statique de l\'aide (FR, EN) et plan du site');
 }
 
+}
 /* ====================================================================== 11. 30 routes sans erreur */
 const ROUTES30 = ['accueil', 'debuter', 'articles', 'article-reperer-phishing', 'article-cycle-vulnerabilites', 'article-compte-pirate-premiere-heure', 'article-prompt-injection-ia', 'fiches', 'fiche-faux-message', 'fiche-sauvegardes',
   'glossaire', 'outils', 'outil-vulns', 'outil-mdp', 'outil-entetes', 'outil-email', 'outil-risques', 'outil-plan', 'outil-labo', 'jeux', 'jeux-pedagogiques', 'jeu-phishing', 'jeu-triage', 'jeu-ia', 'jeu-serpent', 'jeu-cesar',
@@ -413,6 +429,7 @@ for (const wide of [true, false]) {
 }
 
 /* ====================================================================== 12. contrastes et cibles */
+if (!V3) {   /* lot 3 de la V3 (V3-10) : section de forme de la coque v2, remplacée par qa/v3-shell-check.mjs */
 {
   const TOK = rd('v2/tokens.css'), OLD = rd('tokens.css');
   const decls = rule => { const o = {}; for (let i = 0; i < rule.style.length; i++) { const k = rule.style[i]; o[k] = rule.style.getPropertyValue(k).trim(); } return o; };
@@ -451,6 +468,7 @@ for (const wide of [true, false]) {
   ok(/@media \(max-width: 1023px\) and \(prefers-reduced-motion: reduce\)/.test(CQ) && /calm\(\)/.test(rd('app.js').slice(rd('app.js').indexOf('se cache en descendant'), rd('app.js').indexOf('se cache en descendant') + 400)), '12 mouvement réduit : la barre du haut ne se cache pas (CSS et script), durées à 0 (jetons)');
 }
 
+}
 /* ====================================================================== 13. poids de l'accueil */
 function weigh(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
@@ -494,7 +512,7 @@ function opener(dir) {
 }
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
-  note(`13 barre latérale v2/nav.js : ${gz('v2/nav.js')} o sur les rubriques (lot F4 : plus d'animation sur l'accueil)`);
+  /* lot 3 de la V3 : v2/nav.js (barre latérale) supprimé */
   note(`13 à l'ouverture de la palette : + ${gz('search.js') + gz('v2/palette.css')} o gzip (search.js ${gz('search.js')}, v2/palette.css ${gz('v2/palette.css')}) ; page #aide : + ${gz('aide.js')} o (aide.js) + ${gz('v2/aide.css')} o (v2/aide.css)`);
 }
 
@@ -504,8 +522,10 @@ function opener(dir) {
   ok(idx.includes(`content="${CSP}"`), '14 CSP de index.html inchangée');
   const keys = new Set(fs.readdirSync(ROOT).filter(f => f.endsWith('.js')).concat(fs.readdirSync(path.join(ROOT, 'v2')).filter(f => f.endsWith('.js')).map(f => 'v2/' + f)).flatMap(f => [...rd(f).matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
   const pro = rd('pro.js');
-  ok(keys.has('cyber-nav') && /'cyber-nav': 'Réglages de la navigation/.test(pro) && /'cyber-nav': 'Navigation settings/.test(pro), '14 clé cyber-nav (barre repliée, sujet) décrite en FR et EN dans la page Confidentialité');
-  ok(/v: ?1/.test(rd('v2/nav.js').slice(rd('v2/nav.js').indexOf('const navGet'), rd('v2/nav.js').indexOf('const navGet') + 300)) && rd('v2/nav.js').indexOf('const navGet') > 0, '14 cyber-nav versionnée (v:1) et relue par une fonction qui valide');
+  /* lot 3 de la V3 : la barre latérale est supprimée ; cyber-nav ne garde que le thème du filtre des catalogues (v2/catalogue.js) */
+  const cat = rd('v2/catalogue.js');
+  ok(keys.has('cyber-nav') && /'cyber-nav': 'Thème choisi dans le filtre/.test(pro) && /'cyber-nav': 'Topic chosen in the catalogue filter/.test(pro), '14 clé cyber-nav (thème du filtre des catalogues) décrite en FR et EN dans la page Confidentialité');
+  ok(/o\.v === 1/.test(cat) && /\{v: 1, sj:/.test(cat), '14 cyber-nav versionnée (v:1) et relue par une fonction qui valide (v2/catalogue.js)');
 }
 
 console.log(fail ? `✗ ${fail} échec(s)` : 'TOUT OK');

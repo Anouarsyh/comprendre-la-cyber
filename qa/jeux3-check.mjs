@@ -1,4 +1,5 @@
 /* Contrôle jsdom du lot jeux 3 « Pour les pros », FR et EN :
+      Lot 3 de la V3 (V3-10) : la coque change (deux univers, panneau d'univers, tiroir, barre du bas Accueil / Comprendre / Pratiquer / Recherche / Aide) ; le lien vers les jeux est cherché dans le panneau Pratiquer, le tiroir et le pied de page.
    - chargement à la demande : rien de nouveau sur l'accueil ni sur le hub ; game-triage.js, game-parefeu.js et anim-pros.js
      (et leurs feuilles de style) chargés seulement sur leurs pages ;
    - « Trier les failles » : jour 1 guidé, identifiants DEMO, 3 correctifs maximum, soir annoncé par aria-live, semaine complète,
@@ -83,7 +84,7 @@ for (const lang of ['fr', 'en']) {
   const FR = lang === 'fr';
   ok(NEW.every(f => !loaded(f)), `${lang} accueil : aucun nouveau fichier chargé (${LOADED.filter(f => NEW.includes(f.split('?')[0])).join(', ') || 'aucun'})`);
   /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
-  ok($('#foot-cols a[href="#jeux"]') && $('#tabbar a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} menu, barre basse et pied de page : lien vers la rubrique Jeux`);
+  ok($('#foot-cols a[href="#jeux"]') && $('#tiroir a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
 
   /* ---------- 1. hub ---------- */
   await go('jeux');

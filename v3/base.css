@@ -1,15 +1,6 @@
-/* =========================================================================
-   v3/base.css · Refonte V3, lot 2 « Fondations visuelles » (24 déc. 2026)
-   Reset léger, typographie, liens, focus, utilitaires de mise en page.
-   Tout est rangé sous .v3 (ou une classe cc-…) : ce fichier ne change rien aux pages actuelles.
-   Valeurs : v3/tokens.css uniquement. Charte : docs/redesign/DESIGN-SYSTEM.md
-   ========================================================================= */
-
-/* ---------- Polices hébergées sur le site (aucune police externe) ---------- */
+/* v3/base.css · Refonte V3 : socle sous .v3 (reset léger, typographie, liens, focus, mise en page). Valeurs : v3/tokens.css. Charte : docs/redesign/DESIGN-SYSTEM.md */
 @font-face { font-family: "Inter"; src: url(../fonts/inter-latin-var.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url(../fonts/instrument-serif-latin-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-
-/* ---------- Socle ---------- */
 .v3 {
   background: var(--bg);
   color: var(--text);
@@ -36,12 +27,10 @@
 .v3 :where(hr) { border: 0; border-block-start: var(--trait) solid var(--line); margin: var(--sp-4) 0; }
 .v3 [hidden] { display: none !important; }
 .v3 ::selection { background: var(--bleu-2); color: var(--text); }
-
-/* ---------- Titres ---------- */
 .v3 :where(h1, h2, .cc-h1, .cc-h2, .cc-display) {
   font-family: var(--font-titre);
   font-weight: 400;
-  font-synthesis: none;               /* Instrument Serif n'existe qu'en 400 : jamais de gras simulé */
+  font-synthesis: none;
   text-wrap: balance;
   color: var(--text);
 }
@@ -50,8 +39,6 @@
 .v3 :where(h2, .cc-h2) { font-size: var(--fs-h2); line-height: var(--lh-titre); letter-spacing: var(--ls-titre); }
 .v3 :where(h3, .cc-h3) { font-family: var(--font-texte); font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: var(--fw-gras); text-wrap: balance; }
 .v3 :where(h4, .cc-h4) { font-family: var(--font-texte); font-size: var(--fs-ui); line-height: var(--lh-ui); font-weight: var(--fw-gras); }
-
-/* ---------- Textes ---------- */
 .v3 .cc-chapo { font-size: var(--fs-chapo); line-height: var(--lh-chapo); color: var(--text-2); max-inline-size: var(--mesure-chapo); text-wrap: pretty; }
 .v3 .cc-meta { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .v3 .cc-meta > * + *::before { content: "·"; margin-inline: var(--sp-1); color: var(--text-3); }
@@ -63,8 +50,6 @@
 .v3 :where(kbd) { padding: 0 var(--sp-05); border: var(--trait) solid var(--line-strong); border-block-end-width: var(--trait-fort); border-radius: var(--r-ctl); font-size: var(--fs-meta); }
 .v3 :where(pre) { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-ctl); background: var(--bg-creux); overflow-x: auto; line-height: var(--lh-ui); tab-size: 2; }
 .v3 :where(strong, b) { font-weight: var(--fw-gras); }
-
-/* Corps de lecture : rythme vertical, mesure, listes */
 .v3 .cc-prose { font-size: var(--fs-corps); line-height: var(--lh-corps); max-inline-size: var(--mesure); text-wrap: pretty; hanging-punctuation: first; }
 .v3 .cc-prose > * + * { margin-block-start: 1em; }
 .v3 .cc-prose > :where(h2) { margin-block-start: var(--sp-8); }
@@ -82,8 +67,6 @@
   line-height: 1.35;
   max-inline-size: 30ch;
 }
-
-/* ---------- Liens ---------- */
 .v3 :where(a) {
   color: var(--u-accent-texte);
   text-decoration-line: underline;
@@ -95,21 +78,13 @@
 .v3 :where(a):hover { color: var(--u-accent-fort); text-decoration-color: currentColor; text-decoration-thickness: var(--trait-fort); }
 .v3 .cc-link-quiet { color: inherit; text-decoration: none; }
 .v3 .cc-link-quiet:hover { color: var(--u-accent-texte); text-decoration: underline; }
-
-/* ---------- Focus visible, jamais masqué par la barre collante (WCAG 2.4.7, 2.4.11) ---------- */
 .v3 :focus { outline: none; }
 .v3 :focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); border-radius: var(--r-ctl); }
 .v3 :where([id], :target) { scroll-margin-block-start: calc(var(--h-topbar) + var(--sp-3)); }
 .v3 :where(input, select, textarea):focus-visible { outline-offset: 0; }
-
-/* Lien d'évitement */
 .v3 .cc-skip { position: absolute; inset-inline-start: var(--sp-2); inset-block-start: var(--sp-2); z-index: var(--z-toast); padding: var(--sp-1) var(--sp-2); border-radius: var(--r-ctl); background: var(--text); color: var(--text-inverse); transform: translateY(-200%); }
 .v3 .cc-skip:focus-visible { transform: none; }
-
-/* Masqué à l'écran, lu par les lecteurs d'écran */
 .v3 .cc-sr { position: absolute !important; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-
-/* ---------- Mise en page ---------- */
 .v3 .cc-container { inline-size: 100%; max-inline-size: calc(var(--w-page) + 2 * var(--gouttiere)); margin-inline: auto; padding-inline: var(--gouttiere); }
 .v3 .cc-container--large { max-inline-size: calc(var(--w-large) + 2 * var(--gouttiere)); }
 .v3 .cc-container--texte { max-inline-size: calc(var(--w-texte) + 2 * var(--gouttiere)); }
@@ -117,18 +92,13 @@
 .v3 .cc-section--creux { background: var(--bg-creux); }
 .v3 .cc-section--univers { background: var(--u-teinte); }
 .v3 .cc-section + .cc-section:not([class*="--"]) { padding-block-start: 0; }
-
-/* Pile verticale : un seul réglage d'écart */
 .v3 .cc-stack { display: flex; flex-direction: column; gap: var(--stack, var(--sp-2)); }
 .v3 .cc-stack--3 { --stack: var(--sp-3); }
 .v3 .cc-stack--4 { --stack: var(--sp-4); }
 .v3 .cc-stack--bloc { --stack: var(--sp-bloc); }
-/* Grappe horizontale qui passe à la ligne */
 .v3 .cc-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cluster, var(--sp-1)); }
 .v3 .cc-cluster--2 { --cluster: var(--sp-2); }
 .v3 .cc-cluster--entre { justify-content: space-between; }
-
-/* Grille éditoriale à 12 colonnes ; sur mobile tout s'empile (une colonne) */
 .v3 .cc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-bloc) var(--col-gap); }
 .v3 .cc-grid--auto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 @media (min-width: 768px) {
@@ -138,32 +108,23 @@
 @media (min-width: 1024px) {
   .v3 .cc-grid--12 { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
   .v3 .cc-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Asymétries éditoriales : jamais deux moitiés égales pour un récit */
   .v3 .cc-grid--7-5 { grid-template-columns: 7fr 5fr; }
   .v3 .cc-grid--5-7 { grid-template-columns: 5fr 7fr; }
   .v3 .cc-grid--4-8 { grid-template-columns: 4fr 8fr; }
   .v3 .cc-grid--8-4 { grid-template-columns: 8fr 4fr; }
-  /* Colonne de lecture décalée : titre et méta à gauche, texte de la colonne 4 à la colonne 10 */
   .v3 .cc-col-texte { grid-column: 4 / span 7; }
   .v3 .cc-col-marge { grid-column: 1 / span 3; }
   .v3 .cc-col-pleine { grid-column: 1 / -1; }
 }
-/* Pleine largeur dans un conteneur limité */
 .v3 .cc-bleed { inline-size: 100vw; margin-inline-start: calc(50% - 50vw); }
-
-/* ---------- Couleurs forcées (Windows contraste élevé) : on laisse le système décider ---------- */
 @media (forced-colors: active) {
   .v3 :focus-visible { outline-color: Highlight; }
   .v3 :where(a) { color: LinkText; text-decoration-color: currentColor; }
   .v3 :where(:not(pre) > code, pre, kbd) { border: var(--trait) solid CanvasText; }
 }
-
-/* ---------- Mouvement réduit : rien ne bouge ---------- */
 @media (prefers-reduced-motion: reduce) {
   .v3 *, .v3 *::before, .v3 *::after { animation-duration: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
 }
-
-/* ---------- Impression ---------- */
 @media print {
   .v3 { background: #FFFFFF; color: #000000; }
   .v3 :where(a) { color: inherit; }

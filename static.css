@@ -1,21 +1,14 @@
-/* Pages statiques (fr/…, en/…) : complète style.css pour ce qui n'existe que là. */
+/* Pages statiques (fr/…, en/…) : complète style.css pour ce qui n'existe que là. Coque (barre du haut, pied de page, barre du bas) : v3/coque.css, comme l'application (lot 3 de la V3). */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.st-lang{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:500 12px var(--mono);letter-spacing:.06em;text-decoration:none}
-.st-lang:hover{border-color:var(--line2);color:var(--ink)}
-.st-lang:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
-.static .mainnav{margin-left:auto}
 .st-cta{margin-top:var(--s5);margin-bottom:var(--s6)}
 .st-cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
 .st-cta-in p{margin:0;max-width:60ch;color:var(--mute)}
 .st-group{margin-top:var(--s6)}
 .st-group h2{margin-bottom:var(--s4)}
-@media(max-width:960px){
-  .static .st-lang{margin-left:auto}
-}
 @media(max-width:600px){
   .st-cta-in .btn{width:100%}
 }
-@media print{.static .top,.static .foot,.st-cta{display:none}}
+@media print{.st-cta{display:none}}
 /* outils sur le gabarit commun (lot R8) : blocs lisibles sans JavaScript, sans feuille de plus */
 .tp-st{padding-bottom:var(--space-6)}.tp-st .tp-s{margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--divider)}
 

@@ -1,4 +1,6 @@
 /* Contrôle du lot F3 de la refonte (étiquetage et catalogues : fiches descriptives, catalogues Lire, Outils et Jeux, aperçus des
+   Lot 3 de la V3 (V3-10) : barre latérale et « Sujet » supprimés (le filtre par thème reste dans les catalogues, même clé
+   cyber-nav) ; contrastes calculés sur les jetons V3 par qa/v3-env.mjs (Comprendre et Pratiquer au lieu du violet et de la sarcelle).
    outils, liens croisés par thème).
    Usage : node qa/f3-check.mjs <dossier du site>
    Rendu comme dans un vrai navigateur (jsdom, fichiers lus sur disque, balises « text/x-lazy » chargées à la demande), hors ligne.
@@ -29,6 +31,7 @@
    12. CSP inchangée, aucune clé de stockage nouvelle, ni « AYS », ni prix, ni service dans les fichiers du lot
    NE MESURE PAS : le rendu réel (mise en page, images, polices), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
+import { v2Env } from './v3-env.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -42,7 +45,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612241900'; /* lot F3b, puis F4, F5, F6 et F7 : nouvelle version */
+const VER = (/\?v=(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) || [])[1] /* lot 3 de la V3 (V3-10) : version lue dans index.html */; /* lot F3b, puis F4, F5, F6 et F7 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -87,8 +90,9 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
 {
   const at = f => idx.indexOf(`<script src="${f}?`);
   const fi = tagOf('v2/fiches.js'), cat = tagOf('v2/catalogue.js');
-  ok(/type="text\/x-lazy"/.test(fi) && /data-need="nav palette"/.test(fi) && /data-ready="CY\.FICHE"/.test(fi) && at('v2/fiches.js') < at('v2/nav.js') && (/data-routes="([^"]*)"/.exec(fi) || [])[1] === (/data-routes="([^"]*)"/.exec(tagOf('v2/nav.js')) || [])[1],
-    '1 v2/fiches.js à la demande, avec les mêmes routes que v2/nav.js, avant lui, et avec la palette');
+  /* lot 3 de la V3 : v2/nav.js (barre latérale) supprimé ; v2/fiches.js reste à la demande sur les rubriques et avec la palette */
+  ok(/type="text\/x-lazy"/.test(fi) && /data-need="palette"/.test(fi) && /data-ready="CY\.FICHE"/.test(fi) && !tagOf('v2/nav.js') && /\barticles\b/.test((/data-routes="([^"]*)"/.exec(fi) || [])[1] || ''),
+    '1 v2/fiches.js à la demande (rubriques et palette) ; plus de v2/nav.js');
   ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(t); }),
     '1 parts FR et EN des fiches (mots-clés, résultats, textes des catalogues) : seulement dans la langue affichée, avec les catalogues et la palette');
   ok(/type="text\/x-lazy"/.test(cat) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(cat) && /data-css="v2\/catalogue\.css"/.test(cat), '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
@@ -178,21 +182,23 @@ for (const lang of ['fr', 'en']) {
     const shown = $$('#main .c-cat-card, #main .c-cat-row').map(li => li.querySelector('a').getAttribute('href').slice(1));
     ok(shown.length === n(k) && shown.every(id => F[id].th === k) && ch.getAttribute('aria-pressed') === 'true' && $('#main .c-cat') === mainEl && d.activeElement === ch && txt(st).includes(String(n(k))) && txt(st).includes(TH[k]),
       `5 ${lang} #${p} : thème « ${TH[k]} » → ${shown.length} entrées du thème, liste seule redessinée (focus gardé), annonce « ${txt(st)} »`);
-    ok($('#sujet') && $('#sujet').value === k && nav(w).sj === k, `5 ${lang} #${p} : « Sujet » de la barre latérale synchronisé (${$('#sujet') && $('#sujet').value}), réglage mémorisé (cyber-nav)`);
+    ok(nav(w).sj === k, `5 ${lang} #${p} : thème mémorisé (cyber-nav ; le « Sujet » de la barre latérale est supprimé au lot 3 de la V3)`);
     click(w, chips[0]); await sleep(30);
   }
   /* d'un catalogue à l'autre, et dans l'autre sens (Sujet → catalogue) */
   await B.go('outils'); click(w, $('#main .c-cat-chip[data-th="arnaques"]')); await sleep(30);
   await B.go('jeux');
   ok($('#main .c-cat-chip[data-th="arnaques"]').getAttribute('aria-pressed') === 'true' && $$('#main .c-cat-card, #main .c-cat-row').every(li => F[li.querySelector('a').getAttribute('href').slice(1)].th === 'arnaques'), `5 ${lang} le thème choisi suit d'un catalogue à l'autre (#outils → #jeux)`);
-  const sel = $('#sujet'); sel.value = 'failles'; sel.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(30);
-  ok($('#main .c-cat-chip[data-th="failles"]').getAttribute('aria-pressed') === 'true' && $$('#main .c-cat-card, #main .c-cat-row').length === Object.values(F).filter(f => /[pd]/.test(f.f) && f.th === 'failles').length, `5 ${lang} « Sujet » changé dans la barre latérale → le catalogue ouvert suit`);
+  /* lot 3 de la V3 : réglage changé ailleurs (autre onglet, autre catalogue) : même clé, même événement « cy-sujet » */
+  const setSj = k => { w.localStorage.setItem('cyber-nav', JSON.stringify({ v: 1, sj: k })); d.dispatchEvent(new w.CustomEvent('cy-sujet')); };
+  setSj('failles'); await sleep(30);
+  ok($('#main .c-cat-chip[data-th="failles"]').getAttribute('aria-pressed') === 'true' && $$('#main .c-cat-card, #main .c-cat-row').length === Object.values(F).filter(f => /[pd]/.test(f.f) && f.th === 'failles').length, `5 ${lang} réglage changé (cyber-nav, « cy-sujet ») → le catalogue ouvert suit`);
   /* état vide : un thème sans outil */
   await B.go('outils');
   const empty = THEMES.find(x => !D.tools.some(id => F[id].th === x));
   if (empty) {
     /* lot F3b : plus de bouton pour un thème absent ; on le choisit dans le « Sujet » ; l'état vide mène aux autres catalogues */
-    const s0 = $('#sujet'); s0.value = empty; s0.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(30);
+    setSj(empty); await sleep(30);
     const E = $('#main .c-cat-empty'), links = E ? [...E.querySelectorAll('a')].map(a => a.getAttribute('href').slice(1)) : [];
     ok(E && links.length > 0 && links.every(c => ['articles', 'fiches', 'jeux'].includes(c) && Object.values(F).some(f => f.th === empty && !f.ap && CATS[c].includes(f.f))) && E.querySelector('button[data-x="th"]') && /^(Aucun outil|No tools)/.test(txt($('#main .c-cat-n'))), `5 ${lang} #outils, thème « ${TH[empty]} » sans outil : état vide, ${links.length} autres catalogues qui en ont (${links.join(', ')}), « ${txt(E && E.querySelector('button'))} »`);
     click(w, E.querySelector('button')); await sleep(30);
@@ -293,17 +299,15 @@ for (const lang of ['fr', 'en']) {
     ['liens de l\'état vide', CC, /\.v2 \.c-cat-empty li a \{[^}]*min-height: var\(--cible\)/], ['repli « Pause détente »', CC, /\.v2 \.c-cat-fun > summary \{[^}]*min-height: var\(--cible\)/], ['champ de recherche', CC, /\.v2 \.c-cat-q input \{[^}]*min-height: var\(--h-ctl-lg\)/]];
   const miss = T.filter(([, s, re]) => !re.test(s)).map(x => x[0]);
   ok(!miss.length, `9 cibles d'au moins 44 px : puces, boutons, onglets, lignes, liens de l'état vide, repli, champ (48 px) ${miss.join(', ')}`);
-  const TOK = rd('v2/tokens.css'), OLD = rd('tokens.css');
-  const decls = rule => { const o = {}; for (let i = 0; i < rule.style.length; i++) { const k = rule.style[i]; o[k] = rule.style.getPropertyValue(k).trim(); } return o; };
-  const bl = { base: {}, dark: {} };
-  for (const r of cssom.parse(TOK).cssRules) if (r.type === 1) { const s = r.selectorText; if (s.trim() === '.v2') bl.base = decls(r); else if (/data-theme="dark"/.test(s)) bl.dark = decls(r); else if (/data-space="pratique"/.test(s) && s.startsWith('.v2[')) bl.prat = decls(r); }
-  const env = (th, sp) => Object.assign({}, bl.base, th === 'dark' ? bl.dark : {}, sp === 'pratique' ? bl.prat : {});
+  /* lot 3 de la V3 (V3-10) : v2/tokens.css et tokens.css sont des alias vers v3/tokens.css ; la table vient de qa/v3-env.mjs
+     (univers Comprendre à la place du violet, Pratiquer à la place de la sarcelle) */
+  const env = (th, sp) => v2Env(th, sp);
   const res = (E, v, n = 0) => v.replace(/var\(\s*(--[\w-]+)\s*\)/g, (m, k) => n > 20 ? m : res(E, E[k] || 'MANQUANT', n + 1));
   const col = s => { s = s.trim(); let m = /^#([0-9a-f]{6})$/i.exec(s); if (m) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)).concat(1); m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*(?:[/,]\s*([\d.]+))?\s*\)$/i.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
   const over = (f, b) => [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);
   const lum = c => { const f = x => { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const oldBg = th => { const m = new RegExp(`\\[data-theme="?${th}"?\\][^{]*\\{[^}]*--background:\\s*(#[0-9a-f]{6})`, 'i').exec(OLD) || /--background:\s*(#[0-9a-f]{6})/i.exec(OLD); return col(m[1]); };
+  const oldBg = th => col(res(env(th, 'principal'), 'var(--background)'));   /* fond v1 : alias de --bg (lot 3 de la V3) */
   const all = [];
   for (const th of ['light', 'dark']) for (const sp of ['principal', 'pratique']) {
     const E = env(th, sp), C = n => col(res(E, `var(${n})`)), S = C('--surface');

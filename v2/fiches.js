@@ -129,6 +129,6 @@ CY.lireTabs = cur => `<nav class="c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${
 
 CY.hooks.push(h => {
   const hd = h === 'glossaire' && document.querySelector('#main .page-h'); if (!hd || document.querySelector('#main .c-tabl')) return;
-  hd.insertAdjacentHTML('afterend', `<div class="v2 c-tabw" data-space="principal">${CY.lireTabs('glossaire')}</div>`);
+  hd.insertAdjacentHTML('afterend', `<div class="v2 c-tabw" data-univers="comprendre">${CY.lireTabs('glossaire')}</div>`);
 });
 })();

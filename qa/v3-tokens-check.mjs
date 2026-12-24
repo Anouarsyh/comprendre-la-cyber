@@ -14,7 +14,8 @@
       actuelles) ; toute var(--…) employée dans v3/ existe dans tokens.css ; aucune couleur écrite hors de tokens.css
       (sauf impression et couleurs forcées) ; aucun attribut style ni script en ligne dans kit.js et motion.js
    6. #kit-v3 (FR et EN) rendu dans jsdom par le vrai chargement à la demande : aucune erreur JS, un h1, deux cadres
-      (clair, sombre), feuilles V3 et motion.js chargées, aucune requête hors du site ; l'accueil ne charge aucun fichier v3/
+      (clair, sombre), feuilles V3 et motion.js chargées, aucune requête hors du site. Lot 3 (V3-10) : le socle V3 est
+      désormais chargé par l'accueil comme par toute page ; tokens.css est aussi déclaré sur :root et [data-univers]
    7. aucun service, prix, traceur, « AYS » ni mention d'employeur dans v3/
    NE MESURE PAS : le rendu réel (polices, mise en page, animations), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
@@ -37,7 +38,7 @@ let darkSel = '';
 for (const r of cssom.parse(TOK).cssRules) {
   if (r.type === 1) {
     const s = r.selectorText.replace(/\s+/g, ' ').trim();
-    if (s === '.v3') B.base = decls(r);
+    if (s === '.v3' || s === ':root, .v3') B.base = decls(r);   /* lot 3 : déclaré aussi sur :root (coque branchée sur tout le site) */
     else if (/data-theme="dark"/.test(s)) { B.dark = decls(r); darkSel = s; }
     else if (/data-univers="comprendre"/.test(s)) B.comprendre = decls(r);
     else if (/data-univers="pratiquer"/.test(s)) B.pratiquer = decls(r);
@@ -128,12 +129,12 @@ for (const f of ['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/kit.cs
       if (r.type === 4) { walk(r.cssRules, media + ' ' + r.media.mediaText); continue; }
       if (r.type === 12) { walk(r.cssRules, media); continue; }
       if (r.type !== 1) continue;
-      for (const sel of splitTop(r.selectorText)) if (!/^(:is\(\[data-theme[^)]*\)\s+)?\.v3\b|^\[data-theme="auto"\] \.v3\b|^html\[data-vt/.test(sel)) outScope.push(`${f} ${sel}`);
+      for (const sel of splitTop(r.selectorText)) if (!/^(:is\(\[data-theme[^)]*\)\s+)?\.v3\b|^\[data-theme="auto"\] \.v3\b|^html\[data-vt/.test(sel) && !(f === 'v3/tokens.css' && /^(:root\b|\[data-univers="\w+"\]$|:where\(\[data-univers="\w+"\]\) \.v3:not\(\[data-univers\]\)$)/.test(sel))) outScope.push(`${f} ${sel}`);
       if (f !== 'v3/tokens.css' && !/print|forced-colors/.test(media)) for (let i = 0; i < r.style.length; i++) { const k = r.style[i], v = r.style.getPropertyValue(k); if (!k.startsWith('--') && /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i.test(v)) colours.push(`${f} ${r.selectorText} ${k}: ${v}`); }
     }
   })(cssom.parse(rd(f)).cssRules, '');
 }
-ok(!outScope.length, `5 toutes les règles de v3/*.css visent .v3 (ou html[data-vt]) : rien ne touche les pages actuelles ${outScope.slice(0, 6).join(' | ')}`);
+ok(!outScope.length, `5 toutes les règles de v3/*.css visent .v3 (ou html[data-vt]) ; tokens.css aussi :root et [data-univers] (jetons seulement, lot 3) ${outScope.slice(0, 6).join(' | ')}`);
 ok(!colours.length, `5 aucune couleur écrite hors de tokens.css (hors impression et couleurs forcées) ${colours.slice(0, 6).join(' | ')}`);
 const defined = new Set([...TOK.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
 const local = new Set([...(BASE + COMP + KCSS).matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));   // variables locales de composant (--btn-bg, --i…)
@@ -146,9 +147,9 @@ ok(!/\sstyle=|\.style\.|setAttribute\(\s*'style'/.test(KIT + MOT) && !/<script/i
 /* ====================================================================== 6. #kit-v3 dans jsdom */
 const idx = rd('index.html');
 const ORIGIN = 'https://kit.local/';
-ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="v3\/tokens\.css v3\/base\.css v3\/components\.css v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx)
-  && /<script src="v3\/motion\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-ready="CYMotion"><\/script>/.test(idx)
-  && !/<link[^>]+v3\//.test(idx) && !/<script src="v3\/[^"]+"(?![^>]*text\/x-lazy)/.test(idx), '6 index.html : v3/ seulement en balises à la demande de la route kit-v3 (aucune feuille ni script chargé au démarrage)');
+/* lot 3 : le socle V3 (tokens, base, composants, coque, motion.js) est chargé par toutes les pages ; #kit-v3 n'ajoute que sa vitrine */
+ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx)
+  && ['tokens', 'base', 'components', 'coque'].every(f => new RegExp(`<link rel="stylesheet" href="v3/${f}\\.css\\?v=\\d+">`).test(idx)) && /<script src="v3\/motion\.js\?v=\d+"><\/script>/.test(idx), '6 index.html : socle V3 chargé au démarrage (lot 3), vitrine #kit-v3 seule à la demande');
 async function boot(lang, hash) {
   const vc = new VirtualConsole(); const errors = [], net = [];
   vc.on('jsdomError', e => { if (!/navigation|getContext|Could not parse CSS|Not implemented/i.test(e.message)) errors.push(e.message); });
@@ -176,7 +177,7 @@ async function boot(lang, hash) {
 }
 for (const lang of ['fr', 'en']) {
   const H = await boot(lang, 'accueil');
-  ok(!H.net.some(u => /v3\//.test(u)), `6 ${lang} accueil : aucun fichier v3/ chargé`);
+  ok(['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/motion.js'].every(f => H.net.some(u => u.startsWith('local ' + f))) && !H.net.some(u => /v3\/kit/.test(u)), `6 ${lang} accueil : socle V3 chargé (lot 3), rien de la vitrine`);
   H.w.close();
   const K = await boot(lang, 'kit-v3'), d = K.d, main = d.getElementById('main');
   const frames = [...d.querySelectorAll('#kit3 .v3.kit3-cadre')].map(f => f.getAttribute('data-theme'));

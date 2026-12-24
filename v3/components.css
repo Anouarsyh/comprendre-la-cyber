@@ -1,16 +1,6 @@
-/* =========================================================================
-   v3/components.css · Refonte V3, lot 2 « Fondations visuelles » (24 déc. 2026)
-   Bibliothèque unique de composants V3 (décision V3-06). Préfixe cc- (« Comprendre la cyber »), tout sous .v3.
-   Valeurs : v3/tokens.css uniquement. Rôle, raison, à faire / à éviter : docs/redesign/DESIGN-SYSTEM.md
-   États communs : survol, focus (base.css), appui, sélection (aria-pressed / aria-selected / aria-current),
-   désactivé (disabled / aria-disabled), chargement (aria-busy), erreur (aria-invalid), succès.
-   ========================================================================= */
-
-/* ---------- Icônes : une famille au trait, grille 24, trait 1,5, extrémités rondes ---------- */
+/* v3/components.css · Refonte V3 : bibliothèque unique de composants (V3-06), préfixe cc-, tout sous .v3. Rôles, états, à faire / à éviter : docs/redesign/DESIGN-SYSTEM.md § 6 */
 .v3 .cc-i { inline-size: var(--icone); block-size: var(--icone); flex: none; fill: none; stroke: currentColor; stroke-width: var(--icone-trait); stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
 .v3 .cc-i--lg { inline-size: var(--icone-lg); block-size: var(--icone-lg); }
-
-/* ---------- Boutons : la variante dit la fonction ---------- */
 .v3 .cc-btn {
   --btn-bg: transparent; --btn-fg: var(--text); --btn-bd: transparent;
   position: relative;
@@ -27,30 +17,22 @@
 }
 .v3 .cc-btn:hover { text-decoration: none; }
 .v3 .cc-btn:active { transform: translateY(1px); }
-/* Agir : l'action principale de l'écran (une seule par vue) */
 .v3 .cc-btn--primaire { --btn-bg: var(--u-accent); --btn-fg: var(--on-accent); --btn-bd: var(--u-accent); }
 .v3 .cc-btn--primaire:hover { --btn-bg: var(--u-accent-fort); --btn-bd: var(--u-accent-fort); color: var(--on-accent); }
-/* Explorer : une seconde voie, à égalité de sens mais pas d'importance */
 .v3 .cc-btn--secondaire { --btn-bd: var(--line-strong); }
 .v3 .cc-btn--secondaire:hover { --btn-bd: var(--text); --btn-bg: var(--bg-creux); color: var(--text); }
-/* Continuer : avancer dans un récit (lien d'action, flèche) */
 .v3 .cc-btn--discret { --btn-fg: var(--u-accent-texte); padding-inline: var(--sp-1); }
 .v3 .cc-btn--discret:hover { --btn-fg: var(--u-accent-fort); text-decoration: underline; text-underline-offset: .2em; }
 .v3 .cc-btn--discret .cc-i:last-child { transition: transform var(--d-micro) var(--ease-sortie); }
 .v3 .cc-btn--discret:hover .cc-i:last-child { transform: translateX(3px); }
-/* Effacer : action destructrice, jamais pleine */
 .v3 .cc-btn--danger { --btn-fg: var(--erreur); --btn-bd: var(--erreur-line); }
 .v3 .cc-btn--danger:hover { --btn-bg: var(--erreur-bg); --btn-bd: var(--erreur); color: var(--erreur); }
-/* Basculer : bouton à état (aria-pressed) */
 .v3 .cc-btn[aria-pressed="true"] { --btn-bg: var(--text); --btn-fg: var(--text-inverse); --btn-bd: var(--text); }
-/* Formes */
 .v3 .cc-btn--icone { padding: 0; inline-size: var(--cible); }
 .v3 .cc-btn--grand { min-block-size: var(--h-ctl-lg); padding-inline: var(--sp-4); font-size: var(--fs-chapo); }
 .v3 .cc-btn--jeu { min-block-size: var(--cible-jeu); border-radius: var(--r-pill); padding-inline: var(--sp-4); }
 @media (max-width: 767px) { .v3 .cc-btn--bloc-mobile { inline-size: 100%; } }
-/* Désactivé : jamais de texte gris pâle illisible ; motif barré + curseur */
 .v3 .cc-btn:disabled, .v3 .cc-btn[aria-disabled="true"] { --btn-bg: var(--bg-creux); --btn-fg: var(--text-3); --btn-bd: var(--line); cursor: not-allowed; transform: none; }
-/* Chargement : le libellé reste lu, un cercle tourne au plus 6 s (jamais d'animation infinie) */
 .v3 .cc-btn[aria-busy="true"] { color: transparent; pointer-events: none; }
 .v3 .cc-btn[aria-busy="true"]::after {
   content: ""; position: absolute; inset: 0; margin: auto; inline-size: 18px; block-size: 18px;
@@ -58,8 +40,6 @@
   animation: cc-tour 750ms linear 8;
 }
 @keyframes cc-tour { to { transform: rotate(1turn); } }
-
-/* ---------- Champs ---------- */
 .v3 .cc-field { display: grid; gap: var(--sp-1); }
 .v3 .cc-field__label { font-size: var(--fs-ui); font-weight: var(--fw-gras); color: var(--text); }
 .v3 .cc-field__aide { font-size: var(--fs-meta); color: var(--text-3); max-inline-size: var(--mesure); }
@@ -82,38 +62,30 @@
 .v3 .cc-field__erreur, .v3 .cc-field__ok { display: flex; gap: var(--sp-1); align-items: flex-start; font-size: var(--fs-meta); font-weight: var(--fw-moyen); }
 .v3 .cc-field__erreur { color: var(--erreur); }
 .v3 .cc-field__ok { color: var(--succes); }
-/* Cases et boutons radio : natifs, agrandis, cible de 44 px par l'étiquette */
 .v3 .cc-choix { display: flex; align-items: center; gap: var(--sp-1); min-block-size: var(--cible); cursor: pointer; }
 .v3 .cc-choix input { inline-size: 20px; block-size: 20px; margin: 0; accent-color: var(--u-accent); flex: none; }
-/* Choix segmenté : 2 à 5 options courtes */
 .v3 .cc-segment { display: inline-flex; flex-wrap: wrap; padding: var(--sp-05); gap: var(--sp-05); border: var(--trait) solid var(--line-strong); border-radius: calc(var(--r-ctl) + var(--sp-05)); background: var(--surface); }
 .v3 .cc-segment label { position: relative; display: inline-flex; align-items: center; min-block-size: calc(var(--cible) - 2 * var(--sp-05)); padding: 0 var(--sp-2); border-radius: var(--r-ctl); font-size: var(--fs-meta); font-weight: var(--fw-moyen); cursor: pointer; transition: background-color var(--d-micro) var(--ease-standard); }
 .v3 .cc-segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .v3 .cc-segment label:hover { background: var(--bg-creux); }
 .v3 .cc-segment label:has(input:checked) { background: var(--text); color: var(--text-inverse); }
 .v3 .cc-segment label:has(input:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
-
-/* ---------- Cartes : trois natures, volontairement différentes ---------- */
-/* 1. Éditoriale (Comprendre) : pas de boîte, un filet, un titre en serif. Lire. */
 .v3 .cc-card-edito { position: relative; display: grid; gap: var(--sp-1); align-content: start; padding-block-start: var(--sp-2); border-block-start: var(--trait) solid var(--text); }
 .v3 .cc-card-edito__fig { order: -1; margin-block-end: var(--sp-1); aspect-ratio: 4 / 3; border-radius: var(--r-0); background: var(--u-teinte); color: var(--u-accent); overflow: hidden; }
 .v3 .cc-card-edito__fig svg { inline-size: 100%; block-size: 100%; }
 .v3 .cc-card-edito__titre { font-family: var(--font-titre); font-weight: 400; font-size: var(--fs-carte-edito); line-height: 1.15; letter-spacing: var(--ls-titre); text-wrap: balance; }
 .v3 .cc-card-edito__titre a { color: var(--text); text-decoration: none; }
-.v3 .cc-card-edito__titre a::after { content: ""; position: absolute; inset: 0; }   /* toute la carte est cliquable, un seul lien lu */
+.v3 .cc-card-edito__titre a::after { content: ""; position: absolute; inset: 0; }
 .v3 .cc-card-edito__chapo { color: var(--text-2); font-size: var(--fs-ui); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .v3 .cc-card-edito:hover { border-block-start-color: var(--u-accent); }
 .v3 .cc-card-edito:hover .cc-card-edito__titre a { text-decoration: underline; text-decoration-thickness: var(--trait); text-underline-offset: .15em; }
 .v3 .cc-card-edito:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: var(--sp-1); }
 .v3 .cc-card-edito a:focus-visible { outline: none; }
-/* Variante à la une : plus grande, figure à côté sur ordinateur */
 @media (min-width: 1024px) {
   .v3 .cc-card-edito--une { grid-template-columns: 7fr 5fr; column-gap: var(--col-gap); align-items: start; }
   .v3 .cc-card-edito--une .cc-card-edito__fig { order: 2; grid-row: 1 / span 4; grid-column: 2; }
   .v3 .cc-card-edito--une .cc-card-edito__titre { font-size: var(--fs-h2); }
 }
-
-/* 2. Outil (Pratiquer) : une surface d'interface, un aperçu fidèle, une action. Ouvrir. */
 .v3 .cc-card-outil { position: relative; display: grid; grid-template-rows: auto 1fr auto; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); overflow: hidden; transition: border-color var(--d-micro) var(--ease-standard), box-shadow var(--d-court) var(--ease-standard); }
 .v3 .cc-card-outil__apercu { padding: var(--sp-2); background: var(--u-teinte); border-block-end: var(--trait) solid var(--line); color: var(--u-accent); }
 .v3 .cc-card-outil__apercu svg { inline-size: 100%; block-size: auto; }
@@ -127,8 +99,6 @@
 .v3 .cc-card-outil:hover { border-color: var(--line-strong); box-shadow: var(--ombre-1); }
 .v3 .cc-card-outil:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .v3 .cc-card-outil a:focus-visible { outline: none; }
-
-/* 3. Jeu : un petit environnement (teinte, décor), une durée, une partie. Jouer. */
 .v3 .cc-card-jeu { position: relative; display: grid; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-jeu); background: var(--u-surface); color: var(--text); isolation: isolate; }
 .v3 .cc-card-jeu__decor { aspect-ratio: 16 / 9; border-radius: calc(var(--r-jeu) - var(--sp-1)); background: var(--surface); color: var(--u-accent); overflow: hidden; transition: transform var(--d-court) var(--ease-sortie); }
 .v3 .cc-card-jeu__decor svg { inline-size: 100%; block-size: 100%; }
@@ -140,16 +110,12 @@
 .v3 .cc-card-jeu:hover .cc-card-jeu__decor { transform: translateY(-2px); }
 .v3 .cc-card-jeu:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .v3 .cc-card-jeu a:focus-visible { outline: none; }
-
-/* Niveau : un mot et trois repères (jamais la couleur seule, jamais un badge de plus) */
 .v3 .cc-niveau { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-meta); color: var(--text-2); }
 .v3 .cc-niveau__reperes { display: inline-flex; gap: 3px; }
 .v3 .cc-niveau__reperes i { inline-size: 6px; block-size: 6px; border-radius: 50%; border: var(--trait) solid currentColor; }
 .v3 .cc-niveau[data-n="1"] .cc-niveau__reperes i:nth-child(-n+1),
 .v3 .cc-niveau[data-n="2"] .cc-niveau__reperes i:nth-child(-n+2),
 .v3 .cc-niveau[data-n="3"] .cc-niveau__reperes i { background: currentColor; }
-
-/* ---------- Barre du haut, univers, panneau, tiroir ---------- */
 .v3 .cc-topbar { position: sticky; inset-block-start: 0; z-index: var(--z-collant); background: var(--bg); border-block-end: var(--trait) solid var(--line); }
 .v3 .cc-topbar__in { display: flex; align-items: center; gap: var(--sp-3); min-block-size: var(--h-topbar); }
 .v3 .cc-marque { display: inline-flex; align-items: baseline; gap: var(--sp-05); color: var(--text); text-decoration: none; font-family: var(--font-titre); font-size: 1.5rem; line-height: 1; white-space: nowrap; }
@@ -170,8 +136,6 @@
   .v3 .cc-recherche { min-inline-size: var(--cible); justify-content: center; padding: 0; border-color: transparent; background: none; color: var(--text); }
 }
 @media (min-width: 1024px) { .v3 .cc-topbar__menu { display: none; } }
-
-/* Panneau d'univers : deux colonnes au plus, titre + une ligne par entrée, un « Tout voir » */
 .v3 .cc-panneau { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: var(--z-panneau); background: var(--surface-haute); border-block-end: var(--trait) solid var(--line); box-shadow: var(--ombre-2); }
 .v3 .cc-panneau__in { display: grid; grid-template-columns: 4fr 8fr; gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-6); }
 .v3 .cc-panneau__intro { display: grid; gap: var(--sp-2); align-content: start; }
@@ -181,29 +145,23 @@
 .v3 .cc-panneau__item strong { font-weight: var(--fw-gras); }
 .v3 .cc-panneau__item span { color: var(--text-2); font-size: var(--fs-meta); }
 .v3 .cc-panneau__item:hover { background: var(--u-teinte); color: var(--text); text-decoration: none; }
-.v3 .cc-panneau[data-etat="ouvert"] { animation: cc-deroule var(--d-court) var(--ease-sortie) both; }
-@keyframes cc-deroule { from { opacity: 0; transform: translateY(calc(-1 * var(--sp-1))); } }
-
-/* Tiroir mobile : une liste simple par univers */
+.v3 .cc-panneau, .v3 .cc-tiroir, .v3 .cc-voile, .v3 .cc-menu { transition: opacity var(--d-court) var(--ease-sortie), transform var(--d-court) var(--ease-sortie), visibility 0s; }
+.v3 :is(.cc-panneau, .cc-tiroir, .cc-voile)[data-etat="ferme"], .v3 .cc-menu[data-etat="ferme"] { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity var(--d-court) var(--ease-entree), transform var(--d-court) var(--ease-entree), visibility 0s linear var(--d-court); }
+.v3 :is(.cc-panneau, .cc-menu)[data-etat="ferme"] { transform: translateY(calc(-1 * var(--sp-1))); }
 .v3 .cc-tiroir { position: fixed; inset: 0 0 0 auto; z-index: var(--z-modale); inline-size: min(88vw, 360px); display: grid; grid-template-rows: auto 1fr auto; background: var(--surface-haute); box-shadow: var(--ombre-3); }
 .v3 .cc-tiroir__hd { display: flex; align-items: center; justify-content: space-between; min-block-size: var(--h-topbar); padding-inline: var(--sp-2); border-block-end: var(--trait) solid var(--line); }
 .v3 .cc-tiroir__corps { overflow-y: auto; padding: var(--sp-2); display: grid; gap: var(--sp-3); align-content: start; }
 .v3 .cc-tiroir__groupe { display: grid; gap: 0; }
 .v3 .cc-tiroir__groupe a { display: flex; align-items: center; min-block-size: var(--cible); padding-inline: var(--sp-1); border-radius: var(--r-ctl); color: var(--text); text-decoration: none; }
 .v3 .cc-tiroir__groupe a:hover { background: var(--u-teinte); }
-.v3 .cc-tiroir[data-etat="ouvert"] { animation: cc-glisse var(--d-court) var(--ease-sortie) both; }
-@keyframes cc-glisse { from { transform: translateX(var(--sp-6)); opacity: 0; } }
+.v3 .cc-tiroir[data-etat="ferme"] { transform: translateX(var(--sp-6)); }
 .v3 .cc-voile { position: fixed; inset: 0; z-index: var(--z-voile); background: var(--voile); }
-
-/* Menu déroulant (thème, langue) : éléments radio cochés par une coche, pas par la couleur */
 .v3 .cc-menu { position: absolute; z-index: var(--z-panneau); min-inline-size: 200px; padding: var(--sp-05); border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface-haute); box-shadow: var(--ombre-2); }
 .v3 .cc-menu [role^="menuitem"] { display: flex; align-items: center; gap: var(--sp-1); inline-size: 100%; min-block-size: var(--cible); padding: 0 var(--sp-2); border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); text-align: start; }
 .v3 .cc-menu [role^="menuitem"]:hover { background: var(--bg-creux); }
 .v3 .cc-menu [role^="menuitem"] .cc-coche { margin-inline-start: auto; visibility: hidden; }
 .v3 .cc-menu [aria-checked="true"] { font-weight: var(--fw-gras); }
 .v3 .cc-menu [aria-checked="true"] .cc-coche { visibility: visible; }
-
-/* ---------- Modale (élément dialog) ---------- */
 .v3 .cc-modale { inline-size: min(100% - 2 * var(--sp-2), var(--w-etroit)); max-block-size: min(100% - 2 * var(--sp-4), 720px); padding: 0; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface-haute); color: var(--text); box-shadow: var(--ombre-3); }
 .v3 .cc-modale::backdrop { background: var(--voile); }
 .v3 .cc-modale__hd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3); border-block-end: var(--trait) solid var(--line); }
@@ -212,25 +170,18 @@
 .v3 .cc-modale__pied { display: flex; justify-content: flex-end; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); border-block-start: var(--trait) solid var(--line); }
 .v3 .cc-modale[open] { animation: cc-apparait var(--d-court) var(--ease-sortie) both; }
 @keyframes cc-apparait { from { opacity: 0; transform: translateY(var(--sp-1)) scale(.98); } }
-
-/* ---------- Infobulle : courte, au survol ET au focus, jamais l'unique porteuse d'une information ---------- */
 .v3 .cc-tip { position: relative; display: inline-flex; }
 .v3 .cc-tip__bulle { position: absolute; inset-block-end: calc(100% + var(--sp-1)); inset-inline-start: 50%; z-index: var(--z-panneau); inline-size: max-content; max-inline-size: 240px; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-ctl); background: var(--text); color: var(--text-inverse); font-size: var(--fs-meta); line-height: var(--lh-meta); box-shadow: var(--ombre-2); opacity: 0; transform: translate(-50%, 4px); pointer-events: none; transition: opacity var(--d-micro) var(--ease-standard), transform var(--d-micro) var(--ease-standard); }
 .v3 .cc-tip:hover .cc-tip__bulle, .v3 .cc-tip:focus-within .cc-tip__bulle { opacity: 1; transform: translate(-50%, 0); }
-
-/* ---------- Notifications : un mot + une icône + une couleur ---------- */
 .v3 .cc-notice { --n-fg: var(--info); --n-bg: var(--info-bg); --n-bd: var(--info-line); display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) var(--sp-3); border: var(--trait) solid var(--n-bd); border-inline-start-width: 4px; border-radius: var(--r-ctl); background: var(--n-bg); color: var(--text); }
 .v3 .cc-notice > .cc-i { color: var(--n-fg); margin-block-start: 2px; }
 .v3 .cc-notice__mot { font-weight: var(--fw-fort); color: var(--n-fg); }
 .v3 .cc-notice--succes { --n-fg: var(--succes); --n-bg: var(--succes-bg); --n-bd: var(--succes-line); }
 .v3 .cc-notice--alerte { --n-fg: var(--alerte); --n-bg: var(--alerte-bg); --n-bd: var(--alerte-line); }
 .v3 .cc-notice--erreur { --n-fg: var(--erreur); --n-bg: var(--erreur-bg); --n-bd: var(--erreur-line); }
-/* Toast : zone role="status", en bas, disparaît seulement si l'on n'y touche pas (pas d'action dedans) */
 .v3 .cc-toasts { position: fixed; inset-block-end: var(--sp-3); inset-inline: var(--sp-2); z-index: var(--z-toast); display: grid; justify-items: center; gap: var(--sp-1); pointer-events: none; }
 .v3 .cc-toast { display: inline-flex; align-items: center; gap: var(--sp-1); max-inline-size: var(--w-etroit); padding: var(--sp-1) var(--sp-2); min-block-size: var(--cible); border-radius: var(--r-ctl); background: var(--text); color: var(--text-inverse); box-shadow: var(--ombre-2); pointer-events: auto; animation: cc-monte var(--d-court) var(--ease-sortie) both; }
 @keyframes cc-monte { from { opacity: 0; transform: translateY(var(--sp-1)); } }
-
-/* ---------- Onglets ---------- */
 .v3 .cc-tabs { display: flex; gap: var(--sp-3); border-block-end: var(--trait) solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .v3 .cc-tabs [role="tab"] { position: relative; min-block-size: var(--cible); padding: 0; border: 0; background: none; color: var(--text-2); font-weight: var(--fw-moyen); white-space: nowrap; }
 .v3 .cc-tabs [role="tab"]::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: var(--trait-fort); background: var(--text); transform: scaleX(0); transition: transform var(--d-court) var(--ease-sortie); }
@@ -238,8 +189,6 @@
 .v3 .cc-tabs [role="tab"][aria-selected="true"] { color: var(--text); font-weight: var(--fw-gras); }
 .v3 .cc-tabs [role="tab"][aria-selected="true"]::after { transform: none; }
 .v3 .cc-tabpanel { padding-block-start: var(--sp-3); }
-
-/* ---------- Filtres : puces à bascule avec compteur ---------- */
 .v3 .cc-filtres { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .v3 .cc-filtre { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--cible); padding: 0 var(--sp-2); border: var(--trait) solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-size: var(--fs-meta); font-weight: var(--fw-moyen); transition: background-color var(--d-micro) var(--ease-standard), color var(--d-micro) var(--ease-standard); }
 .v3 .cc-filtre__n { color: var(--text-3); font-variant-numeric: tabular-nums; }
@@ -247,34 +196,25 @@
 .v3 .cc-filtre[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--text-inverse); }
 .v3 .cc-filtre[aria-pressed="true"] .cc-filtre__n { color: var(--text-inverse); }
 .v3 .cc-filtre[aria-pressed="true"]::before { content: "✓"; font-weight: var(--fw-fort); }
-
-/* ---------- Fil d'Ariane ---------- */
 .v3 .cc-ariane ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-05) var(--sp-1); font-size: var(--fs-meta); color: var(--text-3); }
 .v3 .cc-ariane li { display: inline-flex; align-items: center; gap: var(--sp-1); }
 .v3 .cc-ariane li + li::before { content: "/"; color: var(--line-strong); }
 .v3 .cc-ariane a { color: var(--text-2); text-decoration-color: transparent; }
 .v3 .cc-ariane a:hover { color: var(--text); text-decoration-color: currentColor; }
 .v3 .cc-ariane [aria-current="page"] { color: var(--text); }
-
-/* ---------- Progression ---------- */
-/* Lecture : une ligne de 2 px liée au défilement (CSS seulement, aucun script) ; absente si le navigateur ne sait pas */
 .v3 .cc-lecture { position: sticky; inset-block-start: var(--h-topbar); z-index: var(--z-collant); block-size: var(--trait-fort); background: transparent; }
 @supports (animation-timeline: scroll()) {
   .v3 .cc-lecture::after { content: ""; position: absolute; inset: 0; background: var(--u-accent); transform-origin: 0 50%; animation: cc-lit linear both; animation-timeline: scroll(root block); }
 }
 @keyframes cc-lit { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-/* Étapes d'un parcours : « 2 sur 7 » écrit, et des segments */
 .v3 .cc-etapes { display: grid; gap: var(--sp-1); }
 .v3 .cc-etapes__texte { font-size: var(--fs-meta); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .v3 .cc-etapes__barre { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--sp-05); }
 .v3 .cc-etapes__barre i { block-size: 4px; border-radius: var(--r-pill); background: var(--line); }
 .v3 .cc-etapes__barre i[data-fait] { background: var(--u-accent); }
 .v3 .cc-etapes__barre i[aria-current="step"] { background: var(--text); }
-/* Barre déterminée (score, diagnostic) */
 .v3 .cc-barre { block-size: 8px; border-radius: var(--r-pill); background: var(--bg-creux); overflow: hidden; }
 .v3 .cc-barre__val { block-size: 100%; inline-size: 100%; background: var(--u-accent); transform-origin: 0 50%; transform: scaleX(var(--v, 0)); transition: transform var(--d-moyen) var(--ease-sortie); }
-
-/* ---------- Verdict d'un outil : le mot d'abord, puis le délai, puis le pourquoi ---------- */
 .v3 .cc-verdict { --v-fg: var(--text); --v-bg: var(--surface); --v-bd: var(--line-strong); display: grid; grid-template-columns: auto 1fr; gap: var(--sp-05) var(--sp-2); padding: var(--sp-3); border: var(--trait) solid var(--v-bd); border-inline-start-width: 6px; border-radius: var(--r-surface); background: var(--v-bg); }
 .v3 .cc-verdict > .cc-i { grid-row: span 2; inline-size: var(--icone-lg); block-size: var(--icone-lg); color: var(--v-fg); margin-block-start: var(--sp-05); }
 .v3 .cc-verdict__mot { font-size: var(--fs-h3); font-weight: var(--fw-fort); line-height: var(--lh-h3); color: var(--v-fg); }
@@ -285,8 +225,6 @@
 .v3 .cc-verdict--info { --v-fg: var(--info); --v-bg: var(--info-bg); --v-bd: var(--info-line); }
 .v3 .cc-verdict[data-neuf] { animation: cc-verdict var(--d-moyen) var(--ease-sortie) both; }
 @keyframes cc-verdict { from { opacity: 0; transform: translateY(var(--deplacement)); } }
-
-/* ---------- Divulgation (options avancées, réponses) ---------- */
 .v3 .cc-details { border-block: var(--trait) solid var(--line); }
 .v3 .cc-details + .cc-details { border-block-start: 0; }
 .v3 .cc-details > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-block-size: var(--cible); padding-block: var(--sp-1); font-weight: var(--fw-gras); cursor: pointer; list-style: none; }
@@ -294,8 +232,6 @@
 .v3 .cc-details > summary::after { content: "+"; font-size: 1.25em; font-weight: var(--fw-texte); line-height: 1; color: var(--text-2); transition: transform var(--d-court) var(--ease-standard); }
 .v3 .cc-details[open] > summary::after { transform: rotate(45deg); }
 .v3 .cc-details__corps { padding-block: var(--sp-1) var(--sp-3); }
-
-/* ---------- Article : fiche d'identité, sommaire, essentiel, essayez, pied ---------- */
 .v3 .cc-fiche { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sp-2) var(--sp-3); padding-block: var(--sp-2); border-block: var(--trait) solid var(--line); }
 .v3 .cc-fiche dt { font-size: var(--fs-label); font-weight: var(--fw-gras); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-3); }
 .v3 .cc-fiche dd { margin: 0; font-size: var(--fs-meta); color: var(--text); }
@@ -319,18 +255,12 @@
 .v3 .cc-pager a span { font-size: var(--fs-meta); color: var(--text-3); }
 .v3 .cc-pager a:hover strong { text-decoration: underline; }
 .v3 .cc-pager a[rel="next"] { text-align: end; }
-
-/* ---------- États vides et chargement ---------- */
 .v3 .cc-vide { display: grid; justify-items: start; gap: var(--sp-2); padding: var(--sp-5) var(--sp-3); border: var(--trait) dashed var(--line-strong); border-radius: var(--r-surface); color: var(--text-2); }
 .v3 .cc-chargement { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text-2); font-size: var(--fs-meta); }
 .v3 .cc-chargement::before { content: ""; inline-size: 14px; block-size: 14px; border: var(--trait-fort) solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: cc-tour 750ms linear 8; }
-
-/* ---------- Tableau de données ---------- */
 .v3 .cc-table { font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
 .v3 .cc-table :is(th, td) { padding: var(--sp-1) var(--sp-2); border-block-end: var(--trait) solid var(--line); text-align: start; vertical-align: top; }
 .v3 .cc-table th { font-weight: var(--fw-gras); color: var(--text-2); border-block-end-color: var(--line-strong); }
-
-/* ---------- Accueil : hero et portes d'univers ---------- */
 .v3 .cc-hero { display: grid; gap: var(--sp-4); padding-block: var(--sp-10) var(--sp-8); }
 @media (min-width: 1024px) { .v3 .cc-hero { grid-template-columns: 7fr 5fr; align-items: end; padding-block: var(--sp-16) var(--sp-12); } }
 .v3 .cc-hero__titre { display: grid; }
@@ -338,19 +268,13 @@
 .v3 .cc-porte { position: relative; display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-5) var(--sp-4); min-block-size: 360px; background: var(--u-teinte); }
 .v3 .cc-porte__titre { font-family: var(--font-titre); font-size: var(--fs-h1); line-height: var(--lh-titre); }
 .v3 .cc-porte__liens { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin-block-start: auto; }
-
-/* ---------- Motion : entrée du hero, révélation au défilement, transitions de page ---------- */
-/* Entrée : chaque élément .cc-entree monte de --deplacement et apparaît ; l'état final est l'état sans animation */
 .v3 .cc-entree { animation: cc-entree var(--d-entree) var(--ease-sortie) both; animation-delay: calc(var(--i, 0) * var(--d-decalage)); }
 @keyframes cc-entree { from { opacity: 0; transform: translateY(var(--deplacement)); } }
-/* Trait d'illustration qui se dessine une fois */
 .v3 .cc-trace { stroke-dasharray: var(--long, 600); stroke-dashoffset: 0; animation: cc-trace calc(var(--d-entree) * 2) var(--ease-sortie) both; animation-delay: calc(var(--i, 0) * var(--d-decalage)); }
 @keyframes cc-trace { from { stroke-dashoffset: var(--long, 600); } }
-/* Révélation : classes posées par v3/motion.js seulement (sans script, tout est visible) */
 .v3 .cc-reveal-attente { opacity: 0; transform: translateY(var(--deplacement)); }
 .v3 .cc-reveal-in { opacity: 1; transform: none; transition: opacity var(--d-moyen) var(--ease-sortie), transform var(--d-moyen) var(--ease-sortie); }
 @media print { .v3 .cc-reveal-attente { opacity: 1; transform: none; } }
-/* Transitions de page : seulement quand v3/motion.js pose html[data-vt] (jamais sur les pages actuelles) */
 @supports (view-transition-name: none) {
   html[data-vt="v3-page"]::view-transition-old(root) { animation: cc-vt-sort 160ms cubic-bezier(.4, 0, 1, 1) both; }
   html[data-vt="v3-page"]::view-transition-new(root) { animation: cc-vt-entre 320ms cubic-bezier(.2, .7, .2, 1) both; }
@@ -360,10 +284,7 @@
 @keyframes cc-vt-sort { to { opacity: 0; } }
 @keyframes cc-vt-entre { from { opacity: 0; transform: translateY(8px); } }
 @keyframes cc-vt-univers { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
-/* Repli sans View Transitions : simple fondu posé par v3/motion.js */
 .v3 .cc-fondu { animation: cc-vt-sort var(--d-moyen) var(--ease-sortie) reverse both; }
-
-/* ---------- Couleurs forcées : bordures visibles partout où la couleur portait une forme ---------- */
 @media (forced-colors: active) {
   .v3 :is(.cc-btn, .cc-filtre, .cc-segment, .cc-card-outil, .cc-card-jeu, .cc-verdict, .cc-notice, .cc-objectifs, .cc-essayez, .cc-menu, .cc-panneau, .cc-tiroir, .cc-modale) { border: var(--trait) solid CanvasText; }
   .v3 .cc-btn--primaire { background: ButtonText; color: ButtonFace; }
@@ -371,12 +292,10 @@
   .v3 :is(.cc-etapes__barre i, .cc-barre, .cc-niveau__reperes i) { border: var(--trait) solid CanvasText; }
   .v3 :is(.cc-card-edito, .cc-card-outil, .cc-card-jeu):focus-within { outline-color: Highlight; }
 }
-/* Contraste renforcé demandé : soulignés et bordures plus marqués */
 @media (prefers-contrast: more) {
   .v3 .cc-btn--secondaire, .v3 .cc-input, .v3 .cc-filtre { border-width: var(--trait-fort); }
   .v3 :where(a) { text-decoration-thickness: var(--trait-fort); }
 }
-/* Mouvement réduit : entrées et révélations affichées dans leur état final */
 @media (prefers-reduced-motion: reduce) {
   .v3 :is(.cc-entree, .cc-trace, .cc-panneau, .cc-tiroir, .cc-modale, .cc-toast, .cc-verdict, .cc-fondu) { animation: none !important; }
   .v3 .cc-reveal-attente { opacity: 1; transform: none; }

@@ -1,4 +1,5 @@
 /* Contrôle du parcours « Débuter en cyber » : page, cases, progression, encadré article, accès depuis l'accueil, statique.
+      Lot 3 de la V3 (V3-10) : la coque change (deux univers, panneau d'univers, tiroir, barre du bas Accueil / Comprendre / Pratiquer / Recherche / Aide) ; le lien et l'état actif de Débuter sont vérifiés dans le panneau Comprendre, le tiroir et la barre du bas.
    Lot F4 : le bandeau « Débuter » de l'accueil est remplacé par l'action principale de l'accueil (« Commencer le parcours »). */
 import { ROOT as SITE_ROOT, siteUrl, seeded } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -29,13 +30,13 @@ async function boot(lang) {
 for (const lang of ['fr', 'en']) {
   const { w, go, errors } = await boot(lang); const d = w.document;
   /* lot R3 : sur mobile, « Débuter » est le premier onglet de la barre basse (#tabbar) ; l'ancien menu mobile (#sheet) ne garde que les pages de « Plus » */
-  ok(!!d.querySelector('#mainnav a[href="#debuter"]') && d.querySelector('#tabbar a')?.getAttribute('href') === '#debuter' && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Débuter : menu, premier onglet de la barre basse mobile, pied de page`);
+  ok(!!d.querySelector('#mainnav a[href="#debuter"]') && !!d.querySelector('#tiroir a[href="#debuter"]') && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Parcours (Débuter) : panneau Comprendre, tiroir, pied de page`);
   await go('accueil');
   ok(!!d.querySelector('#main .c-cta[href="#debuter"]'), `${lang} accueil : action principale vers le parcours (lot F4)`);
   await go('debuter');
   const steps = [...d.querySelectorAll('#main .pc-step')];
   ok(steps.length === 8, `${lang} page parcours : ${steps.length} étapes`);
-  ok(d.querySelector('#mainnav a[href="#debuter"]').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar a[href="#debuter"]').getAttribute('aria-current') === 'true', `${lang} menu et barre basse : Débuter surligné`);
+  ok(d.querySelector('#mainnav a[href="#debuter"]').getAttribute('aria-current') === 'page' && d.querySelector('#nu-comprendre').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true', `${lang} Parcours marqué dans le panneau, univers Comprendre marqué (barre du haut et barre du bas)`);
   const links = [...d.querySelectorAll('#main .pc-res a')].map(a => a.getAttribute('href').slice(1));
   const bad = links.filter(h => !(w.CY.ROUTES[h] || (h.startsWith('article-') && w.eval('ARTICLES').some(a => 'article-' + a.slug === h))));
   ok(links.length >= 10 && bad.length === 0, `${lang} ${links.length} liens de ressources, tous valides ${bad.join(',')}`);
