@@ -100,11 +100,15 @@ async function precache() {
   const urls = new Set();
   /* lot F6 : fichiers chargés à chaque visite d'abord, modules à la demande (text/x-lazy) ensuite, dans la limite de 80 */
   const tags = [...html.matchAll(/<[^>]*\s(?:src|href)="([^"#]+)"[^>]*>/g)];
+  /* lot 5 de la V3 : le texte de chaque article est dans son propre fichier (data-corps) ; ils sont tous gardés, en plus
+     de la limite de 80, pour que les articles restent lisibles hors ligne comme quand leur texte était dans data.js */
+  const corps = new Set();
   for (const m of [...tags.filter(t => !/text\/x-lazy/.test(t[0])), ...tags.filter(t => /text\/x-lazy/.test(t[0]))]) {
     let u; try { u = new URL(m[1], SCOPE); } catch (e) { continue; }
-    if (keepable(u) && FILE_RE.test(u.pathname)) urls.add(keyOf(u));
+    if (!keepable(u) || !FILE_RE.test(u.pathname)) continue;
+    if (/\sdata-corps[\s>]/.test(m[0])) corps.add(keyOf(u)); else urls.add(keyOf(u));
   }
-  await Promise.all([...urls].slice(0, 80).map(async k => {
+  await Promise.all([...[...urls].slice(0, 80), ...corps].map(async k => {
     try { const r = await fetch(k, {credentials: 'same-origin'}); if (keepableRes(r)) await put(FILES, k, r); } catch (e) {}
   }));
 }
