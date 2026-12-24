@@ -6,10 +6,11 @@ const ROOT = SITE_ROOT;
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let fail = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; };
+/* lot F3 : les contenus liés sont calculés par thème (v2/fiches.js, CY.REL) ; rel = le premier lien calculé, et tous les liens restent dans le thème */
 const NEW = {
-  'faux-conseiller-bancaire': {cover: 'images/faux-conseiller-bancaire.svg', rel: 'jeu-phishing', fr: 'Faux conseiller bancaire', en: 'Fake bank adviser', qfr: 'spoofing conseiller', qen: 'spoofing bank adviser'},
-  'mettre-a-jour-ses-appareils': {cover: 'images/mettre-a-jour-ses-appareils.svg', rel: 'outil-vulns', fr: 'Mises à jour', en: 'Updates:', qfr: 'fin du support', qen: 'end of support'},
-  'wifi-public-vpn': {cover: 'images/wifi-public-vpn.svg', rel: 'outil-entetes', fr: 'Wi-Fi public, VPN', en: 'Public Wi-Fi, VPNs', qfr: 'partage de connexion', qen: 'hotspot VPN'}
+  'faux-conseiller-bancaire': {cover: 'images/faux-conseiller-bancaire.svg', rel: 'fiche-faux-message', fr: 'Faux conseiller bancaire', en: 'Fake bank adviser', qfr: 'spoofing conseiller', qen: 'spoofing bank adviser'},
+  'mettre-a-jour-ses-appareils': {cover: 'images/mettre-a-jour-ses-appareils.svg', rel: 'jeu-attaque', fr: 'Mises à jour', en: 'Updates:', qfr: 'fin du support', qen: 'end of support'},
+  'wifi-public-vpn': {cover: 'images/wifi-public-vpn.svg', rel: 'article-histoire-chiffrement', fr: 'Wi-Fi public, VPN', en: 'Public Wi-Fi, VPNs', qfr: 'partage de connexion', qen: 'hotspot VPN'}
 };
 async function boot(lang) {
   const vc = new VirtualConsole(); const errors = [];
@@ -46,7 +47,7 @@ for (const lang of ['fr', 'en']) {
     ok(m.querySelectorAll('section.co.keep.essentials[aria-labelledby] li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
     const img = m.querySelector('.art-cover img'); ok(img && img.getAttribute('src') === X.cover && fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : illustration existante ${X.cover}`);
     ok(!!m.querySelector(`section.co.prat a.btn[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
-    ok(!!m.querySelector(`.related a[href="#${X.rel}"]`), `${lang} ${slug} : contenus liés (${X.rel})`);
+    ok(!!m.querySelector(`.related a[href="#${X.rel}"]`) && [...m.querySelectorAll('.related .rel-card')].every(a => w.CY.themeOf(a.getAttribute('href').slice(1)) === w.CY.themeOf('article-' + slug)), `${lang} ${slug} : contenus liés (${X.rel}), tous du même thème`);
     ok(m.querySelectorAll('.gl-term').length >= 1, `${lang} ${slug} : ${m.querySelectorAll('.gl-term').length} terme(s) du glossaire repéré(s)`);
     ok(!!m.querySelector('.meta svg.i'), `${lang} ${slug} : icône de l’article`);
     ok(!BAD.test(m.textContent), `${lang} ${slug} : pas de undefined/NaN`);
@@ -55,9 +56,9 @@ for (const lang of ['fr', 'en']) {
   await go('articles');
   const hrefs = [...d.querySelectorAll('#main a[href^="#article-"]')].map(x => x.getAttribute('href'));
   ok(Object.keys(NEW).every(s => hrefs.includes('#article-' + s)), `${lang} liste #articles : les 3 articles présents`);
-  /* lot R6 : l'article mis en avant est le premier « à la une » (grand format), son titre est son seul lien */
-  const feat = d.querySelector('#main .une > .une-1');
-  ok(feat && feat.querySelectorAll('a').length === 1 && feat.querySelector('h3 a').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} liste #articles : article mis en avant = faux conseiller`);
+  /* lot F3 : plus de bloc « à la une » dans le catalogue Lire ; le plus récent est la première carte, son titre est son seul lien */
+  const feat = d.querySelector('#main .c-cat-grid > .c-cat-card');
+  ok(feat && feat.querySelectorAll('a').length === 1 && feat.querySelector('.c-cat-t a').getAttribute('href') === '#article-faux-conseiller-bancaire', `${lang} liste #articles : première carte = faux conseiller (le plus récent)`);
   /* lot R3 : le menu et le pied de page ne listent plus chaque article ; ils mènent à la rubrique Articles, qui les liste (contrôle ci-dessus) */
   ok(['#mainnav', '#tabbar', '#foot-cols'].every(z => d.querySelector(`${z} a[href="#articles"]`)), `${lang} menu, barre basse et pied de page : lien vers la rubrique Articles`);
   ok(d.querySelector('#mainnav a[href="#articles"]').getAttribute('aria-current') === 'true' && d.querySelector('#tabbar a[href="#articles"]').getAttribute('aria-current') === 'true', `${lang} rubrique Articles signalée active (menu et barre basse)`);

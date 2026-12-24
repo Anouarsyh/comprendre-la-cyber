@@ -405,9 +405,13 @@ if (baseDir) for (const lang of ['fr', 'en']) {
   for (const r of ROUTES) { await go(r); BASEPAGES[`${lang}/${r}`] = d.querySelector('#main').innerHTML; }
 }
 const ids = h => { const V2 = new JSDOM('<main id="main">' + h + '</main>').window.document; return new Set([...V2.querySelectorAll('#main [id]')].map(e => e.id).filter(x => !/^pm-[oh]-\d+$/.test(x))); };
+/* lot F3 : #fiches (la liste) devient le catalogue « Fiches mémo » de Lire (v2/catalogue.js) ; sa structure, son contenu, ses contrastes
+   et sa page statique sont contrôlés par qa/f3-check.mjs. Ici : les fiches elles-mêmes (#fiche-…) et les autres pages du lot R7. */
+const F3CAT = r => r === 'fiches';
 for (const lang of ['fr', 'en']) {
   const W = WORD[lang], D0 = DATA[lang];
   for (const r of ROUTES) {
+    if (F3CAT(r)) continue;
     V.body.innerHTML = PAGES[`${lang}/${r}`]; const main = V.querySelector('#main'), $$ = s => [...main.querySelectorAll(s)];
     const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
     ok(V.querySelectorAll('h1').length === 1 && lv[0] === 1 && lv.every((n, i) => !i || n <= lv[i - 1] + 1) && !main.querySelector('.oops'), `1 ${lang} #${r} : un seul h1 dans la page, titres sans saut (${lv.join(' ')})`);
@@ -479,6 +483,7 @@ function sig(r, h) {
 }
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
 else for (const lang of ['fr', 'en']) for (const r of ROUTES) {
+  if (F3CAT(r)) continue;
   const a = sig(r, BASEPAGES[`${lang}/${r}`]), V2 = new JSDOM(PAGES[`${lang}/${r}`]).window.document, b = sig(r, V2.querySelector('#main').innerHTML);
   const keys = Object.keys(a), diff = keys.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
   const empty = keys.filter(k => !(k === 'sum' && r === 'mentions-legales')).filter(k => a[k] === '' || a[k] === null || (Array.isArray(a[k]) && !a[k].length));
@@ -518,7 +523,7 @@ for (const key of Object.keys(PAGES)) {
 /* ====================================================================== 4. contrastes */
 const THEMES5 = [...THEMES, ['none', 'Auto (appareil sombre)', 'dark']];
 const lineColor = (el, prop, ctx, vars) => { const d = declared(el, prop, ctx); if (!d) return null; const v = resolveVars(d.v, varsFor(el, vars, ctx)); const c = splitTop(v, ' ').map(parseColor).filter(Boolean).pop(); return c || null; };
-const C4 = ['debuter', 'debuter (terminé)', 'glossaire', 'fiches', 'fiche-faux-message', 'fiche-compte-pirate', 'a-propos', 'contact', 'mentions-legales', 'confidentialite'];
+const C4 = ['debuter', 'debuter (terminé)', 'glossaire', 'fiche-faux-message', 'fiche-compte-pirate', 'a-propos', 'contact', 'mentions-legales', 'confidentialite'];
 for (const lang of ['fr', 'en']) for (const r of C4) {
   const key = `${lang}/${r}`;
   for (const [theme, label, scheme] of THEMES5) {
@@ -640,7 +645,7 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
 /* ====================================================================== 7. pages statiques */
 for (const lang of ['fr', 'en']) {
   const D0 = DATA[lang], W = WORD[lang];
-  for (const r of ['debuter', 'glossaire', 'fiches', ...D0.sheets]) {
+  for (const r of ['debuter', 'glossaire', ...D0.sheets]) {
     const f = path.join(ROOT, lang, r, 'index.html');
     if (!fs.existsSync(f)) { ok(false, `7 ${lang}/${r}/index.html absent`); continue; }
     const s = fs.readFileSync(f, 'utf8'), d = new JSDOM(s).window.document, main = d.querySelector('#main'), ph = main.querySelector('.ph');

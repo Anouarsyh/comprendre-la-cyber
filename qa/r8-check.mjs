@@ -760,7 +760,7 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
 if (baseDir) {
   const play = async (dir, lang, r) => {
     /* lot 0 (23 déc.) : le labo prend l'exemple de l'outil Mot de passe et n'affiche plus de temps avant l'attaque ; empreinte et tableau hors comparaison */
-    const B = await boot(dir, lang); await B.go(r); const cut = () => { ['#lb-est', '#lb-hash'].forEach(q => { const e = B.$(q); if (e) e.innerHTML = ''; }); B.$$('#main .pager').forEach(e => e.remove()); };   /* lot F2 : « Contenu suivant » (bas de page) suit désormais le thème : hors comparaison */
+    const B = await boot(dir, lang); await B.go(r); const cut = () => { ['#lb-est', '#lb-hash'].forEach(q => { const e = B.$(q); if (e) e.innerHTML = ''; }); B.$$('#main .pager, #main section.related').forEach(e => e.remove()); };   /* lot F2 : « Contenu suivant » (bas de page) suit désormais le thème ; lot F3 : « Pour aller plus loin » est calculé par thème (v2/fiches.js) : hors comparaison */
     cut(); const snaps = [B.$('#main').innerHTML];
     /* labo : l'attaque chronométrée (#lb-run, #lb-slow) dépend de l'horloge, elle n'est pas rejouée */
     const pick = () => B.$$('#main button:not([disabled])').filter(x => !x.closest('.related, .crumbs') && !/^lb-(run|slow)$/.test(x.id));

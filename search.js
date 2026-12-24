@@ -36,19 +36,8 @@ const GORD = ['aide', 'lire', 'outil', 'jeu', 'site'];
 const SUGG = ['aide/aide-message', 'fiche-compte-pirate', 'debuter', 'outil-vulns', 'outil-entetes'];
 /* Short lead texts of the tool and game pages, so a search also finds words used on those pages. */
 const LEADS = {'outil-risques':'rL', 'outil-vulns':'vL', 'outil-mdp':'pL', 'jeu-phishing':'phL', 'jeu-attaque':'chL', 'outil-radiographie':'rxL'};
-/* mots du métier, indexés avec chaque outil (jamais affichés) */
-const TKW = {
-  'outil-vulns':'CVSS EPSS KEV CVE CWE faille vulnérabilité vulnerability flaw priorité priority correctif patch',
-  'outil-email':'SPF DKIM DMARC DNS usurpation spoofing domaine domain messagerie',
-  'outil-entetes':'HTTP HTTPS headers en-têtes HSTS CSP Content-Security-Policy X-Frame-Options Referrer-Policy Permissions-Policy',
-  'outil-mdp':'mot de passe password passphrase entropie entropy NIST OWASP PCI DSS',
-  'outil-labo':'hash MD5 SHA-256 bcrypt PBKDF2 cassage cracking hashcat dictionnaire dictionary force brute',
-  'outil-risques':'risque risk registre register matrice matrix ISO 27005',
-  'outil-diagnostic':'NIST CSF gouvernance governance autodiagnostic self-assessment',
-  'outil-plan':'incident réponse response crise crisis cyberattaque cyberattack',
-  'outil-3d':'défense en profondeur defence in depth segmentation réseau network rançongiciel ransomware',
-  'outil-radiographie':'Return-Path Received Authentication-Results Reply-To punycode'
-};
+/* mots-clés : ceux des fiches (v2/fiches.js, lot F3, chargé avec la palette), FR et EN ensemble, jamais affichés ici */
+const KW = id => { const f = CY.FICHE && CY.FICHE(id); return f ? f.kfr + ' ' + f.ken : ''; };
 /* synonymes (mots du quotidien, marques, sigles) → contenus visés, du plus pertinent au moins pertinent ; FR et EN ensemble */
 const SYN = [
   ['instagram whatsapp facebook messenger snapchat tiktok telegram gmail hotmail outlook icloud pirate piratage hacke hacked hacker volé stolen', 'fiche-compte-pirate article-compte-pirate-premiere-heure aide/aide-compte'],
@@ -101,11 +90,11 @@ function build(){
   const ex = typeof EXTRAS !== 'undefined' && EXTRAS[L()] ? EXTRAS[L()] : {};
   CY.D().ARTICLES.forEach(a => {
     const x = ex[a.slug] || {};
-    out.push({id:'article-' + a.slug, type:'lire', t:a.titre, d:a.chapo, b:plainText(a.corps + ' ' + (x.pts || []).join(' ')), k:a.cat || ''});
+    out.push({id:'article-' + a.slug, type:'lire', t:a.titre, d:a.chapo, b:plainText(a.corps + ' ' + (x.pts || []).join(' ')), k:(a.cat || '') + ' ' + KW('article-' + a.slug)});
   });
-  (U.tools || []).forEach(([id, tt, d]) => out.push({id, type:'outil', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:TKW[id] || ''}));
-  [...(U.games || []), ...(U.fun || [])].forEach(([id, tt, d]) => out.push({id, type:'jeu', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
-  (CY.PAGES ? CY.PAGES() : []).forEach(([id, tt, d, b]) => out.push({id, type:kindOf(id), t:tt, d, b:plainText(b), k:''}));
+  (U.tools || []).forEach(([id, tt, d]) => out.push({id, type:'outil', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:KW(id)}));
+  [...(U.games || []), ...(U.fun || [])].forEach(([id, tt, d]) => out.push({id, type:'jeu', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:KW(id)}));
+  (CY.PAGES ? CY.PAGES() : []).forEach(([id, tt, d, b]) => out.push({id, type:kindOf(id), t:tt, d, b:plainText(b), k:KW(id)}));
   out.forEach((x, i) => { x.o = i; x.th = th(x.id); x.ft = fold(x.t); x.fd = fold(x.d); x.fb = fold(x.b); x.fk = fold(x.k); });
   IDX = out; idxLang = L();
 }

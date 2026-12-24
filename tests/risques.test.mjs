@@ -1,4 +1,4 @@
-/* Tests de la conversion des registres de risques déjà enregistrés (app.js, CY.riskMigrate), sans dépendance.
+/* Tests de la conversion des registres de risques déjà enregistrés (outil-risques.js depuis le lot F3, CY.riskMigrate), sans dépendance.
    Les données gardées dans le navigateur (clé cyber-risques-v1) avant le lot 2 doivent toujours se lire :
    mêmes clés (id, nom, actif, p, i, t, own, act), « Transférer » devient « Partager » (ISO/IEC 27005:2022),
    les nouveaux champs (rp, ri : risque résiduel ; rev : date de revue ; acc : accepté par) ne sont gardés que s’ils sont valides.
@@ -20,7 +20,8 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
-['data.js', 'extras.js', 'ui-text.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
+/* lot F3 : l'outil est sorti d'app.js dans outil-risques.js, chargé après lui */
+['data.js', 'extras.js', 'ui-text.js', 'app.js', 'outil-risques.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
 const M = ctx.CY && ctx.CY.riskMigrate;
 assert.equal(typeof M, 'function', 'CY.riskMigrate is exposed');
 const plain = x => JSON.parse(JSON.stringify(x));

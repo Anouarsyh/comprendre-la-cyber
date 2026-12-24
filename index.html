@@ -30,16 +30,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=202612240400">
-<link rel="stylesheet" href="ui.css?v=202612240400">
-<link rel="stylesheet" href="style.css?v=202612240400">
-<link rel="stylesheet" href="pro.css?v=202612240400">
-<link rel="stylesheet" href="retours.css?v=202612240400">
-<link rel="stylesheet" href="pwa.css?v=202612240400">
-<link rel="stylesheet" href="v2/tokens.css?v=202612240400">
-<link rel="stylesheet" href="v2/coque.css?v=202612240400">
+<link rel="stylesheet" href="tokens.css?v=202612240700">
+<link rel="stylesheet" href="ui.css?v=202612240700">
+<link rel="stylesheet" href="style.css?v=202612240700">
+<link rel="stylesheet" href="pro.css?v=202612240700">
+<link rel="stylesheet" href="retours.css?v=202612240700">
+<link rel="stylesheet" href="pwa.css?v=202612240700">
+<link rel="stylesheet" href="v2/tokens.css?v=202612240700">
+<link rel="stylesheet" href="v2/coque.css?v=202612240700">
 <noscript><style>#boot{display:none}</style></noscript>
-<script src="theme.js?v=202612240400"></script>
+<script src="theme.js?v=202612240700"></script>
 </head>
 <body>
 <a class="skip" id="skip" href="#main">Aller au contenu</a>
@@ -77,57 +77,63 @@
 <div class="v2 c-scrim" id="scrim" hidden></div>
 <div class="v2 c-bbsp" aria-hidden="true"></div>
 <nav class="v2 c-bb" id="tabbar" aria-label="Navigation principale"></nav>
-<script src="data.js?v=202612240400"></script>
-<script src="data-en.js?v=202612240400" type="text/x-lazy" data-lang="en"></script>
-<script src="extras.js?v=202612240400" type="text/x-lazy" data-routes="article-*" data-need="search" data-ready="EXTRAS"></script>
+<script src="data.js?v=202612240700"></script>
+<script src="data-en.js?v=202612240700" type="text/x-lazy" data-lang="en"></script>
+<script src="data-pratique.js?v=202612240700" type="text/x-lazy" data-routes="outil-vulns jeu-phishing jeu-attaque" data-lang="fr" data-ready="CY_DATAFR"></script>
+<script src="extras.js?v=202612240700" type="text/x-lazy" data-routes="article-*" data-need="search" data-ready="EXTRAS"></script>
 <!-- Scripts marqués type="text/x-lazy" : chargés seulement quand la page en a besoin (lazy.js). -->
-<script src="lazy.js?v=202612240400"></script>
-<script src="ui-text.js?v=202612240400"></script>
-<script src="app.js?v=202612240400"></script>
-<script src="v2/nav.js?v=202612240400" type="text/x-lazy" data-routes="debuter articles article-* fiches fiche-* glossaire outils outil-* jeux jeux-pedagogiques jeux-detente jeu-* aide" data-need="nav palette" data-ready="CY.NAV"></script>
-<script src="cvss4.js?v=202612240400" type="text/x-lazy" data-lib="cvss4"></script>
-<script src="game-phish.js?v=202612240400" type="text/x-lazy" data-routes="jeu-phishing" data-css="game-phish.css"></script>
-<script src="game-chaine.js?v=202612240400" type="text/x-lazy" data-routes="jeu-attaque" data-css="game-chaine.css"></script>
-<script src="games.js?v=202612240400" type="text/x-lazy" data-routes="jeu-morpion jeu-serpent jeu-code jeu-memoire" data-css="game-memoire.css"></script>
-<script src="game-config.js?v=202612240400" type="text/x-lazy" data-routes="jeu-config" data-css="game-config.css"></script>
-<script src="game-ia.js?v=202612240400" type="text/x-lazy" data-routes="jeu-ia" data-css="game-ia.css"></script>
-<script src="game-verif.js?v=202612240400" type="text/x-lazy" data-routes="jeu-verifier" data-css="game-ia.css game-verif.css"></script>
-<script src="game-cablage.js?v=202612240400" type="text/x-lazy" data-routes="jeu-cablage" data-css="game-cablage.css"></script>
-<script src="game-cesar.js?v=202612240400" type="text/x-lazy" data-routes="jeu-cesar" data-css="game-cesar.css"></script>
-<script src="game-bits.js?v=202612240400" type="text/x-lazy" data-routes="jeu-bits" data-css="game-bits.css"></script>
-<script src="game-motsmeles.js?v=202612240400" type="text/x-lazy" data-routes="jeu-mots-meles" data-css="game-motsmeles.css"></script>
-<script src="game-pixels.js?v=202612240400" type="text/x-lazy" data-routes="jeu-pixels" data-css="game-pixels.css"></script>
-<script src="game-triage.js?v=202612240400" type="text/x-lazy" data-routes="jeu-triage" data-css="game-triage.css"></script>
-<script src="game-parefeu.js?v=202612240400" type="text/x-lazy" data-routes="jeu-parefeu" data-css="game-parefeu.css"></script>
-<script src="lab.js?v=202612240400" type="text/x-lazy" data-routes="outil-labo" data-css="tool-labo.css"></script>
-<script src="outil.js?v=202612240400" type="text/x-lazy" data-routes="outil-vulns outil-mdp outil-entetes outil-email outil-radiographie" data-css="outil.css" data-ready="CY.tpage"></script>
-<script src="calc-prio.js?v=202612240400" type="text/x-lazy" data-routes="outil-vulns" data-ready="CYPrio"></script>
-<script src="calc-mdp.js?v=202612240400" type="text/x-lazy" data-routes="outil-mdp" data-ready="CYPass"></script>
-<script src="outil-vulns.js?v=202612240400" type="text/x-lazy" data-routes="outil-vulns" data-css="outil-vulns.css"></script>
-<script src="outil-mdp.js?v=202612240400" type="text/x-lazy" data-routes="outil-mdp" data-css="outil-mdp.css"></script>
-<script src="sectest.js?v=202612240400" type="text/x-lazy" data-routes="outil-entetes" data-css="tool-entetes.css"></script>
-<script src="diagnostic.js?v=202612240400" type="text/x-lazy" data-routes="outil-diagnostic" data-css="diagnostic.css"></script>
-<script src="tool-email.js?v=202612240400" type="text/x-lazy" data-routes="outil-email" data-css="tool-email.css"></script>
-<script src="tool-plan.js?v=202612240400" type="text/x-lazy" data-routes="outil-plan" data-css="tool-plan.css"></script>
-<script src="outil-3d.js?v=202612240400" type="text/x-lazy" data-routes="outil-3d" data-css="outil-3d.css"></script>
-<script src="tool-radiographie.js?v=202612240400" type="text/x-lazy" data-routes="outil-radiographie" data-css="tool-radiographie.css"></script>
-<script src="anim-outils.js?v=202612240400" type="text/x-lazy" data-routes="outil-email outil-vulns outil-labo outil-risques" data-css="anim-outils.css" data-ready="CY.ANIM"></script>
-<script src="anim-pros.js?v=202612240400" type="text/x-lazy" data-routes="outil-radiographie outil-entetes" data-css="anim-pros.css" data-ready="CY.ANIMPROS"></script>
-<script src="pro.js?v=202612240400" type="text/x-lazy" data-routes="contact mentions-legales confidentialite" data-need="search" data-ready="CY.PRO"></script>
-<script src="glossaire.js?v=202612240400" type="text/x-lazy" data-routes="glossaire articles article-*" data-need="search" data-ready="CY.GLOSSARY"></script>
-<script src="glossaire-fr.js?v=202612240400" type="text/x-lazy" data-routes="glossaire article-*" data-need="search" data-lang="fr" data-ready="CY.GL.fr"></script>
-<script src="glossaire-en.js?v=202612240400" type="text/x-lazy" data-routes="glossaire article-*" data-need="search" data-lang="en" data-ready="CY.GL.en"></script>
-<script src="parcours.js?v=202612240400"></script>
-<script src="quiz.js?v=202612240400" type="text/x-lazy" data-routes="article-*" data-ready="CY.QUIZ"></script>
-<script src="quiz-fr.js?v=202612240400" type="text/x-lazy" data-routes="article-*" data-lang="fr" data-ready="CY.QZ.fr"></script>
-<script src="quiz-en.js?v=202612240400" type="text/x-lazy" data-routes="article-*" data-lang="en" data-ready="CY.QZ.en"></script>
-<script src="memo.js?v=202612240400" type="text/x-lazy" data-routes="aide fiches fiche-faux-message fiche-mots-de-passe fiche-double-authentification fiche-sauvegardes fiche-compte-pirate fiche-assistant-ia fiche-* article-*" data-need="search" data-ready="CY.MEMO"></script>
-<script src="aide.js?v=202612240400" type="text/x-lazy" data-routes="aide" data-need="search" data-ready="CY.AIDE"></script>
-<script src="search.js?v=202612240400" type="text/x-lazy" data-need="palette" data-css="v2/palette.css" data-ready="CY.PAL"></script>
-<script src="article.js?v=202612240400" type="text/x-lazy" data-routes="article-*" data-css="labo.css" data-ready="CY.ARTICLE"></script>
-<script src="v2/kit.js?v=202612240400" type="text/x-lazy" data-routes="kit" data-css="v2/composants.css v2/kit.css" data-ready="CY.KIT"></script>
-<script src="hero.js?v=202612240400" type="text/x-lazy" data-after="accueil" data-ready="CY.countTo"></script>
-<script src="pwa.js?v=202612240400"></script>
-<script src="typo.js?v=202612240400"></script>
+<script src="lazy.js?v=202612240700"></script>
+<script src="ui-text.js?v=202612240700"></script>
+<script src="app.js?v=202612240700"></script>
+<script src="v2/fiches.js?v=202612240700" type="text/x-lazy" data-routes="debuter articles article-* fiches fiche-* glossaire outils outil-* jeux jeux-pedagogiques jeux-detente jeu-* aide" data-need="nav palette" data-ready="CY.FICHE"></script>
+<script src="v2/nav.js?v=202612240700" type="text/x-lazy" data-routes="debuter articles article-* fiches fiche-* glossaire outils outil-* jeux jeux-pedagogiques jeux-detente jeu-* aide" data-need="nav palette" data-ready="CY.NAV"></script>
+<script src="cvss4.js?v=202612240700" type="text/x-lazy" data-lib="cvss4"></script>
+<script src="game-phish.js?v=202612240700" type="text/x-lazy" data-routes="jeu-phishing" data-css="game-phish.css"></script>
+<script src="game-chaine.js?v=202612240700" type="text/x-lazy" data-routes="jeu-attaque" data-css="game-chaine.css"></script>
+<script src="games.js?v=202612240700" type="text/x-lazy" data-routes="jeu-morpion jeu-serpent jeu-code jeu-memoire" data-css="game-memoire.css"></script>
+<script src="game-config.js?v=202612240700" type="text/x-lazy" data-routes="jeu-config" data-css="game-config.css"></script>
+<script src="game-ia.js?v=202612240700" type="text/x-lazy" data-routes="jeu-ia" data-css="game-ia.css"></script>
+<script src="game-verif.js?v=202612240700" type="text/x-lazy" data-routes="jeu-verifier" data-css="game-ia.css game-verif.css"></script>
+<script src="game-cablage.js?v=202612240700" type="text/x-lazy" data-routes="jeu-cablage" data-css="game-cablage.css"></script>
+<script src="game-cesar.js?v=202612240700" type="text/x-lazy" data-routes="jeu-cesar" data-css="game-cesar.css"></script>
+<script src="game-bits.js?v=202612240700" type="text/x-lazy" data-routes="jeu-bits" data-css="game-bits.css"></script>
+<script src="game-motsmeles.js?v=202612240700" type="text/x-lazy" data-routes="jeu-mots-meles" data-css="game-motsmeles.css"></script>
+<script src="game-pixels.js?v=202612240700" type="text/x-lazy" data-routes="jeu-pixels" data-css="game-pixels.css"></script>
+<script src="game-triage.js?v=202612240700" type="text/x-lazy" data-routes="jeu-triage" data-css="game-triage.css"></script>
+<script src="game-parefeu.js?v=202612240700" type="text/x-lazy" data-routes="jeu-parefeu" data-css="game-parefeu.css"></script>
+<script src="outil-risques.js?v=202612240700" type="text/x-lazy" data-routes="outil-risques" data-ready="CY.riskMigrate"></script>
+<script src="lab.js?v=202612240700" type="text/x-lazy" data-routes="outil-labo" data-css="tool-labo.css"></script>
+<script src="outil.js?v=202612240700" type="text/x-lazy" data-routes="outil-vulns outil-mdp outil-entetes outil-email outil-radiographie" data-css="outil.css" data-ready="CY.tpage"></script>
+<script src="calc-prio.js?v=202612240700" type="text/x-lazy" data-routes="outil-vulns" data-ready="CYPrio"></script>
+<script src="calc-mdp.js?v=202612240700" type="text/x-lazy" data-routes="outil-mdp" data-ready="CYPass"></script>
+<script src="outil-vulns.js?v=202612240700" type="text/x-lazy" data-routes="outil-vulns" data-css="outil-vulns.css"></script>
+<script src="outil-mdp.js?v=202612240700" type="text/x-lazy" data-routes="outil-mdp" data-css="outil-mdp.css"></script>
+<script src="sectest.js?v=202612240700" type="text/x-lazy" data-routes="outil-entetes" data-css="tool-entetes.css"></script>
+<script src="diagnostic.js?v=202612240700" type="text/x-lazy" data-routes="outil-diagnostic" data-css="diagnostic.css"></script>
+<script src="tool-email.js?v=202612240700" type="text/x-lazy" data-routes="outil-email" data-css="tool-email.css"></script>
+<script src="tool-plan.js?v=202612240700" type="text/x-lazy" data-routes="outil-plan" data-css="tool-plan.css"></script>
+<script src="outil-3d.js?v=202612240700" type="text/x-lazy" data-routes="outil-3d" data-css="outil-3d.css"></script>
+<script src="tool-radiographie.js?v=202612240700" type="text/x-lazy" data-routes="outil-radiographie" data-css="tool-radiographie.css"></script>
+<script src="anim-outils.js?v=202612240700" type="text/x-lazy" data-routes="outil-email outil-vulns outil-labo outil-risques" data-css="anim-outils.css" data-ready="CY.ANIM"></script>
+<script src="anim-pros.js?v=202612240700" type="text/x-lazy" data-routes="outil-radiographie outil-entetes" data-css="anim-pros.css" data-ready="CY.ANIMPROS"></script>
+<script src="pro.js?v=202612240700" type="text/x-lazy" data-routes="contact mentions-legales confidentialite" data-need="search" data-ready="CY.PRO"></script>
+<script src="glossaire.js?v=202612240700" type="text/x-lazy" data-routes="glossaire article-*" data-need="search" data-ready="CY.GLOSSARY"></script>
+<script src="glossaire-fr.js?v=202612240700" type="text/x-lazy" data-routes="glossaire article-*" data-need="search" data-lang="fr" data-ready="CY.GL.fr"></script>
+<script src="glossaire-en.js?v=202612240700" type="text/x-lazy" data-routes="glossaire article-*" data-need="search" data-lang="en" data-ready="CY.GL.en"></script>
+<script src="parcours.js?v=202612240700"></script>
+<script src="quiz.js?v=202612240700" type="text/x-lazy" data-routes="article-*" data-ready="CY.QUIZ"></script>
+<script src="quiz-fr.js?v=202612240700" type="text/x-lazy" data-routes="article-*" data-lang="fr" data-ready="CY.QZ.fr"></script>
+<script src="quiz-en.js?v=202612240700" type="text/x-lazy" data-routes="article-*" data-lang="en" data-ready="CY.QZ.en"></script>
+<script src="memo.js?v=202612240700" type="text/x-lazy" data-routes="aide fiches fiche-faux-message fiche-mots-de-passe fiche-double-authentification fiche-sauvegardes fiche-compte-pirate fiche-assistant-ia fiche-* article-*" data-need="search" data-ready="CY.MEMO"></script>
+<script src="v2/catalogue.js?v=202612240700" type="text/x-lazy" data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente" data-css="v2/catalogue.css" data-ready="CY.CAT"></script>
+<script src="v2/fiches-fr.js?v=202612240700" type="text/x-lazy" data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente" data-need="palette" data-lang="fr" data-ready="CY.UI.fr.fKw"></script>
+<script src="v2/fiches-en.js?v=202612240700" type="text/x-lazy" data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente" data-need="palette" data-lang="en" data-ready="CY.UI.en.fKw"></script>
+<script src="aide.js?v=202612240700" type="text/x-lazy" data-routes="aide" data-need="search" data-ready="CY.AIDE"></script>
+<script src="search.js?v=202612240700" type="text/x-lazy" data-need="palette" data-css="v2/palette.css" data-ready="CY.PAL"></script>
+<script src="article.js?v=202612240700" type="text/x-lazy" data-routes="article-*" data-css="labo.css" data-ready="CY.ARTICLE"></script>
+<script src="v2/kit.js?v=202612240700" type="text/x-lazy" data-routes="kit" data-css="v2/composants.css v2/kit.css" data-ready="CY.KIT"></script>
+<script src="hero.js?v=202612240700" type="text/x-lazy" data-after="accueil" data-ready="CY.countTo"></script>
+<script src="pwa.js?v=202612240700"></script>
+<script src="typo.js?v=202612240700"></script>
 </body>
 </html>

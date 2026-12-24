@@ -25,7 +25,8 @@
    9. accueil : aucun mot d'orientation visible identique au titre de sa porte (cascade réelle)
    10. sans offre : aucune ligne ajoutée depuis main 794d079 (code et textes, hors pages générées et tests) ne parle de tarif, prix,
        €, $ suivi d'un chiffre, offre ou services ; CSP de index.html inchangée
-   Le moteur CSS (sections marquées « repris de r1-check ») est celui de qa/r5-check.mjs, limité aux feuilles chargées sur ces pages. */
+   Le moteur CSS (sections marquées « repris de r1-check ») est celui de qa/r5-check.mjs, limité aux feuilles chargées sur ces pages.
+   LOT F3 : sections 1 à 7 retirées (les catalogues v2 les remplacent, contrôlés par qa/f3-check.mjs) ; 0, 8, 9 et 10 gardées. */
 import { ROOT as SITE_ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { createRequire } from 'module';
@@ -380,7 +381,7 @@ const PAGES = {};      // `${lang}/${route}` -> innerHTML du body rendu
 for (const lang of ['fr', 'en']) {
   const { w, d, errors, go } = await boot(lang, 'accueil');
   DATA[lang] = w.eval(`({ art: CY.D().ARTICLES.map(a => ({ slug: a.slug, cat: a.cat, t: a.titre })), tools: CY.t('tools').map(x => x[0]),
-    edu: CY.t('games').map(x => x[0]), fun: CY.t('fun').map(x => x[0]), grp: CY.t('toolGroups').map(g => [g[0], g[2]]) })`);
+    edu: CY.t('games').map(x => x[0]), fun: CY.t('fun').map(x => x[0]), grp: (CY.t('toolGroups') || []).map(g => [g[0], g[2]]) })`);
   ok(errors.length === 0, `0 ${lang} site chargé sans erreur ${errors.slice(0, 2).join(' | ')}`);
   const D0 = DATA[lang];
   ok(D0.art.length >= 16 && D0.tools.length >= 10 && D0.edu.length + D0.fun.length >= 16, `0 ${lang} données : ${D0.art.length} articles, ${D0.tools.length} outils, ${D0.edu.length} + ${D0.fun.length} jeux`);
@@ -388,6 +389,13 @@ for (const lang of ['fr', 'en']) {
   await go('accueil'); PAGES[`${lang}/accueil`] = d.body.innerHTML;
 }
 
+/* lot F3 : les pages-carrefours du lot R6 sont remplacées par les catalogues v2 (v2/catalogue.js, générés depuis les fiches) ;
+   leurs contrôles de structure, filtres, contrastes, débordement, typographie et pages statiques (sections 1 à 7) passent dans
+   qa/f3-check.mjs. Restent ici : le chargement des données (0), le poids par rapport à main 794d079 (8), les portes de l'accueil (9)
+   et « sans offre » (10). */
+const F3 = true;
+const hiddenAt = (el, width) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { if (n.hidden || n.matches('[hidden]')) return true; const d = declared(n, 'display', { width, scheme: 'dark' }); if (d && /^none/.test(d.v.trim())) return true; } return false; };
+if (!F3) {
 /* ====================================================================== 1. structure et entrées */
 for (const lang of ['fr', 'en']) {
   const D0 = DATA[lang];
@@ -473,7 +481,6 @@ for (const lang of ['fr', 'en']) {
 note('2 limite : jsdom ne simule pas Entrée ni Espace ; les commandes sont des <button> et <input> natifs, sans tabindex négatif, activables au clavier');
 
 /* ====================================================================== 3. au plus une action principale orange */
-const hiddenAt = (el, width) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { if (n.hidden || n.matches('[hidden]')) return true; const d = declared(n, 'display', { width, scheme: 'dark' }); if (d && /^none/.test(d.v.trim())) return true; } return false; };
 for (const key of Object.keys(PAGES).filter(k => !k.endsWith('/accueil'))) {
   V.body.innerHTML = PAGES[key];
   const cls = [...V.querySelectorAll('.btn.glow, button.glowb')].filter(el => !hiddenAt(el, 1280) || !hiddenAt(el, 390));
@@ -665,6 +672,7 @@ for (const lang of ['fr', 'en']) {
   ok(['articles', 'outils', 'jeux'].every(x => sm.includes(`/${lang}/${x}/</loc>`)), `7 sitemap.xml : ${lang}/articles/, ${lang}/outils/, ${lang}/jeux/`);
 }
 
+}
 /* ====================================================================== 8. poids */
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;

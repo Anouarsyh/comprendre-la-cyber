@@ -86,12 +86,13 @@ for (const lang of ['fr', 'en']) {
   /* ---------- 1. hub ---------- */
   await go('jeux');
   /* lot R6 : carte d'un jeu pédagogique = titre seul lien de la carte ; jeu de détente = une ligne de liste (règle 6) */
-  ok($('#main #g-edu .card h3 a[href="#jeu-triage"]') && $('#main #g-fun .fun-l li a[href="#jeu-parefeu"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
+  /* lot F3 : catalogue v2 (v2/catalogue.js) : cartes .c-cat-card, détente en lignes .c-cat-row dans « Pause détente » repliée */
+  ok($('#main #g-edu .c-cat-card h3 a[href="#jeu-triage"]') && $('#main #g-fun .c-cat-row a[href="#jeu-parefeu"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
   const famOf = id => w.CY.item(id) && w.CY.item(id).fam;
   ok(famOf('jeu-triage') === 'edu' && famOf('jeu-parefeu') === 'fun', `${lang} 1 familles : pédagogique et détente`);
-  /* lot R6 (règle 6 du design system) : le jeu pédagogique garde son illustration, le jeu de détente n'en a plus (une ligne) */
-  const tri = $('#main #g-edu .card h3 a[href="#jeu-triage"]'), pf = $('#main #g-fun .fun-l a[href="#jeu-parefeu"]');
-  ok(tri && tri.closest('.card').querySelector('img[src*="jeu-triage.svg"]') && pf && !pf.closest('li').querySelector('img'), `${lang} 1 illustrations : carte de Trier les failles illustrée, ligne de Pare-feu express sans image`);
+  /* lot F3 : la carte v2 d'un jeu n'a plus d'illustration (aperçus réservés aux outils), mais le badge « Solo » ; le jeu de détente reste une ligne sans image */
+  const tri = $('#main #g-edu .c-cat-card h3 a[href="#jeu-triage"]'), pf = $('#main #g-fun .c-cat-row a[href="#jeu-parefeu"]');
+  ok(tri && tri.closest('.c-cat-card').querySelector('.c-cat-solo') && !tri.closest('.c-cat-card').querySelector('img') && pf && !pf.closest('li').querySelector('img'), `${lang} 1 cartes : Trier les failles en carte avec « Solo », Pare-feu express en ligne sans image`);
   ok(NEW.every(f => !loaded(f)), `${lang} 1 hub : toujours rien de nouveau chargé`);
 
   /* ---------- 2. Trier les failles ---------- */

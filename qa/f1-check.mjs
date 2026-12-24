@@ -350,7 +350,10 @@ let diff = null;
 try { diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', '.', ':(exclude)fr', ':(exclude)en', ':(exclude)qa', ':(exclude)tests', ':(exclude)apercu', ':(exclude)sitemap.xml', ':(exclude)feed.xml', ':(exclude)feed-en.xml', ':(exclude)*.md'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { diff = null; }
 if (diff === null) note(`historique git indisponible : contrôle des lignes ajoutées non fait`);
 else {
-  const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n');
+  /* lot F3 : une ligne déplacée telle quelle d'un fichier à un autre (données des jeux sorties de data.js dans data-pratique.js, registre
+     des risques sorti d'app.js dans outil-risques.js) n'est pas une ligne nouvelle (même règle que qa/r6-check.mjs depuis le lot R8) */
+  const rem = new Set(diff.split('\n').filter(l => l.startsWith('-') && !l.startsWith('---')).map(l => l.slice(1).trim()));
+  const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++') && !rem.has(l.slice(1).trim())).join('\n');
   ok(!/(€|\$(?!\{)\s?\d|\d\s?\$(?!\{)|\bprix\b|\btarif|\bfactur|\bdevis\b|\bprice\b|\bpricing\b|\binvoice\b)/i.test(added), '9 lignes ajoutées : ni prix, ni tarif, ni offre');
   ok(!/(google-analytics|googletagmanager|gtag\(|plausible|matomo|hotjar|facebook\.net|doubleclick|segment\.io|mixpanel)/i.test(added), '9 lignes ajoutées : aucun traceur');
   ok(!/https?:\/\/(?!anouarsyh\.github\.io)/.test(added.replace(/https?:\/\/www\.w3\.org\/2000\/svg/g, '')), '9 lignes ajoutées : aucune adresse externe');

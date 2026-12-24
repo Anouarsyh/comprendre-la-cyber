@@ -178,7 +178,9 @@ for (const lang of ['fr', 'en']) {
 
   /* ---------- 6, 7, 8, 10 ---------- */
   const G = await boot(lang, 'jeux'); const { $: g$, $$: g$$, go: ggo, until: guntil } = G;
-  const desc = id => { const a = g$$('#main .card h3 a, #main .fun-l a').find(x => x.getAttribute('href') === '#' + id); return !a ? '' : a.closest('.card') ? txt(a.closest('.card').querySelector('p')) : txt(a.nextElementSibling); };
+  /* lot F3 : la carte du catalogue v2 ne garde que la première phrase de la description ; les nombres sont lus dans la description
+     complète (CY.item, données du site), à condition que la carte en reprenne bien le début (sinon : description vide, donc échec) */
+  const desc = id => { const a = g$$('#main .c-cat-t a').find(x => x.getAttribute('href') === '#' + id), it = G.w.CY.item(id); if (!a || !it) return ''; const card = txt(a.closest('li').querySelector('.c-cat-d')), full = String(it.d).replace(/\s+/g, ' ').trim(); return card && full.startsWith(card) ? full : ''; };
   const num = (s, re) => { const m = re.exec(s); if (!m) return NaN; const x = m[1].toLowerCase(); return /^\d+$/.test(x) ? +x : WORDS[lang][x]; };
   const D = {};
   for (const id of ['jeu-phishing', 'jeu-attaque', 'jeu-config', 'jeu-ia', 'jeu-verifier', 'jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-bits', 'jeu-triage']) D[id] = desc(id);

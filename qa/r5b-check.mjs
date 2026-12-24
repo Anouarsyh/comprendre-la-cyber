@@ -53,8 +53,9 @@ const ALL6 = ['quiz.js', 'glossaire.js', ...DATA.quiz, ...DATA.glossaire];
       || attr(t.s, 'data-lang') !== lang || attr(t.s, 'data-ready') !== ready || attr(t.s, 'data-css') !== null || t.i < c.i;
   }).map(([f]) => f);
   ok(!bad.length, `0 balises inertes des données : routes (quiz : article-* ; glossaire : glossaire article-* et recherche), data-lang, data-ready, après leur module ${bad.join(' ')}`);
-  ok(/data-routes="glossaire articles article-\*" data-need="search" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
-    '0 balises de quiz.js et glossaire.js inchangées (le bandeau du glossaire de la page #articles n\'utilise que glossaire.js)');
+  /* lot F3 : la page #articles (catalogue v2) remplace le bandeau du glossaire par l'onglet « Glossaire » de Lire : glossaire.js n'y est plus chargé */
+  ok(/data-routes="glossaire article-\*" data-need="search" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
+    '0 balises de quiz.js et glossaire.js : glossaire.js sur #glossaire, les articles et la recherche (plus sur #articles, lot F3)');
   const net = ALL6.filter(f => /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(|https?:\/\//.test(rd(f)));
   ok(!net.length, `0 les 6 fichiers : aucune requête réseau, aucune adresse externe ${net.join(' ')}`);
   /* un fichier de données ne crée que CY.QZ.xx ou CY.GL.xx */
@@ -189,10 +190,10 @@ for (const L of ['fr', 'en']) {
   ok(glOk(G, L) && G.has('glossaire.js') && G.has(`glossaire-${L}.js`) && !G.has(`glossaire-${O}.js`) && !G.has('quiz.js') && !G.has(`quiz-${L}.js`),
     `2 ${L} #glossaire : glossaire.js et glossaire-${L}.js seulement (${G.got.filter(f => ALL6.includes(f)).join(', ')})`);
   await G.go('articles');
-  ok(!!G.d.querySelector('#main .gl-band'), `2 ${L} #articles : bandeau du glossaire affiché`);
+  ok(!!G.d.querySelector('#main .c-tabl a[href="#glossaire"]'), `2 ${L} #articles : onglet « Glossaire » de Lire (lot F3, à la place du bandeau)`);
   G.w.close();
   const A = await boot(ROOT, L, 'articles');
-  ok(!!A.d.querySelector('#main .gl-band') && A.has('glossaire.js') && !A.has(`glossaire-${L}.js`) && !A.has(`glossaire-${O}.js`), `2 ${L} #articles ouverte directement : bandeau du glossaire, sans les termes (inutiles sur cette page)`);
+  ok(!!A.d.querySelector('#main .c-tabl a[href="#glossaire"]') && !A.has('glossaire.js') && !A.has(`glossaire-${L}.js`) && !A.has(`glossaire-${O}.js`), `2 ${L} #articles ouverte directement : onglet « Glossaire », ni glossaire.js ni les termes (inutiles sur cette page, lot F3)`);
   ok(!A.net.length && !A.errors.length && !G.net.length && !G.errors.length, `2 ${L} #glossaire et #articles : aucune requête réseau, aucune erreur`);
   A.w.close();
 
@@ -243,7 +244,9 @@ for (const L of ['fr', 'en']) {
       const unlot0 = x => LOT0.reduce((t, [n, o]) => forms(n).reduce((u, m) => u.split(m).join(o).split(JSON.stringify(m).slice(1, -1)).join(JSON.stringify(o).slice(1, -1)), t), x);
       /* lot F2 : le bas de page « Précédent / Contenu suivant » suit désormais le thème du contenu : hors comparaison */
       const unpager = x => x.replace(/<nav class="pager[^"]*"[\s\S]*?<\/nav>/g, "");
-      const a = await snap(tmp), b = await snap(ROOT); a.out = a.out.map(unpager); b.out = b.out.map(unlot0).map(unpager);
+      /* lot F3 : « Pour aller plus loin » est calculé par thème (v2/fiches.js) et la page #glossaire reçoit les onglets de Lire : hors comparaison */
+      const unrel = x => unpager(x).replace(/<section class="wrap related"[\s\S]*?<\/section>/g, '');
+      const a = await snap(tmp), b = await snap(ROOT); a.out = a.out.map(unrel); b.out = b.out.map(unlot0).map(unrel);
       const diff = a.out.map((x, i) => x === b.out[i] ? -1 : i).filter(i => i >= 0);
       ok(a.out.length === b.out.length && !diff.length && !b.errs.length && !a.errs.length,
         `3 ${L} : #main identique à ${BASE} sur les ${slugs.length} articles à quiz, la page #glossaire, l'index de recherche, puis après passage en ${O} (article, glossaire, index) ${diff.slice(0, 5).join(' ')} ${[...a.errs, ...b.errs].slice(0, 2).join(' | ')}`);

@@ -156,7 +156,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
-${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}${/^(articles|fiches|glossaire|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -231,7 +231,7 @@ for (const lang of LANGS) {
     if (main.querySelector('.oops')) { allErrors.push(`${lang}/${id}: page d'erreur au rendu`); continue; }
     const title = doc.title;
     const h1 = (main.querySelector('h1') || {}).textContent || title;
-    const descEl = main.querySelector('.chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead');
+    const descEl = main.querySelector('.chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l');
     const desc = clip(descEl ? descEl.textContent : h1, 300);
     const k = kind(id);
     const ctx = { depth: 2, lang, pages: idSet };
@@ -261,7 +261,7 @@ for (const lang of LANGS) {
       }
       body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
     } else {
-      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .hub-f').forEach(n => n.remove());
+      scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;
@@ -272,7 +272,9 @@ for (const lang of LANGS) {
     if (k === 'art') ld = { '@context': 'https://schema.org', '@type': 'Article', headline: h1, description: desc, inLanguage: lang, datePublished: pub[id] || undefined, mainEntityOfPage: canonical, image: BASE + 'images/og.png', isPartOf: { '@type': 'WebSite', name: t.site, url: BASE } };
     else if (k === 'tool' || k === 'game') ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, description: desc, inLanguage: lang, url: canonical, applicationCategory: k === 'tool' ? 'SecurityApplication' : 'GameApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, isPartOf: { '@type': 'WebSite', name: t.site, url: BASE } };
     if (!pages.has(id)) pages.set(id, {});
-    pages.get(id)[lang] = { title, h1, desc, k, canonical };
+    /* lot F3 : thème · niveau · durée, repris de la fiche du contenu (v2/fiches.js), pour le sommaire statique */
+    const fi = w.CY.FICHE && w.CY.FICHE(id), meta = fi ? [w.CY.t('TH')[fi.th], w.CY.LV(fi.lv), w.CY.durTxt(id)].filter(Boolean).join(' · ') : '';
+    pages.get(id)[lang] = { title, h1, desc, k, canonical, meta };
     const out = page({ lang, depth: 2, id, title, desc, body, ld, alt, canonical });
     if (/\b(undefined|NaN)\b|\[object Object\]/.test(out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''))) allErrors.push(`${lang}/${id}: texte suspect (undefined/NaN)`);
     write(path.join(ROOT, lang, id, 'index.html'), out);
@@ -283,7 +285,7 @@ for (const lang of LANGS) {
 /* sommaire par langue */
 for (const lang of LANGS) {
   const t = T[lang];
-  const card = (id, lbl, go) => { const p = pages.get(id)[lang]; return `<a class="card rel-card" href="${id}/"><span class="rel-t">${lbl}${pub[id] ? ' · <time datetime="' + pub[id] + '">' + new Date(pub[id] + 'T12:00:00Z').toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + '</time>' : ''}</span><h3>${esc(p.h1)}</h3><p>${esc(clip(p.desc, 180))}</p><span class="go">${go}</span></a>`; };
+  const card = (id, lbl, go) => { const p = pages.get(id)[lang]; return `<a class="card rel-card" href="${id}/"><span class="rel-t">${lbl}${pub[id] ? ' · <time datetime="' + pub[id] + '">' + new Date(pub[id] + 'T12:00:00Z').toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) + '</time>' : ''}</span>${p.meta ? `<span class="rel-t">${esc(p.meta)}</span>` : ''}<h3>${esc(p.h1)}</h3><p>${esc(clip(p.desc, 180))}</p><span class="go">${go}</span></a>`; };
   const group = (key, k, lbl, go) => {
     const list = ids.filter(i => kind(i) === k).sort((a, b) => (pub[b] || '').localeCompare(pub[a] || ''));
     return `<section class="wrap st-group" aria-labelledby="g-${key}"><h2 id="g-${key}">${t[key]}</h2><div class="cards">${list.map(i => card(i, lbl, go)).join('')}</div></section>`;

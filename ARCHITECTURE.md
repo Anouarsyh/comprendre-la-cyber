@@ -1,6 +1,6 @@
 # ARCHITECTURE — « Comprendre la cyber »
 
-État au 18 décembre 2026 (`main` `653a837`). Source principale : audit technique du Lot 0 ([AUDIT.md](AUDIT.md), points 1, 10, 11, 12, 13, 16). Décisions associées : [DECISIONS.md](DECISIONS.md).
+État au 18 décembre 2026 (`main` `653a837`), mis à jour pour la refonte (branche `refonte-v2`, lots F1 à F3). Source principale : audit technique du Lot 0 ([AUDIT.md](AUDIT.md), points 1, 10, 11, 12, 13, 16). Décisions associées : [DECISIONS.md](DECISIONS.md).
 
 ## 1. Principes
 
@@ -18,10 +18,10 @@
 | Fichier | Rôle | Ko gzip |
 |---|---|---|
 | `theme.js` | Thème (Clair par défaut, Sombre, Auto, Terminal) et barre latérale repliée (lot F2), appliqués avant l'affichage | 0,6 |
-| `data.js` | Métadonnées **et corps** des 16 articles FR (TECH-08 : corps à sortir) | 34,5 |
+| `data.js` | Métadonnées **et corps** des 16 articles FR (TECH-08 : corps à sortir) ; lot F3 : les données des pages de pratique en sont sorties (`data-pratique.js`) | 29,9 |
 | `lazy.js` | Chargeur à la demande | 2,5 |
 | `ui-text.js` | Textes d'interface FR + EN | 14,2 |
-| `app.js` | Routeur, accueil, rubriques, et 3 outils (Risques, Vulnérabilités, Mot de passe) à sortir (TECH-09) | 46,2 |
+| `app.js` | Routeur, accueil, coque, pages d'article, d'outil et de jeu ; lot F3 : registre des risques sorti (`outil-risques.js`), pages-carrefours et table `REL` remplacées par les catalogues v2 | 26,5 |
 | `parcours.js` | Parcours « Débuter » | 6,4 |
 | `v2/tokens.css`, `v2/coque.css` (lot F2) | Jetons du nouveau système et coque de toutes les pages : barre du haut, barre latérale et rail, tiroir, barre du bas | 3,4 + 3,3 |
 | `pwa.js` | Enregistrement du service worker | 1,7 |
@@ -30,6 +30,8 @@
 
 Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 
+Lot F3 (24 déc. 2026) : accueil 117,6 Ko gzip contre 130,3 en 348bb8f ; chaque page mesurée est plus légère qu'au lot F2 (#outils et #jeux 127,5 contre 127,6 ; article 175,2 contre 184,2 ; outil Vulnérabilités 159,3 contre 163,1). Mesure : `qa/f3-check.mjs`, section 10.
+
 Lot F2 (24 déc. 2026) : la recherche (`search.js`) n'est plus chargée d'emblée, l'animation de l'accueil (`hero.js`) arrive juste après l'affichage de l'accueil et plus du tout ailleurs ; accueil 130,3 Ko gzip (animation comprise) contre 130,7 sur `main`, et chaque page existante est plus légère qu'avant (de 0,4 à 8 Ko). Mesure et comparaison : `qa/f2-check.mjs`, section 13.
 
 ### Chargés à la demande (`type="text/x-lazy"`)
@@ -37,7 +39,7 @@ Lot F2 (24 déc. 2026) : la recherche (`search.js`) n'est plus chargée d'emblé
 | Module | Routes ou déclencheur | Ko gzip |
 |---|---|---|
 | `data-en.js` | langue anglaise | 31,3 |
-| `extras.js`, `quiz.js` + `quiz-fr.js` ou `quiz-en.js`, `memo.js`, `article.js` + `labo.css`, `glossaire.js` + `glossaire-fr.js` ou `glossaire-en.js` | `article-*` (glossaire.js aussi sur `articles` et `glossaire`, ses termes sur `glossaire` et à l'ouverture de la recherche ; fiches sur `fiches`, `fiche-*`) | 56,5 ensemble sur un article en français, 55,2 en anglais (lot R5-b : questions du quiz et termes du glossaire séparés par langue, seule celle du visiteur est chargée, l'autre au changement de langue ; −13,0 Ko par article ; lot R4 : dont 4,5 de `labo.css`) |
+| `extras.js`, `quiz.js` + `quiz-fr.js` ou `quiz-en.js`, `memo.js`, `article.js` + `labo.css`, `glossaire.js` + `glossaire-fr.js` ou `glossaire-en.js` | `article-*` (glossaire.js aussi sur `glossaire` (plus sur `articles` depuis le lot F3), ses termes sur `glossaire` et à l'ouverture de la recherche ; fiches sur `fiches`, `fiche-*`) | 56,5 ensemble sur un article en français, 55,2 en anglais (lot R5-b : questions du quiz et termes du glossaire séparés par langue, seule celle du visiteur est chargée, l'autre au changement de langue ; −13,0 Ko par article ; lot R4 : dont 4,5 de `labo.css`) |
 | `cvss4.js` | bibliothèque (`data-lib="cvss4"`), appelée par l'outil Vulnérabilités | 9,4 |
 | `games.js` + `game-memoire.css` | morpion, serpent, casse-code, mémoire | 9,5 |
 | `game-phish`, `-chaine`, `-config`, `-ia`, `-verif`, `-cablage`, `-cesar`, `-bits`, `-motsmeles`, `-pixels`, `-triage`, `-parefeu` | un jeu chacun | 5,8 à 23,3 |
@@ -48,9 +50,15 @@ Lot F2 (24 déc. 2026) : la recherche (`search.js`) n'est plus chargée d'emblé
 | `anim-outils.js` | `outil-email`, `outil-vulns`, `outil-labo`, `outil-risques` | 14,1 |
 | `anim-pros.js` | `outil-radiographie`, `outil-entetes` | 9,1 |
 | `pro.js` | `contact`, `mentions-legales`, `confidentialite` | 12,5 |
-| `v2/nav.js` (lot F2) | barre latérale, tiroir, « Sujet » et rail : routes des rubriques (Débuter, Lire, Outils, Jeux, Aide), premier appui sur ☰, ouverture de la palette (`data-need="nav palette"`) ; porte aussi `CY.themeOf` (thème de chaque contenu) | 5,1 |
+| `v2/nav.js` (lot F2) | barre latérale, tiroir, « Sujet » et rail : routes des rubriques (Débuter, Lire, Outils, Jeux, Aide), premier appui sur ☰, ouverture de la palette (`data-need="nav palette"`) ; thèmes des contenus : `v2/fiches.js` depuis le lot F3 | 5,1 |
 | `search.js` + `v2/palette.css` (lot F2) | palette de recherche : bouton de la barre du haut, Ctrl+K, ⌘K, « / » (`data-need="palette"`) ; synonymes FR/EN, commandes, groupes Aide / Lire / Outils / Jeux | 8,7 + 1,7 |
 | `aide.js` (lot F2) | `aide` (6 situations vers les fiches et les articles), et l'index de la recherche | 2,3 |
+| `v2/fiches.js` (lot F3) | fiche descriptive de chaque contenu : format, thème, niveau, durée, repères de proximité ; titres des fiches mémo ; liens croisés (`CY.REL`), onglets de Lire ; mêmes routes que `v2/nav.js` (chargé avant lui) et palette | 4,2 |
+| `v2/fiches-fr.js`, `v2/fiches-en.js` (lot F3) | part de chaque langue des fiches (mots-clés, résultat obtenu d'un outil, texte de son aperçu) et textes des catalogues ; catalogues et palette, dans la langue affichée (`data-lang`) | 3,1 / 3,0 |
+| `v2/catalogue.js` + `v2/catalogue.css` (lot F3) | catalogues `articles`, `fiches`, `outils`, `jeux`, `jeux-pedagogiques`, `jeux-detente` : carte unique, filtres par thème synchronisés avec le « Sujet », recherche locale, états vides | 3,7 + 2,0 |
+| `images/resultat/outil-*.svg` (lot F3) | aperçu du résultat type de chaque outil (données fictives), sur ses cartes, `loading="lazy"` | 0,5 à 0,7 chacun |
+| `outil-risques.js` (lot F3) | `outil-risques` (registre et matrice, code et textes sortis tels quels d'`app.js` et d'`ui-text.js`) | 6,8 |
+| `data-pratique.js` (lot F3) | `outil-vulns`, `jeu-phishing`, `jeu-attaque`, en français (`CYCLE`, `BACKLOG`, `PHISH`, `CHAIN`, sortis tels quels de `data.js` ; en anglais : `data-en.js`) | 5,0 |
 | `hero.js` | animation de l'accueil, `data-after="accueil"` : chargée après l'affichage de l'accueil, sans le retarder | 7,8 |
 | `scene3d.js` + `vendor/three-r187.min.js` | `import()` au clic « Vue 3D » (`jeu-attaque`, `outil-3d`) | 143,7 |
 
@@ -81,6 +89,13 @@ Violet = Comprendre, sarcelle = Pratiquer, toujours avec leur mot ; l'orange res
 - `CY.addPages(fn)` : un module ajoute ses entrées à la recherche.
 - `CY.typo` : typographie partagée (à utiliser au lieu d'une copie locale).
 - Modèles à suivre pour un nouveau module : `glossaire.js`, `parcours.js`.
+
+### Fiches descriptives (lot F3)
+- Une ligne par contenu dans `v2/fiches.js` : `id format thème niveau durée repères [ap]`. Formats : `a` article, `f` fiche mémo, `o` outil, `p` jeu pédagogique, `d` jeu de détente. Thèmes : `comptes`, `arnaques`, `failles`, `reseaux`, `risques`, `ia`. Niveaux : 1 Débutant, 2 Intermédiaire, 3 Avancé.
+- Durée : `0` pour les articles et les fiches mémo (calculée sur le texte affiché, mots ÷ 220, `CY.readMin`, la même formule qu'`article.js`) ; sinon une estimation prudente en minutes, affichée « environ ». Quand les corps d'articles sortiront de `data.js` (lot F5), garder ce calcul (par exemple au build).
+- Mots-clés et résultat obtenu : `v2/fiches-fr.js` et `v2/fiches-en.js` (`fKw`, `fRes`), qui servent aussi la palette de recherche (plus de table `TKW` dans `search.js`).
+- Liens croisés : `CY.REL(id)`, même thème seulement ; un format après l'autre selon le format de départ, le plus proche d'abord (repères communs) ; moins de 3 cases plutôt qu'un lien hors thème. `ap` : jeu de détente rangé dans un thème d'appoint, jamais proposé.
+- Un nouveau contenu : sa ligne dans `v2/fiches.js`, ses mots-clés (et son résultat pour un outil, plus `cAlt` et `images/resultat/<outil>.svg`) dans les deux fichiers de langue ; `qa/f3-check.mjs` refuse un contenu sans fiche.
 
 ### Chargement à la demande (`lazy.js`)
 Une balise inerte dans `index.html` déclare le module :
@@ -186,4 +201,5 @@ Règle : **un lot qui dépasse son budget est refusé.** La mesure compte le cod
 - **Versionnés** (lot R2, 19 déc. 2026, décision D-07) : `qa/` (banc jsdom `run.mjs` et 12 contrôles : offres et prix, adresse de contact, pages, quiz, articles, PWA, design system et contrastes, Lot 0-bis et retrait du classement, jeux lots 1 à 3, aucune requête réseau sur toutes les pages, quiz et glossaire chargés dans la seule langue affichée `r5b-check`), lancés par `bash qa/all.sh [dossier]` (par défaut la racine du dépôt), et les tests unitaires de `tests/`. Aucun chemin de machine, aucune adresse écrite en dur : l'adresse publique est lue dans `index.html` (og:url), l'adresse de contact dans `data.js`. Les tirages au hasard des jeux sont rendus déterministes (graine fixe).
 - **Intégration continue** : `.github/workflows/tests.yml`, à chaque push sur `main` et à chaque pull request : `npm ci`, `bash qa/all.sh`, build statique, puis vérification que le build ne change aucun fichier. Droits en lecture seule, actions officielles épinglées par empreinte de commit, aucun secret, aucun service tiers. N'affecte pas GitHub Pages.
 - Prévu : tests de calcul par outil (Lot 5).
+- Lot F3 : `qa/f3-check.mjs` (fiches complètes et cohérentes, au moins 3 contenus par thème, catalogues et filtres au clavier, synchronisation avec le « Sujet », états vides, liens croisés jamais hors thème, aperçus des outils, pages statiques, cibles et contrastes, poids comparé à 348bb8f, 31 routes sans erreur). Contrôles contredits adaptés (commentaires « lot F3 ») : r4, r5b, r6 (sections 1 à 7 retirées : pages-carrefours remplacées), r7 (#fiches), r8, articles, jeux1, jeux3, lot0, f2 ; `tests/risques.test.mjs` charge `outil-risques.js`.
 - Lot F2 : `qa/f2-check.mjs` (coque, navigation au clavier, palette et synonymes, page #aide, pages statiques, 30 routes sans erreur, contrastes et cibles de la coque, poids de l'accueil et de chaque page). Les contrôles des lots R3, R5 à R8, R5-b et F1 contredits par la nouvelle coque ont été adaptés (commentaires « lot F2 » dans chaque fichier).

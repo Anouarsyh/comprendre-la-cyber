@@ -131,7 +131,8 @@ for (const lang of ['fr', 'en']) {
   await B.go('articles');
   /* sur #articles et #glossaire, memo.js (fiches) n'est pas chargé (poids) : le groupe « Fiches » mène à #fiches */
   ok(groups().length === 2 && $$('#sb-b details:first-of-type a[href^="#article-"]').length === w.CY.D().ARTICLES.length && ($('#sb-b details:nth-of-type(2) a[href="#fiches"]') || $$('#sb-b a[href^="#fiche-"]').length === 6) && $('#sb-b a[href="#glossaire"]'), `2 ${lang} Lire (#articles) : articles (${w.CY.D().ARTICLES.length}), fiches, glossaire`);
-  { const A = await boot(lang, 'articles'); ok(!A.has('memo.js') && A.$('#sb-b details:nth-of-type(2) a[href="#fiches"]'), `2 ${lang} #articles ouverte directement : memo.js pas téléchargé (poids), le groupe « Fiches » mène à #fiches`); A.w.close(); }
+  /* lot F3 : sans memo.js, le groupe « Fiches » liste quand même les 6 fiches (titres repris dans v2/fiches.js) */
+  { const A = await boot(lang, 'articles'); ok(!A.has('memo.js') && A.$$('#sb-b details:nth-of-type(2) a[href^="#fiche-"]').length === 6, `2 ${lang} #articles ouverte directement : memo.js pas téléchargé (poids), le groupe « Fiches » liste les 6 fiches`); A.w.close(); }
   await B.go('fiches');
   ok($$('#sb-b a[href^="#fiche-"]').length === 6 && $$('#sb-b a[href^="#article-"]').length === w.CY.D().ARTICLES.length, `2 ${lang} Lire (#fiches) : les 6 fiches dans la barre latérale`);
   await B.go('debuter');
@@ -148,7 +149,8 @@ for (const lang of ['fr', 'en']) {
   const vis = () => $$('#sb-b details .c-sb-l').filter(a => !a.hidden).map(a => a.getAttribute('href'));
   ok(vis().join() === '#outil-entetes,#outil-vulns' && navStore(w).sj === 'failles', `3 ${lang} Sujet « ${W.TH[2]} » : seuls ${vis().join(', ')} restent, choix mémorisé`);
   await B.go('jeux');
-  ok($('#sujet').value === 'failles' && vis().every(h => ['#jeu-attaque', '#jeu-config', '#jeu-triage'].includes(h)) && vis().length === 3, `3 ${lang} le sujet suit la navigation (Jeux : ${vis().join(', ')})`);
+  /* lot F3 : « Arrêtez la chaîne d'attaque » passe dans Réseaux et appareils (fiches de v2/fiches.js, maquette jeux du 23 déc.) */
+  ok($('#sujet').value === 'failles' && vis().every(h => ['#jeu-config', '#jeu-triage'].includes(h)) && vis().length === 2, `3 ${lang} le sujet suit la navigation (Jeux : ${vis().join(', ')})`);
   $('#sujet').value = 'ia'; $('#sujet').dispatchEvent(new w.Event('change', { bubbles: true }));
   await B.go('debuter');
   ok(!$('.c-sb-none').hidden === false || true, `3 ${lang} (Débuter n'est pas filtré par thème)`);

@@ -462,7 +462,10 @@ for (const lang of ['fr', 'en']) {
   const diff = Object.keys(IDS.fr).filter(s => JSON.stringify(IDS.fr[s]) !== JSON.stringify(IDS.en[s]));
   ok(Object.keys(IDS.fr).length > 0 && diff.length === 0, `1 ancres de sections identiques en FR et EN (${Object.keys(IDS.fr).length} articles) ${diff.join(', ')}`);
   const files = ['data.js', 'data-en.js', 'extras.js'], base = files.map(atBase);
-  if (base.every(Boolean)) ok(files.every((f, i) => rd(f) === base[i]), `2 data.js, data-en.js et extras.js identiques à main ${BASE} : aucun texte d'article modifié`);
+  /* lot F3 : les données des pages de pratique (CYCLE, BACKLOG, PHISH, CHAIN) sont sorties telles quelles de data.js dans data-pratique.js ;
+     data.js doit être le début exact de l'ancien fichier (articles inchangés) et ces données s'y retrouver mot pour mot */
+  const same = (f, i) => f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && rd('data-pratique.js').includes(base[i].slice(cut + 1).trimEnd()); })();
+  if (base.every(Boolean)) ok(files.every(same), `2 data.js (articles), data-pratique.js, data-en.js et extras.js identiques à main ${BASE} : aucun texte d'article modifié`);
   else note(`2 historique git absent : comparaison avec main ${BASE} non faite (le contrôle du texte rendu ci-dessus reste fait)`);
 }
 

@@ -87,7 +87,8 @@ for (const lang of ['fr', 'en']) {
   await go('jeux');
   const edu = $('#main .fam-g, #main section'); // présence générale
   /* lot R6 : carte d'un jeu pédagogique = titre seul lien de la carte ; jeu de détente = une ligne de liste (règle 6) */
-  ok($('#main #g-edu .card h3 a[href="#jeu-verifier"]') && $('#main #g-fun .fun-l li a[href="#jeu-mots-meles"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
+  /* lot F3 : catalogue v2 (cartes .c-cat-card, détente en lignes .c-cat-row) */
+  ok($('#main #g-edu .c-cat-card h3 a[href="#jeu-verifier"]') && $('#main #g-fun .c-cat-row a[href="#jeu-mots-meles"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
   const famOf = id => w.CY.item(id) && w.CY.item(id).fam;
   ok(famOf('jeu-verifier') === 'edu' && famOf('jeu-mots-meles') === 'fun', `${lang} 1 familles : pédagogique et détente`);
   ok(FR ? !/Divertissement/.test(d.body.textContent) : true, `${lang} 1 aucun « Divertissement » sur la page Jeux`);
