@@ -604,9 +604,11 @@ for (const lang of ['fr', 'en']) {
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
-  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
   const cssT = css.reduce((t, f) => t + gz(f), 0), tot = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
-  ok(cssT <= 29854, `7 CSS chargé sur l'accueil : ${cssT} o gzip ≤ 29 854 (avant le lot, main 29886c8)`);
+  /* lot F2 : la coque v2 (v2/tokens.css, v2/coque.css) remplace l'ancien en-tête et la recherche chargée d'emblée ; elle est comptée dans le poids total de l'accueil (et contrôlée par qa/f2-check.mjs), ce budget ne porte plus que sur l'ancien CSS */
+  const cssOld = css.filter(f => !f.startsWith('v2/')).reduce((t, f) => t + gz(f), 0);
+  ok(cssOld <= 29854, `7 CSS (ancien système) chargé sur l'accueil : ${cssOld} o gzip ≤ 29 854 (avant le lot, main 29886c8)`);
   ok(tot <= 154582, `7 poids de l'accueil (HTML + scripts non différés + CSS) : ${tot} o gzip ≤ 154 582 (avant le lot)`);
   ok(gz('hero.js') <= 8039, `7 animation hero.js : ${gz('hero.js')} o gzip ≤ 8 039 (avant le lot)`);
 }

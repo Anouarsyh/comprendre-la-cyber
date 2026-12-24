@@ -239,7 +239,8 @@ for (const lang of ['fr', 'en']) {
   if (!kit) { w.close(); continue; }
   KIT_TX[lang] = w.CY.KIT && w.CY.KIT.TX[lang];
   const lazyCss = $$('link[data-lazy-css]').map(l => l.getAttribute('data-lazy-css'));
-  ok(['v2/tokens.css', 'v2/composants.css', 'v2/kit.css'].every(c => lazyCss.includes(c)) && $$('script[src*="v2/kit.js"]:not([type])').length === 1, `6 ${lang} kit.js et ses feuilles chargés à la demande par lazy.js (${lazyCss.join(', ')})`);
+  /* lot F2 : v2/tokens.css est chargée en tête sur toutes les pages (coque v2) ; le kit n'ajoute plus que ses deux feuilles */
+  ok(['v2/composants.css', 'v2/kit.css'].every(c => lazyCss.includes(c)) && !lazyCss.includes('v2/tokens.css') && $$('link[rel="stylesheet"][href^="v2/tokens.css"]').length === 1 && $$('script[src*="v2/kit.js"]:not([type])').length === 1, `6 ${lang} kit.js et ses feuilles chargés à la demande par lazy.js (${lazyCss.join(', ')}), jetons v2 déjà en tête`);
   ok($$('#main h1').length === 1 && $('#main h1').textContent === (lang === 'fr' ? 'Kit de design' : 'Design kit') && d.documentElement.lang === lang, `6 ${lang} un seul h1 « ${$('#main h1').textContent} », html lang=${d.documentElement.lang}`);
   ok(d.title.startsWith(lang === 'fr' ? 'Kit de design · ' : 'Design kit · '), `6 ${lang} titre de l'onglet : ${d.title}`);
   const frames = $$('.kit-frame');
@@ -307,12 +308,13 @@ ok(KIT_TX.fr && KIT_TX.en && JSON.stringify(shape(KIT_TX.fr)) === JSON.stringify
 /* accueil : kit.js et les feuilles v2 ne sont pas chargés ; aucun lien vers #kit dans la navigation ni le plan du site */
 {
   const { w, d, errors } = await bootFile('fr', 'accueil');
-  ok(errors.length === 0 && !d.querySelector('script[src*="v2/"]:not([type])') && !d.querySelector('link[href*="v2/"]'), `6 accueil : ni kit.js ni feuille v2 chargés ${errors.slice(0, 2).join(' | ')}`);
+  /* lot F2 : la coque (v2/tokens.css, v2/coque.css) est chargée partout ; le kit (kit.js, composants.css, kit.css) jamais sur l'accueil */
+  ok(errors.length === 0 && !d.querySelector('script[src*="v2/kit.js"]:not([type])') && !d.querySelector('link[href*="v2/composants.css"], link[href*="v2/kit.css"]'), `6 accueil : ni kit.js ni feuilles du kit chargés ${errors.slice(0, 2).join(' | ')}`);
   ok(!d.querySelector('a[href="#kit"], a[href^="#kit/"]'), '6 accueil : aucun lien vers #kit (page non liée)');
   w.close();
 }
 ok(!/kit/.test(rd('sitemap.xml')) && !/href="#kit/.test(rd('app.js') + rd('ui-text.js') + rd('search.js')), '6 #kit absent du plan du site et des menus');
-ok(/<script src="v2\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit" data-css="v2\/tokens\.css v2\/composants\.css v2\/kit\.css" data-ready="CY\.KIT"><\/script>/.test(idx), '6 index.html : balise à la demande de #kit (data-routes, data-css, data-ready)');
+ok(/<script src="v2\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit" data-css="v2\/composants\.css v2\/kit\.css" data-ready="CY\.KIT"><\/script>/.test(idx), '6 index.html : balise à la demande de #kit (data-routes, data-css, data-ready)');
 
 /* ====================================================================== 7. polices */
 ok(!fs.existsSync(path.join(ROOT, 'fonts/jetbrains-mono-latin-var.woff2')), '7 fichier JetBrains Mono retiré');
@@ -325,7 +327,7 @@ ok(/inter-latin-var\.woff2/.test(idx) && /instrument-serif-latin-normal\.woff2/.
 function weigh(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
   const css = [...H.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
-  const js = [...H.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+  const js = [...H.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
   const fonts = [...H.matchAll(/<link rel="preload" href="([^"?]+)" as="font"/g)].map(m => m[1]);
   const code = gz('index.html') + [...css, ...js].reduce((t, f) => t + gz(f), 0);
   return { code, fonts: fonts.reduce((t, f) => t + fs.statSync(path.join(dir, f)).size, 0), files: 1 + css.length + js.length };
@@ -337,8 +339,8 @@ if (!base) { note(`historique git (main ${BASE}) indisponible : comparaison avec
 const now = weigh(ROOT);
 ok(now.code <= base.code, `8 accueil, code (HTML + scripts non différés + feuilles, ${now.files} fichiers) : ${now.code} o gzip ≤ ${base.code} (main ${BASE}), écart ${now.code - base.code} o`);
 ok(now.fonts <= base.fonts, `8 accueil, polices préchargées : ${now.fonts} o ≤ ${base.fonts}`);
-const kitOpen = ['v2/kit.js', 'v2/tokens.css', 'v2/composants.css', 'v2/kit.css'].reduce((t, f) => t + zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, 0);
-note(`ouverture de #kit : accueil + ${kitOpen} o gzip (kit.js et ses trois feuilles), jamais chargés ailleurs`);
+const kitOpen = ['v2/kit.js', 'v2/composants.css', 'v2/kit.css'].reduce((t, f) => t + zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, 0);
+note(`ouverture de #kit : accueil + ${kitOpen} o gzip (kit.js et ses deux feuilles ; jetons v2 en tête depuis le lot F2), jamais chargés ailleurs`);
 note(`JetBrains Mono retirée : ${base === BEFORE_FALLBACK ? '≈ 40 Ko' : (() => { try { return execFileSync('git', ['-C', ROOT, 'cat-file', '-s', `${BASE}:fonts/jetbrains-mono-latin-var.woff2`], { encoding: 'utf8' }).trim() + ' o'; } catch { return '≈ 40 Ko'; } })()} de moins à télécharger sur les pages qui affichaient du texte mono`);
 
 /* ====================================================================== 9. règles fixes */

@@ -431,7 +431,7 @@ const RULE_PAIRS = [
   ['body', null, 'text', 'texte courant'], ['.lead', null, 'text', 'chapô'], ['.kicker', null, 'text', 'surtitre'], ['.hero-h .hl', null, 'text', 'mot clé du titre'],
   ['.btn.glow', null, 'text', 'bouton principal (lien)'], ['button.glowb', null, 'text', 'bouton principal'], ['.hero-new .pill', null, 'text', 'pastille « Nouveau »'], ['.hero-new a > span:last-child', null, 'text', 'bannière « Nouveau »'], ['.btn.btn-2', null, 'text', 'bouton secondaire (lien)'],
   ['.btn.alt', null, 'text', 'bouton secondaire'], ['button.ghost', null, 'text', 'bouton discret'], ['form button, main > section button', null, 'text', 'bouton par défaut'],
-  ['.mainnav a[href="#debuter"]', null, 'text', 'lien « Débuter » (Découvrir)'], ['.mainnav a.on', null, 'text', 'rubrique active'],
+  /* lot F2 : la barre du haut est dans v2/coque.css (jetons v2) ; ses contrastes sont contrôlés par qa/f2-check.mjs, section 12 */
   ['.more[href="#articles"]', null, 'text', 'lien de destination Comprendre'], ['.doors .door:nth-child(1) .door-all', null, 'text', 'porte Découvrir'], ['.doors .door:nth-child(2) .door-all', null, 'text', 'porte Comprendre'], ['.doors .door:nth-child(3) .door-all', null, 'text', 'porte Pratiquer'],
   ['.door:nth-child(1) .otag b', null, 'text', 'mot « Découvrir » sur le bandeau teinté'], ['.door:nth-child(2) .otag b', null, 'text', 'mot « Comprendre » sur le bandeau teinté'], ['.door:nth-child(3) .otag b', null, 'text', 'mot « Pratiquer » sur le bandeau teinté'], ['.door:nth-child(1) h3', null, 'text', 'titre de porte sur bandeau teinté'],
   ['.pc-band .otag b', null, 'text', 'mot « Découvrir » du bandeau Débuter'], ['.pc-band p:last-child', null, 'text', 'texte du bandeau Débuter'], ['.door-b small', null, 'text', 'type de contenu (porte)'],
@@ -440,7 +440,6 @@ const RULE_PAIRS = [
   ['.steps li', 'before', 'text', 'numéro d’étape'], ['.mc .back', null, 'text', 'dos de carte mémoire'], ['.muted.small', null, 'text', 'aide'], ['.mono', null, 'text', 'métadonnée'], ['.foot p', null, 'text', 'pied de page'],
   ['input', null, 'border', 'bord de champ'], ['select', null, 'border', 'bord de liste'], ['textarea', null, 'border', 'bord de zone de texte'],
   ['input', null, 'text', 'texte saisi'],
-  ['.mainnav a[href="#articles"].on', null, 'shadow', 'soulignement rubrique active Comprendre'], ['.mainnav a[href="#outils"].on', null, 'shadow', 'soulignement rubrique active Pratiquer'],
   ['.doors .door:nth-child(1) .door-h', null, 'bborder', 'filet Découvrir'], ['.doors .door:nth-child(2) .door-h', null, 'bborder', 'filet Comprendre'], ['.doors .door:nth-child(3) .door-h', null, 'bborder', 'filet Pratiquer'],
   ['.pc-band', null, 'tborder', 'filet du bandeau Débuter'], ['.pc-band .btn.glow', null, 'fill', 'bouton principal sur bandeau teinté'],
 ];

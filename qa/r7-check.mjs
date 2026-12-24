@@ -472,7 +472,9 @@ function sig(r, h) {
     blocks: q('.mm-blocks').innerHTML.replace(/ class="mm-items mm-warn"/g, ' class="mm-items"'),   /* lot 0 (23 déc.) : repère d'alerte sur les listes de signaux d'alerte, contenu inchangé */ key: q('.mm-key').innerHTML, pf: T(q('.mm-pf')), moreH: T(q('.mm-more h2')), more: qa('.mm-more li').map(li => [...bare(li.querySelector('a')), T(li.querySelector('.mm-u'))]) });
   else if (r === 'a-propos') Object.assign(out, { note: T(q('.note') || q('.ph .lead')), dom: T(q('h2')), list: qa('h2 + ul li').map(T), contact: bare(q('a[href="#contact"]')) });
   else if (r === 'contact') Object.assign(out, { lead: T(q('.lead')), labels: qa('.three h3, .co-l h2').map(T), mail: T(q('.pm-show')), hint: T(q('.pm-h')), li: q('a[href*="linkedin.com"]').outerHTML, tipsH: T(q('.box h3, .co-tips h2')), tips: qa('.box li, .co-tips li').map(T) });
-  else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
+  else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
+      /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms */
+      .replace(/<tr><td[^>]*><code>cyber-nav<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
   return out;
 }
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
@@ -616,7 +618,9 @@ for (const lang of ['fr', 'en']) for (const r of C4) {
   for (const lang of ['fr', 'en']) for (const r of ['fiche-faux-message', 'fiche-compte-pirate']) {
     V.body.innerHTML = PAGES[`${lang}/${r}`];
     const $ = s => V.querySelector(s), shown = s => { const e = $(s); return e && !hiddenAt(e, P.width, true); };
-    const gone = ['header.top', 'footer', '#tabbar', '.mm-top .crumbs', '.mm-act', '.mm-print'].filter(s => $(s) && !hiddenAt($(s), P.width, true));
+    /* lot F2 : barre du haut, barre latérale et barre du bas sont la coque v2, masquée à l'impression par v2/coque.css (contrôlée plus bas) */
+    const gone = ['footer', '.mm-top .crumbs', '.mm-act', '.mm-print'].filter(s => $(s) && !hiddenAt($(s), P.width, true))
+      .concat(/@media print \{ \.c-top, \.c-sb, \.c-bb, \.c-bbsp, \.c-scrim \{ display: none !important; \} \}/.test(rd('v2/coque.css')) ? [] : ['coque v2 (v2/coque.css, @media print)']);
     const kept = ['.mm-ph', '.mm-top h1', '.mm-sub', '.mm-top .lead', '.mm-blocks', '.mm-key', '.mm-pf', '.mm-more', '.mm-u'].filter(s => !shown(s));
     const fiche = $('.mm-fiche'), pg = declared(fiche, 'page', P), ph = declared($('.mm-ph'), 'order', P), top = declared($('.mm-top'), 'flex-direction', P);
     const black = ['.mm-top h1', '.mm-items li', '.mm-key', '.mm-pf'].every(s => { const d = declared($(s), 'color', P); return d && /^#000/.test(d.v); });
@@ -649,7 +653,7 @@ for (const lang of ['fr', 'en']) {
     if (r === 'glossaire') ok(main.querySelectorAll('.gl-e[id^="gl-"]').length === D0.terms && main.querySelector('.gl-idx a[href^="#gl-l-"]'), `7 ${lang}/glossaire/ : ${main.querySelectorAll('.gl-e').length} termes ancrés, index des lettres`);
     if (r === 'fiches') ok(D0.sheets.every(id => main.querySelector(`.mm-list a[href="../${id}/"]`)) && main.querySelectorAll('.mm-list > li.card').length === D0.sheets.length, `7 ${lang}/fiches/ : ${D0.sheets.length} cartes vers les pages statiques des fiches`);
     if (r.startsWith('fiche-')) ok(ph.querySelector('a[href="../fiches/"]') && main.querySelector('.mm-blocks .mm-items li') && main.querySelector('.mm-key') && main.querySelector('.mm-ph'), `7 ${lang}/${r}/ : fil d'Ariane vers les fiches statiques, blocs, « À retenir », en-tête imprimé`);
-    ok(d.querySelector('header .st-nav a[href="../debuter/"]') && d.querySelector('header .st-nav a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête et pied mènent aux pages statiques Débuter, Glossaire, Fiches`);
+    ok(d.querySelector('header .c-nav a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête et pied mènent aux pages statiques Débuter, Glossaire, Fiches`);
   }
 }
 const sm = rd('sitemap.xml');
@@ -659,14 +663,18 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
-  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
   const cssT = css.reduce((t, f) => t + gz(f), 0), home = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
   const fits = (rs, h) => rs.split(/\s+/).some(x => x.endsWith('*') ? h.startsWith(x.slice(0, -1)) : x === h);
-  const open = (h, l) => { let n = home; for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
+  /* lot F2 : l'animation de l'accueil (data-after) ne compte que pour l'accueil */
+  const AFT = [...html.matchAll(/<script src="([^"?]+)[^>]*data-after="[^"]*\baccueil\b[^>]*>/g)].reduce((t, m) => t + gz(m[1]), 0);
+  const open = (h, l) => { let n = home - (h === 'accueil' ? 0 : AFT); for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
   /* avant le lot (main 5710cef, même méthode) : accueil 153 719 (= 153 174 par /home/claude/qa/poids.sh), CSS 28 174 ;
      #debuter et #a-propos = accueil ; #glossaire + glossaire.js et ses termes ; #fiches et #fiche-… + memo.js ; #contact et pages légales + pro.js */
   const BEFORE = { home: 153719, css: 28174, debuter: { fr: 153719, en: 185050 }, 'a-propos': { fr: 153719, en: 185050 }, glossaire: { fr: 167167, en: 197917 }, fiches: { fr: 164050, en: 195381 }, fiche: { fr: 164050, en: 195381 }, pro: { fr: 165757, en: 197088 } };
-  ok(cssT <= BEFORE.css, `8 CSS chargé sur l'accueil : ${cssT} o gzip ≤ ${BEFORE.css} (avant le lot)`);
+  /* lot F2 : la coque v2 (v2/tokens.css, v2/coque.css) remplace l'ancien en-tête et la recherche chargée d'emblée ; elle est comptée dans le poids total de l'accueil (et contrôlée par qa/f2-check.mjs), ce budget ne porte plus que sur l'ancien CSS */
+  const cssOld = css.filter(f => !f.startsWith('v2/')).reduce((t, f) => t + gz(f), 0);
+  ok(cssOld <= BEFORE.css, `8 CSS (ancien système) chargé sur l'accueil : ${cssOld} o gzip ≤ ${BEFORE.css} (avant le lot)`);
   ok(home <= BEFORE.home, `8 accueil (HTML + scripts non différés + CSS) : ${home} o gzip ≤ ${BEFORE.home} (avant le lot)`);
   for (const r of ROUTES) for (const l of ['fr', 'en']) { const b = (BEFORE[r] || BEFORE[r.startsWith('fiche-') ? 'fiche' : 'pro'])[l], v = open(r, l); ok(v <= b, `8 ouverture de #${r} en ${l} : ${v} o gzip ≤ ${b} (avant le lot)`); }
 }
@@ -688,7 +696,7 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
   }
   if (baseDir) {
     const keysIn = dir => new Set(fs.readdirSync(dir).filter(f => f.endsWith('.js')).flatMap(f => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
-    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k));
+    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(k === 'cyber-nav' && /'cyber-nav': '/.test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
     ok(!extra.length, `9 clés localStorage : aucune nouvelle (${k1.size} noms « cyber-… » dans le code, tous déjà présents à ${BASE}) ${extra.join(' ')}`);
     fs.rmSync(baseDir, { recursive: true, force: true });
   }

@@ -26,26 +26,25 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../tokens.css?v=202612240100">
-<link rel="stylesheet" href="../../ui.css?v=202612240100">
-<link rel="stylesheet" href="../../style.css?v=202612240100">
-<link rel="stylesheet" href="../../pro.css?v=202612240100">
-<link rel="stylesheet" href="../../static.css?v=202612240100">
-<script src="../../theme.js?v=202612240100"></script>
+<link rel="stylesheet" href="../../tokens.css?v=202612240400">
+<link rel="stylesheet" href="../../ui.css?v=202612240400">
+<link rel="stylesheet" href="../../style.css?v=202612240400">
+<link rel="stylesheet" href="../../pro.css?v=202612240400">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612240400">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612240400">
+<link rel="stylesheet" href="../../static.css?v=202612240400">
+<script src="../../theme.js?v=202612240400"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SPF, DKIM and DMARC checker","description":"Paste your domain’s DNS records: a grade from A to F, a verdict for SPF, DKIM and DMARC, and the fixes that stop a fraudster from sending emails in your name. Nothing is sent.","inLanguage":"en","url":"https://anouarsyh.github.io/comprendre-la-cyber/en/outil-email/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="logo" href="../../?lang=en#accueil"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><span>Understanding Cyber</span></a>
-    <nav class="mainnav st-nav" aria-label="Sections">
-      <a href="../debuter/">Start here</a><a href="../articles/">Articles</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../glossaire/">Glossary</a><a href="../../?lang=en#a-propos">About</a><a href="../../?lang=en#contact">Contact</a>
-    </nav>
-    <a class="st-lang" href="../../fr/outil-email/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a>
-  </div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/outil-email/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
 </header>
+<div class="c-shell c-nosb"><div class="c-main">
 <main id="main" tabindex="-1">
 <div class="wrap page-h ph"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../outils/">Tools</a></li><li><span aria-current="page">SPF, DKIM and DMARC checker</span></li></ol></nav><p class="kick"><span class="otag" data-o="pratiquer"><i></i><b>Practise</b> · Tool</span></p><h1>SPF, DKIM and DMARC checker</h1><p class="lead">Paste your domain’s DNS records: a grade from A to F, a verdict for SPF, DKIM and DMARC, and the fixes that stop a fraudster from sending emails in your name. Nothing is sent.</p></div>
 <section class="wrap st-cta" aria-label="SPF, DKIM and DMARC checker"><div class="st-cta-in"><p>This tool is interactive: it runs in your browser and sends nothing.</p><a class="btn" href="../../?lang=en#outil-email">Open the tool →</a></div></section>
@@ -60,7 +59,7 @@ dig +short TXT example.com</code></pre>
     <p class="note">These records are public: pasting them here reveals nothing secret.</p></section></section><section class="tp-s" id="tp-4" aria-labelledby="tp-h4"><h2 id="tp-h4">Interpretation</h2><details class="em-how"><summary>How the grade is calculated</summary><div class="em-how-b"><ul><li>The DMARC policy sets the starting point: p=reject gives A, p=quarantine gives B, p=none gives D. With test mode (t=y) or pct below 100, it drops one letter.</li><li>Each record with at least one “Needs work” point (apart from the policy already counted) costs one letter, never below D when p=quarantine or p=reject applies to 100% of messages, and never below E otherwise.</li><li>A DKIM problem (unreadable, too short or unusable key) caps the grade at D. A revoked key (empty p=) is flagged without lowering the grade: that is normal after a key change, if another selector signs your emails.</li><li>F: SPF or DMARC missing, or broken (syntax, several records, more than 10 DNS lookups, +all, invalid policy).</li><li>DKIM is optional here: without a pasted key, the grade rests on SPF and DMARC.</li><li>The tool does not query DNS: it cannot see inside includes, other DKIM selectors, or whether your emails actually pass the checks. DMARC reports (rua) are there for that.</li></ul></div></details><div id="em-int"></div><p class="lim">Limit: these protections do not stop a lookalike domain (cornpany.example instead of company.example), nor a genuinely hacked account. A procedure to verify payment requests is still essential.</p></section><section class="tp-s" id="tp-5" aria-labelledby="tp-h5"><h2 id="tp-h5">Action</h2><div id="em-act"></div><div class="btns"><a class="btn alt" href="../article-fraude-president-deepfake/">Read: CEO fraud in the deepfake era</a><a class="btn alt" href="../jeu-phishing/">Practise spotting phishing</a><a class="btn alt" href="../outil-radiographie/">On the receiving end: X-ray a suspicious email</a></div></section></div>
 <section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Related content</span><h2 id="rel-h">Go further</h2></div><a class="more" href="../outils/">The tools <span class="arrow">→</span></a></div>
   <div class="cards"><a class="card rel-card" href="../article-fraude-president-deepfake/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"></circle><path d="M3 21c.8-4 3.6-6 7-6 1 0 1.9.2 2.7.5"></path><path d="m18 13 4 7h-8z"></path><path d="M18 15.8v1.6M18 18.9v.01"></path></svg></span><span class="rel-t">Article</span><h3>CEO fraud in the deepfake era</h3><p>A familiar voice on the phone, a known face on a video call, an urgent and confidential transfer. Don’t try to be a fake detector: the defence is a check that no imitation can pass.</p><span class="go">Read</span></a><a class="card rel-card" href="../article-reperer-phishing/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="1.5"></circle><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"></path><path d="m3.8 14 2.2-2.2 2.2 2.2"></path></svg></span><span class="rel-t">Article</span><h3>Spot a phishing email in 30 seconds</h3><p>Many attacks start with a simple message. Six quick checks are enough to stop most of them.</p><span class="go">Read</span></a><a class="card rel-card" href="../jeu-verifier/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path><path d="m14 6 2 2 4-4"></path></svg></span><span class="rel-t">Educational game</span><h3>Check before you act</h3><p>A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two settings, Personal life and Work.</p><span class="go">Open</span></a></div>
-  <nav class="pager" aria-label="Previous / Next"><a class="pv" href="../outil-diagnostic/" rel="prev"><small>← Previous</small><b>NIST CSF 2.0 self-assessment</b></a><a class="nx" href="../outil-radiographie/" rel="next"><small>Next →</small><b>Suspicious email X-ray</b></a></nav></section>
+  <nav class="pager" aria-label="Previous / Next"><a class="pv" href="../outil-radiographie/" rel="prev"><small>← Previous</small><b>Suspicious email X-ray</b></a><a class="nx" href="../outil-radiographie/" rel="next"><small>Next up · Scams and emails →</small><b>Suspicious email X-ray</b></a></nav></section>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
@@ -73,5 +72,8 @@ dig +short TXT example.com</code></pre>
   </div>
   <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/feed-en.xml">Atom feed of the articles</a></nav></div>
 </footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
 </body>
 </html>

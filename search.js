@@ -1,36 +1,78 @@
 /* =========================================================
-   Recherche rapide sur tout le site : articles, outils et jeux.
-   L'index est construit dans le navigateur à partir des contenus déjà chargés
-   (data.js, data-en.js, extras.js et les textes de app.js) : rien n'est envoyé.
-   Ouverture : bouton loupe de l'en-tête, touche « / », Ctrl+K ou Cmd+K.
+   Palette de recherche (lot F2) : articles, fiches, outils, jeux et pages du site.
+   L'index est construit dans le navigateur à partir des contenus déjà chargés (data.js, data-en.js, extras.js,
+   les textes de app.js et des modules) : rien n'est envoyé. Ce fichier est chargé à la demande (lazy.js, data-need="palette")
+   à la première ouverture : bouton de la barre du haut, touche « / », Ctrl+K ou ⌘K (raccourcis tenus par app.js).
+   - résultats groupés Aide / Lire / Outils / Jeux (puis « Le site »), le thème du contenu en pastille ;
+   - synonymes FR et EN (instagram → compte piraté, sms → faux message, cvss → outil Vulnérabilités…) ;
+   - commandes tapées (« cvss », « phishing », « dmarc »…) : le bon contenu en tête, marqué « Aller à » ;
+   - si aucun contenu ne contient tous les mots : « Résultats proches » (au moins un des mots).
    ========================================================= */
 {
 const {esc, UI} = CY;
 const L = () => CY.LANG;
 const TX = {
   fr: {
-    btn:'Rechercher sur le site', btnV:'Rechercher', title:'Rechercher sur le site', field:'Rechercher un article, un outil ou un jeu', ph:'Phishing, mot de passe, risque…',
-    close:'Fermer la recherche', results:'Résultats', sugg:'Suggestions',
+    title:'Rechercher sur le site', field:'Rechercher un article, un outil, un jeu ou une situation', ph:'Compte piraté, SMS, CVSS, mot de passe…',
+    close:'Fermer la recherche', results:'Résultats', near:'Résultats proches', nearL:'Aucun contenu ne contient tous les mots : voici ceux qui en contiennent au moins un.', sugg:'Suggestions', cmd:'Aller à',
     count:n => n === 1 ? '1 résultat' : `${n} résultats`,
     none:q => `Aucun résultat pour « ${q} ».`, noneHint:'Vérifiez l’orthographe, essayez un mot plus court, ou parcourez les rubriques :',
-    hint:'↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', rubrics:['Articles','Outils','Jeux'],
-    groups:{article:'Articles', tool:'Outils', game:'Jeux', page:'Pages'},
+    hint:'↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', rubrics:[['aide','Aide'],['articles','Lire'],['outils','Outils'],['jeux','Jeux']],
+    groups:{aide:'Aide', lire:'Lire', outil:'Outils', jeu:'Jeux', site:'Le site'},
     propose:'Proposer ce sujet', proposeNote:'Ouvre un formulaire public sur GitHub (compte requis). Le site n’envoie rien.'
   },
   en: {
-    btn:'Search the site', btnV:'Search', title:'Search the site', field:'Search for an article, a tool or a game', ph:'Phishing, password, risk…',
-    close:'Close search', results:'Results', sugg:'Suggestions',
+    title:'Search the site', field:'Search for an article, a tool, a game or a situation', ph:'Hacked account, text, CVSS, password…',
+    close:'Close search', results:'Results', near:'Close matches', nearL:'Nothing contains every word: here is what contains at least one.', sugg:'Suggestions', cmd:'Go to',
     count:n => n === 1 ? '1 result' : `${n} results`,
     none:q => `No results for “${q}”.`, noneHint:'Check the spelling, try a shorter word, or browse the sections:',
-    hint:'↑ ↓ to choose · Enter to open · Esc to close', rubrics:['Articles','Tools','Games'],
-    groups:{article:'Articles', tool:'Tools', game:'Games', page:'Pages'},
+    hint:'↑ ↓ to choose · Enter to open · Esc to close', rubrics:[['aide','Help'],['articles','Read'],['outils','Tools'],['jeux','Games']],
+    groups:{aide:'Help', lire:'Read', outil:'Tools', jeu:'Games', site:'The site'},
     propose:'Suggest this topic', proposeNote:'Opens a public form on GitHub (account needed). This site sends nothing.'
   }
 };
 const s = k => TX[L()][k];
-const SUGG = ['article-reperer-phishing', 'outil-mdp', 'jeu-phishing', 'article-histoire-chiffrement', 'outil-risques'];
+const GORD = ['aide', 'lire', 'outil', 'jeu', 'site'];
+const SUGG = ['aide/aide-message', 'fiche-compte-pirate', 'debuter', 'outil-vulns', 'outil-entetes'];
 /* Short lead texts of the tool and game pages, so a search also finds words used on those pages. */
 const LEADS = {'outil-risques':'rL', 'outil-vulns':'vL', 'outil-mdp':'pL', 'jeu-phishing':'phL', 'jeu-attaque':'chL', 'outil-radiographie':'rxL'};
+/* mots du métier, indexés avec chaque outil (jamais affichés) */
+const TKW = {
+  'outil-vulns':'CVSS EPSS KEV CVE CWE faille vulnérabilité vulnerability flaw priorité priority correctif patch',
+  'outil-email':'SPF DKIM DMARC DNS usurpation spoofing domaine domain messagerie',
+  'outil-entetes':'HTTP HTTPS headers en-têtes HSTS CSP Content-Security-Policy X-Frame-Options Referrer-Policy Permissions-Policy',
+  'outil-mdp':'mot de passe password passphrase entropie entropy NIST OWASP PCI DSS',
+  'outil-labo':'hash MD5 SHA-256 bcrypt PBKDF2 cassage cracking hashcat dictionnaire dictionary force brute',
+  'outil-risques':'risque risk registre register matrice matrix ISO 27005',
+  'outil-diagnostic':'NIST CSF gouvernance governance autodiagnostic self-assessment',
+  'outil-plan':'incident réponse response crise crisis cyberattaque cyberattack',
+  'outil-3d':'défense en profondeur defence in depth segmentation réseau network rançongiciel ransomware',
+  'outil-radiographie':'Return-Path Received Authentication-Results Reply-To punycode'
+};
+/* synonymes (mots du quotidien, marques, sigles) → contenus visés, du plus pertinent au moins pertinent ; FR et EN ensemble */
+const SYN = [
+  ['instagram whatsapp facebook messenger snapchat tiktok telegram gmail hotmail outlook icloud pirate piratage hacke hacked hacker volé stolen', 'fiche-compte-pirate article-compte-pirate-premiere-heure aide/aide-compte'],
+  ['sms texto textos smishing colis livreur livraison amende text parcel delivery', 'fiche-faux-message aide/aide-message article-reperer-phishing jeu-verifier'],
+  ['phishing hameçonnage arnaque arnaques scam scams', 'article-reperer-phishing fiche-faux-message jeu-phishing outil-radiographie outil-email'],
+  ['conseiller banquier banque bank adviser advisor vishing appel call', 'aide/aide-appel article-faux-conseiller-bancaire jeu-verifier'],
+  ['carte card opposition', 'aide/aide-code article-faux-conseiller-bancaire'],
+  ['cliqué clic clicked lien link', 'aide/aide-lien fiche-faux-message article-reperer-phishing'],
+  ['rançon rançongiciel ransomware ransom chiffrés bloqués locked', 'aide/aide-rancon article-sauvegarde-rancongiciel fiche-sauvegardes'],
+  ['cvss epss kev cve cwe correctif patch', 'outil-vulns jeu-triage article-cycle-vulnerabilites'],
+  ['spf dkim dmarc usurpation spoofing', 'outil-email outil-radiographie'],
+  ['headers hsts csp http https', 'outil-entetes'],
+  ['mdp motdepasse password passphrase', 'outil-mdp fiche-mots-de-passe article-mots-de-passe-longs'],
+  ['2fa mfa otp passkey passkeys', 'article-passkeys-mfa fiche-double-authentification'],
+  ['chatgpt llm copilot gemini prompt', 'article-prompt-injection-ia fiche-assistant-ia jeu-ia'],
+  ['deepfake président president', 'article-fraude-president-deepfake'],
+  ['vpn wifi', 'article-wifi-public-vpn'],
+  ['nist csf', 'outil-diagnostic'], ['iso 27005 ebios', 'outil-risques']
+];
+/* commandes : la requête entière (une fois pliée) mène d'abord à ce contenu */
+const CMD = {cvss:'outil-vulns', epss:'outil-vulns', kev:'outil-vulns', cve:'outil-vulns', phishing:'article-reperer-phishing', 'hameconnage':'article-reperer-phishing',
+  spf:'outil-email', dkim:'outil-email', dmarc:'outil-email', hsts:'outil-entetes', csp:'outil-entetes', headers:'outil-entetes', 'en-tetes':'outil-entetes',
+  'mot de passe':'outil-mdp', password:'outil-mdp', nist:'outil-diagnostic', 'nist csf':'outil-diagnostic', glossaire:'glossaire', glossary:'glossaire',
+  aide:'aide', help:'aide', debuter:'debuter', 'start here':'debuter', fiches:'fiches'};
 const ICO = {
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   close:'<path d="M6 6l12 12M18 6 6 18"/>',
@@ -39,7 +81,7 @@ const ICO = {
 const svg = (k, c) => `<svg class="${c || 'i'}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 
 /* ---------- text folding: case and accent insensitive, with a map back to the original characters ---------- */
-const foldCh = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ß/g, 'ss');
+const foldCh = c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ß/g, 'ss');
 function foldMap(str){
   let n = ''; const map = [];
   for (let i = 0; i < str.length; i++){ const f = foldCh(str[i]); for (let j = 0; j < f.length; j++){ n += f[j]; map.push(i); } }
@@ -48,20 +90,23 @@ function foldMap(str){
 const fold = str => foldMap(String(str || '')).n;
 const parser = new DOMParser();
 const plainText = html => parser.parseFromString(String(html || '').replace(/<\/?(p|h[1-6]|li|ul|ol|dl|dt|dd|blockquote|div|section|figure|figcaption|table|tr|td|th|br|hr)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, ''), 'text/html').documentElement.textContent.replace(/\s+/g, ' ').trim();
+const SYNF = SYN.map(([w, ids]) => [w.split(' ').map(fold), ids.split(' ')]);
+const CMDF = Object.fromEntries(Object.entries(CMD).map(([k, v]) => [fold(k), v]));
 
 /* ---------- index ---------- */
+const kindOf = id => /^(fiche-|aide)/.test(id) ? 'aide' : /^(fiches|glossaire|debuter)$/.test(id) ? 'lire' : 'site';
 let IDX = null, idxLang = '';
 function build(){
-  const U = UI[L()], out = [];
+  const U = UI[L()], out = [], th = id => CY.themeOf ? CY.themeOf(id) : '';
   const ex = typeof EXTRAS !== 'undefined' && EXTRAS[L()] ? EXTRAS[L()] : {};
   CY.D().ARTICLES.forEach(a => {
     const x = ex[a.slug] || {};
-    out.push({id:'article-' + a.slug, type:'article', t:a.titre, d:a.chapo, b:plainText(a.corps + ' ' + (x.pts || []).join(' ')), k:a.cat || ''});
+    out.push({id:'article-' + a.slug, type:'lire', t:a.titre, d:a.chapo, b:plainText(a.corps + ' ' + (x.pts || []).join(' ')), k:a.cat || ''});
   });
-  (U.tools || []).forEach(([id, tt, d]) => out.push({id, type:'tool', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
-  [...(U.games || []), ...(U.fun || [])].forEach(([id, tt, d]) => out.push({id, type:'game', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
-  (CY.PAGES ? CY.PAGES() : []).forEach(([id, tt, d, b]) => out.push({id, type:'page', t:tt, d, b:plainText(b), k:''}));
-  out.forEach((x, i) => { x.o = i; x.ft = fold(x.t); x.fd = fold(x.d); x.fb = fold(x.b); x.fk = fold(x.k); });
+  (U.tools || []).forEach(([id, tt, d]) => out.push({id, type:'outil', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:TKW[id] || ''}));
+  [...(U.games || []), ...(U.fun || [])].forEach(([id, tt, d]) => out.push({id, type:'jeu', t:tt, d, b:plainText(U[LEADS[id]] || ''), k:''}));
+  (CY.PAGES ? CY.PAGES() : []).forEach(([id, tt, d, b]) => out.push({id, type:kindOf(id), t:tt, d, b:plainText(b), k:''}));
+  out.forEach((x, i) => { x.o = i; x.th = th(x.id); x.ft = fold(x.t); x.fd = fold(x.d); x.fb = fold(x.b); x.fk = fold(x.k); });
   IDX = out; idxLang = L();
 }
 const index = () => { if (!IDX || idxLang !== L()) build(); return IDX; };
@@ -79,25 +124,38 @@ function pos(txt, w, from){
   return i;
 }
 const count = (txt, w) => { let n = 0, i = pos(txt, w); while (i >= 0 && n < 10){ n++; i = pos(txt, w, i + w.length); } return n; };
+/* contenus visés par les synonymes d'un mot (mot exact, ou début d'un synonyme dès 3 lettres) → rang */
+function synOf(w){
+  const m = new Map();
+  SYNF.forEach(([ws, ids]) => { if (ws.some(k => k === w || w.length >= 3 && k.startsWith(w))) ids.forEach((id, r) => { if (!m.has(id) || m.get(id) > r) m.set(id, r); }); });
+  return m;
+}
+/* Résultats : {list, near, cmd}. Tous les mots d'abord ; sinon au moins un (« résultats proches »). */
 function find(q){
-  const W = words(q); if (!W.length) return [];
-  const res = [];
-  for (const x of index()){
-    let sc = 0, inT = 0, ok = true;
-    for (const w of W){
+  const W = words(q); if (!W.length) return {list:[], near:false, cmd:''};
+  const S = W.map(synOf), cmd = CMDF[fold(q).trim().replace(/\s+/g, ' ')] || '';
+  const score = (x, any) => {
+    let sc = 0, inT = 0, hit = 0;
+    for (let k = 0; k < W.length; k++){
+      const w = W[k], r = S[k].get(x.id);
+      if (r !== undefined){ hit++; inT++; sc += 400 - r * 20; continue; }
       const it = pos(x.ft, w), id = pos(x.fd, w), ik = pos(x.fk, w), ib = pos(x.fb, w);
-      if (it < 0 && id < 0 && ik < 0 && ib < 0){ ok = false; break; }
+      if (it < 0 && id < 0 && ik < 0 && ib < 0){ if (any) continue; return null; }
+      hit++;
       if (it >= 0){ inT++; sc += 100 + (it === 0 ? 20 : 0); }
       else if (id >= 0 || ik >= 0) sc += 25;
       else sc += 5 + count(x.fb, w);
     }
-    if (!ok) continue;
+    if (!hit && x.id !== cmd) return null;
     if (inT === W.length) sc += 150;
     if (x.ft.startsWith(W[0])) sc += 30;
-    res.push({x, sc, inT});
-  }
-  /* Title matches always come first, then the score, then the site's own order. */
-  return res.sort((a, b) => b.inT - a.inT || b.sc - a.sc || a.x.o - b.x.o).map(r => r.x);
+    return {x, sc, inT, hit, c: x.id === cmd ? 1 : 0};
+  };
+  let R = index().map(x => score(x, false)).filter(Boolean), near = false;
+  if (!R.length && W.length > 1){ R = index().map(x => score(x, true)).filter(Boolean); near = R.length > 0; }
+  /* commande d'abord, puis le nombre de mots trouvés, les titres (et synonymes), le score, l'ordre du site */
+  R.sort((a, b) => b.c - a.c || b.hit - a.hit || b.inT - a.inT || b.sc - a.sc || a.x.o - b.x.o);
+  return {list: R.map(r => r.x), near, cmd};
 }
 
 /* ---------- highlighting and snippets ---------- */
@@ -124,33 +182,21 @@ function snippet(x, W){
   return (a > 0 ? '… ' : '') + hl(x.b.slice(a, b), W) + (b < x.b.length ? ' …' : '');
 }
 
-/* ---------- header button ---------- */
-const btn = document.createElement('button');
-btn.type = 'button'; btn.className = 'srch-btn'; btn.id = 'srch-btn';
-btn.setAttribute('aria-haspopup', 'dialog');
-btn.setAttribute('aria-keyshortcuts', '/ Control+K Meta+K');
-btn.innerHTML = svg('search') + '<span class="srch-v"></span><kbd aria-hidden="true">/</kbd>';
-const langBox = document.getElementById('lang');
-if (langBox) langBox.before(btn); else document.querySelector('.top-in')?.append(btn);
-
 /* ---------- dialog ---------- */
+const btn = document.getElementById('srch-btn');
 const dlg = document.createElement('dialog');
-dlg.className = 'srch'; dlg.id = 'srch';
+dlg.className = 'v2 c-pal'; dlg.id = 'srch';
 dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'srch-t');
 document.body.append(dlg);
 let active = -1, shown = [], lastFocus = null, stTimer = 0, downOnBack = false;
 
-function labels(){
-  btn.setAttribute('aria-label', s('btn'));
-  btn.querySelector('.srch-v').textContent = s('btnV');
-  btn.title = s('btn') + ' (/)';
-}
 function frame(){
   dlg.innerHTML = `<div class="srch-box">
     <h2 class="srch-t" id="srch-t">${s('title')}</h2>
     <div class="srch-f">${svg('search', 'i srch-ic')}<input id="srch-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="srch-list" aria-describedby="srch-hint" aria-label="${esc(s('field'))}" placeholder="${esc(s('ph'))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="srch-x" id="srch-x" aria-label="${esc(s('close'))}">${svg('close')}</button></div>
     <div class="srch-body">
       <p class="srch-lh" id="srch-lh"></p>
+      <p class="srch-near" id="srch-near" hidden>${s('nearL')}</p>
       <div class="srch-list" id="srch-list" role="listbox" aria-labelledby="srch-lh"></div>
       <div class="srch-none" id="srch-none" hidden></div>
     </div>
@@ -169,27 +215,27 @@ const $d = sel => dlg.querySelector(sel);
 function update(){
   const q = $d('#srch-q'), v = q.value.trim(), W = words(v);
   const list = $d('#srch-list'), none = $d('#srch-none'), lh = $d('#srch-lh');
-  /* suggestions ou résultats, groupés par type (articles, outils, jeux, pages) ; les groupes suivent le rang de leur meilleur résultat */
+  const F = W.length ? find(v) : {list: SUGG.map(id => index().find(x => x.id === id)).filter(Boolean), near:false, cmd:''};
+  /* groupes Aide, Lire, Outils, Jeux, Le site : ils suivent le rang de leur meilleur résultat */
   const by = new Map();
-  (W.length ? find(v) : SUGG.map(id => index().find(x => x.id === id)).filter(Boolean)).forEach(x => { if (!by.has(x.type)) by.set(x.type, []); by.get(x.type).push(x); });
+  F.list.forEach(x => { if (!by.has(x.type)) by.set(x.type, []); by.get(x.type).push(x); });
   const G = [...by];
   shown = G.flatMap(g => g[1]);
-  lh.textContent = s(W.length ? 'results' : 'sugg');
+  lh.textContent = s(W.length ? (F.near ? 'near' : 'results') : 'sugg');
+  $d('#srch-near').hidden = !F.near;
+  const TH = CY.t('TH') || {};
   let i = 0;
-  const opt = x => `<li role="option" id="srch-o${i}" class="srch-o" data-i="${i++}" aria-selected="false"><span class="srch-tx"><b>${hl(x.t, W)}</b><span class="srch-d">${snippet(x, W)}</span></span>${svg('go', 'i srch-go')}</li>`;
-  list.innerHTML = G.map(([k, L]) => `<ul class="srch-g" role="group" aria-labelledby="srch-g-${k}"><li class="srch-gh" role="presentation" id="srch-g-${k}">${esc(s('groups')[k] || k)}</li>${L.map(opt).join('')}</ul>`).join('');
+  const opt = x => { const c = F.cmd === x.id; return `<li role="option" id="srch-o${i}" class="srch-o" data-i="${i++}" aria-selected="false"><span class="srch-tx"><b>${hl(x.t, W)}</b><span class="srch-d">${snippet(x, W)}</span>${c || x.th ? `<span class="srch-m">${c ? `<span class="c-cmd">${esc(s('cmd'))}</span>` : ''}${x.th && TH[x.th] ? `<span class="c-thp">${esc(TH[x.th])}</span>` : ''}</span>` : ''}</span>${svg('go', 'i srch-go')}</li>`; };
+  list.innerHTML = G.map(([k, L]) => `<ul class="srch-g" role="group" aria-labelledby="srch-g-${k}"><li class="srch-gh" role="presentation"><span id="srch-g-${k}">${esc(s('groups')[k] || k)}</span><span aria-hidden="true">${L.length}</span></li>${L.map(opt).join('')}</ul>`).join('');
   const empty = W.length > 0 && !shown.length;
   list.hidden = lh.hidden = empty;
   none.hidden = !empty;
-  if (empty){
-    const R = s('rubrics');
-    none.innerHTML = `<p class="srch-none-t">${esc(s('none')(v))}</p><p>${s('noneHint')}</p><p class="srch-rub">${['articles','outils','jeux'].map((k, i) => `<a href="#${k}">${R[i]}</a>`).join('')}</p>${topic(v)}`;
-  }
+  if (empty) none.innerHTML = `<p class="srch-none-t">${esc(s('none')(v))}</p><p>${s('noneHint')}</p><p class="srch-rub">${s('rubrics').map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</p>${topic(v)}`;
   q.setAttribute('aria-expanded', String(!empty && shown.length > 0));
   select(W.length && shown.length ? 0 : -1, true);
   /* The live region speaks once the person pauses typing, not at every key. */
   clearTimeout(stTimer);
-  stTimer = setTimeout(() => { const st = $d('#srch-st'); if (!st) return; st.textContent = !W.length ? '' : empty ? s('none')(v) : s('count')(shown.length); st.classList.toggle('vh', empty); }, 350);
+  stTimer = setTimeout(() => { const st = $d('#srch-st'); if (!st) return; st.textContent = !W.length ? '' : empty ? s('none')(v) : (F.near ? s('near') + ' : ' : '') + s('count')(shown.length); st.classList.toggle('vh', empty); }, 350);
 }
 /* No result: offer to suggest the topic as a pre-filled GitHub issue (a plain link; nothing is sent by the site). */
 function topic(v){
@@ -213,9 +259,9 @@ function go(x){
 }
 function restore(){
   const el = lastFocus && lastFocus !== document.body && document.body.contains(lastFocus) ? lastFocus : btn;
-  el.focus();
+  if (el) el.focus();
 }
-/* Glossary, memo sheets, article extras and legal pages are loaded on demand (lazy.js, data-need="search"):
+/* Glossary, memo sheets, help page, article extras and legal pages are loaded on demand (lazy.js, data-need="search"):
    the dialog opens at once, and the index is rebuilt as soon as they arrive. */
 const more = () => (window.CYLazy && CYLazy.need ? CYLazy.need('search') : Promise.resolve(0)).catch(() => 0);
 function open(){
@@ -223,7 +269,7 @@ function open(){
   lastFocus = document.activeElement;
   frame();
   update();
-  document.documentElement.classList.add('srch-on');
+  document.documentElement.classList.add('c-pal-on');
   dlg.showModal();
   $d('#srch-q').focus();
   more().then(n => { if (!n) return; IDX = null; if (dlg.open && $d('#srch-q')) update(); });
@@ -232,13 +278,9 @@ function close(back){
   if (!dlg.open) return;
   clearTimeout(stTimer);
   dlg.close();
-  document.documentElement.classList.remove('srch-on');
+  document.documentElement.classList.remove('c-pal-on');
   if (back) restore();
 }
-
-/* anticipation: pointer over the button, a press or keyboard focus starts the download */
-['pointerover', 'pointerdown', 'focus'].forEach(ev => btn.addEventListener(ev, () => { more(); }, {passive:true, once:true}));
-btn.addEventListener('click', () => { lastFocus = btn; open(); if (document.activeElement !== $d('#srch-q')) $d('#srch-q').focus(); });
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(true); });
 /* Clicking the dimmed area around the box closes the dialog (only when the press started there too). */
 dlg.addEventListener('pointerdown', e => { downOnBack = e.target === dlg; });
@@ -261,17 +303,7 @@ dlg.addEventListener('keydown', e => {
   else if (e.key === 'Enter'){ e.preventDefault(); if (active >= 0) go(shown[active]); }
 });
 
-/* ---------- keyboard shortcuts: "/" and Ctrl+K / Cmd+K, never while typing in a field ---------- */
-const typing = el => !!el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName || ''));
-document.addEventListener('keydown', e => {
-  if (dlg.open || e.defaultPrevented || typing(e.target)) return;
-  const k = (e.key || '').toLowerCase();
-  if ((k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || (k === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey)){
-    e.preventDefault(); open();
-  }
-});
-
-labels();
-/* After each page draw: follow the language (labels now, index on next search). */
-CY.hooks.push(() => { labels(); if (idxLang && idxLang !== L()) IDX = null; });
+/* After each page draw: follow the language (index on next search). */
+CY.hooks.push(() => { if (idxLang && idxLang !== L()) IDX = null; });
+CY.PAL = {open, close, isOpen: () => dlg.open, find: q => find(q).list.map(x => x.id), near: q => find(q).near};
 }

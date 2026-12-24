@@ -65,7 +65,7 @@ const TX = {
   card2: ['Vulnérabilités : qui corriger en premier ?', 'Saisissez une faille fictive, l’outil donne une priorité et un délai.'],
   card3: ['Phishing : vrai ou faux ?', 'Dix messages, une décision par message.'],
   cardNote: 'Une carte, trois variantes : standard (avec aperçu), mise en avant (filet dégradé, une par page), ligne dense.',
-  badges: { article: 'Article', outil: 'Outil', jeu: 'Jeu', theme: 'Comptes et mots de passe', niveau: 'Débutant', niveau3: 'Avancé', duree: '5 min', multi: '2 à 6 joueurs', soon: 'Bientôt' },
+  badges: { article: 'Article', outil: 'Outil', jeu: 'Jeu', theme: 'Comptes et mots de passe', theme2: 'Failles et sites web', niveau: 'Débutant', niveau3: 'Avancé', duree: '5 min', multi: '2 à 6 joueurs', soon: 'Bientôt' },
   chips: [['Tous', 8], ['Comptes et mots de passe', 2], ['Arnaques et e-mails', 3], ['IA', 1]],
   chipsLbl: 'Filtrer par thème', badgeNote: 'Ordre fixe sur une carte : format, thème, niveau, durée, multijoueur. Puce choisie : neutre inversé, l’accent reste à la marque.',
   f1: ['Adresse du site', 'exemple.fr', 'Seule l’adresse est analysée, rien n’est envoyé.'],
@@ -118,7 +118,7 @@ const TX = {
   card2: ['Vulnerabilities: what to fix first?', 'Enter a fictional flaw and the tool gives a priority and a deadline.'],
   card3: ['Phishing: real or fake?', 'Ten messages, one decision per message.'],
   cardNote: 'One card, three variants: standard (with a preview), featured (gradient top line, one per page), dense row.',
-  badges: { article: 'Article', outil: 'Tool', jeu: 'Game', theme: 'Accounts and passwords', niveau: 'Beginner', niveau3: 'Advanced', duree: '5 min', multi: '2 to 6 players', soon: 'Coming soon' },
+  badges: { article: 'Article', outil: 'Tool', jeu: 'Game', theme: 'Accounts and passwords', theme2: 'Flaws and websites', niveau: 'Beginner', niveau3: 'Advanced', duree: '5 min', multi: '2 to 6 players', soon: 'Coming soon' },
   chips: [['All', 8], ['Accounts and passwords', 2], ['Scams and emails', 3], ['AI', 1]],
   chipsLbl: 'Filter by topic', badgeNote: 'Fixed order on a card: format, topic, level, duration, multiplayer. Selected chip: inverted neutral, the accent stays with the brand.',
   f1: ['Site address', 'example.com', 'Only the address is analysed; nothing is sent.'],
@@ -174,12 +174,12 @@ function buttons(p){
     <div class="c-stack" data-space="pratique"><p class="c-overline">${esc(T('spacePratique'))}</p>${set(T('btnPratique'), T('btnPratiqueGhost'))}</div>
     <p class="c-meta">${esc(T('btnNote'))}</p></div>`);
 }
-const badgeRow = (fmt, fmtIco) => { const b = T('badges'); return `<div class="c-card-meta"><span class="c-badge c-badge-format">${ic(fmtIco)}${esc(b[fmt])}</span><span class="c-badge"><span class="c-dot" aria-hidden="true"></span>${esc(b.theme)}</span><span class="c-badge"><span class="c-level" data-n="1" aria-hidden="true"><i></i><i></i><i></i></span>${esc(b.niveau)}</span><span class="c-badge">${ic('clock')}${esc(b.duree)}</span></div>`; };
+const badgeRow = (fmt, fmtIco, th = 'theme') => { const b = T('badges'); return `<div class="c-card-meta"><span class="c-badge c-badge-format">${ic(fmtIco)}${esc(b[fmt])}</span><span class="c-badge"><span class="c-dot" aria-hidden="true"></span>${esc(b[th])}</span><span class="c-badge"><span class="c-level" data-n="1" aria-hidden="true"><i></i><i></i><i></i></span>${esc(b.niveau)}</span><span class="c-badge">${ic('clock')}${esc(b.duree)}</span></div>`; };
 function cards(p){
   const [a1, a2] = T('card1'), [b1, b2] = T('card2'), [c1, c2] = T('card3'), b = T('badges');
   return sec(p, 'cartes', secTitle('cartes'), `<div class="c-grid">
     <article class="c-card"><div class="c-card-prev" aria-hidden="true"><div class="c-pv-doc"><i></i><i></i><i></i></div></div><div class="c-card-body"><h4 class="c-card-title"><a href="#articles">${esc(a1)}</a></h4><p class="c-card-desc">${esc(a2)}</p>${badgeRow('article', 'doc')}</div></article>
-    <div data-space="pratique"><article class="c-card c-card-une"><div class="c-card-prev" aria-hidden="true"><div class="c-row"><span class="c-status c-status-danger">${ic('danger')}${esc(T('status')[0][2])}</span><span class="c-status c-status-ok">${ic('check')}${esc(T('status')[2][2])}</span></div></div><div class="c-card-body"><h4 class="c-card-title"><a href="#outils">${esc(b1)}</a></h4><p class="c-card-desc">${esc(b2)}</p>${badgeRow('outil', 'tool')}</div></article></div>
+    <div data-space="pratique"><article class="c-card c-card-une"><div class="c-card-prev" aria-hidden="true"><div class="c-row"><span class="c-status c-status-danger">${ic('danger')}${esc(T('status')[0][2])}</span><span class="c-status c-status-ok">${ic('check')}${esc(T('status')[2][2])}</span></div></div><div class="c-card-body"><h4 class="c-card-title"><a href="#outils">${esc(b1)}</a></h4><p class="c-card-desc">${esc(b2)}</p>${badgeRow('outil', 'tool', 'theme2')}</div></article></div>
     <div class="c-stack" data-space="pratique"><article class="c-card c-card-row"><span class="c-card-ico" aria-hidden="true">${ic('game', 'c-i-24')}</span><div class="c-card-body"><h4 class="c-card-title"><a href="#jeux">${esc(c1)}</a></h4><p class="c-card-desc">${esc(c2)}</p></div><span class="c-arrow" aria-hidden="true">${ic('arrow')}</span></article>
       <article class="c-card c-card-row"><span class="c-card-ico" aria-hidden="true">${ic('users', 'c-i-24')}</span><div class="c-card-body"><h4 class="c-card-title"><a href="#jeux">${esc(b.multi)}</a></h4><p class="c-card-desc"><span class="c-badge c-badge-multi">${ic('users')}${esc(b.multi)}</span></p></div><span class="c-arrow" aria-hidden="true">${ic('arrow')}</span></article></div>
   </div><p class="c-meta">${esc(T('cardNote'))}</p>`);

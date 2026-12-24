@@ -659,7 +659,7 @@ ok(/\.tbl caption\{/.test(labo) && /\.tbl thead th\{/.test(labo) && /\.tbl-w\{[^
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
-  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
   const cssT = css.reduce((t, f) => t + gz(f), 0), tot = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
   /* modules d'article chargés pour UNE langue : ceux sans data-lang, plus ceux de cette langue (lot R5-b) */
   const artOf = l => { let n = 0; for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) if (/text\/x-lazy/.test(m[0]) && /data-routes="[^"]*article-\*/.test(m[0]) && [undefined, l].includes((/data-lang="([^"]*)"/.exec(m[0]) || [])[1])) { n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n; };

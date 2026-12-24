@@ -717,17 +717,18 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
   const measure = dir => {
     const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
     const css = [...H.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
-    const js = [...H.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+    const js = [...H.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
     const cssT = css.reduce((t, f) => t + gz(f), 0), home = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
     const fits = (rs, h) => rs.split(/\s+/).some(x => x.endsWith('*') ? h.startsWith(x.slice(0, -1)) : x === h);
-    const open = (h, l) => { let n = home; for (const m of H.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
-    const o = { home, css: cssT }; for (const r of [...TOOLS, ...OTHERS]) for (const l of ['fr', 'en']) o[`${r} ${l}`] = open(r, l); return o;
+    const AFT = [...H.matchAll(/<script src="([^"?]+)[^>]*data-after="[^"]*\baccueil\b[^>]*>/g)].reduce((t, m) => t + gz(m[1]), 0);   /* lot F2 : animation de l'accueil, après son affichage */
+    const open = (h, l) => { let n = home - (h === 'accueil' ? 0 : AFT); for (const m of H.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
+    const o = { home, css: css.filter(f => !f.startsWith('v2/')).reduce((t, f) => t + gz(f), 0) };   /* lot F2 : la coque v2 (v2/tokens.css, v2/coque.css) remplace l'ancien en-tête et la recherche chargée d'emblée ; elle est comptée dans le poids total de l'accueil (et contrôlée par qa/f2-check.mjs), ce budget ne porte plus que sur l'ancien CSS */ for (const r of [...TOOLS, ...OTHERS]) for (const l of ['fr', 'en']) o[`${r} ${l}`] = open(r, l); return o;
   };
   const now = measure(ROOT), before = baseDir ? measure(baseDir) : null;
   if (!before) note('10 poids d’avant le lot indisponibles (pas d’historique git)');
   else {
     ok(now.home <= before.home, `10 accueil (HTML + scripts non différés + CSS) : ${now.home} o gzip ≤ ${before.home} (avant le lot)`);
-    ok(now.css <= before.css, `10 CSS chargé sur l'accueil : ${now.css} o gzip ≤ ${before.css}`);
+    ok(now.css <= before.css, `10 CSS (ancien système, hors coque v2) chargé sur l'accueil : ${now.css} o gzip ≤ ${before.css}`);
     for (const k of Object.keys(now).filter(k => / (fr|en)$/.test(k))) ok(now[k] <= before[k], `10 ouverture de #${k} : ${now[k]} o gzip ≤ ${before[k]} (avant le lot, ${now[k] - before[k]} o)`);
   }
 }
@@ -750,7 +751,7 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
   }
   if (baseDir) {
     const keysIn = dir => new Set(fs.readdirSync(dir).filter(f => f.endsWith('.js')).flatMap(f => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
-    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k));
+    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(k === 'cyber-nav' && /'cyber-nav': '/.test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
     ok(!extra.length, `11 clés localStorage : aucune nouvelle (${k1.size} noms « cyber-… », tous déjà présents à ${BASE}) ${extra.join(' ')}`);
   }
 }
@@ -759,7 +760,7 @@ for (const lang of ['fr', 'en']) for (const r of TOOLS) {
 if (baseDir) {
   const play = async (dir, lang, r) => {
     /* lot 0 (23 déc.) : le labo prend l'exemple de l'outil Mot de passe et n'affiche plus de temps avant l'attaque ; empreinte et tableau hors comparaison */
-    const B = await boot(dir, lang); await B.go(r); const cut = () => ['#lb-est', '#lb-hash'].forEach(q => { const e = B.$(q); if (e) e.innerHTML = ''; });
+    const B = await boot(dir, lang); await B.go(r); const cut = () => { ['#lb-est', '#lb-hash'].forEach(q => { const e = B.$(q); if (e) e.innerHTML = ''; }); B.$$('#main .pager').forEach(e => e.remove()); };   /* lot F2 : « Contenu suivant » (bas de page) suit désormais le thème : hors comparaison */
     cut(); const snaps = [B.$('#main').innerHTML];
     /* labo : l'attaque chronométrée (#lb-run, #lb-slow) dépend de l'horloge, elle n'est pas rejouée */
     const pick = () => B.$$('#main button:not([disabled])').filter(x => !x.closest('.related, .crumbs') && !/^lb-(run|slow)$/.test(x.id));

@@ -17,19 +17,20 @@
 
 | Fichier | Rôle | Ko gzip |
 |---|---|---|
-| `theme.js` | Thème (Nuit, Jour, Terminal, automatique) appliqué avant l'affichage | 0,5 |
+| `theme.js` | Thème (Clair par défaut, Sombre, Auto, Terminal) et barre latérale repliée (lot F2), appliqués avant l'affichage | 0,6 |
 | `data.js` | Métadonnées **et corps** des 16 articles FR (TECH-08 : corps à sortir) | 34,5 |
 | `lazy.js` | Chargeur à la demande | 2,5 |
 | `ui-text.js` | Textes d'interface FR + EN | 14,2 |
 | `app.js` | Routeur, accueil, rubriques, et 3 outils (Risques, Vulnérabilités, Mot de passe) à sortir (TECH-09) | 46,2 |
 | `parcours.js` | Parcours « Débuter » | 6,4 |
-| `search.js` | Recherche | 6,3 |
-| `hero.js` | Animation du haut de l'accueil | 8,1 |
+| `v2/tokens.css`, `v2/coque.css` (lot F2) | Jetons du nouveau système et coque de toutes les pages : barre du haut, barre latérale et rail, tiroir, barre du bas | 3,4 + 3,3 |
 | `pwa.js` | Enregistrement du service worker | 1,7 |
 | `typo.js` | Typographie (espaces insécables) | 0,9 |
 | CSS : `style.css`, `pro.css`, `retours.css`, `pwa.css` | Styles de base et couche Atelier | 22,4 + 13,0 + 1,0 + 0,4 |
 
 Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
+
+Lot F2 (24 déc. 2026) : la recherche (`search.js`) n'est plus chargée d'emblée, l'animation de l'accueil (`hero.js`) arrive juste après l'affichage de l'accueil et plus du tout ailleurs ; accueil 130,3 Ko gzip (animation comprise) contre 130,7 sur `main`, et chaque page existante est plus légère qu'avant (de 0,4 à 8 Ko). Mesure et comparaison : `qa/f2-check.mjs`, section 13.
 
 ### Chargés à la demande (`type="text/x-lazy"`)
 
@@ -47,6 +48,10 @@ Total code de l'accueil : 163,6 Ko gzip (avec `index.html`).
 | `anim-outils.js` | `outil-email`, `outil-vulns`, `outil-labo`, `outil-risques` | 14,1 |
 | `anim-pros.js` | `outil-radiographie`, `outil-entetes` | 9,1 |
 | `pro.js` | `contact`, `mentions-legales`, `confidentialite` | 12,5 |
+| `v2/nav.js` (lot F2) | barre latérale, tiroir, « Sujet » et rail : routes des rubriques (Débuter, Lire, Outils, Jeux, Aide), premier appui sur ☰, ouverture de la palette (`data-need="nav palette"`) ; porte aussi `CY.themeOf` (thème de chaque contenu) | 5,1 |
+| `search.js` + `v2/palette.css` (lot F2) | palette de recherche : bouton de la barre du haut, Ctrl+K, ⌘K, « / » (`data-need="palette"`) ; synonymes FR/EN, commandes, groupes Aide / Lire / Outils / Jeux | 8,7 + 1,7 |
+| `aide.js` (lot F2) | `aide` (6 situations vers les fiches et les articles), et l'index de la recherche | 2,3 |
+| `hero.js` | animation de l'accueil, `data-after="accueil"` : chargée après l'affichage de l'accueil, sans le retarder | 7,8 |
 | `scene3d.js` + `vendor/three-r187.min.js` | `import()` au clic « Vue 3D » (`jeu-attaque`, `outil-3d`) | 143,7 |
 
 Fichiers non cités par `index.html` mais utilisés : `lab-worker.js` (Worker), `scene3d.js` (import dynamique), `static.css` (pages statiques), `sw.js` (enregistré par `pwa.js`). Aucun fichier mort.
@@ -85,6 +90,7 @@ Une balise inerte dans `index.html` déclare le module :
 - `data-ready` : ce que le module crée en s'exécutant (`CY.QUIZ`…) ; s'il existe déjà, rien n'est rechargé.
 - `data-need` : besoin hors route (`search` = chargé à l'ouverture de la recherche).
 - `data-lib` : bibliothèque appelée par un autre module (`cvss4`).
+- `data-after` (lot F2) : module d'agrément d'une route (animation de l'accueil), chargé après son affichage sans le retarder ; ses crochets tournent alors pour la page affichée (`CYLazy.after`, appelé par `app.js`).
 - `data-lang` : données d'une seule langue, chargées seulement quand le site est dans cette langue (`data-en.js` : `en()` avant l'affichage en anglais ; avec `data-routes` ou `data-need` : `quiz-fr.js`, `quiz-en.js`, `glossaire-fr.js`, `glossaire-en.js`, chargés avec leur route dans la langue affichée, et pour la page ouverte au changement de langue). Le module garde le code ; ses textes vont dans `module-fr.js` et `module-en.js` (`CY.QZ.fr`, `CY.GL.en`…), placés après lui dans `index.html` avec leur `data-ready`.
 
 ### Version et cache (`?v=`)
@@ -98,7 +104,7 @@ Une balise inerte dans `index.html` déclare le module :
 - Il retire des pages statiques les scripts, formulaires et boutons. Un nouveau module doit vérifier qu'il ne laisse pas de morceaux cassés (ajouter ses classes à la liste de retrait si besoin).
 
 ### Stockage local
-- Toutes les clés commencent par `cyber-` (27 aujourd'hui), toutes décrites dans la page Confidentialité (`pro.js`). Une clé inconnue au préfixe `cyber-` y apparaît comme « Autre réglage ».
+- Toutes les clés commencent par `cyber-` (28 aujourd'hui ; lot F2 : `cyber-nav` = `{v:1, rail, sj}`, barre latérale repliée et sujet choisi, relue par `navGet` dans `v2/nav.js` et par `theme.js`), toutes décrites dans la page Confidentialité (`pro.js`). Une clé inconnue au préfixe `cyber-` y apparaît comme « Autre réglage ».
 - Pas de cookie, pas de sessionStorage, pas d'IndexedDB.
 - Règle pour toute nouvelle clé : un numéro de version et une **fonction de lecture qui valide** (modèle : `riskMigrate`). Une valeur inattendue ne doit jamais casser une page (TECH-17) ni être injectée en HTML (TECH-14).
 - Une nouvelle clé est ajoutée à la liste de la page Confidentialité dans le même lot.
@@ -180,3 +186,4 @@ Règle : **un lot qui dépasse son budget est refusé.** La mesure compte le cod
 - **Versionnés** (lot R2, 19 déc. 2026, décision D-07) : `qa/` (banc jsdom `run.mjs` et 12 contrôles : offres et prix, adresse de contact, pages, quiz, articles, PWA, design system et contrastes, Lot 0-bis et retrait du classement, jeux lots 1 à 3, aucune requête réseau sur toutes les pages, quiz et glossaire chargés dans la seule langue affichée `r5b-check`), lancés par `bash qa/all.sh [dossier]` (par défaut la racine du dépôt), et les tests unitaires de `tests/`. Aucun chemin de machine, aucune adresse écrite en dur : l'adresse publique est lue dans `index.html` (og:url), l'adresse de contact dans `data.js`. Les tirages au hasard des jeux sont rendus déterministes (graine fixe).
 - **Intégration continue** : `.github/workflows/tests.yml`, à chaque push sur `main` et à chaque pull request : `npm ci`, `bash qa/all.sh`, build statique, puis vérification que le build ne change aucun fichier. Droits en lecture seule, actions officielles épinglées par empreinte de commit, aucun secret, aucun service tiers. N'affecte pas GitHub Pages.
 - Prévu : tests de calcul par outil (Lot 5).
+- Lot F2 : `qa/f2-check.mjs` (coque, navigation au clavier, palette et synonymes, page #aide, pages statiques, 30 routes sans erreur, contrastes et cibles de la coque, poids de l'accueil et de chaque page). Les contrôles des lots R3, R5 à R8, R5-b et F1 contredits par la nouvelle coque ont été adaptés (commentaires « lot F2 » dans chaque fichier).

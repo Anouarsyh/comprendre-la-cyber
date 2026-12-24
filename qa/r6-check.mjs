@@ -657,7 +657,7 @@ for (const lang of ['fr', 'en']) {
       && txt(main.querySelector('.ph .otag b')) === word && [...main.querySelectorAll('.card .otag b')].every(b => txt(b) === word) && !d.querySelector('#main [style]'),
       `7 ${lang}/${r}/ (sans JavaScript) : un h1, les ${want.length} entrées en liens statiques, mot « ${word} », ni champ ni bouton ni script de page`);
     if (r === 'jeux') ok(d.getElementById('g-edu') && d.getElementById('g-fun') && d.querySelectorAll('#g-fun .fun-l li').length === D0.fun.length, `7 ${lang}/jeux/ : familles ancrées #g-edu et #g-fun, ${D0.fun.length} lignes de détente`);
-    ok(['articles', 'outils', 'jeux'].every(x => d.querySelector(`header .st-nav a[href="../${x}/"]`) && d.querySelector(`footer a[href="../${x}/"]`)), `7 ${lang}/${r}/ : en-tête et pied de page mènent aux pages statiques des rubriques`);
+    ok(['articles', 'outils', 'jeux'].every(x => d.querySelector(`header .c-nav a[href="../${x}/"]`) && d.querySelector(`footer a[href="../${x}/"]`)), `7 ${lang}/${r}/ : en-tête et pied de page mènent aux pages statiques des rubriques`);
   }
   const g = fs.readFileSync(path.join(ROOT, lang, D0.edu[0], 'index.html'), 'utf8');
   ok(/href="\.\.\/jeux\/#g-edu"/.test(g), `7 ${lang}/${D0.edu[0]}/ : le fil d'Ariane mène à la famille des jeux pédagogiques de la page statique (../jeux/#g-edu)`);
@@ -669,14 +669,18 @@ for (const lang of ['fr', 'en']) {
 {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"?]+)/g)].map(m => m[1]);
-  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0])).map(m => m[1]);
+  const js = [...html.matchAll(/<script src="([^"?]+)[^>]*>/g)].filter(m => !/text\/x-lazy/.test(m[0]) || /data-after="[^"]*\baccueil\b/.test(m[0])).map(m => m[1]);
   const cssT = css.reduce((t, f) => t + gz(f), 0), home = gz('index.html') + cssT + js.reduce((t, f) => t + gz(f), 0);
   const fits = (rs, h) => rs.split(/\s+/).some(x => x.endsWith('*') ? h.startsWith(x.slice(0, -1)) : x === h);
-  const open = (h, l) => { let n = home; for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
+  /* lot F2 : l'animation de l'accueil (data-after) ne compte que pour l'accueil */
+  const AFT = [...html.matchAll(/<script src="([^"?]+)[^>]*data-after="[^"]*\baccueil\b[^>]*>/g)].reduce((t, m) => t + gz(m[1]), 0);
+  const open = (h, l) => { let n = home - (h === 'accueil' ? 0 : AFT); for (const m of html.matchAll(/<script src="([^"?]+)[^>]*>/g)) { if (!/text\/x-lazy/.test(m[0])) continue; const rs = (/data-routes="([^"]*)"/.exec(m[0]) || [])[1], dl = (/data-lang="([^"]*)"/.exec(m[0]) || [])[1]; if (!rs || !fits(rs, h) || (dl && dl !== l)) continue; n += gz(m[1]); for (const c of ((/data-css="([^"]*)"/.exec(m[0]) || [])[1] || '').split(/\s+/).filter(Boolean)) n += gz(c); } return n + (l === 'en' ? gz('data-en.js') : 0); };
   /* avant le lot (main 794d079, même méthode) : accueil 153 932 (= 153 382 par /home/claude/qa/poids.sh), CSS 28 452 ;
      #articles fr 160 881, en 192 212 (accueil + glossaire.js) ; #outils, #jeux et sous-pages fr 153 932, en 185 263 */
   const BEFORE = { home: 153932, css: 28452, articles: { fr: 160881, en: 192212 }, other: { fr: 153932, en: 185263 } };
-  ok(cssT <= BEFORE.css, `8 CSS chargé sur l'accueil : ${cssT} o gzip ≤ ${BEFORE.css} (avant le lot)`);
+  /* lot F2 : la coque v2 (v2/tokens.css, v2/coque.css) remplace l'ancien en-tête et la recherche chargée d'emblée ; elle est comptée dans le poids total de l'accueil (et contrôlée par qa/f2-check.mjs), ce budget ne porte plus que sur l'ancien CSS */
+  const cssOld = css.filter(f => !f.startsWith('v2/')).reduce((t, f) => t + gz(f), 0);
+  ok(cssOld <= BEFORE.css, `8 CSS (ancien système) chargé sur l'accueil : ${cssOld} o gzip ≤ ${BEFORE.css} (avant le lot)`);
   ok(home <= BEFORE.home, `8 accueil (HTML + scripts non différés + CSS) : ${home} o gzip ≤ ${BEFORE.home} (avant le lot)`);
   for (const r of ROUTES) for (const l of ['fr', 'en']) { const v = open(r, l), b = (r === 'articles' ? BEFORE.articles : BEFORE.other)[l]; ok(v <= b, `8 ouverture de #${r} en ${l} : ${v} o gzip ≤ ${b} (avant le lot)`); }
 }

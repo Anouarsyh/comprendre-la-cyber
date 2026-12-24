@@ -27,18 +27,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clip = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…'; };
 const MARK = (/<svg class="mark"[\s\S]*?<\/svg>/.exec(html) || [''])[0];
+/* lot F2 : logo de la barre du haut (bouclier) et icônes de la barre du bas, repris de l'application */
+const CMARK = (/<span class="c-mark">[\s\S]*?<\/span>/.exec(html) || [''])[0];
+const TABS = {};             // lang -> [[route, icône]] de la barre du bas
 
 const T = {
   fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Rubriques', fLearn: 'Apprendre', fContent: 'Contenus', fSite: 'Le site', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', about: 'À propos', contact: 'Contact', gl: 'Glossaire', pc: 'Débuter', mm: 'Fiches mémo',
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
         openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif\u00A0: il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif\u00A0: il se joue dans votre navigateur.',
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
-        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site', },
+        note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site',
+        nv: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], tab: 'Navigation principale' },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Sections', fLearn: 'Learn', fContent: 'Content', fSite: 'The site', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', about: 'About', contact: 'Contact', gl: 'Glossary', pc: 'Start here', mm: 'Cheat sheets',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
-        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site', }
+        note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site',
+        nv: ['Start here', 'Read', 'Tools', 'Games', 'Help'], tab: 'Main navigation' }
 };
 
 /* ---------- rendu de l'application dans jsdom, une fois par langue ---------- */
@@ -101,6 +106,8 @@ function link(h, scope, ctx) {
   const id = h.slice(1);
   if (!id) return h;
   if (ctx.pages.has(id)) return (ctx.depth === 2 ? '../' : '') + id + '/';
+  const [p0, an] = id.split('/');   /* lien vers une section (#article-…/s-…) : la page statique, ancre comprise */
+  if (an && ctx.pages.has(p0)) return (ctx.depth === 2 ? '../' : '') + p0 + '/#' + an;
   const fam = { 'jeux-pedagogiques': 'g-edu', 'jeux-detente': 'g-fun' }[id];
   if (fam && ctx.pages.has('jeux')) return (ctx.depth === 2 ? '../' : '') + 'jeux/#' + fam;
   if (scope.querySelector('[id="' + id.replace(/"/g, '') + '"]')) return h;
@@ -112,6 +119,9 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   const t = T[lang], u = up(depth), spa = r => `${u}?lang=${lang}#${r}`, d2 = depth === 2 ? '../' : '';
   const hub = r => HUBS.includes(r) ? `${d2}${r}/` : spa(r);
   const altLang = lang === 'fr' ? 'en' : 'fr';
+  /* lot F2 : les 5 rubriques de la coque (Débuter, Lire, Outils, Jeux, Aide), en pages statiques quand elles existent */
+  const st = r => idSet.has(r) ? `${d2}${r}/` : spa(r);
+  const rub = [st('debuter'), hub('articles'), hub('outils'), hub('jeux'), st('aide')].map((h, i) => [h, t.nv[i]]);
   return `<!DOCTYPE html>
 <html lang="${lang}" data-theme="light">
 <head>
@@ -144,21 +154,20 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}ui.css?v=${VER}">
 <link rel="stylesheet" href="${u}style.css?v=${VER}">
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
+<link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
+<link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
 ${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}labo.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
 <a class="skip" href="#main">${t.skip}</a>
 <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="logo" href="${spa('accueil')}">${MARK}<span>${t.site}</span></a>
-    <nav class="mainnav st-nav" aria-label="${t.nav}">
-      <a href="${d2}debuter/">${t.pc}</a><a href="${hub('articles')}">${t.articles}</a><a href="${hub('outils')}">${t.outils}</a><a href="${hub('jeux')}">${t.jeux}</a><a href="${depth === 2 ? '../' : ''}glossaire/">${t.gl}</a><a href="${spa('a-propos')}">${t.about}</a><a href="${spa('contact')}">${t.contact}</a>
-    </nav>
-    <a class="st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a>
-  </div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="${spa('accueil')}">${CMARK}<span>${t.site}</span></a>
+  <nav class="c-nav" aria-label="${t.nav}">${rub.map(([h, n], i) => `<a href="${h}">${n}${i === 4 ? '<span class="c-adot" aria-hidden="true"></span>' : ''}</a>`).join('')}</nav>
+  <div class="c-tr"><a class="c-st-lang" href="${depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/'}" hreflang="${altLang}" lang="${altLang}">${altLang.toUpperCase()}<span class="sr">, ${t.other}</span></a></div>
 </header>
+<div class="c-shell c-nosb"><div class="c-main">
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -173,6 +182,9 @@ ${body}
   </div>
   <div class="wrap foot-base"><span>${t.base}</span><nav class="foot-legal" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a><a href="${BASE}${lang === 'fr' ? 'feed.xml' : 'feed-en.xml'}">${t.feed}</a></nav></div>
 </footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="${t.tab}">${rub.map(([h, n], i) => `<a href="${h}">${(TABS[lang] || [])[i] || ''}<span>${n}</span></a>`).join('')}</nav>
 </body>
 </html>
 `;
@@ -194,6 +206,7 @@ const ids = [
   ...Object.keys(R).filter(r => r.startsWith('jeu-')),
   ...(R.glossaire ? ['glossaire'] : []),
   ...(R.debuter ? ['debuter'] : []),
+  ...(R.aide ? ['aide'] : []),
   ...(R.fiches ? ['fiches', ...Object.keys(R).filter(r => r.startsWith('fiche-'))] : [])
 ];
 const pub = Object.fromEntries(slugs.map(([s, p]) => ['article-' + s, p]));
@@ -207,6 +220,7 @@ for (const lang of LANGS) {
   const t = T[lang];
   /* accueil (lot R5) : le bandeau « Débuter » et les trois portes, repris tels quels dans le sommaire de la langue */
   await go('accueil');
+  TABS[lang] = [...w.document.querySelectorAll('#tabbar a')].map(a => (a.querySelector('svg') || {}).outerHTML || '');
   { const m = w.document.querySelector('#main'), band = m.querySelector('.pc-band-s'), doors = m.querySelector('.doors');
     const sec = doors && doors.closest('.band');
     if (!band || !sec) allErrors.push(`${lang}/accueil : bandeau « Débuter » ou portes absents`);
