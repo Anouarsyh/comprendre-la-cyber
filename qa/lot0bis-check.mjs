@@ -165,12 +165,13 @@ for (const lang of ['fr', 'en']) {
   {
     const C = await boot(lang, 'jeu-phishing'); const q = s => C.d.querySelector(s);
     await until(() => q('#pg [data-a]'));
-    q('#pg [data-a="1"]').click(); await sleep(30);
+    /* phase 2 (prototype « enquête ») : réponse débloquée par « Je décide sans enquêter » (contrôle adapté) */
+    q('#p-skip').click(); q('#pg [data-a="1"]').click(); await sleep(30);
     const nx = q('#p-next'), ids = (nx && nx.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
     const desc = ids.map(i => (C.d.getElementById(i) || {}).textContent || '').join(' ');
     ok(nx && C.d.activeElement === nx && ids.length && ids.every(i => C.d.getElementById(i)) && /Bonne réponse|Mauvaise réponse|Correct|Wrong|Not quite|Right/i.test(desc), `${lang} 0B-17 Phishing ou pas ? : focus sur « Suivant », qui lit « ${desc.slice(0, 60)}… »`);
     nx.click(); await sleep(30);
-    q('#pg [data-a="0"]').click(); await sleep(30);
+    q('#p-skip').click(); q('#pg [data-a="0"]').click(); await sleep(30);
     ok(q('#p-next') && q('#p-next').getAttribute('aria-describedby') && C.d.getElementById('p-fb-v'), `${lang} 0B-17 Phishing ou pas ? : idem au message suivant`);
     await C.go('jeu-attaque'); await until(() => q('#cg [data-k]'));
     q('#cg [data-k]').click(); await sleep(30);
@@ -234,7 +235,8 @@ for (const lang of ['fr', 'en']) {
   vm.createContext(c2); try { vm.runInContext(fs.readFileSync(path.join(SITE, 'tool-email.js'), 'utf8'), c2); } catch (e) {}
   const E = c2.EmailAuthCore;
   ok(E && /IP_ADDRESS/.test(E.spf('v=spf1 ptr ~all').suggest) && E.spf('v=spf1 a mx ptr ?all').suggest === 'v=spf1 a mx ~all' && E.spf('v=spf1 -all').suggest === '', `0B-13 SPF : « v=spf1 ptr ~all » → « ${E && E.spf('v=spf1 ptr ~all').suggest} » ; autres propositions inchangées`);
-  const te = fs.readFileSync(path.join(SITE, 'tool-email.js'), 'utf8');
+  /* lot 6 de la V3 : les textes de l'outil Email sont dans tool-email-fr.js et tool-email-en.js (chargés dans leur seule langue) */
+  const te = ['tool-email.js', 'tool-email-fr.js', 'tool-email-en.js'].filter(f => fs.existsSync(path.join(SITE, f))).map(f => fs.readFileSync(path.join(SITE, f), 'utf8')).join('\n');
   ok(/sugIp: 'Remplacez IP_ADDRESS/.test(te) && /sugIp: 'Replace IP_ADDRESS/.test(te), '0B-13 note FR et EN sous la proposition');
 
   /* pages statiques */
@@ -248,7 +250,7 @@ for (const lang of ['fr', 'en']) {
   const neu = ['calc-prio.js', 'calc-mdp.js'].map(f => st(f)).join('\n');
   ok(!/https?:\/\/|fetch\(|XMLHttpRequest|document\.cookie|€|\$\s?\d|tarif|prix|devis/i.test(neu), 'nouveaux fichiers : aucune adresse externe, aucun appel réseau, aucun prix');
   const idx = st('index.html');
-  ok(/calc-prio\.js\?v=[a-z0-9]+" type="text\/x-lazy" data-routes="outil-vulns"/.test(idx) && /calc-mdp\.js\?v=[a-z0-9]+" type="text\/x-lazy" data-routes="outil-mdp"/.test(idx) && !/src="(db|config)\.js/.test(idx), 'index.html : calc-prio et calc-mdp en balises inertes ; ni db.js ni config.js');
+  ok(/calc-prio\.js\?v=[a-z0-9]+" type="text\/x-lazy" data-routes="outil-vulns( jeu-triage)?"/ /* phase 2 : aussi sur #jeu-triage (règle du bilan) */.test(idx) && /calc-mdp\.js\?v=[a-z0-9]+" type="text\/x-lazy" data-routes="outil-mdp"/.test(idx) && !/src="(db|config)\.js/.test(idx), 'index.html : calc-prio et calc-mdp en balises inertes ; ni db.js ni config.js');
   ok(!fs.existsSync(path.join(SITE, 'db.js')) && !fs.existsSync(path.join(SITE, 'config.js')), 'db.js et config.js retirés du site');
 }
 console.log(fail ? `✗ ${fail} échec(s)` : 'TOUT OK');

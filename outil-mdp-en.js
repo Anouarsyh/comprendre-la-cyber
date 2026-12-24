@@ -1,6 +1,7 @@
 /* outil-mdp-en.js · lot F6 : textes anglais de l'outil « Force d'un mot de passe » (outil-mdp.js), chargés seulement en anglais
    (balise data-lang="en" de index.html) : la page française ne les télécharge plus. */
 if (window.CY) Object.assign(CY.UI.en, {
+  pIntro: ['Estimate how well a password or a passphrase stands up to an offline attack.', 'A verdict, the estimated entropy and the average time to guess it depending on how it is stored.', 'Nothing is sent or saved: the password never leaves this page.'],
   labLink:'Test this password in the cracking lab',
   pCmp:'Comparison',
   pCommon:'This password is among the most common: it would be guessed instantly.',

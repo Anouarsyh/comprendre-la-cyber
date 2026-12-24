@@ -208,8 +208,7 @@ const EN_UI = {
   coK:'Contact', coT:'Contact me', coL:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.',
   coSoon:'Contact details are coming soon.', coTips:'For a useful exchange', coTipsL:['The page concerned: article, tool or game.','Your question, or what you noticed.','No sensitive data: no passwords, no confidential information.'],
   nfK:'Oops', nfT:'Page not found', home:'Back to home',
-  /* lot F6 : gabarit des pages d'outil (v2/outil.js) */
-  t6S:{in:'Try it', res:'Result', int:'Interpretation', do:'What to do now', rel:'Related content', aide:'How to use it, and background'}, t6Meta:'About this tool', t6Lvl:'Level', t6All:'All tools', t6Loc:'Everything happens in your browser: nothing is sent.', t6Wait:['Waiting', 'The verdict will appear here as soon as the input is complete.'], t6Fix:'Input to correct', tpE:['The result will appear here.', 'Fill in the input, then run the analysis.'], tpErr:'Error', tpMiss:'Missing data'
+  /* lot 6 de la V3 : textes anglais du gabarit des outils dans v3/outil.js (chargé sur les seules pages d'outil) */
 };
 /* lot F6 : compléments anglais venus de app.js (même ordre ; le dernier l’emporte) */
 Object.assign(EN_UI,
@@ -237,10 +236,10 @@ Object.assign(EN_UI,
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 },
-{nv:['Home','Understand','Practise','Search','Help'], menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
+{nv:['Home','Understand','Practise','Search','Help'], aysL:'AYS signature', menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
   updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
   uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
-  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.']]]},
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.'], ['pratiquer/p-detente', 'Casual games', 'Tic-tac-toe, snake, code breaker, memory: take a break.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',
@@ -250,7 +249,7 @@ Object.assign(EN_UI,
   uLbl:'The two sections', uGo:n => `Explore the ${n} section`, uSt:['articles', 'learning path steps', 'tools', 'games and simulations'],
   eT:'Four steps forward',
   eL:[['Discover', 'Three questions to find where to start.', 'accueil/h-q'], ['Understand', 'Short, sourced articles, read in a few minutes.', 'comprendre'], ['Experiment', 'The tool or game that goes with it, right after reading.', 'pratiquer'], ['Master', 'A quiz at the end of each article, then the simulations.', 'pratiquer/simulations']],
-  sT:'Worth reading', sAll:'All articles', pT:'Ready to practise', pL:'Two tools and three games to start with. Everything happens in your browser.', pAll:'All of Practise', LV:['Beginner', 'Intermediate', 'Advanced'],
+  sT:'Worth reading', sAll:'All articles', prT:'Ready to practise', prL:'Two tools and three games to start with. Everything happens in your browser.', pAll:'All of Practise', LV:['Beginner', 'Intermediate', 'Advanced'],
   qT:'Where should I start?', qL:'Three questions, one suggestion. Your answers stay on this page: nothing is sent or saved.',
   qs:[['What brings you here?', ['Something is happening to me right now', 'I want to pick up good habits', 'I work in IT or security']], ['How much time do you have?', ['A few minutes', 'About an hour']], ['You would rather…', ['Read', 'Try a tool', 'Play']]],
   qWait:'Answer the questions: the suggestion appears here.', qMore:'One more question and the suggestion appears.', qK:'Our suggestion', qReset:'Clear my answers',

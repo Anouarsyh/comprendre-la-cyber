@@ -158,7 +158,6 @@ chapo: 'Un peu de mathématiques suffit à comprendre pourquoi « P@ssw0rd! » e
 outil: ['#outil-mdp', 'Tester un mot de passe'],
 min: 2}
 ];
-/* lot 5 de la V3 (V3-24) : le corps de chaque article est dans articles/fr/<slug>.js, chargé avec sa route ; « min » = mots du corps ÷ 220 (qa/v3-contenus-check.mjs) */
 const CORPS_LIEN = (A, l) => A.forEach(a => Object.defineProperty(a, 'corps', {get: () => ((globalThis.CORPS || {})[l] || {})[a.slug] || '', configurable: true}));
 CORPS_LIEN(ARTICLES, 'fr');
 

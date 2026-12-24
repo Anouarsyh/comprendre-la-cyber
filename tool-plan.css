@@ -8,16 +8,13 @@
 .pl-wrap{padding-bottom:56px}
 :where(.pl-wrap) .pl-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* bandeau : confidentialité et avertissement */
 :where(.pl-wrap) .pl-local{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-weight:550;color:var(--ink)}
 :where(.pl-wrap) .pl-lock{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c1);color:var(--c1t)}
 :where(.pl-wrap) .pl-lock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :where(.pl-wrap) #pl-saved{margin:0 0 6px;min-height:1.5em}
 :where(.pl-wrap) .pl-confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:var(--r-s);background:var(--c4)}
 :where(.pl-wrap) .pl-confirm p{margin:0 0 4px;font-weight:600;color:var(--ink)}
-/* bouton « Effacer le plan » : composant Button destructeur (ui.css, lot M2) */
 
-/* progression */
 :where(.pl-wrap) .pl-form-wrap{scroll-margin-top:96px}
 :where(.pl-wrap) .pl-prog{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 :where(.pl-wrap) .pl-prog-t{margin:0 0 8px;font-weight:600;color:var(--ink)}
@@ -34,7 +31,6 @@
 :where(.pl-wrap) .pl-steps li.ok{color:var(--mute)}
 :where(.pl-wrap) .pl-steps li.ok .pl-dot{border-color:var(--green);color:var(--green)}
 
-/* étapes et questions */
 :where(.pl-wrap) .pl-step :is(h2,h3){display:flex;align-items:center;gap:12px;font-size:var(--fs-h2-article);margin:0 0 6px;outline:none}
 :where(.pl-wrap) .pl-step :is(h2,h3):focus-visible{outline:2px solid var(--a2);outline-offset:4px;border-radius:6px}
 :where(.pl-wrap) .pl-sn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a2) 18%,transparent));border:1px solid var(--line2)}
@@ -70,7 +66,6 @@
 :where(.pl-wrap) .pl-nav{justify-content:space-between;margin-top:20px}
 :where(.pl-wrap) .pl-nav #pl-next{margin-left:auto}
 
-/* plan généré */
 :where(.pl-wrap) .pl-plan{margin-top:var(--s7);scroll-margin-top:96px}
 :where(.pl-wrap) .pl-plan-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;margin-bottom:8px}
 :where(.pl-wrap) .pl-plan-h :is(h2,h3){font-size:clamp(26px,3vw,36px);margin:0 0 6px;outline:none}
@@ -110,7 +105,6 @@
 :where(.pl-wrap) .pl-dfoot{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
 :where(.pl-wrap) .pl-dfoot b{color:var(--mute);font-weight:600}
 
-/* et après */
 
 @media(max-width:980px){
   :where(.pl-wrap) .pl-plan-h{grid-template-columns:minmax(0,1fr);align-items:start}
@@ -145,7 +139,6 @@
    Page nommée (pl-plan) : ces marges ne valent que pour le plan, pas pour l’impression des autres pages du site. */
 @page pl-plan{margin:12mm 13mm}
 @media print{
-  /* lot F6 : le plan est dans le bloc Résultat du gabarit (v2/outil.js) */
   body:has(:where(.pl-wrap) .pl-plan:not([hidden])) main > :not(.c-t6),body:has(:where(.pl-wrap) .pl-plan:not([hidden])) .c-t6 > :not(#t6-res),body:has(:where(.pl-wrap) .pl-plan:not([hidden])) #t6-res > :not(.pl-wrap:has(.pl-plan)),body:has(:where(.pl-wrap) .pl-plan:not([hidden])) .pl-wrap > :not(.pl-plan),:where(.pl-wrap) .pl-plan-h .pl-actions,:where(.pl-wrap) .pl-plan-h .kicker,:where(.pl-wrap) .pl-plan-h p,:where(.pl-wrap) .pl-copy-st{display:none!important}
   body:has(:where(.pl-wrap) .pl-plan:not([hidden])),:where(.pl-wrap) .pl-plan{page:pl-plan}
   .pl-wrap,body:has(:where(.pl-wrap) .pl-plan:not([hidden])) :is(.c-t6,#t6-res){padding:0!important;border:0!important;max-width:none!important}

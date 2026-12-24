@@ -8,10 +8,8 @@
 const {$, esc, head, svgi, store} = CY;
 const L = () => CY.LANG;
 const nf = n => Math.round(n).toLocaleString(L() === 'en' ? 'en-GB' : 'fr-FR');
-/* Same version as this script (?v=… in index.html), so a new lab.js never runs with an old worker from the cache. */
 const VER = (() => { try { return new URL(document.currentScript.src).search; } catch(e){ return ''; } })();
 
-/* Mots de passe parmi les plus courants (listes publiques de fuites, top connu) */
 const TOP = ('123456 123456789 12345678 password motdepasse azerty azertyuiop qwerty qwertyuiop 111111 000000 123123 1234567 1234567890 12345 1234 abc123 admin administrateur ' +
  'password1 password123 iloveyou jetaime bonjour soleil marseille loulou doudou chouchou nicolas camille football foot 654321 666666 777777 121212 112233 123321 ' +
  '159753 147258369 987654321 qwerty123 1q2w3e4r 1q2w3e azerty123 aaaaaa sunshine princess welcome letmein monkey dragon master shadow superman batman michael ' +
@@ -19,8 +17,6 @@ const TOP = ('123456 123456789 12345678 password motdepasse azerty azertyuiop qw
  'maroc morocco casablanca marrakech rabat agadir tanger fes raja wydad atlas allah bismillah mohamed mohammed ahmed youssef fatima amine salma 2024 2025 2026 ' +
  'changeme secret secret123 root toor user guest default motdepasse1 azerty1 soleil123 bonjour123 loveyou chocolat pokemon naruto minecraft').split(' ');
 window.LAB_LIST = TOP;
-/* Dictionnaire de base : mots courants FR/EN, prénoms, villes, mois, sport, clavier */
-/* lot 0 : les mots de TOP sont bien ajoutés (avant, new Set ne lisait que son premier argument : « sunshine » manquait au dictionnaire) */
 const DICT = [...new Set([...(
  'amour bonheur chocolat cheval chien chat lapin tigre lion soleil lune etoile ciel mer plage ete hiver printemps automne maison voiture moto ' +
  'paris lyon marseille lille nice nantes toulouse bordeaux casablanca marrakech rabat fes tanger agadir meknes oujda tetouan maroc france espagne london ' +
@@ -120,13 +116,12 @@ function secs(x){
 }
 const ms = x => x < 1000 ? nf(x) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' s';
 
-/* lot F6 : gabarit unique (v2/outil.js) : saisie, verdict (mot + icône) puis déroulé de l'attaque, explications ; calculs inchangés */
 const F6 = {
- fr: {fW: 'Trouvé', nW: 'Pas trouvé', stW: 'Attaque arrêtée', runW: 'Attaque en cours…',
+ fr: {intro: ['Voir dans quel ordre un attaquant essaie les mots de passe : liste courante, dictionnaire et règles, puis force brute.', 'L’étape où le mot de passe tombe, le nombre d’essais et le temps écoulé.', 'Rien n’est envoyé : les essais tournent dans votre navigateur.'], fW: 'Trouvé', nW: 'Pas trouvé', stW: 'Attaque arrêtée', runW: 'Attaque en cours…',
   todo: [['Choisissez une phrase de passe de 5 ou 6 mots tirés au hasard, ou laissez un gestionnaire créer le mot de passe.', '#fiche-mots-de-passe', 'Fiche mémo : mots de passe et gestionnaire'],
    ['Activez la double authentification : même un mot de passe deviné ne suffit plus.', '#fiche-double-authentification', 'Fiche mémo : double authentification'],
    ['Mesurez l’entropie et comparez aux recommandations publiées.', '#outil-mdp', 'Force d’un mot de passe']]},
- en: {fW: 'Found', nW: 'Not found', stW: 'Attack stopped', runW: 'Attack running…',
+ en: {intro: ['See in which order an attacker tries passwords: common list, dictionary and rules, then brute force.', 'The step where the password falls, the number of guesses and the time taken.', 'Nothing is sent: the guesses run in your browser.'], fW: 'Found', nW: 'Not found', stW: 'Attack stopped', runW: 'Attack running…',
   todo: [['Choose a passphrase of 5 or 6 randomly picked words, or let a password manager create the password.', '#fiche-mots-de-passe', 'Cheat sheet: passwords and managers'],
    ['Turn on two-step verification: even a guessed password is no longer enough.', '#fiche-double-authentification', 'Cheat sheet: two-step verification'],
    ['Measure the entropy and compare with published recommendations.', '#outil-mdp', 'Password strength']]}
@@ -137,7 +132,7 @@ function view(){
   '',
   `<div class="panelbox"><label>${s('label')}<input id="lb-pw" type="password" autocomplete="off" spellcheck="false" value="${L() === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label>
    <label class="chk"><input type="checkbox" id="lb-show"> ${s('show')}</label>
-   <div class="btns"><button type="button" class="glowb" id="lb-run" data-t6-main>${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
+   <div class="btns c-t6-bar"><button type="button" class="glowb" id="lb-run" data-t6-main>${s('run')}</button><button type="button" class="alt" id="lb-stop" disabled>${s('stop')}</button></div>
    <p class="note">${s('warn')}</p></div>`,
   `<dl class="lab-prog" id="lb-prog"><div><dt>${s('pTries')}</dt><dd id="lb-pn">0</dd></div><div><dt>${s('pTime')}</dt><dd id="lb-pt">0 ms</dd></div><div><dt>${s('pStrat')}</dt><dd id="lb-ps">—</dd></div></dl>
    <div class="panelbox"><ol class="lab-steps" id="lb-steps">${s('stages').map(([n, d], i) => `<li data-i="${i}"><div class="ls-h"><b>0${i + 1} · ${n}</b><span class="pill c0" id="lb-st${i}">${s('wait')}</span></div><p>${d}</p><div class="ls-bar"><i id="lb-bar${i}"></i></div><span class="mono note" id="lb-n${i}">0 ${s('tries')}</span></li>`).join('')}</ol></div>`,
@@ -147,10 +142,9 @@ function view(){
   <div class="btns"><button type="button" class="alt" id="lb-slow">${s('slowRun')}</button></div>
   <div id="lb-slow-out" aria-live="polite"></div>
   <h3>${s('hashT')}</h3><p>${s('hashL')}</p><pre class="hash mono" id="lb-hash">…</pre><p class="note">${s('hashNote')}</p>
-  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul></div>`], {todo: f6('todo')});
+  <div class="box"><span class="kicker">${s('lessons')}</span><ul>${s('lessonsL').map(x => `<li>${x}</li>`).join('')}</ul></div>`], {intro: f6('intro'), todo: f6('todo')});
 }
 
-/* ---------- candidate generators (each yields [candidate, ruleLabel]) ---------- */
 function* genList(){ for (const w of TOP) yield [w, '']; }
 function suffixes(){
   const out = ['', '!', '1', '12', '123', '1234', '12345', '?', '.', '@', '*', '01', '007', '!!', '123!'];
@@ -186,13 +180,11 @@ function start(){
   const R = RUN = {pw, stop: false, total: 0, shown: 0, t0: performance.now(), stage: 0, found: null, box: $('#lb-steps')};
   [0, 1, 2].forEach(i => { $('#lb-st' + i).textContent = s('wait'); $('#lb-st' + i).className = 'pill c0'; $('#lb-bar' + i).style.width = '0'; $('#lb-n' + i).textContent = '0 ' + s('tries'); });
   $('#lb-run').disabled = true; $('#lb-stop').disabled = false;
-  $('#lb-res').innerHTML = `<p>${s('running')}</p>`; CY.tverdict('vide', f6('runW'), '');
+  $('#lb-res').innerHTML = `<p>${s('running')}</p>`; CY.tstate('calcul'); CY.tverdict('vide', f6('runW'), '');
   hash(pw);
-  /* a main-thread ticker: it keeps counting while the work runs elsewhere, so the page stays visibly alive */
   R.timer = setInterval(() => prog(R), 100); prog(R);
   if (!runWorker(R)) runLocal(R);
 }
-/* fallback when Web Workers are unavailable: the original main-thread code, in small slices */
 function runLocal(R){ runGen(R, 0, genList(), TOP.length, () => runGen(R, 1, genDict(), estDict(), () => runBrute(R))); }
 function prog(R){
   if (!document.body.contains(R.box)) return;
@@ -228,7 +220,6 @@ function runWorker(R){
   w.postMessage({pw: R.pw, top: TOP, bases: bases.map(b => b[0]), suf, combos: co.map(c => c[0]), csuf: CSUF, masks: M.map(x => ({cs: x.cs, n: x.n})), budget: BUDGET});
   return true;
 }
-/* Stop: terminate the worker (or end the main-thread slices) and say where the attack stood. */
 function stopRun(ui){
   const R = RUN; if (!R) return;
   R.stop = true; RUN = null; clearInterval(R.timer);
@@ -236,7 +227,7 @@ function stopRun(ui){
   if (!ui || !document.body.contains(R.box)) return;
   prog(R); mark(R.stage, 'c0', s('stopped'));
   $('#lb-run').disabled = false; $('#lb-stop').disabled = true; $('#lb-run').focus();
-  $('#lb-res').innerHTML = `<p>${s('resStop')(nf(R.shown), ms(performance.now() - R.t0))}</p>`; CY.tverdict('info', f6('stW'), s('resStop')(nf(R.shown), ms(performance.now() - R.t0)));
+  $('#lb-res').innerHTML = `<p>${s('resStop')(nf(R.shown), ms(performance.now() - R.t0))}</p>`; CY.tstate('ok'); CY.tverdict('info', f6('stW'), s('resStop')(nf(R.shown), ms(performance.now() - R.t0)));
 }
 function estDict(){ return DICT.length * 6 * suffixes().length * 0.85 + 60 * 59 * 8; }
 function mark(i, cls, txt){ const p = $('#lb-st' + i); if (p){ p.className = 'pill ' + cls; p.textContent = txt; } }
@@ -297,26 +288,22 @@ function done(R, i, rule){
   for (let k = i + 1; k < 3 && i >= 0; k++) mark(k, 'c0', s('skipped'));
   const found = i >= 0;
   $('#lb-res').innerHTML = `<span class="pill ${found ? 'c4' : 'c1'}" style="font-size:16px;padding:6px 14px">${found ? s('found') : s('notFound')}</span><p style="margin:0;flex:1;min-width:240px">${found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))}</p>${R.total > 20000 && el > 50 ? `<div><div class="big">${nf(sp)}</div><div class="note">${s('perSec')}</div></div>` : ''}`;
-  /* lot 0 : avant toute attaque (i = -2), pas de temps calculé sur toutes les combinaisons : il contredirait l’outil Mot de passe */
-  if (i !== -2) CY.tverdict(found ? 'bad' : 'ok', found ? f6('fW') : f6('nW'), found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total)));
+  if (i !== -2){ CY.tstate('ok'); CY.tverdict(found ? 'bad' : 'ok', found ? f6('fW') : f6('nW'), found ? s('resFound')(s('stages')[i][0], rule, nf(R.total), ms(el)) : s('resSafe')(nf(R.total))); }
   if (i === -2){ lastG = 0; $('#lb-est').innerHTML = `<p class="note">${s('estWait')}</p>`; return; }
   const G = found ? R.total : entropyGuesses(R.pw);
   lastG = G;
   const cols = s('estCols');
   $('#lb-est').innerHTML = `<table class="stack"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${CY.t('crack').map(([k, n, lbl]) => { const v = CY.CRACK[k], x = G / v; return `<tr><td>${n}</td><td class="mono">${lbl}</td><td><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${secs(x)}</span></td></tr>`; }).join('')}</tbody></table><p class="note">${CY.t('crackSrc')}</p><p class="note">${s('estNote')(G > 1e15 ? '≈ 10^' + Math.round(Math.log10(G)) : nf(G)).replace('{basis}', found ? s('basisFound') : s('basisEnt'))}</p>`;
 }
-/* ---------- mesure en direct : empreinte rapide (SHA-256) contre empreinte lente (PBKDF2), Web Crypto natif ---------- */
 let lastG = 0, slowBusy = false;
 const dur = x => x < 1 ? CY.fmt(Math.round(x * 1000 * 10) / 10) + ' µs' : x < 1000 ? CY.fmt(Math.round(x * 10) / 10) + ' ms' : CY.fmt(Math.round(x / 100) / 10) + ' s';
 async function measureSlow(iter){
   const sub = window.crypto && crypto.subtle;
   if (!sub || !window.TextEncoder || !crypto.getRandomValues) return null;
   const data = new TextEncoder().encode('exemple-de-mot-de-passe');
-  /* rapide : autant de SHA-256 que possible en 150 ms (au plus 20 000) */
   let n = 0; const t0 = performance.now();
   while (n < 20000 && performance.now() - t0 < 150){ await sub.digest('SHA-256', data); n++; }
   const fast = (performance.now() - t0) / n;
-  /* lent : une dérivation PBKDF2-HMAC-SHA256, sel aléatoire de 16 octets ; on garde le meilleur de deux essais */
   const key = await sub.importKey('raw', data, 'PBKDF2', false, ['deriveBits']);
   let slow = Infinity;
   for (let k = 0; k < 2; k++){

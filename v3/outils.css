@@ -1,0 +1,16 @@
+/* v3/outils.css · Refonte V3, lot 6 : catalogue #outils (v3/outils.js) : outil phare, « Vous obtenez », fiche d'identité.
+   Le reste vient de v3/univers.css (bandeau, recherche, filtres, grille, labos) et v3/visuels.css (traits). Valeurs : v3/tokens.css */
+.v3 .cc-o-phare { margin: 0; padding: 0; list-style: none; }
+.v3 .cc-o-phare__in { display: grid; gap: var(--sp-4); align-items: center; padding: var(--sp-3); border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); }
+.v3 .cc-o-phare__ap { padding: var(--sp-3); border-radius: var(--r-ctl); background: var(--u-teinte); }
+.v3 .cc-o-phare h2 { max-inline-size: 18ch; }
+.v3 .cc-o-fiche { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--sp-2); padding-block: var(--sp-2); border-block: var(--trait) solid var(--line); }
+.v3 .cc-o-fiche div { display: grid; gap: var(--sp-05); align-content: start; }
+.v3 .cc-o-fiche dt { font-size: var(--fs-label); font-weight: var(--fw-gras); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-3); }
+.v3 .cc-o-fiche dd { margin: 0; font-size: var(--fs-meta); color: var(--text); }
+.v3 .cc-o-obt { font-size: var(--fs-meta); color: var(--text); }
+.v3 .cc-o-obt span { font-weight: var(--fw-gras); color: var(--u-accent-texte); }
+.v3 .cc-o .il-m { font-size: 22px; }
+.v3 .cc-o .cc-u-grille li > .cc-card-outil { block-size: 100%; }
+@media (min-width: 1024px) { .v3 .cc-o-phare__in { grid-template-columns: 7fr 5fr; padding: var(--sp-5); } .v3 .cc-o-phare__ap { order: 2; } }
+@media (forced-colors: active) { .v3 .cc-o-phare__in { border-color: CanvasText; } }

@@ -137,7 +137,7 @@ for (const lang of ['fr', 'en']) {
   ok(bc.getAttribute('aria-expanded') === 'true' && pc.dataset.etat === 'ouvert' && pp.dataset.etat === 'ferme' && pc.querySelectorAll('.cc-panneau__item').length === 4 && pc.querySelector('a[href="#comprendre"]'),
     `4 ${lang} Comprendre ouvre son panneau (4 entrées + « ${(pc.querySelector('a[href="#comprendre"]') || {}).textContent || '?'} »)`);
   B.click(bp); await sleep(10);
-  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 3, `4 ${lang} un seul panneau ouvert ; Pratiquer : 3 entrées (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
+  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 4 && !!pp.querySelector('.cc-panneau__item[href="#pratiquer/p-detente"]') /* phase 2 : entrée « Jeux de détente » */, `4 ${lang} un seul panneau ouvert ; Pratiquer : 4 entrées dont les jeux de détente (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
   pp.querySelector('a').focus(); B.key(pp.querySelector('a'), 'Escape'); await sleep(10);
   ok(pp.dataset.etat === 'ferme' && bp.getAttribute('aria-expanded') === 'false' && d.activeElement === bp, `4 ${lang} Échap ferme le panneau et rend le focus au bouton`);
   B.click(bc); await sleep(10); B.click($('#main h1')); await sleep(10);
@@ -289,7 +289,8 @@ function opener(dir) {
   ok(!/barre latérale|sidebar|Terminal/.test(P) && /'cyber-nav': 'Thème choisi dans le filtre/.test(P) && /'cyber-nav': 'Topic chosen in the catalogue filter/.test(P), '12 Confidentialité : « cyber-nav » (filtre des catalogues) et « cyber-theme » (Clair, Sombre, Auto) décrites en FR et en EN');
   const B = await boot('fr', 'accueil');
   for (const r of ['articles', 'comprendre', 'pratiquer', 'outils']) await B.go(r);
-  B.d.querySelector('.c-cat-chip[data-th="comptes"]') && B.d.querySelector('.c-cat-chip[data-th="comptes"]').click(); await sleep(20);
+  /* lot 6 de la V3 : #outils est le catalogue V3 (filtres .cc-filtre), qui garde le thème partagé dans la même clé cyber-nav */
+  const chip = B.d.querySelector('.c-cat-chip[data-th="comptes"], .cc-filtres[data-f="th"] .cc-filtre[data-v="comptes"]'); if (chip) chip.click(); await sleep(20);
   const keys = Object.keys(B.w.localStorage), described = [...P.matchAll(/'(cyber-[\w-]+)':/g)].map(m => m[1]);
   ok(keys.every(k => described.includes(k)) && JSON.parse(B.w.localStorage.getItem('cyber-nav') || '{}').sj === 'comptes', `12 clés écrites (${keys.join(', ')}) toutes décrites ; filtre par thème des catalogues mémorisé dans cyber-nav`);
   B.w.close();

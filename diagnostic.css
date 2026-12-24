@@ -5,7 +5,6 @@
 .dg-wrap{padding-bottom:56px}
 .dg-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* bandeau de départ : confidentialité, organisation, progression ; avertissement et échelle */
 .dg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start;margin-bottom:var(--s7)}
 .dg-local{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;font-weight:550;color:var(--ink)}
 .dg-lock{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c1);color:var(--c1t)}
@@ -19,7 +18,6 @@
 #dg-saved{margin:0 0 6px;min-height:1.5em}
 .dg-confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));border-radius:var(--r-s);background:var(--c4)}
 .dg-confirm p{margin:0 0 4px;font-weight:600;color:var(--ink)}
-/* bouton « Tout effacer » : composant Button destructeur (ui.css, lot M2) */
 .dg-disc h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
 .dg-disc p{color:var(--mute);font-size:14.5px}
 .dg-disc h3{font-size:15px;margin:18px 0 10px}
@@ -29,7 +27,6 @@
 .dg-scale dt b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:6px;background:var(--card2);border:1px solid var(--line2);font-size:12px}
 .dg-scale dd{margin:0;font-size:13.5px;color:var(--mute)}
 
-/* questions et résultats côte à côte */
 .dg-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
 .dg-aside{position:sticky;top:88px;outline:none}
 .dg-fn{margin:0 0 var(--s7)}
@@ -59,7 +56,6 @@ label.dg-opt{display:block;position:relative;gap:0;font-size:inherit;font-weight
 .dg-cur:empty{display:none}
 .dg-cur b{color:var(--ink);font-weight:600}
 
-/* panneau des résultats */
 .dg-res h2{font-size:22px;margin-bottom:12px}
 .dg-overall{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .dg-big{margin:0;display:flex;align-items:baseline;gap:6px}
@@ -87,7 +83,6 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
 .dg-mbar i.c1{background:var(--green)}.dg-mbar i.c2{background:var(--amber)}.dg-mbar i.c3{background:color-mix(in srgb,var(--amber) 45%,var(--red))}.dg-mbar i.c4{background:var(--red)}.dg-mbar i.c0{background:transparent}
 .dg-fns-s{text-align:right;color:var(--mute)}
 
-/* priorités, synthèse, export */
 .dg-after{margin-top:var(--s7)}
 .dg-after .sec-h p{max-width:62ch}
 .dg-prio{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:none}
@@ -110,7 +105,6 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
 #dg-sum ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
 #dg-sum p{margin:0}
 #dg-file{margin:10px 0 0;min-height:1.5em}
-/* « Comment lire ce résultat » : composant Accordion (ui.css, lot M2) */
 .dg-how{margin:20px 0 0}
 .dg-next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;margin:20px 0 0;padding:clamp(18px,3vw,26px);border:1px solid var(--line2);border-left:3px solid var(--a2);border-radius:var(--r);background:linear-gradient(110deg,color-mix(in srgb,var(--a2) 8%,transparent),transparent 55%),var(--card)}
 .dg-next h3{font-size:18px;margin:0 0 6px}
@@ -141,9 +135,7 @@ button.dg-jump:hover{background:var(--panel);border-color:var(--line);color:var(
   .dg-bar i,.dg-mbar i,.dg-o{transition:none}
 }
 
-/* rapport imprimable : seul le rapport sort sur papier quand l’outil est affiché */
 @media print{
-  /* lot F6 : le rapport est dans le bloc Résultat du gabarit (v2/outil.js) */
   body:has(.dg-report) main > :not(.c-t6),body:has(.dg-report) .c-t6 > :not(#t6-res),#t6-res > :not(.dg-wrap:has(.dg-report)),.dg-wrap > :not(.dg-report){display:none!important}
   body:has(.dg-report) .c-t6,body:has(.dg-report) #t6-res{padding:0!important;border:0!important;max-width:none!important}
   .dg-wrap{padding:0!important;max-width:none!important}

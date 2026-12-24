@@ -63,3 +63,4 @@
 }
 @media (prefers-reduced-motion: reduce) { .v3 .cc-u-fiches li::before { transition: none; } }
 @media (forced-colors: active) { .v3 :is(.cc-u-parcours, .cc-u-sims) { border: var(--trait) solid CanvasText; } }
+@media (min-width: 1024px) { .v3 .cc-u-detente .cc-grid--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -7,6 +7,8 @@
 .v3 .cc-topbar { view-transition-name: cc-haut; }
 .v3 .cc-topbar__in { gap: var(--sp-2); }
 .v3 .cc-marque { flex: none; }
+.v3 .cc-ays { inline-size: 32px; margin-inline-start: var(--sp-1); color: var(--text-2); fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.v3 .cc-ays circle { fill: var(--u-accent); stroke: none; }
 .v3 .cc-topbar .i { inline-size: var(--icone); block-size: var(--icone); vertical-align: middle; }
 .v3 .cc-nav__univers[aria-current="true"]::after { transform: none; }
 .v3 .cc-nav__univers[aria-current] { font-weight: var(--fw-gras); }

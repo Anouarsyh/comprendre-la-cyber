@@ -11,7 +11,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | 3. Expérience globale | **Fait sur la branche, en attente de revue visuelle** : coque V3 sur toutes les routes (barre du haut, panneaux d'univers, tiroir, barre du bas, pied), routes `#comprendre` et `#pratiquer` provisoires, `data-univers`, mouvement global, couches v1 et v2 en alias, contrôle `qa/v3-shell-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; refonte du contenu des 5 pages transverses non faite (voir ci-dessous) |
 | 4. Accueil et univers | **Fait sur la branche, en attente de revue visuelle** : accueil refait, pages d'univers `#comprendre` et `#pratiquer` (avec `#pratiquer/simulations`), illustrations V3, 42 SVG morts supprimés, contrôle `qa/v3-accueil-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; catalogues, Aide et Débuter pas encore refondus (voir ci-dessous) |
 | 5. Contenus | **Fait sur la branche, en attente de revue visuelle** : bibliothèque `#articles`, modèle d'article V3 en trois variantes (article, dossier, fiche mémo), feuillets `#fiches`, glossaire A–Z, parcours `#debuter`, corps des articles sortis de `data.js` (un fichier par article et par langue), contrôle `qa/v3-contenus-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu, aucune impression réelle (Q1, Q2) |
-| 6. Outils | À faire |
+| 6. Outils | **Fait sur la branche, en attente de revue visuelle** : catalogue `#outils` refait (outil phare, aperçus SVG, filtres, labos à part), gabarit commun `v3/outil.js` sur les 12 outils (intro, mode simple, options avancées, verdict d'abord, visualisation propre à chaque outil, copie, états), calculs et textes inchangés (41 scénarios identiques à 42898e4), contrôle `qa/v3-outils-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu |
 | 7. Jeux | À faire |
 | 8. Finition | À faire |
 
@@ -21,7 +21,7 @@ Lot 2 : aucune page du site ne change de comportement ; `index.html` gagne deux 
 
 ## Pages terminées en V3
 
-Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Lot 5 (en attente de revue visuelle) : `articles`, les 16 `article-*`, `fiches`, les 6 `fiche-*`, `glossaire`, `debuter`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 6 à 8.
+Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Lot 6 (en attente de revue visuelle) : `outils` et les 12 `outil-*`. Lot 5 (en attente de revue visuelle) : `articles`, les 16 `article-*`, `fiches`, les 6 `fiche-*`, `glossaire`, `debuter`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 6 à 8.
 
 ## Fonctionnalités préservées
 
@@ -63,6 +63,50 @@ Détail et numéros dans `AUDIT-V3.md` § 8.
 8. 41 illustrations mortes (D9) ; thème Terminal et `theme-color` v1 (D15).
 9. Aucune capture réelle ni Core Web Vital mesuré à ce jour (D13).
 10. Réserves CISO ouvertes des lots F6 et F7 (D14).
+
+## Lot 6 — Outils, univers Pratiquer (24 déc. 2026)
+
+### Fait
+- **Catalogue `#outils`** (`v3/outils.js`, `v3/outils.css`, socle `v3/univers.js`) : bandeau, **outil phare** (Prioriser une vulnérabilité : aperçu, fiche niveau · durée · sortie · format, bouton principal), recherche et filtres par thème et par niveau (compteur annoncé, message si rien ne correspond ; le thème reste partagé avec la bibliothèque et les jeux par la clé existante `cyber-nav`), **9 cartes** avec un aperçu SVG au trait du résultat (matrice, échelle, jauge, radar, chronologie, document, liste ; pas de fausse capture), « Vous obtenez », niveau et durée F3 ; **2 labos** (mots de passe, 3D) en lignes, avec le lien vers `#pratiquer/simulations` (V3-29).
+- **Gabarit commun** (`v3/outil.js` + `v3/outil.css`, textes `v3/outil-fr.js` / `v3/outil-en.js`, remplace `v2/outil.js`, supprimé) : en-tête avec intro en trois points (à quoi ça sert, ce que vous obtenez, rien n'est envoyé) ; Essayer en mode simple avec valeurs d'exemple fictives et bouton « Partir d'un exemple fictif » ; options avancées repliées (`details`, ouvertes d'elles-mêmes si elles portent une valeur) pour Vulnérabilités (EPSS ; automatisation et impact), Risques (actif, responsable, action, risque résiduel) et Diagnostic (nom de la structure) ; Résultat avec **verdict d'abord** (région annoncée), visualisation, copie du résultat (presse-papiers, sinon texte sélectionné), détails techniques ; Comprendre ; Que faire maintenant ; contenus liés ; états vide, erreur liée au champ, calcul (`aria-busy`) et succès (V3-28).
+- **Modes d'affichage** : matrice (risques), échelle P4→P0 (vulnérabilités), jauge 0-100 bits (mot de passe), échelles F→A+ et F→A (en-têtes, email), radar (diagnostic, hygiène), chronologie (labo, radiographie), document (plan), maquette (3D, toujours chargée au clic, vue simple sans 3D), liste (récupération). Apparition du verdict, jauge, radar, matrice et chronologie en transform / opacity, coupées sous `prefers-reduced-motion`. Dessins, copie et animations dans `v3/outil-plus.js` (≈ 2,5 Ko gzip) chargé après l'affichage, jamais à l'ouverture.
+- **Responsive** : dès 1 024 px saisie 7/12 et résultat 5/12 collé (s'il tient en hauteur) ; en dessous, barre d'action collée (désormais aussi pour le labo) et lien « Voir le résultat » ; intro dépliée et en 3 colonnes dès 768 px, repliée en une ligne « À quoi sert cet outil » en dessous ; tableaux défilants avec ombre d'indice ; cibles de 44 px.
+- **Calculs et textes relus par le CISO inchangés** : 41 scénarios fixes par langue (12 outils) donnent un verdict, des actions, un résultat et une explication identiques à 42898e4 ; 55 fonctions de calcul et cœurs comparés au texte près ; `calc-prio.js`, `cvss4.js`, `calc-mdp.js`, `lab-worker.js`, `scene3d.js` intacts ; tests unitaires des cœurs email, diagnostic et plan écrits avant la refonte (870702f).
+- **Poids** : textes des gros outils déplacés tels quels dans des fichiers par langue ; `v2/vulns.css` et `v2/outils-perso.css` sur les jetons V3 (plus de `v2/tokens.css` sur les outils) ; règles des risques sorties de `style.css` (`outil-risques.css`) ; commentaires d'une ligne retirés des fichiers d'outil.
+- **Correctif** : sur l'accueil, la carte de l'outil mot de passe affichait le titre « Pour pratiquer » (clés `pT/pL` en double, renommées `prT/prL`).
+- **Pages statiques** : les 12 outils et le catalogue régénérés avec `v3/outil.css` / `v3/outils.css`, lisibles sans JS (intro, mode d'emploi).
+- Aucune clé de stockage nouvelle ; service worker inchangé (chaque outil ouvert une fois reste servi hors ligne) ; aucune requête réseau ajoutée ; CSP inchangée.
+
+### Poids à l'ouverture (gzip niveau 9, méthode de `qa/v3-contenus-check.mjs`, 42898e4 → lot 6)
+| Page | FR | EN |
+|---|---|---|
+| Accueil | 62 920 → **62 841** (-79) | 74 698 → **74 450** (-248) |
+| `#pratiquer` | 74 482 → **74 017** (-465) | 86 260 → **85 626** (-634) |
+| `#outils` | 74 659 → **72 745** (-1914) | 86 268 → **84 354** (-1914) |
+| `#outil-risques` | 77 252 → **77 103** (-149) | 89 030 → **88 472** (-558) |
+| `#outil-vulns` | 99 212 → **96 316** (-2896) | 110 990 → **107 510** (-3480) |
+| `#outil-mdp` | 82 786 → **82 417** (-369) | 94 338 → **93 696** (-642) |
+| `#outil-entetes` | 96 894 → **92 756** (-4138) | 108 672 → **103 572** (-5100) |
+| `#outil-diagnostic` | 88 992 → **88 680** (-312) | 100 033 → **99 479** (-554) |
+| `#outil-email` | 98 203 → **93 036** (-5167) | 109 981 → **103 701** (-6280) |
+| `#outil-radiographie` | 99 190 → **97 821** (-1369) | 110 968 → **109 046** (-1922) |
+| `#outil-plan` | 88 372 → **88 206** (-166) | 99 357 → **98 946** (-411) |
+| `#outil-recuperation` | 77 600 → **77 350** (-250) | 89 378 → **88 881** (-497) |
+| `#outil-hygiene` | 79 305 → **79 012** (-293) | 91 083 → **90 543** (-540) |
+| `#outil-labo` | 83 472 → **82 950** (-522) | 95 250 → **94 481** (-769) |
+| `#outil-3d` | 80 879 → **80 464** (-415) | 92 384 → **91 725** (-659) |
+
+Les 66 routes contrôlées sont toutes au plus à leur poids de 42898e4, en FR et en EN. Marge la plus serrée : `#outil-risques` FR (−149 octets). Compléments `v3/outil-plus.js` + `.css` (≈ 2,5 Ko gzip) chargés après l'affichage, hors mesure.
+
+### Tests du lot 6
+`qa/v3-outils-check.mjs` ajouté à `qa/all.sh` (chargement et balises ; catalogue FR et EN ; structure du gabarit sur les 12 outils FR et EN ; mode simple / avancé, exemple fictif, états, copie, visualisations ; 41 scénarios identiques à 42898e4 ; calculs et textes déplacés identiques ; réseau et 3D au clic ; mouvement ; CSS ; poids des 66 routes ; pages statiques ; stockage, hors ligne, mots interdits, erreurs JS). Anciens contrôles adaptés avec une note « lot 6 de la V3 » dans chaque fichier : `r8`, `f3`, `f3b`, `f6`, `lot0bis`, `v3-shell`, `v3-accueil` ; tests unitaires `i18n`, `radiographie`, `risques`. `bash qa/all.sh` : tout vert (36 contrôles et 12 fichiers de tests unitaires).
+
+### Reste à faire (lot 6)
+- [ ] À 360 × 740, l'intro repliée et le mode simple font passer la première question du Diagnostic et le premier compte de la Récupération sous le premier écran estimé (`qa/f6-check.mjs`, noté et non exigé ; exigé et vert à 500 × 900). À revoir sur un vrai téléphone.
+- [ ] Revue visuelle réelle (360, 390, 768, 1 280, 1 440 px, clair et sombre) des 12 outils et du catalogue, animations, lecteur d'écran : aucun navigateur (Q1, Q2).
+
+### Ce qui n'a pas pu être vérifié
+Aucun rendu vu : grille 7/5, résultat collé, aperçus SVG, animations, débordements réels à 360 px. Responsive, cibles et mouvement contrôlés seulement par les règles CSS et jsdom.
 
 ## Lot 5 — Contenus, univers Comprendre (24 déc. 2026)
 
@@ -215,3 +259,59 @@ Aucun rendu vu : polices, mise en page, débordements, mouvement, responsive, pr
 - [x] État initial et tests (`PROGRESS.md`)
 - [x] Benchmark (`BENCHMARK.md`, équipe Recherche)
 - [ ] Réponses à Q1, Q2, Q3
+
+## Phase 2 — enrichissement artistique, motion design et jeux
+
+Branche de travail : `phase2/cyber-atlas-ays-games`, basée sur `redesign/experience-v3`. Cette phase est distincte de la branche de refonte principale ; aucun changement n'est publié sur `main`.
+
+### Implémenté dans cette branche
+
+- **Cyber Atlas (accueil)** : séquence narrative de quatre chapitres (identités, données, menaces, défense) ; image locale, visuel sticky sur grand écran, progression et tracés SVG synchronisés au scroll, chapitre actif annoncé, version non-sticky sur mobile.
+- **Illustration dédiée** : `images/v3/cyber-atlas.svg` (remplacée ensuite par la carte au trait en SVG en ligne, voir plus bas).
+- **Signature AYS** : monogramme vectoriel `images/v3/brand/ays-mark.svg`, ajouté dans la marque d'en-tête et le pied de page sans remplacer le nom « Comprendre la cyber ».
+- **Pratiquer** : jeux pédagogiques et jeux de détente désormais séparés en deux sections distinctes ; les quatre jeux de détente possèdent des aperçus vectoriels propres.
+- **Contrôleur de mouvement** : `v3/cyber-atlas.js`, chargé à la demande sur l'accueil ; un seul gestionnaire scroll passif et un seul cycle requestAnimationFrame ; nettoyage quand on quitte la route.
+- **Documentation** : `docs/redesign/PHASE2.md` et `docs/redesign/ASSETS.md`.
+
+### À faire avant validation
+
+- Revoir l'illustration, les transitions et les étapes à 360, 390, 768, 1280 et 1440 px, en clair et en sombre.
+- Vérifier l'activation du contrôleur après navigation vers l'accueil, retour vers d'autres routes et bascule FR/EN.
+- Contrôler les liens vers les catalogues pédagogiques et de détente, ainsi que les filtres de recherche.
+- Exécuter `bash qa/all.sh` et le build statique ; ajouter des contrôles ciblés pour Cyber Atlas et la séparation pédagogique/détente.
+- Vérifier l'annonce des étapes et la progression au lecteur d'écran ; confirmer le comportement `prefers-reduced-motion`.
+- Les mécaniques internes des jeux n'ont pas été réécrites dans cette phase : leur refonte qualitative reste un chantier ultérieur.
+
+### Stabilisation et refonte de la scène (24 déc. 2026, ?v=202612242300)
+
+Les tests GitHub de la PR #1 étaient rouges. Corrigé :
+
+- `qa/v3-accueil-check.mjs` : erreur de syntaxe ligne 48 (expression régulière mal échappée) et sélecteurs `$` / `$$` (le contrôle ne tournait plus du tout) ;
+- `qa/r5-check.mjs` : le mot « service » venait du chapitre « Menaces » de Cyber Atlas (« un service exposé ») : texte réécrit, aucun service, offre ni prix ;
+- `qa/f2-check.mjs` : accueil à 68 211 o gzip à l'ouverture contre 62 020 sur origin/main (+6,2 Ko FR et EN) et `#debuter` +1,7 Ko (textes de la scène écrits dans `app.js`, donc payés par toutes les pages) : la scène et la section détente de l'accueil arrivent maintenant à l'approche (P2-2) ; accueil 61 935 o FR, 73 595 o EN ; aucune page plus lourde qu'origin/main ;
+- `qa/run.mjs` : deux échecs de rendu sur `#accueil` (lien `href="undefined"` : la section détente prenait les jeux sans leur adresse) ;
+- `qa/f4-check.mjs` : « AYS / DIGITAL WORLDS » dans `app.js` (retiré) ; seule la signature du pied est admise (`f4`, `f5`).
+
+Réalisé (décisions P2-1 à P2-4) :
+
+- **Cyber Atlas** : carte au trait en SVG en ligne (4 territoires, 5 liaisons, jetons clair / sombre), caméra CSS sur le SVG entier pilotée par un IntersectionObserver sur les chapitres (aucun écouteur de défilement), territoires précédents en retrait, liaisons révélées, `aria-current="step"`, focus clavier suivi ; mobile : vignettes recadrées sans script ; mouvement réduit : sans caméra ; sans JavaScript : tout lisible. `images/v3/cyber-atlas.svg` supprimé. 7,0 Ko gzip, à l'approche.
+- **Signature AYS** : monogramme redessiné (currentColor, point détaché), dans le pied seulement, 32 px, nom accessible FR / EN, styles dans `v3/coque.css` ; favicon SVG proposé (PNG inchangés).
+- **Jeux de détente** : section de l'accueil avec Morpion, Serpent de données, Casse-code, Mémoire sécurité et le lien vers les 11 ; `#pratiquer/p-detente` : les 4 en cartes puis les 7 autres ; entrée « Jeux de détente » dans le panneau, le tiroir et le pied.
+- **Contrôle** `qa/p2-atlas-check.mjs` dans `qa/all.sh`.
+
+Tests : `bash qa/all.sh` relancé le 24 déc. 2026 après tous les changements (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 37 contrôles `qa/` (dont le nouveau `p2-atlas-check`) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec. Build statique rejoué : `fr/` et `en/` régénérés (signature dans le pied, scène lisible sans JavaScript).
+
+Non vérifié : aucun rendu vu (pas de navigateur) ; Core Web Vitals non mesurés ; textes des chapitres à faire relire par le CISO.
+
+**Statut : branche stabilisée, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.
+
+### Prototypes de jeux (25 déc. 2026, ?v=202612250100)
+
+- **Phishing ou pas ?** : enquête visuelle avant le verdict (zones = indices `HL`, réponse verrouillée jusqu'à une inspection ou « Je décide sans enquêter », retour repérés / manqués, bilan par type d'indice, vue liste) ; cas, score et défi par lien inchangés.
+- **Trier les failles** : plan des trois zones, jetons, outils au toucher ou au glisser, vue liste synchronisée, nuit animée sur le plan, règle de priorité du site (`calc-prio.js`) dans le bilan ; `PatchTriage` inchangé.
+- **Serpent de données** : sorti de `games.js` (`game-serpent.js`), boucle rAF, jetons clair / sombre, clavier + glisser + pavé, pause, retours, niveaux, annonces, allure douce en mouvement réduit.
+- **Contrôle** `qa/p2-jeux-check.mjs` dans `qa/all.sh` ; anciens contrôles adaptés (notés dans `PHASE2.md`).
+
+Tests : `bash qa/all.sh` relancé le 25 déc. 2026 : **code de sortie 0, « ✓ tous les contrôles passent »** (38 contrôles `qa/` dont `p2-jeux-check`, 12 fichiers de `tests/`, 570 vues sans échec). Non vérifié : rendu réel (pas de navigateur), relecture CISO des textes nouveaux.
+
+**Statut : prototypes sur la branche, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.

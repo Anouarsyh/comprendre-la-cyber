@@ -90,10 +90,10 @@ const RUBRICS = () => [
   ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
 Object.assign(UI.fr, {
-  nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
+  nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], aysL:'Signature AYS', menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
   updOn:'Mis à jour le', nextC:'Contenu suivant', fRes:'Ressources', fFeed:'Flux des articles', fAll:'Tout le contenu, sans JavaScript', uK:'Univers', uAll:'Tout voir', uVue:'Vue d’ensemble', uAide:'Aide : ça m’arrive maintenant',
   uC:['Comprendre', 'Lire, apprendre, retenir : des contenus courts et sourcés, sans jargon.', [['articles', 'Articles et dossiers', 'Des articles courts et sourcés, sans jargon.'], ['debuter', 'Parcours', 'Huit étapes pour débuter, dans l’ordre.'], ['fiches', 'Fiches', 'L’essentiel d’un sujet sur une page, à imprimer.'], ['glossaire', 'Glossaire', 'Les mots de la cyber, expliqués simplement.']]],
-  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.']]]
+  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.'], ['pratiquer/p-detente', 'Jeux de détente', 'Morpion, serpent, casse-code, mémoire : pour souffler.']]]
 });
 const UNIV = {comprendre: /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./, pratiquer: /^(pratiquer|outils|jeux|jeux-pedagogiques|jeux-detente)$|^(outil|jeu)-./};
 const univOf = h => UNIV.comprendre.test(h) ? 'comprendre' : UNIV.pratiquer.test(h) ? 'pratiquer' : 'transverse';
@@ -107,7 +107,7 @@ function chrome(){
   const name = S('nomSite'), N = t('nv'), A = ' <span aria-hidden="true">→</span>';
   document.title = name;
   $('#site-name').textContent = name;
-  $('#foot-name').textContent = name;
+  $('#foot-name').innerHTML = `${esc(name)} <svg class="cc-ays" viewBox="0 0 84 40" role="img" aria-label="${t('aysL')}"><path d="M4 34 15 6l11 28M8 24h14M32 6l10 14 10-14M42 20v14M71.5 10A7 7 0 1 0 65 20a7 7 0 1 1-6.5 10"/><circle cx="79" cy="32" r="3.2"/></svg>`;
   $('#skip').textContent = t('skip'); $('#skip-s').textContent = t('skipS');
   $('#mainnav').setAttribute('aria-label', t('tabLbl'));
   UNIVS.forEach((k, i) => {
@@ -329,7 +329,7 @@ Object.assign(UI.fr, {
   uLbl:'Les deux univers', uGo:n => `Explorer ${n}`, uSt:['articles', 'étapes de parcours', 'outils', 'jeux et simulations'],
   eT:'Une progression en quatre temps',
   eL:[['Découvrir', 'Trois questions pour savoir par où commencer.', 'accueil/h-q'], ['Comprendre', 'Des articles courts et sourcés, à lire en quelques minutes.', 'comprendre'], ['Expérimenter', 'L’outil ou le jeu qui va avec, juste après la lecture.', 'pratiquer'], ['Maîtriser', 'Un quiz à la fin de chaque article, puis les simulations.', 'pratiquer/simulations']],
-  sT:'À lire', sAll:'Tous les articles', pT:'Pour pratiquer', pL:'Deux outils et trois jeux pour commencer. Tout se passe dans votre navigateur.', pAll:'Tout Pratiquer', LV:['Débutant', 'Intermédiaire', 'Avancé'],
+  sT:'À lire', sAll:'Tous les articles', prT:'Pour pratiquer', prL:'Deux outils et trois jeux pour commencer. Tout se passe dans votre navigateur.', pAll:'Tout Pratiquer', LV:['Débutant', 'Intermédiaire', 'Avancé'],
   qT:'Par où commencer ?', qL:'Trois questions, une proposition. Vos réponses restent dans cette page : rien n’est envoyé ni enregistré.',
   qs:[['Qu’est-ce qui vous amène ?', ['Il m’arrive quelque chose maintenant', 'Je veux prendre de bons réflexes', 'Je travaille dans l’informatique ou la sécurité']], ['Combien de temps avez-vous ?', ['Quelques minutes', 'Une heure environ']], ['Vous préférez…', ['Lire', 'Essayer un outil', 'Jouer']]],
   qWait:'Répondez aux questions : la proposition s’affiche ici.', qMore:'Encore une question, et la proposition s’affiche.', qK:'Notre proposition', qReset:'Effacer mes réponses',
@@ -366,11 +366,12 @@ function home(){
 <div class="cc-acc-ill" data-ill="accueil"></div></div></section>
 <section class="cc-container cc-container--large cc-acc-portes" aria-label="${esc(t('uLbl'))}">${UNIVS.map(porte).join('')}</section>
 <section class="cc-section cc-container cc-container--large" aria-labelledby="h-e"><h2 id="h-e">${esc(t('eT'))}</h2><ol class="cc-acc-etapes" data-reveal>${t('eL').map(([n, l, h], i) => `<li><span aria-hidden="true">0${i + 1}</span><a href="#${h}">${esc(n)}</a><p>${esc(l)}</p></li>`).join('')}</ol></section>
+<section data-cyber-atlas></section>
 <section class="cc-section cc-section--creux" aria-labelledby="h-q"><div class="cc-container cc-container--large cc-acc-diag"><div class="cc-stack"><h2 id="h-q">${t('qT')}</h2><p class="cc-chapo">${t('qL')}</p></div>
 <div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>
 <section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${A.find(y => 'article-' + y.slug === x.id).min} ${t('min')}`, t('typ').article)).join('')}</div></section>
-<section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('pT'), t('pAll'), '#pratiquer', t('pL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
+<section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('prT'), t('pAll'), '#pratiquer', t('prL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
 }
 function homeInit(){
   const q = main.querySelector('.cc-acc-q'); if (!q) return;

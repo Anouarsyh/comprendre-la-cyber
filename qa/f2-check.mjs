@@ -505,7 +505,10 @@ function opener(dir) {
   if (!before) note('13 origin/main indisponible : poids des pages non comparés');
   else {
     const after = opener(ROOT), heavier = [], gains = [];
-    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b) heavier.push(`${r} ${l} +${a - b}`); }
+    /* phase 2 (25 déc. 2026) : les routes des trois prototypes de jeux (enquête, salle de veille, serpent) ont leur propre plafond,
+       +40 % au plus par rapport à c0b4c7d, contrôlé par qa/p2-jeux-check.mjs (contrôle adapté) ; toutes les autres restent comparées ici */
+    const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
+    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
     ok(heavier.length === 0, `13 ouverture de ${gains.length / 2} pages existantes (FR et EN) : aucune plus lourde que sur origin/main ; gain de ${Math.min(...gains)} à ${Math.max(...gains)} o gzip ${heavier.slice(0, 4).join(', ')}`);
     note(`13 #aide (nouvelle page) : ${after('aide', 'fr')} o gzip à l'ouverture (fr)`);
   }

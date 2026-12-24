@@ -9,11 +9,11 @@
 if (!window.CY) return;
 const {$, esc, store} = CY;
 const KEY = 'cyber-recup', MAXA = 8;
-/* par compte : moyen de récupération, rangement des codes de secours, double authentification, second moyen (valeurs fermées) */
 const F = {rec: ['mail', 'tel', 'non', '?'], codes: ['gest', 'papier', 'non', '?'], mfa: ['oui', 'non', '?'], alt: ['oui', 'non', '?']};
 const OK = {rec: ['mail', 'tel'], codes: ['gest', 'papier'], mfa: ['oui'], alt: ['oui']};
 const TX = {
  fr: {
+  intro: ['Préparer, avant d’en avoir besoin, de quoi reprendre la main sur vos comptes.', 'Une liste à cocher et à imprimer, compte par compte, sans aucun secret.', 'Rien n’est envoyé ; le plan n’est gardé dans ce navigateur que si vous cochez la case.'],
   T: 'Mon plan de récupération de comptes',
   L: 'Préparez maintenant, à tête reposée, de quoi reprendre la main sur vos comptes importants le jour où l’un d’eux est piraté ou perdu. Une liste à cocher et à imprimer, sans aucun secret.',
   never: 'Ni mot de passe, ni code, ni adresse, ni numéro ici : ce plan ne garde que des noms de comptes et des cases cochées. Vos codes de secours restent dans votre gestionnaire ou sur papier, chez vous.',
@@ -35,6 +35,7 @@ const TX = {
    ['Gardez sous la main les gestes de la première heure.', '#fiche-compte-pirate', 'Fiche mémo : compte piraté, les 8 gestes']]
  },
  en: {
+  intro: ['Prepare, before you need it, what it takes to get your accounts back.', 'A checklist to tick and print, account by account, with no secrets in it.', 'Nothing is sent; the plan is only kept in this browser if you tick the box.'],
   T: 'My account recovery plan',
   L: 'Prepare now, calmly, what you need to take back control of your important accounts on the day one is hacked or lost. A checklist to tick and print, with no secrets in it.',
   never: 'No password, code, address or number here: this plan only keeps account names and ticked boxes. Your backup codes stay in your password manager or on paper, at home.',
@@ -58,11 +59,9 @@ const TX = {
 };
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 const x = k => TX[L()][k];
-/* un nom de compte ne doit jamais être un identifiant : refusé s'il contient @, une suite de 6 chiffres ou plus, ou une adresse web */
 const looksSecret = n => /@|\d[\d\s.\-]{5,}\d|https?:|www\.|\.(com|fr|net|org)\b/i.test(n);
 const cleanName = n => typeof n === 'string' ? n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40) : '';
 const row = (n = '') => ({n, rec: '?', codes: '?', mfa: '?', alt: '?'});
-/* lecture validée de la clé : valeurs fermées seulement, noms nettoyés et refusés s'ils ressemblent à un identifiant */
 function read(){
   const o = store.get(KEY, null); if (!o || typeof o !== 'object' || o.v !== 1 || !Array.isArray(o.acc)) return null;
   const acc = o.acc.slice(0, MAXA).filter(a => a && typeof a === 'object').map(a => {
@@ -73,7 +72,6 @@ function read(){
 let P = null, KEEP = false;
 const fresh = () => ({acc: [row(x('first'))], trust: false, legacy: false, hour: false});
 const save = () => { if (KEEP) store.set(KEY, {v: 1, acc: P.acc.map(a => ({n: a.n, rec: a.rec, codes: a.codes, mfa: a.mfa, alt: a.alt})), trust: P.trust, legacy: P.legacy, hour: P.hour}); };
-/* points à régler : chaque champ d'un compte nommé sans réponse rassurante (le second moyen est un plus, compté aussi) */
 function compute(p = P){
   const named = p.acc.filter(a => a.n);
   const todo = named.reduce((t, a) => t + Object.keys(F).filter(k => !OK[k].includes(a[k])).length, 0) + ['trust', 'hour'].filter(k => !p[k]).length;
@@ -100,7 +98,7 @@ function view(){
   </div>`,
   '',
   `<div class="c-rc-doc" id="rc-doc"></div><div class="btns"><button type="button" class="alt" id="rc-print">${x('print')}</button></div>`,
-  ''], {todo: x('todo')});
+  ''], {intro: x('intro'), todo: x('todo')});
 }
 function doc(){
   const d = new Date().toLocaleDateString(L() === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
@@ -113,7 +111,6 @@ function draw(){
   if (!$('#rc')) return;
   const r = compute();
   $('#rc-doc').innerHTML = doc();
-  /* pas de verdict avant la première réponse (règle du lot 0) */
   const used = P.trust || P.legacy || P.hour || P.acc.some(a => Object.keys(F).some(k => a[k] !== '?'));
   CY.tstate(r.accounts && used ? 'ok' : 'vide');
   if (!r.accounts) CY.tverdict('vide', x('vNone'), x('vNoneS'));
