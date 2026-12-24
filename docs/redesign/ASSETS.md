@@ -4,8 +4,90 @@
 
 | Fichier | Usage | État | Notes |
 |---|---|---|---|
-| `images/v3/brand/ays-mark.svg` | Monogramme AYS dans l'en-tête et le pied de page | Intégré dans la branche phase 2 | SVG vectoriel, 76 × 44, décoratif à côté du nom du site. |
-| `images/v3/cyber-atlas.svg` | Scène de la page d'accueil | Intégré dans la branche phase 2 | Illustration vectorielle originale, globe, ville, identités, données, menaces et défense. |
+| `images/v3/brand/ays-mark.svg` | Monogramme AYS dans l'en-tête et le pied de page | Intégré dans la branche phase 2 ; **à corriger** (voir `CYBER-ATLAS-AUDIT.md` § 4) | SVG vectoriel, 76 × 44, décoratif à côté du nom du site. Trait `#263d59` en dur (1,63:1 en sombre) ; styles chargés avec l'accueil seulement. |
+| `images/v3/cyber-atlas.svg` | Scène de la page d'accueil | Intégré dans la branche phase 2 ; **à remplacer** (voir `CYBER-ATLAS-AUDIT.md` § 2 et 3) | Illustration vectorielle originale, globe, ville, identités, données, menaces et défense. 7 403 o (2 443 o gzip). Hors charte : dégradés, flous, palette hors jetons, pas de thème sombre. |
+
+## Assets prévus (plan de la phase 2)
+
+24 décembre 2026. **Registre de travail : aucune image de ce tableau n'est créée par ce document.** « En place » = déjà dessiné dans le code de la branche (SVG en ligne, à revoir en revue visuelle) ; « à faire » = à dessiner ; « à corriger » / « à remplacer » = existe mais ne respecte pas la charte. Format commun, sauf mention : **SVG au trait, en ligne, local**, classes `il-*` (`il-t` encre, `il-d` atténué, `il-a` accent d'univers, `il-f` / `il-ft` secondaire, `il-s` surface, `il-p` aplat d'accent), trait 1,5, couleurs des jetons uniquement (thème clair et sombre automatiques), ni dégradé, ni filtre, ni texte dans l'image ; décoratif (`aria-hidden`) quand le titre est écrit à côté. Charte : `DESIGN-SYSTEM.md` § 8. Dimensions = `viewBox`.
+
+### Accueil
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| Hero « De la page à l'interface » | `#accueil` `.cc-acc-ill[data-ill="accueil"]` | 520 × 440 | SVG en ligne (`v3/visuels.js`, `ACCUEIL`) | Comprendre, puis pratiquer : une ligne surlignée reliée à un panneau d'interface | en place |
+| Cyber Atlas — carte en 4 territoires | `#accueil` `.cc-atlas__scene` (remplace l'`<img>` et la surcouche `.cc-atlas__overlay`) | 1200 × 800 | SVG en ligne (`v3/atlas-art.js` prévu), groupes `#atlas-cam`, `#t-identite`, `#t-donnees`, `#t-menaces`, `#t-defense`, routes `#r-1` à `#r-4`, `#r-retour` | Une carte éditoriale parcourue en 4 séquences, caméra sur le SVG entier ; ≤ 350 éléments, ≤ 6 Ko gzip | à faire |
+| Cyber Atlas — vignettes mobiles | `#accueil` `.cc-atlas__chapters li[data-atlas-step]` (une par chapitre, < 900 px) | recadrage du territoire (≈ 400 × 300) | `<svg viewBox=…><use href="#t-…"/></svg>` qui réutilise la carte | Montrer le territoire à côté du texte quand le visuel n'est pas collant ; aucun poids en plus | à faire |
+| Cyber Atlas — repères d'étape | `#accueil` `.cc-atlas__progress` (remplace `<progress>`) | 4 points de 12 px | HTML + CSS | Progression discrète en 4 étapes nommées | à faire |
+| Vignettes des jeux de l'accueil | `#accueil` `.cc-acc-apercus .cc-card-jeu__decor` (Phishing, Fraude, Mot mystère) | 320 × 180 | SVG en ligne (`DECOR`) | Un décor par jeu : boîte de réception, appel, lettres du mot | en place |
+| Vignettes des jeux de détente | `#accueil` `.cc-acc-detente .cc-card-jeu__decor` (11 jeux) | 320 × 180 | SVG en ligne (`FUN_DECOR`, `DECOR`) | Voir la ligne « Jeux de détente » de la section Jeux : 6 vignettes manquent | en place pour 5, à faire pour 6 |
+
+### Identité
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| Monogramme AYS en ligne (en-tête) | toutes routes, `#site-name .cc-ays-mark`, après le nom, ≥ 1024 px | viewBox 76 × 40, affiché 26-28 px de large | SVG en ligne, `stroke="currentColor"`, point `var(--u-accent)`, trait 4,5 | Signature discrète qui suit le thème ; masquée sous 768 px | à faire (correction de l'existant) |
+| Monogramme AYS en ligne (pied) | toutes routes, `#foot-name .cc-ays-mark` | viewBox 76 × 40, affiché 44 px | SVG en ligne, trait 3,1 | Signature, suivie d'une ligne explicative à valider par le propriétaire | à faire (correction de l'existant) |
+| Favicon V3 | `index.html` `<link rel="icon">`, `404.html`, pages statiques | 32 × 32 (SVG) ; PNG 32, 180, 192, 512 et masquables | SVG local + PNG dérivés | Carré encre, Y du monogramme en ivoire et point bleu ; repli sans AYS (« c » serif) tant que la signature n'est pas validée | à faire (remplace l'écusson v1 en dégradé) |
+
+### Les deux univers
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| « Lire entre les lignes » | `#comprendre` `.cc-u-bandeau__ill` | 480 × 360 | SVG en ligne (`v3/comprendre.js`, `ART`) | Trois feuillets, une ligne soulignée renvoyée à une note en marge | en place |
+| Illustration « À la une » | `#comprendre` `section[aria-labelledby="u-une"] .cc-card-edito__fig` | 480 × 300 | SVG en ligne (`UNE_ART`) | Accompagner l'article à la une | en place |
+| « Banc d'essai » | `#pratiquer` `.cc-u-bandeau__ill` | 480 × 360 | SVG en ligne (`v3/pratiquer.js`, `ART`) | Trois panneaux d'interface superposés : formulaire, réglette, file | en place |
+
+### Couvertures
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]` et `#article-<slug>` `[data-couv]` (après l’affichage) | 480 × 300 (emplacement réservé) | SVG en ligne (`v3/couvertures.js`) | Une idée par article (décision V3-26) | en place |
+| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne, même module que les articles | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié | à faire |
+
+### Concepts
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| 6 pictogrammes de thème (comptes, arnaques, failles, réseaux, risques, IA) | `#comprendre` et `#pratiquer` `.cc-filtres .cc-filtre` ; `#glossaire` en-têtes de groupe ; `#accueil` repères des chapitres de l'Atlas | 24 × 24 | SVG en ligne, famille d'icônes du site (`v3/kit.js`), trait 1,5, `currentColor` | Reconnaître un thème d'un coup d'œil, toujours avec son nom écrit ; ni cadenas, ni bouclier, ni capuche | à faire |
+| 4 glyphes de territoire de l'Atlas | `#accueil` `.cc-atlas__num` (à côté du numéro) | 24 × 24 | extraits simplifiés de la carte (`<use>`) | Relier chaque chapitre à son territoire | à faire |
+
+### Outils
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| 12 aperçus d'outil | `#outils` `.cc-card-outil__apercu` et `.cc-o-phare__ap` (`v3/outils.js`, `AP`) ; `#pratiquer` (`APERCU`, `MINI`) | 240 × 96 | SVG en ligne | Représentation fidèle et fictive du résultat de chaque outil | en place |
+| Visuel d'en-tête : Vulnérabilités | `#outil-vulns` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | La file de priorités P0 à P4 et le délai, données fictives (ROADMAP, lot 6) | à faire |
+| Visuel d'en-tête : Score d'hygiène | `#outil-hygiene` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | Le radar des gestes et les trois priorités | à faire |
+| Visuel d'en-tête : Plan de récupération | `#outil-recuperation` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | Liste d'étapes cochées dans l'ordre | à faire |
+
+### Environnements des jeux
+
+Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la forme **et** l'accent (charte § 8). Vignette de carte = `.cc-card-jeu__decor` (320 × 180) ; environnement = fond et éléments de la zone de jeu `#g7-zone` (largeur fluide, viewBox indiqué).
+
+| Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
+|---|---|---|---|---|---|
+| Boîte de réception (enquête) | `#jeu-phishing` `#g7-zone` | 960 × 600 (liste + message), version mobile 360 × 640 | SVG en ligne + HTML | Prototype 1 (`GAME-AUDIT.md`) : boîte fictive, zones d'indices, carnet | à faire |
+| Salle de veille | `#jeu-triage` `#g7-zone` | 960 × 540 (plan Internet / interne / isolé), mobile 360 × 560 | SVG en ligne | Prototype 2 : plan des zones, jetons de faille, nuit animée | à faire |
+| Terrain du serpent | `#jeu-serpent` `#g7-zone` (grille) | 400 × 400 (20 × 20) | SVG en ligne ou canvas aux couleurs des jetons | Prototype 3 : grille au trait, paquets, pare-feu nommés | à faire |
+| Plan de la PME | `#jeu-attaque` `.gc-flat` | 360 × 172 aujourd'hui ; 720 × 360 prévu | SVG généré (`svgMap()`) | Repassé en jetons V3 et lisible sur mobile | à corriger |
+| Téléphone et journée | `#jeu-verifier` `#vf` | 360 × 640 | SVG en ligne + HTML | File de demandes sur une journée | à faire |
+| Journal de l'assistant | `#jeu-ia` `#g7-zone` | 960 × 540 | HTML + pictogrammes 24 px existants | Demande, source, action, journal | à faire |
+| Fichier de configuration | `#jeu-config` `.cfg-card` | fluide | HTML + CSS | Revue en deux temps, ligne corrigée en surbrillance | à faire |
+| Appel en cours | `#jeu-fraude` `#fd` | 360 × 640 | SVG en ligne + HTML | Écran d'appel, bulles de répliques | à faire |
+| Vignette Vérifier avant d'agir | `#jeux`, cartes de jeu `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un message et quatre procédures | à faire |
+| Vignette Assistant IA | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Demande, source avec une ligne marquée, action | à faire |
+| Vignette Erreur de configuration | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un fichier dont une ligne ressort | à faire |
+| Vignette Trier les failles | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Trois jetons sur un plan | à faire |
+| Vignette Chaîne d'attaque | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un trajet en sept sauts et un mur | à faire |
+| Vignette Câblage réseau | `#pratiquer` `#p-detente` et `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Le décor `CABLAGE` existe dans `v3/pratiquer.js` mais n'est jamais affiché : à déplacer dans `FUN_DECOR` | à corriger |
+| Vignette Roue de César | `#pratiquer` `#p-detente`, `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Deux alphabets concentriques décalés | à faire |
+| Vignette Bits à bits | idem | 320 × 180 | SVG en ligne | Huit interrupteurs, trois allumés | à faire |
+| Vignette Mots mêlés | idem | 320 × 180 | SVG en ligne | Grille de lettres, un mot tracé | à faire |
+| Vignette Pixels cachés | idem | 320 × 180 | SVG en ligne | Grille à moitié noircie, indices en bord | à faire |
+| Vignette Pare-feu express | idem | 320 × 180 | SVG en ligne | Trois voies, une barrière, formes rond / carré / triangle | à faire |
+| Vignettes Morpion, Serpent, Casse-code, Mémoire | idem | 320 × 180 | SVG en ligne (`FUN_DECOR`) | Une mécanique par vignette | en place |
+| Environnements des 11 jeux de détente | `#jeu-<id>` `#g7-zone` | fluide (grille du jeu) | CSS aux jetons V3 + SVG en ligne | Plateaux au trait sur surface vert-gris, remplaçant les styles v1 (`game-*.css`) | à faire |
 
 ## Règles
 
