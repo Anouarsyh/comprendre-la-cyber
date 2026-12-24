@@ -163,6 +163,8 @@ html.c-noscroll { overflow: hidden; }
 .v2 .c-cta2:hover { background: var(--bg-3); }
 .v2 :is(.c-cta, .c-cta2, .c-h-help, .c-door-l a, .c-door-all, .c-ai-go a, .pc-res a):focus-visible, .v2 .c-ai-s > summary:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .v2 :is(.c-h-help, .c-door-t) .i { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* lot F5 : l'icône suit la couleur de sa porte (violet pour Lire, sarcelle pour Outils et Jeux), pas l'orange de « h3 .i » (style.css) */
+.v2 .c-door-t .i { color: var(--accent); }
 
 /* accueil */
 .v2.c-home { max-width: var(--page-max); margin: var(--s-0) auto; padding: var(--s-0) var(--s-24) var(--s-64); color: var(--text); }

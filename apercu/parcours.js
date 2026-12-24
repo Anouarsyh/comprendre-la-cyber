@@ -184,7 +184,7 @@ function inArticle(h){
   box.className = 'pc-art'; box.setAttribute('aria-label', tx('t'));
   box.innerHTML = `<p class="pc-art-k">${svgi('debuter')}<span>${esc(tx('inPath')(k + 1, STEPS.length))}</span></p>
    <p>${nr ? `${tx('nextStep')} <a href="${nr.href}">${esc(nx.t)}</a>` : tx('lastStep')}</p>
-   <p class="pc-art-a"><button type="button" class="btn alt pc-mark" aria-pressed="${done}">${done ? tx('marked') : tx('mark')}</button><a class="link-arrow" href="#debuter">${tx('seePath')} <span class="arrow">→</span></a></p>`;
+   <p class="pc-art-a"><button type="button" class="c-cta2 pc-mark" aria-pressed="${done}">${done ? tx('marked') : tx('mark')}</button><a class="c-ar-lnk" href="#debuter">${tx('seePath')} <span aria-hidden="true">→</span></a></p>`;
   const share = art.querySelector('.art-share');
   share ? share.before(box) : art.append(box);
   const b = box.querySelector('.pc-mark');

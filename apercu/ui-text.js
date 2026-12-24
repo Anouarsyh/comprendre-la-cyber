@@ -7,12 +7,12 @@
 const UI_TEXT = {
  fr: {
   nav:['Articles','Outils','Jeux','À propos','Contact'], footNote:'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', footBase:'Fait à la main, sans traceur ni cookie', top:'Haut de page ↑', theme:'Changer de thème', langLbl:'Langue', loading:'Chargement…',
-  sep:' : ', oC:'Comprendre', oP:'Pratiquer', read:'Lire', min:'min', minRead:'min de lecture', open:'Ouvrir', all:'Tous',
+  sep:' : ', oC:'Comprendre', oP:'Pratiquer', read:'Lire', min:'min', open:'Ouvrir', all:'Tous',
   heroA:'La cybersécurité,', heroB:'en toute clarté.',
   allArt:'Tous les articles',
   contactMe:'Me contacter',
   artT:'Articles', artL:'Cybersécurité, GRC, et quelques détours par l’histoire, la philosophie et la science.',
-  tryIt:'À essayer', practice:'Passez à la pratique', next:'Article suivant',
+   next:'Article suivant',
   toolsK:'Boîte à outils', toolsT:'Outils', toolsL:'Des outils simples pour pratiquer. Tout fonctionne dans votre navigateur : rien n’est envoyé.',
   gamesK:'Apprendre en jouant', gamesT:'Jeux et simulations', gamesL:'Quelques minutes pour s’entraîner aux bons réflexes.',
   // risks
@@ -47,12 +47,12 @@ const UI_TEXT = {
  },
  en: {
   nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Switch theme', langLbl:'Language', loading:'Loading…',
-  sep:': ', oC:'Understand', oP:'Practise', read:'Read', min:'min', minRead:'min read', open:'Open', all:'All',
+  sep:': ', oC:'Understand', oP:'Practise', read:'Read', min:'min', open:'Open', all:'All',
   heroA:'Cybersecurity,', heroB:'without the fog.',
   allArt:'All articles',
   contactMe:'Contact me',
   artT:'Articles', artL:'Cybersecurity, GRC, and a few detours through history, philosophy and science.',
-  tryIt:'Try it', practice:'Put it into practice', next:'Next article',
+   next:'Next article',
   toolsK:'Toolbox', toolsT:'Tools', toolsL:'Simple tools to practise with. Everything runs in your browser: nothing is sent.',
   gamesK:'Learn by playing', gamesT:'Games and simulations', gamesL:'A few minutes to train the right reflexes.',
   rK:'GRC tool', rT:'Risk register and matrix', rL:'Add a risk, rate its likelihood and impact from 1 to 5: it lands on the matrix. Your data stays in your browser.',

@@ -24,9 +24,12 @@ const TX = {
        msg: 'A message looks suspicious, and you have not clicked?'}
 };
 const tx = k => TX[L()][k];
-/* [id, titre FR, titre EN, fiche mémo, article, rang de l'intertitre (2e niveau) dont les gestes sont repris] — dans l'ordre d'urgence */
+/* [id, titre FR, titre EN, fiche mémo, article, rang de l'intertitre (2e niveau) dont les gestes sont repris,
+    préalable facultatif : [rang de l'intertitre, rang de la phrase de son premier paragraphe]] — dans l'ordre d'urgence.
+   Lot F5 (CISO, ciso-f5.md) : « Mon compte est piraté » reprend aussi le préalable de l'article (« Avant tout : un appareil
+   sain »), que l'article et la fiche mémo placent avant les 8 gestes. */
 const SIT = [
-  ['aide-compte', 'Mon compte est piraté', 'My account has been hacked', 'fiche-compte-pirate', 'compte-pirate-premiere-heure', 1],
+  ['aide-compte', 'Mon compte est piraté', 'My account has been hacked', 'fiche-compte-pirate', 'compte-pirate-premiere-heure', 1, [0, 1]],
   ['aide-lien', 'J’ai cliqué sur un lien', 'I clicked a link', 'fiche-faux-message', 'reperer-phishing', 2],
   ['aide-code', 'J’ai donné mon code ou ma carte', 'I gave away a code or my card details', 'fiche-faux-message', 'faux-conseiller-bancaire', 5],
   ['aide-appel', 'Un faux conseiller m’appelle', 'A fake adviser is calling me', 'fiche-faux-message', 'faux-conseiller-bancaire', 4],
@@ -50,18 +53,25 @@ function gestures(sec){
   const list = sec.body.find(x => /^(OL|UL)$/.test(x.tagName));
   if (list) return [...list.children].filter(li => li.tagName === 'LI').map(li => { const b = li.querySelector('strong, b'), all = clean(li.textContent), lead = b ? clean(b.textContent) : ''; return lead && all.startsWith(lead) ? [lead, all.slice(lead.length).replace(/\s+$/, '')] : ['', all]; });
   const p = sec.body.find(x => x.tagName === 'P'); if (!p) return [];
-  const S = clean(p.textContent).split(/(?<=[.?!])\s+(?=[A-ZÀ-ÖØ-Þ])/), out = [];
+  const S = sentences(p), out = [];
   for (let i = 0; i < S.length; i++){
     if (/\?$/.test(S[i]) && S[i + 1]) { out.push([S[i], ' ' + S[i + 1]]); i++; }
     else if (out.length) out.push(['', S[i]]);
   }
   return out;
 }
+const sentences = p => clean(p.textContent).split(/(?<=[.?!])\s+(?=[A-ZÀ-ÖØ-Þ])/);
+/* préalable : intertitre de la section et une phrase de son premier paragraphe, mot pour mot */
+function pre(a, P){
+  if (!P) return null;
+  const sec = section(a, P[0]), p = sec && sec.body.find(x => x.tagName === 'P'), S = p ? sentences(p) : [];
+  return S[P[1]] ? [clean(sec.h), S[P[1]]] : null;
+}
 function sit(S){
-  const [id, fr, en, fid, slug, k] = S, a = CY.D().ARTICLES.find(x => x.slug === slug);
+  const [id, fr, en, fid, slug, k, P] = S, a = CY.D().ARTICLES.find(x => x.slug === slug);
   const afr = typeof ARTICLES !== 'undefined' ? ARTICLES.find(x => x.slug === slug) : a;
   const sec = section(a, k), sfr = section(afr, k), f = CY.FICHE ? CY.FICHE(fid) : null;
-  return {id, t: L() === 'en' ? en : fr, g: gestures(sec), f: f && f.t ? {href: '#' + fid, t: f.t} : null,
+  return {id, t: L() === 'en' ? en : fr, g: gestures(sec), pre: pre(a, P), f: f && f.t ? {href: '#' + fid, t: f.t} : null,
     a: a && {href: '#article-' + slug + (sec && sfr ? '/' + slugId(sfr.h) : ''), t: a.titre + (sec ? ' › ' + sec.h : '')}};
 }
 const link = (k, x) => x ? `<li><a href="${x.href}"><small>${tx(k)}</small> ${esc(x.t)} <span aria-hidden="true">→</span></a></li>` : '';
@@ -70,7 +80,7 @@ function view(){
   const S = SIT.map(sit), F = FICHES(), fm = CY.FICHE ? (CY.FICHE('fiche-faux-message') || {}).t : '';
   return `<div class="v2 c-ai" data-space="principal"><header class="c-ai-hd">${CY.crumbs(tx('t'))}<p class="c-ai-k">${esc(tx('k'))}</p><h1 class="c-ai-h1">${esc(tx('t'))}</h1><p class="c-ai-l">${esc(tx('l'))}</p></header>
    <ol class="c-ai-list">${S.map(x => `<li><details class="c-ai-s" id="${x.id}"><summary><h2 class="c-ai-t">${esc(x.t)}</h2><span class="c-ai-n">${esc(tx('n')(x.g.length))}</span></summary>
-    <div class="c-ai-b"><ol class="c-ai-g">${x.g.map(([b, r]) => `<li>${b ? `<b>${esc(b)}</b>` : ''}${esc(r)}</li>`).join('')}</ol>
+    <div class="c-ai-b">${x.pre ? `<p class="c-ai-pre"><b>${esc(x.pre[0])}</b> ${esc(x.pre[1])}</p>` : ''}<ol class="c-ai-g">${x.g.map(([b, r]) => `<li>${b ? `<b>${esc(b)}</b>` : ''}${esc(r)}</li>`).join('')}</ol>
     <p class="c-ai-src">${esc(tx('src'))}</p><ul class="c-ai-go">${link('fiche', x.f)}${link('art', x.a)}</ul></div></details></li>`).join('')}</ol>
    <section class="c-ai-q" aria-labelledby="ai-qh"><h2 class="c-ai-h2" id="ai-qh">${esc(tx('qT'))}</h2><form class="c-ai-f" role="search"><label for="ai-q">${esc(tx('qL'))}</label><span class="c-ai-in"><input type="search" id="ai-q" autocomplete="off" aria-describedby="ai-qd"><button type="submit" class="c-cta2">${esc(tx('qB'))}</button></span><small id="ai-qd">${esc(tx('qH'))}</small></form>
     ${fm ? `<p class="c-ai-msg">${esc(tx('msg'))} <a href="#fiche-faux-message">${esc(fm)}</a></p>` : ''}</section>
