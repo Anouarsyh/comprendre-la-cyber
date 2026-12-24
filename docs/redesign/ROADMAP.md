@@ -37,6 +37,7 @@ Un lot n'est fini que si **tout** ce qui suit est vrai et écrit dans `PROGRESS.
 - **Composants touchés** : `v2/tokens.css`, `v2/composants.css`, `v2/kit.js`, `v2/kit.css`, `theme.js`, `app.js` (`TH_COLOR`), `qa/f1-check.mjs`.
 - **Dépendances** : lot 1 ; réponses P-1 à P-4.
 - **Fini quand** : définition commune, appliquée à `#kit` et à 3 pages témoins non refondues (accueil, un article, un outil) pour vérifier que rien ne casse avec les nouvelles valeurs.
+- **Réalisé le 24 déc. 2026** (état et reste : `PROGRESS.md`). Écart décidé (V3-12) : les fondations sont dans `v3/` et la vitrine sur `#kit-v3`, chargées par aucune page ; `v2/tokens.css`, `theme.js`, `app.js` et `qa/f1-check.mjs` basculent au lot 3 avec la coque. Contrôle du lot : `qa/v3-tokens-check.mjs` (V3-14).
 
 ## Lot 3 — Expérience globale
 

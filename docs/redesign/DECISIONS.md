@@ -69,12 +69,78 @@ Sous `prefers-reduced-motion: reduce`, aucune animation (jetons de durée à 0, 
 
 ---
 
+## V3-12 · Fondations V3 dans un dossier à part, branchées au lot 3 (24 déc. 2026) — retenue (précise V3-05)
+**Décision.** Le lot 2 crée `v3/tokens.css`, `v3/base.css`, `v3/components.css`, `v3/motion.js` et la vitrine `#kit-v3` (`v3/kit.js`, `v3/kit.css`), **chargés par aucune page existante** (consigne du Maître pour ce lot : ne pas toucher aux pages). Tout est sous `.v3`, composants préfixés `cc-`. `v2/tokens.css`, `theme.js`, `app.js` (`TH_COLOR`) et `qa/f1-check.mjs` ne changent pas dans ce lot : ils basculent au lot 3, quand la coque passe en V3 ; à ce moment `v2/tokens.css` devient une couche d'alias vers les jetons V3 puis disparaît avec la couche v1 (lot 8). L'objectif de V3-05 (une seule couche de jetons à la fin) est gardé ; seul le chemin change.
+**Raisons.** Une page de référence complète et contrôlée avant de toucher la moindre page ; aucun risque de régression sur les 67 routes ; la vitrine montre les composants dans leur vrai code.
+**Conséquences.** Deux balises `text/x-lazy` dans `index.html` (route `kit-v3` seulement), placées après toutes les autres : le précache du service worker (80 premiers fichiers) n'est pas modifié. Pour que leur ajout n'alourdisse aucune page (contrôle de poids de `qa/f7-check.mjs`), le commentaire HTML sur les balises `x-lazy`, déjà documenté dans `lazy.js` et `ARCHITECTURE.md`, est retiré : `index.html` passe de 4 792 à 4 788 octets gzip. Pages statiques régénérées dans une copie : aucune différence.
+
+## V3-13 · Révélation au défilement : permise, bornée (24 déc. 2026) — retenue (précise V3-03)
+**Décision.** La mission V3 demande des révélations au défilement par IntersectionObserver ; V3-03 l'interdisait pour faire apparaître du contenu. Règle commune : `v3/motion.js` ne met en attente **que** les blocs `data-reveal` **situés sous l'écran au chargement**, jamais le texte de lecture ni un résultat ; sans script, sans l'API ou sous mouvement réduit, tout est visible ; un bloc qui reçoit le focus ou une impression le révèle aussitôt.
+**Raison.** Garder l'effet demandé sans retomber dans le défaut n° 2 de l'autocritique (page qui semble cassée) ni dans le piège n° 2 du benchmark (contenu caché).
+
+## V3-14 · Contrôle du lot 2 : `qa/v3-tokens-check.mjs` (24 déc. 2026) — retenue
+**Décision.** Nouveau contrôle ajouté à `qa/all.sh` : 52 paires de contraste déclarées dans `tokens.css` (lignes `@contraste`), calculées en clair, sombre et auto-sombre dans les deux univers (312 calculs) ; jetons de mouvement et mouvement réduit ; aucune URL externe dans `v3/` ; isolation sous `.v3` ; aucune couleur hors jetons ; `#kit-v3` rendu dans jsdom (FR, EN) sans erreur ni requête externe ; l'accueil ne charge rien de `v3/`.
+
+---
+
+## Décisions du Maître sur les propositions P-1 à P-5 (24 déc. 2026)
+
+| # | Décision | Application |
+|---|---|---|
+| **P-1** | Thème **Terminal retiré** : une valeur `terminal` enregistrée devient `sombre`. Thèmes : **Clair** (défaut), **Sombre**, **Auto**. **Pas** de thème « contraste élevé » séparé : `forced-colors` et `prefers-contrast` sont respectés. | Lot 2 : `tokens.css` lit déjà `[data-theme="terminal"]` comme sombre ; règles `forced-colors` et `prefers-contrast: more` dans `tokens.css`, `base.css`, `components.css`. Lot 3 : `theme.js` (conversion de la valeur enregistrée), menu des thèmes, `theme-color` `#F7F6F2` / `#12161F`. S'écarte de la décision 11 du benchmark (4e thème d'après TU Delft) : une 4e palette à maintenir pour un besoin que les réglages du système couvrent mieux. |
+| **P-2** | Les 41 illustrations mortes seront **supprimées au lot 4**, une fois le nouveau style en place. | Rien de supprimé au lot 2 ; style défini (DESIGN-SYSTEM § 8, DA-10). |
+| **P-3** | Palette ivoire / encre / bleu **retenue**, valeurs minimales ajustées pour l'AA ; bleu clair pour le sombre ; deux couleurs d'univers discrètes, jamais en dégradé. | DA-02, DA-03 ; 312 contrastes AA. |
+| **P-4** | Titres d'affichage en **Instrument Serif**, corps et interface en **Inter**, **mono du système** pour le technique ; fichiers vérifiés ; aucune police externe. | DA-04 ; lecture des tables WOFF2 : Inter variable `wght` 100-900, Instrument Serif statique 400 seulement. |
+| **P-5** | Navigation à deux univers **Comprendre / Pratiquer** + **Aide** en accès direct ; recherche ; langue ; thème ; **panneau d'univers sobre à 2 colonnes au plus** ; **tiroir simple** sur mobile. | DA-09 ; composants `cc-topbar`, `cc-nav`, `cc-panneau`, `cc-tiroir`, `cc-menu` ; branchement au lot 3. |
+
+---
+
+## Décisions de direction artistique (lot 2)
+
+Chaque décision cite la référence du benchmark (`BENCHMARK.md`) qui la fonde.
+
+**DA-01 · Minimalisme éditorial, sophistication dans les détails.** La qualité vient de la typographie, de l'espace et de la justesse des transitions, pas des effets. *Raison* : mission ; piège n° 1 (site-vitrine primé). *Fondement* : Linear § 1.12 (retenue, peu de couleurs, accent réduit à l'action) ; contre-exemple Awwwards § 1.13.
+
+**DA-02 · Palette.** Clair : ivoire `#F7F6F2`, encre `#171D29`, bleu `#536BC5` gardé pour les aplats (blanc dessus 4,91:1) et les grands textes, **`#4259B5` pour tout texte bleu** (5,84:1 ; le bleu de départ ne fait que 4,19:1 sur `#EFEDE6`). Sombre **conçu** : fond `#12161F` (dérivé de l'encre, jamais noir), texte ivoire `#EEECE6` (15,32:1), surfaces qui montent d'un cran, bleu éclairci `#93A6EC` (7,68:1) avec texte d'encre sur les aplats. *Raison* : P-3 ; V3-05 avait mesuré le défaut (3,44:1 sur l'encre). *Fondement* : CERN § 1.6 (le pourquoi et le comment de chaque couleur, en texte).
+
+**DA-03 · Couleurs d'univers discrètes.** Comprendre = ivoire et bleu (teinte `#E8EDF7`, surface `#DCE4F3`) ; Pratiquer = vert-gris (`#D9E4D9` de la mission, accent `#2D6548`, 5,23:1 sur sa surface). Jamais de dégradé ; l'univers change l'accent, la teinte de fond et la forme des cartes, pas la police. Vert de succès bleuté (`#166A55`) pour ne pas se confondre avec l'accent de Pratiquer. *Fondement* : décision 1 du benchmark (deux univers au premier niveau) ; TU Delft § 1.3 (étiquette de public discrète) ; mission (« dégradés systématiques » à éviter).
+
+**DA-04 · Typographie.** Instrument Serif 400 (display, H1, H2, titres de cartes éditoriales, grands chiffres), jamais en gras simulé (`font-synthesis: none`) ; Inter variable pour le reste (400 à 700) ; mono du système (0 octet). L'italique d'Instrument Serif (22 Ko) reste non chargé. Échelle fluide (display 44 → 88 px, corps 17 px / 1,65, ligne de 68 caractères). *Fondement* : Linear § 1.12 (grands titres en casse de phrase, titres en deux temps) ; Stanford § 1.1 (hiérarchie H1-H4 propre) ; MDN § 1.5 (apprentissage moins dense que la référence) ; Apple § 1.11 (accroches courtes).
+
+**DA-05 · Espace et grilles asymétriques.** Grille de 8 px, sections séparées de 64 à 128 px, grilles éditoriales 7/5, 4/8, colonne de lecture décalée ; symétrie réservée aux grilles d'outils et de jeux. *Fondement* : Imperial § 1.4 (contenu avant menus) ; mission (« espaces généreux », « même modèle de page partout » à éviter).
+
+**DA-06 · Trois natures de cartes.** Éditoriale **sans boîte** (filet, surtitre, titre serif, chapô, durée) ; outil = **surface d'interface** avec aperçu fidèle et fictif ; jeu = **petit environnement** teinté. Un seul lien par carte. *Fondement* : Stanford § 1.1 (catégorie + titre + phrase + durée) ; Linear § 1.12 (montrer le produit par des maquettes d'interface) ; Apple § 1.11 (anatomie fixe, deux liens au plus) ; mission (« accumulation de cartes et badges » à éviter).
+
+**DA-07 · Niveau et métadonnées en texte.** Le niveau = un mot + trois repères ; les métadonnées en ligne séparée par « · » ; plus de pile de badges colorés. *Fondement* : PortSwigger § 1.7 (niveau sur chaque élément) ; TryHackMe § 1.8 (difficulté et durée sur la même ligne) ; décision 6 du benchmark.
+
+**DA-08 · Boutons définis par leur fonction.** Agir (plein, un seul par vue), Explorer (contour), Continuer (lien d'action fléché), Effacer (rouge, jamais plein), Basculer (état pressé). *Fondement* : Linear § 1.12 (un bouton principal, un secondaire ; contre-exemple des quatre boutons) ; Apple § 1.11 (verbes d'action).
+
+**DA-09 · Navigation (P-5).** Barre pleine (ni flou, ni transparence) : marque serif · Comprendre · Pratiquer · Aide · recherche Ctrl K · langue · thème ; panneau à deux colonnes (intro + 4 entrées titre + ligne + « Tout voir ») ; tiroir à listes simples sous 1 024 px. *Fondement* : TU Delft § 1.3 (premier niveau court, listes simples) ; MDN § 1.5 (groupes à anatomie fixe, lien vers la recherche) ; Imperial § 1.4 (pas de méga-menu sur mobile) ; contre-exemple Awwwards § 1.13 ; décisions 1 et 2 du benchmark.
+
+**DA-10 · Direction d'illustration.** SVG en ligne au trait de 1,5 px, couleurs des jetons (elles suivent le thème) : Comprendre = schémas et compositions abstraites ; Pratiquer = interfaces réalistes et fictives ; jeux = environnements dédiés. Ni cadenas, ni capuche, ni matrice, ni isométrie décorative. Tracé une seule fois à l'arrivée, état final immobile. *Fondement* : Linear § 1.12 (l'interface plutôt que l'illustration) ; Apple § 1.11 (image de départ statique qui porte l'information) ; contre-exemple Brilliant § 1.10 (3D décorative).
+
+**DA-11 · Mouvement.** Durées 120 / 200 / 320 ms, entrée du hero 560 ms par élément décalés de 70 ms, 12 px au plus ; transform et opacity seulement ; View Transitions pour les pages (fondu montant) et les univers (rideau), repli en fondu ; révélations bornées (V3-13) ; aucune animation infinie (chargement arrêté après 6 s) ; tout coupé sous mouvement réduit. *Fondement* : décision 10 du benchmark (120 à 200 ms, d'après `veille-pro.md`) ; Apple et Linear § 1.11-1.12 ; pièges n° 1 et 2.
+
+**DA-12 · Ombres et rayons sobres.** Trois ombres seulement (survol d'outil, éléments flottants, modale), aucune au repos ; quatre rayons par rôle (0 pour l'éditorial, 8 pour les contrôles, 14 pour les surfaces, 20 pour les jeux). *Fondement* : Linear § 1.12 (charte minimale) ; mission (« effets lumineux » à éviter).
+
+**DA-13 · Préférences du système plutôt qu'un 4e thème.** `forced-colors` (bordures `CanvasText`, sélection `Highlight`) et `prefers-contrast: more` (textes secondaires en encre, filets renforcés, ombres retirées). *Fondement* : P-1 ; TU Delft § 1.3 (l'accessibilité visible) adapté.
+
+**DA-14 · Progression de lecture sans script.** Ligne de 2 px liée au défilement par `animation-timeline: scroll()` ; absente si le navigateur ne sait pas. *Fondement* : MDN § 1.5 (sommaire H2 et ancres) ; règle « rien ne dépend d'un script pour exister ».
+
+**DA-15 · Modèle d'article et d'outil.** Article façon MDN (fiche d'identité, « Vous saurez », sommaire H2, « L'essentiel », « Essayez », Précédent / Suivant) ; outil en **mode simple d'abord**, options avancées repliées, **verdict synthétique en premier** (mot, icône, délai, pourquoi). *Fondement* : MDN § 1.5 ; OCW et NetAcad § 1.2, 1.9 (fiche d'identité, objectifs en verbes) ; Brilliant § 1.10 (une question, un geste, un retour).
+
+**DA-16 · Proposition visuelle privée.** Les six écrans sont montrés dans une page autonome hors dépôt (`/mnt/project-files/equipe-amelioration/refonte-v3/proposition/`), sans script ni ressource externe, en attendant la réponse à Q1 (aperçu). Rien n'est publié.
+
+---
+
 ## Propositions à valider par le propriétaire du site
 
-| # | Proposition | Raison | Lot |
-|---|---|---|---|
-| P-1 | Retirer le thème **Terminal** (une valeur `terminal` enregistrée devient `sombre`) ; garder Clair (défaut), Sombre, Auto. Le benchmark propose aussi un thème **Contraste élevé** : à décider. | Consigne du 23 déc. : clair par défaut, sombre et Auto ; Terminal est un reste de la v1 | 2 |
-| P-2 | Supprimer les 41 illustrations isométriques qui ne sont plus affichées (≈ 600 Ko) une fois le style d'illustration V3 choisi | fichiers morts, style abandonné | 2 |
-| P-3 | Palette V3 ivoire / encre / bleu : à valider sur captures réelles, avec la variante sombre du bleu | contrastes mesurés (V3-05) | 2 |
-| P-4 | Titres : garder Instrument Serif (21 Ko préchargés) ou tout en Inter | à trancher avec le benchmark | 2 |
-| P-5 | Navigation : univers Comprendre / Pratiquer dans la barre du haut, Aide en accès direct, filtre par thème hors de la barre latérale | deux univers de la mission V3 | 3 |
+Les propositions P-1 à P-5 ont été **tranchées par le Maître** (tableau ci-dessus). Le propriétaire reste juge du rendu : la palette et la typographie lui sont présentées sur la proposition visuelle privée.
+
+| # | Proposition (historique, lot 1) | Statut |
+|---|---|---|
+| P-1 | Retirer le thème Terminal ; thème « contraste élevé » à décider | Tranché : retiré, pas de 4e thème |
+| P-2 | Supprimer les 41 illustrations mortes | Tranché : au lot 4 |
+| P-3 | Palette ivoire / encre / bleu | Tranché : retenue, ajustée (DA-02, DA-03) |
+| P-4 | Instrument Serif ou tout en Inter | Tranché : Instrument Serif pour l'affichage |
+| P-5 | Navigation par univers | Tranché : deux univers + Aide, panneau à 2 colonnes |

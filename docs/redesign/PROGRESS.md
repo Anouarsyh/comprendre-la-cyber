@@ -7,7 +7,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | Lot | État |
 |---|---|
 | 1. Audit et benchmark | **En cours** : audit technique, cartographie, roadmap et décisions faits (`AUDIT-V3.md`, `ROADMAP.md`, `DECISIONS.md`, ce fichier) ; benchmark livré par l'équipe Recherche (`BENCHMARK.md`) ; reste : réponses du propriétaire aux questions ci-dessous |
-| 2. Fondations visuelles | À faire |
+| 2. Fondations visuelles | **Livré, en attente de revue visuelle** : jetons, base, composants, mouvement, vitrine `#kit-v3`, charte `DESIGN-SYSTEM.md`, contrôle `qa/v3-tokens-check.mjs`, proposition visuelle privée ; rien n'est encore branché sur les pages (V3-12). Pas « fini » au sens de la ROADMAP : aucune capture réelle ni mesure CWV possible sans navigateur (Q1, Q2) |
 | 3. Expérience globale | À faire |
 | 4. Accueil et univers | À faire |
 | 5. Contenus | À faire |
@@ -15,7 +15,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | 7. Jeux | À faire |
 | 8. Finition | À faire |
 
-Aucun code du site n'a changé depuis `20d0955`. Rien n'est publié (ni `main`, ni `apercu/`).
+Lot 2 : aucune page du site ne change de comportement ; `index.html` gagne deux balises à la demande (route `kit-v3`) et perd un commentaire HTML (V3-12). Rien n'est publié (ni `main`, ni `apercu/`).
 
 ## Pages terminées en V3
 
@@ -62,11 +62,38 @@ Détail et numéros dans `AUDIT-V3.md` § 8.
 9. Aucune capture réelle ni Core Web Vital mesuré à ce jour (D13).
 10. Réserves CISO ouvertes des lots F6 et F7 (D14).
 
+## Lot 2 — Fondations visuelles (24 déc. 2026)
+
+### Fait
+- **Décisions P-1 à P-5 tranchées par le Maître** et inscrites (`DECISIONS.md`), avec V3-12 (fondations dans `v3/`, branchées au lot 3), V3-13 (révélations au défilement bornées), V3-14 (contrôle du lot) et DA-01 à DA-16 (direction artistique, chacune fondée sur une référence du benchmark).
+- **`DESIGN-SYSTEM.md`** : charte complète (rôle, raison, valeurs claires et sombres, à faire / à éviter) : palette, couleurs fonctionnelles, couleurs d'univers, **table des 52 paires de contraste calculées** dans les deux thèmes et les deux univers, typographie (échelle fluide complète), espacements, grilles, rayons, ombres, composants et leurs états, icônes, direction d'illustration avec 3 exemples, mouvement, responsive, accessibilité.
+- **Fichiers de fondation** (chargés par aucune page existante) : `v3/tokens.css` (clair, sombre conçu, auto, univers Comprendre / Pratiquer, typographie, espaces, rayons, ombres, mouvement, mouvement réduit, contraste renforcé), `v3/base.css` (reset léger, polices du dépôt, typographie, liens, focus, utilitaires de mise en page, couleurs forcées), `v3/components.css` (boutons par fonction, champs, choix segmenté, 3 natures de cartes, niveau, barre du haut, panneau d'univers, tiroir, menu, modale, infobulle, notifications, toast, onglets, filtres, fil d'Ariane, progression de lecture, étapes, verdict, divulgation, briques d'article, états vides et chargement, tableau, hero, entrées, révélations, transitions de page), `v3/motion.js` (transitions par View Transitions avec repli en fondu, révélation par IntersectionObserver, tout coupé sous mouvement réduit ; expose `CYMotion`).
+- **Vitrine `#kit-v3`** (`v3/kit.js`, `v3/kit.css`), FR et EN, chargée à la demande, liée depuis aucun menu : tous les jetons et composants dans un cadre clair et un cadre sombre, valeurs lues dans la feuille et contrastes recalculés dans le navigateur.
+- **Proposition visuelle privée** : `/mnt/project-files/equipe-amelioration/refonte-v3/proposition/index.html` (autonome, sans script ni ressource externe ; polices copiées dans `fonts/`). Six écrans (accueil, entrée Comprendre, entrée Pratiquer, article, outil Vulnérabilités, jeu Phishing), cadres ordinateur 1 280 px et mobile 390 px côte à côte, sélecteur d'écran et de thème (clair, sombre, mixte), 4 illustrations originales + décor de jeu, animations du hero et des transitions en CSS, coupées sous mouvement réduit. Poids du dossier : 285 231 octets (index.html 206 498 o, 34,7 Ko gzip ; polices 69 400 o ; licence 9 333 o).
+- **Contrôle `qa/v3-tokens-check.mjs`**, ajouté à `qa/all.sh`.
+
+### Poids des fondations (gzip niveau 9)
+`v3/tokens.css` 4,5 Ko · `v3/base.css` 3,3 Ko · `v3/components.css` 8,1 Ko, soit **15,9 Ko** pour tout le socle V3, à comparer aux 25,4 Ko de CSS v1 + v2 chargés aujourd'hui à chaque visite (`AUDIT-V3.md` § 5) ; `v3/motion.js` 1,9 Ko. La vitrine (`kit.js` 14,5 Ko, `kit.css` 1,7 Ko) ne sert qu'à `#kit-v3`. Aucune page existante ne charge ces fichiers : poids de toutes les pages inchangé ou plus léger (`index.html` −4 o).
+
+### Polices vérifiées
+`inter-latin-var.woff2` 48 368 o, variable `wght` 100-900 ; `instrument-serif-latin-normal.woff2` 21 032 o, statique 400 ; `instrument-serif-latin-italic.woff2` 22 128 o, non chargé. Mono : celle du système.
+
+### Reste à faire (lot 2)
+- [ ] **Revue visuelle réelle** de `#kit-v3` et de la proposition (captures 360, 390, 768, 1 280, 1 440 px, clair et sombre) : impossible dans ce lot, aucun navigateur (Q1, Q2).
+- [ ] Validation du rendu par le propriétaire sur la proposition (palette, typographie, direction d'illustration).
+- [ ] Reporté au lot 3, comme prévu par V3-12 : `theme.js` (Terminal → Sombre), `theme-color` `#F7F6F2` / `#12161F`, `data-space` → `data-univers`, `v2/tokens.css` en alias, réécriture de `qa/f1-check.mjs`, branchement de `CYMotion.transition` dans le routeur.
+
+### Tests du lot 2
+`bash qa/all.sh` relancé le 24 déc. 2026 après tous les changements du lot (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 32 contrôles `qa/` (dont le nouveau `v3-tokens-check` : 312 contrastes AA, mouvement, isolation, `#kit-v3` en FR et EN) et les 9 fichiers de `tests/`. `qa/run.mjs` : 562 vues (554 + `#kit-v3` dans chaque langue et chaque thème), aucun échec ni avertissement sur `#kit-v3`. Build statique rejoué dans une copie : aucune différence de sortie.
+
+### Ce qui n'a pas pu être vérifié
+Aucun rendu vu : polices, mise en page, débordements, mouvement, responsive, propriété CSS `zoom` des cadres de la proposition, `animation-timeline` de la progression de lecture. Les contrastes sont calculés, pas mesurés à l'écran. Aucun lecteur d'écran.
+
 ## Questions ouvertes (pour le propriétaire du site)
 
-- **Q1.** Aperçu de la V3 : peut-on mettre à jour `/apercu/` sur `main` pour la revue visuelle, ou seulement des pages privées ? (déjà posée le 24 déc., en attente)
-- **Q2.** Mesures : pour les captures et les Core Web Vitals, il faut un navigateur réel. Option A : l'aperçu caché (si Q1 = oui) vu dans le navigateur de l'équipe ; option B : installer un navigateur de test en local (paquet à installer : demande votre accord). Sans l'une des deux, aucun lot ne peut être déclaré « fini ».
-- **Q3.** Propositions P-1 à P-5 de `DECISIONS.md` (thème Terminal, illustrations mortes, palette, police des titres, navigation par univers).
+- **Q1.** Aperçu de la V3 : peut-on mettre à jour `/apercu/` sur `main` pour la revue visuelle, ou seulement des pages privées ? (posée le 24 déc., **en attente**). En attendant, les maquettes passent par la proposition visuelle privée.
+- **Q2.** Mesures : l'option « installer un navigateur de test en local » est **retirée** (exclue par les règles du projet : aucun paquet ni navigateur installé). Il ne reste que l'**aperçu caché** (`/apercu/`, si Q1 = oui), vu dans le navigateur de l'équipe, pour les captures et les Core Web Vitals. Sans lui, aucun lot ne peut être déclaré « fini ».
+- **Q3.** Propositions P-1 à P-5 : **tranchées par le Maître** le 24 déc. (`DECISIONS.md`). Reste au propriétaire : juger le rendu sur la proposition visuelle.
 
 ## Tâches restantes du lot 1
 

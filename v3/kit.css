@@ -1,0 +1,107 @@
+/* =========================================================================
+   v3/kit.css · mise en page de la page #kit-v3 (refonte V3, lot 2). Valeurs : v3/tokens.css uniquement.
+   Rien ici n'est un composant : seulement la vitrine (cadres, pastilles, réglettes). Préfixe kit3-.
+   ========================================================================= */
+.v3.kit3 { padding-block: var(--sp-6) var(--sp-12); }
+.v3 .kit3-hd { display: grid; gap: var(--sp-2); padding-block-end: var(--sp-6); }
+.v3 .kit3-cadres { display: grid; gap: var(--sp-6); }
+.v3.kit3-cadre { border: var(--trait) solid var(--line); border-radius: var(--r-surface); color: var(--text); background: var(--bg); }
+.v3 .kit3-cadre-in { display: grid; gap: var(--sp-8); padding: clamp(16px, 1rem + 2vw, 48px); }
+.v3 .kit3-cadre-hd { display: grid; gap: var(--sp-1); }
+.v3 .kit3-sec { display: grid; gap: var(--sp-3); }
+.v3 .kit3-sec-t { padding-block-start: var(--sp-2); border-block-start: var(--trait) solid var(--text); }
+.v3 .kit3-note { max-inline-size: var(--mesure); }
+
+/* Pastilles de couleur */
+.v3 .kit3-group { display: grid; gap: var(--sp-1); }
+.v3 .kit3-sws { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--sp-2); }
+.v3 .kit3-sw { display: grid; grid-template-columns: 48px 1fr; gap: var(--sp-2); align-items: center; }
+.v3 .kit3-sw__c { inline-size: 48px; block-size: 48px; border-radius: var(--r-ctl); border: var(--trait) solid var(--line); }
+.v3 .kit3-sw__n { display: grid; font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.v3 .kit3-sw__n > span { color: var(--text-2); }
+.v3 .kit3-v { font-family: var(--font-mono); font-size: var(--fs-legende); color: var(--text-3); }
+.v3 .kit3-sw[data-t="bg"] .kit3-sw__c { background: var(--bg); }
+.v3 .kit3-sw[data-t="bg-creux"] .kit3-sw__c { background: var(--bg-creux); }
+.v3 .kit3-sw[data-t="surface"] .kit3-sw__c { background: var(--surface); }
+.v3 .kit3-sw[data-t="line"] .kit3-sw__c { background: var(--line); }
+.v3 .kit3-sw[data-t="line-strong"] .kit3-sw__c { background: var(--line-strong); }
+.v3 .kit3-sw[data-t="text"] .kit3-sw__c { background: var(--text); }
+.v3 .kit3-sw[data-t="text-2"] .kit3-sw__c { background: var(--text-2); }
+.v3 .kit3-sw[data-t="text-3"] .kit3-sw__c { background: var(--text-3); }
+.v3 .kit3-sw[data-t="bleu"] .kit3-sw__c { background: var(--bleu); }
+.v3 .kit3-sw[data-t="bleu-texte"] .kit3-sw__c { background: var(--bleu-texte); }
+.v3 .kit3-sw[data-t="bleu-2"] .kit3-sw__c { background: var(--bleu-2); }
+.v3 .kit3-sw[data-t="bleu-teinte"] .kit3-sw__c { background: var(--bleu-teinte); }
+.v3 .kit3-sw[data-t="bleu-surface"] .kit3-sw__c { background: var(--bleu-surface); }
+.v3 .kit3-sw[data-t="vert"] .kit3-sw__c { background: var(--vert); }
+.v3 .kit3-sw[data-t="vert-texte"] .kit3-sw__c { background: var(--vert-texte); }
+.v3 .kit3-sw[data-t="vert-2"] .kit3-sw__c { background: var(--vert-2); }
+.v3 .kit3-sw[data-t="vert-teinte"] .kit3-sw__c { background: var(--vert-teinte); }
+.v3 .kit3-sw[data-t="vert-surface"] .kit3-sw__c { background: var(--vert-surface); }
+.v3 .kit3-sw[data-t="succes"] .kit3-sw__c { background: var(--succes); }
+.v3 .kit3-sw[data-t="alerte"] .kit3-sw__c { background: var(--alerte); }
+.v3 .kit3-sw[data-t="erreur"] .kit3-sw__c { background: var(--erreur); }
+.v3 .kit3-sw[data-t="info"] .kit3-sw__c { background: var(--info); }
+.v3 .kit3-sw[data-t="focus"] .kit3-sw__c { background: var(--focus); }
+.v3 .kit3-cr-v[data-ok="false"] { color: var(--erreur); font-weight: var(--fw-gras); }
+
+/* Typographie */
+.v3 .kit3-type { display: grid; gap: var(--sp-3); }
+.v3 .kit3-type li { display: grid; gap: var(--sp-05); padding-block-end: var(--sp-2); border-block-end: var(--trait) solid var(--line); }
+.v3 .kit3-t-edito { font-family: var(--font-titre); font-size: var(--fs-carte-edito); line-height: 1.15; }
+.v3 .kit3-t-outil { font-size: var(--fs-carte); font-weight: var(--fw-gras); }
+.v3 .kit3-t-code { font-family: var(--font-mono); font-size: var(--fs-code); overflow-wrap: anywhere; }
+
+/* Espaces, rayons, ombres */
+.v3 .kit3-sp { display: grid; gap: var(--sp-1); }
+.v3 .kit3-sp li { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: var(--sp-2); font-size: var(--fs-meta); }
+.v3 .kit3-sp i { block-size: var(--sp-1); border-radius: var(--r-pill); background: var(--u-accent); }
+.v3 .kit3-sp [data-t="sp-05"] i { inline-size: var(--sp-05); }
+.v3 .kit3-sp [data-t="sp-1"] i { inline-size: var(--sp-1); }
+.v3 .kit3-sp [data-t="sp-2"] i { inline-size: var(--sp-2); }
+.v3 .kit3-sp [data-t="sp-3"] i { inline-size: var(--sp-3); }
+.v3 .kit3-sp [data-t="sp-4"] i { inline-size: var(--sp-4); }
+.v3 .kit3-sp [data-t="sp-6"] i { inline-size: var(--sp-6); }
+.v3 .kit3-sp [data-t="sp-8"] i { inline-size: var(--sp-8); }
+.v3 .kit3-sp [data-t="sp-12"] i { inline-size: var(--sp-12); }
+.v3 .kit3-sp [data-t="sp-16"] i { inline-size: var(--sp-16); }
+.v3 .kit3-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: var(--sp-3); }
+.v3 .kit3-box { display: grid; gap: var(--sp-05); align-content: end; min-block-size: 112px; padding: var(--sp-2); border: var(--trait) solid var(--line-strong); background: var(--surface); font-size: var(--fs-meta); }
+.v3 .kit3-box span { color: var(--text-2); }
+.v3 .kit3-box[data-r="r-ctl"] { border-radius: var(--r-ctl); }
+.v3 .kit3-box[data-r="r-surface"] { border-radius: var(--r-surface); }
+.v3 .kit3-box[data-r="r-jeu"] { border-radius: var(--r-jeu); }
+.v3 .kit3-box[data-r="r-pill"] { border-radius: var(--r-pill); min-block-size: var(--cible); align-content: center; padding-inline: var(--sp-3); }
+.v3 .kit3-box--ombre { border-color: var(--line); border-radius: var(--r-surface); background: var(--surface-haute); }
+.v3 .kit3-box[data-o="ombre-1"] { box-shadow: var(--ombre-1); }
+.v3 .kit3-box[data-o="ombre-2"] { box-shadow: var(--ombre-2); }
+.v3 .kit3-box[data-o="ombre-3"] { box-shadow: var(--ombre-3); }
+
+/* Mouvement : démonstration de l'entrée du hero */
+.v3 .kit3-hero { display: grid; gap: var(--sp-2); padding: var(--sp-4) 0; }
+.v3 .kit3-accent { color: var(--u-accent-texte); }
+.v3 .kit3-i0 { --i: 0; display: inline-block; }
+.v3 .kit3-i1 { --i: 1; display: inline-block; }
+.v3 .kit3-i2 { --i: 3; }
+
+/* Champs, cartes, navigation */
+.v3 .kit3-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--sp-3); align-items: start; }
+.v3 .kit3-fs { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.v3 .kit3-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--sp-4) var(--col-gap); align-items: start; }
+.v3 .kit3-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-start; }
+.v3 .kit3-statique { position: relative; inset: auto; animation: none; }
+.v3 .kit3-topbar-in, .v3 .kit3-panneau-in { padding-inline: var(--sp-2); }
+.v3 .cc-topbar.kit3-statique { border: var(--trait) solid var(--line); border-radius: var(--r-surface); }
+.v3 .cc-panneau.kit3-statique { border: var(--trait) solid var(--line); border-radius: var(--r-surface); }
+.v3 .cc-tiroir.kit3-statique { block-size: 480px; }
+.v3 .cc-toc.kit3-statique { position: static; }
+.v3 .cc-modale.kit3-statique { display: block; max-inline-size: var(--w-etroit); }
+.v3 .kit3-mt { font-size: var(--fs-h3); font-weight: var(--fw-gras); }
+.v3 .kit3-lecture { position: relative; inset: auto; background: var(--line); }
+.v3 .kit3-lecture::after { content: ""; position: absolute; inset: 0; background: var(--u-accent); transform-origin: 0 50%; transform: scaleX(.4); animation: none; }
+@media (max-width: 1023px) { .v3 .kit3-panneau-in { grid-template-columns: 1fr; } .v3 .kit3-panneau-in .cc-panneau__liste { grid-template-columns: 1fr; } }
+
+/* Icônes */
+.v3 .kit3-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-2); }
+.v3 .kit3-icons li { display: grid; justify-items: center; gap: var(--sp-1); padding: var(--sp-2) var(--sp-1); border: var(--trait) solid var(--line); border-radius: var(--r-ctl); font-size: var(--fs-legende); color: var(--text-2); }
+.v3 .kit3-icons .cc-i { color: var(--text); }
