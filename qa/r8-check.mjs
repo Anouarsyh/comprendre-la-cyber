@@ -21,7 +21,7 @@ const OLD = /(^|[^\w/])outil\.(js|css)\b/;
 ok(!fs.existsSync(path.join(ROOT, 'outil.js')) && !fs.existsSync(path.join(ROOT, 'outil.css')), 'lot F6 : outil.js et outil.css (gabarit R8) supprimés');
 ok(!OLD.test(html) && !OLD.test(build), 'lot F6 : ni index.html ni le générateur des pages statiques ne citent plus outil.js ou outil.css');
 const tag = (/<script src="v2\/outil\.js[^>]*>/.exec(html) || [''])[0];
-ok(/type="text\/x-lazy"/.test(tag) && /data-routes="outil-\*"/.test(tag) && /data-css="v2\/outil\.css"/.test(tag), 'lot F6 : v2/outil.js et v2/outil.css à la demande, sur les seules pages d\'outil (outil-*)');
+ok(/type="text\/x-lazy"/.test(tag) && /data-routes="outil-\*"/.test(tag) && /data-css="(v2\/tokens\.css v2\/coque\.css )?v2\/outil\.css"/.test(tag) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, 'lot F6 : v2/outil.js et v2/outil.css à la demande, sur les seules pages d\'outil (outil-*)');
 const ROUTES = ['outil-vulns', 'outil-mdp', 'outil-entetes', 'outil-email', 'outil-radiographie', 'outil-risques', 'outil-labo', 'outil-diagnostic', 'outil-plan', 'outil-3d'];
 const src = fs.readdirSync(ROOT).filter(f => f.endsWith('.js')).map(rd).join('\n');
 const miss = ROUTES.filter(r => !new RegExp(`CY\\.route\\('${r}'`).test(src));

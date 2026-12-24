@@ -55,8 +55,9 @@ const ALL6 = ['quiz.js', 'glossaire.js', ...DATA.quiz, ...DATA.glossaire];
   }).map(([f]) => f);
   ok(!bad.length, `0 balises inertes des données : routes (quiz : article-* ; glossaire : glossaire article-* et recherche), data-lang, data-ready, après leur module ${bad.join(' ')}`);
   /* lot F3 : la page #articles (catalogue v2) remplace le bandeau du glossaire par l'onglet « Glossaire » de Lire : glossaire.js n'y est plus chargé */
-  /* lot F5 : glossaire.js porte v2/lire.css (page #glossaire au modèle v2) ; ses fonctions d'article sont dans glossaire-art.js */
-  ok(/data-routes="glossaire article-\*" data-need="search" data-css="v2\/lire\.css" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
+  /* lot F5 : glossaire.js porte v2/lire.css (page #glossaire au modèle v2) ; ses fonctions d'article sont dans glossaire-art.js.
+     Lot 4 de la V3 : il porte aussi, en tête, les couches v2 (v2/tokens.css, v2/coque.css), qui ne sont plus chargées au démarrage (V3-22) */
+  ok(/data-routes="glossaire article-\*" data-need="search" data-css="(v2\/tokens\.css v2\/coque\.css )?v2\/lire\.css" data-ready="CY\.GLOSSARY"/.test(tag('glossaire.js').s) && /data-routes="article-\*" data-ready="CY\.QUIZ"/.test(tag('quiz.js').s),
     '0 balises de quiz.js et glossaire.js : glossaire.js sur #glossaire, les articles et la recherche (plus sur #articles, lot F3)');
   const net = ALL6.filter(f => /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(|https?:\/\//.test(rd(f)));
   ok(!net.length, `0 les 6 fichiers : aucune requête réseau, aucune adresse externe ${net.join(' ')}`);

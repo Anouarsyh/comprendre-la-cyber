@@ -215,10 +215,10 @@ for (const lang of ['fr', 'en']) {
   ok(TC && num(D['jeu-triage'], FR ? /(\S+) correctifs par jour/ : /(\S+) patches a day/) === TC.FIX, `${lang} 6 Trier les failles : ${TC && TC.FIX} correctifs par jour`);
 
   await ggo('accueil');
-  /* lot F4 : portes de l'accueil v2 (.c-door), titre sans étiquette d'orientation */
-  const doors = g$$('#main .door, #main .c-door');
-  const empty = g$$('#main :is(.door, .c-door) .otag').filter(o => !txt(o) || o.getAttribute('aria-hidden') === 'true' || o.querySelector('b.sr'));
-  ok(doors.length === 3 && !empty.length && doors.every(dd => !dd.querySelector('.otag') || txt(dd.querySelector('.otag')) !== txt(dd.querySelector('h3'))), `${lang} 7 accueil : 3 portes, aucune étiquette vide ni répétant le titre (${doors.map(dd => txt(dd.querySelector('h3')) + (dd.querySelector('.otag') ? ' [' + txt(dd.querySelector('.otag')) + ']' : '')).join(', ')})`);
+  /* lot F4 : portes de l'accueil v2 (.c-door), titre sans étiquette d'orientation ; lot 4 de la V3 : deux univers (.cc-porte, titre h2) */
+  const doors = g$$('#main .door, #main .c-door, #main .cc-acc-portes > .cc-porte');
+  const empty = g$$('#main :is(.door, .c-door, .cc-porte) .otag').filter(o => !txt(o) || o.getAttribute('aria-hidden') === 'true' || o.querySelector('b.sr'));
+  ok(doors.length === 2 && !empty.length && doors.every(dd => !dd.querySelector('.otag') || txt(dd.querySelector('.otag')) !== txt(dd.querySelector('h2, h3'))), `${lang} 7 accueil : 2 univers, aucune étiquette vide ni répétant le titre (${doors.map(dd => txt(dd.querySelector('h2, h3')) + (dd.querySelector('.otag') ? ' [' + txt(dd.querySelector('.otag')) + ']' : '')).join(', ')})`);
 
   const STEP = /(É|E)tape \d+ sur \d+|\bStep \d+ of \d+/i;
   /* lot F6 : gabarit unique des outils (v2/outil.js) : toujours aucun « Étape n sur 6 » ; les zones sont Essayer, Résultat,

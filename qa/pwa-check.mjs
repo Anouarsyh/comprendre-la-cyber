@@ -156,12 +156,12 @@ const get = (url, destination = '', extra = {}) => ({ request: { url, method: 'G
   let x = await sw.ext('fetch', get(SCOPE + 'images/og.png?utm_campaign=z', 'image'));
   ok(!x.responded, 'fichier avec paramètre de suivi : ignoré');
 
-  // fichiers : cache d'abord
+  // fichiers : cache d'abord (lot 4 de la V3 : l'illustration isométrique jeu-ia.svg est supprimée, P-2 ; une image F3 la remplace)
   net.calls = [];
-  x = await sw.ext('fetch', get(SCOPE + 'images/jeu-ia.svg', 'image'));
+  x = await sw.ext('fetch', get(SCOPE + 'images/resultat/outil-vulns.svg', 'image'));
   ok(x.responded && x.r.status === 200 && net.calls.length === 1, 'image : réseau la première fois');
   net.calls = [];
-  x = await sw.ext('fetch', get(SCOPE + 'images/jeu-ia.svg', 'image'));
+  x = await sw.ext('fetch', get(SCOPE + 'images/resultat/outil-vulns.svg', 'image'));
   ok(x.r && x.r.status === 200 && net.calls.length === 0, 'image : copie gardée la deuxième fois (sans réseau)');
   net.online = false; net.calls = [];
   x = await sw.ext('fetch', get(pre.find(k => /app\.js\?v=/.test(k)), 'script'));

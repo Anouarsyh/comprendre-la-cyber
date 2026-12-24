@@ -63,6 +63,7 @@ Un lot n'est fini que si **tout** ce qui suit est vrai et écrit dans `PROGRESS.
 - **Composants** : `app.js` (`home`), `v2/catalogue.js`, `v2/catalogue.css`, `v2/fiches.js` (éventuel champ « univers » ou « sous-famille »), `aide.js`, `parcours.js`, `v2/nav.js`.
 - **Dépendances** : lots 2 et 3.
 - **Fini quand** : définition commune ; l'accueil ne charge toujours aucun module à la demande ; poids de l'accueil ≤ 91,7 Ko gzip (code).
+- **Réalisé sur la branche le 24 déc. 2026, en attente de revue visuelle** (état et reste : `PROGRESS.md`). Accueil V3, `#comprendre`, `#pratiquer` et `#pratiquer/simulations`, illustrations, suppression des isométriques (V3-21 à V3-23). Écart : les illustrations de l'accueil arrivent par un module chargé après l'affichage. Non fait : catalogues, Aide et Débuter. Contrôle du lot : `qa/v3-accueil-check.mjs`.
 
 ## Lot 5 — Contenus (Comprendre)
 

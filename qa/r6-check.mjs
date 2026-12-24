@@ -698,12 +698,13 @@ for (const lang of ['fr', 'en']) {
   V.body.innerHTML = PAGES[`${lang}/accueil`];
   const shown = b => [1280, 390].some(width => { const c = declared(b, 'clip-path', { width, scheme: 'dark' }), p = declared(b, 'position', { width, scheme: 'dark' }); return !(c && /inset\(50%\)/.test(c.v) && p && /absolute/.test(p.v)) && !hiddenAt(b, width); });
   /* lot F4 : portes de l'accueil v2 (.c-door) ; elles n'ont plus de mot d'orientation : le titre de la porte (Lire, Outils, Jeux) le dit */
-  const doors = [...V.querySelectorAll('.doors > .door, .c-h-doors > .c-door')];
+  /* lot 4 de la V3 : les deux univers (.cc-porte) remplacent les portes ; aucun n'a d'étiquette d'orientation */
+  const doors = [...V.querySelectorAll('.doors > .door, .c-h-doors > .c-door, .cc-acc-portes > .cc-porte')];
   const dup = doors.filter(s => { const b = s.querySelector('.otag b'); return b && shown(b) && txt(b) === txt(s.querySelector('h3')); });
   /* lot 0 (23 déc.) : la porte dont le titre est déjà le mot n'a plus d'étiquette (le carré seul passait pour une étiquette vide) */
   const lost = doors.filter(s => { const b = s.querySelector('.otag b'); return b && txt(b) !== txt(s.querySelector('h3')) && !shown(b); });
   const empty = doors.filter(s => { const b = s.querySelector('.otag b'); return s.querySelector('.otag') && (!b || !shown(b)); });
-  ok(doors.length === 3 && !dup.length && !lost.length && !empty.length,
+  ok(doors.length >= 2 && !dup.length && !lost.length && !empty.length,
     `9 ${lang} accueil : aucun mot d'orientation visible identique au titre de sa porte, aucune étiquette vide (${doors.map(s => `${txt(s.querySelector('h3'))} / ${s.querySelector('.otag b') ? txt(s.querySelector('.otag b')) : 'sans étiquette'}`).join(' ; ')})`);
 }
 

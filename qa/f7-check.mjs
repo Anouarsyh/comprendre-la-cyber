@@ -91,7 +91,7 @@ const storeKeys = w => Object.keys(w.localStorage).filter(k => !['cyber-lang', '
 const tagOf = f => (new RegExp(`<script src="${f.replace(/[.]/g, '\\.')}\\?v=[^"]+"[^>]*>`).exec(idx) || [''])[0];
 {
   const t = tagOf('v2/jeu.js');
-  ok(/type="text\/x-lazy"/.test(t) && /data-routes="jeu-\*"/.test(t) && /data-css="v2\/jeu\.css"/.test(t), '0 v2/jeu.js et v2/jeu.css : à la demande, sur les seules pages de jeu');
+  ok(/type="text\/x-lazy"/.test(t) && /data-routes="jeu-\*"/.test(t) && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/jeu\.css"/.test(t) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, '0 v2/jeu.js et v2/jeu.css : à la demande, sur les seules pages de jeu');
   const EN = ['games', 'game-bits', 'game-cablage', 'game-cesar', 'game-config', 'game-ia', 'game-motsmeles', 'game-pixels', 'game-parefeu', 'game-triage', 'game-chaine', 'game-fraude', 'game-mot'];
   ok(EN.every(b => /data-lang="en"/.test(tagOf(b + '-en.js')) && !/data-lang/.test(tagOf(b + '.js'))) && ['game-phish', 'game-verif'].every(b => /data-lang="fr"/.test(tagOf(b + '-fr.js')) && /data-lang="en"/.test(tagOf(b + '-en.js'))), `0 textes anglais des ${EN.length + 2} jeux dans leur fichier, chargés seulement en anglais (Phishing et Vérifier : une langue à la fois)`);
   ok(/data-routes="jeu-attaque"/.test(tagOf('data-pratique.js')) && !/jeu-phishing/.test(tagOf('data-pratique.js')), '0 data-pratique.js plus chargé sur Phishing (ses emails sont dans game-phish-fr.js)');

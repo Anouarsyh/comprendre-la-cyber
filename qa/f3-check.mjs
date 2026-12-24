@@ -95,7 +95,7 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
     '1 v2/fiches.js à la demande (rubriques et palette) ; plus de v2/nav.js');
   ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(t); }),
     '1 parts FR et EN des fiches (mots-clés, résultats, textes des catalogues) : seulement dans la langue affichée, avec les catalogues et la palette');
-  ok(/type="text\/x-lazy"/.test(cat) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(cat) && /data-css="v2\/catalogue\.css"/.test(cat), '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
+  ok(/type="text\/x-lazy"/.test(cat) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(cat) && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/catalogue\.css"/.test(cat) /* lot 4 de la V3 : couches v2 chargées avec le module */, '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
   /* lot F6 : l'outil Vulnérabilités refait n'utilise plus CYCLE ni BACKLOG : data-pratique.js ne sert plus qu'aux deux jeux ;
      lot F7 : les emails de Phishing sont dans game-phish-fr.js, data-pratique.js ne sert plus qu'à la chaîne d'attaque */
   ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="(outil-vulns )?(jeu-phishing )?jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');

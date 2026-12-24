@@ -147,7 +147,7 @@ ok(!['v2/kit.js', 'v2/kit.css', 'v2/composants.css'].some(f => fs.existsSync(pat
   w.close();
 }
 ok(!/kit/.test(rd('sitemap.xml')) && !/href="#kit/.test(rd('app.js') + rd('ui-text.js') + rd('search.js')), '6 vitrine absente du plan du site et des menus');
-ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx), '6 index.html : balise à la demande de #kit-v3 (data-routes, data-css, data-ready)');
+ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="(v3\/components-plus\.css )?v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx), '6 index.html : balise à la demande de #kit-v3 (data-routes, data-css, data-ready ; lot 4 de la V3 : avec v3/components-plus.css)');
 
 /* ====================================================================== 7. polices */
 ok(!fs.existsSync(path.join(ROOT, 'fonts/jetbrains-mono-latin-var.woff2')), '7 fichier JetBrains Mono retiré');

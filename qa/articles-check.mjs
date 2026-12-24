@@ -48,7 +48,8 @@ for (const lang of ['fr', 'en']) {
     const src = m.querySelectorAll('section.c-ar-src.sources[aria-labelledby] li');   /* lot R4 : .box → encadrés de labo.css ; lot F5 : v2/article.css */ ok(src.length >= 3 && src.length <= 5, `${lang} ${slug} : ${src.length} sources`);
     ok(m.querySelectorAll('section.c-co-ess.essentials[aria-labelledby] li').length === 3, `${lang} ${slug} : « l’essentiel en 3 points »`);
     /* lot F5 : plus d'illustration en tête d'article (le texte commence dans le premier écran) ; le fichier reste (cartes, aperçus) */
-    ok(!m.querySelector('.art-cover') && fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : illustration ${X.cover} présente dans le site, plus en tête d'article`);
+    /* lot 4 de la V3 (P-2) : les 41 illustrations isométriques, plus affichées depuis F5, sont supprimées du dépôt */
+    ok(!m.querySelector('.art-cover') && !fs.existsSync(path.join(ROOT, X.cover)), `${lang} ${slug} : ni illustration en tête d'article ni fichier ${X.cover} (supprimé au lot 4 de la V3)`);
     ok(!!m.querySelector(`section.c-co-try a.c-cta[href="${a.outil[0]}"]`) && !!w.CY.ROUTES[a.outil[0].slice(1)], `${lang} ${slug} : bouton outil ${a.outil[0]} valide`);
     ok(!!m.querySelector(`.related a[href="#${X.rel}"]`) && [...m.querySelectorAll('.related .c-ar-ct a')].every(a => w.CY.themeOf(a.getAttribute('href').slice(1)) === w.CY.themeOf('article-' + slug)), `${lang} ${slug} : contenus liés (${X.rel}), tous du même thème`);
     ok(m.querySelectorAll('.gl-term').length >= 1, `${lang} ${slug} : ${m.querySelectorAll('.gl-term').length} terme(s) du glossaire repéré(s)`);

@@ -104,6 +104,17 @@ Sous `prefers-reduced-motion: reduce`, aucune animation (jetons de durée à 0, 
 
 ---
 
+## V3-21 · Accueil V3 : squelette au démarrage, illustrations après l'affichage (24 déc. 2026) — retenue (écart à la ROADMAP lot 4)
+**Décision.** Le texte de l'accueil (en-tête, deux univers, 4 étapes, diagnostic, sélection) est rendu par `app.js` avec `v3/accueil.css` au démarrage ; l'illustration principale et les aperçus d'outils et de jeux viennent de `v3/visuels.js`, chargé **après** l'affichage (`data-after="accueil"`, précédent F2) et dans des emplacements de taille réservée (`aspect-ratio`) : rien ne bouge ni n'attend. Un seul bouton principal au premier écran ; le diagnostic garde sa table et n'envoie ni n'écrit rien. Durées et niveaux des aperçus copiés des fiches F3, identité contrôlée par `qa/v3-accueil-check.mjs`.
+**Raison.** Tenir « accueil sous son poids de fca0d48 » avec une illustration ; un SVG dans le code de démarrage serait payé sur toutes les pages.
+
+## V3-22 · Chaque feuille chargée là où elle sert (24 déc. 2026) — retenue (précise V3-16)
+**Décision.** `v2/tokens.css` et `v2/coque.css` quittent le démarrage : ils sont en tête du `data-css` des modules v2 (articles, outils, jeux, catalogues, glossaire, parcours, mémo, aide, recherche, labo). Les composants rares de `v3/components.css` (champ, choix, modale, onglets, verdict, sommaire, tableau…) passent dans `v3/components-plus.css`, chargé par la vitrine. Les lignes `@contraste` sortent de `v3/tokens.css` vers `qa/v3-contrastes.txt`. `lazy.js` ajoute les feuilles dans l'ordre de leur premier chargement, d'où l'ordre `v2/tokens.css v2/coque.css` avant la feuille du module.
+**Raison.** Chaque page paie ce qu'elle affiche ; toutes les routes sont au plus à leur poids de fca0d48.
+
+## V3-23 · Pages d'univers et « Simulations et labos » (24 déc. 2026) — retenue (applique AUDIT-V3 § 2.4)
+**Décision.** `#comprendre` et `#pratiquer` sont des pages à part entière : socle commun `v3/univers.js` (filtres, recherche, bandeau, listes) et une page par univers (`v3/comprendre.js`, `v3/pratiquer.js`), chacune présentant ses rubriques selon leur nature (sommaire, bande de parcours, feuillets, mots ; phares, grille, bande de simulations, cartes de jeux). « Simulations et labos » est une section de `#pratiquer` (`#pratiquer/simulations`) qui ne liste que des contenus existants. Les aperçus des outils sont redessinés en ligne : `#pratiquer` ne charge ni `v2/fiches-fr.js` ni les images F3. Les 41 isométriques et `images/accueil.svg` sont supprimés (P-2) ; les illustrations V3 sont en SVG en ligne, au trait, colorées par les jetons.
+
 ## Décisions du Maître sur les propositions P-1 à P-5 (24 déc. 2026)
 
 | # | Décision | Application |

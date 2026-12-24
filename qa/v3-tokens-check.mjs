@@ -3,7 +3,7 @@
    1. tokens.css : blocs clair (.v3), sombre (dark + terminal), auto-sombre (@media prefers-color-scheme: dark), univers
       Comprendre et Pratiquer, mouvement réduit ; le sombre et l'auto-sombre déclarent exactement les mêmes valeurs ;
       le sombre ne crée aucun jeton absent du clair
-   2. contrastes WCAG 2.x de TOUTES les paires déclarées (lignes « @contraste A / B seuil » de tokens.css), calculés sur les
+   2. contrastes WCAG 2.x de TOUTES les paires déclarées (lignes « @contraste A / B seuil » de qa/v3-contrastes.txt depuis le lot 4), calculés sur les
       valeurs du fichier (var() résolues, couleurs translucides composées sur --bg), en clair, en sombre et en auto-sombre,
       dans l'univers Comprendre et dans l'univers Pratiquer
    3. mouvement : jetons de durée et de courbe présents ; sous prefers-reduced-motion toutes les durées valent 0 et le
@@ -73,8 +73,9 @@ const over = (fg, bg) => fg[3] >= 1 ? fg : [0, 1, 2].map(i => fg[i] * fg[3] + bg
 const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const PAIRS = [...TOK.matchAll(/@contraste\s+(--[\w-]+)\s*\/\s*(--[\w-]+)\s+([\d.]+)/g)].map(m => [m[1], m[2], +m[3]]);
-ok(PAIRS.length >= 40, `2 ${PAIRS.length} paires de contraste déclarées dans tokens.css`);
+/* lot 4 de la V3 (V3-22) : la liste des paires a quitté v3/tokens.css (servi à chaque visite) pour qa/v3-contrastes.txt */
+const PAIRS = [...rd('qa/v3-contrastes.txt').matchAll(/@contraste\s+(--[\w-]+)\s*\/\s*(--[\w-]+)\s+([\d.]+)/g)].map(m => [m[1], m[2], +m[3]]);
+ok(PAIRS.length >= 40 && !/@contraste/.test(TOK), `2 ${PAIRS.length} paires de contraste déclarées dans qa/v3-contrastes.txt (plus dans tokens.css)`);
 const rows = [], bad = [];
 for (const th of ['clair', 'sombre', 'auto-sombre']) for (const u of ['comprendre', 'pratiquer']) {
   const E = env(th, u), page = color(resolve(E, E['--bg']));
@@ -101,7 +102,7 @@ ok(DUR.every(k => /^\d+ms$/.test(B.base[k] || '')) && EASE.every(k => /^cubic-be
   `3 jetons de mouvement : ${DUR.map(k => k + ' ' + B.base[k]).join(', ')} ; ${EASE.length} courbes ; déplacement ${B.base['--deplacement']}`);
 ok(DUR.every(k => /^0(ms|s)?$/.test(B.reduce[k] || '')) && /^0(px)?$/.test(B.reduce['--deplacement'] || ''), '3 mouvement réduit : toutes les durées à 0, déplacement à 0');
 ok(DUR.every(k => +B.base[k].replace('ms', '') <= 600), '3 aucune durée au-delà de 600 ms');
-const BASE = rd('v3/base.css'), COMP = rd('v3/components.css'), MOT = rd('v3/motion.js'), KIT = rd('v3/kit.js'), KCSS = rd('v3/kit.css');
+const BASE = rd('v3/base.css'), COMP = rd('v3/components.css') + '\n' + rd('v3/components-plus.css'), /* lot 4 de la V3 (V3-22) : composants rares dans components-plus.css */ MOT = rd('v3/motion.js'), KIT = rd('v3/kit.js'), KCSS = rd('v3/kit.css');
 ok(/prefers-reduced-motion:\s*reduce/.test(BASE) && /prefers-reduced-motion:\s*reduce/.test(COMP), '3 base.css et components.css : bloc prefers-reduced-motion');
 ok(/prefers-reduced-motion: reduce/.test(MOT) && /startViewTransition/.test(MOT) && /typeof document\.startViewTransition === 'function'/.test(MOT) && /IntersectionObserver/.test(MOT) && /typeof window\.IntersectionObserver !== 'function'/.test(MOT),
   '3 motion.js : mouvement réduit lu, View Transitions avec repli, IntersectionObserver avec repli');
@@ -123,7 +124,7 @@ ok(!/font-family:[^;]*(JetBrains|Roboto Mono|Fira)/.test(BASE + COMP + TOK) && /
 const outScope = [], colours = [];
 /* découpe d'une liste de sélecteurs aux virgules de premier niveau (pas dans :is(), :where()…) */
 const splitTop = sel => { const out = []; let depth = 0, cur = ''; for (const ch of sel) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && !depth) { out.push(cur.trim()); cur = ''; } else cur += ch; } return out.concat(cur.trim()).filter(Boolean); };
-for (const f of ['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/kit.css']) {
+for (const f of ['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/components-plus.css', 'v3/kit.css']) {
   (function walk(list, media) {
     for (const r of list) {
       if (r.type === 4) { walk(r.cssRules, media + ' ' + r.media.mediaText); continue; }
@@ -148,7 +149,8 @@ ok(!/\sstyle=|\.style\.|setAttribute\(\s*'style'/.test(KIT + MOT) && !/<script/i
 const idx = rd('index.html');
 const ORIGIN = 'https://kit.local/';
 /* lot 3 : le socle V3 (tokens, base, composants, coque, motion.js) est chargé par toutes les pages ; #kit-v3 n'ajoute que sa vitrine */
-ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx)
+/* lot 4 : la vitrine charge aussi les composants rares (v3/components-plus.css, V3-22) */
+ok(/<script src="v3\/kit\.js\?v=\d+" type="text\/x-lazy" data-routes="kit-v3" data-css="v3\/components-plus\.css v3\/kit\.css" data-ready="CY\.KIT3"><\/script>/.test(idx)
   && ['tokens', 'base', 'components', 'coque'].every(f => new RegExp(`<link rel="stylesheet" href="v3/${f}\\.css\\?v=\\d+">`).test(idx)) && /<script src="v3\/motion\.js\?v=\d+"><\/script>/.test(idx), '6 index.html : socle V3 chargé au démarrage (lot 3), vitrine #kit-v3 seule à la demande');
 async function boot(lang, hash) {
   const vc = new VirtualConsole(); const errors = [], net = [];
@@ -181,9 +183,9 @@ for (const lang of ['fr', 'en']) {
   H.w.close();
   const K = await boot(lang, 'kit-v3'), d = K.d, main = d.getElementById('main');
   const frames = [...d.querySelectorAll('#kit3 .v3.kit3-cadre')].map(f => f.getAttribute('data-theme'));
-  const loaded = ['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/kit.css', 'v3/motion.js', 'v3/kit.js'].filter(f => K.net.some(u => u.startsWith('local ' + f)));
-  ok(!K.errors.length && main.querySelectorAll('h1').length === 1 && frames.join() === 'light,dark' && loaded.length === 6 && K.w.CYMotion && typeof K.w.CYMotion.transition === 'function',
-    `6 ${lang} #kit-v3 : ${K.errors.length} erreur JS, ${main.querySelectorAll('h1').length} h1, cadres ${frames.join(' + ')}, ${loaded.length}/6 fichiers V3 chargés, CYMotion exposé ${K.errors.slice(0, 3).join(' | ')}`);
+  const loaded = ['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/components-plus.css', 'v3/kit.css', 'v3/motion.js', 'v3/kit.js'].filter(f => K.net.some(u => u.startsWith('local ' + f)));
+  ok(!K.errors.length && main.querySelectorAll('h1').length === 1 && frames.join() === 'light,dark' && loaded.length === 7 && K.w.CYMotion && typeof K.w.CYMotion.transition === 'function',
+    `6 ${lang} #kit-v3 : ${K.errors.length} erreur JS, ${main.querySelectorAll('h1').length} h1, cadres ${frames.join(' + ')}, ${loaded.length}/7 fichiers V3 chargés, CYMotion exposé ${K.errors.slice(0, 3).join(' | ')}`);
   const comp = ['.cc-btn--primaire', '.cc-btn--secondaire', '.cc-btn--discret', '.cc-btn--danger', '.cc-btn[aria-busy="true"]', '.cc-btn:disabled', '.cc-input[aria-invalid="true"]', '.cc-segment', '.cc-choix',
     '.cc-card-edito', '.cc-card-outil', '.cc-card-jeu', '.cc-topbar', '.cc-panneau', '.cc-menu', '.cc-tiroir', '.cc-modale', '.cc-tip', '.cc-notice--erreur', '.cc-toast', '.cc-tabs', '.cc-filtre', '.cc-ariane', '.cc-lecture', '.cc-etapes', '.cc-verdict', '.cc-details', '.cc-fiche', '.cc-objectifs', '.cc-toc', '.cc-essentiel', '.cc-essayez', '.cc-pager', '.cc-vide', '.cc-chargement', '.cc-entree'];
   const absent = comp.filter(s => d.querySelectorAll('#kit3 .kit3-cadre ' + s).length < 2);

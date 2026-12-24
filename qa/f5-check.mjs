@@ -304,22 +304,17 @@ for (const lang of ['fr', 'en']) {
   ok(!/\b10 (gestes|steps)\b/i.test(files) && /les 8 gestes dans l’ordre/.test(rd('memo-fr.js')) && /the 8 steps in order/.test(rd('memo-en.js')) && (rd('v2/fiches.js').match(/8 gestes|8 steps/g) || []).length === 2, '6 plus aucun « 10 gestes / 10 steps » ; titres de la fiche en « 8 » (memo-fr.js, memo-en.js, v2/fiches.js)');
 }
 
-/* ====================================================================== 7. accueil : icônes et durées des portes */
+/* ====================================================================== 7. accueil : univers et contraste des accents */
+/* lot 4 de la V3 (V3-21) : les trois portes deviennent deux univers (Comprendre, Pratiquer) ; les durées des aperçus d'outils et de jeux
+   (v3/visuels.js) sont comparées aux fiches F3 par qa/v3-accueil-check.mjs. Reste ici : l'univers de chaque porte et le contraste. */
 {
-  const R = rulesOf(SHELL_CSS), bad = [];
+  const bad = [];
   for (const lang of ['fr', 'en']) {
-    const B = await boot(lang, 'accueil'), doors = B.$$('#main .c-door');
-    for (const [k, d] of doors.entries()) {
-      const ic = d.querySelector('.c-door-t svg.i'), wcol = ic && winner(R, ic, 'color', 1280), want = k === 0 ? 'comprendre' : 'pratiquer';
-      if (!ic || !wcol || wcol.v !== 'var(--accent)' || d.dataset.univers !== want) bad.push(`${lang} porte ${k + 1} : ${wcol ? wcol.v + ' (' + wcol.r.f + ' « ' + wcol.r.sel + ' »)' : 'aucune couleur'} ${d.dataset.univers}`);
-    }
+    const B = await boot(lang, 'accueil'), doors = B.$$('#main .cc-acc-portes > .cc-porte');
+    if (doors.map(d => d.dataset.univers).join() !== 'comprendre,pratiquer') bad.push(`${lang} univers des portes : ${doors.map(d => d.dataset.univers).join()}`);
     for (const [T, th] of [[LIGHT, 'clair'], [DARK, 'sombre']]) for (const sp of ['violet', 'teal']) { const surf = col(res(T, '--surface')), r = cr(col(res(T, `--${sp}-text`), surf), surf); if (r < 4.5) bad.push(`${th} ${sp} ${r.toFixed(2)}`); }
-    const F = new Function('window', 'const CY = window.CY;' + rd('v2/fiches.js').replace(/^[\s\S]*?const F = \{\};/, 'const F = {};').replace(/\/\* fiches mémo[\s\S]*$/, 'return F;'));
-    const FI = F({ CY: {} }), metas = doors.slice(1).flatMap((d, k) => [...d.querySelectorAll('.c-door-l a')].map(a => [a.getAttribute('href').slice(1), txt(a.querySelector('.c-door-m')), k]));
-    const badD = metas.filter(([id, mt, k]) => mt !== `${W[lang].door[k]} · ${W[lang].about(FI[id].min)}`);
-    ok(metas.length >= 4 && !badD.length, `7 ${lang} portes Outils et Jeux : « ${metas.map(x => x[1]).join(' », « ')} » = durée des fiches F3 ${badD.map(x => x.join(' ')).join(', ')}`);
   }
-  ok(!bad.length, `7 icônes des portes : var(--accent) de leur porte (violet pour Lire, sarcelle pour Outils et Jeux), contraste ≥ 4,5:1 sur la carte, clair et sombre ${bad.join(' | ')}`);
+  ok(!bad.length, `7 accueil : deux univers (Comprendre, Pratiquer), accents de contraste ≥ 4,5:1 sur la carte, clair et sombre ${bad.join(' | ')}`);
 }
 
 /* ====================================================================== 8. pages statiques */

@@ -32,7 +32,8 @@ for (const lang of ['fr', 'en']) {
   /* lot R3 : sur mobile, « Débuter » est le premier onglet de la barre basse (#tabbar) ; l'ancien menu mobile (#sheet) ne garde que les pages de « Plus » */
   ok(!!d.querySelector('#mainnav a[href="#debuter"]') && !!d.querySelector('#tiroir a[href="#debuter"]') && !!d.querySelector('#foot-cols a[href="#debuter"]'), `${lang} lien Parcours (Débuter) : panneau Comprendre, tiroir, pied de page`);
   await go('accueil');
-  ok(!!d.querySelector('#main .c-cta[href="#debuter"]'), `${lang} accueil : action principale vers le parcours (lot F4)`);
+  /* lot 4 de la V3 : l'action principale de l'accueil est le bouton principal V3 (un seul par page) */
+  ok(!!d.querySelector('#main .cc-acc-hero .cc-btn--primaire[href="#debuter"]'), `${lang} accueil : action principale vers le parcours (lot F4, bouton V3 au lot 4)`);
   await go('debuter');
   const steps = [...d.querySelectorAll('#main .pc-step')];
   ok(steps.length === 8, `${lang} page parcours : ${steps.length} étapes`);

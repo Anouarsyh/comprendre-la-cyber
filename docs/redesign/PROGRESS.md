@@ -9,7 +9,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | 1. Audit et benchmark | **En cours** : audit technique, cartographie, roadmap et décisions faits (`AUDIT-V3.md`, `ROADMAP.md`, `DECISIONS.md`, ce fichier) ; benchmark livré par l'équipe Recherche (`BENCHMARK.md`) ; reste : réponses du propriétaire aux questions ci-dessous |
 | 2. Fondations visuelles | **Livré, en attente de revue visuelle** : jetons, base, composants, mouvement, vitrine `#kit-v3`, charte `DESIGN-SYSTEM.md`, contrôle `qa/v3-tokens-check.mjs`, proposition visuelle privée ; rien n'est encore branché sur les pages (V3-12). Pas « fini » au sens de la ROADMAP : aucune capture réelle ni mesure CWV possible sans navigateur (Q1, Q2) |
 | 3. Expérience globale | **Fait sur la branche, en attente de revue visuelle** : coque V3 sur toutes les routes (barre du haut, panneaux d'univers, tiroir, barre du bas, pied), routes `#comprendre` et `#pratiquer` provisoires, `data-univers`, mouvement global, couches v1 et v2 en alias, contrôle `qa/v3-shell-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; refonte du contenu des 5 pages transverses non faite (voir ci-dessous) |
-| 4. Accueil et univers | À faire |
+| 4. Accueil et univers | **Fait sur la branche, en attente de revue visuelle** : accueil refait, pages d'univers `#comprendre` et `#pratiquer` (avec `#pratiquer/simulations`), illustrations V3, 42 SVG morts supprimés, contrôle `qa/v3-accueil-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; catalogues, Aide et Débuter pas encore refondus (voir ci-dessous) |
 | 5. Contenus | À faire |
 | 6. Outils | À faire |
 | 7. Jeux | À faire |
@@ -21,7 +21,7 @@ Lot 2 : aucune page du site ne change de comportement ; `index.html` gagne deux 
 
 ## Pages terminées en V3
 
-Aucune (0 sur 67 routes) : depuis le lot 3, toutes ont la coque V3, leur contenu est refondu aux lots 4 à 8.
+Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 5 à 8.
 
 ## Fonctionnalités préservées
 
@@ -63,6 +63,39 @@ Détail et numéros dans `AUDIT-V3.md` § 8.
 8. 41 illustrations mortes (D9) ; thème Terminal et `theme-color` v1 (D15).
 9. Aucune capture réelle ni Core Web Vital mesuré à ce jour (D13).
 10. Réserves CISO ouvertes des lots F6 et F7 (D14).
+
+## Lot 4 — Accueil et univers (24 déc. 2026)
+
+### Fait
+- **Accueil** (`app.js`, `v3/accueil.css`) : en-tête typographique (surtitre, titre en deux temps en Instrument Serif, chapô, entrée en cascade `.cc-entree`), **un seul bouton principal** (« Commencer le parcours » ou « Reprendre le parcours · étape n sur 8 ») et un lien discret vers l'Aide ; illustration « De la page à l'interface » (une page d'article et une fenêtre d'outil reliées, qui se tracent une fois) ; les deux univers **Comprendre** et **Pratiquer** en grandes portes (promesse, chiffres réels, 3 entrées, lien vers l'univers ; survol : filet d'accent) ; progression en 4 étapes numérotées (Découvrir → Comprendre → Expérimenter → Maîtriser) ; diagnostic « Par où commencer ? » conservé (même table de propositions, aucun formulaire, aucune requête, aucune écriture) et restylé ; sélection éditoriale de 3 articles ; aperçu de 2 outils (Vulnérabilités, hygiène) et de 3 jeux avec badge solo / duo / défi ; pied V3. Pas de carrousel, de compteur animé ni de dégradé.
+- **`#comprendre`** (`v3/univers.js` + `v3/comprendre.js`) : page magazine : bandeau illustré (« Lire entre les lignes »), article à la une avec couverture dessinée (lien affiché / adresse réelle), recherche et filtres par thème (fiches F3), puis chaque rubrique selon sa nature : sommaire numéroté des 16 articles, bande du parcours débutant (8 étapes, mis en avant), fiches mémo en feuillets, glossaire en mots.
+- **`#pratiquer`** (`v3/univers.js` + `v3/pratiquer.js`) : bandeau illustré (« Banc d'essai »), outils phares Vulnérabilités et score d'hygiène avec aperçu de résultat redessiné, grille des autres outils (aperçus V3 dessinés en ligne, plus d'images F3 chargées), **Simulations et labos** (`#pratiquer/simulations`, ancre de la même page) qui regroupe ce qui existe : Labo de cassage, Défenses en 3D, chaîne d'attaque, salle d'incident, fraude en duo, vérification, IA, configuration ; jeux avec badge solo / duo / défi ; filtres par niveau et par thème, tout en mémoire.
+- **Illustrations** (`v3/visuels.js`, `v3/visuels.css`) : 3 SVG originaux au trait (accueil, Comprendre, Pratiquer) + couverture de l'article à la une + aperçus et décors de cartes ; couleurs par classes liées aux jetons (clair et sombre), texte alternatif FR et EN, tracé coupé sous mouvement réduit et en couleurs forcées.
+- **Supprimés** (P-2) : les 41 SVG isométriques et `images/accueil.svg`, après recherche dans tout le dépôt (`tools/static`, `qa`, `tests` compris) ; restent `favicon.svg` et `images/resultat/`.
+- **Poids** : couches v2 (`v2/tokens.css`, `v2/coque.css`) chargées par les seuls modules qui les emploient ; composants rares sortis dans `v3/components-plus.css` (chargé par la vitrine et à la demande) ; lignes `@contraste` déplacées dans `qa/v3-contrastes.txt` ; code mort retiré (`COVERS`, icônes et textes inutilisés) ; `CY.PLAY` et `LV` dans `app.js`.
+- **Pages statiques** : `fr/` et `en/` (sommaire) reprennent l'accueil V3 sans le diagnostic ; nouvelles pages `fr|en/comprendre/` et `fr|en/pratiquer/` ; liens de la coque vers ces pages. Correction : `data-en.js` est chargé après `ui-text.js` dans le build (le jeu « fraude en duo » manquait en EN).
+
+### Poids à l'ouverture (gzip niveau 9, méthode de `qa/v3-shell-check.mjs`, fca0d48 → lot 4)
+| Page | FR | EN |
+|---|---|---|
+| Accueil (avec le module chargé après l'affichage) | 89 582 → **89 320** | 125 785 → **125 554** |
+| `#comprendre` | 97 275 (≤ `#articles`) | 133 509 |
+| `#pratiquer` | 100 922 (≤ `#outils`) | 137 156 |
+| Article (`reperer-phishing`) | 153 506 → 151 239 | — |
+| `#outil-vulns` / `#jeu-phishing` | 127 919 → 125 652 / 114 810 → 112 543 | — |
+
+Les 66 routes contrôlées sont toutes au plus à leur poids de fca0d48. Fichiers du lot : `v3/accueil.css` 1,6 Ko, `v3/visuels.js` 3,1 Ko (illustrations, après l'affichage), `v3/visuels.css` 0,9 Ko, `v3/univers.js` 2,4 Ko, `v3/univers.css` 1,7 Ko, `v3/comprendre.js` 3,0 Ko, `v3/pratiquer.js` 3,6 Ko.
+
+### Tests du lot 4
+`qa/v3-accueil-check.mjs` ajouté à `qa/all.sh` (structure de l'accueil, un seul bouton principal en tête, deux univers, 4 étapes, diagnostic sans requête ni stockage, sélection, aperçus et durées = fiches F3, `#comprendre` et `#pratiquer` : rubriques, filtres, liens valides, simulations ; illustrations et textes alternatifs ; mouvement réduit ; débordements par règles CSS ; budget de poids ; aucune erreur JS ; pages statiques). Anciens contrôles adaptés avec une note « lot 4 » : `pc`, `quiz`, `articles`, `pwa`, `r5`, `r5b`, `r6`, `r7`, `r8`, `f1`, `f3`, `f4`, `f5`, `v3-tokens`. `tests/i18n` : texte `term` mort retiré. `bash qa/all.sh` relancé le 24 déc. 2026 après tous les changements du lot : **code de sortie 0, « ✓ tous les contrôles passent »** (34 contrôles `qa/`, `run` : 570 vues sans échec, et les 9 fichiers de `tests/`).
+
+### Reste à faire (lot 4)
+- [ ] Revue visuelle réelle (360, 390, 768, 1 280, 1 440 px, clair et sombre) et mesure CWV : aucun navigateur (Q1, Q2).
+- [ ] Catalogues `#articles`, `#fiches`, `#outils`, `#jeux` et pages Aide, Débuter : encore en v2 sous la coque V3 (ROADMAP lot 4, repris aux lots 5 à 7).
+- [ ] Écart à la ROADMAP : l'accueil charge un module **après** son affichage (`v3/visuels.js`, illustrations et aperçus), comme le précédent F2 ; rien ne retarde l'affichage (V3-21).
+
+### Ce qui n'a pas pu être vérifié
+Aucun rendu vu : composition des écrans, débordements réels, tracé des illustrations, cascade d'entrée, survol, transitions, lecture au lecteur d'écran. Débordements et cibles contrôlés seulement par les règles CSS.
 
 ## Lot 3 — Expérience globale (24 déc. 2026)
 

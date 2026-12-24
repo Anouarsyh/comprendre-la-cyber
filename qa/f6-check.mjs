@@ -97,7 +97,7 @@ const storeKeys = w => Object.keys(w.localStorage).filter(k => !['cyber-lang', '
 const tagOf = f => (new RegExp(`<script src="${f.replace(/[.]/g, '\\.')}\\?v=[^"]+"[^>]*>`).exec(idx) || [''])[0];
 {
   const t = tagOf('v2/outil.js');
-  ok(/type="text\/x-lazy"/.test(t) && /data-routes="outil-\*"/.test(t) && /data-css="v2\/outil\.css"/.test(t), '0 v2/outil.js et v2/outil.css : à la demande, sur les seules pages d\'outil');
+  ok(/type="text\/x-lazy"/.test(t) && /data-routes="outil-\*"/.test(t) && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/outil\.css"/.test(t) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, '0 v2/outil.js et v2/outil.css : à la demande, sur les seules pages d\'outil');
   const own = { 'outil-vulns.js': 'outil-vulns', 'outil-hygiene.js': 'outil-hygiene', 'outil-recuperation.js': 'outil-recuperation', 'cvss4.js': 'outil-vulns' };
   ok(Object.entries(own).every(([f, r]) => /type="text\/x-lazy"/.test(tagOf(f)) && new RegExp(`data-routes="${r}"`).test(tagOf(f))), '0 outil-vulns.js, cvss4.js, outil-hygiene.js, outil-recuperation.js : chacun sur sa seule route');
   ok(/data-need="anim-outils"/.test(tagOf('anim-outils.js')) && /data-need="anim-pros"/.test(tagOf('anim-pros.js')) && !/data-routes/.test(tagOf('anim-outils.js') + tagOf('anim-pros.js')), '0 animations des outils demandées après l\'affichage (data-need), plus chargées avec la page');

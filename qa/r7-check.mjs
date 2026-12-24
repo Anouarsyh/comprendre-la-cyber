@@ -690,7 +690,8 @@ for (const lang of ['fr', 'en']) {
     if (r === 'glossaire') ok(main.querySelectorAll('.gl-e[id^="gl-"]').length === D0.terms && main.querySelector('.gl-idx a[href^="#gl-l-"]'), `7 ${lang}/glossaire/ : ${main.querySelectorAll('.gl-e').length} termes ancrés, index des lettres`);
     if (r === 'fiches') ok(D0.sheets.every(id => main.querySelector(`.mm-list a[href="../${id}/"]`)) && main.querySelectorAll('.mm-list > li.card').length === D0.sheets.length, `7 ${lang}/fiches/ : ${D0.sheets.length} cartes vers les pages statiques des fiches`);
     if (r.startsWith('fiche-')) ok((v2l || ph).querySelector('a[href="../fiches/"]') && main.querySelector('.mm-blocks .mm-items li') && main.querySelector('.mm-key') && main.querySelector('.mm-ph'), `7 ${lang}/${r}/ : fil d'Ariane vers les fiches statiques, blocs, « À retenir », en-tête imprimé`);
-    ok(d.querySelector('header .cc-nav a[href*="#comprendre"]') && d.querySelector('footer a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête vers l'univers Comprendre, pied vers les pages statiques Débuter, Glossaire, Fiches (lot 3 de la V3)`);
+    /* lot 4 de la V3 : l'univers Comprendre a sa page statique (../comprendre/) */
+    ok(d.querySelector('header .cc-nav a[href*="#comprendre"], header .cc-nav a[href="../comprendre/"]') && d.querySelector('footer a[href="../debuter/"]') && d.querySelector('footer a[href="../glossaire/"]') && d.querySelector('footer a[href="../fiches/"]'), `7 ${lang}/${r}/ : en-tête vers l'univers Comprendre, pied vers les pages statiques Débuter, Glossaire, Fiches (lot 3 de la V3)`);
   }
 }
 const sm = rd('sitemap.xml');

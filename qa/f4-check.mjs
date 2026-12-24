@@ -118,8 +118,12 @@ const PC_PARCOURS = (() => { const m = /const STEPS = \[([\s\S]*?)\n\];/.exec(rd
 const PC_HOME = (() => { const m = /const PC_IDS = \[([^\]]*)\]/.exec(rd('app.js')); return m ? [...m[1].matchAll(/'([\w-]+)'/g)].map(x => x[1]) : []; })();
 ok(PC_HOME.length === 8 && PC_HOME.join() === PC_PARCOURS.join(), `1 étapes connues de l'accueil (« Reprendre ») = étapes de parcours.js : ${PC_HOME.join(', ')}`);
 const idx = rd('index.html');
-ok(!/data-after="[^"]*accueil/.test(idx) && !/hero\.js/.test(idx) && !fs.existsSync(path.join(ROOT, 'hero.js')), '1 plus d\'animation d\'accueil chargée après l\'affichage (hero.js retiré, illustration statique)');
-ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" (?:data-css="v2\/entrees\.css" )?data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide');
+/* lot 4 de la V3 (V3-21) : accueil refait (en-tête V3, deux univers au lieu des trois portes, aperçus). Sa structure, ses univers,
+   son illustration et ses cibles sont contrôlées par qa/v3-accueil-check.mjs. Restent ici, sur le nouveau balisage : un seul bouton
+   principal en tête, l'aide en lien, le questionnaire (même table), aucune requête ni écriture, « Reprendre ». Seul module chargé
+   après l'affichage : v3/visuels.js (illustrations) ; hero.js reste retiré. */
+ok(/<script src="v3\/visuels\.js\?v=\d+" type="text\/x-lazy"[^>]*data-after="accueil"/.test(idx) && (idx.match(/data-after="[^"]*accueil/g) || []).length === 1 && !/hero\.js/.test(idx) && !fs.existsSync(path.join(ROOT, 'hero.js')), '1 après l\'affichage de l\'accueil : v3/visuels.js seul (illustrations, lot 4 de la V3) ; hero.js retiré');
+ok(/<script src="parcours\.js\?v=\d+" type="text\/x-lazy" data-routes="debuter article-\*" data-need="search" (?:data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/entrees\.css" )?data-ready="CY\.PATH"><\/script>/.test(idx) && !/data-routes="[^"]*\baide\b[^"]*"[^>]*memo\.js|memo\.js[^>]*data-routes="[^"]*\baide\b/.test(idx), '1 parcours.js chargé à la demande (#debuter, articles, recherche) ; memo.js plus chargé pour #aide');
 /* questionnaire : réponses [raison, temps, préférence] → lien attendu (null : message d'attente) */
 const QT = [
   [[0, null, null], '#aide'], [[0, 1, 2], '#aide'], [[1, 1, null], '#debuter'], [[1, 1, 0], '#debuter'],
@@ -129,58 +133,44 @@ const QT = [
 for (const lang of ['fr', 'en']) for (const wide of [false, true]) {
   const B = await boot(lang, 'accueil', { wide }), { $, $$ } = B, w = W[lang], M = $('#main'), tag = `${lang} ${wide ? 'ordinateur' : 'mobile'}`;
   ok(B.errors.length === 0 && $$('#main h1').length === 1, `1 ${tag} accueil rendu sans erreur, un seul h1 : « ${txt($('#main h1'))} » ${B.errors.slice(0, 2).join(' | ')}`);
-  const cta = $$('#main .c-cta, #main .btn.glow, #main .c-btn-primary, #main .btn-1');
-  ok(cta.length === 1 && cta[0].classList.contains('c-cta') && txt(cta[0]).startsWith(w.go) && cta[0].getAttribute('href') === '#debuter', `1 ${tag} UN seul bouton principal : « ${txt(cta[0])} » → ${cta[0] && cta[0].getAttribute('href')}`);
-  const hero = $('#main .c-h-hero'), all = [...M.querySelectorAll('a[href], button, input, select, textarea, summary')];
-  ok(hero && hero.contains(cta[0]) && hero === M.querySelector('section') && all.indexOf(cta[0]) === 0, `1 ${tag} le bouton principal est dans l'en-tête, première commande de la page`);
-  const help = $('#main .c-h-help');
-  ok(help && help.getAttribute('href') === '#aide' && txt(help) === w.help && !help.matches('.c-cta, .c-cta2'), `1 ${tag} « ${txt(help)} » vers #aide, en lien (pas un 2e bouton)`);
-  ok(!M.querySelector('.rv, .fade-up, canvas, [data-hero-count]') && !$$('#main *').some(e => /\bd[1-4]\b/.test(e.getAttribute('class') || '')), `1 ${tag} aucun bloc qui apparaît au défilement, aucun canvas`);
+  const cta = $$('#main .cc-btn--primaire, #main .c-cta, #main .btn.glow, #main .c-btn-primary, #main .btn-1');
+  const hero = $('#main .cc-acc-hero'), all = [...M.querySelectorAll('a[href], button, input, select, textarea, summary')];
+  const first = hero ? [...hero.querySelectorAll('.cc-btn--primaire')] : [];
+  ok(first.length === 1 && txt(first[0]).startsWith(w.go) && first[0].getAttribute('href') === '#debuter' && !cta.some(c => c !== first[0] && hero.contains(c)), `1 ${tag} UN seul bouton principal dans l'en-tête : « ${txt(first[0])} » → ${first[0] && first[0].getAttribute('href')}`);
+  ok(hero && hero === M.querySelector('section') && all.filter(e => hero.contains(e))[0] === first[0], `1 ${tag} le bouton principal est la première commande de l'en-tête`);
+  const help = hero && hero.querySelector('a[href="#aide"]');
+  ok(help && txt(help) === w.help && !help.matches('.cc-btn--primaire, .c-cta'), `1 ${tag} « ${txt(help)} » vers #aide, en lien discret (pas un 2e bouton principal)`);
+  ok(!M.querySelector('.rv, .fade-up, canvas, [data-hero-count]'), `1 ${tag} ni ancien bloc qui apparaît au défilement, ni canvas, ni compteur animé`);
   ok(!B.has('hero.js') && !B.has('parcours.js') && !B.has('v2/fiches.js'), `1 ${tag} l'accueil ne charge ni animation, ni parcours.js, ni fiches (aucune attente avant l'affichage)`);
-  const pic = $('#main .c-h-pic img'), svg = pic && fs.existsSync(path.join(ROOT, pic.getAttribute('src'))) ? rd(pic.getAttribute('src')) : '';
-  ok(pic && pic.getAttribute('alt') === '' && pic.getAttribute('loading') === 'lazy' && pic.getAttribute('width') && /^<svg\b/.test(svg) && svg.length < 2048 && !/<(script|animate|foreignObject)\b|\bon\w+=|href=/i.test(svg), `1 ${tag} illustration statique décorative : ${pic && pic.getAttribute('src')} (${svg.length} o, sans script ni animation, alt vide, ordinateur seulement)`);
-  /* 3. portes */
-  const doors = $$('#main .c-door');
-  ok(doors.length === 3 && doors.map(x => txt(x.querySelector('h3'))).join() === w.doors.join(), `3 ${tag} trois portes : ${doors.map(x => txt(x.querySelector('h3'))).join(' / ')}`);
-  ok(doors.map(x => x.querySelector('.c-door-all').getAttribute('href')).join() === '#articles,#outils,#jeux' && doors.map(x => x.dataset.univers).join() === 'comprendre,pratiquer,pratiquer', `3 ${tag} portes vers #articles, #outils, #jeux ; violet pour Lire, sarcelle pour Outils et Jeux`);
-  const counts = doors.map(x => +txt(x.querySelector('.c-door-n'))), real = [B.w.CY.D().ARTICLES.length, B.w.CY.TOOLS().length, B.w.CY.GAMES().length + B.w.CY.FUN().length];
-  ok(counts.join() === real.join(), `3 ${tag} compteurs exacts : ${counts.join(' / ')}`);
-  const items = doors.map(x => [...x.querySelectorAll('.c-door-l a')].map(a => a.getAttribute('href').slice(1)));
-  ok(items.every(L => L.length >= 2 && L.length <= 3) && items[0].every(i => i.startsWith('article-')) && items[1].every(i => i.startsWith('outil-')) && items[2].every(i => i.startsWith('jeu-')), `3 ${tag} 2 ou 3 contenus par porte, du bon format : ${items.map(L => L.length).join(' / ')}`);
-  if (!wide) {
-    await B.w.CYLazy.need('palette');
-    const lv = items.flat().map(i => [i, B.w.CY.FICHE(i)]);
-    ok(lv.every(([, f]) => f && f.lv === 1 && !f.ap), `3 ${lang} contenus des portes : fiche F3 de niveau Débutant (${lv.map(([i, f]) => i + ' ' + (f ? f.lv : '?')).join(', ')})`);
-  }
   /* 4. questionnaire */
-  const Q = $('#main .c-q'), fs3 = $$('#main .c-q fieldset');
-  ok(Q && fs3.length === 3 && fs3.every(f => f.querySelector('legend') && f.querySelectorAll('input[type=radio]').length >= 2) && $('#main .c-q-r[role="status"]'), `4 ${tag} questionnaire : 3 questions (fieldset, legend, boutons radio), zone de proposition annoncée`);
+  const Q = $('#main .cc-acc-q'), fs3 = $$('#main .cc-acc-q fieldset'), R = Q && Q.querySelector('[role="status"]');
+  ok(Q && fs3.length === 3 && fs3.every(f => f.querySelector('legend') && f.querySelectorAll('input[type=radio]').length >= 2) && R, `4 ${tag} questionnaire : 3 questions (fieldset, legend, boutons radio), zone de proposition annoncée`);
   ok(!Q.closest('form') && !Q.querySelector('form'), `4 ${tag} aucun formulaire : rien ne peut être envoyé`);
   const net0 = B.net.length, wr0 = B.writes.length, ls0 = JSON.stringify(Object.entries(B.w.localStorage));
-  const set = a => { a.forEach((v, i) => { const R = $$(`#main input[name="hq${i}"]`); R.forEach(r => { r.checked = false; }); if (v != null) R[v].checked = true; }); Q.dispatchEvent(new B.w.Event('change', { bubbles: true })); };
+  const set = a => { a.forEach((v, i) => { const X = $$(`#main input[name="hq${i}"]`); X.forEach(r => { r.checked = false; }); if (v != null) X[v].checked = true; }); Q.dispatchEvent(new B.w.Event('change', { bubbles: true })); };
   const bad = [];
   for (const [a, want] of QT) {
     set(a);
-    const l = $('#main .c-q-r a'), got = l ? l.getAttribute('href') : null;
+    const l = R.querySelector('a'), got = l ? l.getAttribute('href') : null;
     if (got !== want) bad.push(`${JSON.stringify(a)} → ${got} (attendu ${want})`);
-    if (!want && !$('#main .c-q-r .c-q-w')) bad.push(`${JSON.stringify(a)} : pas de message d'attente`);
-    if (l && l.classList.contains('c-cta')) bad.push('proposition en bouton principal');
+    if (!want && !txt(R)) bad.push(`${JSON.stringify(a)} : pas de message d'attente`);
+    if (l && l.matches('.cc-btn--primaire, .c-cta')) bad.push('proposition en bouton principal');
   }
   ok(!bad.length, `4 ${tag} ${QT.length} combinaisons : la bonne proposition, ou un message d'attente ${bad.join(' | ')}`);
-  const x = $('#main .c-q-x');
+  const x = Q.querySelector('button');
   ok(x && !x.hidden, `4 ${tag} « Effacer mes réponses » visible dès qu'une réponse est donnée`);
   click(B.w, x);
-  ok(!$$('#main .c-q input:checked').length && x.hidden && $('#main .c-q-r .c-q-w'), `4 ${tag} « Effacer mes réponses » : tout est décoché, le message d'attente revient`);
+  ok(!$$('#main .cc-acc-q input:checked').length && x.hidden && !R.querySelector('a') && txt(R), `4 ${tag} « Effacer mes réponses » : tout est décoché, le message d'attente revient`);
   ok(B.net.length === net0 && B.writes.length === wr0 && JSON.stringify(Object.entries(B.w.localStorage)) === ls0, `4 ${tag} questionnaire : aucune requête (${B.net.length - net0}), aucune écriture dans le stockage local (${B.writes.length - wr0})`);
   ok(!B.net.some(u => !u.startsWith('local ')), `10 ${tag} aucune requête hors du site ${B.net.filter(u => !u.startsWith('local ')).join(', ')}`);
   const hj = jumps(M); ok(!hj.length, `8 ${tag} titres sans saut de niveau ${hj.join(', ')}`);
 }
 /* « Reprendre » : parcours commencé, étapes 1 et 2 faites */
 for (const lang of ['fr', 'en']) {
-  const B = await boot(lang, 'accueil', { wide: false, store: { 'cyber-parcours': JSON.stringify({ v: 1, done: ['phishing', 'mdp'] }) } }), c = B.$$('#main .c-cta');
+  const B = await boot(lang, 'accueil', { wide: false, store: { 'cyber-parcours': JSON.stringify({ v: 1, done: ['phishing', 'mdp'] }) } }), c = B.$$('#main .cc-acc-hero .cc-btn--primaire');
   ok(c.length === 1 && W[lang].resume.test(txt(c[0])) && c[0].getAttribute('href') === '#debuter/pc-mfa', `1 ${lang} parcours commencé : « ${txt(c[0])} » → ${c[0] && c[0].getAttribute('href')}`);
   const J = await boot(lang, 'accueil', { wide: false, store: { 'cyber-parcours': '{"v":1,"done":"<img src=x onerror=alert(1)>"}' } });
-  ok(J.errors.length === 0 && txt(J.$('#main .c-cta')).startsWith(W[lang].go) && !J.$('[onerror]') && J.$$('#main img').length === 1, `1 ${lang} valeur inattendue dans cyber-parcours : ignorée, aucune erreur, rien d'injecté`);
+  ok(J.errors.length === 0 && txt(J.$('#main .cc-acc-hero .cc-btn--primaire')).startsWith(W[lang].go) && !J.$('[onerror]') && !J.$('#main img[src="x"]'), `1 ${lang} valeur inattendue dans cyber-parcours : ignorée, aucune erreur, rien d'injecté`);
 }
 
 /* ====================================================================== 2. premier écran mobile (ESTIMATION) */
@@ -277,7 +267,8 @@ for (const lang of ['fr', 'en']) {
 /* ====================================================================== 7. pages statiques */
 for (const lang of ['fr', 'en']) {
   const H = rd(`${lang}/index.html`), main = H.split('<main')[1] || '';
-  ok((main.match(/<h1\b/g) || []).length === 1 && /class="v2 c-home"/.test(main) && /<a class="c-cta" href="debuter\/">/.test(main) && (main.match(/class="c-door"/g) || []).length === 3 && !/<(form|input|button)\b/.test(main), `7 ${lang}/ : promesse, action principale vers debuter/, trois portes, un seul h1, sans formulaire`);
+  /* lot 4 de la V3 : accueil V3 dans le sommaire statique (deux univers au lieu des trois portes) */
+  ok((main.match(/<h1\b/g) || []).length === 1 && /class="v3 cc-acc"/.test(main) && /<a class="cc-btn cc-btn--primaire cc-btn--grand" href="debuter\/">/.test(main) && (main.match(/class="cc-porte"/g) || []).length === 2 && !/<(form|input|button)\b/.test(main), `7 ${lang}/ : promesse, action principale vers debuter/, trois portes, un seul h1, sans formulaire`);
   const A = rd(`${lang}/aide/index.html`), am = A.split('<main')[1] || '';
   const ids = [...am.matchAll(/<details class="c-ai-s" id="([\w-]+)"/g)].map(m => m[1]);
   ok((am.match(/<h1\b/g) || []).length === 1 && ids.join() === SIT_IDS.join() && (am.match(/<ol class="c-ai-g">/g) || []).length === 5 && !/<(form|input|button)\b/.test(am), `7 ${lang}/aide/ : 5 situations repliables avec leurs gestes, sans formulaire (lisible sans JavaScript)`);
@@ -291,7 +282,8 @@ for (const lang of ['fr', 'en']) {
 
 /* ====================================================================== 8. accessibilité : cibles, contrastes, mouvement, dégradés */
 {
-  const tgt = [/\.c-cta\b/, /\.c-h-help/, /\.c-door-l a/, /\.c-door-all/, /\.c-q-c\b/, /\.c-ai-s > summary/, /\.c-ai-go a/, /\.c-ai-msg a/, /\.pc-res a/, /\.pc-check\b/];
+  /* lot 4 de la V3 : cibles de l'accueil contrôlées par qa/v3-accueil-check.mjs ; restent celles de l'aide et de débuter */
+  const tgt = [/\.c-cta\b/, /\.c-ai-s > summary/, /\.c-ai-go a/, /\.c-ai-msg a/, /\.pc-res a/, /\.pc-check\b/];
   const low = tgt.filter(re => !/var\(--(cible|h-ctl-lg)\)/.test(decl(re, 'min-height')));
   ok(!low.length && px(LIGHT, '--cible') >= 44 && px(LIGHT, '--h-ctl-lg') >= 44, `8 cibles de 44 px au moins (min-height sur --cible ou --h-ctl-lg) ${low.map(String).join(', ')}`);
   ok(!/@keyframes|\banimation\s*:/.test(F4) && [...F4.matchAll(/transition:\s*([^;]+);/g)].every(m => /var\(--t-(court|moyen)\)/.test(m[1]) && !/\d+m?s/.test(m[1].replace(/var\([^)]*\)/g, ''))), '8 aucune animation ; transitions sur les jetons de durée (0 ms sous « réduire les animations »)');

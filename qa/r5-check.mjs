@@ -385,7 +385,7 @@ for (const lang of ['fr', 'en']) {
   const { w, errors } = await boot(lang); const d = w.document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const main = $('#main');
   ok(errors.length === 0, `1 ${lang} accueil rendu sans erreur ${errors.slice(0, 2).join(' | ')}`);
-  ok(d.querySelectorAll('h1').length === 1 && main.querySelector('h1.c-h-h1'), `1 ${lang} un seul h1 dans toute la page (${d.querySelectorAll('h1').length})`);
+  ok(d.querySelectorAll('h1').length === 1 && main.querySelector('h1.c-h-h1, h1.cc-display') /* lot 4 de la V3 : titre du héros V3 */, `1 ${lang} un seul h1 dans toute la page (${d.querySelectorAll('h1').length})`);
   const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
   const jump = lv.findIndex((n, i) => i && n > lv[i - 1] + 1);
   ok(lv[0] === 1 && jump < 0, `1 ${lang} titres sans saut de niveau (${lv.join(' ')})`);
@@ -604,12 +604,13 @@ for (const lang of ['fr', 'en']) {
   if (!fs.existsSync(f)) { ok(false, `6 ${lang}/index.html absent`); continue; }
   const s = fs.readFileSync(f, 'utf8'); const d = new JSDOM(s).window.document; const W = WANT[lang];
   /* lot F4 : promesse, action principale (lien statique debuter/), trois portes Lire / Outils / Jeux */
-  const doors = [...d.querySelectorAll('#main .c-door')];
-  const glow = [...d.querySelectorAll('.btn.glow, button.glowb, .c-cta')];
+  /* lot 4 de la V3 : l'accueil repris dans le sommaire a deux univers (.cc-porte) au lieu des trois portes, et un seul bouton principal V3 */
+  const doors = [...d.querySelectorAll('#main .c-door, #main .cc-porte')];
+  const glow = [...d.querySelectorAll('.btn.glow, button.glowb, .c-cta, .cc-btn--primaire')];
   ok(d.querySelectorAll('h1').length === 1 && glow.length === 1 && glow[0].getAttribute('href') === 'debuter/' && txt(glow[0]).startsWith(W.go)
-    && doors.length === 3 && doors.every(x => txt(x.querySelector('h3')) && x.querySelectorAll('a[href]').length >= 3)
+    && doors.length === 2 && doors.every(x => txt(x.querySelector('h2, h3')) && x.querySelectorAll('a[href]').length >= 3)
     && !d.querySelector('#main em, #main i:not(:empty), script:not([type]):not([src])'),
-    `6 ${lang}/index.html (sans JavaScript) : un h1, une seule action principale (lien statique debuter/), trois portes, sans italique`);
+    `6 ${lang}/index.html (sans JavaScript) : un h1, une seule action principale (lien statique debuter/), deux univers, sans italique`);
 }
 
 /* ====================================================================== 7. poids de l'accueil */

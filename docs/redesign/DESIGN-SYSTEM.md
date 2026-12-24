@@ -1,7 +1,7 @@
 # DESIGN-SYSTEM — refonte V3 « Comprendre la cyber »
 
 Charte du lot 2 (fondations visuelles), 24 décembre 2026. Branche `redesign/experience-v3`.
-Fichiers : [`v3/tokens.css`](../../v3/tokens.css) (seule source des valeurs), [`v3/base.css`](../../v3/base.css), [`v3/components.css`](../../v3/components.css), [`v3/motion.js`](../../v3/motion.js), vitrine `#kit-v3` ([`v3/kit.js`](../../v3/kit.js), [`v3/kit.css`](../../v3/kit.css)). Contrôle : [`qa/v3-tokens-check.mjs`](../../qa/v3-tokens-check.mjs). Décisions et références : [`DECISIONS.md`](DECISIONS.md) (V3-12 à V3-14, DA-01 à DA-16).
+Fichiers : [`v3/tokens.css`](../../v3/tokens.css) (seule source des valeurs), [`v3/base.css`](../../v3/base.css), [`v3/components.css`](../../v3/components.css), [`v3/motion.js`](../../v3/motion.js), vitrine `#kit-v3` ([`v3/kit.js`](../../v3/kit.js), [`v3/kit.css`](../../v3/kit.css)). Composants rares : [`v3/components-plus.css`](../../v3/components-plus.css) (lot 4, V3-22). Paires de contraste : [`qa/v3-contrastes.txt`](../../qa/v3-contrastes.txt). Illustrations réalisées : [`v3/visuels.js`](../../v3/visuels.js) (lot 4). Contrôle : [`qa/v3-tokens-check.mjs`](../../qa/v3-tokens-check.mjs). Décisions et références : [`DECISIONS.md`](DECISIONS.md) (V3-12 à V3-14, DA-01 à DA-16).
 
 Comme la charte du CERN (`BENCHMARK.md` § 1.6), chaque élément est décrit par son **rôle**, sa **raison**, ses **valeurs** (en texte, jamais en image) et un **à faire / à éviter**.
 
@@ -97,7 +97,7 @@ Les jetons `--u-*` prennent la valeur de l'univers le plus proche (`data-univers
 
 ### 2.4 Contrastes calculés
 
-**Méthode.** Rapport de contraste WCAG 2.x : luminance relative L = 0,2126 R + 0,7152 G + 0,0722 B, chaque canal sRGB linéarisé (c / 12,92 si c ≤ 0,04045, sinon ((c + 0,055) / 1,055)^2,4) ; ratio = (L₁ + 0,05) / (L₂ + 0,05). Les valeurs sont **lues dans `v3/tokens.css`** (var() résolues ; une couleur translucide serait composée sur `--bg`) par `qa/v3-tokens-check.mjs`, qui calcule **les 52 paires déclarées** (lignes `@contraste` du fichier) dans **3 thèmes** (clair, sombre, auto-sombre, ce dernier identique au sombre jeton par jeton) × **2 univers**, soit 312 calculs. Seuils : 4,5:1 pour tout texte (WCAG 1.4.3, même les grands titres, par prudence) ; 3:1 pour les bordures de contrôle, le focus et les aplats d'accent (1.4.11). La page `#kit-v3` refait le calcul dans le navigateur à partir des couleurs réellement appliquées.
+**Méthode.** Rapport de contraste WCAG 2.x : luminance relative L = 0,2126 R + 0,7152 G + 0,0722 B, chaque canal sRGB linéarisé (c / 12,92 si c ≤ 0,04045, sinon ((c + 0,055) / 1,055)^2,4) ; ratio = (L₁ + 0,05) / (L₂ + 0,05). Les valeurs sont **lues dans `v3/tokens.css`** (var() résolues ; une couleur translucide serait composée sur `--bg`) par `qa/v3-tokens-check.mjs`, qui calcule **les 52 paires déclarées** (lignes `@contraste`, dans `qa/v3-contrastes.txt` depuis le lot 4) dans **3 thèmes** (clair, sombre, auto-sombre, ce dernier identique au sombre jeton par jeton) × **2 univers**, soit 312 calculs. Seuils : 4,5:1 pour tout texte (WCAG 1.4.3, même les grands titres, par prudence) ; 3:1 pour les bordures de contrôle, le focus et les aplats d'accent (1.4.11). La page `#kit-v3` refait le calcul dans le navigateur à partir des couleurs réellement appliquées.
 
 **Résultat : 312 sur 312 au seuil AA.** Marge la plus faible : `--text-3` sur `--u-surface` en Pratiquer clair, 4,80:1 (seuil × 1,07).
 
