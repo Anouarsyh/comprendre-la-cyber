@@ -21,8 +21,8 @@ ok(!!man, 'manifest.webmanifest : JSON valide');
 man ||= {};
 ok(man.name === 'Comprendre la cyber' && typeof man.short_name === 'string' && man.short_name.length > 0 && man.short_name.length <= 12, `manifest : nom « ${man.name} », nom court « ${man.short_name} »`);
 ok(man.start_url === './' && man.scope === './' && man.display === 'standalone', 'manifest : start_url et scope « ./ », affichage standalone');
-const lightBg = '#f6f4ef';   /* refonte F1 : thème clair par défaut (avant : Nuit #121316) */
-ok(man.theme_color === lightBg && man.background_color === lightBg, 'manifest : couleurs du thème clair par défaut (F1)');
+const lightBg = '#F7F6F2';   /* lot 3 V3 : ivoire --bg de v3/tokens.css (F1 : #f6f4ef ; avant : Nuit #121316) */
+ok(man.theme_color === lightBg && man.background_color === lightBg, 'manifest : couleurs du thème clair par défaut (V3)');
 const pngSize = f => { const b = fs.readFileSync(f); return b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) && b.slice(12, 16).toString() === 'IHDR' ? [b.readUInt32BE(16), b.readUInt32BE(20), b[24], b[25]] : null; };
 const icons = man.icons || [];
 for (const ic of icons) {

@@ -51,6 +51,7 @@ Un lot n'est fini que si **tout** ce qui suit est vrai et écrit dans `PROGRESS.
 - **Routes** : toutes (coque) ; refonte complète de `a-propos`, `contact`, `mentions-legales`, `confidentialite`, 404.
 - **Dépendances** : lot 2.
 - **Fini quand** : définition commune sur ces 5 pages + la coque vue sur une page de chaque gabarit ; adresse de contact toujours au clic (`qa/email-check.mjs`) ; liste des clés de Confidentialité complète.
+- **Réalisé sur la branche le 24 déc. 2026, en attente de revue visuelle** (état et reste : `PROGRESS.md`). Coque V3 sur toutes les routes, `#comprendre` et `#pratiquer` provisoires, `data-univers`, mouvement global, v1 et v2 en alias (V3-15 à V3-20). Non fait : refonte du contenu des 5 pages transverses et « Contenu suivant ». Contrôle du lot : `qa/v3-shell-check.mjs`.
 
 ## Lot 4 — Accueil et univers
 
