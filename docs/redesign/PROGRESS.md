@@ -11,7 +11,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | 3. Expérience globale | **Fait sur la branche, en attente de revue visuelle** : coque V3 sur toutes les routes (barre du haut, panneaux d'univers, tiroir, barre du bas, pied), routes `#comprendre` et `#pratiquer` provisoires, `data-univers`, mouvement global, couches v1 et v2 en alias, contrôle `qa/v3-shell-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; refonte du contenu des 5 pages transverses non faite (voir ci-dessous) |
 | 4. Accueil et univers | **Fait sur la branche, en attente de revue visuelle** : accueil refait, pages d'univers `#comprendre` et `#pratiquer` (avec `#pratiquer/simulations`), illustrations V3, 42 SVG morts supprimés, contrôle `qa/v3-accueil-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; catalogues, Aide et Débuter pas encore refondus (voir ci-dessous) |
 | 5. Contenus | **Fait sur la branche, en attente de revue visuelle** : bibliothèque `#articles`, modèle d'article V3 en trois variantes (article, dossier, fiche mémo), feuillets `#fiches`, glossaire A–Z, parcours `#debuter`, corps des articles sortis de `data.js` (un fichier par article et par langue), contrôle `qa/v3-contenus-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu, aucune impression réelle (Q1, Q2) |
-| 6. Outils | À faire |
+| 6. Outils | **Fait sur la branche, en attente de revue visuelle** : catalogue `#outils` refait (outil phare, aperçus SVG, filtres, labos à part), gabarit commun `v3/outil.js` sur les 12 outils (intro, mode simple, options avancées, verdict d'abord, visualisation propre à chaque outil, copie, états), calculs et textes inchangés (41 scénarios identiques à 42898e4), contrôle `qa/v3-outils-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu |
 | 7. Jeux | À faire |
 | 8. Finition | À faire |
 
@@ -21,7 +21,7 @@ Lot 2 : aucune page du site ne change de comportement ; `index.html` gagne deux 
 
 ## Pages terminées en V3
 
-Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Lot 5 (en attente de revue visuelle) : `articles`, les 16 `article-*`, `fiches`, les 6 `fiche-*`, `glossaire`, `debuter`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 6 à 8.
+Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Lot 6 (en attente de revue visuelle) : `outils` et les 12 `outil-*`. Lot 5 (en attente de revue visuelle) : `articles`, les 16 `article-*`, `fiches`, les 6 `fiche-*`, `glossaire`, `debuter`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 6 à 8.
 
 ## Fonctionnalités préservées
 
@@ -63,6 +63,50 @@ Détail et numéros dans `AUDIT-V3.md` § 8.
 8. 41 illustrations mortes (D9) ; thème Terminal et `theme-color` v1 (D15).
 9. Aucune capture réelle ni Core Web Vital mesuré à ce jour (D13).
 10. Réserves CISO ouvertes des lots F6 et F7 (D14).
+
+## Lot 6 — Outils, univers Pratiquer (24 déc. 2026)
+
+### Fait
+- **Catalogue `#outils`** (`v3/outils.js`, `v3/outils.css`, socle `v3/univers.js`) : bandeau, **outil phare** (Prioriser une vulnérabilité : aperçu, fiche niveau · durée · sortie · format, bouton principal), recherche et filtres par thème et par niveau (compteur annoncé, message si rien ne correspond ; le thème reste partagé avec la bibliothèque et les jeux par la clé existante `cyber-nav`), **9 cartes** avec un aperçu SVG au trait du résultat (matrice, échelle, jauge, radar, chronologie, document, liste ; pas de fausse capture), « Vous obtenez », niveau et durée F3 ; **2 labos** (mots de passe, 3D) en lignes, avec le lien vers `#pratiquer/simulations` (V3-29).
+- **Gabarit commun** (`v3/outil.js` + `v3/outil.css`, textes `v3/outil-fr.js` / `v3/outil-en.js`, remplace `v2/outil.js`, supprimé) : en-tête avec intro en trois points (à quoi ça sert, ce que vous obtenez, rien n'est envoyé) ; Essayer en mode simple avec valeurs d'exemple fictives et bouton « Partir d'un exemple fictif » ; options avancées repliées (`details`, ouvertes d'elles-mêmes si elles portent une valeur) pour Vulnérabilités (EPSS ; automatisation et impact), Risques (actif, responsable, action, risque résiduel) et Diagnostic (nom de la structure) ; Résultat avec **verdict d'abord** (région annoncée), visualisation, copie du résultat (presse-papiers, sinon texte sélectionné), détails techniques ; Comprendre ; Que faire maintenant ; contenus liés ; états vide, erreur liée au champ, calcul (`aria-busy`) et succès (V3-28).
+- **Modes d'affichage** : matrice (risques), échelle P4→P0 (vulnérabilités), jauge 0-100 bits (mot de passe), échelles F→A+ et F→A (en-têtes, email), radar (diagnostic, hygiène), chronologie (labo, radiographie), document (plan), maquette (3D, toujours chargée au clic, vue simple sans 3D), liste (récupération). Apparition du verdict, jauge, radar, matrice et chronologie en transform / opacity, coupées sous `prefers-reduced-motion`. Dessins, copie et animations dans `v3/outil-plus.js` (≈ 2,5 Ko gzip) chargé après l'affichage, jamais à l'ouverture.
+- **Responsive** : dès 1 024 px saisie 7/12 et résultat 5/12 collé (s'il tient en hauteur) ; en dessous, barre d'action collée (désormais aussi pour le labo) et lien « Voir le résultat » ; intro dépliée et en 3 colonnes dès 768 px, repliée en une ligne « À quoi sert cet outil » en dessous ; tableaux défilants avec ombre d'indice ; cibles de 44 px.
+- **Calculs et textes relus par le CISO inchangés** : 41 scénarios fixes par langue (12 outils) donnent un verdict, des actions, un résultat et une explication identiques à 42898e4 ; 55 fonctions de calcul et cœurs comparés au texte près ; `calc-prio.js`, `cvss4.js`, `calc-mdp.js`, `lab-worker.js`, `scene3d.js` intacts ; tests unitaires des cœurs email, diagnostic et plan écrits avant la refonte (870702f).
+- **Poids** : textes des gros outils déplacés tels quels dans des fichiers par langue ; `v2/vulns.css` et `v2/outils-perso.css` sur les jetons V3 (plus de `v2/tokens.css` sur les outils) ; règles des risques sorties de `style.css` (`outil-risques.css`) ; commentaires d'une ligne retirés des fichiers d'outil.
+- **Correctif** : sur l'accueil, la carte de l'outil mot de passe affichait le titre « Pour pratiquer » (clés `pT/pL` en double, renommées `prT/prL`).
+- **Pages statiques** : les 12 outils et le catalogue régénérés avec `v3/outil.css` / `v3/outils.css`, lisibles sans JS (intro, mode d'emploi).
+- Aucune clé de stockage nouvelle ; service worker inchangé (chaque outil ouvert une fois reste servi hors ligne) ; aucune requête réseau ajoutée ; CSP inchangée.
+
+### Poids à l'ouverture (gzip niveau 9, méthode de `qa/v3-contenus-check.mjs`, 42898e4 → lot 6)
+| Page | FR | EN |
+|---|---|---|
+| Accueil | 62 920 → **62 841** (-79) | 74 698 → **74 450** (-248) |
+| `#pratiquer` | 74 482 → **74 017** (-465) | 86 260 → **85 626** (-634) |
+| `#outils` | 74 659 → **72 745** (-1914) | 86 268 → **84 354** (-1914) |
+| `#outil-risques` | 77 252 → **77 103** (-149) | 89 030 → **88 472** (-558) |
+| `#outil-vulns` | 99 212 → **96 316** (-2896) | 110 990 → **107 510** (-3480) |
+| `#outil-mdp` | 82 786 → **82 417** (-369) | 94 338 → **93 696** (-642) |
+| `#outil-entetes` | 96 894 → **92 756** (-4138) | 108 672 → **103 572** (-5100) |
+| `#outil-diagnostic` | 88 992 → **88 680** (-312) | 100 033 → **99 479** (-554) |
+| `#outil-email` | 98 203 → **93 036** (-5167) | 109 981 → **103 701** (-6280) |
+| `#outil-radiographie` | 99 190 → **97 821** (-1369) | 110 968 → **109 046** (-1922) |
+| `#outil-plan` | 88 372 → **88 206** (-166) | 99 357 → **98 946** (-411) |
+| `#outil-recuperation` | 77 600 → **77 350** (-250) | 89 378 → **88 881** (-497) |
+| `#outil-hygiene` | 79 305 → **79 012** (-293) | 91 083 → **90 543** (-540) |
+| `#outil-labo` | 83 472 → **82 950** (-522) | 95 250 → **94 481** (-769) |
+| `#outil-3d` | 80 879 → **80 464** (-415) | 92 384 → **91 725** (-659) |
+
+Les 66 routes contrôlées sont toutes au plus à leur poids de 42898e4, en FR et en EN. Marge la plus serrée : `#outil-risques` FR (−149 octets). Compléments `v3/outil-plus.js` + `.css` (≈ 2,5 Ko gzip) chargés après l'affichage, hors mesure.
+
+### Tests du lot 6
+`qa/v3-outils-check.mjs` ajouté à `qa/all.sh` (chargement et balises ; catalogue FR et EN ; structure du gabarit sur les 12 outils FR et EN ; mode simple / avancé, exemple fictif, états, copie, visualisations ; 41 scénarios identiques à 42898e4 ; calculs et textes déplacés identiques ; réseau et 3D au clic ; mouvement ; CSS ; poids des 66 routes ; pages statiques ; stockage, hors ligne, mots interdits, erreurs JS). Anciens contrôles adaptés avec une note « lot 6 de la V3 » dans chaque fichier : `r8`, `f3`, `f3b`, `f6`, `lot0bis`, `v3-shell`, `v3-accueil` ; tests unitaires `i18n`, `radiographie`, `risques`. `bash qa/all.sh` : tout vert (36 contrôles et 12 fichiers de tests unitaires).
+
+### Reste à faire (lot 6)
+- [ ] À 360 × 740, l'intro repliée et le mode simple font passer la première question du Diagnostic et le premier compte de la Récupération sous le premier écran estimé (`qa/f6-check.mjs`, noté et non exigé ; exigé et vert à 500 × 900). À revoir sur un vrai téléphone.
+- [ ] Revue visuelle réelle (360, 390, 768, 1 280, 1 440 px, clair et sombre) des 12 outils et du catalogue, animations, lecteur d'écran : aucun navigateur (Q1, Q2).
+
+### Ce qui n'a pas pu être vérifié
+Aucun rendu vu : grille 7/5, résultat collé, aperçus SVG, animations, débordements réels à 360 px. Responsive, cibles et mouvement contrôlés seulement par les règles CSS et jsdom.
 
 ## Lot 5 — Contenus, univers Comprendre (24 déc. 2026)
 

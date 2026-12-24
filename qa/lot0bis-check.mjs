@@ -234,7 +234,8 @@ for (const lang of ['fr', 'en']) {
   vm.createContext(c2); try { vm.runInContext(fs.readFileSync(path.join(SITE, 'tool-email.js'), 'utf8'), c2); } catch (e) {}
   const E = c2.EmailAuthCore;
   ok(E && /IP_ADDRESS/.test(E.spf('v=spf1 ptr ~all').suggest) && E.spf('v=spf1 a mx ptr ?all').suggest === 'v=spf1 a mx ~all' && E.spf('v=spf1 -all').suggest === '', `0B-13 SPF : « v=spf1 ptr ~all » → « ${E && E.spf('v=spf1 ptr ~all').suggest} » ; autres propositions inchangées`);
-  const te = fs.readFileSync(path.join(SITE, 'tool-email.js'), 'utf8');
+  /* lot 6 de la V3 : les textes de l'outil Email sont dans tool-email-fr.js et tool-email-en.js (chargés dans leur seule langue) */
+  const te = ['tool-email.js', 'tool-email-fr.js', 'tool-email-en.js'].filter(f => fs.existsSync(path.join(SITE, f))).map(f => fs.readFileSync(path.join(SITE, f), 'utf8')).join('\n');
   ok(/sugIp: 'Remplacez IP_ADDRESS/.test(te) && /sugIp: 'Replace IP_ADDRESS/.test(te), '0B-13 note FR et EN sous la proposition');
 
   /* pages statiques */

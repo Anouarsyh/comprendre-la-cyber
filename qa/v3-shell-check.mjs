@@ -289,7 +289,8 @@ function opener(dir) {
   ok(!/barre latérale|sidebar|Terminal/.test(P) && /'cyber-nav': 'Thème choisi dans le filtre/.test(P) && /'cyber-nav': 'Topic chosen in the catalogue filter/.test(P), '12 Confidentialité : « cyber-nav » (filtre des catalogues) et « cyber-theme » (Clair, Sombre, Auto) décrites en FR et en EN');
   const B = await boot('fr', 'accueil');
   for (const r of ['articles', 'comprendre', 'pratiquer', 'outils']) await B.go(r);
-  B.d.querySelector('.c-cat-chip[data-th="comptes"]') && B.d.querySelector('.c-cat-chip[data-th="comptes"]').click(); await sleep(20);
+  /* lot 6 de la V3 : #outils est le catalogue V3 (filtres .cc-filtre), qui garde le thème partagé dans la même clé cyber-nav */
+  const chip = B.d.querySelector('.c-cat-chip[data-th="comptes"], .cc-filtres[data-f="th"] .cc-filtre[data-v="comptes"]'); if (chip) chip.click(); await sleep(20);
   const keys = Object.keys(B.w.localStorage), described = [...P.matchAll(/'(cyber-[\w-]+)':/g)].map(m => m[1]);
   ok(keys.every(k => described.includes(k)) && JSON.parse(B.w.localStorage.getItem('cyber-nav') || '{}').sj === 'comptes', `12 clés écrites (${keys.join(', ')}) toutes décrites ; filtre par thème des catalogues mémorisé dans cyber-nav`);
   B.w.close();

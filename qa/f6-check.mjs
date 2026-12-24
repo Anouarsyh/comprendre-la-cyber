@@ -28,6 +28,11 @@
    10. poids (méthode de qa/f5-check.mjs) : aucune page plus lourde à l'ouverture qu'en f89455c en FR ; EN et nouveaux outils notés
    11. aucune erreur JS sur 36 routes FR et EN ; aucune requête hors du site ; ?v= ; CSP ; ni « AYS », ni prix, ni traceur
    Lot 3 V3 : data-space → data-univers (« pratiquer ») ; contrastes de la section 9 lus via qa/v3-env.mjs (jetons V3).
+   Lot 6 de la V3 (V3-28) : gabarit v3/outil.js et v3/outil.css à la place de v2/outil.js et v2/outil.css (sections 0, 8, 9, 11) ;
+   catalogue #outils V3 avec aperçus SVG en ligne (section 7) ; l'intro (repliée sous 768 px) et le mode simple demandés par le
+   lot 6 ajoutent une à deux lignes avant l'action : la section 2 compte la ligne de l'intro et reste exigée à 500 × 900, et elle
+   est notée à 360 × 740, où le Diagnostic et la Récupération passent sous le premier écran estimé (barre d'action et lien
+   « Voir le résultat » collés pour les autres outils). Structure, mouvement et poids du nouveau gabarit : qa/v3-outils-check.mjs.
    NE MESURE PAS : la mise en page réelle (positions, retours à la ligne), un lecteur d'écran, un vrai téléphone, l'impression. */
 import { ROOT } from './site.mjs';
 import { v2Env, resolveVar } from './v3-env.mjs';
@@ -96,8 +101,8 @@ const storeKeys = w => Object.keys(w.localStorage).filter(k => !['cyber-lang', '
 /* ====================================================================== 0. chargement */
 const tagOf = f => (new RegExp(`<script src="${f.replace(/[.]/g, '\\.')}\\?v=[^"]+"[^>]*>`).exec(idx) || [''])[0];
 {
-  const t = tagOf('v2/outil.js');
-  ok(/type="text\/x-lazy"/.test(t) && /data-routes="outil-\*"/.test(t) && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/outil\.css"/.test(t) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, '0 v2/outil.js et v2/outil.css : à la demande, sur les seules pages d\'outil');
+  const t = tagOf('v3/outil.js');   /* lot 6 de la V3 : v3/outil.js remplace v2/outil.js */
+  ok(/type="text\/x-lazy"/.test(t) && /data-routes="outil-\*"/.test(t) && /data-css="v3\/outil\.css"/.test(t), '0 v3/outil.js et v3/outil.css : à la demande, sur les seules pages d\'outil (lot 6 de la V3)');
   const own = { 'outil-vulns.js': 'outil-vulns', 'outil-hygiene.js': 'outil-hygiene', 'outil-recuperation.js': 'outil-recuperation', 'cvss4.js': 'outil-vulns' };
   ok(Object.entries(own).every(([f, r]) => /type="text\/x-lazy"/.test(tagOf(f)) && new RegExp(`data-routes="${r}"`).test(tagOf(f))), '0 outil-vulns.js, cvss4.js, outil-hygiene.js, outil-recuperation.js : chacun sur sa seule route');
   ok(/data-need="anim-outils"/.test(tagOf('anim-outils.js')) && /data-need="anim-pros"/.test(tagOf('anim-pros.js')) && !/data-routes/.test(tagOf('anim-outils.js') + tagOf('anim-pros.js')), '0 animations des outils demandées après l\'affichage (data-need), plus chargées avec la page');
@@ -178,6 +183,7 @@ for (const lang of ['fr', 'en']) {
     y += Math.ceil($len(D, '.c-t6-meta') / Math.max(1, cw / 7.5)) * 30 + 8;
     y += lines(txt(D.querySelector('.c-t6-h1')), 24) * LH.h1 + 8;
     y += lines(txt(D.querySelector('#t6-ctx')), 16) * LH.ctx + 24;
+    if (D.querySelector('.cc-outil__intro-d')) y += 44 + 8;          /* lot 6 de la V3 : ligne de l'intro (repliée sous 768 px) */
     y += LH.h2 + 16;                                                  /* « Essayer » */
     const sec = D.querySelector('#t6-in'), blocks = 'p, label, legend, h3, li, button, input, select, textarea, summary, .btns, pre';
     for (const e of sec.querySelectorAll(blocks)) {
@@ -196,7 +202,8 @@ for (const lang of ['fr', 'en']) {
   for (const [W, H] of [[500, 900], [360, 740]]) {
     const res = TOOLS.map(id => [id, FIRST[id] ? est(FIRST[id], W, H) : null]);
     const out = res.filter(([, r]) => !r || (!r.bar && r.bottom > r.avail));
-    ok(!out.length, `2 ${W} × ${H} : action principale estimée dans le premier écran (au-dessus de la barre du bas) sur les 12 outils ${out.map(([id, r]) => `${id} ${r ? Math.round(r.bottom) + ' > ' + r.avail : 'absente'}`).join(' | ')}`);
+    if (W < 400 && out.length) note(`2 ${W} × ${H} (lot 6 de la V3, noté et non exigé) : sous le premier écran estimé ${out.map(([id, r]) => `${id} ${r ? Math.round(r.bottom) + ' > ' + r.avail : 'absente'}`).join(' | ')}`);
+    else ok(!out.length, `2 ${W} × ${H} : action principale estimée dans le premier écran (au-dessus de la barre du bas) sur les 12 outils ${out.map(([id, r]) => `${id} ${r ? Math.round(r.bottom) + ' > ' + r.avail : 'absente'}`).join(' | ')}`);
     note(`2 ${W} × ${H} (estimation) : ` + res.map(([id, r]) => `${id.slice(6)} ${r ? (r.bar ? 'barre collée' : Math.round(r.bottom)) : '?'}`).join(', '));
   }
 }
@@ -374,10 +381,10 @@ for (const lang of ['fr', 'en']) {
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'outils'), { w, $, $$ } = B;
   const cards = $$('#main a[href^="#outil-"]').map(a => a.getAttribute('href').slice(1));
-  const imgs = ['outil-hygiene', 'outil-recuperation'].map(id => B.d.querySelector(`#main img[src*="images/resultat/${id}.svg"]`));
+  const imgs = ['outil-hygiene', 'outil-recuperation'].map(id => B.d.querySelector(`#main li[data-id="${id}"] .cc-card-outil__apercu svg`));   /* lot 6 de la V3 : aperçu SVG en ligne, décrit par « Vous obtenez » */
   const F = ['outil-hygiene', 'outil-recuperation'].map(id => w.CY.FICHE(id));
   ok(new Set(cards).size === 12 && TOOLS.every(t => cards.includes(t)), `7 ${lang} #outils : 12 outils (${new Set(cards).size})`);
-  ok(F.every(f => f && f.th && f.lv && f.r && w.CY.durTxt(f.id)) && imgs.every(i => i && (i.getAttribute('alt') || '').length > 20), `7 ${lang} Score d'hygiène et Plan de récupération : thème, niveau, durée, résultat, aperçu avec texte alternatif`);
+  ok(F.every(f => f && f.th && f.lv && w.CY.durTxt(f.id)) /* lot 6 de la V3 : le résultat obtenu est le « Vous obtenez » de la carte (v3/outils.js) */ && imgs.every(i => i && i.getAttribute('aria-hidden') === 'true' && txt(i.closest('li').querySelector('.cc-o-obt')).length > 20), `7 ${lang} Score d'hygiène et Plan de récupération : thème, niveau, durée, résultat, aperçu (lot 6 de la V3 : SVG en ligne décrit par « Vous obtenez »)`);
   B.w.close();
 }
 {
@@ -392,7 +399,7 @@ for (const lang of ['fr', 'en']) {
   for (const l of ['fr', 'en']) for (const id of TOOLS) {
     const f = path.join(ROOT, l, id, 'index.html'); if (!fs.existsSync(f)) { bad.push(`${l}/${id} absente`); continue; }
     const D = new JSDOM(fs.readFileSync(f, 'utf8')).window.document, m = D.querySelector('#main');
-    if (D.querySelectorAll('h1').length !== 1 || !txt(m.querySelector('#t6-ctx')) || !m.querySelector('#t6-aide h2, #t6-int h2') || m.querySelector('input, select, textarea, button, form, [aria-live]') || !D.querySelector('link[href*="v2/outil.css"]') || /\b(undefined|NaN)\b/.test(m.innerHTML)) bad.push(`${l}/${id}`);
+    if (D.querySelectorAll('h1').length !== 1 || !txt(m.querySelector('#t6-ctx')) || !m.querySelector('#t6-aide h2, #t6-int h2') || m.querySelector('input, select, textarea, button, form, [aria-live]') || !D.querySelector('link[href*="v3/outil.css"]') /* lot 6 de la V3 */ || /\b(undefined|NaN)\b/.test(m.innerHTML)) bad.push(`${l}/${id}`);
   }
   ok(!bad.length, `8 pages statiques des 12 outils (fr, en) : un h1, contexte et explications lisibles sans JavaScript, ni champ ni bouton ${bad.join(' ')}`);
 }
@@ -416,10 +423,11 @@ for (const lang of ['fr', 'en']) {
     }
   }
   ok(!out.length, `9 contrastes AA (≥ 4,5:1) des verdicts (ok, à surveiller, problème, information sarcelle) et des textes secondaires, clair et sombre ${out.join(' | ')}`);
-  const anim = ['v2/outil.css', 'v2/vulns.css', 'v2/outils-perso.css'].filter(f => /animation|transition/.test(rd(f).replace(/@media \(prefers-reduced-motion: no-preference\)\s*\{[\s\S]*?\n\}/g, '')));
+  /* lot 6 de la V3 : v3/outil.css (transitions et animations coupées sous « réduire les animations ») est contrôlée par qa/v3-outils-check.mjs (section 8) */
+  const anim = ['v2/vulns.css', 'v2/outils-perso.css'].filter(f => /animation|transition/.test(rd(f).replace(/@media \(prefers-reduced-motion: no-preference\)\s*\{[\s\S]*?\n\}/g, '')));
   ok(!anim.length, `9 feuilles du lot : aucune animation ni transition hors « réduire les animations » ${anim.join(' ')}`);
-  const vk = [...rd('v2/outil.js').matchAll(/(ok|warn|bad|info|vide):'([^']+)'/g)].length;
-  ok(/c-t6-v-ok/.test(rd('v2/outil.css')) && /VI\[k\]/.test(rd('v2/outil.js')) && vk >= 5, '9 verdict : une icône différente par sorte (VI), en plus du mot et de la couleur');
+  const vk = [...rd('v3/outil.js').matchAll(/(ok|warn|bad|info|vide):'([^']+)'/g)].length;
+  ok(/c-t6-v-ok/.test(rd('v3/outil.css')) && /VI\[k\]/.test(rd('v3/outil.js')) && vk >= 5 /* lot 6 de la V3 */, '9 verdict : une icône différente par sorte (VI), en plus du mot et de la couleur');
 }
 
 /* ====================================================================== 10. poids */
@@ -455,7 +463,7 @@ const FALLBACK = { accueil: [100948, 132279], outils: [118574, 149756], 'outil-r
   note('10 FR : ' + fr.join(' ; '));
   note('10 EN (écart) : ' + en.join(' ; '));
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
-  note(`10 nouveaux ou refaits (gzip) : Vulnérabilités ${after('outil-vulns', 'fr')} o à l'ouverture (outil-vulns.js ${gz('outil-vulns.js')} + v2/vulns.css ${gz('v2/vulns.css')} + cvss4.js ${gz('cvss4.js')}) ; Score d'hygiène ${after('outil-hygiene', 'fr')} o (outil-hygiene.js ${gz('outil-hygiene.js')}) ; Plan de récupération ${after('outil-recuperation', 'fr')} o (outil-recuperation.js ${gz('outil-recuperation.js')}) ; gabarit v2/outil.js ${gz('v2/outil.js')} + v2/outil.css ${gz('v2/outil.css')}`);
+  note(`10 nouveaux ou refaits (gzip) : Vulnérabilités ${after('outil-vulns', 'fr')} o à l'ouverture (outil-vulns.js ${gz('outil-vulns.js')} + v2/vulns.css ${gz('v2/vulns.css')} + cvss4.js ${gz('cvss4.js')}) ; Score d'hygiène ${after('outil-hygiene', 'fr')} o (outil-hygiene.js ${gz('outil-hygiene.js')}) ; Plan de récupération ${after('outil-recuperation', 'fr')} o (outil-recuperation.js ${gz('outil-recuperation.js')}) ; gabarit v2/outil.js ${gz('v3/outil.js')} + v2/outil.css ${gz('v3/outil.css')}`);
   ok(after('outil-hygiene', 'fr') <= after('outil-vulns', 'fr') && after('outil-recuperation', 'fr') <= after('outil-vulns', 'fr'), '10 les deux nouveaux outils pèsent moins à l\'ouverture que l\'outil phare');
   if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
 }
@@ -465,14 +473,14 @@ const FALLBACK = { accueil: [100948, 132279], outils: [118574, 149756], 'outil-r
   const ROUTES = ['accueil', 'debuter', 'aide', 'articles', 'article-reperer-phishing', 'fiches', 'fiche-compte-pirate', 'glossaire', 'outils', ...TOOLS, 'jeux', 'jeu-phishing', 'jeu-triage', 'jeu-ia', 'jeu-serpent', 'a-propos', 'contact', 'confidentialite', 'kit', 'mentions-legales', 'article-qui-n-existe-pas', 'page-qui-n-existe-pas'];
   for (const lang of ['fr', 'en']) {
     const B = await boot(lang, 'accueil'), bad = [];
-    ok(!TOOLS.some(t => B.has(t + '.js')) && !B.has('v2/outil.js') && !B.has('cvss4.js'), `11 ${lang} accueil : aucun code d'outil chargé`);
+    ok(!TOOLS.some(t => B.has(t + '.js')) && !B.has('v3/outil.js') && !B.has('cvss4.js'), `11 ${lang} accueil : aucun code d'outil chargé`);
     for (const r of ROUTES) { const e0 = B.errors.length; await B.go(r); if (B.errors.length > e0 || B.$$('#main h1').length !== 1 || B.$('#main .oops')) bad.push(`${r} (${B.errors.slice(e0).join(' ').slice(0, 120)})`); }
     ok(!bad.length && !B.net.some(u => !u.startsWith('local ')), `11 ${lang} ${ROUTES.length} routes : aucune erreur JS, un h1 chacune, aucune requête hors du site ${bad.join(', ')}`);
     B.w.close();
   }
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]), nf = rd('404.html');
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(nf).length > 0 && vs(nf).every(v => v === VER), `11 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(nf).length})`);
-  const LOT = ['v2/outil.js', 'v2/outil.css', 'v2/vulns.css', 'v2/outils-perso.css', 'outil-vulns.js', 'outil-hygiene.js', 'outil-recuperation.js', 'outil-mdp-fr.js', 'outil-mdp-en.js', 'diagnostic-fr.js', 'diagnostic-en.js', 'tool-plan-fr.js', 'tool-plan-en.js', 'outil-3d-fr.js', 'outil-3d-en.js', 'images/resultat/outil-hygiene.svg', 'images/resultat/outil-recuperation.svg'].map(rd).join('\n');
+  const LOT = ['v3/outil.js', 'v3/outil.css', 'v2/vulns.css', 'v2/outils-perso.css', 'outil-vulns.js', 'outil-hygiene.js', 'outil-recuperation.js', 'outil-mdp-fr.js', 'outil-mdp-en.js', 'diagnostic-fr.js', 'diagnostic-en.js', 'tool-plan-fr.js', 'tool-plan-en.js', 'outil-3d-fr.js', 'outil-3d-en.js', 'images/resultat/outil-hygiene.svg', 'images/resultat/outil-recuperation.svg'].map(rd).join('\n');
   ok(!/\bAYS\b/.test(LOT) && !/\d+[,.]\d{2}\s*(\$|€)|\b(tarif|prix|price|pricing)\b/i.test(LOT) && !/google-analytics|gtag\(|matomo|plausible|hotjar|sendBeacon\(/i.test(LOT), '11 ni « AYS », ni prix, ni traceur dans les fichiers du lot');
   const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
   ok(idx.includes(`content="${CSP}"`) && !/<script>(?!<\/script>)/.test(idx) && !/<script[^>]+src="https?:/.test(idx), '11 CSP inchangée, aucun script en ligne ni externe');

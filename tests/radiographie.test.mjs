@@ -12,7 +12,9 @@ assert.ok(X && typeof X.analyse === 'function', 'MailXray.analyse is exposed');
 /* 2) le fichier complet avec un CY minimal, pour tester le rendu HTML (échappement) */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fakeCY = {LANG: 'fr', $: () => null, esc, head: () => '', route(){}};
-const ui = {TextDecoder, TextEncoder, CY: fakeCY, window: {CY: fakeCY}, matchMedia: () => ({matches: true})}; vm.createContext(ui); vm.runInContext(src, ui);
+/* lot 6 de la V3 : les textes de l'outil sont dans tool-radiographie-fr.js et tool-radiographie-en.js (chargés avec le fichier) */
+const ui = {TextDecoder, TextEncoder, CY: fakeCY, window: {CY: fakeCY}, matchMedia: () => ({matches: true})}; vm.createContext(ui);
+['tool-radiographie-fr.js', 'tool-radiographie-en.js'].forEach(f => vm.runInContext(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ui)); vm.runInContext(src, ui);
 const UIX = fakeCY.mailXray;
 assert.ok(UIX && typeof UIX.resultHtml === 'function', 'CY.mailXray.resultHtml is exposed');
 
