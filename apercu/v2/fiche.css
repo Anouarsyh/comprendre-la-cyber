@@ -1,0 +1,31 @@
+/* v2/fiche.css · lot F5 : fiche mémo à l'écran (memo.js), chargée avec elle après v2/lire.css (en-tête de lecture commun) ;
+   impression : pro.css (« Impression »). Jetons de v2/tokens.css seulement, tout sous .v2 (qa/f1-check.mjs). */
+.v2 :is(.mm-items, .mm-more ul) { margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.v2 :is(.mm-b h2, .mm-more h2) { font-family: var(--font-ui); font-size: var(--fs-24); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); text-wrap: balance; }
+.v2 .mm-more a:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v2 .mm-sub { margin: var(--s-0); font-size: var(--fs-14); font-weight: var(--fw-gras); color: var(--text-2); }
+.v2 .mm-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-24); margin: var(--s-8) var(--s-0) var(--s-0); }
+.v2 .mm-print .i { width: 20px; height: 20px; }
+.v2 :is(.mm-ph, .mm-pf, .mm-u) { display: none; }
+.v2 .mm-wrap { max-width: var(--lecture-max); }
+.v2 .mm-blocks { display: grid; gap: var(--s-32); }
+.v2 .mm-b h2 { margin: var(--s-0) var(--s-0) var(--s-16); font-size: var(--fs-20); }
+.v2 .mm-items { display: grid; gap: var(--s-8); }
+.v2 .mm-items li { position: relative; padding: var(--s-16) var(--s-16) var(--s-16) var(--s-48); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); font-size: var(--fs-16); line-height: var(--lh-ui); }
+.v2 ul.mm-items:not(.mm-warn) li::before { content: ""; position: absolute; left: var(--s-16); top: var(--s-24); width: 12px; height: 7px; border-left: var(--trait-fort) solid var(--accent); border-bottom: var(--trait-fort) solid var(--accent); transform: translateY(-50%) rotate(-45deg); }
+.v2 :is(.mm-no, .mm-ic) { position: absolute; left: var(--s-16); top: var(--s-16); display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-rond); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-12); font-weight: var(--fw-fort); line-height: 1; }
+.v2 .mm-ic { background: var(--warn-bg); border: var(--trait) solid var(--warn-line); color: var(--warn); }
+.v2 .mm-pre { margin: var(--s-0); padding: var(--s-16); border-left: var(--trait-fort) solid var(--accent); border-radius: var(--r-ctl); background: var(--accent-soft); font-size: var(--fs-16); line-height: var(--lh-ui); }
+.v2 .mm-key { display: grid; gap: var(--s-4); margin: var(--s-32) var(--s-0) var(--s-0); padding: var(--s-16) var(--s-24); border: var(--trait) solid var(--accent-line); border-top: var(--trait-fort) solid var(--accent); border-radius: var(--r); background: var(--accent-soft); font-size: var(--fs-16); font-weight: var(--fw-gras); line-height: var(--lh-ui); }
+.v2 .mm-key b { font-size: var(--fs-13); color: var(--accent); }
+.v2 .mm-more { margin-top: var(--s-32); }
+.v2 .mm-more h2 { margin: var(--s-0) var(--s-0) var(--s-8); font-size: var(--fs-16); }
+.v2 .mm-more ul { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.v2 .mm-more a { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); padding: var(--s-4) var(--s-16); border: var(--trait) solid var(--line-field); border-radius: var(--r-ctl); background: var(--surface); color: var(--text); font-size: var(--fs-14); text-decoration: none; }
+.v2 .mm-more a:hover { background: var(--bg-3); }
+.v2 .mm-how { margin: var(--s-24) var(--s-0) var(--s-0); font-size: var(--fs-14); color: var(--text-2); }
+
+@media (max-width: 767px) {
+  .v2 .mm-act .c-cta { width: 100%; }
+}
+@media (forced-colors: active) { .v2 .mm-items li { border-color: CanvasText; } }

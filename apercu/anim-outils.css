@@ -1,0 +1,70 @@
+/* Lot jeux 2 : animations des outils (anim-outils.js). Variables du thème uniquement. */
+.ao{margin-top:40px}
+.ao-fig{margin:14px 0 0;padding:14px}
+.ao-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.ao-bar{margin-top:10px}
+.ao svg text{font:500 13px var(--mono);fill:var(--ink)}
+.ao-lane{stroke:var(--line2);stroke-width:2;stroke-dasharray:4 6}
+.ao-notes{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
+.ao-notes li+li{margin-top:4px}
+
+/* 1. email */
+.ao-src rect{fill:var(--panel);stroke:var(--line2)}
+.ao-src1 rect{stroke:var(--amber)}
+.ao-gate{fill:color-mix(in srgb,var(--a1) 8%,transparent);stroke:var(--line2)}
+.ao svg .ao-gate-t{font-weight:600;fill:var(--mute)}
+.ao-mk circle{fill:var(--bg);stroke:var(--line2);stroke-width:1.5}
+.ao-mk text{font-weight:700}
+.ao-mk.pass circle{fill:color-mix(in srgb,var(--green) 22%,var(--bg));stroke:var(--green)}
+.ao-mk.fail circle{fill:color-mix(in srgb,var(--red) 22%,var(--bg));stroke:var(--red)}
+.ao-mk.none circle{stroke:var(--faint);stroke-dasharray:3 3}
+.ao-dest rect{fill:var(--card);stroke:var(--line2);stroke-width:1.5}
+.ao-dest.hit-l rect{stroke:var(--green);stroke-width:2.5}
+.ao-dest.hit-s rect{stroke:var(--amber);stroke-width:2.5;fill:color-mix(in srgb,var(--amber) 12%,var(--card))}
+.ao-dest.hit-l.hit-s rect{stroke:var(--red)}
+.ao-env rect{fill:var(--card);stroke:var(--green);stroke-width:2}
+.ao-env path{fill:none;stroke:var(--green);stroke-width:1.6}
+.ao-env1 rect,.ao-env1 path{stroke:var(--amber)}
+.ao-env.gone{opacity:.35}
+.ao-mail-sum{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ao-mail-sum li,.ao-race-sum li{padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:var(--r-s);background:var(--card)}
+.ao-mail-sum .ao-l1{border-left-color:var(--amber)}
+
+
+/* 2. labo */
+.ao-race-ex [aria-pressed=true]{border-color:var(--a2);box-shadow:inset 0 0 0 1px var(--a2)}
+.ao-axis{stroke:var(--line2);stroke-width:1.5}
+.ao-tk{stroke:var(--line2)}
+.ao-mark{stroke:var(--faint);stroke-dasharray:3 4}
+.ao svg .ao-mark-t{fill:var(--mute);font-size:12px}
+.ao svg .ao-rl{font-weight:600;font-size:12px}
+.ao-trail{stroke-width:6;stroke-linecap:round}
+.ao-t0{stroke:color-mix(in srgb,var(--red) 55%,transparent)}
+.ao-t1{stroke:color-mix(in srgb,var(--green) 55%,transparent)}
+.ao-run{stroke:var(--bg);stroke-width:2}
+.ao-r0{fill:var(--red)}
+.ao-r1{fill:var(--green)}
+.ao svg .ao-val{font-weight:600;font-size:12px}
+.ao-race-sum{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ao-race-sum .ao-l0{border-left-color:var(--red)}
+
+/* 3. risques */
+.ao-rel{position:relative}
+.ao-risk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0}
+.ao-risk.on{opacity:1}
+.ao-ar-l{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.ao-ar-h{fill:var(--ink)}
+.ao-ar-h.hide{display:none}
+.ao-ar-o{fill:var(--ink)}
+.ao-ar-r{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:5 4}
+.ao-risk.same .ao-ar-l{display:none}
+.ao-risk-leg{margin:10px 0 0;font:500 13px var(--mono);color:var(--mute)}
+
+@media (prefers-reduced-motion:no-preference){
+  .ao-mk circle,.ao-dest rect{transition:fill .3s,stroke .3s}
+  .ao-env{transition:opacity .4s}
+  .ao-env.moving rect{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a2) 60%,transparent))}
+  .ao-risk{transition:opacity .3s}
+}
+@media (max-width:560px){.ao-fig{padding:8px}.ao svg text,.ao svg .ao-mark-t,.ao svg .ao-val{font-size:17px}.ao svg .ao-rl{font-size:14px}}
+@media print{.ao-bar,.ao-race-ex{display:none}}

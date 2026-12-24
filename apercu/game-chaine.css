@@ -1,0 +1,57 @@
+/* =========================================================
+   « Arrêtez la chaîne d’attaque » (game-chaine.js) : le plan de la PME,
+   en schéma SVG ou en 3D sur demande. Le jeu lui-même garde ses styles
+   (.chain, .choices dans style.css). Uniquement des jetons de thème.
+   ========================================================= */
+.gc-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.gc-play{min-width:0}
+.gc-map{position:sticky;top:84px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.gc-map-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.gc-map-h h2{font-size:18px;margin:0}
+.gc-lead{margin:6px 0 10px}
+.gc-view{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:var(--r-pill);background:var(--panel)}
+.gc-view[hidden],.gc-view button[hidden]{display:none}
+.gc-view button{border:0;background:none;color:var(--mute);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:var(--r-pill);min-height:36px;box-shadow:none}
+.gc-view button:hover{transform:none;color:var(--ink);background:none;box-shadow:none}
+.gc-view button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.gc-view button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+.gc-stage{position:relative;aspect-ratio:360/172;width:100%;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,var(--glow1),transparent 65%),var(--panel);overflow:hidden}
+.gc-stage.is3d{aspect-ratio:4/3;touch-action:pan-y}
+.gc-stage:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.gc-flat{position:absolute;inset:0;display:grid;place-items:center;padding:6px}
+.gc-flat[hidden]{display:none}
+.gc-svg{width:100%;height:100%}
+.gc-svg text{font:600 7.5px var(--sans);fill:var(--mute)}
+.gc-zone{fill:color-mix(in srgb,var(--a1) 7%,transparent);stroke:var(--line2)}
+.gc-svg .gc-zn{font:600 7px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.gc-link{stroke:var(--line2);stroke-width:1.2;stroke-dasharray:2 3}
+.gc-atk{stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.gc-halt{fill:var(--green);stroke:var(--bg);stroke-width:1.5}
+.gc-wall{stroke:var(--amber);stroke-width:5;stroke-linecap:round}
+.gc-svg .gc-num{font:700 8px var(--mono);fill:var(--mute)}
+.gc-svg .gc-num.ok{fill:var(--green)}.gc-svg .gc-num.ko{fill:var(--red)}
+.gc-node circle{fill:var(--a2);stroke:var(--bg);stroke-width:1.5}
+.gc-node.k-cloud circle{fill:var(--mute)}
+.gc-node.hit circle{fill:var(--red)}
+.gc-node.hit text{fill:var(--red)}
+.gc-cap{margin:10px 0 4px;font-weight:600}
+#gc-msg:empty,#gc-help[hidden]{display:none}
+/* étiquettes posées sur la scène 3D (mêmes classes que la page « Défenses en 3D ») */
+.gc-stage .d3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.gc-stage .d3-canvas:active{cursor:grabbing}
+.gc-stage .d3-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gc-stage .d3-tag{position:absolute;left:0;top:0;white-space:nowrap;font:600 10.5px/1.2 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line2);padding:2px 6px;border-radius:var(--r-pill);will-change:transform}
+.gc-stage .d3-tag.zone{font:500 9.5px/1.2 var(--mono);color:var(--mute);background:none;border:0}
+.gc-stage .d3-tag.bad{border-color:var(--red);color:var(--red)}
+.gc-stage .d3-tag.ok{border-color:var(--green);color:var(--green)}
+:root[data-theme=terminal] :is(.gc-map,.gc-stage){border-radius:6px}
+@media(max-width:1000px){.gc-wrap{grid-template-columns:minmax(0,1fr)}.gc-map{position:static}}
+@media(max-width:560px){.gc-stage .d3-tag{font-size:9px;padding:1px 5px}}
+/* mouvement : le trajet de l’attaque avance en pointillés, seulement si l’appareil ne demande pas moins de mouvement */
+@media(prefers-reduced-motion:no-preference){
+  .gc-svg.live .gc-atk{stroke-dasharray:6 4;animation:gcRun 1.2s linear 4}
+  .gc-svg.live .gc-wall{animation:gcUp .5s var(--ease-out,ease-out)}
+}
+@keyframes gcRun{to{stroke-dashoffset:-20}}
+@keyframes gcUp{from{opacity:0;stroke-width:1}}
+@media print{.gc-map{display:none}}

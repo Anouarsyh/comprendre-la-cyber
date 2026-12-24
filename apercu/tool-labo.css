@@ -1,0 +1,14 @@
+/* Labo de cassage de mots de passe (#outil-labo) · chargée à la demande avec lab.js (lazy.js, attribut data-css), jamais sur l'accueil.
+   Lot M2 : règles sorties de style.css telles quelles ; composants socle (boutons, champs, accordéons, barres) dans ui.css. */
+.lab-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lab-steps p{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.ls-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ls-bar{margin-bottom:4px}
+.ls-bar i{width:0}
+.lab-res{margin-top:20px}
+.hash{white-space:pre-wrap;word-break:break-all;padding:16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--a2)}
+.lab-prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.lab-prog div{padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.lab-prog dt{font-size:12px;color:var(--mute)}
+.lab-prog dd{margin:2px 0 0;font:600 14.5px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:480px){.lab-prog{grid-template-columns:minmax(0,1fr)}}

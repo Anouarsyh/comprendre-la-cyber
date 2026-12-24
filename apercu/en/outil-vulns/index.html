@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Which flaw should you fix first? · Understanding Cyber</title>
+<meta name="description" content="Enter the flaw’s CVSS 4.0 vector, what you know about its exploitation and your context: the priority and deadline appear straight away, with a line-by-line justification.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding Cyber">
+<meta property="og:title" content="Which flaw should you fix first?">
+<meta property="og:description" content="Enter the flaw’s CVSS 4.0 vector, what you know about its exploitation and your context: the priority and deadline appear straight away, with a line-by-line justification.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-vulns/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/outil.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Which flaw should you fix first?","description":"Enter the flaw’s CVSS 4.0 vector, what you know about its exploitation and your context: the priority and deadline appear straight away, with a line-by-line justification.","inLanguage":"en","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-vulns/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/outil-vulns/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-t6" data-space="pratique">
+<header class="c-t6-hd page-h"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../outils/">Tools</a></li><li><span aria-current="page">Which flaw should you fix first?</span></li></ol></nav><ul class="c-t6-meta" aria-label="About this tool"><li class="c-t6-fmt">Tool</li><li>Flaws and websites</li><li><span class="sr">Level: </span>Advanced</li><li>about 5 min</li></ul><h1 class="c-t6-h1">Which flaw should you fix first?</h1><p class="c-t6-ctx lead" id="t6-ctx">Enter the flaw’s CVSS 4.0 vector, what you know about its exploitation and your context: the priority and deadline appear straight away, with a line-by-line justification.</p></header>
+<section class="wrap st-cta" aria-label="Which flaw should you fix first?"><div class="st-cta-in"><p>This tool is interactive: it runs in your browser and sends nothing.</p><a class="btn" href="../../?lang=en#outil-vulns">Open the tool →</a></div></section>
+<div class="tp-st c-t6-st"><section class="c-t6-s c-t6-int" id="t6-int" aria-labelledby="t6-h-int"><h2 class="c-t6-h2" id="t6-h-int">Interpretation</h2><p class="lim">The site’s teaching model, not a standard: score = CVSS × exposure × criticality + exploitation bonus. An actively exploited flaw (for example listed in CISA’s KEV catalogue) never drops below priority 1 (7 days), even on the internal network: an attacker who is already inside uses it to move further. CISA requires US federal agencies to fix catalogue flaws within two weeks, with no distinction between the Internet and the internal network. If it is exploited and exposed to the Internet, it becomes urgent: a workaround right away, a fix within 24 to 72 hours, in the spirit of the “Act” decision in CISA’s SSVC tree. Each organisation sets its own deadlines.</p>
+   <h3>What the tool does not check</h3><ul><li>It fetches no data: not the NVD, not EPSS, not the KEV catalogue. The values are the ones you enter, as of the date you read them.</li><li>It knows neither the available fixes, nor your workarounds, nor your actual policy: the weights are those of a teaching model.</li><li>The deadlines are not legal obligations.</li></ul>
+   <h3>Understanding the signals</h3><dl class="c-vx-sig"><div><dt>CVSS</dt><dd>The Common Vulnerability Scoring System, maintained by FIRST (the international Forum of Incident Response and Security Teams), rates the technical severity of a flaw from 0 to 10: how it is reached, whether it needs privileges or a user click, what it allows. The base score does not know whether the flaw is exploited, or what the affected asset is worth.</dd></div><div><dt>EPSS</dt><dd>EPSS (Exploit Prediction Scoring System), also published by FIRST, estimates every day the probability that a flaw will see exploitation attempts in the next 30 days. It is a statistical forecast, not a certainty: 5% is not zero.</dd></div><div><dt>KEV</dt><dd>The KEV catalogue (Known Exploited Vulnerabilities) of the US agency CISA lists flaws whose real-world exploitation is proven; US federal agencies must fix them within set deadlines (directive BOD 22-01).</dd></div><div><dt>CVSS 3.1 or 4.0?</dt><dd>Version 4.0, published in late 2023, keeps the 0 to 10 scale but refines the metrics: it adds “attack requirements”, separates the vulnerable system from the systems hit in a knock-on effect, and asks you to state which metric groups were used (CVSS-B for the base alone, CVSS-BT with threat). So an 8.1 in 3.1 and an 8.1 in 4.0 are not directly comparable.</dd></div><div><dt>SSVC</dt><dd>CISA’s SSVC decision tree leads to four decisions (Track, Track*, Attend, Act) from points such as exploitation, automation, technical impact and the asset’s role. This tool’s context questions are inspired by it, without being an implementation of it.</dd></div></dl>
+   <h3>Sources (consulted on 18 December 2026)</h3><ul class="c-vx-src"><li><a href="https://www.first.org/cvss/v4.0/specification-document" rel="noopener">FIRST, CVSS v4.0 specification (November 2023)</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, EPSS</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities" rel="noopener">CISA, Known Exploited Vulnerabilities catalogue (KEV)</a></li><li><a href="https://cisa.gov/binding-operational-directive-22-01" rel="noopener">CISA, directive BOD 22-01</a></li><li><a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" rel="noopener">CISA, Stakeholder-Specific Vulnerability Categorization (SSVC)</a></li></ul></section></div>
+<section class="c-t6-s c-t6-rel related" id="t6-rel" aria-labelledby="t6-h-rel"><h2 class="c-t6-h2" id="t6-h-rel" tabindex="-1">Related content</h2><ul class="c-t6-cards"><li class="c-t6-card"><p><span class="c-t6-fmt">Article</span></p><h3 class="c-t6-ct"><a href="../article-cycle-vulnerabilites/">The vulnerability management lifecycle, without the jargon</a></h3><p class="c-t6-cd">Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Intermediate</span><span>2 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Educational game</span></p><h3 class="c-t6-ct"><a href="../jeu-triage/">Patch triage</a></h3><p class="c-t6-cd">A week of fictional flaws (CVSS, EPSS, KEV) and three patches a day: which ones first?</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Advanced</span><span>about 10 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Tool</span></p><h3 class="c-t6-ct"><a href="../outil-entetes/">Security headers checker</a></h3><p class="c-t6-cd">Paste your site’s HTTP headers: a grade from A+ to F and advice for each protection. Nothing is sent.</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Advanced</span><span>about 5 min</span></p></li></ul><p><a class="c-t6-lnk" href="../outils/">All tools <span aria-hidden="true">→</span></a></p><nav class="pager" aria-label="Previous / Next"><a class="pv" href="../outil-entetes/" rel="prev"><small>← Previous</small><b>Security headers checker</b></a><a class="nx" href="../outil-entetes/" rel="next"><small>Next up · Flaws and websites →</small><b>Security headers checker</b></a></nav></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Analyseur d’en-têtes de sécurité · Comprendre la cyber</title>
+<meta name="description" content="Collez les en-têtes de réponse HTTP d’un site que vous gérez : l’outil explique, en-tête par en-tête, ce qui protège vos visiteurs et ce qui manque. Il ne contacte aucun site : il lit seulement le texte collé, dans votre navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre la cyber">
+<meta property="og:title" content="Analyseur d’en-têtes de sécurité">
+<meta property="og:description" content="Collez les en-têtes de réponse HTTP d’un site que vous gérez : l’outil explique, en-tête par en-tête, ce qui protège vos visiteurs et ce qui manque. Il ne contacte aucun site : il lit seulement le texte collé, dans votre navigateur.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/fr/outil-entetes/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/outil.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Analyseur d’en-têtes de sécurité","description":"Collez les en-têtes de réponse HTTP d’un site que vous gérez : l’outil explique, en-tête par en-tête, ce qui protège vos visiteurs et ce qui manque. Il ne contacte aucun site : il lit seulement le texte collé, dans votre navigateur.","inLanguage":"fr","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/fr/outil-entetes/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="fr">Aperçu de la refonte, non publié</p>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=fr#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Comprendre la cyber</span></a>
+  <nav class="c-nav" aria-label="Rubriques"><a href="../debuter/">Débuter</a><a href="../articles/">Lire</a><a href="../outils/">Outils</a><a href="../jeux/">Jeux</a><a href="../aide/">Aide<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../en/outil-entetes/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-t6" data-space="pratique">
+<header class="c-t6-hd page-h"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../outils/">Outils</a></li><li><span aria-current="page">Analyseur d’en-têtes de sécurité</span></li></ol></nav><ul class="c-t6-meta" aria-label="Description de l’outil"><li class="c-t6-fmt">Outil</li><li>Failles et sites web</li><li><span class="sr">Niveau&nbsp;: </span>Avancé</li><li>environ 5 min</li></ul><h1 class="c-t6-h1">Analyseur d’<span class="se-nw">en-têtes</span> de sécurité</h1><p class="c-t6-ctx lead" id="t6-ctx">Collez les en-têtes de réponse HTTP d’un site que vous gérez&nbsp;: l’outil explique, en-tête par en-tête, ce qui protège vos visiteurs et ce qui manque. Il ne contacte aucun site&nbsp;: il lit seulement le texte collé, dans votre navigateur.</p></header>
+<section class="wrap st-cta" aria-label="Analyseur d’en-têtes de sécurité"><div class="st-cta-in"><p>Cet outil est interactif : il fonctionne dans votre navigateur, sans rien envoyer.</p><a class="btn" href="../../?lang=fr#outil-entetes">Ouvrir l’outil →</a></div></section>
+<div class="tp-st c-t6-st"><section class="c-t6-s" id="t6-aide"><h2 class="c-t6-h2">Mode d’emploi et explications</h2><div class="se-help"><h3 id="se-help-h">Où trouver les <span class="se-nw">en-têtes</span> de votre site&nbsp;?</h3>
+    <ol><li>Ouvrez votre site dans le navigateur, puis les outils de développement (touche F12, ou Cmd + Option + I sur Mac).</li><li>Allez dans l’onglet «&nbsp;Réseau&nbsp;» (Network) et rechargez la page.</li><li>Cliquez sur la première requête de la liste&nbsp;: celle du document de la page.</li><li>Dans «&nbsp;En-têtes&nbsp;» (Headers), section «&nbsp;En-têtes de réponse&nbsp;» (Response Headers), activez l’affichage brut (Raw) s’il est proposé, puis copiez le tout ici.</li></ol>
+    <p>En ligne de commande, la commande suivante affiche les en-têtes (elle envoie une requête HEAD&nbsp;; certains serveurs répondent un peu différemment à une vraie visite)&nbsp;:</p><pre class="se-cmd mono"><code>curl -I https://www.example.com</code></pre>
+    <p class="se-rule"><strong>N’examinez que des sites qui vous appartiennent ou que vous êtes autorisé à évaluer.</strong> Les en-têtes peuvent contenir des cookies de session&nbsp;: l’outil n’en affiche que les noms et ne garde rien, mais ne les collez pas ailleurs.</p></div></section><section class="c-t6-s c-t6-int" id="t6-int" aria-labelledby="t6-h-int"><h2 class="c-t6-h2" id="t6-h-int">Interprétation</h2><details class="se-how"><summary>Comment la note est calculée</summary><div class="se-body"><p>Chaque contrôle rapporte des points. La note vient du pourcentage obtenu sur les contrôles qui s’appliquent&nbsp;:</p>
+   <table class="se-how-t"><thead><tr><th scope="col">Contrôle</th><th scope="col">Points</th></tr></thead><tbody><tr><td>Content-Security-Policy</td><td class="mono">25</td></tr><tr><td>Strict-Transport-Security</td><td class="mono">20</td></tr><tr><td>X-Content-Type-Options</td><td class="mono">10</td></tr><tr><td>Protection contre le détournement de clic</td><td class="mono">10</td></tr><tr><td>Referrer-Policy</td><td class="mono">10</td></tr><tr><td>Permissions-Policy</td><td class="mono">5</td></tr><tr><td>Cookies (Set-Cookie)</td><td class="mono">15</td></tr><tr><td>Fuite d’informations (Server, X-Powered-By)</td><td class="mono">5</td></tr><tr><td><b>Total</b></td><td class="mono"><b>100</b></td></tr></tbody></table>
+   <ul><li>Sans cookie dans les en-têtes, le contrôle des cookies est retiré du total (sans objet).</li><li>Dans chaque contrôle, une faiblesse retire des points&nbsp;: par exemple, pour la CSP, «&nbsp;unsafe-inline&nbsp;» dans les scripts retire 8 points sur 25.</li><li>Bonus&nbsp;: jusqu’à +3 pour Cross-Origin-Opener-Policy et +2 pour un cookie au préfixe __Host- bien posé.</li><li>Retrait&nbsp;: −2 si X-XSS-Protection est encore activé.</li><li>CORS (Access-Control-Allow-Origin) donne un constat sans points&nbsp;: son bon réglage dépend de ce que la ressource contient.</li><li>Non évalués par l’outil&nbsp;: Cross-Origin-Resource-Policy, Cross-Origin-Embedder-Policy et Cache-Control (utile sur les pages après connexion).</li><li>Barème&nbsp;: A+ à partir de 95 (et aucun contrôle principal manquant), A dès 85, B dès 70, C dès 55, D dès 40, E dès 25, F en dessous.</li></ul></div></details><div id="se-int"></div><div id="se-act"></div><div class="box"><span class="kicker">À retenir</span><ul><li>Les en-têtes de sécurité ne corrigent pas une faille&nbsp;: ils limitent ce qu’un attaquant peut en faire dans le navigateur.</li><li>La Content-Security-Policy et HSTS sont les deux réglages qui protègent le plus.</li><li>Testez toute nouvelle règle en mode Report-Only ou sur un site de test avant de l’appliquer.</li><li>Les cookies de session doivent toujours être Secure, HttpOnly et SameSite.</li></ul></div></section><section class="c-t6-s c-t6-do" id="t6-do" aria-labelledby="t6-h-do"><h2 class="c-t6-h2" id="t6-h-do">Que faire maintenant</h2><ol class="c-t6-todo" id="t6-todo"><li>Commencez par les protections marquées «&nbsp;manquant&nbsp;»&nbsp;: chaque fiche ci-dessus donne la ligne à ajouter.</li><li>Essayez d’abord une politique CSP en mode Content-Security-Policy-Report-Only&nbsp;: une politique trop stricte peut casser des pages.</li><li>Ces en-têtes limitent les dégâts mais ne corrigent pas une faille&nbsp;: gardez aussi vos logiciels à jour. <a class="c-t6-lnk" href="../outil-vulns/">Prioriser une faille <span aria-hidden="true">→</span></a></li></ol></section></div>
+<section class="c-t6-s c-t6-rel related" id="t6-rel" aria-labelledby="t6-h-rel"><h2 class="c-t6-h2" id="t6-h-rel" tabindex="-1">Contenus liés</h2><ul class="c-t6-cards"><li class="c-t6-card"><p><span class="c-t6-fmt">Jeu pédagogique</span></p><h3 class="c-t6-ct"><a href="../jeu-config/">Trouvez l’erreur de configuration</a></h3><p class="c-t6-cd">Huit configurations fictives, une ligne dangereuse dans chacune&nbsp;: repérez-la et découvrez le bon réglage.</p><p class="c-t6-cm"><span>Failles et sites web</span><span>Avancé</span><span>environ 10 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Article</span></p><h3 class="c-t6-ct"><a href="../article-cycle-vulnerabilites/">Le cycle de gestion des vulnérabilités, sans jargon</a></h3><p class="c-t6-cd">Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle&nbsp;: savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</p><p class="c-t6-cm"><span>Failles et sites web</span><span>Intermédiaire</span><span>2 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Outil</span></p><h3 class="c-t6-ct"><a href="../outil-vulns/">Cycle de gestion des vulnérabilités</a></h3><p class="c-t6-cd">Explorez les six étapes et calculez la priorité réelle d’une faille.</p><p class="c-t6-cm"><span>Failles et sites web</span><span>Avancé</span><span>environ 5 min</span></p></li></ul><p><a class="c-t6-lnk" href="../outils/">Tous les outils <span aria-hidden="true">→</span></a></p><nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../outil-vulns/" rel="prev"><small>← Précédent</small><b>Cycle de gestion des vulnérabilités</b></a><a class="nx" href="../outil-vulns/" rel="next"><small>Contenu suivant · Failles et sites web →</small><b>Cycle de gestion des vulnérabilités</b></a></nav></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Comprendre la cyber</strong></p><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Apprendre</h2><ul><li><a href="../debuter/">Débuter</a></li><li><a href="../fiches/">Fiches mémo</a></li><li><a href="../glossaire/">Glossaire</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Contenus</h2><ul><li><a href="../">Tous les contenus</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Outils</a></li><li><a href="../jeux/">Jeux</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">Le site</h2><ul><li><a href="../../?lang=fr#a-propos">À propos</a></li><li><a href="../../?lang=fr#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Fait à la main, sans traceur ni cookie</span><nav class="foot-legal" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed.xml">Flux Atom des articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Navigation principale"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Débuter</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Lire</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Outils</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Jeux</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Aide</span></a></nav>
+</body>
+</html>

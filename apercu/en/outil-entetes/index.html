@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Security headers checker · Understanding Cyber</title>
+<meta name="description" content="Paste the HTTP response headers of a site you run: the tool explains, header by header, what protects your visitors and what is missing. It contacts no site: it only reads the pasted text, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding Cyber">
+<meta property="og:title" content="Security headers checker">
+<meta property="og:description" content="Paste the HTTP response headers of a site you run: the tool explains, header by header, what protects your visitors and what is missing. It contacts no site: it only reads the pasted text, in your browser.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-entetes/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/outil.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Security headers checker","description":"Paste the HTTP response headers of a site you run: the tool explains, header by header, what protects your visitors and what is missing. It contacts no site: it only reads the pasted text, in your browser.","inLanguage":"en","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-entetes/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/outil-entetes/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-t6" data-space="pratique">
+<header class="c-t6-hd page-h"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../outils/">Tools</a></li><li><span aria-current="page">Security headers checker</span></li></ol></nav><ul class="c-t6-meta" aria-label="About this tool"><li class="c-t6-fmt">Tool</li><li>Flaws and websites</li><li><span class="sr">Level: </span>Advanced</li><li>about 5 min</li></ul><h1 class="c-t6-h1">Security headers checker</h1><p class="c-t6-ctx lead" id="t6-ctx">Paste the HTTP response headers of a site you run: the tool explains, header by header, what protects your visitors and what is missing. It contacts no site: it only reads the pasted text, in your browser.</p></header>
+<section class="wrap st-cta" aria-label="Security headers checker"><div class="st-cta-in"><p>This tool is interactive: it runs in your browser and sends nothing.</p><a class="btn" href="../../?lang=en#outil-entetes">Open the tool →</a></div></section>
+<div class="tp-st c-t6-st"><section class="c-t6-s" id="t6-aide"><h2 class="c-t6-h2">How to use it, and background</h2><div class="se-help"><h3 id="se-help-h">Where do I find my site’s headers?</h3>
+    <ol><li>Open your site in the browser, then the developer tools (F12, or Cmd + Option + I on a Mac).</li><li>Go to the Network tab and reload the page.</li><li>Click the first request in the list: the one for the page document.</li><li>Under Headers, in the Response Headers section, switch on the Raw view if offered, then copy everything here.</li></ol>
+    <p>From a terminal, this command prints the headers (it sends a HEAD request; some servers answer a real visit slightly differently):</p><pre class="se-cmd mono"><code>curl -I https://www.example.com</code></pre>
+    <p class="se-rule"><strong>Only examine sites you own or are authorised to assess.</strong> Headers can contain session cookies: the tool only shows their names and keeps nothing, but don’t paste them anywhere else.</p></div></section><section class="c-t6-s c-t6-int" id="t6-int" aria-labelledby="t6-h-int"><h2 class="c-t6-h2" id="t6-h-int">Interpretation</h2><details class="se-how"><summary>How the grade is calculated</summary><div class="se-body"><p>Each check earns points. The grade comes from the percentage earned on the checks that apply:</p>
+   <table class="se-how-t"><thead><tr><th scope="col">Check</th><th scope="col">Points</th></tr></thead><tbody><tr><td>Content-Security-Policy</td><td class="mono">25</td></tr><tr><td>Strict-Transport-Security</td><td class="mono">20</td></tr><tr><td>X-Content-Type-Options</td><td class="mono">10</td></tr><tr><td>Clickjacking protection</td><td class="mono">10</td></tr><tr><td>Referrer-Policy</td><td class="mono">10</td></tr><tr><td>Permissions-Policy</td><td class="mono">5</td></tr><tr><td>Cookies (Set-Cookie)</td><td class="mono">15</td></tr><tr><td>Information leakage (Server, X-Powered-By)</td><td class="mono">5</td></tr><tr><td><b>Total</b></td><td class="mono"><b>100</b></td></tr></tbody></table>
+   <ul><li>With no cookie in the headers, the cookie check is left out of the total (not applicable).</li><li>Within each check, a weakness costs points: for the CSP, for instance, “unsafe-inline” for scripts costs 8 points out of 25.</li><li>Bonus: up to +3 for Cross-Origin-Opener-Policy and +2 for a correctly set cookie with the __Host- prefix.</li><li>Deduction: −2 if X-XSS-Protection is still switched on.</li><li>CORS (Access-Control-Allow-Origin) gets a finding without points: the right setting depends on what the resource holds.</li><li>Not assessed by the tool: Cross-Origin-Resource-Policy, Cross-Origin-Embedder-Policy and Cache-Control (useful on signed-in pages).</li><li>Scale: A+ from 95 (and no main check missing), A from 85, B from 70, C from 55, D from 40, E from 25, F below.</li></ul></div></details><div id="se-int"></div><div id="se-act"></div><div class="box"><span class="kicker">Key points</span><ul><li>Security headers do not fix a flaw: they limit what an attacker can do with it in the browser.</li><li>The Content-Security-Policy and HSTS are the two settings that protect the most.</li><li>Try any new rule in Report-Only mode or on a test site before enforcing it.</li><li>Session cookies should always be Secure, HttpOnly and SameSite.</li></ul></div></section><section class="c-t6-s c-t6-do" id="t6-do" aria-labelledby="t6-h-do"><h2 class="c-t6-h2" id="t6-h-do">What to do now</h2><ol class="c-t6-todo" id="t6-todo"><li>Start with the protections marked “missing”: each item above gives the line to add.</li><li>Try a CSP first in Content-Security-Policy-Report-Only mode: a policy that is too strict can break pages.</li><li>These headers limit the damage but do not fix a flaw: keep your software up to date too. <a class="c-t6-lnk" href="../outil-vulns/">Prioritise a flaw <span aria-hidden="true">→</span></a></li></ol></section></div>
+<section class="c-t6-s c-t6-rel related" id="t6-rel" aria-labelledby="t6-h-rel"><h2 class="c-t6-h2" id="t6-h-rel" tabindex="-1">Related content</h2><ul class="c-t6-cards"><li class="c-t6-card"><p><span class="c-t6-fmt">Educational game</span></p><h3 class="c-t6-ct"><a href="../jeu-config/">Spot the misconfiguration</a></h3><p class="c-t6-cd">Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Advanced</span><span>about 10 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Article</span></p><h3 class="c-t6-ct"><a href="../article-cycle-vulnerabilites/">The vulnerability management lifecycle, without the jargon</a></h3><p class="c-t6-cd">Scanning is not enough. What really protects you is a loop: know what you own, find the flaws, pick the ones that matter, fix them, check, then start again.</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Intermediate</span><span>2 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Tool</span></p><h3 class="c-t6-ct"><a href="../outil-vulns/">Vulnerability management lifecycle</a></h3><p class="c-t6-cd">Explore the six steps and calculate the real priority of a flaw.</p><p class="c-t6-cm"><span>Flaws and websites</span><span>Advanced</span><span>about 5 min</span></p></li></ul><p><a class="c-t6-lnk" href="../outils/">All tools <span aria-hidden="true">→</span></a></p><nav class="pager" aria-label="Previous / Next"><a class="pv" href="../outil-vulns/" rel="prev"><small>← Previous</small><b>Vulnerability management lifecycle</b></a><a class="nx" href="../outil-vulns/" rel="next"><small>Next up · Flaws and websites →</small><b>Vulnerability management lifecycle</b></a></nav></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</body>
+</html>

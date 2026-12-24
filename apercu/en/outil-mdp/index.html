@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Password strength · Understanding Cyber</title>
+<meta name="description" content="Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding Cyber">
+<meta property="og:title" content="Password strength">
+<meta property="og:description" content="Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-mdp/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/outil.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password strength","description":"Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.","inLanguage":"en","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/outil-mdp/","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/outil-mdp/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-t6" data-space="pratique">
+<header class="c-t6-hd page-h"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../outils/">Tools</a></li><li><span aria-current="page">Password strength</span></li></ol></nav><ul class="c-t6-meta" aria-label="About this tool"><li class="c-t6-fmt">Tool</li><li>Accounts and passwords</li><li><span class="sr">Level: </span>Beginner</li><li>about 2 min</li></ul><h1 class="c-t6-h1">Password strength</h1><p class="c-t6-ctx lead" id="t6-ctx">Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.</p></header>
+<section class="wrap st-cta" aria-label="Password strength"><div class="st-cta-in"><p>This tool is interactive: it runs in your browser and sends nothing.</p><a class="btn" href="../../?lang=en#outil-mdp">Open the tool →</a></div></section>
+<div class="tp-st c-t6-st"><section class="c-t6-s" id="t6-aide"><h2 class="c-t6-h2">How to use it, and background</h2><p>Assumption: the site’s database was stolen and the attacker tests combinations offline with a single high-end graphics card (same speeds as the lab, public hashcat measurements from December 2022). The time depends mostly on how the site stores passwords. It is an average time (half of all combinations), and the formula assumes a random draw: a password invented by a human is often much weaker. So the estimate removes what the patterns found are worth (common word, year…), as an attacker with a dictionary would; the lab shows these steps.</p><p class="note">Rounded speeds for an RTX 4090 card, measurements published on the hashcat forum (December 2022); bcrypt scaled from the measured cost 5 to cost 10.</p><p><a href="../article-mots-de-passe-longs/">Read the explanation</a></p></section><section class="c-t6-s c-t6-int" id="t6-int" aria-labelledby="t6-h-int"><h2 class="c-t6-h2" id="t6-h-int">Interpretation</h2><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12l2 2 4-4"></path></svg> What the standards say</h3><p>Length and content requirements come from public frameworks. Here is where the password you typed stands.</p><div class="std-notes"><p><strong>NIST SP 800-63B</strong> (United States): stop imposing character-type mixes, stop forcing periodic changes without a reason, accept at least 64 characters and check every new password against a list of compromised passwords.</p><p><strong>OWASP ASVS 5.0</strong> (May 2025): the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity, no composition rules, at least 64 characters accepted, no forced periodic change, and a check against leaked passwords.</p><p><strong>PCI DSS v4.0.1</strong> (limited revision of June 2024, replacing v4.0, retired at the end of 2024): mandatory for anyone handling payment cards. When the password is the only authentication factor, it must be changed at least every 90 days, or the account’s security posture must be analysed continuously to decide on access (requirement 8.3.9).</p><p><strong>ISO/IEC 27002:2022</strong> (control 5.17) and <strong>ANSSI</strong> (France): the ISO standard sets no length, but asks for a policy on managing secrets; ANSSI reasons in entropy and recommends two-factor authentication.</p></div><p class="pw-tip">Rather than a disguised word, choose a passphrase: 5 or 6 words picked at random (with dice or a password manager), no quotes or song lyrics, separated by spaces or hyphens. It is long and easy to remember, and a password manager can take care of all your other accounts.</p></section><section class="c-t6-s c-t6-do" id="t6-do" aria-labelledby="t6-h-do"><h2 class="c-t6-h2" id="t6-h-do">What to do now</h2><ol class="c-t6-todo" id="t6-todo"><li>Use a password manager: a different password for every account, without having to remember them. <a class="c-t6-lnk" href="../fiche-mots-de-passe/">Cheat sheet: passwords and managers <span aria-hidden="true">→</span></a></li><li>Turn on two-step verification, starting with your email: a stolen password is no longer enough. <a class="c-t6-lnk" href="../fiche-double-authentification/">Cheat sheet: two-step verification <span aria-hidden="true">→</span></a></li><li>See how an attacker guesses a password, and why slow storage holds them back. <a class="c-t6-lnk" href="../outil-labo/">Open the cracking lab <span aria-hidden="true">→</span></a></li></ol></section></div>
+<section class="c-t6-s c-t6-rel related" id="t6-rel" aria-labelledby="t6-h-rel"><h2 class="c-t6-h2" id="t6-h-rel" tabindex="-1">Related content</h2><ul class="c-t6-cards"><li class="c-t6-card"><p><span class="c-t6-fmt">Article</span></p><h3 class="c-t6-ct"><a href="../article-mots-de-passe-longs/">Why a long password beats a complicated one</a></h3><p class="c-t6-cd">A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.</p><p class="c-t6-cm"><span>Accounts and passwords</span><span>Beginner</span><span>1 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Cheat sheet</span></p><h3 class="c-t6-ct"><a href="../fiche-mots-de-passe/">Passwords and password managers</a></h3><p class="c-t6-cd">Only one secret to remember</p><p class="c-t6-cm"><span>Accounts and passwords</span><span>Beginner</span><span>1 min</span></p></li><li class="c-t6-card"><p><span class="c-t6-fmt">Tool</span></p><h3 class="c-t6-ct"><a href="../outil-labo/">Password cracking lab</a></h3><p class="c-t6-cd">See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.</p><p class="c-t6-cm"><span>Accounts and passwords</span><span>Intermediate</span><span>about 5 min</span></p></li></ul><p><a class="c-t6-lnk" href="../outils/">All tools <span aria-hidden="true">→</span></a></p><nav class="pager" aria-label="Previous / Next"><a class="pv" href="../outil-recuperation/" rel="prev"><small>← Previous</small><b>My account recovery plan</b></a><a class="nx" href="../outil-labo/" rel="next"><small>Next up · Accounts and passwords →</small><b>Password cracking lab</b></a></nav></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</body>
+</html>

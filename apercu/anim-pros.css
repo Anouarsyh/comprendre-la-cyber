@@ -1,0 +1,87 @@
+/* =========================================================
+   Animations « Pour les pros » (anim-pros.js) : ligne de temps de la
+   Radiographie et boucliers de l'analyseur d'en-têtes.
+   Uniquement des jetons du thème : Nuit, Jour et Terminal.
+   ========================================================= */
+.ap-tl .i,.ap-shields .i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 1. ligne de temps du trajet ---------- */
+.ap-tl{margin:12px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.ap-tl figcaption .note{margin:0 0 6px}
+.ap-tl-sum{margin:0 0 10px;font-weight:600;color:var(--ink)}
+.ap-tl-list{list-style:none;margin:0;padding:0 0 0 6px}
+.ap-node{position:relative;padding-left:26px}
+.ap-node::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line2)}
+.ap-node:first-child::before{top:18px}
+.ap-node:last-child::before{bottom:calc(100% - 18px)}
+.ap-hop{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:6px 0 6px 6px;font:500 12.5px/1.5 var(--mono);color:var(--mute)}
+.ap-delay{padding:1px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--ink)}
+.ap-delay.ap-odd{border-color:var(--amber);background:var(--c2)}
+.ap-srv{position:relative;display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ap-srv::before{content:"";position:absolute;left:-23px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--a2)}
+.ap-srv > .i{color:var(--a2);margin-top:2px}
+.ap-srv-t{display:grid;gap:2px;min-width:0}
+.ap-lbl{font-size:12.5px;color:var(--mute)}
+.ap-dom{font:500 12px/1.4 var(--mono);color:var(--mute)}
+.ap-chg{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--ink);padding:3px 8px;border-radius:6px;background:var(--c2);border-left:3px solid var(--amber)}
+.ap-change .ap-srv{border-color:var(--amber);border-width:2px}
+.ap-change .ap-srv::before{border-color:var(--amber);background:var(--amber)}
+.ap-change .ap-srv > .i{color:var(--amber)}
+.ap-replay{display:inline-flex;align-items:center;gap:6px;margin-top:12px}
+/* lecture : chaque saut apparaît à son tour (classe .on ajoutée par le script) */
+.ap-play .ap-node{opacity:.15;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.ap-play .ap-node.on{opacity:1;transform:none}
+.ap-play .ap-node.on.ap-change .ap-srv{animation:ap-pulse .9s var(--ease-out)}
+@keyframes ap-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+
+/* ---------- 2. boucliers ---------- */
+.ap-shields{margin:var(--s6) 0}
+.ap-shields h3{margin:0 0 6px}
+.ap-shields > p{margin:0 0 8px;max-width:75ch}
+.ap-src{font-weight:600}
+.ap-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+.ap-col{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ap-sh{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;padding:9px 12px;min-height:52px;border-radius:12px;border:2px solid var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card));color:var(--ink);font-weight:500;transition:border-color var(--dur1),background var(--dur1),transform var(--dur2) var(--ease)}
+.ap-sh:hover{color:var(--ink);transform:none;box-shadow:none;border-color:var(--a2)}
+.ap-sh .i{width:24px;height:24px;color:var(--green)}
+.ap-sh-t{display:grid;min-width:0}
+.ap-sh-t b{font-size:15px}
+.ap-sh-t small{font:500 11.5px/1.35 var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.ap-sh-st{font:700 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.ap-sh.ap-off{border-style:dashed;border-color:var(--red);background:var(--card)}
+.ap-sh.ap-off .i{color:var(--red)}
+.ap-left .ap-sh.ap-off{transform:translateX(-6px)}
+.ap-right .ap-sh.ap-off{transform:translateX(6px)}
+.ap-sh.ap-weak{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--card))}
+.ap-sh.ap-weak .i{color:var(--amber)}
+.ap-sh.ap-na{border-color:var(--line2);background:var(--panel);opacity:.75}
+.ap-sh.ap-na .i{color:var(--mute)}
+.ap-win{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);overflow:hidden;box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 16%,transparent);transition:box-shadow var(--dur2)}
+.ap-win.ap-breach{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 16%,transparent)}
+.ap-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.ap-bar i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.ap-bar span{margin-left:6px;font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-body{padding:12px;min-height:150px}
+.ap-safe{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:14px;color:var(--ink)}
+.ap-safe .i{color:var(--green)}
+.ap-in-h{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--ink)}
+.ap-in{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ap-in li{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--ink);padding:4px 8px;border-radius:6px;background:var(--c4)}
+.ap-in .i{color:var(--red);width:16px;height:16px}
+.ap-in li.ap-new{animation:ap-in .5s var(--ease-out)}
+@keyframes ap-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.ap-why{min-height:1.6em;margin:0 0 6px;font-weight:600;color:var(--ink);max-width:75ch}
+
+:root[data-theme=terminal] .ap-sh,:root[data-theme=terminal] .ap-win,:root[data-theme=terminal] .ap-tl,:root[data-theme=terminal] .ap-srv{border-radius:6px}
+@media(max-width:860px){
+  .ap-stage{grid-template-columns:1fr 1fr}
+  .ap-win{grid-column:1 / -1;order:-1}
+}
+@media(max-width:520px){.ap-stage{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .ap-play .ap-node{opacity:1;transform:none;transition:none}
+  .ap-in li.ap-new,.ap-play .ap-node.on.ap-change .ap-srv{animation:none}
+  .ap-sh,.ap-win{transition:none}
+  .ap-left .ap-sh.ap-off,.ap-right .ap-sh.ap-off{transform:none}
+}
+@media print{.ap-replay,.ap-shields .btns{display:none}.ap-play .ap-node{opacity:1;transform:none}}

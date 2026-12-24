@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Why a long password beats a complicated one · Understanding Cyber</title>
+<meta name="description" content="A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Understanding Cyber">
+<meta property="og:title" content="Why a long password beats a complicated one">
+<meta property="og:description" content="A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/article-mots-de-passe-longs/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/lire.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/article.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why a long password beats a complicated one","description":"A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.","inLanguage":"en","datePublished":"2026-12-15","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/article-mots-de-passe-longs/","image":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png","isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/article-mots-de-passe-longs/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-ar" data-space="principal">
+  <header class="c-ar-hd"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Why a long password beats a complicated one</span></li></ol></nav>
+   <ul class="c-ar-meta" aria-label="About this article"><li class="c-ar-fmt">Article · Science</li><li class="c-ar-th">Accounts and passwords</li><li><span class="sr">Level: </span>Beginner</li><li class="art-rt" title="Estimated reading time: 1 minute">1 min read</li></ul>
+   <h1 class="c-ar-h1" id="ar-t">Why a long password beats a complicated one</h1><p class="c-ar-chapo chapo">A little math is enough to see why “P@ssw0rd!” is weak and why a passphrase holds its own against computers.</p>
+   <p class="c-ar-dates"><time datetime="2026-12-15">Published 15 December 2026</time></p>
+  </header>
+  <div class="c-ar-lay has-toc"><details class="c-ar-toc toc"><summary><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Contents</span><span class="c-ar-tocn" aria-hidden="true">4</span></summary><nav aria-label="Article contents"><ol><li><a href="#s-l-entropie-en-une-formule" data-to="s-l-entropie-en-une-formule">Entropy, in one formula</a></li><li><a href="#s-le-piege-les-humains-ne-sont-pas-aleatoires" data-to="s-le-piege-les-humains-ne-sont-pas-aleatoires">The catch: humans are not random</a></li><li><a href="#s-ce-que-recommandent-les-specialistes" data-to="s-ce-que-recommandent-les-specialistes">What the experts recommend</a></li><li><a href="#s-la-methode-simple" data-to="s-la-methode-simple">The simple method</a></li></ol></nav></details>
+  <article class="art c-ar-body" aria-labelledby="ar-t">
+   <section class="c-co c-co-ess essentials" aria-labelledby="art-ess"><h2 class="c-co-t" id="art-ess"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .6-4.5 4 1.3 5.9L12 16.4l-5.4 3.1 1.3-5.9-4.5-4 6-.6z"></path></svg>Key points</h2><ol><li>Length beats complexity: every extra character multiplies the attacker’s effort.</li><li>A <a class="gl-term" href="../glossaire/#gl-phrase-passe">passphrase</a> of several random words is both strong and easy to remember.</li><li>A <a class="gl-term" href="../glossaire/#gl-gestionnaire">password manager</a> and <a class="gl-term" href="../glossaire/#gl-mfa">two-factor authentication</a> do more than any composition rule.</li></ol></section>
+   <div class="c-ar-corps">
+<p>For years, we were told to use “complex” passwords and change them every three months. Today’s recommendations say almost the opposite.</p>
+<h2 id="s-l-entropie-en-une-formule" tabindex="-1">Entropy, in one formula</h2>
+<p>For a password chosen <em>at random</em>, strength is measured in bits of <a class="gl-term" href="../glossaire/#gl-entropie">entropy</a>: <strong>length × log₂(number of possible symbols)</strong>. Each extra bit doubles the number of guesses needed to crack it.</p><aside class="c-co c-co-def" aria-label="Definition: Entropy"><p class="c-co-k">Definition</p><p><dfn>Entropy</dfn>: A measure, in bits, of how many guesses it would take to find a secret. Each extra bit doubles that number: length matters more than symbols.</p><p><a class="c-ar-lnk" href="../glossaire/" data-gl-go="entropie">See in the glossary <span aria-hidden="true">→</span></a></p></aside>
+<ul>
+<li>8 random characters from the 94 symbols on a keyboard: about 52 bits.</li>
+<li>12 random lowercase letters: about 56 bits, so stronger.</li>
+<li>6 words picked at random from a list of 7,776 (the Diceware method): about 78 bits.</li>
+<li>16 random keyboard characters: about 105 bits.</li>
+</ul>
+<p>Length counts for more than variety: each extra character adds 4.7 to 6.6 bits, while going from 26 to 94 possible symbols adds only about 1.9 bits per character.</p>
+<h2 id="s-le-piege-les-humains-ne-sont-pas-aleatoires" tabindex="-1">The catch: humans are not random</h2>
+<p>The formula assumes a truly random choice. “P@ssw0rd!” has an uppercase letter, a digit and a symbol, but it follows patterns that cracking software knows by heart: a dictionary word, obvious substitutions, a symbol at the end. Its real strength is far lower than the formula suggests.</p>
+<h2 id="s-ce-que-recommandent-les-specialistes" tabindex="-1">What the experts recommend</h2>
+<p>Guideline SP 800-63B from NIST, the US standards agency, is followed far beyond the United States. Since 2025, it asks online services for: at least 15 characters for a password used alone (8 with a second factor), no composition rules, no forced periodic changes without evidence of compromise, rejection of leaked passwords, and support for password managers.</p>
+<h2 id="s-la-methode-simple" tabindex="-1">The simple method</h2>
+<ol>
+<li>A password manager to generate and remember a unique password for every site.</li>
+<li>A long passphrase made of randomly chosen words for the manager itself.</li>
+<li>Two-factor authentication wherever you can (ideally with an app rather than text messages), because even a good password can leak, and <a class="gl-term" href="../glossaire/#gl-passkey">passkeys</a> when a site offers them: they resist <a class="gl-term" href="../glossaire/#gl-phishing">phishing</a>.</li>
+</ol>
+<blockquote>Long, random, unique, and kept in a password manager: that is a good password.</blockquote>
+</div>
+   <section class="c-co c-co-try" aria-labelledby="art-try"><h2 class="c-co-t" id="art-try"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Try it</h2><p><a class="c-cta" href="../outil-mdp/">Test a password <span aria-hidden="true">→</span></a></p></section>
+   <section class="c-ar-src sources" aria-labelledby="art-src"><h2 class="c-ar-h2" id="art-src">Sources</h2><ol><li>NIST SP 800-63B, revision 4 (2025): guidance on authentication and the password lifecycle.</li><li>OWASP Application Security Verification Standard (ASVS), authentication chapter.</li><li>ANSSI (France), recommendations on multi-factor authentication and passwords (2021).</li></ol></section>
+   <aside class="c-ar-mm mm-art" aria-labelledby="ar-mm"><p class="c-ar-mmk" id="ar-mm"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3.5v2h6v-2"></path><path d="m8.5 11 1.5 1.5 3-3M8.5 16.5h7"></path></svg>Cheat sheet for this article</p><p>The essentials of this article on one page, to keep or print.</p><p><a class="c-ar-lnk" href="../fiche-mots-de-passe/">Passwords and password managers <span aria-hidden="true">→</span></a></p></aside>
+   <aside class="pc-art" aria-label="Getting started in cyber"><p class="pc-art-k"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l2-6h4l2 6h4"></path><circle cx="12" cy="6" r="2.5"></circle><path d="M12 8.5V14"></path><path d="m8.5 11 3.5-1.5 3.5 1.5"></path></svg><span>Step 2 of 8 in the “Getting started in cyber” path</span></p>
+   <p>Next step: <a href="../article-passkeys-mfa/">Turn on two-step verification</a></p>
+   <p class="pc-art-a"><a class="c-ar-lnk" href="../debuter/">See the path <span aria-hidden="true">→</span></a></p></aside>
+  </article></div>
+  <section class="c-ar-rel related" aria-labelledby="rel-h"><p class="c-ar-k">Related content · Accounts and passwords</p><h2 class="c-ar-h2" id="rel-h">Go further</h2>
+   <ul class="c-ar-cards"><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Cheat sheet</span></p><h3 class="c-ar-ct"><a href="../fiche-mots-de-passe/">Passwords and password managers</a></h3><p class="c-ar-cd">Only one secret to remember</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>1 min</span></p></li><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Tool</span></p><h3 class="c-ar-ct"><a href="../outil-mdp/">Password strength</a></h3><p class="c-ar-cd">Measure a password’s entropy and how long it would take to guess.</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>about 2 min</span></p></li><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Article</span></p><h3 class="c-ar-ct"><a href="../article-compte-pirate-premiere-heure/">Hacked account: what to do in the first hour</a></h3><p class="c-ar-cd">Password rejected, messages sent in your name, an unknown sign-in: in the minutes that follow, the order of your steps matters as much as the steps themselves.</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>4 min</span></p></li></ul><p><a class="c-ar-lnk" href="../articles/">All articles <span aria-hidden="true">→</span></a></p></section>
+  <nav class="c-ar-pg pager" aria-label="Previous and next article"><a class="pv" href="../article-passkeys-mfa/" rel="prev"><small><span aria-hidden="true">← </span>Previous</small><b>Passkeys and phishing-resistant MFA</b></a><a class="nx" href="../article-compte-pirate-premiere-heure/" rel="next"><small>Next<span aria-hidden="true"> →</span></small><b>Hacked account: what to do in the first hour</b></a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</body>
+</html>

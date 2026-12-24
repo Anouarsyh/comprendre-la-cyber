@@ -1,0 +1,343 @@
+/* ========================================================= Comprendre la cyber · système visuel v2 1 (détail : ARCHITECTURE.md) */
+
+/* 1. Polices : fichiers locaux, aucune requête vers un service tiers */
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* 2. Jetons : couche d'alias (lot M0, déc (détail : ARCHITECTURE.md) */
+:root{
+  --bg:var(--background); --bg2:var(--surface); --bg3:var(--surface-elevated);
+  --ink:var(--text-primary); --mute:var(--text-secondary); --faint:var(--text-secondary);
+  --card:var(--surface); --card2:var(--surface-elevated); --panel:var(--surface);
+  --line:var(--divider); --line2:var(--border);
+  --a1:var(--primary); --a2:var(--primary); --slate:var(--text-primary); /* lot M2 : --slate (liens, surtitres, textes) passe à l'encre ; l'orange reste à l'action principale et à Découvrir (§ 3) */
+  --a3:var(--text-secondary); --fam-fun:var(--text-secondary); --fam-edu:var(--orient-pratiquer);
+  --grad:var(--primary);
+  --red:var(--danger); --amber:var(--warning); --green:var(--success);
+  --c1:var(--success-tint); --c1t:var(--success);
+  --c2:var(--warning-tint); --c2t:var(--warning);
+  --c3:var(--warning-tint); --c3t:var(--warning);
+  --c4:var(--danger-tint); --c4t:var(--danger);
+  --shadow:none; --shadow2:none; --glow1:transparent; --glow2:transparent;
+  --grid:var(--lab-grid); --head:var(--background);
+  --sans:var(--font-text); --serif:var(--font-editorial); --mono:var(--font-lab);
+  --max:var(--container); --gut:var(--gutter);
+  --s1:var(--space-1); --s2:var(--space-2); --s3:var(--space-3); --s4:var(--space-4); --s5:var(--space-5); --s6:var(--space-6); --s7:var(--space-7);
+  --s8:var(--section-y); --s9:var(--section-y); --sec-y:var(--section-y);
+  --r-s:var(--radius-s); --r:var(--radius); --r-l:var(--radius); --r-xl:var(--radius-l);
+  --r-pill:var(--radius); /* écart assumé au § 14 : ici --r-pill sert surtout aux boutons et onglets (6 px depuis Atelier, --radius au § 6) ; les vraies pastilles prendront --radius-pill au lot M2 */
+  --fs-xs:var(--fs-micro); --fs-s:var(--fs-small); --fs-m:var(--fs-body); --fs-l:var(--fs-lead);
+  --ease:var(--ease-standard);
+  --dur1:var(--dur-fast); --dur2:var(--dur); --dur3:var(--dur-slow);
+}
+
+/* 3. Base */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--text-primary);font:var(--fs-body)/var(--lh-ui) var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+::selection{background:color-mix(in srgb,var(--a1) 45%,transparent)}
+pre{overflow-x:auto}
+code{font-family:var(--font-lab);font-size:.88em;background:var(--surface);border:1px solid var(--divider);padding:1px 6px;border-radius:var(--radius-s);overflow-wrap:anywhere}
+a{color:var(--text-primary);text-decoration-thickness:1px;text-underline-offset:3px;transition:color var(--dur1)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
+[tabindex="-1"]:focus{outline:none}
+/* Typographie (lot M1, DESIGN-SYSTEM.md § 4) (détail : ARCHITECTURE.md) */
+h1,h2,h3{margin:0 0 .5em;text-wrap:balance}
+h1,h2{font-family:var(--font-editorial);font-weight:var(--fw-regular);line-height:var(--lh-title);letter-spacing:var(--tracking-title)}
+h1{font-size:var(--fs-h1);line-height:var(--lh-tight);letter-spacing:var(--tracking-display)}
+h2{font-size:var(--fs-h2)}
+h3{font-family:var(--font-text);font-weight:var(--fw-bold);font-size:var(--fs-h3);line-height:var(--lh-card);letter-spacing:-.01em}
+:root[data-theme=terminal] :is(h1,h2){font-weight:var(--fw-bold);letter-spacing:-.03em}
+/* le mot clé d'un titre : romain, couleur de l'action principale (pas d'italique hors citation) */
+/* h2 de composant (panneaux d'aide, cartes, plateaux de jeu et d'outil, quiz) : titres en Inter à leur taille propre,
+   jamais l'éditorial sous 22 px (§ 1 règle 1 ; registre labo § 8) */
+:is(.lg-sum-h,.gc-map-h h2,.cfg-t,.mm-h,.tr-h2,.se-help h2,.ap-shields h2,.dg-disc h2,.em-help h2,.pl-disc h2,.rx-help h2,.mm-b h2,.qz h2){font-family:var(--font-text);font-weight:var(--fw-bold);letter-spacing:-.01em;line-height:var(--lh-card)}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.lead{font-size:var(--fs-lead);color:var(--text-secondary);max-width:62ch;line-height:var(--lh-ui)}
+.muted{color:var(--mute)}.small{font-size:var(--fs-s)}.mono{font-family:var(--font-lab);font-size:var(--fs-lab);letter-spacing:.02em}
+.skip{position:fixed;left:var(--s4);top:-80px;z-index:200;padding:10px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:top var(--dur2) var(--ease-out)}
+.skip:focus{top:var(--s3);color:var(--bg)}
+
+/* 4. Fond */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-grid,.bg-glow{display:none} /* décor de l’ancien système (quadrillage, halos) : fond à plat, DESIGN-SYSTEM.md § 8 */
+.readbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:40;transition:width .1s linear}
+/* 5. En-tête, navigation, pied de page et recherche : dans ui.css (lot M3) */
+
+/* 6. Boutons et champs : composants Button, Input, Select, Checkbox, Radio dans ui.css (lot M2) ; ici, la mise en page */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.arrow{display:inline-block;transition:transform var(--dur2) var(--ease)}a:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:550;color:var(--ink);text-decoration:none;background:linear-gradient(var(--a2),var(--a2)) left bottom/0 1px no-repeat;padding-bottom:2px;transition:background-size var(--dur2) var(--ease)}
+.link-arrow:hover{background-size:100% 1px;color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.form h3{color:var(--ink)}
+
+/* 7. Étiquettes et titres de section */
+.kicker{display:inline-flex;align-items:center;gap:8px;font:500 var(--fs-xs) var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:12px}
+.kicker::before{content:"";width:7px;height:7px;background:var(--o,var(--text-primary))}
+main{counter-reset:sec}
+
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:var(--s4) var(--s6);margin-bottom:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);position:relative}
+.sec-h::before{content:"";position:absolute;left:0;top:-1px;width:72px;height:1px;background:var(--grad)}
+.sec-h h2{margin:0}
+.sec-h p{margin:10px 0 0}
+
+
+.more{font-size:14px;font-weight:550;color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;background:linear-gradient(var(--a2),var(--a2)) left bottom/0 1px no-repeat;padding-bottom:2px;transition:background-size var(--dur2) var(--ease)}
+.more:hover{color:var(--ink);background-size:100% 1px}
+@media(max-width:700px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+.page-h{padding:var(--s6) var(--gut) var(--s6);margin-bottom:var(--s6);border-bottom:1px solid var(--line)}
+.page-h h1{font-size:var(--fs-h1)}
+.page-h .lead{margin-bottom:0}
+
+/* 8. Accueil : v2/coque.css (lot F4) */
+
+/* 9. Cartes (effet de lumière sous la souris) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--s4);margin:var(--s5) 0}
+.card h3{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.card .go{margin-top:auto;padding-top:16px;color:var(--ink);font-weight:550;font-size:14px;display:flex;align-items:center;gap:8px}
+.card .go::after{content:"→";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);color:var(--a2);font-size:13px;transition:transform var(--dur2) var(--ease),background var(--dur2),border-color var(--dur2)}
+a.card:hover .go::after{transform:translateX(4px);background:color-mix(in srgb,var(--a2) 14%,transparent);border-color:color-mix(in srgb,var(--a2) 50%,transparent)}
+.ico{width:44px;height:44px;border-radius:var(--radius);display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a2) 18%,transparent));border:1px solid var(--line2);margin-bottom:10px;color:var(--ink)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+
+/* 10. Pages de rubrique */
+.crumbs{grid-column:1/-1;margin-bottom:var(--s5)}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--faint)}
+.crumbs li{display:inline-flex;align-items:center;gap:6px}
+.crumbs li + li::before{content:"/";color:var(--line2)}
+.crumbs a{color:var(--mute);text-decoration:none;padding:2px 0;background:linear-gradient(var(--a2),var(--a2)) left bottom/0 1px no-repeat;transition:background-size var(--dur2) var(--ease),color var(--dur1)}
+.crumbs a:hover{color:var(--ink);background-size:100% 1px}
+.crumbs [aria-current]{color:var(--ink);max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 11. Articles, tableaux, outils, jeux, à propos */
+.box{margin:32px 0}
+.box h3{font-size:18px}
+.steps{display:grid;gap:12px;padding:0!important;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:var(--radius);background:var(--grad);color:#fff;display:grid;place-items:center;font:600 14px var(--mono)}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font:500 var(--fs-micro) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--panel)}
+tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:var(--panel)}
+.r-acts{display:flex;flex-wrap:wrap;gap:6px}.r-acts button{min-height:40px}
+/* registre des risques : risque résiduel, date de revue (ISO/IEC 27005:2022) */
+.r-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px 14px;margin:0}
+.r-res legend{padding:0 6px;font-weight:600;color:var(--ink)}
+.r-res .note{grid-column:1/-1;margin:0}
+.r-due{font-weight:700}
+@media (max-width:640px){.r-res{grid-template-columns:1fr}}
+.c1{background:var(--c1);color:var(--c1t)}.c2{background:var(--c2);color:var(--c2t)}.c3{background:var(--c3);color:var(--c3t)}.c4{background:var(--c4);color:var(--c4t)}
+
+/* tool layout */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}}
+.heat{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:5px;font-size:13px}
+.heat .cell{aspect-ratio:1.35;border-radius:var(--radius);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:3px;font-weight:600;border:1px solid var(--line);transition:transform .2s}
+.heat .cell:hover{transform:scale(1.04)}
+.heat .ax{display:grid;place-items:center;color:var(--faint);font:500 12px var(--mono)}
+.heat .tag{background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:0 5px;font:500 var(--fs-micro) var(--mono);border:1px solid var(--line2)}
+.note{font-size:13px;color:var(--faint)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.toolbar input{max-width:280px}
+.result{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.big{font:600 44px/1 var(--sans);letter-spacing:-.04em}
+
+/* games */
+.mail{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;max-width:740px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.mail:focus{outline:none}.mail:focus-visible{outline:var(--stroke-focus) solid var(--focus);outline-offset:var(--focus-offset)}
+.ph-ans button{min-width:150px}
+.ph-ans .ph-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-ans [data-a="0"] .ph-i{color:var(--green)}.ph-ans [data-a="1"] .ph-i{color:var(--red)}
+.ph-ans [data-a="0"]:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line2))}.ph-ans [data-a="1"]:hover{border-color:color-mix(in srgb,var(--red) 55%,var(--line2))}
+.mail-h{padding:18px 20px;border-bottom:1px solid var(--line);font-size:14px;display:grid;gap:6px;background:var(--panel)}
+.mail-h b{font-size:19px;letter-spacing:-.02em}
+.mail-b{padding:20px;white-space:pre-line;line-height:1.7}
+.mail-b .fake{color:var(--slate);text-decoration:underline}
+.att{display:inline-block;margin-top:10px;padding:6px 12px;border:1px solid var(--line2);border-radius:var(--radius);font:12.5px var(--mono)}
+.fb{margin-top:16px;padding:16px 20px;max-width:740px;animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.prog{margin:10px 0 20px;max-width:740px}
+.chain{display:flex;gap:6px;margin:8px 0 24px;flex-wrap:wrap}
+.chain div{flex:1 1 100px;padding:10px 8px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;text-align:center;color:var(--mute);transition:all .3s}
+.chain .now{border-color:var(--a2);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 20%,transparent)}
+.chain .ok{background:color-mix(in srgb,var(--green) 18%,transparent);border-color:color-mix(in srgb,var(--green) 45%,transparent);color:var(--ink)}
+.chain .ko{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--ink)}
+.choices{display:grid;gap:10px;max-width:740px}
+.choices button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);justify-content:flex-start;text-align:left;font-weight:500;padding:14px 18px}
+.choices button:hover{border-color:var(--a2);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 15%,transparent);transform:none}
+
+.wrap ul{padding-left:1.2em}.wrap li::marker{color:var(--a2)}
+
+/* =========================================================
+   v2 : liens entre contenus, pied de page, mouvement
+   ========================================================= */
+/* contenus liés et navigation précédent / suivant */
+.related{padding-block:var(--s7) var(--s6);border-top:1px solid var(--line);margin-top:var(--s7)}
+.related .cards{margin-bottom:0}
+.rel-card{padding:22px}
+.rel-card .rel-t{font:500 var(--fs-micro) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.rel-card h3{font-size:17.5px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5)}
+.pager a{display:grid;gap:4px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color var(--dur2),transform var(--dur2) var(--ease)}
+.pager a:hover{border-color:var(--line2);transform:translateY(-2px);color:var(--ink)}
+.pager small{font:500 var(--fs-micro) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.pager b{font-weight:550;font-size:15.5px;line-height:1.35}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:auto}}
+a.back{display:none}
+/* mouvement : apparitions décalées, transitions entre pages */
+/* Lot 0 : le contenu (textes, cartes, sections) est visible dès le chargement, jamais masqué ni grisé en attendant le défilement (détail : ARCHITECTURE.md) */
+.ph-pic.fade-up,.ico.fade-up{animation:fadeUp .9s var(--ease-out) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes fadeUp{from{transform:translateY(16px)}}
+.sec-h.rv::before{transform-origin:left;transition:transform 1s var(--ease-out) .15s}
+.rv-on .sec-h.rv:not(.in)::before{transform:scaleX(0)}
+.sec-h.rv.in::before{transform:none}
+@supports(view-transition-name:none){
+  ::view-transition-old(root){animation:vtOut .18s var(--ease) both}
+  ::view-transition-new(root){animation:vtIn .36s var(--ease-out) both}
+  ::view-transition-group(top){animation:none}
+}
+@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+
+@media(max-width:600px){
+  .wrap{padding-inline:18px}
+  table{font-size:13px}
+  .stack{border:0;background:none}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;background:var(--card)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--faint);font:500 var(--fs-micro) var(--mono);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+  .stack td:empty{display:none}
+}
+/* ========================================================= Phase 6 (détail : ARCHITECTURE.md) */
+/* Terminal : ses couleurs, polices et rayons sont dans tokens.css ([data-theme="terminal"]) (détail : ARCHITECTURE.md) */
+:root[data-theme=terminal] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+/* inline icons */
+.i{width:1.05em;height:1.05em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kicker .i{margin-right:2px}
+.kicker:has(.i)::before{display:none}
+h2 .i{color:var(--a2);width:.9em;height:.9em}
+.ico.big{width:54px;height:54px;border-radius:var(--radius);margin-bottom:16px}
+.ico.big svg{width:26px;height:26px}
+
+/* article covers */
+
+/* buttons, pills, back links */
+
+.steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{position:relative;padding:12px 14px 12px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);animation:fadeUp .5s var(--ease) both;animation-delay:var(--d)}
+.steps li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:var(--radius-s);background:var(--grad)}
+.steps b{display:block;font:600 12.5px var(--mono);letter-spacing:.02em;color:var(--a2);margin-bottom:2px}
+.steps span{font-size:14.5px}
+.vp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* games */
+.g-msg{min-height:1.6em;font-weight:500;margin:14px 0 0}
+.tally{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tally > div{flex:1;min-width:80px;text-align:center;padding:12px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
+.tally b{display:block;font-size:26px;font-family:var(--mono)}.tally span{font-size:12.5px;color:var(--mute)}
+/* morpion, serpent, code, mémoire : styles dans game-memoire.css, chargée avec games.js */
+
+/* images symboliques des outils et des jeux */
+.page-h.has-pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ph-pic{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow);aspect-ratio:1200/630}
+.ph-pic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.page-h.has-pic{grid-template-columns:minmax(0,1fr)}.ph-pic{order:-1;max-height:200px}}
+/* les illustrations suivent le thème */
+/* Terminal : les illustrations passent en monochrome phosphore (niveaux de gris teintés en vert) au lieu d’une rotation de teinte qui dénaturait la palette */
+:root[data-theme=terminal] :is(.cover,.art-cover,.ph-pic) img{filter:grayscale(1) sepia(1) hue-rotate(78deg) saturate(2.4) brightness(.92) contrast(1.08)}
+:root[data-theme=light] .cover,:root[data-theme=light] .art-cover,:root[data-theme=light] .ph-pic{border-color:rgba(11,16,32,.14)}
+
+@media(max-width:760px){.page-h.has-pic .crumbs{order:-2}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .sec-h.rv::before{transform:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+/* contraste : tout texte posé sur la couleur principale prend --on-primary (calculé dans les 3 thèmes, DESIGN-SYSTEM.md § 2.3) */
+:root :is(.mc .back,.pl-steps li.on .pl-dot,.d3-n,.d3-ab),:root .steps li::before{color:var(--on-primary)}
+
+/* page introuvable */
+.nf{padding-block:var(--s8) var(--s9);position:relative}
+.nf-code{position:absolute;right:var(--gut);top:var(--s6);margin:0;font-size:clamp(96px,18vw,220px)!important;font-weight:700;line-height:1;letter-spacing:-.06em!important;color:transparent;-webkit-text-stroke:1px var(--line2);pointer-events:none;user-select:none}
+.nf h1{max-width:16ch;position:relative}
+.nf .lead.small{font-size:var(--fs-s);margin-top:-.5em}
+.nf-links{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s3)}
+.nf-links a{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color var(--dur2),transform var(--dur2) var(--ease)}
+.nf-links a:hover{border-color:var(--line2);transform:translateY(-2px);color:var(--ink)}
+.nf-links small{color:var(--mute);font-size:13px}
+
+/* === Analyseur d'en-têtes : titre (le reste dans tool-entetes.css, chargé avec sectest.js) === */
+.se-nw{white-space:nowrap}
+.se-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* === Recherche et pages d'articles === */
+/* fenêtre de recherche (élément dialog natif, ouvert en modale) */
+/* fenêtre de recherche : palette du lot F2, styles dans v2/palette.css (chargée à son ouverture) */
+/* impression : texte noir sur blanc, sans navigation (articles : labo.css) */
+@media print{
+  @page{margin:18mm 16mm}
+  html,body{background:#fff!important;color:#000!important}
+  body{font:11.5pt/1.55 Georgia,"Times New Roman",serif}
+  body::after,.bg,.readbar,.skip,.srch,.foot,.related,.crumbs,.pager{display:none!important}
+  main{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .fade-up,.rv{opacity:1!important;transform:none!important}
+}
+/* === Thèmes et icônes === */
+/* Icônes des groupes des rubriques et des intertitres */
+h3 .i{color:var(--a2);width:.95em;height:.95em}
+/* ========================================================= Familles de jeux (détail : ARCHITECTURE.md) */
+.fam-edu{--fam:var(--fam-edu)}.fam-fun{--fam:var(--fam-fun)}
+/* badge : carré et trait plein pour apprendre, pilule et pointillés pour se détendre */
+.fam-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:4px 10px 4px 8px;font:600 var(--fs-micro)/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fam);background:color-mix(in srgb,var(--fam) 11%,transparent);border:1px solid color-mix(in srgb,var(--fam) 45%,transparent);border-radius:var(--radius)}
+.fam-badge.fam-fun{border-radius:var(--r-pill);border-style:dashed}
+.fam-badge .i{width:15px;height:15px;margin:0}
+.kicker.fam-badge{margin-bottom:12px;color:var(--fam)}
+.kicker.fam-badge::before{display:none}
+/* repère de famille dans la page des jeux */
+/* .sr : texte pour les lecteurs d'écran seulement */
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* === Lot 4 : finitions de design === */
+/* Focus clavier : les liens de texte gardent un contour arrondi ; les cartes et les piliers ont le même retour qu'au survol */
+a:not([class]):focus-visible{border-radius:var(--radius)}
+a.card:focus-visible .go::after{transform:translateX(4px);background:color-mix(in srgb,var(--a2) 14%,transparent);border-color:color-mix(in srgb,var(--a2) 50%,transparent)}
+/* Thème Jour : les illustrations ont un fond bleu nuit codé en dur dans les SVG ;
+   on les présente comme un écran dans un cadre sombre, en attendant des variantes claires des images */
+:root[data-theme=light] :is(.cover,.art-cover,.ph-pic){padding:6px;background:linear-gradient(160deg,#252c58,#0b1020 65%);border-color:rgba(11,16,32,.22)}
+:root[data-theme=light] :is(.cover,.art-cover,.ph-pic) img{border-radius:var(--radius);box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:filter var(--dur2)}
+/* dans le cadre, le zoom au survol mangerait la bordure : on éclaire l'écran à la place */
+
+/* Mini-matrice en Jour : teintes franches au lieu de mélanges brunâtres sur fond blanc */
+/* === Revue UX (déc. 2026) : lisibilité et confort sur mobile === */
+/* Textes et liens longs (adresses dans les sources) : coupure en dernier recours plutôt qu’un débordement */
+@media(max-width:600px){
+  /* Fil d’Ariane : le titre de la page est juste en dessous, on ne garde à l’écran que « Accueil / Rubrique »
+     (le titre reste annoncé aux lecteurs d’écran) */
+  .crumbs li:has(> [aria-current]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .crumbs a{display:inline-block;padding:7px 0;margin:-7px 0}
+  /* textes d’aide et de pied de page : 14 px au moins, liens plus faciles à toucher */
+  .note,label{font-size:14px}
+}
+/* iPhone : un champ en dessous de 16 px fait zoomer la page à la saisie */
+@supports(-webkit-touch-callout:none){
+  @media(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}}
+}
+
+/* Couleurs forcées (Windows contraste élevé, DESIGN-SYSTEM.md § 2.2) (détail : ARCHITECTURE.md) */
+@media (forced-colors:active){
+  .bg,.readbar{display:none}
+  :focus-visible,input:focus,select:focus,textarea:focus{outline:var(--stroke-focus) solid Highlight;outline-offset:var(--focus-offset)}
+  .sec-h::before,.kicker::before{forced-color-adjust:none;background:CanvasText}
+}

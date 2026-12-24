@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Passkeys and phishing-resistant MFA · Understanding Cyber</title>
+<meta name="description" content="A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Understanding Cyber">
+<meta property="og:title" content="Passkeys and phishing-resistant MFA">
+<meta property="og:description" content="A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.">
+<meta property="og:url" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/article-passkeys-mfa/">
+<meta property="og:image" content="https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../ui.css?v=202612241600">
+<link rel="stylesheet" href="../../style.css?v=202612241600">
+<link rel="stylesheet" href="../../pro.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/lire.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/article.css?v=202612241600">
+<link rel="stylesheet" href="../../static.css?v=202612241600">
+<script src="../../apercu.js"></script>
+<script src="../../theme.js?v=202612241600"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Passkeys and phishing-resistant MFA","description":"A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.","inLanguage":"en","datePublished":"2026-12-15","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/en/article-passkeys-mfa/","image":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/images/og.png","isPartOf":{"@type":"WebSite","name":"Understanding Cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/apercu/"}}</script>
+<link rel="stylesheet" href="../../apercu.css">
+</head>
+<body class="static">
+<p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<header class="v2 c-top c-top-st">
+  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
+  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
+  <div class="c-tr"><a class="c-st-lang" href="../../fr/article-passkeys-mfa/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+</header>
+<div class="c-shell c-nosb"><div class="c-main">
+<main id="main" tabindex="-1">
+<div class="v2 c-ar" data-space="principal">
+  <header class="c-ar-hd"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Passkeys and phishing-resistant MFA</span></li></ol></nav>
+   <ul class="c-ar-meta" aria-label="About this article"><li class="c-ar-fmt">Article · Cybersecurity</li><li class="c-ar-th">Accounts and passwords</li><li><span class="sr">Level: </span>Intermediate</li><li class="art-rt" title="Estimated reading time: 3 minutes">3 min read</li></ul>
+   <h1 class="c-ar-h1" id="ar-t">Passkeys and phishing-resistant MFA</h1><p class="c-ar-chapo chapo">A code sent by text message protects you from a stolen password, but not from a fake site that relays it in real time. Passkeys change the game: they refuse to work anywhere but on the real site.</p>
+   <p class="c-ar-dates"><time datetime="2026-12-15">Published 15 December 2026</time></p>
+  </header>
+  <div class="c-ar-lay has-toc"><details class="c-ar-toc toc"><summary><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Contents</span><span class="c-ar-tocn" aria-hidden="true">5</span></summary><nav aria-label="Article contents"><ol><li><a href="#s-comment-un-code-a-usage-unique-se-fait-voler" data-to="s-comment-un-code-a-usage-unique-se-fait-voler">How a one-time code gets stolen</a></li><li><a href="#s-ce-que-change-une-passkey" data-to="s-ce-que-change-une-passkey">What a passkey changes</a></li><li><a href="#s-toutes-les-mfa-ne-se-valent-pas" data-to="s-toutes-les-mfa-ne-se-valent-pas">Not all MFA is equal</a></li><li><a href="#s-deployer-sans-casser-le-quotidien" data-to="s-deployer-sans-casser-le-quotidien">Rolling out without disrupting everyday work</a></li><li><a href="#s-le-vrai-point-faible-la-recuperation" data-to="s-le-vrai-point-faible-la-recuperation">The real weak spot: account recovery</a></li></ol></nav></details>
+  <article class="art c-ar-body" aria-labelledby="ar-t">
+   <section class="c-co c-co-ess essentials" aria-labelledby="art-ess"><h2 class="c-co-t" id="art-ess"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .6-4.5 4 1.3 5.9L12 16.4l-5.4 3.1 1.3-5.9-4.5-4 6-.6z"></path></svg>Key points</h2><ol><li>A code received by text or in an app can be relayed in real time by a fake site: classic <a class="gl-term" href="../glossaire/#gl-mfa">MFA</a> doesn’t stop modern <a class="gl-term" href="../glossaire/#gl-phishing">phishing</a>.</li><li>A <a class="gl-term" href="../glossaire/#gl-passkey">passkey</a> is bound to the real site’s domain: on a look-alike, it simply doesn’t answer.</li><li>Account security also depends on recovery: two authenticators, and a help desk that really checks identity.</li></ol></section>
+   <div class="c-ar-corps">
+<p>Two-step verification (MFA, for multi-factor authentication) has cut down account takeovers: a password alone is no longer enough. But attackers have adapted. The most widespread phishing kits no longer steal just the password: they also grab the <a class="gl-term" href="../glossaire/#gl-otp">one-time code</a>, and even the session that is already open.</p><aside class="c-co c-co-def" aria-label="Definition: One-time code"><p class="c-co-k">Definition</p><p><dfn>One-time code</dfn>: A short code that works once and for a short time, sent by text or shown by an app. It acts as a second proof when you sign in; no genuine organisation will ask you for it over the phone.</p><p><a class="c-ar-lnk" href="../glossaire/" data-gl-go="otp">See in the glossary <span aria-hidden="true">→</span></a></p></aside>
+<h2 id="s-comment-un-code-a-usage-unique-se-fait-voler" tabindex="-1">How a one-time code gets stolen</h2>
+<p>The scenario has a name: the real-time relay, or adversary-in-the-middle attack. From the victim’s side, everything looks normal:</p>
+<ol class="steps">
+<li><div><strong>The link.</strong> A message leads to a perfectly copied sign-in page, at an address that looks like the real one.</div></li>
+<li><div><strong>The password.</strong> The fake page instantly passes it on to the real site, which then asks for the second factor.</div></li>
+<li><div><strong>The code.</strong> You receive a genuine code by text or in your app, type it into the fake page, and it is relayed within a second.</div></li>
+<li><div><strong>The session.</strong> The attacker is signed in as you and often keeps the session cookie, so there is no need to do it again.</div></li>
+</ol>
+<p>The problem is not the code itself: it is that the code doesn’t know <em>where</em> it is being typed. A person can mistake one site for another; a code checks nothing. “Approve / Deny” notifications have a different weak spot, “MFA fatigue”: requests sent in bursts until the person finally gives in. And text messages add one more risk: the phone number being hijacked onto another SIM card.</p>
+<h2 id="s-ce-que-change-une-passkey" tabindex="-1">What a passkey changes</h2>
+<p>A passkey is built on the FIDO2 and WebAuthn standards, published by the FIDO Alliance and the W3C. When you register, your device creates a key pair just for that site: the private key stays with you (in your phone, your computer, a security key or a <a class="gl-term" href="../glossaire/#gl-gestionnaire">password manager</a>), and the site keeps only the public key. Every time you sign in, the site sends a challenge, which your device signs once you unlock it with your fingerprint, face or PIN.</p>
+<ul>
+<li><strong>Tied to the real site.</strong> The browser tells the device the actual domain of the page. A passkey created for bank.example will never answer bank-verification.example. There is nothing to type, so nothing to relay.</li>
+<li><strong>Nothing useful to steal from the site.</strong> A breach of its database exposes only public keys, which are useless for signing in.</li>
+<li><strong>One key per site.</strong> It can’t be reused from one service to another.</li>
+<li><strong>Biometrics stay on your device.</strong> Your fingerprint or face unlocks the device; they are never sent to the site.</li>
+</ul>
+<p>Passkeys synced across your devices are convenient and resist phishing. For the most sensitive accounts, such as administrators’, a key bound to a single device, like a physical security key, is preferred.</p>
+<h2 id="s-toutes-les-mfa-ne-se-valent-pas" tabindex="-1">Not all MFA is equal</h2>
+<ul>
+<li><strong>Text message or voice call:</strong> far better than nothing, but exposed to real-time relay and number hijacking.</li>
+<li><strong>Authenticator app code:</strong> no more phone-number risk, but a fake site can still relay it.</li>
+<li><strong>Push notification to approve:</strong> convenient, exposed to MFA fatigue; much better when you must type in a number shown on screen.</li>
+<li><strong>Passkey, FIDO2 security key or smart card:</strong> phishing-resistant, because they are bound to the site or to the connection itself.</li>
+</ul>
+<h2 id="s-deployer-sans-casser-le-quotidien" tabindex="-1">Rolling out without disrupting everyday work</h2>
+<ul>
+<li><strong>Start with what matters most:</strong> administrators, email, finance, remote access and the identity provider.</li>
+<li><strong>Offer, support, then require:</strong> a ten-minute session to register a passkey, then make it mandatory one group at a time.</li>
+<li><strong>Close the back doors:</strong> if text messages are still accepted as a fallback, that is what attackers will pick. Phase out weak methods, and the older protocols that bypass MFA.</li>
+<li><strong>Two authenticators per person:</strong> for example a phone and a security key, so that losing one doesn’t lock anyone out.</li>
+</ul>
+<h2 id="s-le-vrai-point-faible-la-recuperation" tabindex="-1">The real weak spot: account recovery</h2>
+<p>A phishing-resistant sign-in is only as strong as the “I lost my phone” procedure. If a call to the help desk, with a date of birth found on social media, is enough to add a new device, that is the way attackers will go: in November 2023, the FBI and CISA described a group of attackers who targeted large companies by talking their IT help desks into resetting passwords and multi-factor authentication. The countermeasures: printed backup codes kept somewhere safe, identity checks through a known channel (calling back the number in the company directory, approval from a manager), a notification every time an authenticator is added, and a delay before a new device gets full access.</p>
+<blockquote>A code can be copied into any page; a passkey answers only the real site. That is the difference between “hard to steal” and “useless to steal.”</blockquote>
+</div>
+   <section class="c-co c-co-try" aria-labelledby="art-try"><h2 class="c-co-t" id="art-try"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Try it</h2><p><a class="c-cta" href="../jeu-phishing/">Spot fake messages with the “Phishing or not?” game <span aria-hidden="true">→</span></a></p></section>
+   <section class="c-ar-src sources" aria-labelledby="art-src"><h2 class="c-ar-h2" id="art-src">Sources</h2><ol><li>W3C “Web Authentication” (WebAuthn) Recommendation, and the FIDO Alliance’s FIDO2 specifications.</li><li>CISA, “Implementing Phishing-Resistant MFA” (2022).</li><li>NIST SP 800-63B, revision 4 (2025): phishing-resistant authenticators and synced passkeys.</li><li>ANSSI, recommendations on multi-factor authentication and passwords (2021).</li><li>FBI and CISA, joint advisory AA23-320A “Scattered Spider” (November 2023): IT help desks of large companies talked into resetting passwords and multi-factor authentication.</li></ol></section>
+   <aside class="c-ar-mm mm-art" aria-labelledby="ar-mm"><p class="c-ar-mmk" id="ar-mm"><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3.5v2h6v-2"></path><path d="m8.5 11 1.5 1.5 3-3M8.5 16.5h7"></path></svg>Cheat sheet for this article</p><p>The essentials of this article on one page, to keep or print.</p><p><a class="c-ar-lnk" href="../fiche-double-authentification/">Two-step verification and passkeys <span aria-hidden="true">→</span></a></p></aside>
+   <aside class="pc-art" aria-label="Getting started in cyber"><p class="pc-art-k"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l2-6h4l2 6h4"></path><circle cx="12" cy="6" r="2.5"></circle><path d="M12 8.5V14"></path><path d="m8.5 11 3.5-1.5 3.5 1.5"></path></svg><span>Step 3 of 8 in the “Getting started in cyber” path</span></p>
+   <p>Next step: <a href="../article-sauvegarde-rancongiciel/">Back up what matters</a></p>
+   <p class="pc-art-a"><a class="c-ar-lnk" href="../debuter/">See the path <span aria-hidden="true">→</span></a></p></aside>
+  </article></div>
+  <section class="c-ar-rel related" aria-labelledby="rel-h"><p class="c-ar-k">Related content · Accounts and passwords</p><h2 class="c-ar-h2" id="rel-h">Go further</h2>
+   <ul class="c-ar-cards"><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Cheat sheet</span></p><h3 class="c-ar-ct"><a href="../fiche-double-authentification/">Two-step verification and passkeys</a></h3><p class="c-ar-cd">A stolen password is no longer enough</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>1 min</span></p></li><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Tool</span></p><h3 class="c-ar-ct"><a href="../outil-hygiene/">My digital hygiene score</a></h3><p class="c-ar-cd">Ten questions about your habits: a radar chart and your top three priorities, each with the content that explains what to do. Nothing is sent.</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>about 5 min</span></p></li><li class="c-ar-card"><p class="c-ar-cf"><span class="c-ar-fmt">Article</span></p><h3 class="c-ar-ct"><a href="../article-compte-pirate-premiere-heure/">Hacked account: what to do in the first hour</a></h3><p class="c-ar-cd">Password rejected, messages sent in your name, an unknown sign-in: in the minutes that follow, the order of your steps matters as much as the steps themselves.</p><p class="c-ar-cm"><span>Accounts and passwords</span><span>Beginner</span><span>4 min</span></p></li></ul><p><a class="c-ar-lnk" href="../articles/">All articles <span aria-hidden="true">→</span></a></p></section>
+  <nav class="c-ar-pg pager" aria-label="Previous and next article"><a class="pv" href="../article-compte-pirate-premiere-heure/" rel="prev"><small><span aria-hidden="true">← </span>Previous</small><b>Hacked account: what to do in the first hour</b></a><a class="nx" href="../article-mots-de-passe-longs/" rel="next"><small>Next<span aria-hidden="true"> →</span></small><b>Why a long password beats a complicated one</b></a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+</footer>
+</div></div>
+<div class="v2 c-bbsp" aria-hidden="true"></div>
+<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</body>
+</html>
