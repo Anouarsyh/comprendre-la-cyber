@@ -1,0 +1,92 @@
+/* v3/jeux.css · Phase 3 : #jeux (deux grandes entrées), catégories, vignettes animées, transitions « rebond » et « mise au point ». Valeurs : v3/tokens.css */
+.v3 .cc-jx-tete { padding-block: var(--sp-4) var(--sp-6); background: var(--u-teinte); }
+.v3 .cc-jx-tete__in { display: grid; gap: var(--sp-4); align-items: end; }
+.v3 .cc-jx-tete__ill { display: none; }
+.v3 .cc-jx-tete--cat { view-transition-name: jx-tuile; }
+.v3 .cc-jx-tuiles { display: grid; gap: var(--sp-3); padding-block: var(--sp-bloc); }
+.v3 .cc-jx-tuile { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: var(--trait-fort) solid var(--u-accent); border-radius: var(--r-jeu); background: var(--surface); color: var(--text); isolation: isolate; transition: transform var(--d-court) var(--ease-sortie), box-shadow var(--d-court) var(--ease-sortie); }
+.v3 .cc-jx-tuile[data-cat="d"] { background: var(--u-surface); }
+.v3 .cc-jx-tuile[data-vt-src] { view-transition-name: jx-tuile; }
+.v3 .cc-jx-tuile__ill { aspect-ratio: 600 / 340; padding: var(--sp-2) var(--sp-2) 0; }
+.v3 .cc-jx-tuile[data-cat="r"] .cc-jx-tuile__ill { background: var(--bg-creux); border-block-end: var(--trait) solid var(--line); }
+.v3 .cc-jx-tuile__txt { display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-3); }
+.v3 .cc-jx-tuile h2 { font-size: clamp(2rem, 1.6rem + 1.8vw, 3rem); }
+.v3 .cc-jx-tuile h2 a { color: var(--text); text-decoration: none; }
+.v3 .cc-jx-tuile h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-jeu); }
+.v3 .cc-jx-tuile h2 a:focus-visible { outline: none; }
+.v3 .cc-jx-tuile:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v3 .cc-jx-tuile .cc-meta { color: var(--text-2); }
+.v3 .cc-jx-tuile__go { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--cible); margin-block-start: var(--sp-1); padding: 0 var(--sp-3); border-radius: var(--r-pill); background: var(--u-accent); color: var(--on-accent); font-weight: var(--fw-gras); }
+.v3 .cc-jx-tuile:hover { transform: translateY(-3px); box-shadow: var(--ombre-2); }
+.v3 .cc-jx-tuile .cc-i { inline-size: 18px; block-size: 18px; transition: transform var(--d-court) var(--ease-sortie); }
+.v3 .cc-jx-tuile:is(:hover, :focus-within) .cc-jx-tuile__go .cc-i { transform: translateX(3px); }
+.v3 .jx-bond, .v3 .jx-loupe { transform-box: fill-box; transform-origin: center; }
+.v3 .cc-jx-tuile[data-cat="d"]:is(:hover, :focus-within) .jx-bond { animation: jx-bond 560ms cubic-bezier(.3, 0, .4, 1) 2; }
+.v3 .cc-jx-tuile[data-cat="r"]:is(:hover, :focus-within) .jx-loupe { animation: jx-loupe 720ms var(--ease-standard) 1; }
+@keyframes jx-bond { 50% { transform: translateY(-34px) scale(1.06, .94); } }
+@keyframes jx-loupe { 50% { transform: translateX(-46px); } }
+.v3 .cc-jx-index { display: grid; gap: var(--sp-2); padding-block: var(--sp-bloc) 0; border-block-start: var(--trait) solid var(--line); }
+.v3 .cc-jx-index__cols { display: grid; gap: var(--sp-4); }
+.v3 .cc-jx-index h3 { font-size: var(--fs-h3); }
+.v3 .cc-jx-index h3 a { color: var(--text); }
+.v3 .cc-jx-index .cc-label { margin-block-start: var(--sp-2); }
+.v3 .cc-jx-index ul { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.v3 .cc-jx-index li a { display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text-2); }
+.v3 .cc-jx-index li a:hover { color: var(--text); }
+.v3 .cc-jx-corps { display: grid; gap: var(--sp-3); padding-block: var(--sp-bloc) 0; }
+.v3 .cc-jx-n { color: var(--text-2); font-size: var(--fs-meta); }
+.v3 .cc-jx-grille { margin: 0; padding: 0; list-style: none; }
+.v3 .cc-jx-grille > li[hidden] { display: none; }
+.v3 .cc-vg-carte__d { color: var(--text-2); }
+.v3 .cc-jx[data-cat="r"] .cc-vg-carte { background: var(--surface); border: var(--trait) solid var(--line); }
+.v3 .cc-jx[data-cat="r"] .cc-vg { background: var(--bg-creux); }
+.v3 .cc-jx-autre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); padding-block-start: var(--sp-3); border-block-start: var(--trait) solid var(--line); color: var(--text-2); }
+/* vignettes : textes et groupes animés (au survol ou au focus de la carte, une fois) */
+.v3 .cc-vg .vg-t { fill: var(--text); stroke: none; font: var(--fw-gras) 24px var(--font-mono); }
+.v3 .cc-vg .vg-s { fill: var(--text); stroke: none; font: var(--fw-moyen) 14px var(--font-mono); }
+.v3 .cc-vg .vg-n { fill: var(--u-accent-texte); stroke: none; font: var(--fw-fort) 13px var(--font-texte); }
+.v3 .cc-vg .vg-a { fill: var(--u-accent-texte); }
+.v3 .cc-vg :is(.vg-pop, .vg-tr, .vg-fl) { transform-box: fill-box; transform-origin: center; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-pop { animation: vg-pop 480ms var(--ease-sortie) both; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-d1 { animation-delay: 120ms; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-d2 { animation-delay: 240ms; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-gl { animation: vg-gl 600ms var(--ease-standard) both; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-tr { animation: vg-tr 600ms var(--ease-sortie) both; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-fl { animation: vg-fl 480ms var(--ease-standard) both; }
+.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-dr { stroke-dasharray: 1; animation: vg-dr 600ms var(--ease-sortie) both; }
+@keyframes vg-pop { 50% { transform: scale(1.25); } }
+@keyframes vg-gl { 50% { transform: translateX(14px); } }
+@keyframes vg-tr { from { transform: rotate(-90deg); } }
+@keyframes vg-fl { 50% { transform: scaleX(0); } }
+@keyframes vg-dr { from { stroke-dashoffset: 1; } }
+/* entrée des cartes : « le rebond » (Divertissement), « la mise au point » (Réflexion) */
+.v3 .cc-jx[data-cat] .cc-jx-grille > li { animation: jx-rebond 360ms cubic-bezier(.34, 1.4, .64, 1) both; animation-delay: calc(var(--n, 0) * 40ms); }
+.v3 .cc-jx[data-cat="r"] .cc-jx-grille > li { animation: jx-net 480ms var(--ease-sortie) both; }
+.v3 .cc-jx-grille > li:nth-child(2) { --n: 1; } .v3 .cc-jx-grille > li:nth-child(3) { --n: 2; } .v3 .cc-jx-grille > li:nth-child(4) { --n: 3; } .v3 .cc-jx-grille > li:nth-child(n+5) { --n: 4; }
+@keyframes jx-rebond { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@keyframes jx-net { from { opacity: 0; transform: scale(1.03); } }
+@supports (view-transition-name: none) {
+  html[data-vt="jeux-d"]::view-transition-old(root) { animation: cc-vt-sort 160ms cubic-bezier(.4, 0, 1, 1) both; }
+  html[data-vt="jeux-d"]::view-transition-new(root) { animation: jx-rebond 360ms cubic-bezier(.34, 1.4, .64, 1) both; }
+  html[data-vt="jeux-d"]::view-transition-group(jx-tuile) { animation-duration: 360ms; animation-timing-function: cubic-bezier(.34, 1.3, .64, 1); }
+  html[data-vt="jeux-r"]::view-transition-old(root) { animation: cc-vt-sort 200ms cubic-bezier(.4, 0, 1, 1) both; }
+  html[data-vt="jeux-r"]::view-transition-new(root) { animation: jx-net 480ms cubic-bezier(.2, .7, .2, 1) both; }
+  html[data-vt="jeux-r"]::view-transition-group(jx-tuile) { animation-duration: 480ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+}
+@media (min-width: 768px) {
+  .v3 .cc-jx-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .v3 .cc-jx-index__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .v3 .cc-jx-tete { padding-block: var(--sp-6) var(--sp-8); }
+  .v3 .cc-jx-tete__in { grid-template-columns: 7fr 5fr; }
+  .v3 .cc-jx-tete__ill { display: block; max-inline-size: 360px; justify-self: end; }
+  .v3 .cc-jx-tuile__txt { padding: var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3 .cc-jx :is(.cc-jx-grille > li, .cc-vg *, .jx-bond, .jx-loupe) { animation: none !important; }
+  .v3 .cc-jx :is(.cc-jx-tuile, .cc-i) { transition: none !important; transform: none !important; }
+  html[data-vt]::view-transition-group(jx-tuile) { animation: none !important; }
+}
+@media (forced-colors: active) { .v3 .cc-jx-tuile { border-color: CanvasText; } .v3 .cc-jx-tuile:focus-within { outline-color: Highlight; } }
+@media print { .v3 .cc-jx-tuile__ill, .v3 .cc-jx-tete__ill, .v3 .cc-jx .cc-filtres { display: none; } }

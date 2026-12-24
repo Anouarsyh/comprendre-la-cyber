@@ -63,4 +63,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .v3 .cc-u-fiches li::before { transition: none; } }
 @media (forced-colors: active) { .v3 :is(.cc-u-parcours, .cc-u-sims) { border: var(--trait) solid CanvasText; } }
-@media (min-width: 1024px) { .v3 .cc-u-detente .cc-grid--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* phase 3 : deux entrées de jeux, chacune avec la liste de ses jeux */
+.v3 .cc-p-entrees { display: grid; gap: var(--sp-4); }
+.v3 .cc-p-entree { display: grid; gap: var(--sp-2); align-content: start; }
+.v3 .cc-p-entree .cc-card-jeu p:not(.cc-meta) { color: var(--text-2); }
+.v3 .cc-p-jeux { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.v3 .cc-p-jeux a { display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text-2); }
+@media (min-width: 768px) { .v3 .cc-p-entrees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
