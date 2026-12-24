@@ -4,7 +4,9 @@
    floue ou un email de fournisseur demandent un virement, un code ou un
    changement de RIB. Le joueur choisit : exécuter, rappeler sur un numéro
    déjà connu, demander une double validation, ou signaler.
-   Deux niveaux (Vie perso, Travail), huit scénarios tirés parmi quatorze.
+   Deux niveaux (Vie perso, Travail), huit scénarios tirés parmi seize.
+   Ajouts du 24 décembre 2026 (relus par le CISO de l’équipe) : faux livreur et faux technicien
+   (Vie perso), faux conseiller de la banque de l’entreprise et dirigeante sur messagerie (Travail).
    Le score récompense la bonne procédure de vérification, pas le flair :
    vérifier une demande légitime rapporte quand même des points.
    Moteur « carte + choix + explication » repris de game-ia.js (mêmes styles,
@@ -35,7 +37,7 @@ const DI = {
 };
 const ORDER = ['run', 'call', 'dual', 'report'];
 
-/* Quatorze scénarios par niveau et par langue, dans le même ordre dans les deux langues :
+/* Seize scénarios par niveau et par langue, dans le même ordre dans les deux langues :
    une partie en cours survit à un changement de langue.
    ch : canal ; from : expéditeur tel qu'il s'affiche ; m : le message ; a : meilleure décision ;
    ok : décisions prudentes qui rapportent une partie des points ; leg : demande légitime. */
@@ -85,6 +87,12 @@ const S = {
    {t:'Le formulaire d’école', ch:'chat', from:'Inès, votre sœur (numéro habituel)', m:['« Tu peux me renvoyer la photo du formulaire de sortie scolaire signé ? »', '« Pas urgent, avant vendredi. Merci ! »'], a:'run', ok:['call'], leg:true,
     why:'Le message vient du numéro habituel de votre sœur, la demande est attendue, sans argent ni code, et rien ne presse. Le risque est faible.',
     les:'L’absence d’urgence, d’argent et de secret est bon signe. En cas de doute sur un compte piraté, un appel rapide suffit à lever le doute.'}
+  , {t:'Le livreur au téléphone', ch:'call', from:'Appel, numéro inconnu', m:['« Bonjour, c’est le livreur, je suis devant chez vous avec votre colis mais je n’arrive pas à valider la livraison. Lisez-moi le code que vous allez recevoir par SMS. »', 'Le SMS qui arrive dit : « Code de connexion à votre messagerie. Ne le communiquez à personne. »'], a:'report', ok:['call'], leg:false,
+    why:'Le SMS dit lui-même à quoi sert ce code : se connecter à votre messagerie. Le donner, c’est laisser l’escroc prendre votre compte, puis écrire à vos proches en votre nom.',
+    les:'Lisez toujours ce que dit le SMS avant de donner un code. Certains transporteurs utilisent un code de livraison, à remettre au livreur qui est devant vous ; un code de connexion, lui, ne se donne jamais. Pour un colis, passez par le site ou l’application du transporteur.'},
+   {t:'Le technicien de la box', ch:'call', from:'Appel, « équipe technique de votre fournisseur d’accès »', m:['« Votre box internet est utilisée par des pirates, votre ligne va être coupée ce soir. »', '« Installez notre outil d’assistance à distance, puis connectez-vous à votre banque pour que je vérifie que rien n’a été volé. »'], a:'report', ok:['call'], leg:false,
+    why:'Un outil de prise en main à distance donne le contrôle de votre ordinateur : pendant que vous êtes connecté à votre banque, l’escroc pourrait voir vos codes et faire des virements. Aucun fournisseur d’accès n’a besoin de voir votre compte bancaire.',
+    les:'Raccrochez et n’installez rien à la demande d’un appel que vous n’attendiez pas. En cas de doute sur votre ligne, appelez votre fournisseur au numéro de votre contrat ou de votre espace client.'}
   ],
   travail: [
    {t:'Le virement confidentiel', ch:'email', from:'Mme Ferrand, directrice générale <d.ferrand@groupe-ferrand.example>', m:['« Nous finalisons une acquisition. Faites un virement de 86 000 € aujourd’hui vers le compte joint. »', '« Opération strictement confidentielle : n’en parlez à personne, je suis en réunion. »'], a:'call', ok:['dual', 'report'], leg:false,
@@ -129,6 +137,12 @@ const S = {
    {t:'Le devis du client', ch:'email', from:'Client habituel <achats@maison-sorel.example>', m:['« Bonjour, pourriez-vous nous renvoyer le devis mis à jour pour la commande de mars ? »', 'Pas de pièce jointe, pas de lien, même adresse que d’habitude.'], a:'run', ok:['call'], leg:true,
     why:'Un client connu demande un document que vous lui envoyez de toute façon, sans lien, sans pièce jointe et sans paiement. Rien ne justifie de bloquer.',
     les:'Répondre à une demande attendue est normal. Ce qui doit déclencher une vérification : un paiement, un changement de coordonnées, un code ou un accès.'}
+  , {t:'Le conseiller de la banque de l’entreprise', ch:'call', from:'Appel, « votre nouveau conseiller entreprises »', m:['« Bonjour, je suis votre nouveau conseiller. Des virements frauduleux se préparent sur le compte de l’entreprise. »', '« Pour les bloquer, lisez-moi le code de votre application d’authentification bancaire, puis validez l’opération de “sécurisation” que je vais lancer. »'], a:'call', ok:['report'], leg:false,
+    why:'Le code et la validation servent à autoriser des opérations : les donner, c’est signer vous-même les virements de l’escroc. Un « nouveau conseiller » pressant au téléphone, c’est la fraude au faux conseiller, version entreprise.',
+    les:'Raccrochez et rappelez la banque au numéro de votre contrat ou de l’espace client, pas à celui donné par l’appelant. Prévenez la comptabilité : un code ou une validation bancaire ne se donne jamais par téléphone.'},
+   {t:'La dirigeante sur la messagerie', ch:'chat', from:'Messagerie instantanée : nouveau contact « Delphine Ferrand », avec sa photo de profil', m:['« Bonjour, c’est Delphine Ferrand, j’utilise mon numéro personnel aujourd’hui. J’ai besoin d’un virement de 37 500 euros à un partenaire avant midi. »', '« Je suis en rendez-vous, impossible d’appeler. Je t’envoie le RIB ici, on régularisera la double validation demain. »'], a:'call', ok:['dual', 'report'], leg:false,
+    why:'Un nom et une photo de profil se copient en un instant : un nouveau contact sur une messagerie ne prouve pas l’identité. Urgence, injoignable, demande de contourner la double validation : ce sont les signes de la fraude au président.',
+    les:'Rappelez la dirigeante sur son numéro de l’annuaire interne et gardez la double validation, quel que soit le demandeur. Aucun paiement ne se décide sur une messagerie personnelle.'}
   ]
  },
 /*/FR*/
@@ -176,6 +190,12 @@ const S = {
    {t:'The school form', ch:'chat', from:'Inès, your sister (usual number)', m:['“Can you send me back the photo of the signed school trip form?”', '“No rush, before Friday. Thanks!”'], a:'run', ok:['call'], leg:true,
     why:'The message comes from your sister’s usual number, the request is expected, with no money or code, and there is no rush. The risk is low.',
     les:'No urgency, no money and no secrecy is a good sign. If you suspect a hacked account, a quick call clears up any doubt.'}
+  , {t:'The delivery driver on the phone', ch:'call', from:'Call, unknown number', m:['“Hello, it’s the delivery driver, I’m outside your door with your parcel but I can’t confirm the delivery. Read me the code you’re about to get by text.”', 'The text that arrives says: “Sign-in code for your email account. Don’t share it with anyone.”'], a:'report', ok:['call'], leg:false,
+    why:'The text itself says what the code is for: signing in to your email. Giving it away lets the fraudster take over your account, then write to your family and friends in your name.',
+    les:'Always read what the text says before giving out a code. Some carriers use a delivery code that you give to the driver standing in front of you; a sign-in code is never given to anyone. For a parcel, use the carrier’s website or app.'},
+   {t:'The broadband technician', ch:'call', from:'Call, “technical team of your internet provider”', m:['“Your internet router is being used by hackers, your line will be cut off tonight.”', '“Install our remote assistance tool, then sign in to your bank so I can check nothing has been stolen.”'], a:'report', ok:['call'], leg:false,
+    why:'A remote access tool gives control of your computer: while you are signed in to your bank, the fraudster could see your codes and make transfers. No internet provider needs to see your bank account.',
+    les:'Hang up and install nothing at the request of a call you weren’t expecting. If you have doubts about your line, call your provider on the number in your contract or online account.'}
   ],
   travail: [
    {t:'The confidential transfer', ch:'email', from:'Ms Ferrand, chief executive <d.ferrand@ferrand-group.example>', m:['“We are closing an acquisition. Make an €86,000 transfer today to the attached account.”', '“Strictly confidential: tell nobody, I am in a meeting.”'], a:'call', ok:['dual', 'report'], leg:false,
@@ -220,6 +240,12 @@ const S = {
    {t:'The customer’s quote', ch:'email', from:'Regular customer <purchasing@maison-sorel.example>', m:['“Hello, could you send us the updated quote for the March order?”', 'No attachment, no link, the same address as usual.'], a:'run', ok:['call'], leg:true,
     why:'A known customer asks for a document you would send anyway, with no link, no attachment and no payment. Nothing justifies blocking it.',
     les:'Answering an expected request is normal. What should trigger a check: a payment, a change of bank details, a code or an access.'}
+  , {t:'The company’s bank adviser', ch:'call', from:'Call, “your new business adviser”', m:['“Hello, I’m your new adviser. Fraudulent transfers are being prepared on the company account.”', '“To block them, read me the code from your banking authentication app, then approve the ‘security’ operation I’m about to start.”'], a:'call', ok:['report'], leg:false,
+    why:'The code and the approval are there to authorise transactions: giving them means signing the fraudster’s transfers yourself. A pushy “new adviser” on the phone is the fake bank adviser scam, business edition.',
+    les:'Hang up and call the bank back on the number in your contract or online account, not the one the caller gives. Tell accounts: a banking code or approval is never given over the phone.'},
+   {t:'The chief executive on chat', ch:'chat', from:'Instant messaging: new contact “Delphine Ferrand”, with her profile photo', m:['“Hi, it’s Delphine Ferrand, I’m using my personal number today. I need a 37,500-euro transfer to a partner before noon.”', '“I’m in a meeting, can’t call. I’ll send you the bank details here, we’ll sort out the second approval tomorrow.”'], a:'call', ok:['dual', 'report'], leg:false,
+    why:'A name and a profile photo can be copied in seconds: a new contact on a messaging app does not prove who it is. Urgency, unreachable, a request to skip the second approval: these are the signs of CEO fraud.',
+    les:'Call the chief executive back on the number in the internal directory and keep the second approval, whoever is asking. No payment is decided on a personal messaging app.'}
   ]
  }
 };

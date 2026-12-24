@@ -772,6 +772,8 @@ if (baseDir) {
     /* lot 0 : description du jeu Phishing corrigée (13 et 9 messages) et exemple du labo : ramenés au texte d'avant */
     const L0 = [['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro&nbsp;: à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro\u00a0: à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro : à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'],
       ['Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes.', 'Eight emails: spot the fakes.'], ['value="soleil2026!"', 'value="Soleil2024!"'], ['value="sunshine2026!"', 'value="Sunshine2024!"']];
+    /* 24 déc. : nouveaux cas du jeu Phishing (16 et 12 messages), même retour au texte d'avant */
+    for (const [n, o] of L0.slice()) if (/Treize|Thirteen/.test(n)) L0.push([n.replace('Treize', 'Seize').replace('neuf en', 'douze en').replace('Thirteen', 'Sixteen').replace('nine at', 'twelve at'), o]);
     b.snaps = b.snaps.map(x => L0.reduce((t, [n, o]) => t.split(n).join(o), x));
     const i = a.snaps.findIndex((x, k) => x !== b.snaps[k]);
     /* jsdom n'a ni window.print ni import() dynamique (vue 3D) : ces erreurs d'environnement doivent être les mêmes qu'avant */

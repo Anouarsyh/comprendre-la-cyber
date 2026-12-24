@@ -52,7 +52,7 @@ const UI_TEXT = {
   coSoon:'Les coordonnées de contact arrivent bientôt.', coTips:'Pour un échange efficace', coTipsL:['La page concernée : article, outil ou jeu.','Votre question, ou ce que vous avez remarqué.','Aucune donnée sensible : ni mot de passe, ni information confidentielle.'],
   nfK:'Oups', nfT:'Page introuvable', home:'Retour à l’accueil',
   tools:[['outil-risques','Registre et matrice des risques','Notez vos risques, évaluez-les et voyez-les se placer sur une matrice 5 × 5.'],['outil-vulns','Cycle de gestion des vulnérabilités','Explorez les six étapes et calculez la priorité réelle d’une faille.'],['outil-mdp','Force d’un mot de passe','Mesurez l’entropie d’un mot de passe et le temps qu’il faudrait pour le deviner.']],
-  games:[['jeu-phishing','Phishing ou pas ?','Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro : à vous de démasquer les faux. Chaque réponse est expliquée.'],['jeu-attaque','Arrêtez la chaîne d’attaque','Une attaque en sept étapes : choisissez la bonne défense à chacune.']],
+  games:[['jeu-phishing','Phishing ou pas ?','Seize messages en niveau Débutant (emails, SMS, QR code), douze en niveau Pro : à vous de démasquer les faux. Chaque réponse est expliquée.'],['jeu-attaque','Arrêtez la chaîne d’attaque','Une attaque en sept étapes : choisissez la bonne défense à chacune.']],
   term:['inventaire --réseau demo','42 actifs trouvés · 3 sans responsable','scan --vulnérabilités','● CRITIQUE','passerelle VPN   exploit actif · Internet','● ÉLEVÉ','serveur web      exploit public','● FAIBLE','poste de test    isolé','prioriser --contexte','P1 sous 7 jours : passerelle VPN','scan · réseau-demo']
  },
  en: {
@@ -96,7 +96,7 @@ const UI_TEXT = {
   coSoon:'Contact details are coming soon.', coTips:'For a useful exchange', coTipsL:['The page concerned: article, tool or game.','Your question, or what you noticed.','No sensitive data: no passwords, no confidential information.'],
   nfK:'Oops', nfT:'Page not found', home:'Back to home',
   tools:[['outil-risques','Risk register and matrix','Record your risks, rate them and watch them land on a 5 × 5 matrix.'],['outil-vulns','Vulnerability management lifecycle','Explore the six steps and calculate the real priority of a flaw.'],['outil-mdp','Password strength','Measure a password’s entropy and how long it would take to guess.']],
-  games:[['jeu-phishing','Phishing or not?','Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes. Every answer is explained.'],['jeu-attaque','Stop the attack chain','A seven-step attack: choose the right defence at each one.']],
+  games:[['jeu-phishing','Phishing or not?','Sixteen messages at Beginner level (emails, texts, a QR code), twelve at Pro: spot the fakes. Every answer is explained.'],['jeu-attaque','Stop the attack chain','A seven-step attack: choose the right defence at each one.']],
   term:['inventory --network demo','42 assets found · 3 without an owner','scan --vulnerabilities','● CRITICAL','VPN gateway      active exploit · Internet','● HIGH','web server       public exploit','● LOW','test machine     isolated','prioritise --context','P1 within 7 days: VPN gateway','scan · demo-network']
  }
 };

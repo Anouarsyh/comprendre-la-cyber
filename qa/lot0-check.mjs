@@ -63,8 +63,8 @@ async function boot(lang, hash = 'accueil', opts = {}) {
   return { w, d, main, go, $, $$, until, setv, errors, net, close: () => w.close() };
 }
 
-const WORDS = { fr: { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, treize: 13 },
-  en: { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, thirteen: 13 } };
+const WORDS = { fr: { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, douze: 12, treize: 13, seize: 16 },
+  en: { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, thirteen: 13, sixteen: 16 } };
 
 for (const lang of ['fr', 'en']) {
   const FR = lang === 'fr';

@@ -7,6 +7,7 @@
    - Pro (travail) : consentement d’application (OAuth), bombardement de notifications MFA avec faux support,
      QR code de « réactivation », changement de coordonnées bancaires d’un fournisseur, rappel téléphonique
      d’une fausse facture, SMS au nom de la DSI, et des messages légitimes.
+   - 24 déc. 2026 : impôts, livraison attendue, faux CAPTCHA (commande jamais montrée) ; paie, faux recruteur, accès approuvé.
    Tout est fictif : marques inventées, domaines réservés (.example, example.com, example.net : RFC 2606),
    aucun vrai numéro (les numéros sont masqués). Les QR codes dessinés sont décoratifs : ils n’encodent rien.
    Sources vérifiées le 18 décembre 2026 :
@@ -34,7 +35,7 @@ const TX = {
  fr: {
   modeL:'Niveau', modes:{deb:'Débutant', pro:'Pro'},
   modeD:{deb:'Vie de tous les jours : emails, SMS, QR codes et demandes de validation sur votre téléphone.', pro:'Au travail : consentement d’application, notifications de double authentification, fournisseurs, faux support et faux rappels.'},
-  kind:{mail:'Email', sms:'SMS', qr:'QR code', mfa:'Notification de double authentification', oauth:'Demande d’accès d’une application', chat:'Message instantané'},
+  kind:{mail:'Email', sms:'SMS', qr:'QR code', mfa:'Notification de double authentification', oauth:'Demande d’accès d’une application', chat:'Message instantané', page:'Page web'},
   smsFrom:'SMS de', qrSees:'En le scannant, votre téléphone propose d’ouvrir :', ctx:'Contexte :',
   mfaTitle:'Demande de connexion', mfaQ:'Est-ce vous qui essayez de vous connecter ?', mfaOk:'Approuver', mfaNo:'Refuser',
   oaTitle:'Une application demande l’accès à votre compte', oaPub:'Éditeur', oaWants:'Elle pourra :', oaAllow:'Accepter', oaDeny:'Annuler',
@@ -47,7 +48,7 @@ const TX = {
  en: {
   modeL:'Level', modes:{deb:'Beginner', pro:'Pro'},
   modeD:{deb:'Everyday life: emails, text messages, QR codes and approval requests on your phone.', pro:'At work: app consent, two-factor notifications, suppliers, fake support and fake call-backs.'},
-  kind:{mail:'Email', sms:'Text message', qr:'QR code', mfa:'Two-factor notification', oauth:'App access request', chat:'Instant message'},
+  kind:{mail:'Email', sms:'Text message', qr:'QR code', mfa:'Two-factor notification', oauth:'App access request', chat:'Instant message', page:'Web page'},
   smsFrom:'Text from', qrSees:'When you scan it, your phone offers to open:', ctx:'Context:',
   mfaTitle:'Sign-in request', mfaQ:'Are you trying to sign in?', mfaOk:'Approve', mfaNo:'Deny',
   oaTitle:'An app is asking for access to your account', oaPub:'Publisher', oaWants:'It will be able to:', oaAllow:'Accept', oaDeny:'Cancel',
@@ -80,6 +81,15 @@ const NEW = {
    {kind:'sms', de:'CloudNote', objet:'SMS reçu à 10:31', corps:'CloudNote : votre code de connexion est 482913. Il expire dans 10 minutes. Ne le communiquez à personne : nous ne vous le demanderons jamais.', ctx:'Vous venez de taper votre mot de passe sur le site CloudNote, que vous avez ouvert vous-même.', piege:false,
     why:['Vous attendiez ce code : vous venez de demander à vous connecter.','Il n’y a aucun lien, aucune demande d’argent, et le message rappelle de ne pas partager le code.','Si un jour vous recevez ce code sans l’avoir demandé, quelqu’un a votre mot de passe : changez-le.'],
     tip:'Ne donnez jamais ce code à quelqu’un qui vous appelle ou vous écrit, même s’il se présente comme le service client.'}
+  , {kind:'mail', de:'Impôts, remboursements <remboursement@remboursement-impot.example.net>', objet:'Votre remboursement d’impôt', corps:'Bonjour,\n\nVous avez droit à un remboursement d’impôt. Pour le recevoir, indiquez votre numéro de carte bancaire ici : <span class="fake">remboursement-impot.example.net/formulaire</span>\n\nSans réponse avant le 31 décembre, il sera annulé.', piege:true,
+    why:['Personne n’a besoin de votre carte pour vous verser de l’argent : c’est elle que le formulaire veut voler.','Le domaine n’est pas celui de l’administration.','Bonne nouvelle, délai, menace de perte : tout pousse à agir sans vérifier.'],
+    tip:'Tapez vous-même l’adresse officielle du site des impôts pour vérifier.'},
+   {kind:'sms', de:'RapidoColis', objet:'SMS reçu à 11:20', corps:'RapidoColis : votre colis de Librairie du Port arrive demain entre 9 h et 13 h. Rien à payer. Suivi : <span class="fake">rapidocolis.example/suivi</span>', ctx:'Hier, vous avez commandé un livre chez Librairie du Port ; son email de confirmation annonce RapidoColis et ce site de suivi.', piege:false,
+    why:['Vous attendez ce colis, de ce transporteur.','Ni paiement, ni code, ni urgence.','Le site de suivi est celui donné par la boutique.'],
+    tip:'Dans le doute, suivez le colis depuis votre compte sur le site de la boutique.'},
+   {kind:'page', de:'pdf-convertir-gratuit.example (site trouvé par une recherche)', objet:'Êtes-vous un humain ?', corps:'Après la case « Je ne suis pas un robot », la page affiche :\n« Pour finir la vérification : 1. Touche Windows + R. 2. Ctrl + V (le code a été copié pour vous). 3. Entrée. »\n\n[commande masquée dans ce jeu]', piege:true,
+    why:['Aucun vrai contrôle anti-robot ne fait ouvrir la fenêtre Exécuter de votre ordinateur.','Le « code » copié est une commande : la coller puis valider lance vous-même le programme de l’attaquant.','Un site inconnu, trouvé par une recherche.'],
+    tip:'Fermez l’onglet sans rien coller. Si c’est fait : débranchez l’appareil d’internet, prévenez le support, changez vos mots de passe depuis un autre appareil.'}
   ],
   pro: [
    {kind:'oauth', de:'Page ouverte depuis un email « Document à signer »', objet:'PDF Signature Express', pub:'Éditeur non vérifié', perms:['Lire, modifier et envoyer vos emails','Lire vos contacts','Garder l’accès quand vous n’êtes pas connecté'],
@@ -111,6 +121,15 @@ const NEW = {
    {kind:'mail', de:'Inès, chef de projet <ines.projet@entreprise.example>', objet:'Compte rendu de la réunion d’hier', corps:'Bonjour à tous,\n\nComme convenu hier, voici le compte rendu de la réunion de lancement. Il est rangé dans l’espace partagé du projet, sur l’intranet : <span class="fake">intranet.entreprise.example/projets/lancement</span>\n\nBonne journée,\nInès', ctx:'Inès avait annoncé ce compte rendu en fin de réunion.', piege:false,
     why:['Message attendu, d’une collègue identifiée, depuis le domaine de l’entreprise.','Le lien mène à l’intranet habituel, sans page de connexion inattendue.','Aucune urgence, aucun montant, aucune pièce jointe exécutable.'],
     tip:'En cas de doute sur un lien, passez par vos favoris ou l’intranet plutôt que par l’email.'}
+  , {kind:'mail', de:'Paie <paie@rh-portail-salaries.example.com>', objet:'Clôture de la paie ce soir', corps:'Bonjour,\n\nPour que votre salaire soit versé à temps, connectez-vous au portail avant ce soir et confirmez votre RIB : <span class="fake">rh-portail-salaries.example.com/connexion</span>', ctx:'Votre entreprise utilise entreprise.example ; la paie se gère dans l’intranet.', piege:true,
+    why:['Le domaine n’est pas celui de l’entreprise.','Le faux portail vole votre mot de passe, puis votre RIB est remplacé pour détourner le salaire.','Une urgence de fin de mois, crédible.'],
+    tip:'Ouvrez le portail RH depuis l’intranet ou vos favoris, et signalez le message.'},
+   {kind:'chat', de:'Recruteuse « Quarvelle » (compte récent)', objet:'Réseau professionnel, 21:40', corps:'Bonjour ! Poste d’ingénieur sécurité bien payé chez Quarvelle. Petit test technique : téléchargez le projet et lancez-le sur votre poste de travail. <span class="fake">quarvelle-recrutement.example.net/test.zip</span>', ctx:'Vous n’avez postulé nulle part.', piege:true,
+    why:['Lancer le projet d’un inconnu, c’est exécuter son code : vol de mots de passe, de sessions, d’accès.','Compte récent, proposition flatteuse non demandée : le scénario des faux recrutements de profils techniques.','Le poste de travail est celui qui a le plus d’accès.'],
+    tip:'Ne lancez jamais le code d’un inconnu. Vérifiez l’entreprise par son site officiel et signalez le compte.'},
+   {kind:'mail', de:'Support informatique <support@entreprise.example>', objet:'Ticket INC-4821 : accès approuvé', corps:'Bonjour,\n\nVotre demande d’accès à l’outil de comptabilité (ticket INC-4821, créé ce matin) est approuvée. L’outil apparaît dans votre portail d’applications habituel. Rien d’autre à faire.', ctx:'Vous avez ouvert ce ticket vous-même ce matin.', piege:false,
+    why:['Il répond à votre propre demande, avec le bon numéro.','Domaine de l’entreprise ; ni lien, ni pièce jointe, ni mot de passe.','Il renvoie vers un portail connu.'],
+    tip:'Un « accès approuvé » que vous n’avez pas demandé, ou avec un lien de connexion : signalez-le.'}
   ]
  },
  en: {
@@ -131,6 +150,15 @@ const NEW = {
    {kind:'sms', de:'CloudNote', objet:'Text received at 10:31', corps:'CloudNote: your sign-in code is 482913. It expires in 10 minutes. Don’t share it with anyone: we will never ask you for it.', ctx:'You have just typed your password on the CloudNote website, which you opened yourself.', piege:false,
     why:['You were expecting this code: you have just asked to sign in.','There is no link, no request for money, and the message reminds you not to share the code.','If you ever get this code without asking for it, someone has your password: change it.'],
     tip:'Never give this code to anyone who calls or writes to you, even if they say they are customer service.'}
+  , {kind:'mail', de:'Tax Office <refunds@tax-refund-online.example.net>', objet:'Your tax refund', corps:'Hello,\n\nYou are entitled to a tax refund. To receive it, enter your card number here: <span class="fake">tax-refund-online.example.net/form</span>\n\nWithout a reply by 31 December, it will be cancelled.', piege:true,
+    why:['Nobody needs your card to pay you money: the form wants to steal it.','The domain is not the tax office’s.','Good news, a deadline, a threat of loss: all to make you act without checking.'],
+    tip:'Type the official tax website address yourself to check.'},
+   {kind:'sms', de:'RapidoParcel', objet:'Text received at 11:20', corps:'RapidoParcel: your parcel from Harbour Books arrives tomorrow between 9 am and 1 pm. Nothing to pay. Tracking: <span class="fake">rapidoparcel.example/track</span>', ctx:'Yesterday you ordered a book from Harbour Books; its confirmation email names RapidoParcel and this tracking site.', piege:false,
+    why:['You are expecting this parcel, from this carrier.','No payment, no code, no urgency.','The tracking site is the one the shop gave.'],
+    tip:'If in doubt, track the parcel from your account on the shop’s website.'},
+   {kind:'page', de:'free-pdf-convert.example (site found through a search)', objet:'Are you human?', corps:'After the “I’m not a robot” box, the page shows:\n“To finish verifying: 1. Windows key + R. 2. Ctrl + V (the code has been copied for you). 3. Enter.”\n\n[command hidden in this game]', piege:true,
+    why:['No real anti-robot check makes you open your computer’s Run window.','The copied “code” is a command: pasting it and pressing Enter runs the attacker’s program yourself.','An unknown site, found through a search.'],
+    tip:'Close the tab without pasting anything. If it’s done: disconnect the device from the internet, tell IT support, change your passwords from another device.'}
   ],
   pro: [
    {kind:'oauth', de:'Page opened from a “Document to sign” email', objet:'PDF Signature Express', pub:'Unverified publisher', perms:['Read, change and send your emails','Read your contacts','Keep access when you are not signed in'],
@@ -162,6 +190,15 @@ const NEW = {
    {kind:'mail', de:'Ines, project manager <ines.project@company.example>', objet:'Minutes of yesterday’s meeting', corps:'Hello all,\n\nAs agreed yesterday, here are the minutes of the kick-off meeting. They are in the project’s shared space on the intranet: <span class="fake">intranet.company.example/projects/kickoff</span>\n\nHave a good day,\nInes', ctx:'Ines announced these minutes at the end of the meeting.', piege:false,
     why:['An expected message from a known colleague, on the company domain.','The link goes to the usual intranet, with no unexpected sign-in page.','No urgency, no amount, no executable attachment.'],
     tip:'If in doubt about a link, use your bookmarks or the intranet rather than the email.'}
+  , {kind:'mail', de:'Payroll <payroll@hr-staff-portal.example.com>', objet:'Payroll closes tonight', corps:'Hello,\n\nTo make sure your salary is paid on time, sign in to the portal before tonight and confirm your bank details: <span class="fake">hr-staff-portal.example.com/sign-in</span>', ctx:'Your company uses company.example; payroll is handled in the intranet.', piege:true,
+    why:['The domain is not the company’s.','The fake portal steals your password, then your bank details are replaced to divert your salary.','A believable end-of-month urgency.'],
+    tip:'Open the HR portal from the intranet or your bookmarks, and report the message.'},
+   {kind:'chat', de:'Recruiter “Quarvelle” (recent account)', objet:'Professional network, 21:40', corps:'Hi! Well-paid security engineer role at Quarvelle. Short technical test: download the project and run it on your work computer. <span class="fake">quarvelle-hiring.example.net/test.zip</span>', ctx:'You haven’t applied anywhere.', piege:true,
+    why:['Running a stranger’s project means running their code: stolen passwords, sessions, access.','Recent account, flattering pitch you didn’t ask for: the fake recruitment scenario aimed at technical profiles.','Your work computer is the one with the most access.'],
+    tip:'Never run a stranger’s code. Check the company through its official website and report the account.'},
+   {kind:'mail', de:'IT Department <support@company.example>', objet:'Ticket INC-4821: access approved', corps:'Hello,\n\nYour request for access to the accounting tool (ticket INC-4821, opened this morning) is approved. The tool appears in your usual app portal. Nothing else to do.', ctx:'You opened this ticket yourself this morning.', piege:false,
+    why:['It answers your own request, with the right number.','Company domain; no link, no attachment, no password.','It points to a portal you know.'],
+    tip:'An “access approved” you didn’t ask for, or with a sign-in link: report it.'}
   ]
  }
 };
@@ -188,6 +225,9 @@ const HL = {
    ['@ctx', '4e demande en 3 minutes', '@btns'],
    ['appelez immédiatement notre service fraude', '@de', '849,00 €'],
    ['@ctx', 'Ne le communiquez à personne', 'votre code de connexion est 482913']
+  , ['numéro de carte bancaire', '@url', 'il sera annulé'],
+   ['@ctx', 'Rien à payer.', '@url'],
+   ['Touche Windows + R.', 'le code a été copié pour vous', '@de']
   ],
   pro: [
    ['@perms', '@subj', 'Éditeur non vérifié'],
@@ -199,6 +239,9 @@ const HL = {
    ['@de', '@url', 'sera désactivé ce soir'],
    ['dsi@entreprise.example', 'Vous n’avez rien à faire.', 'publié sur l’intranet'],
    ['ines.projet@entreprise.example', '@url', '@body']
+  , ['@de', 'confirmez votre RIB', 'avant ce soir'],
+   ['téléchargez le projet et lancez-le', '@de', 'sur votre poste de travail'],
+   ['ticket INC-4821, créé ce matin', 'support@entreprise.example', 'votre portail d’applications habituel']
   ]
  },
  en: {
@@ -218,6 +261,9 @@ const HL = {
    ['@ctx', '4th request in 3 minutes', '@btns'],
    ['call our fraud team immediately', '@de', '€849.00'],
    ['@ctx', 'Don’t share it with anyone', 'your sign-in code is 482913']
+  , ['card number', '@url', 'it will be cancelled'],
+   ['@ctx', 'Nothing to pay.', '@url'],
+   ['Windows key + R.', 'the code has been copied for you', '@de']
   ],
   pro: [
    ['@perms', '@subj', 'Unverified publisher'],
@@ -229,6 +275,9 @@ const HL = {
    ['@de', '@url', 'will be disabled tonight'],
    ['it@company.example', 'You don’t need to do anything.', 'Details are on the intranet'],
    ['ines.project@company.example', '@url', '@body']
+  , ['@de', 'confirm your bank details', 'before tonight'],
+   ['download the project and run it', '@de', 'on your work computer'],
+   ['ticket INC-4821, opened this morning', 'support@company.example', 'your usual app portal']
   ]
  }
 };
