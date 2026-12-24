@@ -80,24 +80,15 @@ table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;bord
 th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
 th{font:500 var(--fs-micro) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--panel)}
-tr.click{cursor:pointer;transition:background .2s}tr.click:hover td{background:var(--panel)}
 .r-acts{display:flex;flex-wrap:wrap;gap:6px}.r-acts button{min-height:40px}
 .r-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px 14px;margin:0}
 .r-res legend{padding:0 6px;font-weight:600;color:var(--ink)}
 .r-res .note{grid-column:1/-1;margin:0}
-.r-due{font-weight:700}
 @media (max-width:640px){.r-res{grid-template-columns:1fr}}
 .c1{background:var(--c1);color:var(--c1t)}.c2{background:var(--c2);color:var(--c2t)}.c3{background:var(--c3);color:var(--c3t)}.c4{background:var(--c4);color:var(--c4t)}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}}
-.heat{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:5px;font-size:13px}
-.heat .cell{aspect-ratio:1.35;border-radius:var(--radius);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:3px;font-weight:600;border:1px solid var(--line);transition:transform .2s}
-.heat .cell:hover{transform:scale(1.04)}
-.heat .ax{display:grid;place-items:center;color:var(--faint);font:500 12px var(--mono)}
-.heat .tag{background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:0 5px;font:500 var(--fs-micro) var(--mono);border:1px solid var(--line2)}
 .note{font-size:13px;color:var(--faint)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.toolbar input{max-width:280px}
 .result{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .big{font:600 44px/1 var(--sans);letter-spacing:-.04em}
 .mail{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;max-width:740px;box-shadow:var(--shadow);scroll-margin-top:84px}

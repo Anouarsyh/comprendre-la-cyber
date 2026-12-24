@@ -105,7 +105,7 @@ function init(p){
 /* filtre par thème changé : la liste ouverte suit */
 document.addEventListener('cy-sujet', () => { const h = CY.here(); const p = h.startsWith('jeux') ? 'jeux' : h; if (LIST[p] && document.querySelector('#main .c-cat')) upd(p); });
 /* lot 5 de la V3 : #articles et #fiches sont dans v3/bibliotheque.js (ce module ne sert plus qu'aux outils et aux jeux) */
-CY.route('outils', () => view('outils'), () => init('outils'));
+/* lot 6 de la V3 : #outils est dans v3/outils.js (catalogue V3) ; ce module ne sert plus qu'aux jeux */
 CY.route('jeux', () => view('jeux'), () => init('jeux'));
 /* #jeux-pedagogiques, #jeux-detente : les jeux, ouverts sur cette section */
 const fam = f => [() => (Q.jeux = '', view('jeux')), () => { init('jeux'); const s = document.getElementById('g-' + f); if (s){ if (s.tagName === 'DETAILS') s.open = true; setTimeout(() => { if (s.scrollIntoView) s.scrollIntoView({block: 'start'}); }); } }];

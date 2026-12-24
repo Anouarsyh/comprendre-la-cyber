@@ -166,7 +166,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
-${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer|articles|fiches)$/.test(id || '') ? ['v3/univers.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^(outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|outils|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(/^(comprendre|pratiquer|articles|fiches|outils)$/.test(id || '') ? ['v3/univers.css'] : []), ...(id === 'outils' ? ['v3/outils.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${id === 'jeux' ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v3/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -272,11 +272,12 @@ for (const lang of LANGS) {
          sans ce qui dépend d'une saisie (data-dyn), sans rail ni numéro d'étape ; saisie, analyse et résultat : le lien ci-dessus */
       const tp = scope.querySelector('.tp'), t6 = scope.querySelector('.c-t6');
       let blocks = '';
-      /* outils sur le gabarit unique (lot F6, v2/outil.js) : en-tête (contexte), mode d'emploi déplié, interprétation et
+      /* outils sur le gabarit commun (lot F6, v3/outil.js depuis le lot 6 de la V3) : en-tête (contexte et intro), mode d'emploi déplié, interprétation et
          « Que faire maintenant », lisibles sans JavaScript ; ce qui dépend d'une saisie (data-dyn, tables calculées, verdict) est
          retiré ; saisie et résultat : le lien « Ouvrir l'outil » ci-dessus */
       if (t6) {
         t6.querySelectorAll('[data-dyn], [role=tablist], #t6-v, .c-vx-q2, .c-vx-tw').forEach(n => n.remove());
+        head.querySelectorAll('details.cc-outil__intro-d').forEach(n => n.setAttribute('open', ''));   /* lot 6 de la V3 : intro dépliée sans JavaScript */
         const wrap = doc.createElement('div'); wrap.className = 'tp-st c-t6-st';
         const aide = t6.querySelector('#t6-aide');
         if (aide && aide.querySelector('.c-t6-aide-b').textContent.trim()) {
@@ -295,7 +296,7 @@ for (const lang of LANGS) {
         blocks = '\n' + wrap.outerHTML;
       }
       body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
-      if (t6) body = `<div class="v2 c-t6" data-univers="pratiquer">\n${body}\n</div>`;
+      if (t6) body = `<div class="v2 cc-outil c-t6" data-univers="pratiquer">\n${body}\n</div>`;   /* lot 6 de la V3 : gabarit v3/outil.js, feuille v3/outil.css */
       if (g7) body = `<div class="v2 c-g7" data-univers="pratiquer">\n${body}\n</div>`;
     } else {
       /* lot 5 de la V3 : glossaire statique, l'index A–Z reste (liens vers les lettres), sans recherche ni filtres */

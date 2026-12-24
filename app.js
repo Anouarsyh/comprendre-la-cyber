@@ -329,7 +329,7 @@ Object.assign(UI.fr, {
   uLbl:'Les deux univers', uGo:n => `Explorer ${n}`, uSt:['articles', 'étapes de parcours', 'outils', 'jeux et simulations'],
   eT:'Une progression en quatre temps',
   eL:[['Découvrir', 'Trois questions pour savoir par où commencer.', 'accueil/h-q'], ['Comprendre', 'Des articles courts et sourcés, à lire en quelques minutes.', 'comprendre'], ['Expérimenter', 'L’outil ou le jeu qui va avec, juste après la lecture.', 'pratiquer'], ['Maîtriser', 'Un quiz à la fin de chaque article, puis les simulations.', 'pratiquer/simulations']],
-  sT:'À lire', sAll:'Tous les articles', pT:'Pour pratiquer', pL:'Deux outils et trois jeux pour commencer. Tout se passe dans votre navigateur.', pAll:'Tout Pratiquer', LV:['Débutant', 'Intermédiaire', 'Avancé'],
+  sT:'À lire', sAll:'Tous les articles', prT:'Pour pratiquer', prL:'Deux outils et trois jeux pour commencer. Tout se passe dans votre navigateur.', pAll:'Tout Pratiquer', LV:['Débutant', 'Intermédiaire', 'Avancé'],
   qT:'Par où commencer ?', qL:'Trois questions, une proposition. Vos réponses restent dans cette page : rien n’est envoyé ni enregistré.',
   qs:[['Qu’est-ce qui vous amène ?', ['Il m’arrive quelque chose maintenant', 'Je veux prendre de bons réflexes', 'Je travaille dans l’informatique ou la sécurité']], ['Combien de temps avez-vous ?', ['Quelques minutes', 'Une heure environ']], ['Vous préférez…', ['Lire', 'Essayer un outil', 'Jouer']]],
   qWait:'Répondez aux questions : la proposition s’affiche ici.', qMore:'Encore une question, et la proposition s’affiche.', qK:'Notre proposition', qReset:'Effacer mes réponses',
@@ -370,7 +370,7 @@ function home(){
 <div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>
 <section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${A.find(y => 'article-' + y.slug === x.id).min} ${t('min')}`, t('typ').article)).join('')}</div></section>
-<section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('pT'), t('pAll'), '#pratiquer', t('pL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
+<section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('prT'), t('pAll'), '#pratiquer', t('prL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
 }
 function homeInit(){
   const q = main.querySelector('.cc-acc-q'); if (!q) return;

@@ -1,6 +1,7 @@
 /* diagnostic-fr.js · lot F6 : textes français de l'outil « Auto-diagnostic NIST CSF 2.0 » (diagnostic.js), chargés seulement en français
    (balise data-lang="fr" de index.html) : la page anglaise ne les télécharge pas. */
 (window.CY_TX = window.CY_TX || {})['diagFr'] = {
+  intro: ['Faire le point sur les pratiques de votre organisation selon les six fonctions du NIST CSF 2.0.', 'Un score sur 100, un radar par fonction et vos trois priorités.', 'Vos réponses restent enregistrées dans ce navigateur ; rien n’est envoyé.'],
   K: 'Boîte à outils', T: 'Auto-diagnostic NIST CSF 2.0',
   Lead: 'Vingt questions simples sur les six fonctions du NIST Cybersecurity Framework 2.0, en une dizaine de minutes : un score par fonction, un graphique et vos trois priorités.',
   back: '← Tous les outils',

@@ -71,7 +71,6 @@ jeu-parefeu d reseaux 1 3 reseau
 jeu-fraude p arnaques 1 5 appel,virement
 jeu-mot d comptes 1 3 - ap
 `.trim().split('\n').forEach(l => { const [id, f, th, lv, min, tg, ap] = l.split(' '); F[id] = {f, th, lv: +lv, min: +min, tg: tg === '-' ? [] : tg.split(','), ap: ap === 'ap'}; });
-/* fiches mémo : [titre, sous-titre] FR et EN, repris de memo.js ; ART : article dont la fiche reprend l'essentiel (lien « Fiche mémo de cet article », lot F5) */
 const MEMO = {
   'fiche-faux-message':[['Repérer un faux message', 'Email, SMS, appel'], ['Spot a fake message', 'Email, text, call']],
   'fiche-mots-de-passe':[['Mots de passe et gestionnaire', 'Un seul secret à retenir'], ['Passwords and password managers', 'Only one secret to remember']],
@@ -90,7 +89,6 @@ const fiche = id => {
 };
 const themeOf = id => (F[id] || F['article-' + id] || {}).th || '';
 const t = k => CY.t(k);
-/* durée : {n, about} ; null si le texte n'est pas chargé */
 function minOf(id){
   const x = F[id]; if (!x) return null;
   if (x.min) return {n: x.min, about: true};
@@ -98,7 +96,6 @@ function minOf(id){
   const s = CY.MEMO && CY.MEMO.sheet && CY.MEMO.sheet(id);
   return s ? {n: CY.readMin([s.t, s.sub, s.intro, ...s.blocks.map(b => b[0] + ' ' + b[1].join(' ')), s.key].join(' ')), about: false} : null;
 }
-/* liens croisés : même thème seulement ; un format après l'autre, le plus proche d'abord ; jamais un « ap » */
 const PREF = {a: 'fopad', f: 'aopd', o: 'afpod', p: 'faopd', d: 'fapod'};
 function REL(id, n = 3){
   const x = F[id]; if (!x || x.ap) return [];
@@ -120,9 +117,6 @@ CY.LV = n => t('LV')[n - 1] || '';
 CY.minOf = minOf;
 CY.durTxt = id => { const m = minOf(id); return m ? t(m.about ? 'dAbout' : 'dMin')(m.n) : ''; };
 CY.REL = REL;
-/* lot F7 : jeux à deux ou en défi par lien (CY.PLAY) et libellés des niveaux (LV) : dans app.js depuis le lot 4 de la V3 (accueil) */
-/* fiche mémo d'un article (lot F5 : memo.js n'est plus chargé sur les articles) */
 CY.ficheOf = id => Object.keys(ART).find(k => ART[k] === id) || '';
-/* lot 5 de la V3 : sous-navigation de Comprendre (articles, parcours, fiches, glossaire), sur #articles, #fiches, #glossaire et #debuter (styles : v3/components.css, .cc-filtres) */
 CY.lireTabs = cur => { const n = {articles: CY.D().ARTICLES.length, debuter: (CY.PC_IDS || []).length, fiches: Object.keys(MEMO).length}; return `<nav class="cc-filtres cc-lire-nav c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${t('uC')[2].map(([r, nm]) => `<a class="cc-filtre" href="#${r}"${r === cur ? ' aria-current="page"' : ''}>${CY.esc(nm)}${n[r] ? ` <span class="cc-filtre__n">${n[r]}</span>` : ''}</a>`).join('')}</nav>`; };
 })();
