@@ -1,14 +1,4 @@
-/* =========================================================
-   v2/tokens.css · « Comprendre la cyber », refonte v2 (lot F1, 23 déc. 2026)
-   SEULE source des valeurs du nouveau système : couleurs, police, tailles, espaces, rayons, élévations, durées.
-   Les fichiers v2 (composants, gabarits, pages) n'emploient que var(--…) ; qa/f1-check.mjs refuse toute autre valeur.
-   Portée : la classe .v2, posée sur un conteneur (jamais sur <html> tant que l'ancien CSS existe : les anciens jetons
-   de tokens.css portent parfois les mêmes noms). Chargé à la demande avec les pages v2 (aujourd'hui : #kit).
-   Thèmes : clair par défaut ; sombre quand <html data-theme="dark"> (ou "terminal", qui reprend le sombre v2) ;
-   Auto est résolu en clair ou sombre par theme.js et app.js. Un conteneur peut forcer son thème : <div class="v2" data-theme="dark">.
-   Espaces : data-space="pratique" (Outils, Jeux) passe l'accent en sarcelle ; data-space="principal" (défaut) en violet.
-   Référence visuelle : maquettes du 23 déc. (tokens.css, kit.html). Contrastes : qa/f1-check.mjs, section 1.
-   ========================================================= */
+/* v2/tokens.css · lot F1 : seule source des valeurs v2, sous .v2 (règles : ARCHITECTURE.md, « Jetons v2 » ; contrôles : qa/f1-check.mjs) */
 
 /* ---------- 1. Valeurs communes et thème clair (défaut) ---------- */
 .v2 {

@@ -1,9 +1,4 @@
-/* =========================================================
-   v2/nav.js · lot F2 : barre latérale (ordinateur), tiroir (mobile), sélecteur « Sujet » et rail.
-   Chargé à la demande (lazy.js) : avec les pages des rubriques (Débuter, Lire, Outils, Jeux, Aide), au premier appui sur ☰,
-   et avec la palette de recherche (thème des contenus). L'accueil et les pages du site s'en passent : ils n'ont pas de barre latérale.
-   Expose CY.NAV (draw, drawer, sj, setSj). Thèmes et leurs noms : v2/fiches.js (lot F3). Styles : v2/coque.css.
-   ========================================================= */
+/* v2/nav.js · lots F2, F3b : barre latérale, tiroir, « Sujet », rail ; expose CY.NAV (ARCHITECTURE.md, « Navigation v2 »). Styles : v2/coque.css */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
@@ -12,13 +7,13 @@ Object.assign(UI.fr, {
   menuC:'Fermer le menu', drLbl:'Menu', sbLbl:'Navigation de la rubrique', rubT:'Rubriques',
   railC:'Replier la barre latérale', railO:'Déplier la barre latérale', sujet:'Sujet', sjAll:'Tous', sjNone:'Rien sur ce sujet ici pour l’instant.',
   allTools:'Tous les outils', allGames:'Tous les jeux', allSit:'Toutes les situations', gArt:'Articles', gPath:'Le parcours',
-  gTool:['Vérifier','Évaluer','Préparer','Expérimenter'], gGame:['Pour apprendre','Pour se détendre']
+  gGame:['Pour apprendre','Pour se détendre']
 });
 Object.assign(UI.en, {
   menuC:'Close the menu', drLbl:'Menu', sbLbl:'Section navigation', rubT:'Sections',
   railC:'Collapse the sidebar', railO:'Expand the sidebar', sujet:'Topic', sjAll:'All', sjNone:'Nothing on this topic here yet.',
   allTools:'All tools', allGames:'All games', allSit:'All situations', gArt:'Articles', gPath:'The path',
-  gTool:['Check','Assess','Prepare','Experiment'], gGame:['To learn','To unwind']
+  gGame:['To learn','To unwind']
 });
 Object.assign(ICONS, {
   x:'<path d="M6 6l12 12M18 6 6 18"/>', panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
@@ -30,7 +25,8 @@ Object.assign(ICONS, {
    Sert au « Sujet », aux pastilles de la recherche, à « Contenu suivant » et aux filtres des catalogues (synchronisés). */
 const THM = Object.fromEntries((CY.THEMES || []).map(k => [k, 1]));
 const themeOf = id => CY.themeOf ? CY.themeOf(id) : '';
-const TGRP = [['g-check', 'outil-mdp outil-email outil-entetes outil-radiographie'], ['g-scale', 'outil-vulns outil-risques outil-diagnostic'], ['g-file', 'outil-plan'], ['g-bug', 'outil-labo outil-3d']];
+/* lot F3b : outils rangés par thème, comme les filtres de #outils ; icône du rail par thème */
+const THIC = {comptes: 'outil-mdp', arnaques: 'email', failles: 'g-bug', reseaux: 'jeu-attaque', risques: 'g-scale', ia: 'inject'};
 const {RUBS, RHREF, RIC} = CY.SHELL;
 /* réglages, une seule clé versionnée : {v:1, rail, sj} (barre repliée, sujet choisi) ; lecture validée (theme.js lit rail) */
 const navGet = () => { const o = store.get('cyber-nav', null), ok = o && typeof o === 'object' && o.v === 1; return {v:1, rail: ok && o.rail === true, sj: ok && THM[o.sj] ? o.sj : 'all'}; };
@@ -45,7 +41,7 @@ function side(r){
   const one = (href, tt, ic) => [null, ic, [{href, t: tt}]], ids = k => t(k).map(x => x[0]);
   const fi = () => CY.MEMO && CY.MEMO.list ? CY.MEMO.list().map(([id, tt]) => ({href: '#' + id, t: tt, sj: themeOf(id)})) : CY.FICHES ? CY.FICHES.filter(id => id.startsWith('fiche-')).map(IT).filter(Boolean) : [{href: '#fiches', t: t('navMemo')}];
   if (r === 'lire') return [one('#articles', t('allArt'), 'articles'), [t('gArt'), 'articles', CY.D().ARTICLES.map(a => IT('article-' + a.slug))], [t('navMemo'), 'fiches', fi()], one('#glossaire', t('navGl'), 'g-file')];
-  if (r === 'outils') return [one('#outils', t('allTools'), 'outils'), ...TGRP.map(([ic, L], i) => [t('gTool')[i], ic, L.split(' ').map(IT).filter(Boolean)])];
+  if (r === 'outils') return [one('#outils', t('allTools'), 'outils'), ...Object.keys(THM).map(k => [t('TH')[k], THIC[k], CY.TOOLS().map(x => IT(x.id)).filter(x => x && x.sj === k)])];
   if (r === 'jeux') return [one('#jeux', t('allGames'), 'jeux'), [t('gGame')[0], 'fam-edu', ids('games').map(IT).filter(Boolean)], [t('gGame')[1], 'fam-fun', ids('fun').map(IT).filter(Boolean)]];
   if (r === 'debuter') return [one('#debuter', CY.PATH ? CY.PATH.label() : t('nv')[0], 'decouvrir'), [t('gPath'), 'g-check', CY.PATH && CY.PATH.list ? CY.PATH.list().map(([id, tt], k) => ({href: '#debuter/pc-' + id, t: tt, n: k + 1})) : []]];
   if (r === 'aide') return [one('#aide', t('allSit'), 'aide'), [t('nv')[4], 'aide', CY.AIDE ? CY.AIDE.list().map(([id, tt]) => ({href: '#aide/' + id, t: tt})) : []], [t('navMemo'), 'fiches', fi()]];

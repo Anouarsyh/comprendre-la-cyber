@@ -1,7 +1,4 @@
-/* v2/catalogue.js · lot F3 : catalogues Lire (#articles, #fiches), Outils (#outils) et Jeux (#jeux, #jeux-pedagogiques, #jeux-detente),
-   générés depuis les fiches (v2/fiches.js, v2/fiches-fr.js, v2/fiches-en.js) ; styles : v2/catalogue.css. Remplace les pages du lot R6.
-   Carte unique (format, titre seul lien, une phrase, thème · niveau · durée ; aperçu et résultat pour un outil, « Solo » pour un jeu),
-   filtres par thème avec compteurs, synchronisés avec le « Sujet » (cyber-nav.sj), recherche locale, état vide avec une sortie. */
+/* v2/catalogue.js · lots F3, F3b : catalogues #articles, #fiches, #outils, #jeux (ARCHITECTURE.md, « Catalogues »). Styles : v2/catalogue.css */
 (function(){
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
@@ -35,30 +32,35 @@ const grid = (L, row, hn) => L.length ? `<ul class="${row ? 'c-cat-rows' : 'c-ca
 /* contenus retenus par le thème et la recherche ; compteurs par thème (avec la recherche) */
 function pick(p){
   const q = pwFold(Q[p].trim()), all = LIST[p]().map(info).filter(Boolean), byQ = all.filter(I => !q || q.split(/\s+/).every(w => I.find.includes(w)));
-  const th = sj(), n = {all: byQ.length};
-  CY.THEMES.forEach(k => n[k] = byQ.filter(I => I.f.th === k).length);
-  return {all, n, L: th === 'all' ? byQ : byQ.filter(I => I.f.th === th), th, q: Q[p].trim()};
+  const th = sj(), n = {all: byQ.length}, has = {};
+  CY.THEMES.forEach(k => { n[k] = byQ.filter(I => I.f.th === k).length; has[k] = all.some(I => I.f.th === k); });
+  return {all, n, has, L: th === 'all' ? byQ : byQ.filter(I => I.f.th === th), th, q: Q[p].trim()};
 }
 function results(p){
   const R = pick(p), w = t('cN')[p], TT = TH();
-  let h = '';
+  let h = '', J;
   if (p === 'jeux'){
-    const E = R.L.filter(I => I.f.f === 'p'), F = R.L.filter(I => I.f.f === 'd'), open = !!R.q && F.length > 0 || CY.here() === 'jeux-detente';
-    h = (E.length ? `<section class="c-cat-s" id="g-edu" aria-labelledby="cs-edu"><h2 class="c-cat-h2" id="cs-edu">${esc(t('cEdu'))} <span class="c-cat-c">${E.length}</span></h2><p class="c-cat-sl">${esc(t('gEduL'))}</p>${grid(E, false, 'h3')}</section>` : '')
+    /* 0 simulation : message, « Pause détente » ouverte */
+    const E = R.L.filter(I => I.f.f === 'p'), F = R.L.filter(I => I.f.f === 'd'), open = F.length > 0 && (!E.length || !!R.q) || CY.here() === 'jeux-detente';
+    J = [E.length, F.length];
+    h = (E.length || F.length ? `<section class="c-cat-s" id="g-edu" aria-labelledby="cs-edu"><h2 class="c-cat-h2" id="cs-edu">${esc(t('cEdu'))}${E.length ? ` <span class="c-cat-c">${E.length}</span>` : ''}</h2>${E.length ? `<p class="c-cat-sl">${esc(t('gEduL'))}</p>${grid(E, false, 'h3')}` : `<p class="c-cat-none">${esc(t(R.th === 'all' ? 'cNoSimQ' : 'cNoSim'))}</p>`}</section>` : '')
       + (F.length ? `<details class="c-cat-s c-cat-fun" id="g-fun"${open ? ' open' : ''}><summary><h2 class="c-cat-h2">${esc(t('cFun'))} <span class="c-cat-c">${F.length}</span></h2><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="c-cat-sl">${esc(t('gFunL'))}</p>${grid(F, true, 'h3')}</details>` : '');
   } else h = grid(R.L);
   if (!R.L.length){
     if (R.q) h = `<div class="c-cat-empty"><p>${esc(t('cEmptyQ'))}</p><button type="button" class="c-cat-btn" data-x="q">${esc(t('cClear'))}</button></div>`;
     else {
-      /* thème vide dans ce catalogue : les contenus du même thème dans les autres formats, jamais hors thème */
-      const mine = new Set(LIST[p]()), other = CY.FICHES.filter(id => !mine.has(id) && CY.themeOf(id) === R.th && !CY.FICHE(id).ap).map(id => CY.item(id)).filter(Boolean).slice(0, 4);
-      h = `<div class="c-cat-empty"><p>${esc(t('cEmptyTh'))}</p>${other.length ? `<p>${esc(t('cElse'))}</p><ul>${other.map(x => `<li><a href="${x.href}">${esc(x.t)}</a> <span>${esc(CY.FMT(x.id))}</span></li>`).join('')}</ul>` : ''}<button type="button" class="c-cat-btn" data-x="th">${esc(t('cAllBtn'))}</button></div>`;
+      /* thème absent ici : les autres catalogues qui l'ont (il y reste choisi), sans les « ap » */
+      const other = Object.keys(LIST).filter(c => c !== p).map(c => [c, LIST[c]().filter(id => CY.themeOf(id) === R.th && !CY.FICHE(id).ap).length]).filter(c => c[1]);
+      h = `<div class="c-cat-empty"><p>${esc(t('cEmptyTh')(TT[R.th]))}</p>${other.length ? `<p>${esc(t('cElse'))}</p><ul>${other.map(([c, k]) => `<li><a href="#${c}">${esc(NAME[c]())}</a> <span>${k}</span></li>`).join('')}</ul>` : ''}<button type="button" class="c-cat-btn" data-x="th">${esc(t('cAllBtn'))}</button></div>`;
     }
   }
-  const status = t('cCount')(R.L.length, w) + (R.th !== 'all' ? t('cOn')(TT[R.th]) : '') + (R.q ? t('cFor')(R.q) : '');
-  return {R, h, status};
+  const status = (J && R.L.length ? t('cCountJ')(...J) : t('cCount')(R.L.length, w)) + (R.th !== 'all' ? t('cOn')(TT[R.th]) : '') + (R.q ? t('cFor')(R.q) : '');
+  const kept = R.th === 'all' ? '' : `<p class="c-cat-sj"><span>${esc(t('cKept')(TT[R.th]))}</span><button type="button" class="c-cat-btn" data-x="th">${esc(t('cAllBtn'))}</button></p>`;
+  return {R, h, status, kept};
 }
-const chips = R => [['all', t('cAll'), R.n.all], ...CY.THEMES.map(k => [k, TH()[k], R.n[k]])].map(([k, n, c]) => `<button type="button" class="c-cat-chip" data-th="${k}" aria-pressed="${k === R.th}">${esc(n)} <span class="c-cat-c">${c}</span></button>`).join('');
+const NAME = {articles: () => t('artT'), fiches: () => t('navMemo'), outils: () => t('toolsT'), jeux: () => t('gamesT')};
+/* un bouton par thème présent dans ce catalogue */
+const chips = R => [['all', t('cAll'), R.n.all], ...CY.THEMES.filter(k => R.has[k]).map(k => [k, TH()[k], R.n[k]])].map(([k, n, c]) => `<button type="button" class="c-cat-chip" data-th="${k}" aria-pressed="${k === R.th}">${esc(n)} <span class="c-cat-c">${c}</span></button>`).join('');
 const HEAD = {
   articles: () => [t('cLire'), t('artT'), t('artL')],
   fiches: () => [t('cLire'), CY.MEMO.title(), CY.MEMO.lead()],
@@ -66,17 +68,18 @@ const HEAD = {
   jeux: () => [t('gamesK'), t('gamesT'), t('gamesL')]
 };
 function view(p){
-  const [k, tt, lead] = HEAD[p](), {R, h, status} = results(p), lire = p === 'articles' || p === 'fiches';
+  const [k, tt, lead] = HEAD[p](), {R, h, status, kept} = results(p), lire = p === 'articles' || p === 'fiches';
   return `<div class="v2 c-cat" data-space="${lire ? 'principal' : 'pratique'}"><header class="c-cat-hd">${CY.crumbs(tt)}<p class="c-cat-k">${esc(k)}</p><h1 class="c-cat-h1">${esc(tt)}</h1><p class="c-cat-l">${esc(lead)}</p>${lire ? CY.lireTabs(p) : ''}</header>
   <div class="c-cat-f"><label class="c-cat-q"><span>${esc(t('cSrch')[p])}</span><input type="search" value="${esc(Q[p])}" placeholder="${esc(t('cPh'))}" autocomplete="off"></label>
-  <div class="c-cat-chips" role="group" aria-label="${esc(t('cThL'))}">${chips(R)}</div><p class="c-cat-n" role="status">${esc(status)}</p></div>
+  <div class="c-cat-chips" role="group" aria-label="${esc(t('cThL'))}">${chips(R)}</div><div class="c-cat-kw" data-th="${R.th}">${kept}</div><p class="c-cat-n" role="status">${esc(status)}</p></div>
   <div class="c-cat-r">${h}</div>${p === 'outils' || p === 'fiches' ? `<p class="c-cat-fict">${esc(p === 'fiches' ? CY.MEMO.how() : t('cFict'))}</p>` : ''}</div>`;
 }
 /* un filtre ne redessine que la liste, les compteurs et l'annonce : le focus reste sur la commande */
 function upd(p){
   const m = document.querySelector('#main .c-cat'); if (!m) return;
-  const {R, h, status} = results(p);
+  const {R, h, status, kept} = results(p), kw = m.querySelector('.c-cat-kw');
   m.querySelector('.c-cat-r').innerHTML = h;
+  if (kw.dataset.th !== R.th){ kw.dataset.th = R.th; kw.innerHTML = kept; }
   m.querySelector('.c-cat-n').textContent = status;
   m.querySelectorAll('.c-cat-chip').forEach(b => { const k = b.dataset.th; b.setAttribute('aria-pressed', k === R.th); b.querySelector('.c-cat-c').textContent = R.n[k]; });
 }

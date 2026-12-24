@@ -11,6 +11,12 @@
 .v2 .c-cat-q input::placeholder { color: var(--text-3); opacity: 1; }
 .v2 .c-cat-q input:focus { border-color: var(--focus); outline: var(--focus-w) solid var(--focus); outline-offset: var(--s-0); }
 .v2 .c-cat-chips { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+/* F3b : largeur naturelle (style.css pose min-width: 0 partout) */
+.v2 .c-cat-chip { flex: 0 0 auto; min-width: max-content; }
+.v2 .c-cat-kw:empty { display: none; }
+.v2 .c-cat-sj { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-16); padding: var(--s-8) var(--s-8) var(--s-8) var(--s-16); border: var(--trait) solid var(--accent-line); border-radius: var(--r-ctl); background: var(--accent-soft); color: var(--text); font-size: var(--fs-14); }
+.v2 .c-cat-sj span { flex: 1 1 16em; }
+.v2 .c-cat-none { margin: var(--s-8) var(--s-0) var(--s-0); padding: var(--s-16); border: var(--trait) dashed var(--line-field); border-radius: var(--r); color: var(--text); font-size: var(--fs-14); }
 .v2 :is(.c-cat-chip, .c-cat-btn) { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); margin: var(--s-0); padding: var(--s-0) var(--s-16); border-radius: var(--r-ctl); border: var(--trait) solid var(--line-field); background: var(--surface); color: var(--text-2); font-family: var(--font-ui); font-size: var(--fs-14); font-weight: var(--fw-moyen); white-space: nowrap; cursor: pointer; }
 .v2 :is(.c-cat-chip, .c-cat-btn):hover { color: var(--text); background: var(--bg-3); }
 .v2 .c-cat-chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
@@ -20,10 +26,15 @@
   .v2.c-cat { padding: var(--s-16) var(--s-16) var(--s-48); }
   .v2 .c-cat-h1 { font-size: var(--fs-24); }
   .v2 .c-cat-l { -webkit-line-clamp: 2; line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
-  .v2 .c-cat-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: var(--s-4); }
+  /* rangée défilante bord à bord ; puce coupée et fondu à droite : il y en a d'autres */
+  .v2 .c-cat-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--s-16); scrollbar-width: none;
+    margin-inline: calc(-1 * var(--s-16)); padding: var(--s-0) var(--s-48) var(--s-4) var(--s-16);
+    -webkit-mask-image: linear-gradient(to right, currentColor calc(100% - var(--s-48)), transparent); mask-image: linear-gradient(to right, currentColor calc(100% - var(--s-48)), transparent); }
+  .v2 .c-cat-chips::-webkit-scrollbar { display: none; }
   .v2 .c-cat-chip { scroll-snap-align: start; }
 }
 
+.v2 :is(.c-cat-grid, .c-cat-rows, .c-cat-empty ul) { margin: var(--s-0); padding: var(--s-0); list-style: none; }
 .v2 .c-cat-grid { display: grid; gap: var(--s-24); grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); }
 .v2 .c-cat-card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: var(--trait) solid var(--line-2); border-radius: var(--r); overflow: hidden; box-shadow: var(--e-0); transition: border-color var(--t-court) var(--ease), box-shadow var(--t-court) var(--ease), transform var(--t-court) var(--ease); }
 .v2 .c-cat-card:hover { border-color: var(--line-field); box-shadow: var(--e-survol); transform: translateY(-2px); }

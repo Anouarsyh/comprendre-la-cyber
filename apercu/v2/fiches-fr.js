@@ -67,8 +67,11 @@ Object.assign(CY.UI.fr, {
   cLire:'Lire',
   cThL:'Filtrer par thème', cAll:'Tous', cSrch:{articles:'Rechercher un article', fiches:'Rechercher une fiche', outils:'Rechercher un outil', jeux:'Rechercher un jeu'},
   cPh:'Ex. : phishing, mot de passe, CVSS', cN:{articles:['article', 'articles'], fiches:['fiche', 'fiches'], outils:['outil', 'outils'], jeux:['jeu', 'jeux']},
-  cCount:(n, w) => n ? `${n} ${w[n > 1 ? 1 : 0]}` : `Aucun ${w[0]}`, cOn:th => ` sur le thème « ${th} »`, cFor:q => ` pour « ${q} »`,
-  cEmptyTh:'Rien dans cette rubrique sur ce thème pour l’instant.', cElse:'Sur ce thème, ailleurs sur le site :', cAllBtn:'Voir tout',
+  cCount:(n, w) => n ? `${n} ${w[n > 1 ? 1 : 0]}` : `${w[0] === 'fiche' ? 'Aucune' : 'Aucun'} ${w[0]}`, cOn:th => ` sur le thème « ${th} »`, cFor:q => ` pour « ${q} »`,
+  cCountJ:(e, f) => `${e} simulation${e > 1 ? 's' : ''} · ${f} ${f > 1 ? 'jeux' : 'jeu'} de détente`,
+  cNoSim:'Aucune simulation sur ce thème pour l’instant. Les jeux de détente de ce thème sont ouverts ci-dessous.', cNoSimQ:'Aucune simulation pour cette recherche. Les jeux de détente trouvés sont ouverts ci-dessous.',
+  cKept:th => `Thème : ${th}. Il reste choisi dans Lire, Outils et Jeux.`,
+  cEmptyTh:th => `Rien ici sur le thème « ${th} » pour l’instant.`, cElse:'Ce thème, filtré dans les autres rubriques :', cAllBtn:'Tout afficher',
   cEmptyQ:'Aucun résultat. Vérifiez l’orthographe ou essayez un mot plus court.', cClear:'Effacer la recherche',
   cEdu:'Simulations et jeux pédagogiques', cFun:'Pause détente', cSolo:'Solo', cRes:'Résultat', cFict:'Aperçus : résultats d’exemple, sur des données fictives.',
   cAlt:{
