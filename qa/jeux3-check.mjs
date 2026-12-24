@@ -84,18 +84,22 @@ for (const lang of ['fr', 'en']) {
   const FR = lang === 'fr';
   ok(NEW.every(f => !loaded(f)), `${lang} accueil : aucun nouveau fichier chargé (${LOADED.filter(f => NEW.includes(f.split('?')[0])).join(', ') || 'aucun'})`);
   /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
-  ok($('#foot-cols a[href="#jeux"]') && $('#tiroir a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
+  /* phase 3 : liens vers les deux catégories de jeux (Trier les failles : Réflexion ; Pare-feu express : Divertissement) */
+  ok(['#jeux-divertissement', '#jeux-reflexion'].every(h => $(`#foot-cols a[href="${h}"]`) && $(`#tiroir a[href="${h}"]`) && $(`#mainnav a[href="${h}"]`)), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
 
   /* ---------- 1. hub ---------- */
   await go('jeux');
   /* lot R6 : carte d'un jeu pédagogique = titre seul lien de la carte ; jeu de détente = une ligne de liste (règle 6) */
   /* lot F3 : catalogue v2 (v2/catalogue.js) : cartes .c-cat-card, détente en lignes .c-cat-row dans « Pause détente » repliée */
-  ok($('#main #g-edu .c-cat-card h3 a[href="#jeu-triage"]') && $('#main #g-fun .c-cat-row a[href="#jeu-parefeu"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
+  /* phase 3 : page des deux entrées avec l'index de tous les jeux ; cartes dans les catégories (qa/p3-nav-check.mjs) */
+  ok($('#main .cc-jx-index a[href="#jeu-triage"]') && $('#main .cc-jx-index a[href="#jeu-parefeu"]'), `${lang} 1 hub : les deux nouveaux jeux dans l'index de la page Jeux`);
   const famOf = id => w.CY.item(id) && w.CY.item(id).fam;
   ok(famOf('jeu-triage') === 'edu' && famOf('jeu-parefeu') === 'fun', `${lang} 1 familles : pédagogique et détente`);
   /* lot F3 : la carte v2 d'un jeu n'a plus d'illustration (aperçus réservés aux outils), mais le badge « Solo » ; le jeu de détente reste une ligne sans image */
-  const tri = $('#main #g-edu .c-cat-card h3 a[href="#jeu-triage"]'), pf = $('#main #g-fun .c-cat-row a[href="#jeu-parefeu"]');
-  ok(tri && tri.closest('.c-cat-card').querySelector('.c-cat-solo') && !tri.closest('.c-cat-card').querySelector('img') && pf && !pf.closest('li').querySelector('img'), `${lang} 1 cartes : Trier les failles en carte avec « Solo », Pare-feu express en ligne sans image`);
+  /* phase 3 : chaque jeu a sa carte avec une vignette SVG dessinée (jamais une image) et son badge « Solo » */
+  await go('jeux-reflexion'); const tri = $('#main .cc-vg-carte h3 a[href="#jeu-triage"]'), triOk = tri && tri.closest('.cc-vg-carte').querySelector('.cc-mode') && tri.closest('.cc-vg-carte').querySelector('.cc-vg svg') && !tri.closest('.cc-vg-carte').querySelector('img');
+  await go('jeux-divertissement'); const pf = $('#main .cc-vg-carte h3 a[href="#jeu-parefeu"]');
+  ok(triOk && pf && pf.closest('.cc-vg-carte').querySelector('.cc-vg svg') && !pf.closest('.cc-vg-carte').querySelector('img'), `${lang} 1 cartes : Trier les failles et Pare-feu express en cartes avec vignette SVG et « Solo », sans image`);
   ok(NEW.every(f => !loaded(f)), `${lang} 1 hub : toujours rien de nouveau chargé`);
 
   /* ---------- 2. Trier les failles ---------- */

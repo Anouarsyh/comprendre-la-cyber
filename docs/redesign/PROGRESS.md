@@ -315,3 +315,39 @@ Non vérifié : aucun rendu vu (pas de navigateur) ; Core Web Vitals non mesuré
 Tests : `bash qa/all.sh` relancé le 25 déc. 2026 : **code de sortie 0, « ✓ tous les contrôles passent »** (38 contrôles `qa/` dont `p2-jeux-check`, 12 fichiers de `tests/`, 570 vues sans échec). Non vérifié : rendu réel (pas de navigateur), relecture CISO des textes nouveaux.
 
 **Statut : prototypes sur la branche, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.
+
+## Phase 3 — navigation et catégories de jeux (25 déc. 2026, ?v=202612250300)
+
+Branche `phase3/navigation-jeux`, partie de `main` @ `c05b90c` (en production). Source : schéma validé (`equipe-amelioration/schema-projet/`, parties 1 et 2) et retour du propriétaire (barre à gauche sur ordinateur, jeux difficiles à trouver, deux grandes catégories illustrées, transition propre à chaque thème, vignette qui montre chaque jeu). Décisions P3-01 à P3-10.
+
+### Réalisé
+
+- **Ordinateur (≥ 1 024 px)** : barre latérale fixe de 248 px sous l'en-tête, absente de l'accueil ; Comprendre (4 rubriques), Pratiquer (Outils, Labos, Jeux → Divertissement, Jeux de réflexion → Enquêtes, Décisions, Simulations), Aide ; rubrique active (`aria-current` « page » ou « true »), parents ouverts ; lien « Passer le menu » ; bouton Replier / Déplier (rail de 72 px, choix gardé dans `cyber-menu`, décrite dans Confidentialité). Toute rubrique et toute famille de jeux à 1 clic, tout jeu à 2.
+- **Tablette (768-1 023 px)** : rail d'icônes (cibles de 44 × 44), libellés en infobulle au survol et au focus (Échap les masque) ; il remplace la barre du bas hors de l'accueil.
+- **Mobile (< 768 px)** : barre du bas Accueil, Comprendre, Pratiquer, Jeux, Aide ; recherche en icône dans l'en-tête, affichage dans le tiroir (P3-03).
+- **Jeux** : `#jeux` à deux très grandes tuiles illustrées et index des 18 jeux ; `#jeux-divertissement` (11) et `#jeux-reflexion` (7), une vignette SVG par jeu (animée au survol et au focus), filtres par famille dans l'adresse ; transitions « rebond » et « mise au point » (View Transitions, sinon entrée des cartes ; rien sous mouvement réduit) ; fil d'Ariane et format des jeux par catégorie ; alias de `#jeux-detente`, `#jeux-pedagogiques`, `#pratiquer/p-detente`, `#pratiquer/p-jeux`, `#pratiquer/simulations`.
+- **Entrées** : accueil (porte Pratiquer et section « Divertissement »), `#pratiquer` (Outils, Labos, deux entrées de jeux avec leurs listes), panneau Pratiquer, tiroir et pied de page ; pages statiques `jeux/`, `jeux-divertissement/`, `jeux-reflexion/`.
+
+### Poids à l'ouverture (gzip 9, méthode de `qa/p3-nav-check.mjs`, base `c05b90c`)
+
+| Route | FR avant → après | EN avant → après |
+|---|---|---|
+| accueil | 62 834 → 62 564 o (−0,4 %) | 74 494 → 74 162 o (−0,4 %) |
+| `#a-propos` (route la plus légère) | 58 812 → 58 945 o (+0,2 %) | 70 472 → 70 543 o (+0,1 %) |
+| `#outils` | 72 748 → 72 980 o (+0,3 %) | 84 408 → 84 578 o (+0,2 %) |
+| `#article-reperer-phishing` | 116 860 → 116 997 o (+0,1 %) | 127 152 → 127 227 o (+0,1 %) |
+| `#pratiquer` | 74 201 → 73 925 o (−0,4 %) | 85 861 → 85 523 o (−0,4 %) |
+| `#jeux` (et chaque catégorie, comparée à `#jeux`) | 74 191 → 73 026 o (−1,6 %) | 85 682 → 84 624 o (−1,2 %) |
+| `#jeu-morpion` | 74 970 → 75 107 o (+0,2 %) | 86 630 → 86 705 o (+0,1 %) |
+
+Barre latérale, demandée après l'affichage (hors accueil) : `v3/lateral.js` 2 550 o + `v3/lateral.css` 1 740 o = 4,3 Ko gzip (avec elle, `#a-propos` FR finit à +7,5 %, `#outils` à +6,2 %, un article à +3,8 %). `v3/jeux.js` 7,6 Ko + `v3/jeux.css` 2,1 Ko remplacent `v2/catalogue.js` (supprimé), sa feuille et les couches v2.
+
+### Tests
+
+`bash qa/all.sh > /tmp/p3-nav-all.out` relancé le 25 déc. 2026 après les commits (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 40 contrôles `qa/` (dont le nouveau `p3-nav-check`) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec. Contrôles contredits adaptés : liste dans DECISIONS P3-10 (dont `v3-outils` et `p2-jeux` : `v2/catalogue.js` supprimé, catégories comparées à `#jeux`).
+
+### Non vérifié (pas de navigateur)
+
+Rendu réel à 360, 390, 768, 1 280 et 1 440 px, clair et sombre ; transitions View Transitions et animations des vignettes à l'écran ; infobulles du rail (position, débordement) ; défilement interne de la barre sur un écran bas ; Core Web Vitals (CLS de l'arrivée de la barre attendu nul : place réservée) ; lecteur d'écran réel.
+
+**Statut : sur la branche `phase3/navigation-jeux`, non poussée ;** la vérification en ligne et la mise en production reviennent au Maître (schéma, étapes 7 et 8).

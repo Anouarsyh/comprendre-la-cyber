@@ -214,12 +214,9 @@ const EN_UI = {
 Object.assign(EN_UI,
 {
   themes:[['light','Light','Ivory background, ink text'],['dark','Dark','Ink background, ivory text']], themeLbl:'Display',
-  gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
+  gEdu:'Thinking games', gFun:'Just for fun',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]},
 { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] },
-{
-  gEdu:'Educational', gFun:'Just for fun',
-},
 {
   skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', crumbLbl:'Breadcrumb', crumbHome:'Home',
   relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game', page:'Page'},
@@ -236,10 +233,10 @@ Object.assign(EN_UI,
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 },
-{nv:['Home','Understand','Practise','Search','Help'], aysL:'AYS signature', menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
+{nv:['Home','Understand','Practise','Games','Help'], aysL:'AYS signature', menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
   updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
   uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
-  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.'], ['pratiquer/p-detente', 'Casual games', 'Tic-tac-toe, snake, code breaker, memory: take a break.']]]},
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux-divertissement', 'Just for fun', 'Reflexes, logic and words: eleven games to take a break.'], ['jeux-reflexion', 'Thinking games', 'Investigate, decide, simulate: seven cyber situations.'], ['outils/o-labos', 'Labs', 'Hands-on: passwords, defences in 3D.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',

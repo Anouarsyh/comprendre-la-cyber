@@ -23,13 +23,6 @@ const DECOR = {
   'jeu-fraude': ill('320 180', '<rect class="il-s il-t" x="44" y="20" width="76" height="140" rx="14"/><path class="il-t il-d" d="M72 34h20M70 146h24M60 64h44M60 80h36M60 96h40"/><path class="il-s il-t" d="M148 36h120a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-92l-16 14V86h-12a10 10 0 0 1-10-10V46a10 10 0 0 1 10-10z"/><path class="il-t il-d" d="M160 54h84M160 70h60"/><path class="il-a" stroke-width="2" d="M266 112c0 28-40 44-124 30m10-12-12 12 14 6"/>'),
   'jeu-mot': ill('320 180', '<rect class="il-p" x="32" y="40" width="40" height="40" rx="6"/>' + TILE(86) + '<rect class="il-f" x="140" y="40" width="40" height="40" rx="6"/>' + TILE(194) + '<rect class="il-p" x="248" y="40" width="40" height="40" rx="6"/><g class="il-d" transform="translate(0 60)">' + [32, 86, 140, 194, 248].map(TILE).join('') + '</g>')
 };
-const FEAT = ['jeu-morpion', 'jeu-serpent', 'jeu-code', 'jeu-memoire'];
-const FUN_DECOR = {
- 'jeu-morpion': ill('320 180', '<rect class="il-s il-t" x="104" y="22" width="112" height="112" rx="8"/><path class="il-t il-d" stroke-width="3" d="M141 22v112m38-112v112M104 59h112m-112 38h112"/><circle class="il-a" stroke-width="5" cx="122" cy="40" r="11"/><path class="il-a" stroke-width="5" d="m157 73 20 20m0-20-20 20m2 20 20 20m0-20-20 20"/>'),
- 'jeu-serpent': ill('320 180', '<rect class="il-s il-t" x="42" y="24" width="236" height="132" rx="10"/><path class="il-a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M78 120h52V78h54v44h54"/><circle class="il-p" cx="78" cy="120" r="8"/><rect class="il-t" x="220" y="52" width="16" height="16" rx="3"/><path class="il-t il-d" d="M58 44h44m-44 16h26"/>'),
- 'jeu-code': ill('320 180', '<rect class="il-s il-t" x="62" y="28" width="196" height="124" rx="12"/><g class="il-a"><rect x="83" y="48" width="30" height="34" rx="5"/><rect x="123" y="48" width="30" height="34" rx="5"/><rect x="163" y="48" width="30" height="34" rx="5"/><rect x="203" y="48" width="30" height="34" rx="5"/></g><path class="il-t il-d" stroke-width="3" d="M83 101h150m-150 19h100"/><circle class="il-p" cx="239" cy="120" r="7"/>'),
- 'jeu-memoire': ill('320 180', '<g class="il-t"><rect x="74" y="28" width="48" height="58" rx="7"/><rect x="136" y="28" width="48" height="58" rx="7"/><rect x="198" y="28" width="48" height="58" rx="7"/><rect x="74" y="99" width="48" height="58" rx="7"/><rect x="136" y="99" width="48" height="58" rx="7"/><rect x="198" y="99" width="48" height="58" rx="7"/></g><path class="il-a" stroke-width="4" d="m91 57 7 7 14-17m45 79 7 7 14-17"/>'),
-};
 const one = s => { s = String(s || ''); const m = /^[\s\S]+?[.!?…](?=\s+[A-ZÀ-ÖØ-Þ«“"]|$)/.exec(s); return m ? m[0] : s; };
 const meta = (n, dur) => `<p class="cc-meta">${lvl(n)}${dur ? `<span>${esc(dur)}</span>` : ''}</p>`;
 const mt = id => tx().mode[PLAY[id] || 'solo'];
@@ -49,5 +42,5 @@ function fill(h) {
   if (b) b.innerHTML = L(['outil-vulns', 'outil-hygiene'], (x, n, d) => CARD.outil(x, n, d, APERCU[x.id]), 2) + L(['jeu-phishing', 'jeu-fraude', 'jeu-mot'], (x, n, d) => CARD.jeu(x, n, d, DECOR[x.id]), 3);
 }
 CY.hooks.push(fill);
-CY.VISUELS = { ill, FRAME, APERCU, DECOR, FEAT, FUN_DECOR, CARD, mt };
+CY.VISUELS = { ill, FRAME, APERCU, DECOR, CARD, mt };
 })();

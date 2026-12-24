@@ -342,11 +342,11 @@ function effBg(el, vars, ctx, pseudo) {      // premier fond opaque en remontant
 const html = rd('index.html');
 const LI_URL = 'https://www.linkedin.com/in/sayahanouar/';
 const WANT = {
-  fr: { univ: ['Comprendre', 'Pratiquer', 'Aide'], tab: ['Accueil', 'Comprendre', 'Pratiquer', 'Recherche', 'Aide'],
+  fr: { univ: ['Comprendre', 'Pratiquer', 'Aide'], tab: ['Accueil', 'Comprendre', 'Pratiquer', 'Jeux', 'Aide']   /* phase 3 : Jeux à la place de Recherche (recherche dans l'en-tête) */,
         navLbl: 'Navigation principale', tabLbl: 'Navigation principale', srch: 'Rechercher', base: 'sans traceur ni cookie', top: 'Haut de page', inst: 'Installer le site',
         themes: { dark: 'Fond encre, texte ivoire', light: 'Fond ivoire, texte encre' }, auto: 'Suit le réglage de l’appareil', thName: 'Clair',
         groups: ['Aide', 'Lire', 'Outils', 'Jeux', 'Le site'] },
-  en: { univ: ['Understand', 'Practise', 'Help'], tab: ['Home', 'Understand', 'Practise', 'Search', 'Help'],
+  en: { univ: ['Understand', 'Practise', 'Help'], tab: ['Home', 'Understand', 'Practise', 'Games', 'Help'],
         navLbl: 'Main navigation', tabLbl: 'Main navigation', srch: 'Search', base: 'no trackers, no cookies', top: 'Back to top', inst: 'Install the site',
         themes: { dark: 'Ink background, ivory text', light: 'Ivory background, ink text' }, auto: 'Follows your device setting', thName: 'Light',
         groups: ['Help', 'Read', 'Tools', 'Games', 'The site'] }
@@ -384,7 +384,8 @@ for (const lang of ['fr', 'en']) {
   ok(nav && nav.tagName === 'NAV' && nav.getAttribute('aria-label') === W.navLbl, `${lang} 1 en-tête : nav nommée « ${W.navLbl} »`);
   const navT = $$('#mainnav > :is(button, a)').map(txt);
   ok(JSON.stringify(navT) === JSON.stringify(W.univ), `${lang} 1 univers dans l'ordre : ${navT.join(' · ')}`);
-  ok(['#comprendre', '#articles', '#debuter', '#fiches', '#glossaire', '#pratiquer', '#outils', '#jeux', '#aide'].every(h => $(`#mainnav a[href="${h}"]`)), `${lang} 1 panneaux d'univers et Aide : #comprendre, #articles, #debuter, #fiches, #glossaire, #pratiquer, #outils, #jeux, #aide`);
+  /* phase 3 : le panneau Pratiquer mène aux deux catégories de jeux (#jeux-divertissement, #jeux-reflexion) au lieu de #jeux */
+  ok(['#comprendre', '#articles', '#debuter', '#fiches', '#glossaire', '#pratiquer', '#outils', '#jeux-divertissement', '#jeux-reflexion', '#aide'].every(h => $(`#mainnav a[href="${h}"]`)), `${lang} 1 panneaux d'univers et Aide : #comprendre, #articles, #debuter, #fiches, #glossaire, #pratiquer, #outils, #jeux-divertissement, #jeux-reflexion, #aide`);
   ok(!$('.nav-more-b') && !$('#nav-more-p') && !$('#sheet') && !$('#tb-more') && !$('#sb'), `${lang} 1 ni menu « Plus », ni barre latérale (supprimée au lot 3 de la V3)`);
   ok(['glossaire', 'fiches', 'a-propos', 'contact', 'confidentialite'].every(k => routes[k] && $(`#foot a[href="#${k}"]`)), `${lang} 1 glossaire, fiches, à propos, contact, confidentialité atteignables (pied de page)`);
   ok(!/carnet|notebook/i.test(txt($('#top')) + txt($('#tabbar')) + txt($('#foot'))) && !$('a[href="#carnet"]'), `${lang} 1 pas de « Carnet » (la page n'existe pas encore)`);
@@ -396,7 +397,7 @@ for (const lang of ['fr', 'en']) {
   ok(!$('#menu-btn') && !$('.mega'), `${lang} 1 plus de bouton « Menu » v1 ni de méga-menu`);
   ok(!$$('#top a').some(a => /^#(article|outil|jeu)-/.test(a.getAttribute('href') || '')), `${lang} 1 l'en-tête ne liste pas chaque contenu`);
 
-  /* ---------- 2. barre du bas (lot 3 de la V3 : Accueil, Comprendre, Pratiquer, Recherche, Aide) */
+  /* ---------- 2. barre du bas (lot 3 de la V3 ; phase 3 : Accueil, Comprendre, Pratiquer, Jeux, Aide) */
   const tb = $('#tabbar');
   ok(tb && tb.tagName === 'NAV' && tb.getAttribute('aria-label') === W.tabLbl, `${lang} 2 barre basse : nav nommée « ${W.tabLbl} »`);
   const tbT = $$('#tabbar > a, #tabbar > button').map(txt);
@@ -415,7 +416,7 @@ for (const lang of ['fr', 'en']) {
   ok(fa.length >= 10 && fa.length <= 20, `${lang} 3 pied léger : ${fa.length} liens (lot 3 de la V3 : deux univers, ressources, le site, mentions)`);
   ok(!fa.some(a => /^#(article|outil|jeu)-/.test(a.getAttribute('href') || '')), `${lang} 3 plus de plan complet (aucun lien vers un article, un outil ou un jeu précis)`);
   const href = h => fa.find(a => a.getAttribute('href') === h);
-  ok(['#mentions-legales', '#confidentialite', '#contact', '#a-propos', '#articles', '#outils', '#jeux', '#debuter', '#glossaire', '#fiches'].every(href), `${lang} 3 liens : mentions légales, confidentialité, contact, à propos, rubriques`);
+  ok(['#mentions-legales', '#confidentialite', '#contact', '#a-propos', '#articles', '#outils', '#jeux-divertissement', '#jeux-reflexion', '#debuter', '#glossaire', '#fiches'].every(href), `${lang} 3 liens : mentions légales, confidentialité, contact, à propos, rubriques (phase 3 : les deux catégories de jeux)`);
   const li = $('#foot a[href*="linkedin.com"]');
   ok(li && li.getAttribute('href') === LI_URL && /\bnoopener\b/.test(li.rel) && li.closest('#foot-cols'), `${lang} 3 LinkedIn (${LI_URL}), rel="noopener"`);
   ok(txt($('#foot-base')).includes(W.base), `${lang} 3 mention « ${W.base} »`);

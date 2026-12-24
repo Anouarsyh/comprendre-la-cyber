@@ -135,10 +135,10 @@ for (const l of ['fr', 'en']) {
   const n1 = m && W[l][m[2].toLowerCase()], n2 = m && W[l][m[3].toLowerCase()];
   ok(m && n1 === deb && n2 === pro, `5 ${l} : description du jeu Phishing « ${m ? m[2] + ' … ' + m[3] : '?'} » = ${deb} messages en Débutant, ${pro} en Pro`);
   if (m) {
-    const pages = ['jeux', 'jeu-phishing', 'jeu-verifier', 'article-reperer-phishing'].map(p => path.join(l, p, 'index.html')).filter(f => fs.existsSync(path.join(ROOT, f)));
+    const pages = ['jeux-reflexion', 'jeu-phishing', 'jeu-verifier', 'article-reperer-phishing'].map(p => path.join(l, p, 'index.html')).filter(f => fs.existsSync(path.join(ROOT, f)));
     const stale = pages.filter(f => /(Treize|Thirteen) messages/.test(flat(read(f))));
-    /* refonte-v2 (catalogue du lot F3) : la carte ne reprend que la première phrase de la description */
-    const hub = fs.existsSync(path.join(ROOT, l, 'jeux', 'index.html')) && flat(read(path.join(l, 'jeux', 'index.html'))).includes(flat(m[1]).replace(/^(.*?[.!?])\s.*$/, '$1'));
+    /* refonte-v2 (catalogue du lot F3) : la carte ne reprend que la première phrase de la description ; phase 3 : carte de la catégorie Jeux de réflexion */
+    const hub = fs.existsSync(path.join(ROOT, l, 'jeux-reflexion', 'index.html')) && flat(read(path.join(l, 'jeux-reflexion', 'index.html'))).includes(flat(m[1]).replace(/^(.*?[.!?])\s.*$/, '$1'));
     ok(pages.length >= 2 && hub && !stale.length, `5 ${l} : pages statiques à jour (${pages.length} pages vérifiées)${stale.length ? ' — périmées : ' + stale.join(', ') : ''}`);
   }
 }

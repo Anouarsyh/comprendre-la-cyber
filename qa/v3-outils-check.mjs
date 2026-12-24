@@ -95,7 +95,7 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.]/g, '\\.')}\\?v=[^"
   ok(/data-routes="outil-\*"/.test(fr) && /data-lang="fr"/.test(fr) && /data-routes="outil-\*"/.test(en) && /data-lang="en"/.test(en), '1 textes du gabarit dans leur seule langue (v3/outil-fr.js, v3/outil-en.js)');
   ok(/data-need="outil-plus"/.test(pl) && !/data-routes|data-after/.test(pl) && /data-css="v3\/outil-plus\.css"/.test(pl), '1 v3/outil-plus.js (visualisation, copie, animations) : à la demande (data-need), jamais à l\'ouverture');
   ok(!fs.existsSync(path.join(ROOT, 'v2/outil.js')) && !fs.existsSync(path.join(ROOT, 'v2/outil.css')) && !/v2\/outil\.(js|css)/.test(idx), '1 v2/outil.js et v2/outil.css supprimés et plus cités');
-  ok(/data-routes="outils"/.test(cat) && /data-css="v3\/outils\.css"/.test(cat) && !/data-routes="[^"]*\boutils\b/.test(tagOf('v2/catalogue.js')) && /data-routes="[^"]*\boutils\b/.test(tagOf('v3/univers.js')) && !/CY\.route\('outils'/.test(rd('v2/catalogue.js')), '1 #outils servi par v3/outils.js (socle v3/univers.js), plus par v2/catalogue.js');
+  ok(/data-routes="outils"/.test(cat) && /data-css="v3\/outils\.css"/.test(cat) && !/data-routes="[^"]*\boutils\b/.test(tagOf('v2/catalogue.js')) && /data-routes="[^"]*\boutils\b/.test(tagOf('v3/univers.js')) && !(fs.existsSync(path.join(ROOT, 'v2/catalogue.js')) && /CY\.route\('outils'/.test(rd('v2/catalogue.js'))) /* phase 3 : v2/catalogue.js supprimé */, '1 #outils servi par v3/outils.js (socle v3/univers.js), plus par v2/catalogue.js');
   const SPLIT = [['outil-vulns', 'outil-vulns'], ['sectest', 'outil-entetes'], ['tool-email', 'outil-email'], ['tool-radiographie', 'outil-radiographie'], ['outil-risques', 'outil-risques']];
   ok(SPLIT.every(([b, r]) => ['fr', 'en'].every(l => new RegExp(`data-routes="${r}"`).test(tagOf(`${b}-${l}.js`)) && new RegExp(`data-lang="${l}"`).test(tagOf(`${b}-${l}.js`)))), '1 textes des outils Vulnérabilités, En-têtes, Email, Radiographie et Risques découpés : chacun chargé dans sa seule langue');
   ok(!['outil-vulns.js', 'outil-hygiene.js', 'outil-recuperation.js', 'lab.js'].some(f => /v2\/tokens\.css|v2\/coque\.css/.test(tagOf(f))) && !/data-routes="outil-\*"[^>]*v2\/(tokens|coque)\.css/.test(idx), '1 pages d\'outil sans les couches v2/tokens.css et v2/coque.css');
@@ -401,8 +401,8 @@ if (BASEDIR) {
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   /* phase 2 (25 déc. 2026) : routes des trois prototypes de jeux plafonnées à +40 % par rapport à c0b4c7d par qa/p2-jeux-check.mjs (contrôle adapté) */
   const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
-  for (const r of AUD) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (a > b && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
-  ok(AUD.length === 66 && !heavier.length, `10 aucune des ${AUD.length} routes plus lourde à l'ouverture qu'à ${BASE} (FR et EN, gzip 9, modules data-after et feuilles comptés) ${heavier.slice(0, 6).join(', ')}`);
+  for (const r of AUD) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (a > b * 1.03 && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
+  ok(AUD.length === 66 && !heavier.length, `10 aucune des ${AUD.length} routes plus lourde de plus de 3 % (budget de la phase 3) à l'ouverture qu'à ${BASE} (FR et EN, gzip 9, modules data-after et feuilles comptés) ${heavier.slice(0, 6).join(', ')}`);
   for (const r of ['accueil', 'pratiquer', 'outils', ...TOOLS]) note(`10 ${r} : ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} (${after(r, l) - before(r, l)})`).join(' ; ')}`);
   const plus = ['v3/outil-plus.js', 'v3/outil-plus.css'].reduce((t, f) => t + zlib.gzipSync(rd(f), { level: 9 }).length, 0);
   note(`10 compléments chargés à la demande (v3/outil-plus.js + .css, après l'affichage) : ${plus} octets gzip`);

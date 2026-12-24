@@ -81,19 +81,24 @@ for (const lang of ['fr', 'en']) {
   NET.length = 0;
   ok(NEW.every(f => !loaded(f)), `${lang} accueil : aucun nouveau fichier chargé (${LOADED.filter(f => NEW.includes(f.split('?')[0])).join(', ') || 'aucun'})`);
   ok(!$('#main a[href="#jeu-verifier"].card'), `${lang} accueil : la vitrine des jeux garde ses quatre cartes`);
-  ok(/mots mêlés|word search/.test($('#main').textContent) || !!$('#main a[href="#jeux"], #main a[href="#jeux-detente"]'), `${lang} accueil : les jeux (dont les mots mêlés) sont accessibles depuis l’accueil`);
+  /* phase 3 : l'accueil mène aux deux catégories de jeux (porte Pratiquer) */
+  ok(/mots mêlés|word search/.test($('#main').textContent) || !!$('#main a[href="#jeux"], #main a[href="#jeux-divertissement"]'), `${lang} accueil : les jeux (dont les mots mêlés) sont accessibles depuis l’accueil`);
   /* lot R3 : pied de page léger ; il mène à la rubrique Jeux, dont la page liste les deux nouveaux jeux (contrôle 1 hub) */
-  ok($('#foot-cols a[href="#jeux"]') && $('#tiroir a[href="#jeux"]') && $('#mainnav a[href="#jeux"]'), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
+  /* phase 3 : le panneau Pratiquer, le tiroir et le pied de page mènent aux deux catégories (Mots mêlés : Divertissement, Vérifier : Réflexion) */
+  ok(['#jeux-divertissement', '#jeux-reflexion'].every(h => $(`#foot-cols a[href="${h}"]`) && $(`#tiroir a[href="${h}"]`) && $(`#mainnav a[href="${h}"]`)), `${lang} panneau Pratiquer, tiroir et pied de page : lien vers les jeux`);
 
   /* ---------- 1. hub Jeux ---------- */
   await go('jeux');
   const edu = $('#main .fam-g, #main section'); // présence générale
   /* lot R6 : carte d'un jeu pédagogique = titre seul lien de la carte ; jeu de détente = une ligne de liste (règle 6) */
-  /* lot F3 : catalogue v2 (cartes .c-cat-card, détente en lignes .c-cat-row) */
-  ok($('#main #g-edu .c-cat-card h3 a[href="#jeu-verifier"]') && $('#main #g-fun .c-cat-row a[href="#jeu-mots-meles"]'), `${lang} 1 hub : cartes des deux nouveaux jeux`);
+  /* lot F3 : catalogue v2 ; phase 3 : page des deux entrées (index de tous les jeux), cartes dans chaque catégorie (qa/p3-nav-check.mjs) */
+  ok($('#main .cc-jx-index a[href="#jeu-verifier"]') && $('#main .cc-jx-index a[href="#jeu-mots-meles"]'), `${lang} 1 hub : les deux nouveaux jeux dans l'index de la page Jeux`);
+  await go('jeux-reflexion'); const c1 = $('#main .cc-vg-carte h3 a[href="#jeu-verifier"]'); await go('jeux-divertissement'); const c2 = $('#main .cc-vg-carte h3 a[href="#jeu-mots-meles"]');
+  ok(c1 && c2, `${lang} 1 catégories : cartes des deux nouveaux jeux (Jeux de réflexion, Divertissement)`);
   const famOf = id => w.CY.item(id) && w.CY.item(id).fam;
   ok(famOf('jeu-verifier') === 'edu' && famOf('jeu-mots-meles') === 'fun', `${lang} 1 familles : pédagogique et détente`);
-  ok(FR ? !/Divertissement/.test(d.body.textContent) : true, `${lang} 1 aucun « Divertissement » sur la page Jeux`);
+  /* phase 3 : « Divertissement » devient le nom voulu de la catégorie (demande du propriétaire, 24 déc.) : contrôle inversé */
+  ok(FR ? /Divertissement/.test(d.body.textContent) : true, `${lang} 1 catégorie « Divertissement » nommée sur la page`);
 
   /* ---------- 2. Vérifier avant d’agir ---------- */
   await go('jeu-verifier');
@@ -206,7 +211,7 @@ for (const lang of ['fr', 'en']) {
   ok(loaded('game-memoire.css') && $$('#memo .mc .mc-in .f').length === 32, `${lang} 5 Mémoire : game-memoire.css chargé, cartes à retourner (.mc-in)`);
   /* lot F7 : gabarit des jeux (v2/jeu.js) : le format est la première puce de l'en-tête, plus un surtitre .kicker */
   const kick = $$('#main .kicker, #main .c-g7-fmt').map(k => k.textContent.trim());
-  ok(kick.includes(FR ? 'Jeu de détente' : 'Just for fun') && !/Divertissement/.test($('#main').textContent), `${lang} 5 format affiché : ${kick.join(' | ')}`);
+  ok(kick.includes(FR ? 'Divertissement' : 'Just for fun'), `${lang} 5 format affiché : ${kick.join(' | ')} (phase 3 : « Divertissement » au lieu de « Jeu de détente »)`);
   const css = fs.readFileSync(path.join(ROOT, 'game-memoire.css'), 'utf8');
   ok(/rotateY\(180deg\)/.test(css) && /preserve-3d/.test(css) && /prefers-reduced-motion:reduce\)\{[\s\S]*transform:none/.test(css), `${lang} 5 retournement 3D CSS, désactivé avec « moins de mouvement »`);
 

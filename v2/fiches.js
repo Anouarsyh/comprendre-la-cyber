@@ -7,12 +7,12 @@ const {UI, ICONS} = CY;
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
 Object.assign(UI.fr, {
   TH:{comptes:'Comptes et mots de passe', arnaques:'Arnaques et e-mails', failles:'Failles et sites web', reseaux:'Réseaux et appareils', risques:'Risques et gouvernance', ia:'IA'},
-  FMT:{a:'Article', f:'Fiche mémo', o:'Outil', p:'Jeu pédagogique', d:'Jeu de détente'},
+  FMT:{a:'Article', f:'Fiche mémo', o:'Outil', p:'Jeu de réflexion', d:'Divertissement'},
   dMin:n => `${n} min`, dAbout:n => `environ ${n} min`, cTabs:['Articles', 'Fiches mémo', 'Glossaire'], cTabsL:'Formats à lire'
 });
 Object.assign(UI.en, {
   TH:{comptes:'Accounts and passwords', arnaques:'Scams and emails', failles:'Flaws and websites', reseaux:'Networks and devices', risques:'Risk and governance', ia:'AI'},
-  FMT:{a:'Article', f:'Cheat sheet', o:'Tool', p:'Educational game', d:'Just for fun'},
+  FMT:{a:'Article', f:'Cheat sheet', o:'Tool', p:'Thinking game', d:'Just for fun'},
   dMin:n => `${n} min`, dAbout:n => `about ${n} min`, cTabs:['Articles', 'Cheat sheets', 'Glossary'], cTabsL:'Formats to read'
 });
 ICONS.fiches = ICONS.fiches || '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5v2h6v-2"/><path d="m8.5 11 1.5 1.5 3-3M8.5 16.5h7"/>';

@@ -478,3 +478,18 @@ Toutes les autres routes sont **au plus aussi lourdes** qu'à `c0b4c7d` (FR et E
 ### Non vérifié (pas de navigateur)
 
 Rendu réel à 360, 390, 768, 1280, 1440 px, clair et sombre ; glisser au doigt sur un vrai écran ; fluidité de la boucle du serpent et netteté du canvas (densité de pixels) ; lecteur d'écran (zones dans le texte, annonces) ; Core Web Vitals. Textes cyber nouveaux à faire relire par le CISO : détail de l'expéditeur et de la pièce jointe (Phishing), libellés des zones et du bilan de priorité (Triage).
+
+## Rangement de la phase 3 (25 déc. 2026)
+
+Le classement par mécanique de cet audit (pédagogique 5, simulation 2, détente 11) devient deux catégories visibles, selon le schéma validé (DECISIONS P3-06) : les jeux pédagogiques et les simulations forment **Jeux de réflexion** (7), les jeux de détente **Divertissement** (11). Rien ne change dans les règles, les données, les scores ni les records des jeux.
+
+| Catégorie | Famille (filtre) | Jeux | Vignette (ce qu'elle montre) |
+|---|---|---|---|
+| Divertissement | Réflexes | Serpent de données, Pare-feu express | tracé du serpent sur sa grille ; file de paquets devant le pare-feu, un paquet bloqué |
+| Divertissement | Logique | Morpion, Casse-code, Câblage réseau, Pixels cachés, Roue de César, Bits à bits | grille de morpion ; code à 4 chiffres et indices ; réseau à câbler ; grille et nombres ; roue A / D ; 8 interrupteurs (= 170) |
+| Divertissement | Mémoire et mots | Mémoire sécurité, Mots mêlés cyber, Mot mystère du jour | cartes dont une paire trouvée ; grille de lettres, mot trouvé ; tuiles du mot |
+| Jeux de réflexion | Enquêtes | Phishing ou pas ?, Trouvez l'erreur de configuration | message et ses indices 1, 2, 3 ; ligne `0.0.0.0/0` signalée |
+| Jeux de réflexion | Décisions | Vérifier avant d'agir, Assistant IA : sûr ou piégé ?, Désamorcez la fraude | SMS puis rappel par un autre canal ; assistant et ses trois choix ; faux appel et contre-appel |
+| Jeux de réflexion | Simulations | Trier les failles, Arrêtez la chaîne d'attaque | plan des trois zones et faille P0 ; chaîne d'attaque coupée |
+
+Les vignettes sont dans `v3/jeux.js` (`CY.JEUX.VG`) ; chacune a un groupe qui s'anime une fois au survol ou au focus de sa carte, fixe sous mouvement réduit. Les décors de l'accueil (quatre jeux de détente) sont dans `v3/detente.js`.

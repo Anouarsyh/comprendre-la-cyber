@@ -137,7 +137,7 @@ for (const lang of ['fr', 'en']) {
   ok(bc.getAttribute('aria-expanded') === 'true' && pc.dataset.etat === 'ouvert' && pp.dataset.etat === 'ferme' && pc.querySelectorAll('.cc-panneau__item').length === 4 && pc.querySelector('a[href="#comprendre"]'),
     `4 ${lang} Comprendre ouvre son panneau (4 entrées + « ${(pc.querySelector('a[href="#comprendre"]') || {}).textContent || '?'} »)`);
   B.click(bp); await sleep(10);
-  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 4 && !!pp.querySelector('.cc-panneau__item[href="#pratiquer/p-detente"]') /* phase 2 : entrée « Jeux de détente » */, `4 ${lang} un seul panneau ouvert ; Pratiquer : 4 entrées dont les jeux de détente (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
+  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 4 && !!pp.querySelector('.cc-panneau__item[href="#jeux-divertissement"]') && !!pp.querySelector('.cc-panneau__item[href="#jeux-reflexion"]') /* phase 2 : « Jeux de détente » ; phase 3 : les deux catégories de jeux */, `4 ${lang} un seul panneau ouvert ; Pratiquer : 4 entrées dont les deux catégories de jeux (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
   pp.querySelector('a').focus(); B.key(pp.querySelector('a'), 'Escape'); await sleep(10);
   ok(pp.dataset.etat === 'ferme' && bp.getAttribute('aria-expanded') === 'false' && d.activeElement === bp, `4 ${lang} Échap ferme le panneau et rend le focus au bouton`);
   B.click(bc); await sleep(10); B.click($('#main h1')); await sleep(10);
@@ -163,7 +163,8 @@ for (const lang of ['fr', 'en']) {
   ok(T.dataset.etat === 'ferme', `5 ${lang} lien du tiroir : tiroir fermé`);
   await B.go('article-reperer-phishing');
   const bb = $$('#tabbar .cc-barre-bas__l');
-  ok(bb.length === 5 && bb.map(x => x.getAttribute('href') || x.id).join() === '#accueil,#comprendre,#pratiquer,bb-srch,#aide' && $('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true' && $$('#tabbar [aria-current]').length === 1,
+  /* phase 3 : Jeux à la place de Recherche (la recherche reste dans l'en-tête, en icône sur mobile) */
+  ok(bb.length === 5 && bb.map(x => x.getAttribute('href') || x.id).join() === '#accueil,#comprendre,#pratiquer,#jeux,#aide' && $('#tabbar [data-bb="comprendre"]').getAttribute('aria-current') === 'true' && $$('#tabbar [aria-current]').length === 1,
     `5 ${lang} barre du bas : ${bb.map(x => x.textContent.trim()).join(' · ')} (univers courant marqué)`);
   /* 6. affichage */
   const th = $$('#th-menu [role="menuitemradio"]').map(b => b.dataset.th);
@@ -177,7 +178,7 @@ for (const lang of ['fr', 'en']) {
   const fh = $$('#foot h2').map(h => h.textContent), ft = $('#foot').textContent;
   ok(fh.length === 4 && $('#foot a[href="#mentions-legales"]') && $('#foot a[href="#confidentialite"]') && /sans traceur ni cookie|no trackers, no cookies/i.test(ft) && $('#foot a[href^="https://www.linkedin.com/"], #foot a[href^="https://linkedin.com/"]'),
     `7 ${lang} pied de page : ${fh.join(' · ')} ; mentions, confidentialité, LinkedIn, « sans traceur ni cookie »`);
-  ok(!/(\d+[,.]\d{2}\s*(\$|€)|\btarif|\bprix\b|\bprice|\boffre|\boffer\b|\bdevis\b|\bquote\b|\bservices?\b)/i.test(ft) && !$('#sb, .c-sb, aside#sb'), `7 ${lang} ni prix, ni offre, ni service ; aucune barre latérale dans la page`);
+  ok(!/(\d+[,.]\d{2}\s*(\$|€)|\btarif|\bprix\b|\bprice|\boffre|\boffer\b|\bdevis\b|\bquote\b|\bservices?\b)/i.test(ft) && !$('#sb, .c-sb, aside#sb'), `7 ${lang} ni prix, ni offre, ni service ; aucune ancienne barre latérale v2 (#sb ; la barre de la phase 3 est #lat, qa/p3-nav-check.mjs)`);
   ok(!B.errors.length, `3-7 ${lang} aucune erreur JS ${B.errors.slice(0, 3).join(' | ')}`);
   B.w.close();
 }
@@ -229,10 +230,11 @@ ok(!/::view-transition/.test(rd('style.css')) && !/document\.startViewTransition
   const t44 = ['.v3 .cc-langue button', '.v3 .cc-pied a', '.v3 .vf-btn'].every(s => Object.entries(decl).some(([k, o]) => k === '|' + s && /var\(--cible\)/.test(o['min-block-size'] || '')))
     && /\.v3 \.cc-barre-bas__l \{[^}]*min-block-size: 56px/.test(COQ) && /\.v3 \.cc-nav__univers \{[^}]*min-block-size: var\(--cible\)/.test(COMP) && /\.v3 \.cc-tiroir__groupe a \{[^}]*min-block-size: var\(--cible\)/.test(COMP) && /\.v3 \.cc-btn--icone \{[^}]*inline-size: var\(--cible\)/.test(COMP);
   ok(t44, '9 cibles de 44 px au moins : langue, univers, boutons-icônes, liens du tiroir et du pied de page, barre du bas (56 px)');
-  /* 360 px : marque (≤ 6 em de 18 px) + FR | EN (2 × 44 + séparateur 8) + affichage 44 + menu 44 + 3 écarts de 4 + 2 gouttières (16 px + 2 vw) */
-  const gout = 16 + 0.02 * 360, mq = /@media \(max-width: 767px\) \{[^}]*\.cc-recherche \{ display: none; \}[\s\S]*?max-inline-size: 6em;[^}]*font-size: 1\.125rem;/.test(COQ);
-  const need = 6 * 18 + (2 * 44 + 8) + 44 + 44 + 3 * 4 + 2 * gout;
-  ok(mq && need <= 360 && /\.cc-topbar__in \{ gap: var\(--sp-05\); \}/.test(COQ), `9 360 px : barre du haut ${need.toFixed(0)} px au plus (recherche dans la barre du bas, marque sur deux lignes), aucun débordement calculé`);
+  /* 360 px : marque (≤ 6 em de 18 px) + recherche 44 + FR | EN (2 × 44 + séparateur 8) + menu 44 + 3 écarts de 4 + 2 gouttières (16 px + 2 vw) ;
+     phase 3 : la recherche revient dans l'en-tête (icône) à la place du réglage d'affichage, qui reste dans le tiroir */
+  const gout = 16 + 0.02 * 360, mq = /@media \(max-width: 767px\) \{[^}]*\.cc-theme \{ display: none; \}[\s\S]*?max-inline-size: 6em;[^}]*font-size: 1\.125rem;/.test(COQ);
+  const need = 6 * 18 + 44 + (2 * 44 + 8) + 44 + 3 * 4 + 2 * gout;
+  ok(mq && need <= 360 && /\.cc-topbar__in \{ gap: var\(--sp-05\); \}/.test(COQ), `9 360 px : barre du haut ${need.toFixed(0)} px au plus (recherche en icône, affichage dans le tiroir, marque sur deux lignes), aucun débordement calculé`);
   ok(/\.cc-barre-bas \{[^}]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/.test(COQ) && /\.cc-barre-bas__l span \{[^}]*text-overflow: ellipsis/.test(COQ) && /inline-size: min\(88vw, 360px\)/.test(COMP), '9 barre du bas en 5 colonnes souples (libellés coupés au besoin), tiroir de 88 vw au plus');
   ok(/@media \(min-width: 1024px\) \{ \.v3 :is\(\.cc-barre-bas, \.cc-barre-bas__espace, \.cc-tiroir, \.cc-voile\) \{ display: none; \} \}/.test(COQ) && /@media \(max-width: 1023px\) \{\s*\.v3 \.cc-nav, \.v3 \.cc-recherche__texte/.test(COMP), '9 ordinateur : univers et panneaux ; moins de 1 024 px : tiroir et barre du bas');
 }

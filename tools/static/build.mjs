@@ -37,14 +37,14 @@ const T = {
         read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
         note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site',
         nv: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], tab: 'Navigation principale',
-        u: ['Comprendre', 'Pratiquer'], uL: [['Articles et dossiers', 'Parcours', 'Fiches', 'Glossaire'], ['Outils', 'Jeux et défis', 'Simulations et labos']], bb: ['Accueil', 'Comprendre', 'Pratiquer', 'Sommaire', 'Aide'], res: 'Ressources', aide: 'Aide : ça m’arrive maintenant', fAll: 'Tout le contenu', contactMe: 'Me contacter', top: 'Haut de page ↑' },
+        u: ['Comprendre', 'Pratiquer'], uL: [['Articles et dossiers', 'Parcours', 'Fiches', 'Glossaire'], ['Outils', 'Divertissement', 'Jeux de réflexion', 'Labos']], bb: ['Accueil', 'Comprendre', 'Pratiquer', 'Jeux', 'Aide'], res: 'Ressources', aide: 'Aide : ça m’arrive maintenant', fAll: 'Tout le contenu', contactMe: 'Me contacter', top: 'Haut de page ↑' },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Sections', fLearn: 'Learn', fContent: 'Content', fSite: 'The site', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', about: 'About', contact: 'Contact', gl: 'Glossary', pc: 'Start here', mm: 'Cheat sheets',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
         openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
         read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
         note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site',
         nv: ['Start here', 'Read', 'Tools', 'Games', 'Help'], tab: 'Main navigation',
-        u: ['Understand', 'Practise'], uL: [['Articles and guides', 'Learning path', 'Cheat sheets', 'Glossary'], ['Tools', 'Games and challenges', 'Simulations and labs']], bb: ['Home', 'Understand', 'Practise', 'Contents', 'Help'], res: 'Resources', aide: 'Help: it’s happening to me now', fAll: 'All content', contactMe: 'Contact me', top: 'Back to top ↑' }
+        u: ['Understand', 'Practise'], uL: [['Articles and guides', 'Learning path', 'Cheat sheets', 'Glossary'], ['Tools', 'Just for fun', 'Thinking games', 'Labs']], bb: ['Home', 'Understand', 'Practise', 'Games', 'Help'], res: 'Resources', aide: 'Help: it’s happening to me now', fAll: 'All content', contactMe: 'Contact me', top: 'Back to top ↑' }
 };
 
 /* ---------- rendu de l'application dans jsdom, une fois par langue ---------- */
@@ -113,11 +113,13 @@ function link(h, scope, ctx) {
   if (!h.startsWith('#')) return rel(h, ctx.depth);
   const id = h.slice(1);
   if (!id) return h;
+  /* phase 3 : anciennes adresses des jeux (alias d'app.js) vers les pages des deux catégories */
+  const al = { 'jeux-pedagogiques': 'jeux-reflexion', 'jeux-detente': 'jeux-divertissement', 'pratiquer/p-jeux': 'jeux-reflexion', 'pratiquer/p-detente': 'jeux-divertissement', 'pratiquer/simulations': 'jeux-reflexion' }[id];
+  if (al && ctx.pages.has(al)) return (ctx.depth === 2 ? '../' : '') + al + '/';
   if (ctx.pages.has(id)) return (ctx.depth === 2 ? '../' : '') + id + '/';
   const [p0, an] = id.split('/');   /* lien vers une section (#article-…/s-…) : la page statique, ancre comprise */
+  if (/^jeux-(divertissement|reflexion)$/.test(p0) && ctx.pages.has(p0)) return (ctx.depth === 2 ? '../' : '') + p0 + '/';   /* filtre (phase 3) : la page entière sans script */
   if (an && ctx.pages.has(p0)) return (ctx.depth === 2 ? '../' : '') + p0 + '/#' + an;
-  const fam = { 'jeux-pedagogiques': 'g-edu', 'jeux-detente': 'g-fun' }[id];
-  if (fam && ctx.pages.has('jeux')) return (ctx.depth === 2 ? '../' : '') + 'jeux/#' + fam;
   if (scope.querySelector('[id="' + id.replace(/"/g, '') + '"]')) return h;
   return up(ctx.depth) + '?lang=' + ctx.lang + '#' + id;
 }
@@ -132,11 +134,11 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
   /* lot 3 de la V3 : même coque que l'application (barre du haut, univers, langue, pied de page, barre du bas), lisible sans JavaScript ;
      univers de la page fixé ici (data-statique : theme.js ne le recalcule pas) */
   const st = r => idSet.has(r) ? `${d2}${r}/` : spa(r);
-  const univ = /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-/.test(id || '') ? 'comprendre' : /^(pratiquer|outils|jeux)$|^(outil|jeu)-/.test(id || '') ? 'pratiquer' : 'transverse';
-  const UL = [[hub('articles'), st('debuter'), st('fiches'), st('glossaire')], [hub('outils'), hub('jeux'), idSet.has('pratiquer') ? `${d2}pratiquer/#simulations` : spa('pratiquer/simulations')]];
+  const univ = /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-/.test(id || '') ? 'comprendre' : /^(pratiquer|outils|jeux.*)$|^(outil|jeu)-/.test(id || '') ? 'pratiquer' : 'transverse';
+  const UL = [[hub('articles'), st('debuter'), st('fiches'), st('glossaire')], [hub('outils'), hub('jeux-divertissement'), hub('jeux-reflexion'), HUBS.includes('outils') ? `${d2}outils/#o-labos` : spa('outils/o-labos')]];
   const cur = (k, h) => h === id ? ' aria-current="page"' : k === univ ? ' aria-current="true"' : '';
   const col = (k, h, L) => `<nav aria-labelledby="fc-${k}"><h2 id="fc-${k}">${h}</h2><ul class="cc-pied__l">${L.map(([href, n]) => `<li><a href="${href}"${/^https:/.test(href) ? ' rel="noopener noreferrer"' : ''}>${n}</a></li>`).join('')}</ul></nav>`;
-  const bb = [[spa('accueil'), ''], [st('comprendre'), 'comprendre'], [st('pratiquer'), 'pratiquer'], [d2 || './', 'sommaire'], [st('aide'), 'aide']];
+  const bb = [[spa('accueil'), ''], [st('comprendre'), 'comprendre'], [st('pratiquer'), 'pratiquer'], [hub('jeux'), 'jeux'], [st('aide'), 'aide']];
   const langHref = depth === 2 ? '../../' + altLang + '/' + (id ? id + '/' : '') : '../' + altLang + '/';
   const langs = ['fr', 'en'].map(l => l === lang ? `<span aria-current="true" lang="${l}">${l.toUpperCase()}</span>` : `<a href="${langHref}" hreflang="${l}" lang="${l}">${l.toUpperCase()}<span class="sr">, ${t.other}</span></a>`).join('<span class="cc-langue__sep" aria-hidden="true">|</span>');
   return `<!DOCTYPE html>
@@ -167,7 +169,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="icon" href="${u}images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="${u}images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u}images/apple-touch-icon.png">
-${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|outils|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(id ? [] : ['v3/cyber-atlas.css', 'v3/detente.css']), ...(/^(comprendre|pratiquer|articles|fiches|outils)$/.test(id || '') ? ['v3/univers.css'] : []), ...(id === 'outils' ? ['v3/outils.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${id === 'jeux' ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v3/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${['v3/tokens.css', 'v3/base.css', 'v3/components.css', 'v3/coque.css', 'v3/accueil.css', 'tokens.css', 'ui.css', 'style.css', 'v2/tokens.css', 'v2/coque.css', ...(/^(comprendre|pratiquer|articles|fiches|outils|)$/.test(id || '') ? ['v3/visuels.css'] : []), ...(id ? [] : ['v3/cyber-atlas.css', 'v3/detente.css']), ...(/^(comprendre|pratiquer|articles|fiches|outils)$/.test(id || '') ? ['v3/univers.css'] : []), ...(id === 'outils' ? ['v3/outils.css'] : []), ...(LIRE.test(id || '') ? ['v3/lire.css'] : [])].map(f => `<link rel="stylesheet" href="${u}${f}?v=${VER}">\n`).join('')}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/entrees.css?v=${VER}">\n` : ''}${/^jeux/.test(id || '') ? `<link rel="stylesheet" href="${u}v3/visuels.css?v=${VER}">\n<link rel="stylesheet" href="${u}v3/jeux.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v3/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -193,7 +195,7 @@ ${body}
   <div class="cc-container cc-container--large cc-pied__base"><span>${t.base}</span><nav class="cc-pied__legal" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a></nav><a href="#top">${t.top}</a></div>
 </footer>
 <div class="cc-barre-bas__espace" aria-hidden="true"></div>
-<nav class="cc-barre-bas" aria-label="${t.tab}">${bb.map(([h, k], i) => `<a class="cc-barre-bas__l" href="${h}"${k && (k === univ || (k === 'aide' && id === 'aide')) ? ' aria-current="true"' : ''}>${(TABS[lang] || [])[i] || ''}<span>${t.bb[i]}</span></a>`).join('')}</nav>
+<nav class="cc-barre-bas" aria-label="${t.tab}">${bb.map(([h, k], i) => `<a class="cc-barre-bas__l" href="${h}"${k && (k === (/^jeu/.test(id || '') ? 'jeux' : univ) || (k === 'aide' && id === 'aide')) ? ' aria-current="true"' : ''}>${(TABS[lang] || [])[i] || ''}<span>${t.bb[i]}</span></a>`).join('')}</nav>
 </div>
 </body>
 </html>
@@ -208,7 +210,7 @@ LI = app.w.eval('typeof SITE !== "undefined" && /^https:\\/\\/(www\\.)?linkedin\
 const R = app.w.CY.ROUTES;
 const slugs = app.w.eval('ARTICLES.map(a => [a.slug, a.pub || ""])');
 /* pages-carrefours (lot R6) : bibliothèque, outils, jeux, en version statique (sans les filtres) */
-const HUBS = ['articles', 'outils', 'jeux'].filter(r => R[r]);
+const HUBS = ['articles', 'outils', 'jeux', 'jeux-divertissement', 'jeux-reflexion'].filter(r => R[r]);   /* phase 3 : les deux catégories de jeux */
 const ids = [
   ...HUBS,
   ...slugs.map(([s]) => 'article-' + s),
@@ -232,7 +234,6 @@ for (const lang of LANGS) {
   const t = T[lang];
   await go('accueil');
   TABS[lang] = [...w.document.querySelectorAll('#tabbar .cc-barre-bas__l')].map(a => (a.querySelector('svg') || {}).outerHTML || '');
-  TABS[lang][3] = w.CY.svgi('formats');
   AYSM[lang] = (w.document.querySelector('#foot-name .cc-ays') || {}).outerHTML || '';
   /* lot 4 de la V3 : l'accueil V3 (promesse, illustration, deux univers, quatre temps, sélection, aperçus) repris dans le sommaire ;
      son titre devient un paragraphe (le sommaire a son propre h1) ; « Par où commencer ? » demande JavaScript et n'est pas repris */
@@ -251,7 +252,7 @@ for (const lang of LANGS) {
     if (main.querySelector('.oops')) { allErrors.push(`${lang}/${id}: page d'erreur au rendu`); continue; }
     const title = doc.title;
     const h1 = (main.querySelector('h1') || {}).textContent || title;
-    const descEl = main.querySelector('.chapo') || main.querySelector('.c-ar-chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l') || main.querySelector('.cc-u-bandeau .cc-chapo');
+    const descEl = main.querySelector('.chapo') || main.querySelector('.c-ar-chapo') || main.querySelector('.page-h .lead') || main.querySelector('.lead') || main.querySelector('.c-cat-l') || main.querySelector('.cc-u-bandeau .cc-chapo') || main.querySelector('.cc-jx-tete .cc-chapo');
     const desc = clip(descEl ? descEl.textContent : h1, 300);
     const k = kind(id);
     const ctx = { depth: 2, lang, pages: idSet };
@@ -303,7 +304,7 @@ for (const lang of LANGS) {
     } else {
       /* lot 5 de la V3 : glossaire statique, l'index A–Z reste (liens vers les lettres), sans recherche ni filtres */
       scope.querySelectorAll('.gl-tools').forEach(g => { [...g.children].filter(c => !c.matches('.gl-idx')).forEach(c => c.remove()); g.classList.remove('gl-tools', 'c-gl-f'); });
-      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
+      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f, .cc-jx .cc-filtres').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;
