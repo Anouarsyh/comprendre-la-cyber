@@ -9,9 +9,9 @@
 .gc-map-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .gc-map-h h2{font-size:18px;margin:0}
 .gc-lead{margin:6px 0 10px}
-.gc-view{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:var(--r-pill);background:var(--panel)}
+.gc-view{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--panel)}
 .gc-view[hidden],.gc-view button[hidden]{display:none}
-.gc-view button{border:0;background:none;color:var(--mute);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:var(--r-pill);min-height:36px;box-shadow:none}
+.gc-view button{border:0;background:none;color:var(--mute);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:var(--r-ctl);min-height:36px;box-shadow:none}
 .gc-view button:hover{transform:none;color:var(--ink);background:none;box-shadow:none}
 .gc-view button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
 .gc-view button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
@@ -40,7 +40,7 @@
 .gc-stage .d3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .gc-stage .d3-canvas:active{cursor:grabbing}
 .gc-stage .d3-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.gc-stage .d3-tag{position:absolute;left:0;top:0;white-space:nowrap;font:600 10.5px/1.2 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line2);padding:2px 6px;border-radius:var(--r-pill);will-change:transform}
+.gc-stage .d3-tag{position:absolute;left:0;top:0;white-space:nowrap;font:600 10.5px/1.2 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line2);padding:2px 6px;border-radius:var(--r-ctl);will-change:transform}
 .gc-stage .d3-tag.zone{font:500 9.5px/1.2 var(--mono);color:var(--mute);background:none;border:0}
 .gc-stage .d3-tag.bad{border-color:var(--red);color:var(--red)}
 .gc-stage .d3-tag.ok{border-color:var(--green);color:var(--green)}

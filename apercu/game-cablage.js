@@ -7,14 +7,14 @@
    Record local (moins de coups) par taille. Rien n'est envoyé.
    ========================================================= */
 {
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG;
 const BK = n => 'cyber-cablage-' + n;
 const SIZES = [4, 5, 6];
 const T = {
  fr: {
-  back:'← Tous les jeux', kick:'Détente', title:'Câblage réseau',
-  lead:'Tournez les tuiles pour relier chaque appareil au routeur. Les câbles s’allument dès qu’ils sont alimentés : quand tout est relié, le réseau est prêt.',
+  title:'Câblage réseau',
+  lead:'Tournez les tuiles pour relier chaque appareil au routeur. Quand tous les câbles sont allumés, le réseau est prêt.',
   size:'Grille', sizeOpt:n => `${n} × ${n}`, newg:'Nouvelle grille', moves:'Coups', time:'Temps', devs:'Reliés', best:'Record', none:'–',
   grid:n => `Grille de câblage, ${n} × ${n}`,
   keys:'Touchez une tuile pour la tourner d’un quart de tour. Au clavier : flèches pour passer d’une tuile à l’autre, Entrée ou Espace pour tourner.',
@@ -28,22 +28,7 @@ const T = {
   router:'routeur, la source', dev:['serveur', 'ordinateur portable', 'imprimante'],
   on:'alimenté', off:'non alimenté'
  },
- en: {
-  back:'← All games', kick:'Just for fun', title:'Patch the network',
-  lead:'Turn the tiles to connect every device to the router. Cables light up as soon as they are powered: once everything is connected, the network is ready.',
-  size:'Grid', sizeOpt:n => `${n} × ${n}`, newg:'New grid', moves:'Moves', time:'Time', devs:'Connected', best:'Best', none:'–',
-  grid:n => `Cabling grid, ${n} × ${n}`,
-  keys:'Tap a tile to turn it a quarter turn. On a keyboard: arrow keys to move between tiles, Enter or Space to turn.',
-  status:(c, t) => `${c} of ${t} device${t > 1 ? 's' : ''} connected.`,
-  win:(m, s) => `Every device is connected to the router, in ${m} move${m > 1 ? 's' : ''} and ${s} second${s > 1 ? 's' : ''}.`,
-  rec:'New best for this size!', winT:'Network patched!',
-  tip:'Did you know? In a company, the network is split into segments (servers, workstations, guests) separated by firewalls, so that a hacked device cannot reach everything else.',
-  pos:(r, c) => `Row ${r}, column ${c}`,
-  shape:{end:'end cap', straight:'straight cable', corner:'corner', tee:'T cable', cross:'cross'},
-  dirs:['up', 'right', 'down', 'left'], open:'open', and:' and ',
-  router:'router, the source', dev:['server', 'laptop', 'printer'],
-  on:'powered', off:'not powered'
- }
+ get en(){ const x = CY.ENG && CY.ENG.cablage; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
 const alive = el => el && document.body.contains(el);
@@ -123,7 +108,7 @@ const secs = () => !P || !P.t0 ? 0 : Math.max(0, Math.round(((P.t1 || Date.now()
 const best = n => { const b = +store.get(BK(n), 0); return Number.isFinite(b) && b > 0 ? Math.floor(b) : 0; };
 
 function view(){
-  return head(g('kick'), g('title'), g('lead'), 'jeu-cablage') + `<div class="wrap game-wrap" style="padding-bottom:56px"><p><a class="back" href="#jeux">${g('back')}</a></p>
+  return CY.gpage('jeu-cablage', g('title'), g('lead'), `<div class="wrap game-wrap">
   <div class="cb" id="cb">
    <div class="cb-bar"><label class="cb-size">${g('size')}<select id="cb-n">${SIZES.map(n => `<option value="${n}"${n === size ? ' selected' : ''}>${g('sizeOpt')(n)}</option>`).join('')}</select></label><button type="button" class="alt" id="cb-new">${g('newg')}</button></div>
    <div class="tally cb-hud"><div><b id="cb-mv">0</b><span>${g('moves')}</span></div><div><b id="cb-tm">0 s</b><span>${g('time')}</span></div><div><b id="cb-dv">0</b><span>${g('devs')}</span></div><div><b id="cb-best">${g('none')}</b><span>${g('best')}</span></div></div>
@@ -132,7 +117,7 @@ function view(){
    <div id="cb-win"></div>
    <p class="note" id="cb-keys">${g('keys')}</p>
    <p class="cb-tip">${g('tip')}</p>
-  </div></div>`;
+  </div></div>`);
 }
 function hud(st){
   const mv = $('#cb-mv'); if (!mv) return;
@@ -177,6 +162,7 @@ function turn(i){
     $('#cb-grid').classList.add('won');
     winBox();
     $('#cb-msg').textContent = g('winT') + ' ' + g('win')(P.moves, secs()) + (P.rec ? ' ' + g('rec') : '');
+    CY.gend({s: P.moves, msg: g('winT') + ' ' + g('win')(P.moves, secs()), again: '#cb-again'});
   } else $('#cb-msg').textContent = g('status')(st.c, P.devs);
   hud(st);
 }

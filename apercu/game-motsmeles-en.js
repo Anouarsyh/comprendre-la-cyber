@@ -1,0 +1,52 @@
+/* game-motsmeles.js : textes anglais (lot F7 : chargés seulement quand le site est en anglais, balise data-lang de index.html ;
+   sans eux, le jeu reprend le français). Repris tels quels de game-motsmeles.js. */
+if (window.CY) (CY.ENG = CY.ENG || {}).motsmeles = {
+WORDS: [
+  ['FIREWALL', 'pare-feu', 'Firewall: a filter that allows or blocks connections according to rules.'],
+  ['ENCRYPTION', 'chiffrement', 'Encryption: making data unreadable without the right key.'],
+  ['HASHING', 'hachage', 'Hashing: a short fingerprint computed from some data, with no way back.'],
+  ['PHISHING', 'phishing', 'Phishing: a fake message posing as a trusted source to steal access or money.'],
+  ['SMISHING', 'smishing', 'Smishing: phishing by text message, often with a fake parcel or fine.'],
+  ['MALWARE', 'malware', 'Malware: any program designed to cause harm, spy or take control.'],
+  ['BOTNET', 'botnet', 'Botnet: thousands of infected devices controlled remotely.'],
+  ['RANSOMWARE', 'rancongiciel', 'Ransomware: a program that encrypts files and demands a ransom.'],
+  ['PATCH', 'correctif', 'Patch: the update that closes a known flaw.'],
+  ['EXPLOIT', 'exploit', 'Exploit: the code or technique that takes advantage of a flaw.'],
+  ['DEEPFAKE', 'deepfake', 'Deepfake: a voice or video made by AI to imitate a real person.'],
+  ['PASSKEY', 'passkey', 'Passkey: signing in without a password, with a key kept by your device.'],
+  ['ENTROPY', 'entropie', 'Entropy: a measure, in bits, of how hard a secret is to guess.'],
+  ['COOKIE', 'cookie', 'Cookie: a small file kept by the browser, for example to keep you signed in.'],
+  ['DMARC', 'dmarc', 'DMARC: a domain’s rule for emails that fail the SPF and DKIM checks.'],
+  ['DKIM', 'dkim', 'DKIM: a signature added to each email by the sending domain.'],
+  ['HSTS', 'hsts', 'HSTS: a header that forces the browser to always use HTTPS.'],
+  ['CVSS', 'cvss', 'CVSS: a 0 to 10 score of a flaw’s technical severity.'],
+  ['EPSS', 'epss', 'EPSS: the likelihood that a flaw will be exploited in the next 30 days.'],
+  ['DDOS', 'ddos', 'DDoS: flooding a service with requests from many machines to knock it offline.'],
+  ['GDPR', 'rgpd', 'GDPR: the European regulation on personal data protection.'],
+  ['RISK', 'risque', 'Risk: what could go wrong, with its likelihood and impact.'],
+  ['REGISTER', 'registre', 'Risk register: the list of tracked risks, with their owner and treatment.'],
+  ['INCIDENT', 'incident', 'Incident: an event that compromises or threatens the security of a system or data.'],
+  ['ZERODAY', 'zero-day', 'Zero-day: a flaw exploited before a patch exists.'],
+  ['CAESAR', 'cesar', 'Caesar cipher: shifting each letter by the same number of places in the alphabet.'],
+  ['SPOOFING', 'usurpation', 'Spoofing: pretending to be someone else, for example with a fake sender address.'],
+  ['KILLCHAIN', 'chaine-attaque', 'Kill chain: the steps of an attack, from reconnaissance to the final goal.']
+ ],
+T: {
+  title:'Cyber word search',
+  lead:'Words from the glossary are hidden in the grid. Tap the first letter of a word, then the last: each word you find shows its definition.',
+  size:'Grid size', sizes:{8:'8 × 8', 10:'10 × 10', 12:'12 × 12'},
+  sizeD:{8:'8 words, left to right or top to bottom.', 10:'10 words, also diagonally downwards.', 12:'12 words, also diagonally upwards.'},
+  grid:'Letter grid', found:'Words found', toFind:'Words to find', time:'Time', best:'Best', none:'none', fresh:'New grid',
+  keys:'With the keyboard: arrow keys to move, Space on the first letter and then on the last.',
+  cell:(c, r, k) => `${c}, row ${r}, column ${k}`, cellFound:'found', cellStart:'start chosen',
+  start:(c, r, k) => `Start: ${c}, row ${r}, column ${k}. Now choose the last letter of the word.`,
+  cancel:'Selection cancelled.', miss:w => `No word from the list here (${w}). Choose a new first letter.`,
+  line:'Choose a letter on the same row, the same column or a diagonal.',
+  hit:(w, d, n, t) => `Found: ${w}. ${d} ${n} of ${t}.`,
+  defsT:'Definitions of the words found', defsNone:'Definitions appear here as you find the words.', gl:'See it in the glossary',
+  win:(s, n) => `Well done: all ${n} words in ${s}.`, newBest:'New best time for this size!',
+  sec:s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`,
+  glAll:'Open the full glossary',
+  note:'The words and their definitions come from the site’s glossary. Your best time stays in your browser.'
+ }
+};

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="light" data-univers="pratiquer" data-statique>
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -18,16 +18,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../v3/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/base.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/components.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/accueil.css?v=202612241600">
 <link rel="stylesheet" href="../../tokens.css?v=202612241600">
 <link rel="stylesheet" href="../../ui.css?v=202612241600">
 <link rel="stylesheet" href="../../style.css?v=202612241600">
-<link rel="stylesheet" href="../../pro.css?v=202612241600">
 <link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
 <link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v2/jeu.css?v=202612241600">
 <link rel="stylesheet" href="../../static.css?v=202612241600">
 <script src="../../apercu.js"></script>
 <script src="../../theme.js?v=202612241600"></script>
@@ -36,34 +41,33 @@
 </head>
 <body class="static">
 <p class="apercu-bandeau" role="note" lang="fr">Aperçu de la refonte, non publié</p>
-<a class="skip" href="#main">Aller au contenu</a>
-<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
-<header class="v2 c-top c-top-st">
-  <a class="c-logo" href="../../?lang=fr#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Comprendre la cyber</span></a>
-  <nav class="c-nav" aria-label="Rubriques"><a href="../debuter/">Débuter</a><a href="../articles/">Lire</a><a href="../outils/">Outils</a><a href="../jeux/">Jeux</a><a href="../aide/">Aide<span class="c-adot" aria-hidden="true"></span></a></nav>
-  <div class="c-tr"><a class="c-st-lang" href="../../en/jeu-phishing/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a></div>
+<div class="v3 cc-coque">
+<header class="cc-topbar" id="top">
+  <a class="cc-skip" href="#main">Aller au contenu</a>
+  <div class="cc-container cc-container--large"><div class="cc-topbar__in">
+    <a class="cc-marque" href="../../?lang=fr#accueil">Comprendre la cyber</a>
+    <nav class="cc-nav" aria-label="Navigation principale"><a class="cc-nav__univers" href="../comprendre/">Comprendre</a><a class="cc-nav__univers" href="../pratiquer/" aria-current="true">Pratiquer</a><a class="cc-nav__univers" href="../aide/">Aide</a></nav>
+    <div class="cc-topbar__outils"><div class="cc-langue" role="group" aria-label="Langue"><span aria-current="true" lang="fr">FR</span><span class="cc-langue__sep" aria-hidden="true">|</span><a href="../../en/jeu-phishing/" hreflang="en" lang="en">EN<span class="sr">, English version</span></a></div></div>
+  </div></div>
 </header>
-<div class="c-shell c-nosb"><div class="c-main">
+</div>
 <main id="main" tabindex="-1">
-<div class="wrap page-h has-pic"><nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../jeux/">Jeux</a></li><li><a href="../jeux/#g-edu">Pédagogiques</a></li><li><span aria-current="page">Phishing ou pas&nbsp;?</span></li></ol></nav><div><span class="ico big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m3.5 7 8.5 6 8.5-6"></path><path d="M17 15.5h.01"></path></svg></span><span class="kicker fam-badge fam-edu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"></path><path d="M6 11v5c2.5 2.2 9.5 2.2 12 0v-5"></path><path d="M22 9v5"></path></svg>Jeu pédagogique</span><h1>Phishing ou pas&nbsp;?</h1><p class="lead">Email, SMS, QR code ou demande de validation&nbsp;: décidez si c’est légitime ou un piège. Deux niveaux, Débutant et Pro&nbsp;; les entreprises et adresses sont fictives.</p></div><figure class="ph-pic"><img src="../../images/jeu-phishing.svg" alt="" decoding="async"></figure></div>
+<div class="v2 c-g7" data-univers="pratiquer">
+<header class="c-g7-hd page-h"><nav class="crumbs cc-ariane" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../pratiquer/">Pratiquer</a></li><li><a href="../jeux/">Jeux</a></li><li><a href="../jeux/#g-edu">Pédagogiques</a></li><li><span aria-current="page">Phishing ou pas&nbsp;?</span></li></ol></nav><ul class="c-g7-meta" aria-label="Description du jeu"><li class="c-g7-fmt">Jeu pédagogique</li><li>Arnaques et e-mails</li><li>Débutant</li><li>environ 10 min</li><li class="c-g7-pl">Solo ou défi</li></ul><h1 class="c-g7-h1">Phishing ou pas&nbsp;?</h1><p class="c-g7-rule lead" id="g7-rule">Email, SMS, QR code ou demande de validation&nbsp;: décidez si c’est légitime ou un piège. Deux niveaux, Débutant et Pro&nbsp;; les entreprises et adresses sont fictives.</p></header>
 <section class="wrap st-cta" aria-label="Phishing ou pas ?"><div class="st-cta-in"><p>Ce jeu est interactif : il se joue dans votre navigateur.</p><a class="btn" href="../../?lang=fr#jeu-phishing">Lancer le jeu →</a></div></section>
-<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">Contenus liés · Arnaques et e-mails</span><h2 id="rel-h">Pour aller plus loin</h2></div><a class="more" href="../jeux/#g-edu">Tous les jeux pédagogiques <span class="arrow">→</span></a></div>
-  <div class="cards"><a class="card rel-card" href="../fiche-faux-message/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3.5v2h6v-2"></path><path d="m8.5 11 1.5 1.5 3-3M8.5 16.5h7"></path></svg></span><span class="rel-t">Fiche mémo</span><h3>Repérer un faux message</h3><p>Email, SMS, appel</p><span class="go">Lire</span></a><a class="card rel-card" href="../article-reperer-phishing/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="1.5"></circle><path d="M15 5.5v8a4.5 4.5 0 0 1-9 0V12"></path><path d="m3.8 14 2.2-2.2 2.2 2.2"></path></svg></span><span class="rel-t">Article</span><h3>Repérer un email de phishing en 30 secondes</h3><p>Beaucoup d’attaques commencent par un simple message. Six vérifications rapides suffisent à en déjouer la plupart.</p><span class="go">Lire</span></a><a class="card rel-card" href="../outil-radiographie/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="2"></rect><path d="m3.5 6 6.5 5 6.5-5"></path><circle cx="16.5" cy="16.5" r="4"></circle><path d="m19.4 19.4 2.1 2.1"></path><path d="M15 16.5h3M16.5 15v3"></path></svg></span><span class="rel-t">Outil</span><h3>Radiographie d’un email suspect</h3><p>Collez les en-têtes d’un email reçu&nbsp;: expéditeur affiché contre expéditeur réel, avis SPF, DKIM et DMARC, trajet des serveurs et domaines sosies. Rien n’est envoyé.</p><span class="go">Ouvrir</span></a></div>
-<nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../jeu-verifier/" rel="prev"><small>← Précédent</small><b>Vérifier avant d’agir</b></a><a class="nx" href="../jeu-verifier/" rel="next"><small>Contenu suivant · Arnaques et e-mails →</small><b>Vérifier avant d’agir</b></a></nav></section>
+<section class="c-g7-s c-g7-rel related" aria-labelledby="g7-h-rel"><h2 id="g7-h-rel">Contenus liés</h2><ul class="c-g7-rl"><li><a href="../fiche-faux-message/">Repérer un faux message</a><small>Fiche mémo · Débutant</small></li><li><a href="../article-reperer-phishing/">Repérer un email de phishing en 30 secondes</a><small>Article · Débutant</small></li><li><a href="../outil-radiographie/">Radiographie d’un email suspect</a><small>Outil · Intermédiaire</small></li></ul><p><a href="../jeux/">Tous les jeux <span aria-hidden="true">→</span></a></p><nav class="pager" aria-label="Précédent / Suivant"><a class="pv" href="../jeu-fraude/" rel="prev"><small>← Précédent</small><b>Désamorcez la fraude</b></a><a class="nx" href="../jeu-verifier/" rel="next"><small>Contenu suivant · Arnaques et e-mails →</small><b>Vérifier avant d’agir</b></a></nav></section>
+</div>
 </main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Comprendre la cyber</strong></p><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
-    <div class="foot-cols">
-      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Apprendre</h2><ul><li><a href="../debuter/">Débuter</a></li><li><a href="../fiches/">Fiches mémo</a></li><li><a href="../glossaire/">Glossaire</a></li></ul></nav>
-      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Contenus</h2><ul><li><a href="../">Tous les contenus</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Outils</a></li><li><a href="../jeux/">Jeux</a></li></ul></nav>
-      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">Le site</h2><ul><li><a href="../../?lang=fr#a-propos">À propos</a></li><li><a href="../../?lang=fr#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
-    </div>
+<div class="v3 cc-coque">
+<footer class="cc-pied">
+  <div class="cc-container cc-container--large cc-pied__grille">
+    <div class="cc-pied__marque"><p class="cc-marque">Comprendre la cyber</p><p>Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.</p></div>
+    <nav aria-labelledby="fc-c"><h2 id="fc-c">Comprendre</h2><ul class="cc-pied__l"><li><a href="../articles/">Articles et dossiers</a></li><li><a href="../debuter/">Parcours</a></li><li><a href="../fiches/">Fiches</a></li><li><a href="../glossaire/">Glossaire</a></li></ul></nav><nav aria-labelledby="fc-p"><h2 id="fc-p">Pratiquer</h2><ul class="cc-pied__l"><li><a href="../outils/">Outils</a></li><li><a href="../jeux/">Jeux et défis</a></li><li><a href="../pratiquer/#simulations">Simulations et labos</a></li></ul></nav><nav aria-labelledby="fc-r"><h2 id="fc-r">Ressources</h2><ul class="cc-pied__l"><li><a href="../aide/">Aide : ça m’arrive maintenant</a></li><li><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed.xml" rel="noopener noreferrer">Flux Atom des articles</a></li><li><a href="../">Tout le contenu</a></li></ul></nav><nav aria-labelledby="fc-s"><h2 id="fc-s">Le site</h2><ul class="cc-pied__l"><li><a href="../../?lang=fr#a-propos">À propos</a></li><li><a href="../../?lang=fr#contact">Me contacter</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
   </div>
-  <div class="wrap foot-base"><span>Fait à la main, sans traceur ni cookie</span><nav class="foot-legal" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed.xml">Flux Atom des articles</a></nav></div>
+  <div class="cc-container cc-container--large cc-pied__base"><span>Fait à la main, sans traceur ni cookie</span><nav class="cc-pied__legal" aria-label="Mentions légales"><a href="../../?lang=fr#mentions-legales">Mentions légales</a><a href="../../?lang=fr#confidentialite">Confidentialité</a></nav><a href="#top">Haut de page ↑</a></div>
 </footer>
-</div></div>
-<div class="v2 c-bbsp" aria-hidden="true"></div>
-<nav class="v2 c-bb" aria-label="Navigation principale"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Débuter</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Lire</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Outils</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Jeux</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Aide</span></a></nav>
+<div class="cc-barre-bas__espace" aria-hidden="true"></div>
+<nav class="cc-barre-bas" aria-label="Navigation principale"><a class="cc-barre-bas__l" href="../../?lang=fr#accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>Accueil</span></a><a class="cc-barre-bas__l" href="../comprendre/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg><span>Comprendre</span></a><a class="cc-barre-bas__l" href="../pratiquer/" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 6.5 16 2.3-6.7L20.5 11z"></path><path d="m14 14 5.5 5.5"></path></svg><span>Pratiquer</span></a><a class="cc-barre-bas__l" href="../"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/></svg><span>Sommaire</span></a><a class="cc-barre-bas__l" href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Aide</span></a></nav>
+</div>
 </body>
 </html>

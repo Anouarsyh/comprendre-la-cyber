@@ -1,0 +1,52 @@
+/* v3/accueil.css · Refonte V3, lot 4 : l'accueil (#accueil). Illustrations et cartes d'aperçu : v3/visuels.css, chargée après
+   l'affichage. Valeurs : v3/tokens.css. Charte : docs/redesign/DESIGN-SYSTEM.md § 8 à 10 */
+.v3 .cc-d1 { --i: 1; }
+.v3 .cc-d2 { --i: 2; }
+.v3 .cc-d3 { --i: 3; }
+.v3 .cc-d4 { --i: 4; }
+.v3 :is(.cc-acc, .cc-u) .cc-btn { white-space: normal; text-align: start; }
+.v3 .cc-acc-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-1) var(--sp-3); margin-block-end: var(--sp-4); }
+.v3 .cc-acc-hero .cc-hero { padding-block: var(--sp-5) var(--sp-6); }
+.v3 .cc-acc-hero .cc-display { font-size: min(var(--fs-display), 11.5vw); overflow-wrap: break-word; }
+.v3 .cc-acc-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.v3 .cc-acc-ill { inline-size: 100%; max-inline-size: 300px; aspect-ratio: 520 / 440; justify-self: center; }
+.v3 .cc-acc-portes { display: grid; gap: var(--sp-2); }
+.v3 .cc-acc-portes .cc-porte { min-block-size: 0; gap: var(--sp-3); overflow: hidden; }
+.v3 .cc-porte::before { content: ""; position: absolute; inset: 0 0 auto; block-size: var(--sp-05); background: var(--u-accent); transform: scaleX(.2); transform-origin: 0 50%; transition: transform var(--d-court) var(--ease-sortie); }
+.v3 .cc-porte:is(:hover, :focus-within)::before { transform: none; }
+.v3 .cc-porte__stats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); color: var(--text-2); font-size: var(--fs-meta); }
+.v3 :is(.cc-porte__stats b, .cc-acc-etapes span) { display: block; font-family: var(--font-titre); font-weight: 400; font-size: 2.5rem; line-height: 1.05; color: var(--u-accent-texte); font-variant-numeric: tabular-nums; }
+.v3 .cc-porte__entrees { border-block-start: var(--trait) solid var(--line-strong); }
+.v3 .cc-porte__entrees a { display: grid; min-block-size: var(--cible); padding-block: var(--sp-1); border-block-end: var(--trait) solid var(--line); color: var(--text); text-decoration: none; }
+.v3 .cc-porte__entrees strong::after { content: " →"; color: var(--u-accent-texte); }
+.v3 .cc-porte__entrees a:hover strong { text-decoration: underline; }
+.v3 :is(.cc-porte__entrees span, .cc-acc-etapes p) { color: var(--text-2); font-size: var(--fs-meta); }
+.v3 .cc-acc-etapes { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-4); }
+.v3 .cc-acc-etapes li { display: grid; align-content: start; padding-block-start: var(--sp-2); border-block-start: var(--trait) solid var(--text); }
+.v3 .cc-acc-etapes a { justify-self: start; display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text); font-size: var(--fs-h3); font-weight: var(--fw-gras); }
+.v3 :is(.cc-acc-diag, .cc-acc-q) { display: grid; gap: var(--sp-4); min-inline-size: 0; }
+.v3 .cc-acc-q fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.v3 .cc-acc-q legend { margin-block-end: var(--sp-1); padding: 0; font-weight: var(--fw-gras); }
+.v3 .cc-acc-q fieldset div { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.v3 .cc-acc-q label { display: inline-flex; align-items: center; gap: var(--sp-1); max-inline-size: 100%; min-block-size: var(--cible); padding: var(--sp-1) var(--sp-2); border: var(--trait) solid var(--line-strong); border-radius: var(--r-ctl); background: var(--surface); cursor: pointer; }
+.v3 .cc-acc-q input { flex: none; inline-size: 20px; block-size: 20px; margin: 0; accent-color: var(--u-accent); }
+.v3 .cc-acc-q label:hover { background: var(--bg); }
+.v3 .cc-acc-q label:has(:checked) { border-color: var(--text); box-shadow: inset 0 0 0 var(--trait) var(--text); font-weight: var(--fw-gras); }
+.v3 .cc-acc-q label:has(:focus-visible) { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v3 .cc-acc-q__r { display: grid; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); border: var(--trait) dashed var(--line-strong); border-radius: var(--r-surface); background: var(--surface); color: var(--text-2); }
+.v3 .cc-acc-q > button { justify-self: start; }
+@media (min-width: 600px) { .v3 .cc-acc-etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) {
+  .v3 .cc-acc-ill { max-inline-size: 400px; }
+  .v3 .cc-acc-portes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v3 .cc-acc-portes .cc-porte { padding: var(--sp-6) var(--sp-5); }
+}
+@media (min-width: 1024px) {
+  .v3 .cc-acc-hero .cc-hero { padding-block: var(--sp-12) var(--sp-10); }
+  .v3 .cc-acc-ill { justify-self: end; max-inline-size: 520px; }
+  .v3 .cc-acc-etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .v3 .cc-acc-diag { grid-template-columns: 5fr 7fr; align-items: start; }
+}
+@media (max-width: 479px) { .v3 .cc-acc-act .cc-btn--primaire { inline-size: 100%; } }
+@media (prefers-reduced-motion: reduce) { .v3 .cc-porte::before { transition: none; } }
+@media (forced-colors: active) { .v3 :is(.cc-porte, .cc-acc-q__r) { border: var(--trait) solid CanvasText; } .v3 .cc-acc-q label:has(:checked) { border-color: Highlight; } }

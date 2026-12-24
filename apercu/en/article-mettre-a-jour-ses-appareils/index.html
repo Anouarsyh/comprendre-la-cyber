@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-univers="comprendre" data-statique>
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -18,14 +18,18 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../v3/tokens.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/base.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/components.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/coque.css?v=202612241600">
+<link rel="stylesheet" href="../../v3/accueil.css?v=202612241600">
 <link rel="stylesheet" href="../../tokens.css?v=202612241600">
 <link rel="stylesheet" href="../../ui.css?v=202612241600">
 <link rel="stylesheet" href="../../style.css?v=202612241600">
-<link rel="stylesheet" href="../../pro.css?v=202612241600">
 <link rel="stylesheet" href="../../v2/tokens.css?v=202612241600">
 <link rel="stylesheet" href="../../v2/coque.css?v=202612241600">
 <link rel="stylesheet" href="../../v2/lire.css?v=202612241600">
@@ -38,17 +42,19 @@
 </head>
 <body class="static">
 <p class="apercu-bandeau" role="note" lang="en">Redesign preview, not published</p>
-<a class="skip" href="#main">Skip to content</a>
-<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
-<header class="v2 c-top c-top-st">
-  <a class="c-logo" href="../../?lang=en#accueil"><span class="c-mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Understanding Cyber</span></a>
-  <nav class="c-nav" aria-label="Sections"><a href="../debuter/">Start here</a><a href="../articles/">Read</a><a href="../outils/">Tools</a><a href="../jeux/">Games</a><a href="../aide/">Help<span class="c-adot" aria-hidden="true"></span></a></nav>
-  <div class="c-tr"><a class="c-st-lang" href="../../fr/article-mettre-a-jour-ses-appareils/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a></div>
+<div class="v3 cc-coque">
+<header class="cc-topbar" id="top">
+  <a class="cc-skip" href="#main">Skip to content</a>
+  <div class="cc-container cc-container--large"><div class="cc-topbar__in">
+    <a class="cc-marque" href="../../?lang=en#accueil">Understanding Cyber</a>
+    <nav class="cc-nav" aria-label="Main navigation"><a class="cc-nav__univers" href="../comprendre/" aria-current="true">Understand</a><a class="cc-nav__univers" href="../pratiquer/">Practise</a><a class="cc-nav__univers" href="../aide/">Help</a></nav>
+    <div class="cc-topbar__outils"><div class="cc-langue" role="group" aria-label="Language"><a href="../../fr/article-mettre-a-jour-ses-appareils/" hreflang="fr" lang="fr">FR<span class="sr">, Version française</span></a><span class="cc-langue__sep" aria-hidden="true">|</span><span aria-current="true" lang="en">EN</span></div></div>
+  </div></div>
 </header>
-<div class="c-shell c-nosb"><div class="c-main">
+</div>
 <main id="main" tabindex="-1">
-<div class="v2 c-ar" data-space="principal">
-  <header class="c-ar-hd"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Updates: why you should stop putting them off</span></li></ol></nav>
+<div class="v2 c-ar" data-univers="comprendre">
+  <header class="c-ar-hd"><nav class="crumbs cc-ariane" aria-label="Breadcrumb"><ol><li><a href="../../?lang=en#accueil">Home</a></li><li><a href="../comprendre/">Understand</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Updates: why you should stop putting them off</span></li></ol></nav>
    <ul class="c-ar-meta" aria-label="About this article"><li class="c-ar-fmt">Article · Cybersecurity</li><li class="c-ar-th">Networks and devices</li><li><span class="sr">Level: </span>Beginner</li><li class="art-rt" title="Estimated reading time: 4 minutes">4 min read</li></ul>
    <h1 class="c-ar-h1" id="ar-t">Updates: why you should stop putting them off</h1><p class="c-ar-chapo chapo">Phone, computer, router, connected camera, apps: every update closes flaws that are already known. Putting it off leaves the door open to the people who know them too.</p>
    <p class="c-ar-dates"><time datetime="2026-12-18">Published 18 December 2026</time></p>
@@ -101,19 +107,16 @@
   <nav class="c-ar-pg pager" aria-label="Previous and next article"><a class="pv" href="../article-histoire-chiffrement/" rel="prev"><small><span aria-hidden="true">← </span>Previous</small><b>From secret messages to the HTTPS padlock: a short history of encryption</b></a><a class="nx" href="../article-wifi-public-vpn/" rel="next"><small>Next<span aria-hidden="true"> →</span></small><b>Public Wi-Fi, VPNs and hotspots: what is really risky today</b></a></nav>
   </div>
 </main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand"><p class="logo foot-logo"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-s" x="1" y="1" width="22" height="22" rx="3"/><rect class="mark-c" x="12" y="12" width="8" height="8"/></svg><strong>Understanding Cyber</strong></p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
-    <div class="foot-cols">
-      <nav class="foot-col" aria-labelledby="fc-a"><h2 id="fc-a">Learn</h2><ul><li><a href="../debuter/">Start here</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav>
-      <nav class="foot-col" aria-labelledby="fc-c"><h2 id="fc-c">Content</h2><ul><li><a href="../">All content</a></li><li><a href="../articles/">Articles</a></li><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games</a></li></ul></nav>
-      <nav class="foot-col" aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
-    </div>
+<div class="v3 cc-coque">
+<footer class="cc-pied">
+  <div class="cc-container cc-container--large cc-pied__grille">
+    <div class="cc-pied__marque"><p class="cc-marque">Understanding Cyber</p><p>Personal content, for learning purposes. All examples are fictional.</p></div>
+    <nav aria-labelledby="fc-c"><h2 id="fc-c">Understand</h2><ul class="cc-pied__l"><li><a href="../articles/">Articles and guides</a></li><li><a href="../debuter/">Learning path</a></li><li><a href="../fiches/">Cheat sheets</a></li><li><a href="../glossaire/">Glossary</a></li></ul></nav><nav aria-labelledby="fc-p"><h2 id="fc-p">Practise</h2><ul class="cc-pied__l"><li><a href="../outils/">Tools</a></li><li><a href="../jeux/">Games and challenges</a></li><li><a href="../pratiquer/#simulations">Simulations and labs</a></li></ul></nav><nav aria-labelledby="fc-r"><h2 id="fc-r">Resources</h2><ul class="cc-pied__l"><li><a href="../aide/">Help: it’s happening to me now</a></li><li><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml" rel="noopener noreferrer">Atom feed of the articles</a></li><li><a href="../">All content</a></li></ul></nav><nav aria-labelledby="fc-s"><h2 id="fc-s">The site</h2><ul class="cc-pied__l"><li><a href="../../?lang=en#a-propos">About</a></li><li><a href="../../?lang=en#contact">Contact me</a></li><li><a href="https://www.linkedin.com/in/sayahanouar/" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
   </div>
-  <div class="wrap foot-base"><span>Handmade, no trackers, no cookies</span><nav class="foot-legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a><a href="https://anouarsyh.github.io/comprendre-la-cyber/apercu/feed-en.xml">Atom feed of the articles</a></nav></div>
+  <div class="cc-container cc-container--large cc-pied__base"><span>Handmade, no trackers, no cookies</span><nav class="cc-pied__legal" aria-label="Legal notice"><a href="../../?lang=en#mentions-legales">Legal notice</a><a href="../../?lang=en#confidentialite">Privacy</a></nav><a href="#top">Back to top ↑</a></div>
 </footer>
-</div></div>
-<div class="v2 c-bbsp" aria-hidden="true"></div>
-<nav class="v2 c-bb" aria-label="Main navigation"><a href="../debuter/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><span>Start here</span></a><a href="../articles/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg><span>Read</span></a><a href="../outils/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg><span>Tools</span></a><a href="../jeux/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"></path></svg><span>Games</span></a><a href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+<div class="cc-barre-bas__espace" aria-hidden="true"></div>
+<nav class="cc-barre-bas" aria-label="Main navigation"><a class="cc-barre-bas__l" href="../../?lang=en#accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>Home</span></a><a class="cc-barre-bas__l" href="../comprendre/" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg><span>Understand</span></a><a class="cc-barre-bas__l" href="../pratiquer/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 6.5 16 2.3-6.7L20.5 11z"></path><path d="m14 14 5.5 5.5"></path></svg><span>Practise</span></a><a class="cc-barre-bas__l" href="../"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/></svg><span>Contents</span></a><a class="cc-barre-bas__l" href="../aide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Help</span></a></nav>
+</div>
 </body>
 </html>

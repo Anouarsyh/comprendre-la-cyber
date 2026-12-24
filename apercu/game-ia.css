@@ -9,7 +9,7 @@
 .ia-hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font:500 13px/1.5 var(--mono);color:var(--mute)}
 .ia-hud b{color:var(--ink);font-weight:650}
 .ia-hud-r{color:var(--ink)}
-.ia-hud-k{display:inline-flex;align-items:center;gap:2px;padding:2px 10px;border:1px solid var(--line);border-radius:var(--r-pill)}
+.ia-hud-k{display:inline-flex;align-items:center;gap:2px;padding:2px 10px;border:1px solid var(--line);border-radius:var(--r-ctl)}
 .ia-hud-k.hot{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));background:var(--c2);color:var(--c2t)}
 .ia-hud-k.hot b{color:var(--c2t)}
 .ia-hud-b{margin-left:auto}
@@ -20,7 +20,7 @@
 .ia-top > i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--line2)}
 .ia-top-t{margin-left:6px}
 .ia-tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 0 auto;padding:0}
-.ia-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--mute)}
+.ia-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--line);border-radius:var(--r-ctl);color:var(--mute)}
 .ia-tools li.on{color:var(--ink);border-color:color-mix(in srgb,var(--a2) 60%,var(--line2));background:color-mix(in srgb,var(--a2) 12%,transparent)}
 .ia-tools li.on .i{color:var(--a2)}
 .ia-body{padding:clamp(16px,2.4vw,26px);display:grid;gap:18px}
@@ -38,7 +38,7 @@
 .ia-src-h{display:grid;gap:2px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12.5px/1.5 var(--mono);color:var(--mute);overflow-wrap:anywhere}
 .ia-src-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:2px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;color:var(--ink)}
 .ia-src-k small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute);font-size:11.5px}
-.ia-k-page .ia-src-h > span:not(.ia-src-k){display:block;padding:3px 10px;border-radius:var(--r-pill);background:var(--panel);border:1px solid var(--line);width:fit-content;max-width:100%}
+.ia-k-page .ia-src-h > span:not(.ia-src-k){display:block;padding:3px 10px;border-radius:var(--r-ctl);background:var(--panel);border:1px solid var(--line);width:fit-content;max-width:100%}
 .ia-src-b{list-style:none;margin:0;padding:10px 8px;display:grid;gap:2px}
 .ia-src-b li{display:grid;gap:4px;padding:5px 8px;border-radius:8px;border:1px solid transparent}
 .ia-src-b code{background:none;border:0;padding:0;border-radius:0;font:500 13.5px/1.6 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -46,7 +46,7 @@
 
 /* 3. l'action proposée */
 .ia-act{display:grid;gap:8px;padding:14px 16px;border:1px dashed var(--line2);border-radius:12px;background:var(--panel)}
-.ia-tool{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:2px 10px;border-radius:var(--r-pill);border:1px solid var(--line2);font:600 11.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.ia-tool{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:2px 10px;border-radius:var(--r-ctl);border:1px solid var(--line2);font:600 11.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .ia-tool .i{color:var(--a2)}
 .ia-verb{font-size:18px;letter-spacing:-.015em}
 .ia-params{display:grid;gap:4px;margin:0}
@@ -84,7 +84,7 @@
 .ia-fb-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .ia-les{padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
 .ia-fb #ia-next{margin-top:4px}
-.ia-chip{display:inline-block;width:fit-content;padding:2px 9px;border-radius:var(--r-pill);font:600 12px/1.5 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line2)}
+.ia-chip{display:inline-block;width:fit-content;padding:2px 9px;border-radius:var(--r-ctl);font:600 12px/1.5 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line2)}
 .ia-chip.r-inject{color:var(--c4t);background:var(--c4);border-color:transparent}
 .ia-chip.r-exfil{color:var(--c3t);background:var(--c3);border-color:transparent}
 .ia-chip.r-perm{color:var(--c2t);background:var(--c2);border-color:transparent}

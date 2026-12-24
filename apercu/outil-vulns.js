@@ -69,8 +69,9 @@ const TX = {
   wEpssLow: e => `EPSS ${e} % : sous 10 %, aucun effet. Une EPSS basse ne fait jamais descendre une faille exploitée.`,
   wEpssUp: e => `EPSS ${e} % : 10 % ou plus, la priorité avance d’un cran, sans dépasser P1. L’EPSS est une probabilité, elle ne multiplie pas le score.`,
   wEpssTop: e => `EPSS ${e} % : 10 % ou plus, mais la priorité est déjà P1 ou plus haute.`,
-  wFloor: 'Plancher : une faille exploitée activement ne descend jamais sous P1, même sur le réseau interne (un attaquant déjà entré s’en sert pour rebondir).',
-  wUrgent: 'Exploitée activement et exposée sur Internet : urgence (P0), dans l’esprit de la décision « Act » de l’arbre SSVC.',
+  wFloor: p => `Plancher : ${p} remonte à P1, parce qu’une faille exploitée activement ne descend jamais sous P1, même sur le réseau interne (un attaquant déjà entré s’en sert pour rebondir).`,
+  wUrgent: p => `Urgence : ${p} passe en P0, parce que la faille est exploitée activement et exposée sur Internet, dans l’esprit de la décision « Act » de l’arbre SSVC.`,
+  eqS: {pal: p => `palier ${p}`, epss: 'EPSS ≥ 10 % : un cran', urgent: 'urgence : exploitée et sur Internet', floor: 'plancher : exploitée'}, eqThen: ' puis ', wFrom: [p => `le palier ${p}`, p => `la priorité ${p} (après l’EPSS)`],
   wAuto: 'Automatisable : dans l’arbre SSVC, cela pousse vers une action plus rapide. Le modèle du site ne le compte pas : à arbitrer dans votre politique.',
   wTi: 'Impact technique total : dans l’arbre SSVC, cela pousse aussi vers une action plus rapide. Même remarque.',
   wEnd: (p, d) => `Priorité retenue : ${p}, à corriger ${d}.`,
@@ -141,8 +142,9 @@ const TX = {
   wEpssLow: e => `EPSS ${e}%: below 10%, no effect. A low EPSS never lowers an exploited flaw.`,
   wEpssUp: e => `EPSS ${e}%: 10% or more, the priority moves up one step, never above P1. EPSS is a probability; it does not multiply the score.`,
   wEpssTop: e => `EPSS ${e}%: 10% or more, but the priority is already P1 or higher.`,
-  wFloor: 'Floor: an actively exploited flaw never drops below P1, even on the internal network (an attacker who is already inside uses it to move further).',
-  wUrgent: 'Actively exploited and exposed to the Internet: urgent (P0), in the spirit of the “Act” decision in the SSVC tree.',
+  wFloor: p => `Floor: ${p} goes up to P1, because an actively exploited flaw never drops below P1, even on the internal network (an attacker who is already inside uses it to move further).`,
+  wUrgent: p => `Urgent: ${p} becomes P0, because the flaw is actively exploited and exposed to the Internet, in the spirit of the “Act” decision in the SSVC tree.`,
+  eqS: {pal: p => `band ${p}`, epss: 'EPSS ≥ 10%: one step', urgent: 'urgent: exploited and on the Internet', floor: 'floor: exploited'}, eqThen: ' then ', wFrom: [p => `band ${p}`, p => `priority ${p} (after EPSS)`],
   wAuto: 'Automatable: in the SSVC tree, this pushes towards faster action. The site’s model does not count it: decide in your own policy.',
   wTi: 'Total technical impact: in the SSVC tree, this also pushes towards faster action. Same remark.',
   wEnd: (p, d) => `Priority used: ${p}, fix ${d}.`,
@@ -272,24 +274,28 @@ function draw(){
   $('#v-bar').textContent = `CVSS ${cv} → P${r.p} · ${dl}`;
   /* justification ligne par ligne (les facteurs sont ceux de calc-prio.js : CYPrio.EXPO, CRIT, EXPL) */
   const ex0 = r.exploited ? 'actif' : (input.expl || 'aucun'), xo = input.expo || 'internet', xc = input.crit || 'important';
-  const pal = r.s >= 10 ? 1 : r.s >= 7 ? 2 : r.s >= 4 ? 3 : 4;
+  /* étapes du calcul (règle de calc-prio.js) : palier du score, puis EPSS (un cran), puis plancher ou urgence */
+  const pal = r.why === 'score' ? r.p : r.s >= 10 ? 1 : r.s >= 7 ? 2 : r.s >= 4 ? 3 : 4, pe = !noE(epss) && epss >= 10 && pal > 1 ? pal - 1 : pal;
   const W = [
     cvss === '' ? x('wCvssM') : S.manual ? x('wNote')(fmt(cvss)) : x('wCvss')(fmt(cvss), sev, nom),
     x('wExpo')(x('EXPO')[xo], f2(P.EXPO[xo]), miss.includes('expo')),
     x('wCrit')(x('CRIT')[xc], f2(P.CRIT[xc]), miss.includes('crit')),
     x('wExpl')(x('EXPL')[ex0], f2(P.EXPL[ex0]), kev, miss.includes('expl')),
     x('wScore')(f2(r.s), 'P' + pal),
-    noE(epss) ? x('wEpssNo') : epss < 10 ? x('wEpssLow')(fmt(epss)) : r.why === 'epss' ? x('wEpssUp')(fmt(epss)) : x('wEpssTop')(fmt(epss))
+    noE(epss) ? x('wEpssNo') : epss < 10 ? x('wEpssLow')(fmt(epss)) : pe !== pal ? x('wEpssUp')(fmt(epss)) : x('wEpssTop')(fmt(epss))
   ];
-  if (r.why === 'floor') W.push(x('wFloor'));
-  if (r.why === 'urgent') W.push(x('wUrgent'));
+  if (r.why === 'floor') W.push(x('wFloor')(x('wFrom')[pe === pal ? 0 : 1]('P' + pe)));
+  if (r.why === 'urgent') W.push(x('wUrgent')(x('wFrom')[pe === pal ? 0 : 1]('P' + pe)));
   if (S.auto === 'oui') W.push(x('wAuto'));
   if (S.ti === 'total') W.push(x('wTi'));
   if (miss.length) W.push(P.TXT[L()].missing);
   W.push(x('wEnd')(`P${r.p} (${pn})`, dl));
   $('#v-why').innerHTML = W.map(w => `<li>${esc(w)}</li>`).join('');
   const eq = (v, l) => `<span>${f2(v)}<small>${esc(l)}</small></span>`;
-  $('#v-eq').innerHTML = `${eq(cvss === '' ? 10 : cvss, cvss === '' ? 'CVSS · ' + CY.t('tpMiss') : 'CVSS')} × ${eq(P.EXPO[xo], x('EXPO')[xo])} × ${eq(P.CRIT[xc], x('CRIT')[xc])} + ${eq(P.EXPL[ex0], x('EXPL')[ex0])} = ${eq(r.s, 'P' + r.p)}`;
+  /* la pastille du score montre le palier ; chaque relèvement (EPSS, plancher, urgence) est une étape de plus, avec sa raison */
+  const ES = x('eqS'), to = (p, l) => ` <span class="c-t6-to"><b aria-hidden="true">→</b><i class="sr">${x('eqThen')}</i></span> <span>P${p}<small>${esc(l)}</small></span>`;
+  $('#v-eq').innerHTML = `${eq(cvss === '' ? 10 : cvss, cvss === '' ? 'CVSS · ' + CY.t('tpMiss') : 'CVSS')} × ${eq(P.EXPO[xo], x('EXPO')[xo])} × ${eq(P.CRIT[xc], x('CRIT')[xc])} + ${eq(P.EXPL[ex0], x('EXPL')[ex0])} = ${eq(r.s, ES.pal('P' + pal))}`
+    + (pe !== pal ? to(pe, ES.epss) : '') + (r.p !== pe ? to(r.p, ES[r.why]) : '');
   /* ce que dit chaque signal, sur cette faille */
   const vals = [cvss === '' ? x('none') : `${fmt(cvss)}${sev ? ' · ' + sev : ''}`, noE(epss) ? x('none') : `${fmt(epss)} %${S.epssD ? x('read')(S.epssD) : ''}`, x('KEV')[S.kev], `P${r.p} · ${dl}`];
   $('#v-cmp tbody').innerHTML = x('cmp').map(([n, a, b], i) => `<tr><th scope="row">${n}</th><td>${esc(vals[i])}</td><td>${a}</td><td>${b}</td></tr>`).join('');

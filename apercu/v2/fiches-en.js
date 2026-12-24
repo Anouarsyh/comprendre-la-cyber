@@ -52,7 +52,9 @@ Object.assign(CY.UI.en, {
     'jeu-bits':'binary, bits, byte',
     'jeu-mots-meles':'word search, glossary, vocabulary',
     'jeu-pixels':'pixels, logic, security icons',
-    'jeu-parefeu':'firewall, packets, rules, network'
+    'jeu-parefeu':'firewall, packets, rules, network',
+    'jeu-fraude':'CEO fraud, fake adviser, bank details, call back, duo, two players',
+    'jeu-mot':'word of the day, vocabulary, glossary, guessing'
   },
   fRes:{
     'outil-risques':'5 × 5 matrix and exportable register',
@@ -77,7 +79,7 @@ Object.assign(CY.UI.en, {
   cKept:th => `Topic: ${th}. It stays selected in Read, Tools and Games.`,
   cEmptyTh:th => `Nothing here on “${th}” yet.`, cElse:'This topic, filtered in the other sections:', cAllBtn:'Show everything',
   cEmptyQ:'No results. Check the spelling or try a shorter word.', cClear:'Clear the search',
-  cEdu:'Simulations and educational games', cFun:'Take a break', cSolo:'Solo', cRes:'Result', cFict:'Previews: example results, on fictional data.',
+  cEdu:'Simulations and educational games', cFun:'Take a break', cPl:{solo:'Solo', duo:'Solo or duo', defi:'Solo or challenge'}, cRes:'Result', cFict:'Previews: example results, on fictional data.',
   cAlt:{
     'outil-risques':'Example result, fictional data: a 5 by 5 risk matrix, from green to red, with three risks placed (one critical, one high, one low) and their scores in the register.',
     'outil-vulns':'Example result, fictional data: priority P0 (emergency) for a flaw with a high CVSS score, actively exploited (KEV catalogue) and exposed to the Internet.',

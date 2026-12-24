@@ -116,7 +116,7 @@ globalThis.PixelsCore = Core;
 if (typeof window === 'undefined' || !window.CY) return;
 
 /* ---------- 2. Textes ---------- */
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG === 'en' ? 'en' : 'fr';
 const BK = 'cyber-pixels';
 const T = {
@@ -155,39 +155,7 @@ const T = {
   note:'Chaque grille a une seule solution, vérifiée par un solveur. Le record reste dans votre navigateur.'
  },
 /*/FR*/
- en: {
-  title:'Hidden pixels',
-  lead:'The numbers on each row and column tell you how many squares to fill in a row, in order. Once the grid is solved, a security icon appears.',
-  size:'Grid size', sizes:{5:'5 × 5', 8:'8 × 8', 10:'10 × 10'},
-  sizeD:{5:'To learn the rule: a few minutes.', 8:'A little more thinking.', 10:'For keen players: up to ten minutes or so.'},
-  pick:'Choose a grid', gridN:n => `Grid ${n}`, solvedMark:'solved',
-  rule:'Example: “3 1” means a block of 3 filled squares, at least one blank square, then a block of 1. Put a cross on the squares you know are blank.',
-  tool:'Tool', tFill:'Fill', tCross:'Cross',
-  keys:'With the keyboard: arrow keys to move, Space to fill, X for a cross. On a touch screen: long press for a cross. With a mouse: right-click.',
-  time:'Time', best:'Best', none:'none', clear:'Clear the grid', next:'Next grid',
-  board:'Puzzle grid', colH:(c, k) => `Column ${c}: ${k}`, rowH:(r, k) => `Row ${r}: ${k}`,
-  cell:(r, c, st) => `Row ${r}, column ${c}: ${st}`, st:['blank', 'filled', 'cross'], done:'complete',
-  cleared:'Grid cleared.', lineOk:(w, n) => `${w} ${n} complete.`, wRow:'Row', wCol:'Column',
-  win:(nm, s) => `Well done, grid solved in ${s}: it is ${nm}.`, newBest:'New best time for this grid!',
-  sec:s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`,
-  reveal:'What the grid was hiding',
-  names:{lock:'a padlock', mail:'an envelope', shield:'a shield', check:'a tick', key:'a key', cloud:'a cloud', print:'a fingerprint', wifi:'the Wi-Fi symbol', pc:'a locked computer'},
-  about:{
-   'p5-cadenas':['A long, unique password for each account is still the first lock.', 'Test a password’s strength'],
-   'p5-enveloppe':['SPF, DKIM and DMARC help mail servers spot an email that spoofs your domain.', 'Check SPF, DKIM and DMARC'],
-   'p5-bouclier':['A good shield starts with knowing where you stand: the self-assessment takes about ten minutes.', 'Take the self-assessment'],
-   'p5-coche':['Two-factor authentication adds a check on top of the password.', 'Read the two-factor authentication sheet'],
-   'p8-cadenas':['A long passphrase holds up far better than a short, complicated word.', 'Read the article on long passwords'],
-   'p8-cle':['A passkey replaces the password and resists phishing.', 'Read the passkeys and MFA article'],
-   'p8-nuage':['A copy in the cloud helps, but keep an offline backup too, and test the restore.', 'Read the article on backups'],
-   'p8-bouclier':['A few HTTP headers ask the browser to protect a website’s visitors.', 'Analyse security headers'],
-   'p10-empreinte':['On your phone, your fingerprint unlocks the passkey: it never leaves the device.', 'Read the passkeys and MFA article'],
-   'p10-wifi':['On public Wi-Fi, stick to HTTPS sites and be wary of networks with names that look too welcoming.', 'Read the public Wi-Fi and VPN article'],
-   'p10-ordinateur':['An up-to-date device closes known flaws: turn on automatic updates.', 'Read the article on updates'],
-   'p10-cadenas':['The lab shows how long a password holds out against a computer that tries everything.', 'Open the cracking lab']
-  },
-  note:'Each grid has a single solution, checked by a solver. Your best time stays in your browser.'
- }
+ get en(){ const x = CY.ENG && CY.ENG.pixels; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
 
@@ -206,7 +174,7 @@ const lineDone = (cells, clue) => { const c = clues(cells.map(v => v === 1 ? 1 :
 
 /* ---------- 4. Affichage ---------- */
 function view(){
-  return head(g('title'), g('title'), g('lead'), 'jeu-pixels') + `<div class="wrap game-wrap px-game">
+  return CY.gpage('jeu-pixels', g('title'), g('lead'), `<div class="wrap game-wrap px-game">
   <div class="px-size" role="group" aria-label="${g('size')}">${SIZES.map(k => `<button type="button" class="alt" data-size="${k}" aria-pressed="${k === size}">${g('sizes')[k]}</button>`).join('')}</div>
   <p class="note px-size-d" id="px-size-d">${g('sizeD')[size]}</p>
   <div class="px-pick" id="px-pick" role="group" aria-label="${g('pick')}"></div>
@@ -216,7 +184,7 @@ function view(){
   <div class="px-layout"><div class="px-board"><div class="px-grid" id="px-grid" role="grid" aria-label="${g('board')}"></div><p class="px-keys small muted">${g('keys')}</p></div>
   <div class="px-side"><p class="px-rule">${g('rule')}</p><div class="px-win" id="px-win" hidden></div></div></div>
   <p class="sr" id="px-live" aria-live="polite" aria-atomic="true"></p>
-  <p class="note">${g('note')}</p></div>`;
+  <p class="note">${g('note')}</p></div>`);
 }
 const stLabel = (r, c) => g('cell')(r + 1, c + 1, g('st')[G[r][c]]);
 function drawPick(){
@@ -271,6 +239,7 @@ function set(r, c, v){
     renderAll();
     const w = $('#px-win'); if (w){ w.tabIndex = -1; w.focus({preventScroll: true}); }
     say(g('win')(g('names')[P.ic], g('sec')(s)) + (newBest ? ' ' + g('newBest') : ''));
+    CY.gend({s: g('sec')(s), msg: g('win')(g('names')[P.ic], g('sec')(s)), again: '#px-next'});
     return;
   }
   drawGrid(); focusCell();
