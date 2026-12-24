@@ -35,8 +35,12 @@
   .v3 .cc-topbar__in { gap: var(--sp-05); }
   .v3 .cc-marque { font-size: 1.25rem; }
 }
+@media (min-width: 768px) {
+  :root[data-lat] :is(#main, #foot) { margin-inline-start: 72px; }
+  :root[data-lat="plein"] :is(#main, #foot) { margin-inline-start: var(--w-nav); }
+}
 @media (max-width: 767px) {
-  .v3 .cc-recherche { display: none; }
+  .v3 .cc-theme { display: none; }
   .v3 .cc-marque { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 6em; white-space: normal; line-height: 1; font-size: 1.125rem; }
 }
 

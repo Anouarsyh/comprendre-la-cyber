@@ -26,16 +26,13 @@ const UI = UI_TEXT;
 const t = k => UI[LANG][k];
 Object.assign(UI.fr, {
   themes:[['light','Clair','Fond ivoire, texte encre'],['dark','Sombre','Fond encre, texte ivoire']], themeLbl:'Affichage',
-  gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
+  gEdu:'Jeux de réflexion', gFun:'Divertissement',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']]});
 Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l’appareil (${now} en ce moment)`] });
 UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
 UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
 UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit configurations fictives, une ligne dangereuse dans chacune : repérez-la et découvrez le bon réglage.']);
 UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
-Object.assign(UI.fr, {
-  gEdu:'Pédagogiques', gFun:'Détente',
-});
 
 Object.assign(UI.fr, {
   skip:'Aller au contenu', navLbl:'Rubriques', tabLbl:'Navigation principale', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil',
@@ -71,7 +68,7 @@ const minutes = h => Math.max(1, Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+
 const TOOLS = () => t('tools').map(([id, tt, d]) => ({id, t:tt, d}));
 const GAMES = () => t('games').map(([id, tt, d]) => ({id, t:tt, d}));
 const FUN = () => t('fun').map(([id, tt, d]) => ({id, t:tt, d}));
-const FAMS = () => [['edu', t('gEdu'), 'jeux-pedagogiques', GAMES().map(x => x.id)], ['fun', t('gFun'), 'jeux-detente', FUN().map(x => x.id)]];
+const FAMS = () => [['fun', t('gFun'), 'jeux-divertissement', FUN().map(x => x.id)], ['edu', t('gEdu'), 'jeux-reflexion', GAMES().map(x => x.id)]];
 const famOf = id => (FAMS().find(F => F[3].includes(id)) || [''])[0];
 
 function item(id){
@@ -90,12 +87,12 @@ const RUBRICS = () => [
   ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
 Object.assign(UI.fr, {
-  nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], aysL:'Signature AYS', menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
+  nv:['Accueil','Comprendre','Pratiquer','Jeux','Aide'], aysL:'Signature AYS', menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
   updOn:'Mis à jour le', nextC:'Contenu suivant', fRes:'Ressources', fFeed:'Flux des articles', fAll:'Tout le contenu, sans JavaScript', uK:'Univers', uAll:'Tout voir', uVue:'Vue d’ensemble', uAide:'Aide : ça m’arrive maintenant',
   uC:['Comprendre', 'Lire, apprendre, retenir : des contenus courts et sourcés, sans jargon.', [['articles', 'Articles et dossiers', 'Des articles courts et sourcés, sans jargon.'], ['debuter', 'Parcours', 'Huit étapes pour débuter, dans l’ordre.'], ['fiches', 'Fiches', 'L’essentiel d’un sujet sur une page, à imprimer.'], ['glossaire', 'Glossaire', 'Les mots de la cyber, expliqués simplement.']]],
-  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.'], ['pratiquer/p-detente', 'Jeux de détente', 'Morpion, serpent, casse-code, mémoire : pour souffler.']]]
+  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux-divertissement', 'Divertissement', 'Réflexes, logique et mots : onze jeux pour souffler.'], ['jeux-reflexion', 'Jeux de réflexion', 'Enquêter, décider, simuler : sept situations cyber.'], ['outils/o-labos', 'Labos', 'Manipuler pour voir : mots de passe, défenses en 3D.']]]
 });
-const UNIV = {comprendre: /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./, pratiquer: /^(pratiquer|outils|jeux|jeux-pedagogiques|jeux-detente)$|^(outil|jeu)-./};
+const UNIV = {comprendre: /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./, pratiquer: /^(pratiquer|outils|jeux.*)$|^(outil|jeu)-./};
 const univOf = h => UNIV.comprendre.test(h) ? 'comprendre' : UNIV.pratiquer.test(h) ? 'pratiquer' : 'transverse';
 const UNIVS = ['comprendre', 'pratiquer'], uTx = k => t(k === 'comprendre' ? 'uC' : 'uP');
 const THS = () => { const L = t('themes'); return [L[0], L[1], ['auto', t('thAuto')[0]]]; };
@@ -127,7 +124,7 @@ function chrome(){
 <div class="cc-tiroir__corps">${UNIVS.map(k => { const [n, , L] = uTx(k); return grp(k, n, [[k, t('uVue')], ...L.map(([h, tt]) => [h, tt])]); }).join('')}${grp('site', t('fSite'), [['aide', t('uAide')], ['a-propos', t('fAbout')], ['contact', t('contactMe')]])}</div>
 <div class="cc-tiroir__pied"><p class="cc-label" id="dr-th">${t('themeLbl')}</p><div class="cc-segment" role="group" aria-labelledby="dr-th" data-thseg>${THS().map(([k, n]) => `<button type="button" data-th="${k}" aria-pressed="${k === thPref}">${esc(n)}</button>`).join('')}</div></div>`;
   $('#tabbar').setAttribute('aria-label', t('tabLbl'));
-  $('#tabbar').innerHTML = [['accueil', 'home'], ['comprendre', 'comprendre'], ['pratiquer', 'essayer'], ['', 'srch'], ['aide', 'aide']].map(([r, ic], i) => r ? `<a class="cc-barre-bas__l" href="#${r}" data-bb="${r}">${svgi(ic)}<span>${N[i]}</span></a>` : `<button type="button" class="cc-barre-bas__l" id="bb-srch" aria-haspopup="dialog">${svgi(ic)}<span>${N[i]}</span></button>`).join('');
+  $('#tabbar').innerHTML = [['accueil', 'home'], ['comprendre', 'comprendre'], ['pratiquer', 'essayer'], ['jeux', 'jeux'], ['aide', 'aide']].map(([r, ic], i) => `<a class="cc-barre-bas__l" href="#${r}" data-bb="${r}">${svgi(ic)}<span>${N[i]}</span></a>`).join('');
   const col = (id, h, L) => `<nav aria-labelledby="fc-${id}"><h2 id="fc-${id}">${h}</h2><ul class="cc-pied__l">${L.map(([u, n]) => `<li><a href="${u}"${/^https:/.test(u) ? ' rel="noopener noreferrer"' : ''}>${n}</a></li>`).join('')}</ul></nav>`;
   const li = /^https:\/\/(www\.)?linkedin\.com\//.test(SITE.linkedin || '') ? [[esc(SITE.linkedin), 'LinkedIn']] : [];
   $('#foot-cols').innerHTML = UNIVS.map(k => { const [n, , L] = uTx(k); return col(k, n, L.map(([h, tt]) => ['#' + h, tt])); }).join('') +
@@ -149,7 +146,8 @@ function shell(h){
   UNIVS.forEach(k => cur($('#nu-' + k), u === k, 'true'));
   cur($('#nu-aide'), h === 'aide');
   document.querySelectorAll('.cc-panneau__item, #tiroir a[href]').forEach(a => cur(a, a.getAttribute('href') === '#' + h));
-  document.querySelectorAll('#tabbar [data-bb]').forEach(a => { const r = a.dataset.bb; cur(a, r === h || r === u, r === h ? 'page' : 'true'); });
+  const g = /^jeu/.test(h) ? 'jeux' : u;
+  document.querySelectorAll('#tabbar [data-bb]').forEach(a => { const r = a.dataset.bb; cur(a, r === h || r === g, r === h ? 'page' : 'true'); });
   panneau(null); tiroir(false);
 }
 let pnOpen = null;
@@ -197,7 +195,6 @@ const palNeed = () => window.CYLazy && CYLazy.need ? CYLazy.need('palette').catc
 const palOpen = () => palNeed().then(() => { panneau(null); tiroir(false); if (CY.PAL) CY.PAL.open(); });
 ['pointerover', 'pointerdown', 'focus'].forEach(ev => $('#srch-btn').addEventListener(ev, () => { palNeed(); }, {passive:true, once:true}));
 $('#srch-btn').addEventListener('click', palOpen);
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bb-srch')) palOpen(); });
 document.addEventListener('keydown', e => {
   const el = e.target, k = (e.key || '').toLowerCase();
   if ((CY.PAL && CY.PAL.isOpen()) || e.defaultPrevented || el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName || ''))) return;
@@ -311,7 +308,7 @@ function crumbs(here, upd){
   const h = here_(), parts = [['#accueil', t('crumbHome')]], uv = univOf(h);
   if (UNIVS.includes(uv) && h !== uv) parts.push(['#' + uv, uTx(uv)[0]]);
   const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
-  if (rub >= 0) parts.push(['#' + ['articles','outils','jeux'][rub], t('nav')[rub]]);
+  if (rub >= 0 || /^jeux-/.test(h)) parts.push(['#' + ['articles','outils','jeux'][rub < 0 ? 2 : rub], t('nav')[rub < 0 ? 2 : rub]]);
   const F = rub === 2 && FAMS().find(x => x[3].includes(h));
   if (F) parts.push(['#' + F[2], F[1]]);
   if (h.startsWith('fiche-')) parts.push(['#fiches', t('navMemo')]);
@@ -427,9 +424,10 @@ const ROUTES = {
   'a-propos': [about]
 };
 let last = '', first = true;
-const ALIAS = {kit: 'kit-v3'};
+const ALIAS = {kit: 'kit-v3', 'jeux-detente': 'jeux-divertissement', 'jeux-pedagogiques': 'jeux-reflexion', 'pratiquer/p-detente': 'jeux-divertissement', 'pratiquer/p-jeux': 'jeux-reflexion', 'pratiquer/simulations': 'jeux-reflexion/simulations'};
 function render(keepScroll){
-  if (Object.prototype.hasOwnProperty.call(ALIAS, here_())){ const a = ALIAS[here_()]; try { history.replaceState(history.state, '', '#' + a); } catch(e){ location.hash = a; return; } }
+  const al = k => Object.prototype.hasOwnProperty.call(ALIAS, k) && ALIAS[k], a = al(location.hash.slice(1)) || al(here_());
+  if (a){ try { history.replaceState(history.state, '', '#' + a); } catch(e){ location.hash = a; return; } }
   const h = here_(), wait = window.CYLazy ? CYLazy.pending(h) : [];
   if (wait.length){
     main.setAttribute('aria-busy', 'true');
@@ -459,6 +457,7 @@ function draw(keepScroll){
   if (window.CY) CY.hooks.forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } });
   html.dataset.univers = isNF ? 'transverse' : univOf(h);
   shell(h);
+  if (h === 'accueil') delete html.dataset.lat; else { html.dataset.lat = !wideQ.matches || store.get('cyber-menu', 0) ? 'rail' : 'plein'; if (window.CYLazy) CYLazy.need('lat').then(() => CY.LATERALE && CY.LATERALE.maj(here_())); }
   const h1 = main.querySelector('h1'), name = S('nomSite');
   const ttl = h === 'accueil' || !h1 ? '' : h1.textContent.replace(/\s+/g, ' ').trim();
   document.title = ttl ? ttl + ' · ' + name : name;
