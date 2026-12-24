@@ -98,3 +98,91 @@
 }
 @media(prefers-reduced-motion:reduce){.tr-card{transition:none}}
 @media print{.tr-acts,.tr-endbar,.tr-sort,.tr-res .btns{display:none}}
+
+/* =========================================================
+   Prototype phase 2 : salle de veille. Plan des trois zones, jetons posés sur les biens, outils (toucher ou glisser),
+   nuit animée. Jetons V3 seulement ; animations en transform / opacity, coupées sous prefers-reduced-motion.
+   ========================================================= */
+.tr-sim{display:grid;gap:10px}
+.tr-tools{display:flex;flex-wrap:wrap;gap:8px}
+.tr-tool{display:inline-flex;align-items:center;gap:8px;min-height:var(--cible-jeu);padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-weight:600;touch-action:none;cursor:grab}
+.tr-tool[aria-pressed="true"]{border-color:var(--u-accent);background:var(--u-teinte);box-shadow:inset 0 0 0 1px var(--u-accent)}
+.tr-tool b{font:600 13px/1 var(--font-mono);color:var(--text-2)}
+.tr-t-fix .i{color:var(--succes)}
+.tr-t-mit .i{color:var(--alerte)}
+#tr-thelp,.tr-msg{margin:0}
+.tr-msg:empty{display:none}
+.tr-plan{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:0;border:1px solid var(--line);border-radius:var(--r-surface);background:var(--surface);overflow:hidden}
+.tr-zone{display:grid;align-content:start;gap:8px;padding:14px;min-width:0}
+.tr-zone + .tr-zone{border-left:2px dashed var(--line-strong)}
+.tr-z-internet{background:color-mix(in srgb,var(--alerte-bg) 45%,var(--surface))}
+.tr-z-isole{background:var(--bg-creux)}
+.tr-zh{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-ui);font-weight:700}
+.tr-zd{margin:0;color:var(--text-2)}
+.tr-assets,.tr-toks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tr-asset{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface)}
+.tr-asset-n{font-size:var(--fs-meta);font-weight:700;color:var(--text-2)}
+.tr-tok{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;min-height:var(--cible-jeu);padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:var(--surface-haute);color:var(--text);text-align:left;font:inherit;font-size:13px;line-height:1.35;cursor:pointer}
+button.tr-tok:hover{border-color:var(--u-accent)}
+button.tr-tok:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.tr-tok-id{font-size:12px;color:var(--text-2)}
+.tr-tok-k{display:inline-flex;align-items:center;gap:2px;justify-self:end;font:700 11px/1.4 var(--font-mono);color:var(--erreur)}
+.tr-tok-k .i{width:13px;height:13px}
+.tr-tok-m{grid-column:1/-1;font-family:var(--font-mono)}
+.tr-tok-c{grid-column:1/-1;font-size:12px;color:var(--text-2)}
+.tr-c-critique{border-width:2px}
+.tr-c-critique .tr-tok-c{font-weight:700;color:var(--text)}
+.tr-tok-s{grid-column:1/-1;font-weight:700;font-size:12px}
+.tr-tok-s:empty{display:none}
+.tr-ep{grid-column:1/-1;height:4px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.tr-ep i{display:block;height:100%;width:100%;background:var(--alerte);transform-origin:left;transform:scaleX(0)}
+.tr-e1 i{transform:scaleX(.1)}.tr-e2 i{transform:scaleX(.2)}.tr-e3 i{transform:scaleX(.3)}.tr-e4 i{transform:scaleX(.4)}.tr-e5 i{transform:scaleX(.5)}
+.tr-e6 i{transform:scaleX(.6)}.tr-e7 i{transform:scaleX(.7)}.tr-e8 i{transform:scaleX(.8)}.tr-e9 i{transform:scaleX(.9)}.tr-e10 i{transform:none}
+.tr-tok.is-kev{border-color:var(--erreur-line)}
+.tr-tok.is-fix{border-color:var(--succes);background:var(--succes-bg);box-shadow:inset 4px 0 0 var(--succes)}
+.tr-tok.is-mit{border-color:var(--alerte);background:var(--alerte-bg);box-shadow:inset 4px 0 0 var(--alerte)}
+.tr-tok.is-fix .tr-tok-s::before{content:"✓ "}
+.tr-tok.is-mit .tr-tok-s::before{content:"◐ "}
+.tr-tok.is-comp{opacity:.75;border-style:dashed;cursor:default}
+.tr-tok.is-drop{box-shadow:0 0 0 3px var(--u-accent)}
+.tr-ghost{position:fixed;left:0;top:0;z-index:var(--z-toast);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface-haute);border:2px solid var(--u-accent);box-shadow:var(--ombre-2);pointer-events:none}
+.tr-ghost .i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tr-file > summary{cursor:pointer;font-weight:650;min-height:var(--cible-jeu);display:flex;align-items:center}
+.tr-file[open] > summary{margin-bottom:12px}
+.tr-file .tr-bar{margin-bottom:10px}
+/* nuit : le plan s'assombrit, les tentatives partent d'Internet, puis le résultat se pose sur chaque faille visée */
+.tr-plan.is-night{background:var(--bg-creux)}
+.tr-plan.is-night .tr-zone{background:transparent}
+.tr-plan.is-night .tr-tok{cursor:default;overflow:hidden}
+.tr-tok.is-ok{border-color:var(--succes)}
+.tr-tok.is-ko{border-color:var(--erreur);border-width:2px}
+.tr-out{grid-column:1/-1;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12px}
+.tr-out.ok .i{color:var(--succes)}
+.tr-out.ko .i{color:var(--erreur)}
+.tr-probe{position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--erreur);opacity:0}
+.tr-prio-w{overflow-x:auto}
+.tr-prio{border-collapse:collapse;width:100%;font-size:14px}
+.tr-prio :is(th,td){padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tr-prio thead th{font-size:13px;color:var(--text-2)}
+.tr-pp{display:inline-block;min-width:2.4em;padding:0 6px;border-radius:var(--r-pill);border:1px solid var(--line-strong);font-family:var(--font-mono);text-align:center}
+.tr-p0 .tr-pp{border-color:var(--erreur);background:var(--erreur-bg)}
+.tr-p1 .tr-pp{border-color:var(--alerte);background:var(--alerte-bg)}
+@media (prefers-reduced-motion:no-preference){
+  .tr-tok{transition:background-color var(--d-micro) var(--ease-sortie),border-color var(--d-micro) var(--ease-sortie)}
+  .tr-tok.is-promo{animation:tr-promo var(--d-moyen) var(--ease-sortie) 2 alternate}
+  .tr-plan.is-night .tr-probe{animation:tr-probe var(--d-entree) var(--ease-entree) both}
+  .tr-plan.is-night .is-hit .tr-out{animation:tr-out var(--d-court) var(--ease-sortie) both}
+  .tr-d1 .tr-probe{animation-delay:.45s}.tr-d2 .tr-probe{animation-delay:.9s}.tr-d3 .tr-probe{animation-delay:1.35s}.tr-d4 .tr-probe{animation-delay:1.8s}
+  .tr-d5 .tr-probe{animation-delay:2.25s}.tr-d6 .tr-probe{animation-delay:2.7s}.tr-d7 .tr-probe{animation-delay:3.15s}.tr-d8 .tr-probe{animation-delay:3.6s}.tr-d9 .tr-probe{animation-delay:4.05s}
+  .tr-d0 .tr-out{animation-delay:.4s}.tr-d1 .tr-out{animation-delay:.85s}.tr-d2 .tr-out{animation-delay:1.3s}.tr-d3 .tr-out{animation-delay:1.75s}.tr-d4 .tr-out{animation-delay:2.2s}
+  .tr-d5 .tr-out{animation-delay:2.65s}.tr-d6 .tr-out{animation-delay:3.1s}.tr-d7 .tr-out{animation-delay:3.55s}.tr-d8 .tr-out{animation-delay:4s}.tr-d9 .tr-out{animation-delay:4.45s}
+}
+@keyframes tr-promo{to{transform:scale(1.03)}}
+@keyframes tr-probe{0%{transform:translateX(-12px);opacity:0}30%{opacity:1}100%{transform:translateX(220px);opacity:0}}
+@keyframes tr-out{from{transform:scale(.6);opacity:0}}
+@media (max-width:899px){
+  .tr-plan{grid-template-columns:minmax(0,1fr)}
+  .tr-zone + .tr-zone{border-left:0;border-top:2px dashed var(--line-strong)}
+}
+@media (forced-colors:active){.tr-tok.is-fix,.tr-tok.is-mit{outline:2px solid Highlight}.tr-ep i{background:CanvasText}}
+@media print{.tr-tools,#tr-thelp,.tr-probe{display:none}}

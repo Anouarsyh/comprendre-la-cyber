@@ -21,6 +21,12 @@
    Rien n'est envoyé : record local (cyber-triage-record).
    Références (consultées le 18 décembre 2026) : CISA KEV, FIRST EPSS, CISA SSVC,
    FIRST CVSS 4.0 (FAQ : « les scores de base ne sont pas un risque »), NIST SP 800-40 rév. 4 (2022).
+   Prototype phase 2 (25 déc. 2026, docs/redesign/GAME-AUDIT.md) : « salle de veille ». Le cœur (1) n'est pas modifié.
+   L'interface montre un plan des trois zones (Internet, interne, isolé) où chaque faille est un jeton posé sur son bien ;
+   on choisit un outil (correctif, contournement) puis on touche un jeton, ou on glisse l'outil dessus ; la liste à cases à
+   cocher reste disponible (vue liste) et suit les mêmes choix ; mise à jour ciblée, sans redessiner. Le soir, la nuit se
+   joue sur le plan (tentatives, « bloquée » / « intrusion »). Le bilan applique la règle de priorité du site (calc-prio.js,
+   chargé avec cette page) aux failles de la semaine.
    ========================================================= */
 (function(){
 'use strict';
@@ -283,7 +289,24 @@ const T = {
   gloss: [['CVSS', 'Score de gravité technique d’une faille, de 0 à 10 (version 4.0 publiée par le FIRST). Ce n’est pas un niveau de risque.'], ['EPSS', 'Probabilité, estimée par le FIRST, qu’une faille soit exploitée dans les 30 prochains jours.'], ['KEV', 'Catalogue de la CISA (agence américaine de cybersécurité) qui liste les failles exploitées dans la réalité.'], ['Contournement', 'Mesure temporaire qui coupe le chemin d’attaque (désactiver une fonction, filtrer un accès) en attendant le correctif.'], ['SSVC', 'Arbre de décision de la CISA : Track, Track*, Attend ou Act, selon l’exploitation, l’exposition et l’impact.']],
   src: 'Pour aller plus loin : le catalogue KEV de la CISA, le modèle EPSS et la FAQ de CVSS 4.0 du FIRST, le guide SSVC de la CISA et le guide NIST SP 800-40 rév. 4 sur la gestion des correctifs (2022).',
   fict: 'Failles, identifiants DEMO, composants et chiffres fictifs, pour s’entraîner. Aucune vraie CVE. Rien ne quitte votre navigateur.',
-  sep: ' : '
+  sep: ' : ',
+  /* prototype phase 2 (salle de veille) : plan des zones, outils, nuit, règle de priorité du site dans le bilan */
+  planT: 'Plan de l’entreprise', zones: {internet: 'Internet', interne: 'Réseau interne', isole: 'Isolé'},
+  zoneD: {internet: 'Visible depuis Internet : visé dès qu’une faille est exploitée.', interne: 'Atteint seulement après une première intrusion.', isole: 'Hors réseau : jamais visé dans ce jeu.'},
+  zoneNone: 'Aucune faille ouverte ici.',
+  toolsL: 'Outil à poser', toolFix: 'Correctif', toolMit: 'Contournement', left: n => `${n} restant${n > 1 ? 's' : ''}`,
+  toolHelp: 'Choisissez un outil, puis touchez une faille du plan pour l’y poser (retouchez pour le retirer). Vous pouvez aussi glisser l’outil sur la faille.',
+  stFix: 'correctif posé', stMit: 'contournement posé', stUrg: 'visée ce soir', stComp: 'compromise', stPromo: 'entrée au KEV ce matin',
+  placed: (id, w) => `${id} : ${w}.`, removed: id => `${id} : outil retiré.`, mitFull: 'Un seul contournement par jour : il a été déplacé sur cette faille.',
+  listV: 'Vue liste : la même file, avec tri et cases à cocher',
+  nightT: 'La nuit sur le plan', outOk: 'bloquée', outKo: 'intrusion', outPiv: 'rebond',
+  prioT: 'La règle de priorité du site, appliquée à votre semaine',
+  prioD: 'Même calcul que l’outil « Cycle des vulnérabilités » : score de contexte = CVSS × exposition × criticité + bonus d’exploitation ; une faille exploitée activement ne descend jamais sous la priorité 1 ; exploitée et exposée sur Internet, elle passe en urgence ; une EPSS de 10 % ou plus avance la priorité d’un cran. Calculée avec ce que l’on savait le dernier jour.',
+  prioC: ['Faille', 'Bien', 'Priorité', 'Pourquoi', 'Votre semaine'],
+  pname: p => p === 0 ? 'Urgence' : `Priorité ${p}`,
+  delays: ['sous 24 à 72 h, avec contournement immédiat', 'sous 7 jours', 'sous 30 jours', 'sous 90 jours', 'à la prochaine maintenance'],
+  vS: {urgent: 'Exploitée activement et exposée sur Internet : la règle du site la place en urgence.', floor: 'Exploitée activement : jamais sous la priorité 1, même hors d’Internet.', epss: 'Une EPSS de 10 % ou plus avance la priorité d’un cran.', score: s => `Score de contexte ${s} selon la règle du site.`},
+  yFix: d => `corrigée le jour ${d}`, yComp: d => `incident le soir du jour ${d}`, yOpen: 'restée ouverte', prioLink: 'Les failles en urgence (P0) sont exactement celles que le jeu attaque chaque soir.'
  },
  get en(){ const x = CY.ENG && CY.ENG.triage; return x && x.T || this.fr; }
 };
@@ -345,24 +368,138 @@ function morning(){
   const d = game.day, nk = Core.news(game, d), nn = week.vulns.filter(v => v.day === d).length;
   return `<section class="tr-news" aria-labelledby="tr-news-h"><h2 id="tr-news-h" class="tr-h2" tabindex="-1">${sv(IC.sun)}${g('newsT')}</h2><ul>${nk.map(v => `<li class="tr-news-kev">${sv(IC.bolt)}${esc(g('newsKev')(v.id, compName(v)))}</li>`).join('')}<li>${esc(g('newsNew')(nn))}</li>${!nk.length && d > 1 ? `<li class="muted">${g('newsNone')}</li>` : ''}</ul></section>`;
 }
+/* ---------- prototype phase 2 : plan des zones, jetons, outils (toucher ou glisser), mise à jour ciblée ---------- */
+let tool = 'fix', drag = null, noClick = false;
+const ZONES = ['internet', 'interne', 'isole'];
+const ZIC = {internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/>', interne: '<path d="M4 20V9l8-5 8 5v11z"/><path d="M9.5 20v-6h5v6"/>', isole: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>'};
+const TIC = {fix: '<path d="M14.5 5.5a4 4 0 0 0-5.3 5.3L4 16l4 4 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.7-.6-.6-2.7z"/>', mit: IC.shield};
+const ebin = v => Math.min(10, Math.round(v.epss / 10));
+/* failles montrées sur le plan : le jour, celles à traiter et celles déjà compromises ; le soir, celles qu'a vues la nuit */
+function planList(){
+  if (phase === 'evening'){ const d = lastEve.day, hit = new Set(lastEve.events.map(x => x.id)); return week.vulns.filter(v => v.day <= d && (game.st[v.id].status === 'open' || game.st[v.id].fixDay === d || hit.has(v.id))); }
+  return week.vulns.filter(v => v.day <= game.day && (game.st[v.id].status === 'open' || game.st[v.id].status === 'comp'));
+}
+function tokState(v){
+  const d = game.day, s = game.st[v.id];
+  if (s.status === 'comp') return g('stComp');
+  if (fix.has(v.id)) return g('stFix');
+  if (mit === v.id) return g('stMit');
+  return Core.kevOn(v, d) && v.expo === 'internet' && s.mit < d ? g('stUrg') : '';
+}
+function tok(v, night){
+  const d = night ? lastEve.day : game.day, k = Core.kevOn(v, d), s = game.st[v.id];
+  const body = `<span class="tr-tok-id mono">${v.id}</span>${k ? `<span class="tr-tok-k">${sv(IC.bolt)}KEV</span>` : ''}<span class="tr-tok-m">${g('cvss')(num(v.cvss.toFixed(1)))} · ${g('epss')(num(v.epss))}</span><span class="tr-ep tr-e${ebin(v)}" aria-hidden="true"><i></i></span><span class="tr-tok-c">${g('crit')[v.crit]}</span>`;
+  const cls = `tr-tok tr-c-${v.crit}${k ? ' is-kev' : ''}`;
+  if (night){
+    const i = lastEve.events.findIndex(x => x.id === v.id), ev = lastEve.events[i];
+    const out = ev ? (ev.out === 'incident' ? `<span class="tr-out ko">${sv(IC.ko)}${ev.pivot ? g('outPiv') : g('outKo')}</span>` : `<span class="tr-out ok">${sv(IC.shield)}${g('outOk')}</span>`) : '';
+    return `<li><span class="${cls}${ev ? ` is-hit tr-d${Math.min(i, 9)} ${ev.out === 'incident' ? 'is-ko' : 'is-ok'}` : s.fixDay === d ? ' is-fix' : ''}" data-id="${v.id}">${ev ? '<span class="tr-probe"></span>' : ''}${body}${out}</span></li>`;
+  }
+  if (s.status === 'comp') return `<li><span class="${cls} is-comp" data-id="${v.id}">${body}<span class="tr-tok-s">${g('stComp')}</span></span></li>`;
+  const promo = Core.news(game, d).some(x => x.id === v.id), st = tokState(v);
+  return `<li><button type="button" class="${cls}${fix.has(v.id) ? ' is-fix' : ''}${mit === v.id ? ' is-mit' : ''}${promo ? ' is-promo' : ''}" data-id="${v.id}" aria-pressed="${fix.has(v.id) || mit === v.id}" aria-describedby="tr-thelp">${body}<span class="tr-tok-s">${st}${promo ? `${st ? ' · ' : ''}${g('stPromo')}` : ''}</span><span class="sr"> · ${esc(compName(v))}, ${g('expo')[v.expo]}</span></button></li>`;
+}
+function plan(night){
+  const list = planList();
+  return `<div class="tr-plan${night ? ' is-night' : ''}"${night ? ' aria-hidden="true"' : ''}>${ZONES.map(z => {
+    const vs = list.filter(v => v.expo === z), assets = [...new Set(vs.map(v => v.comp))];
+    return `<section class="tr-zone tr-z-${z}" aria-labelledby="tr-zh-${z}${night ? 'n' : ''}"><h3 class="tr-zh" id="tr-zh-${z}${night ? 'n' : ''}">${sv(ZIC[z])}${g('zones')[z]}</h3><p class="tr-zd small">${g('zoneD')[z]}</p>
+    ${assets.length ? `<ul class="tr-assets">${assets.map(c => `<li class="tr-asset"><span class="tr-asset-n">${esc(g('comps')[z][c] || '')}</span><ul class="tr-toks">${vs.filter(v => v.comp === c).map(v => tok(v, night)).join('')}</ul></li>`).join('')}</ul>` : `<p class="tr-zd small muted">${g('zoneNone')}</p>`}</section>`;
+  }).join('')}</div>`;
+}
+function tools(){
+  const lf = Core.FIX - fix.size, lm = mit ? 0 : 1;
+  return `<div class="tr-tools" role="group" aria-label="${g('toolsL')}">${[['fix', g('toolFix'), lf], ['mit', g('toolMit'), lm]].map(([k, l, n]) => `<button type="button" class="tr-tool tr-t-${k}" data-tool="${k}" aria-pressed="${tool === k}">${sv(TIC[k])}<span>${l}</span> <b class="tr-left" data-left="${k}">${g('left')(n)}</b></button>`).join('')}</div>
+  <p class="small muted" id="tr-thelp">${g('toolHelp')}</p><p class="tr-msg small" id="tr-msg" role="status"></p>`;
+}
 function board(){
   const list = Core.open(game).sort((a, b) => SORTS[sort](a, b) || a.id.localeCompare(b.id));
   return `${morning()}${guide()}
+  <section class="tr-sim" aria-labelledby="tr-plan-h"><h2 class="tr-h2" id="tr-plan-h">${g('planT')} <small class="muted">${g('listN')(list.length)}</small></h2>${tools()}${plan(false)}</section>
+  <details class="box tr-file"${wide() ? ' open' : ''}><summary>${g('listV')}</summary>
   <div class="tr-bar"><h2 class="tr-h2">${g('listT')} <small class="muted">${g('listN')(list.length)}</small></h2>
    <label class="tr-sort">${g('sortL')} <select id="tr-sort">${g('sorts').map(([k, x]) => `<option value="${k}"${k === sort ? ' selected' : ''}>${x}</option>`).join('')}</select></label></div>
-  <p class="tr-count" aria-live="polite"><span class="tr-pill">${g('fixes')(fix.size, Core.FIX)}</span> <span class="tr-pill">${g('mits')(mit ? 1 : 0)}</span>${fix.size >= Core.FIX ? ` <span class="small muted" id="tr-full">${g('fixFull')}</span>` : ''}</p>
-  ${list.length ? `<ul class="tr-list">${list.map(card).join('')}</ul>` : `<p class="muted">${g('empty')}</p>`}
+  <p class="tr-count" aria-live="polite"><span class="tr-pill" data-pill="fix">${g('fixes')(fix.size, Core.FIX)}</span> <span class="tr-pill" data-pill="mit">${g('mits')(mit ? 1 : 0)}</span> <span class="small muted" id="tr-full"${fix.size >= Core.FIX ? '' : ' hidden'}>${g('fixFull')}</span></p>
+  ${list.length ? `<ul class="tr-list">${list.map(card).join('')}</ul>` : `<p class="muted">${g('empty')}</p>`}</details>
   <div class="tr-endbar"><button type="button" id="tr-end">${sv(IC.moon)}${g('end')}</button><p class="small muted">${g('endHint')}</p></div>`;
+}
+const wide = () => !!(window.matchMedia && matchMedia('(min-width: 1024px)').matches);
+/* mise à jour ciblée après un choix : classes, états et compteurs, sans redessiner le plan ni la liste */
+function sync(){
+  const full = fix.size >= Core.FIX;
+  document.querySelectorAll('#tr .tr-card[data-id]').forEach(li => {
+    const id = li.dataset.id, f = fix.has(id), m = mit === id, a = li.querySelector('.tr-fix'), b = li.querySelector('.tr-mit');
+    li.classList.toggle('is-fix', f); li.classList.toggle('is-mit', m);
+    if (a){ a.checked = f; a.disabled = (full && !f) || m; if (full && !f) a.setAttribute('aria-describedby', 'tr-full'); else a.removeAttribute('aria-describedby'); }
+    if (b){ b.checked = m; b.disabled = f; }
+  });
+  document.querySelectorAll('#tr button.tr-tok[data-id]').forEach(el => {
+    const id = el.dataset.id, v = Core.byId(week, id), f = fix.has(id), m = mit === id, s = el.querySelector('.tr-tok-s');
+    el.classList.toggle('is-fix', f); el.classList.toggle('is-mit', m); el.setAttribute('aria-pressed', String(f || m));
+    if (s){ const st = tokState(v), pr = el.classList.contains('is-promo'); s.textContent = `${st}${pr ? `${st ? ' · ' : ''}${g('stPromo')}` : ''}`; }
+  });
+  const lf = $('#tr [data-left="fix"]'), lm = $('#tr [data-left="mit"]'); if (lf) lf.textContent = g('left')(Core.FIX - fix.size); if (lm) lm.textContent = g('left')(mit ? 0 : 1);
+  document.querySelectorAll('#tr .tr-tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+  const pf = $('#tr [data-pill="fix"]'), pm = $('#tr [data-pill="mit"]'), fu = $('#tr-full');
+  if (pf) pf.textContent = g('fixes')(fix.size, Core.FIX); if (pm) pm.textContent = g('mits')(mit ? 1 : 0); if (fu) fu.hidden = !full;
+}
+const say = m => { const el = $('#tr-msg'); if (el) el.textContent = m; };
+/* poser ou retirer un outil (mêmes règles que les cases à cocher : 3 correctifs, 1 contournement, jamais les deux sur une faille) */
+function assign(tl, id){
+  if (phase !== 'day' || !Core.open(game).some(v => v.id === id)) return false;
+  if (tl === 'fix'){
+    if (fix.has(id)){ fix.delete(id); say(g('removed')(id)); }
+    else if (fix.size >= Core.FIX){ say(g('fixFull')); return false; }
+    else { fix.add(id); if (mit === id) mit = null; say(g('placed')(id, g('stFix'))); }
+  } else if (mit === id){ mit = null; say(g('removed')(id)); }
+  else { const moved = !!mit; mit = id; fix.delete(id); say(moved ? g('mitFull') : g('placed')(id, g('stMit'))); }
+  sync(); return true;
+}
+/* glisser un outil sur une faille (pointeur : souris, doigt ou stylet) ; le fantôme vit hors de #tr, en transform seulement */
+function dragStart(e, b){
+  if (e.button > 0 || phase !== 'day') return;
+  drag = {tool: b.dataset.tool, x: e.clientX, y: e.clientY, on: false, ghost: null, over: null, id: e.pointerId};
+  if (b.setPointerCapture && e.pointerId != null) try { b.setPointerCapture(e.pointerId); } catch(err){}
+}
+function dragMove(e){
+  if (!drag) return;
+  if (!drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+  if (!drag.on){ drag.on = true; const gh = document.createElement('div'); gh.className = 'tr-ghost tr-t-' + drag.tool; gh.setAttribute('aria-hidden', 'true'); gh.innerHTML = sv(TIC[drag.tool]); document.body.appendChild(gh); drag.ghost = gh; }
+  drag.ghost.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+  const el = document.elementFromPoint ? document.elementFromPoint(e.clientX, e.clientY) : null, t = el && el.closest ? el.closest('#tr button.tr-tok') : null;
+  if (drag.over !== t){ if (drag.over) drag.over.classList.remove('is-drop'); if (t) t.classList.add('is-drop'); drag.over = t; }
+}
+function dragEnd(e){
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.ghost) d.ghost.remove();
+  if (d.over) d.over.classList.remove('is-drop');
+  if (!d.on) return;
+  noClick = true; setTimeout(() => { noClick = false; }, 0);
+  const el = document.elementFromPoint ? document.elementFromPoint(e.clientX, e.clientY) : null, t = el && el.closest ? el.closest('#tr button.tr-tok') : null;
+  if (t){ tool = d.tool; assign(d.tool, t.dataset.id); t.focus({preventScroll: true}); }
 }
 const outText = x => x.out === 'incident' && x.pivot ? g('ev').pivot : g('ev')[x.out];
 function evening(){
   const e = lastEve, blocked = e.events.filter(x => x.out !== 'incident').length, inc = e.events.length - blocked;
   return `<section class="tr-eve" aria-labelledby="tr-eve-h"><h2 id="tr-eve-h" class="tr-h2" tabindex="-1">${sv(IC.moon)}${g('eveT')(e.day)}</h2>
    <p class="tr-eve-sum"><b>${esc(g('eveSum')(e.events.length, blocked, inc))}</b></p>
+   <h3 class="tr-h3 sr">${g('nightT')}</h3>${plan(true)}
    ${e.events.length ? `<ul class="tr-evlist">${e.events.map(x => { const v = Core.byId(week, x.id), ok = x.out !== 'incident'; return `<li class="${ok ? 'ok' : 'ko'}">${sv(ok ? IC.shield : IC.ko)}<span><span class="mono">${x.id}</span> (${esc(compName(v))})${g('sep')}${esc(outText(x))}</span></li>`; }).join('')}</ul>` : `<p class="muted">${g('eveNone')}</p>`}
    ${inc && !e.pivotBefore ? `<p class="tr-warn">${esc(g('evePivot'))}</p>` : ''}
    ${debrief()}
    <button type="button" id="tr-next">${game.over ? g('toEnd') : g('next')} <span class="arrow" aria-hidden="true">→</span></button></section>`;
+}
+/* bilan : la règle de priorité du site (calc-prio.js, chargé avec cette page) appliquée aux failles de la semaine */
+function prioRows(){
+  const R = globalThis.CYPrio; if (!R) return null;
+  return week.vulns.map(v => ({v, r: R.prio({cvss: v.cvss, expo: v.expo, crit: v.crit, kev: Core.kevOn(v, Core.DAYS), epss: v.epss})})).sort((a, b) => a.r.p - b.r.p || b.r.s - a.r.s || a.v.id.localeCompare(b.v.id));
+}
+function prioSec(){
+  const rows = prioRows(); if (!rows) return '';
+  const C = g('prioC'), why = r => r.why === 'score' ? g('vS').score(num(r.s)) : g('vS')[r.why];
+  const yours = v => { const s = game.st[v.id]; return s.status === 'fixed' ? g('yFix')(s.fixDay) : s.status === 'comp' ? g('yComp')(s.compDay) : g('yOpen'); };
+  return `<h3>${g('prioT')}</h3><p class="small">${esc(g('prioD'))}</p><div class="tr-prio-w" tabindex="0" role="region" aria-labelledby="tr-prio-c"><table class="tr-prio"><caption class="sr" id="tr-prio-c">${g('prioT')}</caption><thead><tr>${C.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(({v, r}) => `<tr class="tr-p${r.p}"><th scope="row" class="mono">${v.id}</th><td>${esc(compName(v))}</td><td><b class="tr-pp">P${r.p}</b> ${g('pname')(r.p)}, ${g('delays')[r.p]}</td><td>${esc(why(r))}</td><td>${esc(yours(v))}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(g('prioLink'))}</p>`;
 }
 function summary(){
   const s = Core.score(game), r = records();
@@ -372,7 +509,8 @@ function summary(){
   return `<section class="tr-res" aria-labelledby="tr-res-h"><h2 id="tr-res-h" class="tr-h2" tabindex="-1">${g('resT')}</h2>
    <div class="result tr-result"><div class="big">${s.blocked}/${s.total}</div><div>${esc(g('resBlocked')(s.blocked, s.total))} · ${esc(g('resInc')(s.incidents, s.pivots))}<br>${esc(g('resPts')(s.pts, s.max))}<br>${esc(msg)}${newBest ? `<br><strong class="tr-newbest">${g('newBest')}</strong>` : ''}<br><span class="muted small">${g('best')}${g('sep')}${r ? g('pts')(r.pts) : g('none')}</span></div></div>
    <h3>${g('cmpT')}</h3><ul class="tr-cmp"><li>${esc(g('cmpYou')(s.blocked, s.total))}</li><li>${esc(g('cmpCvss')(ref.cvss.blocked, ref.cvss.total))}</li><li>${esc(g('cmpRef')(ref.expert.blocked, ref.expert.total))}</li></ul>
-   <h3>${g('recapT')}</h3><ol class="tr-recap">${week.threats.map(id => { const v = Core.byId(week, id), ok = game.st[id].status !== 'comp'; return `<li class="${ok ? 'ok' : 'ko'}">${sv(ok ? IC.ok : IC.ko)}<span><span class="mono">${id}</span> ${esc(compName(v))} · ${g('cvss')(num(v.cvss.toFixed(1)))} · ${g('epss')(num(v.epss))}${g('sep')}<b>${ok ? g('recapOk') : g('recapKo')}</b></span></li>`; }).join('')}</ol>
+   <h3>${g('recapT')}</h3><ol class="tr-recap">${week.threats.map(id => { const v = Core.byId(week, id), ok = game.st[id].status !== 'comp'; return `<li class="${ok ? 'ok' : 'ko'}">${sv(ok ? IC.ok : IC.ko)}<span><span class="mono">${id}</span> ${esc(compName(v))} · ${g('cvss')(num(v.cvss.toFixed(1)))} · ${g('epss')(num(v.epss))}${g('sep')}<b>${ok ? g('recapOk') : g('recapKo')}</b>${game.st[id].status === 'fixed' ? ` <span class="muted">(${g('yFix')(game.st[id].fixDay)})</span>` : ''}</span></li>`; }).join('')}</ol>
+   ${prioSec()}
    <h3>${g('lessonsT')}</h3><ul class="tr-lessons">${g('lessons').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
    <div class="btns"><button type="button" id="tr-same">${g('againSame')}</button><button type="button" class="alt" id="tr-new">${g('againNew')}</button><a class="btn alt" href="#outil-vulns">${g('toTool')}</a><a class="btn alt" href="#article-cycle-vulnerabilites">${g('toArt')}</a></div></section>`;
 }
@@ -409,11 +547,8 @@ function toggle(inp){
   } else {
     if (inp.checked){ mit = id; fix.delete(id); } else if (mit === id) mit = null;
   }
-  const y = window.scrollY;
-  render(null);
-  const back = document.querySelector(`.tr-card[data-id="${id}"] .${inp.classList.contains('tr-fix') ? 'tr-fix' : 'tr-mit'}`);
-  if (back) back.focus({preventScroll: true});
-  if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+  /* prototype : mise à jour ciblée (la case garde son focus, rien n'est redessiné) */
+  sync();
 }
 /* le routeur redessine la page au changement de langue : la partie en cours est gardée */
 let prevRoute = '';
@@ -422,17 +557,23 @@ function init(){
   if (prevRoute !== 'jeu-triage' || !game){ weekN = 0; begin(); }
   const box = $('#tr');
   box.addEventListener('change', e => {
-    if (e.target.id === 'tr-sort'){ sort = e.target.value in SORTS ? e.target.value : 'arrivee'; render(null); const s = $('#tr-sort'); if (s) s.focus(); return; }
+    if (e.target.id === 'tr-sort'){ sort = e.target.value in SORTS ? e.target.value : 'arrivee'; render(null); const f = $('#tr .tr-file'); if (f) f.open = true; const s = $('#tr-sort'); if (s) s.focus(); return; }
     if (e.target.matches('.tr-fix, .tr-mit')) toggle(e.target);
   });
   box.addEventListener('click', e => {
+    const tl = e.target.closest('.tr-tool'); if (tl){ if (!noClick){ tool = tl.dataset.tool; sync(); } return; }
+    const tk = e.target.closest('button.tr-tok'); if (tk){ if (!noClick) assign(tool, tk.dataset.id); return; }
     if (e.target.closest('#tr-end')) return endDay();
     if (e.target.closest('#tr-next')) return nextDay();
     if (e.target.closest('#tr-same')){ begin(week.seed); render('#tr-news-h'); return; }
     if (e.target.closest('#tr-new')){ begin(); render('#tr-news-h'); }
   });
+  box.addEventListener('pointerdown', e => { const b = e.target.closest('.tr-tool'); if (b) dragStart(e, b); });
+  box.addEventListener('pointermove', dragMove);
+  box.addEventListener('pointerup', dragEnd);
+  box.addEventListener('pointercancel', () => { if (drag && drag.ghost) drag.ghost.remove(); drag = null; });
   render(null);
 }
-CY.TRIAGE = {core: Core, get state(){ return {week, game, phase, fix: [...fix], mit}; }};
+CY.TRIAGE = {core: Core, assign, prioRows, start(seed){ begin(seed); render('#tr-news-h'); }, get state(){ return {week, game, phase, fix: [...fix], mit, tool}; }};
 CY.route('jeu-triage', view, init);
 })();
