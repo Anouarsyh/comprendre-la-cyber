@@ -612,6 +612,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-parefeu/"/>
   </url>
   <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-fraude/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-fraude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-fraude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-fraude/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-fraude/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-fraude/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-fraude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-fraude/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-mot/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-mot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-mot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-mot/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-mot/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-mot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-mot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-mot/"/>
+  </url>
+  <url>
     <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/glossaire/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/glossaire/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/glossaire/"/>

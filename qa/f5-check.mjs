@@ -41,7 +41,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 const norm = s => String(s).replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241600', BASE = '07e77b5';   /* lot F6 : nouvelle version */
+const VER = '202612241900', BASE = '07e77b5';   /* lots F6 et F7 : nouvelle version */
 const idx = rd('index.html');
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f4-check.mjs) */

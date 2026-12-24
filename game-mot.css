@@ -1,0 +1,17 @@
+/* Jeu « Mot mystère du jour » (game-mot.js, lot F7) : zone de jeu ; le gabarit de la page est dans v2/jeu.css.
+   L'état d'une lettre est dit par sa couleur ET par sa forme (cadre plein, pointillé, barré) : jamais par la couleur seule. */
+.mot-grid{display:grid;gap:6px;max-width:calc(var(--n) * 56px);margin:var(--s-16,16px) 0}
+.mot-row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
+.mot-c{display:grid;place-items:center;aspect-ratio:1;min-width:0;border:2px solid var(--line-2,currentColor);border-radius:8px;background:var(--surface,transparent);font:700 var(--fs-24,24px)/1 var(--font-ui,sans-serif);text-transform:uppercase}
+.mot-c.s2{border-color:var(--ok,green);background:var(--ok-bg,transparent);color:var(--ok,inherit)}
+.mot-c.s1{border-style:dashed;border-color:var(--warn,#92400e);background:var(--warn-bg,transparent);color:var(--warn,inherit)}
+.mot-c.s0{background:var(--bg-2,transparent);color:var(--text-2,inherit);text-decoration:line-through}
+.mot-key{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 var(--s-16,16px);font-size:var(--fs-14,14px)}
+.mot-key span{display:inline-flex;align-items:center;gap:6px}
+.mot-key .mot-c{width:20px;height:20px;border-radius:4px;font-size:0}
+.mot-form{display:grid;gap:8px;max-width:24em}
+.mot-form span{display:flex;gap:8px}
+.mot-form input{flex:1;min-width:0;font-family:var(--font-mono,monospace);font-size:var(--fs-20,20px);letter-spacing:.15em;text-transform:uppercase}
+.mot-err{min-height:1.5em;margin:0;color:var(--danger,#b00020)}
+.mot-txt{width:100%;max-width:24em;font-family:var(--font-mono,monospace)}
+@media (forced-colors:active){.mot-c{border-color:CanvasText}}

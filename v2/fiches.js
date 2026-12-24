@@ -68,6 +68,8 @@ jeu-bits d reseaux 1 3 binaire
 jeu-mots-meles d arnaques 1 5 - ap
 jeu-pixels d comptes 1 5 - ap
 jeu-parefeu d reseaux 1 3 reseau
+jeu-fraude p arnaques 1 5 appel,virement
+jeu-mot d comptes 1 3 - ap
 `.trim().split('\n').forEach(l => { const [id, f, th, lv, min, tg, ap] = l.split(' '); F[id] = {f, th, lv: +lv, min: +min, tg: tg === '-' ? [] : tg.split(','), ap: ap === 'ap'}; });
 /* fiches mémo : [titre, sous-titre] FR et EN, repris de memo.js ; ART : article dont la fiche reprend l'essentiel (lien « Fiche mémo de cet article », lot F5) */
 const MEMO = {
@@ -118,6 +120,8 @@ CY.LV = n => t('LV')[n - 1] || '';
 CY.minOf = minOf;
 CY.durTxt = id => { const m = minOf(id); return m ? t(m.about ? 'dAbout' : 'dMin')(m.n) : ''; };
 CY.REL = REL;
+/* lot F7 : jeux à deux (duo, deux écrans) ou en défi par lien ; sinon solo */
+CY.PLAY = {'jeu-fraude': 'duo', 'jeu-phishing': 'defi'};
 /* fiche mémo d'un article (lot F5 : memo.js n'est plus chargé sur les articles) */
 CY.ficheOf = id => Object.keys(ART).find(k => ART[k] === id) || '';
 /* onglets de Lire (styles : v2/coque.css) */

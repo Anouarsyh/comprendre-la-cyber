@@ -9,7 +9,7 @@
    navigateur seulement. Rien n'est envoyé.
    ========================================================= */
 {
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG;
 const BK = 'cyber-motsmeles';
 /* tailles : côté de la grille, nombre de mots, directions permises (→, ↓, puis ↘, puis ↗) */
@@ -50,42 +50,13 @@ const WORDS = {
   ['ATTAQUE', 'chaine-attaque', 'Chaîne d’attaque : les étapes d’une attaque, de la reconnaissance à l’objectif final.']
  ],
 /*/FR*/
- en: [
-  ['FIREWALL', 'pare-feu', 'Firewall: a filter that allows or blocks connections according to rules.'],
-  ['ENCRYPTION', 'chiffrement', 'Encryption: making data unreadable without the right key.'],
-  ['HASHING', 'hachage', 'Hashing: a short fingerprint computed from some data, with no way back.'],
-  ['PHISHING', 'phishing', 'Phishing: a fake message posing as a trusted source to steal access or money.'],
-  ['SMISHING', 'smishing', 'Smishing: phishing by text message, often with a fake parcel or fine.'],
-  ['MALWARE', 'malware', 'Malware: any program designed to cause harm, spy or take control.'],
-  ['BOTNET', 'botnet', 'Botnet: thousands of infected devices controlled remotely.'],
-  ['RANSOMWARE', 'rancongiciel', 'Ransomware: a program that encrypts files and demands a ransom.'],
-  ['PATCH', 'correctif', 'Patch: the update that closes a known flaw.'],
-  ['EXPLOIT', 'exploit', 'Exploit: the code or technique that takes advantage of a flaw.'],
-  ['DEEPFAKE', 'deepfake', 'Deepfake: a voice or video made by AI to imitate a real person.'],
-  ['PASSKEY', 'passkey', 'Passkey: signing in without a password, with a key kept by your device.'],
-  ['ENTROPY', 'entropie', 'Entropy: a measure, in bits, of how hard a secret is to guess.'],
-  ['COOKIE', 'cookie', 'Cookie: a small file kept by the browser, for example to keep you signed in.'],
-  ['DMARC', 'dmarc', 'DMARC: a domain’s rule for emails that fail the SPF and DKIM checks.'],
-  ['DKIM', 'dkim', 'DKIM: a signature added to each email by the sending domain.'],
-  ['HSTS', 'hsts', 'HSTS: a header that forces the browser to always use HTTPS.'],
-  ['CVSS', 'cvss', 'CVSS: a 0 to 10 score of a flaw’s technical severity.'],
-  ['EPSS', 'epss', 'EPSS: the likelihood that a flaw will be exploited in the next 30 days.'],
-  ['DDOS', 'ddos', 'DDoS: flooding a service with requests from many machines to knock it offline.'],
-  ['GDPR', 'rgpd', 'GDPR: the European regulation on personal data protection.'],
-  ['RISK', 'risque', 'Risk: what could go wrong, with its likelihood and impact.'],
-  ['REGISTER', 'registre', 'Risk register: the list of tracked risks, with their owner and treatment.'],
-  ['INCIDENT', 'incident', 'Incident: an event that compromises or threatens the security of a system or data.'],
-  ['ZERODAY', 'zero-day', 'Zero-day: a flaw exploited before a patch exists.'],
-  ['CAESAR', 'cesar', 'Caesar cipher: shifting each letter by the same number of places in the alphabet.'],
-  ['SPOOFING', 'usurpation', 'Spoofing: pretending to be someone else, for example with a fake sender address.'],
-  ['KILLCHAIN', 'chaine-attaque', 'Kill chain: the steps of an attack, from reconnaissance to the final goal.']
- ]
+ get en(){ const x = CY.ENG && CY.ENG.motsmeles; return x && x.WORDS || this.fr; }
 };
 
 const T = {
 /*FR*/
  fr: {
-  kick:'Jeu de détente', title:'Mots mêlés cyber',
+  title:'Mots mêlés cyber',
   lead:'Des mots du glossaire se cachent dans la grille. Touchez la première lettre d’un mot, puis la dernière : chaque mot trouvé affiche sa définition.',
   size:'Taille de la grille', sizes:{8:'8 × 8', 10:'10 × 10', 12:'12 × 12'},
   sizeD:{8:'8 mots, de gauche à droite ou de haut en bas.', 10:'10 mots, aussi en diagonale vers le bas.', 12:'12 mots, aussi en diagonale vers le haut.'},
@@ -103,24 +74,7 @@ const T = {
   note:'Les mots et leurs définitions viennent du glossaire du site. Le record reste dans votre navigateur.'
  },
 /*/FR*/
- en: {
-  kick:'Just for fun', title:'Cyber word search',
-  lead:'Words from the glossary are hidden in the grid. Tap the first letter of a word, then the last: each word you find shows its definition.',
-  size:'Grid size', sizes:{8:'8 × 8', 10:'10 × 10', 12:'12 × 12'},
-  sizeD:{8:'8 words, left to right or top to bottom.', 10:'10 words, also diagonally downwards.', 12:'12 words, also diagonally upwards.'},
-  grid:'Letter grid', found:'Words found', toFind:'Words to find', time:'Time', best:'Best', none:'none', fresh:'New grid',
-  keys:'With the keyboard: arrow keys to move, Space on the first letter and then on the last.',
-  cell:(c, r, k) => `${c}, row ${r}, column ${k}`, cellFound:'found', cellStart:'start chosen',
-  start:(c, r, k) => `Start: ${c}, row ${r}, column ${k}. Now choose the last letter of the word.`,
-  cancel:'Selection cancelled.', miss:w => `No word from the list here (${w}). Choose a new first letter.`,
-  line:'Choose a letter on the same row, the same column or a diagonal.',
-  hit:(w, d, n, t) => `Found: ${w}. ${d} ${n} of ${t}.`,
-  defsT:'Definitions of the words found', defsNone:'Definitions appear here as you find the words.', gl:'See it in the glossary',
-  win:(s, n) => `Well done: all ${n} words in ${s}.`, newBest:'New best time for this size!',
-  sec:s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`,
-  glAll:'Open the full glossary',
-  note:'The words and their definitions come from the site’s glossary. Your best time stays in your browser.'
- }
+ get en(){ const x = CY.ENG && CY.ENG.motsmeles; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
 const sep = () => L() === 'fr' ? ' : ' : ': ';
@@ -166,7 +120,7 @@ const elapsed = () => t0 ? Math.round(((tEnd || Date.now()) - t0) / 1000) : 0;
 function fresh(s){ if (s) size = s; G = place(size); anchor = null; focus = [0, 0]; t0 = 0; tEnd = 0; newBest = false; lang = L(); }
 
 function view(){
-  return head(g('kick'), g('title'), g('lead'), 'jeu-mots-meles') + `<div class="wrap game-wrap mm-game" style="padding-bottom:56px">
+  return CY.gpage('jeu-mots-meles', g('title'), g('lead'), `<div class="wrap game-wrap mm-game">
   <div class="mm-size" role="group" aria-label="${g('size')}">${Object.keys(SIZES).map(k => `<button type="button" class="alt" data-size="${k}" aria-pressed="${+k === size}">${g('sizes')[k]}</button>`).join('')}</div>
   <p class="note mm-size-d" id="mm-size-d">${g('sizeD')[size]}</p>
   <div class="tally mm-tally"><div><b id="mm-n">0 / 0</b><span>${g('found')}</span></div><div><b id="mm-tm">0 s</b><span>${g('time')}</span></div><div><b id="mm-best">–</b><span>${g('best')}</span></div><button type="button" class="alt" id="mm-new">${g('fresh')}</button></div>
@@ -175,7 +129,7 @@ function view(){
   <h2 class="mm-h">${g('defsT')}</h2><ol class="mm-defs" id="mm-defs"></ol><p class="mm-msg" id="mm-msg" aria-live="polite"></p></div></div>
   <p class="sr" id="mm-live" aria-live="assertive" aria-atomic="true"></p>
   <div class="btns" style="margin-top:18px"><a class="btn alt" href="#glossaire">${g('glAll')}</a></div>
-  <p class="note">${g('note')}</p></div>`;
+  <p class="note">${g('note')}</p></div>`);
 }
 function label(r, c){
   const ch = G.grid[r][c], on = G.words.some(x => x.found && x.cells.some(p => p[0] === r && p[1] === c));
@@ -234,6 +188,7 @@ function pick(r, c){
     if (newBest){ const rec = records(); rec[size] = s; store.set(BK, rec); }
     drawSide(); tick();
     const m = $('#mm-msg'); if (m) m.innerHTML = `<strong>${g('win')(g('sec')(s), tot)}</strong>${newBest ? ' ' + g('newBest') : ''}`;
+    CY.gend({s: g('sec')(s), msg: g('win')(g('sec')(s), tot), again: '#mm-new'});
     say(g('hit')(hit.w, hit.d, n, tot) + ' ' + g('win')(g('sec')(s), tot) + (newBest ? ' ' + g('newBest') : ''));
     return;
   }

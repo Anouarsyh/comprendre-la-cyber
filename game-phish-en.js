@@ -1,0 +1,130 @@
+/* Jeu « Phishing ou pas ? » : textes et cas en anglais (lot F7 : une seule langue chargée, balise data-lang de index.html ; le code est dans
+   game-phish.js). Cas, explications et indices repris tels quels de game-phish.js : aucune donnée changée. */
+if (window.CY) (CY.PHX = CY.PHX || {}).en = {
+TX: {
+  modeL:'Level', modes:{deb:'Beginner', pro:'Pro'},
+  modeD:{deb:'Everyday life: emails, text messages, QR codes and approval requests on your phone.', pro:'At work: app consent, two-factor notifications, suppliers, fake support and fake call-backs.'},
+  kind:{mail:'Email', sms:'Text message', qr:'QR code', mfa:'Two-factor notification', oauth:'App access request', chat:'Instant message', page:'Web page'},
+  smsFrom:'Text from', qrSees:'When you scan it, your phone offers to open:', ctx:'Context:',
+  mfaTitle:'Sign-in request', mfaQ:'Are you trying to sign in?', mfaOk:'Approve', mfaNo:'Deny',
+  oaTitle:'An app is asking for access to your account', oaPub:'Publisher', oaWants:'It will be able to:', oaAllow:'Accept', oaDeny:'Cancel',
+  fakeBtn:'(picture: the buttons cannot be clicked)',
+  wasPh:'it was a trap', tip:'Good habit:', clueSr:n => `Clue ${n}, highlighted in the message:`,
+  good:'Good score. Reread the explanations for the messages you missed.', end:n => `${n} messages, including texts, a QR code and an approval request: traps don’t only come by email.`,
+  toPro:'Try the Pro level', toDeb:'Back to the Beginner level', xray:'X-ray a suspicious email',
+  src:'Sources: Cybermalveillance.gouv.fr (smishing, quishing), CISA (MFA fatigue, 2022; phishing guidance, 2023).',
+  of:(a, b, s) => `Message ${a} of ${b} · score ${s}`,
+  th:'Practise by topic', ths:{all:'All the messages of the level', mail:'Emails', sms:'Texts and messaging apps', qr:'QR codes', mfa:'Approvals and access requests', page:'Web pages'}, thOf:n => `${n} messages, from both levels`,
+  dest:'Where this link goes (fictional address):', destH:'The name before the first “/” tells you whose site the link really leads to: compare it with the sender.', link:'see where this link goes', linkTip:'Tap or hover over a link in the message to see where it goes, without opening it.',
+  errs:'Your mistakes to replay', honest:'Spotting a fake message helps, but the rule that protects you is to check through another channel.',
+  defi:'Challenge a friend', defiL:'Challenge link, to send to a friend', copy:'Copy the link', copied:'Link copied.', copyNo:'Automatic copy unavailable: the link is selected, copy it with Ctrl + C.',
+  defiIn:(s, n, m) => `Challenge received: a friend scored ${s} out of ${n} (${m}). Now play the same game.`,
+  defiSafe:'This link only holds the game’s name, the game played and that score: no name, nothing else, and nothing is sent. Unverified score: it is a friendly challenge.',
+  defiOut:h => `Before opening a challenge link, check that it starts with ${h}.`, defiCmp:(a, b, n) => `You: ${a} out of ${n} · your friend: ${b} out of ${n}.`, defiBad:'This challenge link is not valid: the usual game starts.'
+},
+NEW: {
+  deb: [
+   {kind:'sms', de:'07•• ••• ••• (unknown number)', objet:'Text received at 08:14', corps:'Delivery: your parcel could not be delivered. A redelivery fee of €1.99 must be paid before tonight: <span class="fake">delivery-tracking.example.com/xk2</span>', piege:true,
+    why:['A small amount to pay through a link: the goal is your card number, not €1.99.','The message comes from an unknown mobile number, with no specific carrier name.','A carrier does not ask for fees by text with a shortened or unknown link: track the parcel from the website or app you know.'],
+    tip:'In France, forward the text to 33700 (a free service); many countries have a similar reporting number. Then delete it.'},
+   {kind:'qr', de:'Sticker on a parking meter', objet:'“Pay without coins: scan here”', corps:'A “Quick payment” sticker has been stuck on the parking meter, over the usual instructions.', url:'parking-payment.example.net/city', piege:true,
+    why:['Fake QR codes are stuck on parking meters and charging stations to lead to a fake payment site.','The sticker covers the official instructions: a sign that it was added.','The address shown is neither the town’s nor the official parking app’s.'],
+    tip:'Read the address offered before opening it. If in doubt, pay at the machine or in the official app.'},
+   {kind:'mfa', de:'CloudNote authenticator app', objet:'Notification at 02:47', meta:[['Account','you@example.example'],['Location','Unknown country'],['Device','Unknown browser'],['Request','4th request in 3 minutes']],
+    ctx:'You were asleep: you weren’t trying to sign in anywhere.', piege:true,
+    why:['If you aren’t signing in, the request comes from someone else: they probably already have your password.','Several requests in a row is “MFA fatigue”: the attacker hopes for an “Approve” by mistake or out of weariness.','Deny, then change your password from the usual app or website.'],
+    tip:'If you can, turn on entering a number shown on screen (“number matching”) or a passkey: a simple “Approve” is no longer enough.'},
+   {kind:'sms', de:'Atlas Bank', objet:'Text received at 19:02', corps:'Atlas Bank: a payment of €849.00 is in progress on your card. If you did not make it, call our fraud team immediately on 0X XX XX XX XX (number hidden in this game).', piege:true,
+    why:['This is the “fake bank adviser” scam: the number leads to a fraudster who will have you “cancel” the fraud… by approving their transactions.','The sender name of a text can be spoofed: it does not prove that the bank sent it.','Fear of a large payment pushes you to call without checking.'],
+    tip:'Call the number on the back of your card or use your bank’s app. Your bank will never ask you to approve a transaction to “cancel” another one.'},
+   {kind:'sms', de:'CloudNote', objet:'Text received at 10:31', corps:'CloudNote: your sign-in code is 482913. It expires in 10 minutes. Don’t share it with anyone: we will never ask you for it.', ctx:'You have just typed your password on the CloudNote website, which you opened yourself.', piege:false,
+    why:['You were expecting this code: you have just asked to sign in.','There is no link, no request for money, and the message reminds you not to share the code.','If you ever get this code without asking for it, someone has your password: change it.'],
+    tip:'Never give this code to anyone who calls or writes to you, even if they say they are customer service.'}
+  , {kind:'mail', de:'Tax Office <refunds@tax-refund-online.example.net>', objet:'Your tax refund', corps:'Hello,\n\nYou are entitled to a tax refund. To receive it, enter your card number here: <span class="fake">tax-refund-online.example.net/form</span>\n\nWithout a reply by 31 December, it will be cancelled.', piege:true,
+    why:['Nobody needs your card to pay you money: the form wants to steal it.','The domain is not the tax office’s.','Good news, a deadline, a threat of loss: all to make you act without checking.'],
+    tip:'Type the official tax website address yourself to check.'},
+   {kind:'sms', de:'RapidoParcel', objet:'Text received at 11:20', corps:'RapidoParcel: your parcel from Harbour Books arrives tomorrow between 9 am and 1 pm. Nothing to pay. Tracking: <span class="fake">rapidoparcel.example/track</span>', ctx:'Yesterday you ordered a book from Harbour Books; its confirmation email names RapidoParcel and this tracking site.', piege:false,
+    why:['You are expecting this parcel, from this carrier.','No payment, no code, no urgency.','The tracking site is the one the shop gave.'],
+    tip:'If in doubt, track the parcel from your account on the shop’s website.'},
+   {kind:'page', de:'free-pdf-convert.example (site found through a search)', objet:'Are you human?', corps:'After the “I’m not a robot” box, the page shows:\n“To finish verifying: 1. Windows key + R. 2. Ctrl + V (the code has been copied for you). 3. Enter.”\n\n[command hidden in this game]', piege:true,
+    why:['No real anti-robot check makes you open your computer’s Run window.','The copied “code” is a command: pasting it and pressing Enter runs the attacker’s program yourself.','An unknown site, found through a search.'],
+    tip:'Close the tab without pasting anything. If it’s done: disconnect the device from the internet, tell IT support, change your passwords from another device.'}
+  ],
+  pro: [
+   {kind:'oauth', de:'Page opened from a “Document to sign” email', objet:'PDF Signature Express', pub:'Unverified publisher', perms:['Read, change and send your emails','Read your contacts','Keep access when you are not signed in'],
+    ctx:'You clicked “Open the document” in an email from an external sender. The sign-in page was the real one, your company’s; then this request appeared.', piege:true,
+    why:['This is “consent phishing”: no need to steal your password, the app itself asks for lasting access to your mailbox.','A signing tool has no reason to read and send your emails or keep access while you are signed out.','“Unverified publisher” and a link that came in an external email: two warning signs.'],
+    tip:'Cancel and tell the security team. For admins: limit user consent to verified publishers and have other requests approved.'},
+   {kind:'chat', de:'“IT Support” (external account)', objet:'Instant message at 06:14', corps:'Hello, IT support here. We are migrating your account this morning: you will get several approval requests on your phone. Please approve the next one to finish the migration.', ctx:'Your phone has just shown five sign-in requests in a row, while you weren’t signing in to anything.', piege:true,
+    why:['A flood of notifications, then fake support asking you to approve: this is MFA fatigue with a touch of social engineering.','Support never asks you to approve a sign-in you didn’t start.','The message comes from an account outside the company, at an unusual time.'],
+    tip:'Deny every request, report them to the security team through a known channel, and change your password: it is probably compromised.'},
+   {kind:'mfa', de:'Company authenticator app', objet:'Notification at 09:03', meta:[['Account','you@company.example'],['Location','Your town, company network'],['Application','Intranet'],['Number to enter','The one on your screen: 47']],
+    ctx:'You have just opened the intranet yourself and typed your password; the sign-in screen shows the number 47.', piege:false,
+    why:['You started the sign-in, just now, from your computer.','The location and the application match what you are doing.','Entering the number shown on screen (“number matching”) stops you approving someone else’s sign-in by reflex.'],
+    tip:'The habit stays the same: only approve what you have just started yourself.'},
+   {kind:'qr', de:'“Account Security” email <security@company-accounts.example.net>', objet:'Your two-factor authentication expires today', corps:'To avoid your account being locked, scan this QR code with your phone and confirm your identity before 5 pm.', url:'mfa-reactivation.example.net/login', piege:true,
+    why:['A QR code in an email is often used to get past filters: the email gateway cannot read the link, and a personal phone is less protected.','The sender’s domain and the QR code’s domain are not the company’s.','The urgency (“today”, “locked”) is a classic lever.'],
+    tip:'Don’t scan a QR code received by email to sign in. Report the message with your email’s report button.'},
+   {kind:'mail', de:'Office Supplies Plus Accounts <accounts@officesupplies-plus.example>', objet:'Change of our bank details', corps:'Hello,\n\nFollowing a change of bank, please use our new bank details (attached) from today to pay invoice F-2026-118 for €14,380, due on Friday.\n\nKind regards,\nAccounts team', pj:'New_bank_details.pdf', ctx:'This supplier is real and the address is theirs, already used in your exchanges.', piege:true,
+    why:['This is bank-detail change fraud: the supplier’s mailbox may have been hacked, so the exact address proves nothing.','The request comes just before a due date, for a large amount.','Such a change is always checked by phone, on a number you already know (not the one in the message), and goes through a second approval.'],
+    tip:'Procedure: call the supplier back on a reference number, have a second person approve, and take extra care with the first transfer.'},
+   {kind:'mail', de:'GeoSecurity Plus <billing@geosecurity-plus.example.com>', objet:'Renewal confirmation: €399.99', corps:'Your annual GeoSecurity Plus subscription has been renewed automatically. Amount charged: €399.99.\n\nIf you did not make this renewal, call our cancellation team within 24 hours on 0X XX XX XX XX (number hidden in this game).', ctx:'Your company has never used this service.', piege:true,
+    why:['This is “call-back phishing”: no link or attachment to block, only a phone number. On the phone, a fake adviser will have you install a remote-access tool.','A subscription nobody knows about, with a short deadline to react.','The goal is to make you call yourself, which builds trust.'],
+    tip:'Don’t call. Check with accounts and report the message to the security team.'},
+   {kind:'sms', de:'IT-INFO', objet:'Text received at 07:55', corps:'IT: your VPN access will be disabled tonight following the security update. Sign in again here to keep it: <span class="fake">company-vpn-update.example.com</span>', piege:true,
+    why:['The sender name of a text (“IT-INFO”) is easy to fake.','The link is not a company domain, and IT does not ask you to sign in again by text.','The threat of being cut off tonight pushes you to act fast.'],
+    tip:'Don’t click, and check on the intranet or with support through a known channel.'},
+   {kind:'mail', de:'IT Department <it@company.example>', objet:'Email maintenance on Saturday, 8 am to noon', corps:'Hello,\n\nEmail maintenance will take place on Saturday from 8 am to noon. The service may be interrupted for a few minutes.\n\nYou don’t need to do anything. Details are on the intranet, under IT.\n\nThe IT team', ctx:'This maintenance was announced at the last team meeting.', piege:false,
+    why:['The sender uses the company’s usual domain and the content confirms an announcement already made.','No link, no attachment, no action requested.','It points to the intranet you know, without an address to type.'],
+    tip:'Even a legitimate message never needs to ask for your password.'},
+   {kind:'mail', de:'Ines, project manager <ines.project@company.example>', objet:'Minutes of yesterday’s meeting', corps:'Hello all,\n\nAs agreed yesterday, here are the minutes of the kick-off meeting. They are in the project’s shared space on the intranet: <span class="fake">intranet.company.example/projects/kickoff</span>\n\nHave a good day,\nInes', ctx:'Ines announced these minutes at the end of the meeting.', piege:false,
+    why:['An expected message from a known colleague, on the company domain.','The link goes to the usual intranet, with no unexpected sign-in page.','No urgency, no amount, no executable attachment.'],
+    tip:'If in doubt about a link, use your bookmarks or the intranet rather than the email.'}
+  , {kind:'mail', de:'Payroll <payroll@hr-staff-portal.example.com>', objet:'Payroll closes tonight', corps:'Hello,\n\nTo make sure your salary is paid on time, sign in to the portal before tonight and confirm your bank details: <span class="fake">hr-staff-portal.example.com/sign-in</span>', ctx:'Your company uses company.example; payroll is handled in the intranet.', piege:true,
+    why:['The domain is not the company’s.','The fake portal steals your password, then your bank details are replaced to divert your salary.','A believable end-of-month urgency.'],
+    tip:'Open the HR portal from the intranet or your bookmarks, and report the message.'},
+   {kind:'chat', de:'Recruiter “Quarvelle” (recent account)', objet:'Professional network, 21:40', corps:'Hi! Well-paid security engineer role at Quarvelle. Short technical test: download the project and run it on your work computer. <span class="fake">quarvelle-hiring.example.net/test.zip</span>', ctx:'You haven’t applied anywhere.', piege:true,
+    why:['Running a stranger’s project means running their code: stolen passwords, sessions, access.','Recent account, flattering pitch you didn’t ask for: the fake recruitment scenario aimed at technical profiles.','Your work computer is the one with the most access.'],
+    tip:'Never run a stranger’s code. Check the company through its official website and report the account.'},
+   {kind:'mail', de:'IT Department <support@company.example>', objet:'Ticket INC-4821: access approved', corps:'Hello,\n\nYour request for access to the accounting tool (ticket INC-4821, opened this morning) is approved. The tool appears in your usual app portal. Nothing else to do.', ctx:'You opened this ticket yourself this morning.', piege:false,
+    why:['It answers your own request, with the right number.','Company domain; no link, no attachment, no password.','It points to a portal you know.'],
+    tip:'An “access approved” you didn’t ask for, or with a sign-in link: report it.'}
+  ]
+},
+HL: {
+  mail: [
+   ['-verification', 'within 24 hours.', 'confirm your login details'],
+   ['hr@company.example', '@body', 'the usual intranet'],
+   ['€12.90', 'Your parcel no.', 'parcelexpress-delivery.example.info'],
+   ['Urgent and confidential', 'personal-mail.example', 'make a transfer'],
+   ['If this was you, you don’t need to do anything.', 'open the CloudNote app', 'accounts.cloudnote.example'],
+   ['@pj', 'A document has been shared with you.', 'docs-cloudnote-share.example.com'],
+   ['cornpany', 'Validate your account', 'New messages will be rejected.'],
+   ['because you joined our club', '@body', 'unsubscribe link']
+  ],
+  deb: [
+   ['€1.99', '@de', '@url'],
+   ['@de', 'over the usual instructions', '@url'],
+   ['@ctx', '4th request in 3 minutes', '@btns'],
+   ['call our fraud team immediately', '@de', '€849.00'],
+   ['@ctx', 'Don’t share it with anyone', 'your sign-in code is 482913']
+  , ['card number', '@url', 'it will be cancelled'],
+   ['@ctx', 'Nothing to pay.', '@url'],
+   ['Windows key + R.', 'the code has been copied for you', '@de']
+  ],
+  pro: [
+   ['@perms', '@subj', 'Unverified publisher'],
+   ['@ctx', 'Please approve the next one', '@de'],
+   ['@ctx', 'Your town, company network', 'The one on your screen'],
+   ['scan this QR code', 'company-accounts.example.net', 'before 5 pm'],
+   ['our new bank details', 'due on Friday', '@pj'],
+   ['call our cancellation team', '@ctx', '0X XX XX XX XX'],
+   ['@de', '@url', 'will be disabled tonight'],
+   ['it@company.example', 'You don’t need to do anything.', 'Details are on the intranet'],
+   ['ines.project@company.example', '@url', '@body']
+  , ['@de', 'confirm your bank details', 'before tonight'],
+   ['download the project and run it', '@de', 'on your work computer'],
+   ['ticket INC-4821, opened this morning', 'support@company.example', 'your usual app portal']
+  ]
+}
+};

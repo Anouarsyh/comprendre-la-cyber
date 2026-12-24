@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612241600'; /* lot F3b, puis F4, F5 et F6 : nouvelle version */
+const VER = '202612241900'; /* lot F3b, puis F4, F5, F6 et F7 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -92,8 +92,9 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
   ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(t); }),
     '1 parts FR et EN des fiches (mots-clés, résultats, textes des catalogues) : seulement dans la langue affichée, avec les catalogues et la palette');
   ok(/type="text\/x-lazy"/.test(cat) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(cat) && /data-css="v2\/catalogue\.css"/.test(cat), '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
-  /* lot F6 : l'outil Vulnérabilités refait n'utilise plus CYCLE ni BACKLOG : data-pratique.js ne sert plus qu'aux deux jeux */
-  ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="(outil-vulns )?jeu-phishing jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');
+  /* lot F6 : l'outil Vulnérabilités refait n'utilise plus CYCLE ni BACKLOG : data-pratique.js ne sert plus qu'aux deux jeux ;
+     lot F7 : les emails de Phishing sont dans game-phish-fr.js, data-pratique.js ne sert plus qu'à la chaîne d'attaque */
+  ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="(outil-vulns )?(jeu-phishing )?jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');
   ok(/data-routes="glossaire article-\*"/.test(tagOf('glossaire.js')), '1 glossaire.js n\'est plus chargé sur #articles (l\'onglet « Glossaire » remplace le bandeau)');
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]);
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(rd('404.html')).length > 0 && vs(rd('404.html')).every(v => v === VER), `1 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(rd('404.html')).length})`);

@@ -10,6 +10,7 @@
    - hub, pied de page, recherche et page Confidentialité ; aucune requête réseau, aucune erreur JavaScript. */
 import { ROOT as SITE_ROOT, siteUrl, seeded } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import vm from 'vm';
 import fs from 'fs'; import path from 'path';
 const ROOT = SITE_ROOT;
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -101,10 +102,10 @@ for (const lang of ['fr', 'en']) {
   ok($$('.vf-mode [data-mode]').length === 2 && $('.vf-mode [data-mode="perso"]').getAttribute('aria-pressed') === 'true', `${lang} 2 deux niveaux, Vie perso par défaut`);
   ok($$('#vf .vf-b').length === 4 && $$('#vf .vf-b').every((b, i) => b.getAttribute('aria-keyshortcuts') === String(i + 1)), `${lang} 2 quatre décisions, touches 1 à 4`);
   ok(!$('#vf .vf-card a[href]'), `${lang} 2 aucun lien cliquable dans le message`);
-  /* données : 14 scénarios par niveau, mêmes réponses dans les deux langues, contenu fictif */
-  const src = fs.readFileSync(path.join(ROOT, 'game-verif.js'), 'utf8');
-  const S = w.eval(`(() => { ${src.match(/const S = \{[\s\S]*?\n\};/)[0]} return S; })()`);
-  ok(['perso', 'travail'].every(m => S.fr[m].length === 14 && S.en[m].length === 14 && S.fr[m].every((x, i) => x.a === S.en[m][i].a && x.ch === S.en[m][i].ch && x.leg === S.en[m][i].leg && String(x.ok) === String(S.en[m][i].ok))), `${lang} 2 14 scénarios par niveau, mêmes réponses FR/EN`);
+  /* données : 16 scénarios par niveau, mêmes réponses dans les deux langues, contenu fictif */
+  /* lot F7 : scénarios dans game-verif-fr.js et game-verif-en.js (une langue chargée à la fois) ; lus ici tous les deux */
+  const S = (() => { const c = { window: {}, CY: {} }; c.window.CY = c.CY; vm.runInNewContext(['game-verif-fr.js', 'game-verif-en.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n'), c); return { fr: c.CY.VFX.fr.S, en: c.CY.VFX.en.S }; })();
+  ok(['perso', 'travail'].every(m => S.fr[m].length === 16 && S.en[m].length === 16 && S.fr[m].every((x, i) => x.a === S.en[m][i].a && x.ch === S.en[m][i].ch && x.leg === S.en[m][i].leg && String(x.ok) === String(S.en[m][i].ok))), `${lang} 2 16 scénarios par niveau, mêmes réponses FR/EN`);
   const all = [...S.fr.perso, ...S.fr.travail, ...S.en.perso, ...S.en.travail];
   ok(['run', 'call', 'dual', 'report'].every(k => all.some(x => x.a === k)) && all.every(x => x.why.length > 60 && x.les.length > 40 && x.m.length >= 2), `${lang} 2 chaque décision est la bonne au moins une fois ; chaque scénario est expliqué`);
   const txt = all.map(x => [x.t, x.from, ...x.m, x.why, x.les].join(' ')).join(' ');
@@ -202,8 +203,9 @@ for (const lang of ['fr', 'en']) {
   /* ---------- 5. Mémoire et « Détente » ---------- */
   await go('jeu-memoire');
   ok(loaded('game-memoire.css') && $$('#memo .mc .mc-in .f').length === 32, `${lang} 5 Mémoire : game-memoire.css chargé, cartes à retourner (.mc-in)`);
-  const kick = $$('#main .kicker').map(k => k.textContent.trim());
-  ok(kick.includes(FR ? 'Jeu de détente' : 'Just for fun') && !/Divertissement/.test($('#main').textContent), `${lang} 5 kicker : ${kick.join(' | ')}`);
+  /* lot F7 : gabarit des jeux (v2/jeu.js) : le format est la première puce de l'en-tête, plus un surtitre .kicker */
+  const kick = $$('#main .kicker, #main .c-g7-fmt').map(k => k.textContent.trim());
+  ok(kick.includes(FR ? 'Jeu de détente' : 'Just for fun') && !/Divertissement/.test($('#main').textContent), `${lang} 5 format affiché : ${kick.join(' | ')}`);
   const css = fs.readFileSync(path.join(ROOT, 'game-memoire.css'), 'utf8');
   ok(/rotateY\(180deg\)/.test(css) && /preserve-3d/.test(css) && /prefers-reduced-motion:reduce\)\{[\s\S]*transform:none/.test(css), `${lang} 5 retournement 3D CSS, désactivé avec « moins de mouvement »`);
 

@@ -382,7 +382,9 @@ note('1 et 4 : gabarit R4 remplacé au lot F5 (modèle v2) : structure et contra
      data.js doit être le début exact de l'ancien fichier (articles inchangés) et ces données s'y retrouver mot pour mot */
   /* lot F6 : data-en.js reçoit à la fin les libellés anglais de l'interface (EN_UI, chargés seulement en anglais) ;
      l'ancien fichier doit en être le début exact (articles inchangés) */
-  const same = (f, i) => f === 'data-en.js' ? rd(f).startsWith(base[i]) && /\nconst EN_UI = \{/.test(rd(f).slice(base[i].length)) : f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && rd('data-pratique.js').includes(base[i].slice(cut + 1).trimEnd()); })();
+  const same = (f, i) => f === 'data-en.js' ? rd(f).startsWith(base[i]) && /\nconst EN_UI = \{/.test(rd(f).slice(base[i].length)) : f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && phOut(base[i].slice(cut + 1).trimEnd()); })();
+  /* lot F7 : les emails français de « Phishing ou pas ? » (PHISH) sont sortis de data-pratique.js, tels quels, dans game-phish-fr.js */
+  const phOut = old => { const m = old.match(/const PHISH = \[\n([\s\S]*?)\n\];\n\n/); return !!m && rd('data-pratique.js').includes(old.replace(m[0], '')) && rd('game-phish-fr.js').includes(m[1]); };
   if (base.every(Boolean)) ok(files.every(same), `2 data.js (articles), data-pratique.js, data-en.js et extras.js identiques à main ${BASE} : aucun texte d'article modifié`);
   else note(`2 historique git absent : comparaison avec main ${BASE} non faite (qa/f5-check.mjs compare le texte rendu aux données)`);
 }

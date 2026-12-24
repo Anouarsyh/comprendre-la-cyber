@@ -14,7 +14,7 @@
    Les textes du jeu sont dans ui-text.js, les étapes dans data.js (CHAIN).
    ========================================================= */
 {
-const {$, esc, head, t, D} = CY;
+const {$, esc, t, D} = CY;
 const L = () => CY.LANG;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -49,18 +49,7 @@ const TX = {
   walls:n => n ? `${n} mur${n > 1 ? 's' : ''} de défense dressé${n > 1 ? 's' : ''}.` : 'Aucun mur de défense pour l’instant.'
  },
 /*/FR*/
- en: {
-  mapT:'The business map', mapL:'Each good defence puts up a wall where it acts. The attack stops at the first wall on its path.',
-  zones:{inet:'Internet', dmz:'Exposed zone', off:'Offices', srv:'Servers'},
-  nodes:{atk:'Attacker', arm:'Attacker’s workshop', c2:'Command server', web:'Public website', mail:'Mail', pc:'Accounts PC', boot:'PC start-up', data:'Data'},
-  view:'Map display', flat:'Simple view', d3:'3D view', pause:'Pause', no3d:'3D view not available on this device: the diagram shows the same thing.',
-  loadNote:kb => `The 3D view downloads about ${kb} KB, only once.`, loading:'Loading the 3D view…',
-  fail:'The 3D view could not be shown: back to the simple view.', offline:'Offline: the 3D view is not saved yet. The diagram is still available.',
-  help:'Drag to turn the model, or use the arrow keys when it is selected.',
-  sceneLbl:'3D model of the business. Arrow keys turn the view.',
-  st:{start:'The attack has not started.', go:n => `The attack has passed ${n} step${n > 1 ? 's' : ''} out of 7.`, stop:(n, e) => `The attack is stopped at step ${n} (${e}).`, end:'The attack reached the data.'},
-  walls:n => n ? `${n} defence wall${n > 1 ? 's' : ''} up.` : 'No defence wall yet.'
- }
+ get en(){ const x = CY.ENG && CY.ENG.chaine; return x && x.TX || this.fr; }
 };
 const s = (k, ...a) => { const v = TX[L()][k]; return typeof v === 'function' ? v(...a) : v; };
 
@@ -138,14 +127,14 @@ function mapUpdate(){
 
 /* ---------- le jeu (inchangé, repris de app.js) ---------- */
 function viewChain(){
-  return head(t('chK'), t('chT'), t('chL'), 'jeu-attaque') + `<div class="wrap gc-wrap" style="padding-bottom:48px"><div class="gc-play" id="cg"></div>
+  return CY.gpage('jeu-attaque', t('chT'), t('chL'), `<div class="wrap gc-wrap"><div class="gc-play" id="cg"></div>
   <aside class="gc-map" aria-labelledby="gc-h"><div class="gc-map-h"><h2 id="gc-h">${s('mapT')}</h2>
    <div class="gc-view" id="gc-view" role="group" aria-label="${s('view')}"${webgl() ? '' : ' hidden'}><button type="button" data-v="2d" aria-pressed="true">${s('flat')}</button><button type="button" data-v="3d" aria-pressed="false" aria-describedby="gc-kb">${s('d3')}</button><button type="button" id="gc-pause" aria-pressed="false" hidden>${s('pause')}</button></div></div>
    <p class="small muted gc-lead">${s('mapL')}</p>
    <div class="gc-stage" id="gc-stage"><div class="gc-flat" id="gc-flat"></div></div>
    <p class="gc-cap" id="gc-cap" aria-live="polite"></p>
    <p class="small muted" id="gc-kb">${webgl() ? s('loadNote', KB) : s('no3d')}</p><p class="small muted" id="gc-help" hidden>${s('help')}</p><p class="small" id="gc-msg" role="status"></p>
-  </aside></div>`;
+  </aside></div>`);
 }
 function drawChain(){
   const C = D().CHAIN;
@@ -156,6 +145,7 @@ function drawChain(){
     /* l’armement se passe chez l’attaquant : la bonne réponse y est juste, mais elle n’arrête pas l’attaque */
     const n = cPicks.filter(Boolean).length, first = cPicks.findIndex((x, k) => x && C[k].stop !== false);
     g.innerHTML = `<div class="chain">${nodes}</div><div class="result"><div class="big">${n} / ${C.length}</div><div>${first < 0 ? t('chLost') : t('chWon')(first + 1, esc(C[first].etape))}</div></div><p class="note">${t('chSrc')}</p><div class="btns" style="margin-top:16px"><button type="button" id="c-again">${t('again')}</button></div>`;
+    CY.gend({s: n, n: C.length, msg: first < 0 ? t('chLost') : t('chWon')(first + 1, esc(C[first].etape)), again: '#c-again'});
     mapUpdate();
     return;
   }

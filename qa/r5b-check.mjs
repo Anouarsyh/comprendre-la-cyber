@@ -44,8 +44,9 @@ const ALL6 = ['quiz.js', 'glossaire.js', ...DATA.quiz, ...DATA.glossaire];
   ok(ALL6.every(tag) && vers.size === 1, `0 index.html : balises des 6 fichiers présentes, même ?v= que tous les scripts (${[...vers].join(', ')})`);
   const want = {
     'quiz-fr.js': ['article-*', null, 'fr', 'CY.QZ.fr', 'quiz.js'], 'quiz-en.js': ['article-*', null, 'en', 'CY.QZ.en', 'quiz.js'],
-    'glossaire-fr.js': ['glossaire article-*', 'search', 'fr', 'CY.GL.fr', 'glossaire.js'], 'glossaire-en.js': ['glossaire article-*', 'search', 'en', 'CY.GL.en', 'glossaire.js']
+    'glossaire-fr.js': ['glossaire article-*', 'search mot', 'fr', 'CY.GL.fr', 'glossaire.js'], 'glossaire-en.js': ['glossaire article-*', 'search mot', 'en', 'CY.GL.en', 'glossaire.js']
   };
+  /* lot F7 : les termes du glossaire sont aussi demandés par le Mot mystère du jour, en fin de partie (data-need « mot ») */
   const attr = (s, a) => (new RegExp(` ${a}="([^"]*)"`).exec(s) || [])[1] || null;
   const bad = Object.entries(want).filter(([f, [routes, need, lang, ready, code]]) => {
     const t = tag(f), c = tag(code);
@@ -248,7 +249,9 @@ for (const L of ['fr', 'en']) {
       };
       /* lot 0 (23 déc.) : descriptions de jeux corrigées (nombre de messages du jeu Phishing, contextes de Vérifier avant d'agir) ; on les ramène au texte d'avant */
       const LOT0 = [['Treize messages en niveau Débutant (emails, SMS, QR code), neuf en niveau Pro : à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Thirteen messages at Beginner level (emails, texts, a QR code), nine at Pro: spot the fakes.', 'Eight emails: spot the fakes.'],
-        ['Deux contextes, Vie perso et Travail.', 'Deux niveaux, Vie perso et Travail.'], ['Two settings, Personal life and Work.', 'Two levels, Personal life and Work.']];
+        ['Deux contextes, Vie perso et Travail.', 'Deux niveaux, Vie perso et Travail.'], ['Two settings, Personal life and Work.', 'Two levels, Personal life and Work.'],
+        /* 24 déc. : nouveaux cas du jeu Phishing (16 et 12 messages), même retour au texte d'avant */
+        ['Seize messages en niveau Débutant (emails, SMS, QR code), douze en niveau Pro : à vous de démasquer les faux.', 'Huit emails, à vous de démasquer les faux.'], ['Sixteen messages at Beginner level (emails, texts, a QR code), twelve at Pro: spot the fakes.', 'Eight emails: spot the fakes.']];
       const forms = n => [n, n.replace(/ :/g, '&nbsp;:'), n.replace(/ :/g, '\u00a0:')];
       const unlot0 = x => LOT0.reduce((t, [n, o]) => forms(n).reduce((u, m) => u.split(m).join(o).split(JSON.stringify(m).slice(1, -1)).join(JSON.stringify(o).slice(1, -1)), t), x);
       /* lot F2 : le bas de page « Précédent / Contenu suivant » suit désormais le thème du contenu : hors comparaison */

@@ -4,7 +4,7 @@
    chacune. Tout reste dans le navigateur (record local).
    ========================================================= */
 {
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG;
 const BK = 'cyber-config-record';
 const WARN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>';
@@ -81,81 +81,12 @@ const ROUNDS = {
    why:'Les comptes administrateurs sont précisément ceux que visent les attaquants. Les dispenser de double authentification laisse l’accès le plus précieux protégé par un seul mot de passe.',
    fix:'Double authentification pour tous, et une méthode plus forte encore pour les comptes à privilèges, une clé physique par exemple.'}
  ],
- en: [
-  {f:'perimeter.rules', t:'A small business firewall', c:'Rules are read from top to bottom; the last one denies everything else.', l:[
-    '10  allow  tcp/443   any → 10.0.1.20',
-    '20  allow  tcp/22    10.0.9.0/24 → 10.0.1.0/24',
-    '30  allow  tcp/3389  any → 10.0.2.15',
-    '40  allow  udp/53    10.0.0.0/16 → 10.0.0.53',
-    '99  deny   any       any → any'], k:2,
-   why:'Rule 30 opens remote desktop on an internal machine to the whole Internet. Bots try passwords on this kind of access day and night, and it is a classic way in for ransomware.',
-   fix:'Close this access from the Internet and go through a VPN or a gateway with two-factor authentication, limited to admin addresses.'},
-  {f:'accounts-share.cfg', t:'Sharing a folder in online storage', c:'The folder holds this year’s accounting documents.', l:[
-    'folder          : accounts-2026/',
-    'owner           : finance@example.com',
-    'encryption      : on (at rest)',
-    'sharing         : public link, no sign-in',
-    'link rights     : read only',
-    'access log      : on'], k:3,
-   why:'A public link with no sign-in works for anyone who gets hold of it: one forwarded email or misaddressed message exposes all the accounts. Encryption at rest does not protect against this.',
-   fix:'Share only with named people, sign-in required, and set an expiry date on the share.'},
-  {f:'password-policy.cfg', t:'Password policy', c:'It applies to every staff account.', l:[
-    'minimum length        : 14 characters',
-    'initial password      : Welcome2026! (same for everyone)',
-    'compromised lists     : rejected',
-    'two-factor auth       : required',
-    'attempts before pause : 10'], k:1,
-   why:'An initial password shared by everyone soon gets around, in welcome emails for example. Anyone who knows it can open the accounts that have not been activated yet.',
-   fix:'An activation link, or a random initial password unique to each person, valid for a short time and changed at first sign-in.'},
-  {f:'office-router.cfg', t:'Office Wi-Fi router', c:'The router connects the office to the Internet.', l:[
-    'network name     : Office-Demo',
-    'Wi-Fi security   : WPA3',
-    'guest network    : separate from the internal network',
-    'remote admin     : enabled from the Internet',
-    'admin account    : renamed, unique password',
-    'updates          : automatic'], k:3,
-   why:'An admin page reachable from the Internet is scanned constantly. One flaw or one guessed password is then enough to take over the whole network, for example to redirect traffic.',
-   fix:'Allow administration only from the local network, ideally from a dedicated machine.'},
-  {f:'backup.plan', t:'Backup plan', c:'It protects the file server and the customer database.', l:[
-    'copies     : just one, on the office NAS, always connected',
-    'schedule   : every night at 02:00',
-    'content    : file server + customer database',
-    'retention  : 30 days',
-    'encryption : on',
-    'restore    : tested every quarter'], k:0,
-   why:'A single copy on a disk permanently connected to the same network will be encrypted by ransomware along with the originals. A fire or a theft also takes everything at once.',
-   fix:'Follow the 3-2-1 rule: three copies, on two kinds of media, one off site, and at least one copy offline or immutable.'},
-  {f:'leaver-c.durand.txt', t:'Access rights after someone leaves', c:'An employee left the company on 31 October.', l:[
-    'HR status          : left on 31/10',
-    'email              : disabled on 31/10',
-    'VPN access         : revoked',
-    'building badge     : returned',
-    'admin account in the business software : active, no end date',
-    'laptop             : collected and wiped'], k:4,
-   why:'A privileged account forgotten after a departure is an open door that nobody watches. The former employee, or anyone who obtained that password, keeps full access.',
-   fix:'One leaver procedure that closes every account on the same day, and a regular review of privileged accounts.'},
-  {f:'zone-example.com', t:'Email settings for example.com', c:'These records say who may send email on behalf of the domain.', l:[
-    'MX     example.com → mail.example.com',
-    'SPF    v=spf1 +all',
-    'DKIM   key published, 2048 bits',
-    'DMARC  p=reject; reports to dmarc@example.com'], k:1,
-   why:'“+all” declares that any server in the world may send email on behalf of the domain. Spoofers pass this check effortlessly, and fake emails look more credible.',
-   fix:'List only the authorised sending servers and end with “-all”, with DMARC set to quarantine or reject.'},
-  {f:'remote-access.cfg', t:'Remote access to the network', c:'Staff working from home connect through this gateway.', l:[
-    'gateway          : vpn.example.com',
-    'encryption       : TLS 1.3',
-    'two-factor auth  : required, except admin accounts',
-    'logging          : every connection',
-    'idle timeout     : sign-out after 30 min',
-    'patches          : applied within 7 days'], k:2,
-   why:'Admin accounts are exactly what attackers go after. Exempting them from two-factor authentication leaves the most valuable access protected by a single password.',
-   fix:'Two-factor authentication for everyone, and an even stronger method for privileged accounts, such as a physical key.'}
- ]
+ get en(){ const x = CY.ENG && CY.ENG.config; return x && x.ROUNDS || this.fr; }
 };
 
 const T = {
  fr: {
-  kick:'Jeu pédagogique', title:'Trouvez l’erreur de configuration', lead:'Huit configurations fictives, une seule ligne dangereuse dans chacune. Choisissez-la : chaque réponse est expliquée, avec le bon réglage.',
+  title:'Trouvez l’erreur de configuration', lead:'Huit configurations fictives, une seule ligne dangereuse dans chacune. Choisissez-la : chaque réponse est expliquée, avec le bon réglage.',
   of:(a, b, s) => `Configuration ${a} sur ${b} · score ${s}`, best:'Record', none:'aucun',
   ask:'Quelle ligne est dangereuse ? Cliquez dessus, ou utilisez Tab puis Entrée.', linesLbl:'Lignes de la configuration', line:n => `Ligne ${n}`,
   right:'Bien vu.', wrong:n => `Pas tout à fait : la ligne dangereuse était la ligne ${n}.`, faulty:'Ligne dangereuse', yours:'Votre choix', safe:'Réglage sûr :',
@@ -164,16 +95,7 @@ const T = {
   newBest:'Nouveau record !', sumT:'Le bilan, configuration par configuration', okL:'trouvée', koL:'manquée',
   again:'Rejouer', more:'Lire l’article sur la GRC', fict:'Configurations, noms et adresses fictifs, pour l’exercice.'
  },
- en: {
-  kick:'Educational game', title:'Spot the misconfiguration', lead:'Eight fictional configurations, only one dangerous line in each. Pick it: every answer is explained, with the safe setting.',
-  of:(a, b, s) => `Configuration ${a} of ${b} · score ${s}`, best:'Best', none:'none',
-  ask:'Which line is dangerous? Click it, or use Tab then Enter.', linesLbl:'Configuration lines', line:n => `Line ${n}`,
-  right:'Well spotted.', wrong:n => `Not quite: the dangerous line was line ${n}.`, faulty:'Dangerous line', yours:'Your pick', safe:'Safe setting:',
-  next:'Next configuration', end:'See the result',
-  perfect:'Flawless: you have an auditor’s eye.', good:'Very good. Reread the configurations you missed below.', low:'These mistakes are common in real life: reread the explanations and play again.',
-  newBest:'New best score!', sumT:'Your result, configuration by configuration', okL:'spotted', koL:'missed',
-  again:'Play again', more:'Read the GRC article', fict:'Fictional configurations, names and addresses, for practice.'
- }
+ get en(){ const x = CY.ENG && CY.ENG.config; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
 const R = () => ROUNDS[L()];
@@ -181,7 +103,7 @@ const sep = () => L() === 'fr' ? '\u00a0: ' : ': ';
 let idx = 0, picks = [], newBest = false;
 
 function view(){
-  return head(g('kick'), g('title'), g('lead'), 'jeu-config') + `<div class="wrap game-wrap" style="padding-bottom:56px"><div id="cfg" class="cfg-game"></div><p class="note">${g('fict')}</p></div>`;
+  return CY.gpage('jeu-config', g('title'), g('lead'), `<div class="wrap game-wrap"><div id="cfg" class="cfg-game"></div><p class="note">${g('fict')}</p></div>`);
 }
 /* Lot 0-bis : record lu dans le navigateur validé avant affichage */
 const best = () => { const v = store.get(BK, null); return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1e6 ? v : null; };
@@ -194,6 +116,7 @@ function draw(focus){
     <h2 class="cfg-sum-h" id="cfg-sum" tabindex="-1">${g('sumT')}</h2>
     <ol class="cfg-sum">${Rs.map((r, i) => { const ok = picks[i] === r.k; return `<li class="${ok ? 'ok' : 'ko'}"><span class="cfg-st">${ok ? '✓' : '✗'} ${ok ? g('okL') : g('koL')}</span><b>${esc(r.t)}</b><code>${esc(r.l[r.k].replace(/\s{2,}/g, ' '))}</code><span class="small muted">${esc(r.fix)}</span></li>`; }).join('')}</ol>
     <div class="btns" style="margin-top:16px"><button type="button" id="cfg-again">${g('again')}</button><a class="btn alt" href="#article-grc-en-5-minutes">${g('more')}</a></div>`;
+    CY.gend({s: score, n, msg: m, again: '#cfg-again'});
     if (focus) $('#cfg-sum').focus();
     return;
   }

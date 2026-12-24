@@ -3,20 +3,22 @@
    casse-code et mémoire. Jeux originaux, sans dépendance.
    ========================================================= */
 {
-const {$, esc, store, head, svgi, ICONS} = CY;
+const {$, esc, store, svgi, ICONS} = CY;
+/* lot F7 : deux symboles de la mémoire, dessinés ici depuis que les icônes des pages ne sont plus dans app.js */
+Object.assign(ICONS, {'histoire-chiffrement': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/>', 'jeu-code': '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/><path d="M18 10v4"/>'});
 const L = () => CY.LANG;
 const T = {
  fr: {
-  back:'← Tous les jeux', best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
-  mK:'Détente', mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
+  best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
+  mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
   lv:'Niveau', lvs:[['facile','Facile'],['moyen','Moyen'],['dur','Imbattable']], first:'Qui commence ?', firsts:[['moi','Moi'],['cpu','La machine']],
   yourTurn:'À vous de jouer (vous êtes ✕).', cpuTurn:'La machine réfléchit…', win:'Bravo, vous avez gagné !', lose:'La machine gagne cette fois.', tie:'Match nul.',
-  sK:'Détente', sT:'Serpent de données', sL:'Guidez le serpent vers les paquets de données. Tous les 5 paquets, un pare-feu apparaît : ne le touchez pas, ni les bords, ni votre queue.',
+  sT:'Serpent de données', sL:'Guidez le serpent vers les paquets de données. Tous les 5 paquets, un pare-feu apparaît : ne le touchez pas, ni les bords, ni votre queue.',
   keys:'Flèches ou ZQSD au clavier, glisser du doigt sur mobile, Espace pour la pause.', over:'Fin de partie', paused:'Pause', packets:'paquets',
-  cK:'Détente', cT:'Casse-code', cL:'La machine a choisi un code de 4 chiffres tous différents. Après chaque essai, elle indique combien de chiffres sont bien placés et combien sont présents mais mal placés.',
+  cT:'Casse-code', cL:'La machine a choisi un code de 4 chiffres tous différents. Après chaque essai, elle indique combien de chiffres sont bien placés et combien sont présents mais mal placés.',
   guess:'Votre essai', try:'Essayer', tries:'Essais restants', good:'bien placés', mis:'mal placés', bad4:'Entrez 4 chiffres tous différents.', found:n => `Code trouvé en ${n} essai${n > 1 ? 's' : ''} !`, lost:c => `Perdu, le code était ${c}.`,
   tip:'Astuce : c’est le principe d’une attaque par force brute guidée par des indices. Un vrai système ne doit jamais dire « presque ».',
-  oK:'Détente', oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
+  oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
   moves:'Coups', time:'Temps', done:(m, s) => `Terminé en ${m} coups et ${s} secondes !`,
   dirs:['Haut','Gauche','Droite','Bas'], hidden:n => `Carte ${n}, face cachée`,
   /* libellés accessibles : la case dit sa position et son contenu ; les touches ⌫ et ↵ disent leur action */
@@ -24,27 +26,11 @@ const T = {
   kDel:'Effacer le dernier chiffre', kOk:'Valider l’essai',
   names:{'outil-mdp':'Cadenas','jeu-attaque':'Bouclier','email':'Email','inject':'Seringue','norme':'Norme','star':'Étoile','histoire-chiffrement':'Chiffrement','jeu-code':'Code PIN'}
  },
- en: {
-  back:'← All games', best:'Best', score:'Score', again:'Play again', start:'Start', you:'You', cpu:'Machine', draw:'Draws',
-  mK:'Just for fun', mT:'Tic-tac-toe against the machine', mL:'Line up three symbols before the machine does. On “Unbeatable”, it calculates every possible move: the best you can do is a draw.',
-  lv:'Level', lvs:[['facile','Easy'],['moyen','Medium'],['dur','Unbeatable']], first:'Who starts?', firsts:[['moi','Me'],['cpu','The machine']],
-  yourTurn:'Your move (you are ✕).', cpuTurn:'The machine is thinking…', win:'Well done, you won!', lose:'The machine wins this time.', tie:'It’s a draw.',
-  sK:'Just for fun', sT:'Data snake', sL:'Steer the snake to the data packets. Every 5 packets a firewall appears: don’t hit it, the edges or your own tail.',
-  keys:'Arrow keys or WASD on a keyboard, swipe on mobile, Space to pause.', over:'Game over', paused:'Paused', packets:'packets',
-  cK:'Just for fun', cT:'Code breaker', cL:'The machine picked a code of 4 different digits. After each try it tells you how many digits are in the right place and how many are present but misplaced.',
-  guess:'Your guess', try:'Try', tries:'Tries left', good:'in place', mis:'misplaced', bad4:'Enter 4 different digits.', found:n => `Code found in ${n} ${n > 1 ? 'tries' : 'try'}!`, lost:c => `You lost, the code was ${c}.`,
-  tip:'Tip: this is how a brute-force attack guided by clues works. A real system should never say “almost”.',
-  oK:'Just for fun', oT:'Security memory', oL:'Turn over two cards at a time to find the pairs of symbols. Fewer moves, better score.',
-  moves:'Moves', time:'Time', done:(m, s) => `Finished in ${m} moves and ${s} seconds!`,
-  dirs:['Up','Left','Right','Down'], hidden:n => `Card ${n}, face down`,
-  mBoard:'Tic-tac-toe board, 3 by 3 squares', mCell:(i, v) => `Square ${i + 1}, row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}: ${v === 'X' ? '✕, yours' : v === 'O' ? '◯, the machine’s' : 'empty'}`,
-  kDel:'Delete the last digit', kOk:'Submit the guess',
-  names:{'outil-mdp':'Padlock','jeu-attaque':'Shield','email':'Email','inject':'Syringe','norme':'Standard','star':'Star','histoire-chiffrement':'Cipher','jeu-code':'PIN code'}
- }
+ get en(){ const x = CY.ENG && CY.ENG.games; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
-const back = `<a class="crumb-back" href="#jeux">${''}</a>`;
-const page = (k, tt, l, ic, body) => head(g(k), g(tt), g(l), ic) + `<div class="wrap game-wrap" style="padding-bottom:56px"><p><a class="back" href="#jeux">${g('back')}</a></p>${body}</div>`;
+/* lot F7 : gabarit unique des jeux (v2/jeu.js) ; la règle en 1 ou 2 phrases est le texte d'introduction du jeu */
+const page = (tt, l, ic, body) => CY.gpage(ic, g(tt), g(l), `<div class="wrap game-wrap">${body}</div>`);
 const alive = el => el && document.body.contains(el);
 /* Lot R2 (19 déc. 2026) : classement public retiré. Chaque jeu garde seulement son record, dans le navigateur (CY.store). */
 
@@ -80,7 +66,7 @@ let M = {b: Array(9).fill(''), lvl: 'moyen', first: 'moi', over: false};
 const MK = 'cyber-morpion';
 function viewMorpion(){
   const sel = (id, list, v) => `<select id="${id}">${list.map(([k, x]) => `<option value="${k}"${k === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
-  return page('mK', 'mT', 'mL', 'jeu-morpion', `<div class="tool"><div class="panelbox">
+  return page('mT', 'mL', 'jeu-morpion', `<div class="tool"><div class="panelbox">
    <div class="ttt" id="ttt" role="group" aria-label="${g('mBoard')}">${M.b.map((_, i) => `<button type="button" data-i="${i}" aria-label="${g('mCell')(i, '')}"></button>`).join('')}</div>
    <p class="g-msg" id="m-msg" aria-live="polite"></p></div>
    <div class="panelbox form"><label>${g('lv')}${sel('m-lv', g('lvs'), M.lvl)}</label><label>${g('first')}${sel('m-first', g('firsts'), M.first)}</label>
@@ -95,7 +81,8 @@ function drawM(){
 function endM(){
   const r = winner(M.b); if (!r || M.over) return !!r;
   M.over = true; const st = tally();
-  st[r.w === 'tie' ? 'd' : r.w === 'X' ? 'w' : 'l']++; store.set(MK, st); return true;
+  st[r.w === 'tie' ? 'd' : r.w === 'X' ? 'w' : 'l']++; store.set(MK, st);
+  CY.gend({s: `${st.w} – ${st.d} – ${st.l}`, msg: `${r.w === 'tie' ? g('tie') : r.w === 'X' ? g('win') : g('lose')} ${g('you')} – ${g('draw')} – ${g('cpu')}.`, again: newM}); return true;
 }
 function cpuPlay(){
   M.busy = true; drawM();
@@ -114,7 +101,7 @@ function initMorpion(){
 const SK = 'cyber-serpent', N = 20;
 let SN = null;
 function viewSerpent(){
-  return page('sK', 'sT', 'sL', 'jeu-serpent', `<div class="snake-box"><div class="snake-top"><span>${g('score')} <b id="s-sc">0</b></span><span>${g('best')} <b id="s-best">${rec(store.get(SK, 0), 0)}</b></span><button type="button" class="alt" id="s-go">${g('start')}</button></div>
+  return page('sT', 'sL', 'jeu-serpent', `<div class="snake-box"><div class="snake-top"><span>${g('score')} <b id="s-sc">0</b></span><span>${g('best')} <b id="s-best">${rec(store.get(SK, 0), 0)}</b></span><button type="button" class="alt" id="s-go">${g('start')}</button></div>
   <div class="snake-stage"><canvas id="snake" width="400" height="400" aria-label="${g('sT')}"></canvas><div class="snake-over" id="s-over"></div></div>
   <div class="pad" aria-hidden="false"><button type="button" data-d="0,-1" aria-label="${g('dirs')[0]}"><span aria-hidden="true">↑</span></button><button type="button" data-d="-1,0" aria-label="${g('dirs')[1]}"><span aria-hidden="true">←</span></button><button type="button" data-d="1,0" aria-label="${g('dirs')[2]}"><span aria-hidden="true">→</span></button><button type="button" data-d="0,1" aria-label="${g('dirs')[3]}"><span aria-hidden="true">↓</span></button></div>
   <p class="note">${g('keys')}</p></div>`);
@@ -159,6 +146,7 @@ function overS(){
   const best = rec(store.get(SK, 0), 0); if (SN.score > best) store.set(SK, SN.score);
   $('#s-best').textContent = Math.max(best, SN.score);
   const o = $('#s-over'); o.innerHTML = `<b>${g('over')}</b><span>${SN.score} ${g('packets')}</span>`; o.className = 'snake-over show';
+  CY.gend({s: `${SN.score} ${g('packets')}`, msg: `${g('best')}${CY.t('sep')}${Math.max(best, SN.score)}`, again: startS});
 }
 function steer(dx, dy){ if (!SN || !SN.run) return; if (dx === -SN.dir.x && dy === -SN.dir.y) return; SN.next = {x: dx, y: dy}; }
 const KEYS = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0], z:[0,-1], w:[0,-1], s:[0,1], q:[-1,0], a:[-1,0], d:[1,0]};
@@ -184,7 +172,7 @@ const CK = 'cyber-cassecode';
 let C = null;
 function newCode(){ const d = [...'0123456789'].sort(() => Math.random() - 0.5); return d.slice(0, 4).join(''); }
 function viewCode(){
-  return page('cK', 'cT', 'cL', 'jeu-code', `<div class="tool"><div class="panelbox"><form id="c-form" class="code-form"><label>${g('guess')}<input id="c-in" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}"></label><button type="submit">${g('try')}</button></form>
+  return page('cT', 'cL', 'jeu-code', `<div class="tool"><div class="panelbox"><form id="c-form" class="code-form"><label>${g('guess')}<input id="c-in" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}"></label><button type="submit">${g('try')}</button></form>
    <div class="keypad" id="c-pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↵'].map(k => `<button type="button" data-k="${k}"${k === '⌫' ? ` aria-label="${g('kDel')}"` : k === '↵' ? ` aria-label="${g('kOk')}"` : ''}>${k}</button>`).join('')}</div>
    <p class="g-msg" id="c-msg" aria-live="polite"></p></div>
    <div class="panelbox"><div class="tally"><div><b id="c-left">8</b><span>${g('tries')}</span></div><div><b id="c-best">${rec(store.get(CK, null), '–')}</b><span>${g('best')}</span></div></div><ol class="hist" id="c-hist"></ol><p class="note">${g('tip')}</p><div class="btns"><button type="button" class="alt" id="c-new">${g('again')}</button></div></div></div>`);
@@ -199,8 +187,8 @@ function tryC(){
   if (!/^\d{4}$/.test(q) || new Set(q).size !== 4){ $('#c-msg').textContent = g('bad4'); return; }
   let b = 0, m = 0; [...q].forEach((d, i) => { if (C.code[i] === d) b++; else if (C.code.includes(d)) m++; });
   C.h.push([q, b, m]); $('#c-in').value = '';
-  if (b === 4){ C.over = true; const best = rec(store.get(CK, null), null); if (!best || C.h.length < best) store.set(CK, C.h.length); $('#c-best').textContent = rec(store.get(CK, null), '–'); $('#c-msg').textContent = g('found')(C.h.length); }
-  else if (C.h.length >= 8){ C.over = true; $('#c-msg').textContent = g('lost')(C.code); }
+  if (b === 4){ C.over = true; const best = rec(store.get(CK, null), null); if (!best || C.h.length < best) store.set(CK, C.h.length); $('#c-best').textContent = rec(store.get(CK, null), '–'); $('#c-msg').textContent = g('found')(C.h.length); CY.gend({s: C.h.length, n: 8, msg: g('found')(C.h.length), again: newC}); }
+  else if (C.h.length >= 8){ C.over = true; $('#c-msg').textContent = g('lost')(C.code); CY.gend({s: '–', msg: g('lost')(C.code), again: newC}); }
   else $('#c-msg').textContent = '';
   drawC();
 }
@@ -217,7 +205,7 @@ function initCode(){
 const OK_ = 'cyber-memoire', SYM = ['outil-mdp','jeu-attaque','email','inject','norme','star','histoire-chiffrement','jeu-code'];
 let O = null;
 function viewMemo(){
-  return page('oK', 'oT', 'oL', 'jeu-memoire', `<div class="memo-top tally"><div><b id="o-mv">0</b><span>${g('moves')}</span></div><div><b id="o-tm">0 s</b><span>${g('time')}</span></div><div><b id="o-best">${rec(store.get(OK_, null), '–')}</b><span>${g('best')}</span></div><button type="button" class="alt" id="o-new">${g('again')}</button></div>
+  return page('oT', 'oL', 'jeu-memoire', `<div class="memo-top tally"><div><b id="o-mv">0</b><span>${g('moves')}</span></div><div><b id="o-tm">0 s</b><span>${g('time')}</span></div><div><b id="o-best">${rec(store.get(OK_, null), '–')}</b><span>${g('best')}</span></div><button type="button" class="alt" id="o-new">${g('again')}</button></div>
   <div class="memo" id="memo"></div><p class="g-msg" id="o-msg" aria-live="polite"></p>`);
 }
 function newO(){
@@ -238,7 +226,7 @@ function initMemo(){
     O.moves++; $('#o-mv').textContent = O.moves;
     const [a, c] = O.open;
     if (O.cards[a] === O.cards[c]){ O.done.add(a); O.done.add(c); O.open = []; document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => x.classList.add('ok'));
-      if (O.done.size === O.cards.length){ const s = Math.round((Date.now() - O.t0) / 1000); $('#o-msg').textContent = g('done')(O.moves, s); const best = rec(store.get(OK_, null), null); if (!best || O.moves < best) store.set(OK_, O.moves); const ob = $('#o-best'); if (ob) ob.textContent = rec(store.get(OK_, null), '–'); } }
+      if (O.done.size === O.cards.length){ const s = Math.round((Date.now() - O.t0) / 1000); $('#o-msg').textContent = g('done')(O.moves, s); CY.gend({s: `${O.moves} ${g('moves').toLowerCase()}`, msg: g('done')(O.moves, s), again: newO}); const best = rec(store.get(OK_, null), null); if (!best || O.moves < best) store.set(OK_, O.moves); const ob = $('#o-best'); if (ob) ob.textContent = rec(store.get(OK_, null), '–'); } }
     else { O.lock = true; setTimeout(() => { document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${c}"]`).forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', g('hidden')(+x.dataset.i + 1)); }); O.open = []; O.lock = false; }, 800); }
   });
   newO();

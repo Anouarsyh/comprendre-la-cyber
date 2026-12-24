@@ -669,15 +669,15 @@ const EN_UI = {
   gamesK:'Learn by playing', gamesT:'Games and simulations', gamesL:'A few minutes to train the right reflexes.',
   rK:'GRC tool', rT:'Risk register and matrix', rL:'Add a risk, rate its likelihood and impact from 1 to 5: it lands on the matrix. Your data stays in your browser.',
   levels:['Critical','High','Moderate','Low'],
-  vT:'The vulnerability management lifecycle', vL:'Click a step to see what it produces, then test prioritisation on a sample queue.',
+  vL:'Click a step to see what it produces, then test prioritisation on a sample queue.',
   pT:'Password strength', pL:'Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.',
   pTime:'Average time to guess it, depending on storage:', crack:[['md5','MD5 (obsolete, unsalted)','150 billion / s'],['sha256','SHA-256 (fast, not advised alone)','20 billion / s'],['bcrypt10','bcrypt, cost 10 (recommended)','5,000 / s']], crackSrc:'Rounded speeds for an RTX 4090 card, measurements published on the hashcat forum (December 2022); bcrypt scaled from the measured cost 5 to cost 10.', 
   dur:{lt1:'less than a second', univ:'longer than the age of the universe', u:['billion years','million years','years','days','hours','minutes','seconds']},
-  phK:'Game', phT:'Phishing or not?', phL:'Email, text message, QR code or approval request: decide whether it is legitimate or a trap. Two levels, Beginner and Pro; the companies and addresses are fictional.',
+  phT:'Phishing or not?', phL:'Email, text message, QR code or approval request: decide whether it is legitimate or a trap. Two levels, Beginner and Pro; the companies and addresses are fictional.',
   phPerfect:'Flawless. Your reflexes are solid.', phLow:'Fraudsters are skilled: reread the phishing article and play again.',
-  again:'Play again', readArticle:'Read the article', phOf:(a,b,s)=>`Email ${a} of ${b} · score ${s}`, from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
+  again:'Play again', readArticle:'Read the article', from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
   right:'Correct', wrong:'Missed', wasPh:'it was phishing', wasOk:'it was a legitimate email', nextMail:'Next email', myScore:'See my score',
-  chK:'Simulation', chT:'Stop the attack chain', chL:'A fictional small business is targeted. At each of the seven steps of the attack chain, choose the most useful defence.',
+  chT:'Stop the attack chain', chL:'A fictional small business is targeted. At each of the seven steps of the attack chain, choose the most useful defence.',
   chOkSr:': good defence', chKoSr:': defence missed', chSrc:'The seven steps follow the “Cyber Kill Chain” (Lockheed Martin, 2011). The last step follows CISA’s #StopRansomware Guide (2023): ransomware groups often steal data as well as encrypting it, then threaten to publish it (double extortion).',
   chLost:'The attack went all the way. Play again to find the right defences.', chWon:(n,e)=>`With your choices, the attack could have been stopped as early as step ${n} (${e}). Each extra good defence is a second chance: that is defence in depth.`,
   chStep:(n,e)=>`Step ${n}: ${e}`, chGood:'Good defence.', chBad:'That wasn’t the best choice.', chAns:'The answer:', chNext:'Next step', chEnd:'See the result',
@@ -699,12 +699,12 @@ Object.assign(EN_UI,
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]},
 { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] },
 {
-  gEdu:'Educational', gFun:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'}
+  gEdu:'Educational', gFun:'Just for fun',
 },
 {
   skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', crumbLbl:'Breadcrumb', crumbHome:'Home',
-  related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game', page:'Page'},
-  prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
+  relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game', page:'Page'},
+  prevItem:'Previous', nextItem:'Next',
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
   fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navMemo:'Cheat sheets'
 },
@@ -737,4 +737,7 @@ EN_UI.fun.push(['jeu-cablage','Patch the network','Turn the cables to connect ev
 EN_UI.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hidden in the grid. Each word you find shows its definition.']);
 EN_UI.fun.push(['jeu-pixels','Hidden pixels','Fill in the squares shown by the row and column numbers: a security icon appears.']);
 EN_UI.fun.push(['jeu-parefeu','Firewall rush','You are the firewall: let packets through or block them by the current rule.']);
+EN_UI.fun.push(['jeu-mot','Mystery word of the day','A glossary word to find in six tries, the same for everyone that day.']);
 if (typeof UI_TEXT !== 'undefined') for (const k in EN_UI) if (!(k in UI_TEXT.en)) UI_TEXT.en[k] = EN_UI[k];
+/* lot F7 : la liste anglaise des jeux pédagogiques est dans ui-text.js (complétée par app.js) */
+if (typeof UI_TEXT !== 'undefined' && !UI_TEXT.en.games.some(x => x[0] === 'jeu-fraude')) UI_TEXT.en.games.push(['jeu-fraude','Defuse the fraud','A fake call demands a transfer or a code: apply the call-back rule. Alone, or as two players on two screens.']);

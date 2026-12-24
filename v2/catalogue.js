@@ -22,10 +22,10 @@ function info(id){
 const LVL = n => `<span class="c-lv" data-n="${n}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 /* hn : niveau du titre de carte (h2 dans une liste simple, h3 sous les sections des jeux) */
 function card(I, row, hn = 'h2'){
-  const {id, x, f} = I, game = /^[pd]$/.test(f.f), tool = f.f === 'o', dur = CY.durTxt(id);
+  const {id, x, f} = I, game = /^[pd]$/.test(f.f), tool = f.f === 'o', dur = CY.durTxt(id), pl = esc(t('cPl')[(CY.PLAY || {})[id] || 'solo']);
   const meta = `<p class="c-cat-m"><span>${esc(TH()[f.th])}</span><span>${LVL(f.lv)}${esc(CY.LV(f.lv))}</span>${dur ? `<span>${esc(dur)}</span>` : ''}</p>`;
-  const top = `<p class="c-cat-top"><span class="c-cat-fmt">${esc(CY.FMT(id))}</span>${game ? `<span class="c-cat-solo">${esc(t('cSolo'))}</span>` : ''}</p>`;
-  if (row) return `<li class="c-cat-row"><${hn} class="c-cat-t"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="c-cat-d">${esc(I.d)}</p>${meta.replace('</p>', `<span class="c-cat-solo">${esc(t('cSolo'))}</span></p>`)}</li>`;
+  const top = `<p class="c-cat-top"><span class="c-cat-fmt">${esc(CY.FMT(id))}</span>${game ? `<span class="c-cat-solo">${pl}</span>` : ''}</p>`;
+  if (row) return `<li class="c-cat-row"><${hn} class="c-cat-t"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="c-cat-d">${esc(I.d)}</p>${meta.replace('</p>', `<span class="c-cat-solo">${pl}</span></p>`)}</li>`;
   return `<li class="c-cat-card">${tool ? `<p class="c-cat-pv"><img src="images/resultat/${id}.svg" alt="${esc(t('cAlt')[id] || '')}" width="320" height="144" loading="lazy" decoding="async"></p>` : ''}<div class="c-cat-b">${top}<${hn} class="c-cat-t"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="c-cat-d">${esc(I.d)}</p>${tool && f.r ? `<p class="c-cat-res"><b>${esc(t('cRes'))}</b>${esc(t('sep'))}${esc(f.r)}</p>` : ''}${meta}</div></li>`;
 }
 const grid = (L, row, hn) => L.length ? `<ul class="${row ? 'c-cat-rows' : 'c-cat-grid'}">${L.map(I => card(I, row, hn)).join('')}</ul>` : '';

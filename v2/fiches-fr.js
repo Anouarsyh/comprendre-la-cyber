@@ -52,7 +52,9 @@ Object.assign(CY.UI.fr, {
     'jeu-bits':'binaire, bits, octet',
     'jeu-mots-meles':'mots mêlés, glossaire, vocabulaire',
     'jeu-pixels':'pixels, logique, icônes de sécurité',
-    'jeu-parefeu':'pare-feu, paquets, règles, réseau'
+    'jeu-parefeu':'pare-feu, paquets, règles, réseau',
+    'jeu-fraude':'fraude au président, faux conseiller, RIB, contre-appel, duo, deux joueurs',
+    'jeu-mot':'mot du jour, vocabulaire, glossaire, devinette'
   },
   fRes:{
     'outil-risques':'Matrice 5 × 5 et registre exportable',
@@ -77,7 +79,7 @@ Object.assign(CY.UI.fr, {
   cKept:th => `Thème : ${th}. Il reste choisi dans Lire, Outils et Jeux.`,
   cEmptyTh:th => `Rien ici sur le thème « ${th} » pour l’instant.`, cElse:'Ce thème, filtré dans les autres rubriques :', cAllBtn:'Tout afficher',
   cEmptyQ:'Aucun résultat. Vérifiez l’orthographe ou essayez un mot plus court.', cClear:'Effacer la recherche',
-  cEdu:'Simulations et jeux pédagogiques', cFun:'Pause détente', cSolo:'Solo', cRes:'Résultat', cFict:'Aperçus : résultats d’exemple, sur des données fictives.',
+  cEdu:'Simulations et jeux pédagogiques', cFun:'Pause détente', cPl:{solo:'Solo', duo:'Solo ou duo', defi:'Solo ou défi'}, cRes:'Résultat', cFict:'Aperçus : résultats d’exemple, sur des données fictives.',
   cAlt:{
     'outil-risques':'Exemple de résultat, données fictives : une matrice des risques de 5 cases sur 5, du vert au rouge, avec trois risques placés (un critique, un élevé, un faible) et leur score dans le registre.',
     'outil-vulns':'Exemple de résultat, données fictives : priorité P0 (urgence) pour une faille au score CVSS élevé, exploitée (catalogue KEV) et exposée sur Internet.',

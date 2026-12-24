@@ -40,7 +40,7 @@ let fail = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; return c; };
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241600', BASE = 'f89455c';
+const VER = '202612241900', BASE = 'f89455c';   /* lot F7 : nouvelle version */
 const idx = rd('index.html');
 const TOOLS = ['outil-risques', 'outil-vulns', 'outil-mdp', 'outil-labo', 'outil-entetes', 'outil-diagnostic', 'outil-email', 'outil-radiographie', 'outil-plan', 'outil-3d', 'outil-hygiene', 'outil-recuperation'];
 const atBase = f => { try { return execFileSync('git', ['-C', ROOT, 'show', `${BASE}:${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch { return null; } };
@@ -294,14 +294,15 @@ for (const lang of ['fr', 'en']) {
   const core = (src, mark) => { const j = src.indexOf(mark); return j < 0 ? null : strip(src.slice(0, j + mark.length)).replace(/^.*?\(function\s*\(\)\s*\{|^.*?\(\(\) => \{/, ''); };
   const FN = { 'outil-mdp.js': ['pwAnalyse', 'pwLevel', 'REFBITS', 'PW_SUB', 'PW_KEYS', 'PW_YEAR'], 'diagnostic.js': ['compute', 'band', 'stepFor'], 'tool-plan.js': ['buildPlan', 'validate', 'roleIt', 'roleDec', 'has'],
     'outil-risques.js': ['lvl', 'riskMigrate', 'revDue'], 'lab.js': ['secs', 'estDict', 'entropyGuesses', 'combos', 'forms', 'masks', 'suffixes', 'leet'], 'outil-3d.js': ['BY', 'stopOf', 'reach', 'outcome'] };
-  const CORE = { 'sectest.js': 'globalThis.SecHeaders = Core;', 'tool-email.js': 'globalThis.EmailAuthCore = Core;', 'tool-radiographie.js': 'globalThis.MailXray = Core;' };
+  /* lot F7 : game-triage.js passe sur le gabarit des jeux et ses textes anglais sortent dans game-triage-en.js : on compare son cœur de calcul (PatchTriage) */
+  const CORE = { 'sectest.js': 'globalThis.SecHeaders = Core;', 'tool-email.js': 'globalThis.EmailAuthCore = Core;', 'tool-radiographie.js': 'globalThis.MailXray = Core;', 'game-triage.js': 'globalThis.PatchTriage = Core;' };
   if (atBase('outil-mdp.js') === null) note(`4 ${BASE} indisponible dans l'historique : comparaison des calculs non faite`);
   else {
     const diff = [], seen = [];
     for (const [f, names] of Object.entries(FN)) { const a = atBase(f), b = rd(f); for (const nm of names) { const x = fnText(a, nm), y = fnText(b, nm); seen.push(nm); if (!x || x !== y) diff.push(`${f}:${nm}${x ? '' : ' (absente avant)'}`); } }
     for (const [f, mark] of Object.entries(CORE)) { const x = core(atBase(f), mark), y = core(rd(f), mark); seen.push(f); if (!x || x !== y) diff.push(f + ' (cœur)'); }
-    const same = ['calc-mdp.js', 'calc-prio.js', 'cvss4.js', 'game-triage.js'].filter(f => atBase(f) !== rd(f));
-    ok(!diff.length && !same.length, `4 calculs des outils non refaits identiques à ${BASE} (${seen.length} fonctions et cœurs ; calc-mdp.js, calc-prio.js, cvss4.js, game-triage.js inchangés) ${[...diff, ...same].join(' ')}`);
+    const same = ['calc-mdp.js', 'calc-prio.js', 'cvss4.js'].filter(f => atBase(f) !== rd(f));
+    ok(!diff.length && !same.length, `4 calculs des outils non refaits identiques à ${BASE} (${seen.length} fonctions et cœurs ; calc-mdp.js, calc-prio.js, cvss4.js inchangés, cœur de game-triage.js inchangé) ${[...diff, ...same].join(' ')}`);
   }
 }
 

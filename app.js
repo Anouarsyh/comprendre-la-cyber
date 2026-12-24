@@ -38,14 +38,14 @@ UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker gues
 UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit configurations fictives, une ligne dangereuse dans chacune : repérez-la et découvrez le bon réglage.']);
 UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
 Object.assign(UI.fr, {
-  gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'}
+  gEdu:'Pédagogiques', gFun:'Détente',
 });
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content ---------- */
 Object.assign(UI.fr, {
   skip:'Aller au contenu', navLbl:'Rubriques', tabLbl:'Navigation principale', crumbLbl:'Fil d’Ariane', crumbHome:'Accueil',
-  related:'Pour aller plus loin', relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
-  prevItem:'Précédent', nextItem:'Suivant', inRubric:{outils:'Les outils', jeux:'Les jeux'},
+  relK:'Contenus liés', typ:{article:'Article', tool:'Outil', game:'Jeu'},
+  prevItem:'Précédent', nextItem:'Suivant',
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
   fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navMemo:'Fiches mémo'
 });
@@ -189,28 +189,14 @@ document.addEventListener('click', e => {
 
 /* ---------- shared pieces ---------- */
 const ICONS = {
- 'outil-risques':'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/>',
- 'outil-vulns':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="3"/>',
  'outil-mdp':'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>',
- 'jeu-phishing':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/><path d="M17 15.5h.01"/>',
  'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>',
  'outil-labo':'<path d="M9 3h6M10 3v6L4.5 18.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
- 'jeu-morpion':'<path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
- 'jeu-serpent':'<path d="M4 18c0-3 2-4 4-4s4 1 4-2-2-3-2-5a3 3 0 0 1 6 0"/><circle cx="17.5" cy="7" r=".6"/><rect x="16" y="15" width="4" height="4" rx="1"/>',
- 'jeu-code':'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/><path d="M18 10v4"/>',
- 'jeu-memoire':'<rect x="3" y="4" width="8" height="10" rx="1.5"/><rect x="13" y="10" width="8" height="10" rx="1.5"/><path d="M7 8v2M17 14v2"/>',
- 'jeu-config':'<path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l4 4v3"/><path d="M8 8h5M8 12h3M8 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19 18 2.5 2.5"/>',
  'fam-edu':'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2.5 2.2 9.5 2.2 12 0v-5"/><path d="M22 9v5"/>',
  'fam-fun':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.9 2 5.1 2 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
  'articles':'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
  'outils':'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
  'jeux':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
- 'cycle-vulnerabilites':'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
- 'grc-en-5-minutes':'<path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>',
- 'reperer-phishing':'<path d="M14 3v9a3 3 0 1 1-6 0v-1"/><path d="m6 12 2-2 2 2"/>',
- 'histoire-chiffrement':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/>',
- 'risque-incertitude':'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01"/>',
- 'mots-de-passe-longs':'<path d="M3 12h3l2-3 3 6 2-4 2 2h6"/>',
  'comprendre':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
  'email':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
  'linkedin':'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
@@ -239,16 +225,12 @@ Object.assign(ICONS, {
  'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
  'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>'
 });
-const PICS = new Set(['jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-entetes','Security headers checker','Paste your site’s HTTP headers: a grade from A+ to F and advice for each protection. Nothing is sent.']);
-ICONS['outil-entetes'] = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 13h5M7 16.5h3"/><path d="m14 15 1.8 1.8L19 13.5"/>';
 UI.fr.tools.push(['outil-diagnostic','Auto-diagnostic NIST CSF 2.0','Vingt questions sur les six fonctions du NIST CSF 2.0 : un score, un radar et vos trois priorités. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-diagnostic','NIST CSF 2.0 self-assessment','Twenty questions across the six NIST CSF 2.0 functions: a score, a radar chart and your top three priorities. Nothing is sent.']);
-ICONS['outil-diagnostic'] = '<path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5l4 2.6-1 5.2-4.6 1.6-2.2-4.6z"/>';
 /* Articles « injection de prompt », « passkeys » et « sauvegarde contre les rançongiciels » : liens dans les deux sens et icônes */
 /* Article « Qui garde les gardiens ? » : contenus liés et icône */
-ICONS['qui-garde-les-gardiens'] = '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
 /* Article « Répondre au questionnaire sécurité d'un client ou d'un assureur » : contenus liés, et icônes des articles qui n'en avaient pas */
 Object.assign(ICONS, {
  'questionnaire-securite-client-assureur':'<path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v12A2.5 2.5 0 0 0 6.5 21H12"/><path d="M16 4h1.5A2.5 2.5 0 0 1 20 6.5V10"/><rect x="8" y="2.5" width="8" height="3.5" rx="1"/><path d="M8 11h6M8 15h3"/><path d="M18 13l3.5 1.4v2.4c0 2-1.4 3.4-3.5 4.2-2.1-.8-3.5-2.2-3.5-4.2v-2.4z"/>',
@@ -263,26 +245,20 @@ Object.assign(ICONS, {
 });
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
-ICONS['outil-email'] = '<rect x="3" y="5" width="15" height="11" rx="2"/><path d="m3.5 6 7 5.5 7-5.5"/><path d="M17 12.5l4 1.5v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3z"/><path d="m15.3 17.1 1.2 1.2 2.2-2.4"/>';
 UI.fr.tools.push(['outil-radiographie','Radiographie d’un email suspect','Collez les en-têtes d’un email reçu : expéditeur affiché contre expéditeur réel, avis SPF, DKIM et DMARC, trajet des serveurs et domaines sosies. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-radiographie','Suspicious email X-ray','Paste the headers of an email you received: displayed sender versus real sender, SPF, DKIM and DMARC results, server route and lookalike domains. Nothing is sent.']);
 /* mots du quotidien pour la recherche (search.js lit UI[lang].rxL) */
 UI.fr.rxL = 'email bizarre, mail suspect, arnaque, faux expéditeur, usurpation, hameçonnage, phishing, en-têtes, Return-Path, Received, Authentication-Results, Reply-To, punycode, domaine sosie';
 UI.en.rxL = 'strange email, suspicious mail, scam, fake sender, spoofing, phishing, headers, Return-Path, Received, Authentication-Results, Reply-To, punycode, lookalike domain';
-ICONS['outil-radiographie'] = '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/><circle cx="16.5" cy="16.5" r="4"/><path d="m19.4 19.4 2.1 2.1"/><path d="M15 16.5h3M16.5 15v3"/>';
 UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
-ICONS['outil-plan'] = '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16M8.5 15.5H16"/>';
 UI.fr.tools.push(['outil-3d','Défenses en 3D','Faites tourner deux maquettes en 3D : six couches de défense autour de vos données, puis un réseau segmenté face à un rançongiciel. Retirez une protection pour voir ce qui passe.']);
 UI.en.tools.push(['outil-3d','Cyber defences in 3D','Turn two 3D models: six layers of defence around your data, then a segmented network facing ransomware. Remove a protection to see what gets through.']);
-ICONS['outil-3d'] = '<path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/><circle cx="12" cy="12" r="2.2"/>';
 /* outils (lot F6 : pages sur le gabarit v2/outil.js, sans illustration d'en-tête ; code et textes dans leurs modules) */
 UI.fr.tools.push(['outil-hygiene','Mon score d’hygiène numérique','Dix questions sur vos habitudes : un radar et vos trois priorités, chacune avec le contenu qui explique quoi faire. Rien n’est envoyé.'],
  ['outil-recuperation','Mon plan de récupération de comptes','Préparez, avant d’en avoir besoin, de quoi reprendre la main sur vos comptes : une liste à cocher et à imprimer, sans aucun secret.']);
 UI.en.tools.push(['outil-hygiene','My digital hygiene score','Ten questions about your habits: a radar chart and your top three priorities, each with the content that explains what to do. Nothing is sent.'],
  ['outil-recuperation','My account recovery plan','Prepare, before you need it, what it takes to get your accounts back: a checklist to tick and print, with no secrets in it.']);
-ICONS['outil-hygiene'] = '<path d="M12 3 20 7v5c0 4.6-3.3 8.1-8 9-4.7-.9-8-4.4-8-9V7z"/><path d="M12 8v8M8 12h8"/>';
-ICONS['outil-recuperation'] = '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 4v4.5H16"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>';
 Object.assign(ICONS, {
  'prompt-injection-ia':'<path d="M4 4.5h16v11.5h-8.5L6.5 20v-4H4z"/><path d="m12 6.8 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
  'passkeys-mfa':'<path d="M5 9.5a8 8 0 0 1 14 0"/><path d="M7.4 19.5a11 11 0 0 1-1-4.6 5.6 5.6 0 0 1 11.2 0v.6"/><path d="M10.2 21a13 13 0 0 1-1-5.9 2.8 2.8 0 0 1 5.6 0c0 1.7.2 3.3.8 4.9"/><path d="M12 15v.6c0 1.9.3 3.6 1 5.2"/>',
@@ -291,33 +267,23 @@ Object.assign(ICONS, {
 /* Jeu pédagogique « Assistant IA : sûr ou piégé ? » (code et textes dans game-ia.js, styles dans game-ia.css) : listes, liens, icône et image */
 UI.fr.games.push(['jeu-ia','Assistant IA : sûr ou piégé ?','Un assistant IA lit des emails et des pages, puis propose d’agir. Autorisez, bloquez ou demandez à l’humain : huit scénarios expliqués.']);
 UI.en.games.push(['jeu-ia','AI assistant: safe or trapped?','An AI assistant reads emails and pages, then proposes to act. Allow, block or ask the human: eight scenarios, each explained.']);
-ICONS['jeu-ia'] = '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/><path d="m12 8.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>';
-PICS.add('jeu-ia');
 /* Jeux de détente « Câblage réseau », « Roue de César » et « Bits à bits » (code et textes dans game-cablage.js, game-cesar.js, game-bits.js) : listes, icônes et images */
 UI.fr.fun.push(['jeu-cablage','Câblage réseau','Tournez les câbles pour relier chaque appareil au routeur. Une grille toujours soluble, de 4 × 4 à 6 × 6.'],
  ['jeu-cesar','Roue de César','Tournez la roue de chiffrement jusqu’à ce que le conseil de sécurité devienne lisible. Moins de tours, plus de points.'],
  ['jeu-bits','Bits à bits','Basculez huit interrupteurs pour écrire un nombre en binaire. En mode Zen, sans chrono, ou en 60 secondes chrono.']);
-ICONS['jeu-cablage'] = '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>';
-ICONS['jeu-cesar'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m10.5 1.5 1.5 1.5 1.5-1.5"/>';
-ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><circle cx="18.25" cy="7.75" r="1.5"/><rect x="2.5" y="13" width="19" height="6.5" rx="3.25"/><circle cx="5.75" cy="16.25" r="1.5"/>';
-['jeu-cablage', 'jeu-cesar', 'jeu-bits'].forEach(id => PICS.add(id));
 /* Lot jeux 1 : « Vérifier avant d’agir » (pédagogique, game-verif.js) et « Mots mêlés cyber » (détente, game-motsmeles.js), chargés à la demande */
 UI.fr.games.push(['jeu-verifier','Vérifier avant d’agir','Un SMS « de la banque », un appel « de la direction », un nouveau RIB : exécuter, rappeler, double validation ou signaler ? Deux contextes, Vie perso et Travail.']);
 UI.en.games.push(['jeu-verifier','Check before you act','A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two settings, Personal life and Work.']);
 UI.fr.fun.push(['jeu-mots-meles','Mots mêlés cyber','Retrouvez les mots du glossaire cachés dans la grille. Chaque mot trouvé affiche sa définition.']);
-ICONS['jeu-verifier'] = '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/><path d="m14 6 2 2 4-4"/>';
-ICONS['jeu-mots-meles'] = '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h7"/><path d="m14 10.5 4 4"/>';
-['jeu-verifier', 'jeu-mots-meles'].forEach(id => PICS.add(id));
 /* Lot jeux 2 : « Pixels cachés » (détente, game-pixels.js), chargé à la demande */
 UI.fr.fun.push(['jeu-pixels','Pixels cachés','Noircissez les cases indiquées par les nombres des lignes et des colonnes : une icône de sécurité apparaît.']);
-ICONS['jeu-pixels'] = '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18M5 11h2v2H5zM11 5h2v2h-2z"/><path d="m16.5 16.5 3 3m0-3-3 3"/>';
 /* Lot jeux 3 : game-triage.js et game-parefeu.js, chargés à la demande */
 UI.fr.games.push(['jeu-triage','Trier les failles','Une semaine de failles fictives (CVSS, EPSS, KEV) et trois correctifs par jour : lesquels d’abord ?']);
 UI.en.games.push(['jeu-triage','Patch triage','A week of fictional flaws (CVSS, EPSS, KEV) and three patches a day: which ones first?']);
 UI.fr.fun.push(['jeu-parefeu','Pare-feu express','Vous êtes le pare-feu : laissez passer ou bloquez les paquets selon la règle du moment.']);
-ICONS['jeu-triage'] = '<path d="M3 5h18M3 11h18M3 17h9m4 1 2 2 3-4"/>';
-ICONS['jeu-parefeu'] = '<rect x="14" y="3" width="7" height="18" rx="1"/><path d="M14 12h7M3 8h7M3 16h7"/>';
-['jeu-triage', 'jeu-parefeu'].forEach(id => PICS.add(id));
+/* lot F7 : deux nouveaux jeux (game-fraude.js, game-mot.js) */
+UI.fr.games.push(['jeu-fraude','Désamorcez la fraude','Un faux appel réclame un virement ou un code : appliquez le contre-appel. Seul, ou à deux sur deux écrans.']);
+UI.fr.fun.push(['jeu-mot','Mot mystère du jour','Un mot du glossaire à trouver en six essais, le même pour tous ce jour-là.']);
 const plain = h => String(h).replace(/<[^>]+>/g, '');
 /* Adresse d’une page : #route, ou #route/section pour un lien direct vers une section (#article-slug/s-priorisation).
    here_() donne la route seule, anchor_() la section (ou ''). */
@@ -344,11 +310,8 @@ function crumbs(here, upd){
   const u = upd && /^\d{4}-\d{2}-\d{2}$/.test(upd) ? `<p class="c-upd"><time datetime="${upd}">${t('updOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'}).format(new Date(upd + 'T12:00:00')))}</time></p>` : '';
   return `<nav class="crumbs fade-up" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol>${u}</nav>`;
 }
-const head = (k, tt, l, ic) => {
-  const f = ic ? famOf(ic) : '';
-  const txt = `${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}${f ? `<span class="kicker fam-badge fam-${f} fade-up">${svgi('fam-' + f)}${t('famLbl')[f]}</span>` : `<span class="kicker fade-up">${k}</span>`}<h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}`;
-  return PICS.has(ic) ? `<div class="wrap page-h has-pic">${crumbs(tt)}<div>${txt}</div><figure class="ph-pic fade-up d2"><img src="images/${ic}.svg" alt="" decoding="async"></figure></div>` : `<div class="wrap page-h">${crumbs(tt)}${txt}</div>`;
-};
+/* en-tête des pages hors gabarit v2 (page introuvable) ; lot F7 : les jeux ont leur gabarit (v2/jeu.js), plus d'illustration ni de famille ici */
+const head = (k, tt, l, ic) => `<div class="wrap page-h">${crumbs(tt)}${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
 
 /* ---------- pages ---------- */
 /* === Accueil (lot F4) (détail : ARCHITECTURE.md) */
@@ -458,15 +421,6 @@ function pager(h){
   const pv = item(seq[(j + m - 1) % m]), nx = item(seq[(j + 1) % m]);
   return `<nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextC')}${th && seq === same && TH[th] ? ' · ' + esc(TH[th]) : ''} →</small><b>${esc(nx.t)}</b></a></nav>`;
 }
-function related(h){
-  const x = item(h); if (!x) return '';
-  /* lot F3 : liens croisés calculés par thème depuis les fiches (v2/fiches.js, CY.REL), fin de la table REL tenue à la main (détail : ARCHITECTURE.md) */
-  const th = thOf(h), F = x.fam && FAMS().find(r => r[0] === x.fam);
-  const rel = (window.CY && CY.REL ? CY.REL(h) : []).map(item).filter(Boolean), TH = t('TH') || {};
-  return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}${th && TH[th] && rel.length ? ' · ' + esc(TH[th]) : ''}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${F ? F[2] : x.rub}">${F ? t('inFam')[F[0]] : x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
-  ${rel.length ? `<div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${esc(CY.FMT ? CY.FMT(r.id) : t('typ')[r.type])}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${/^(article|fiche)$/.test(r.type) ? t('read') : t('open')}</span></a>`).join('')}</div>` : ''}
-${pager(h)}</section>`;
-}
 
 /* ---------- router ---------- */
 const ROUTES = {
@@ -502,8 +456,8 @@ function draw(keepScroll){
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : own || [notFound];
   const sub = /^(article-|outil-|jeu-)/.test(h) && (own || h.startsWith('article-'));
   try {
-    /* lot F5 : un article porte ses contenus liés et Précédent / Suivant (article.js) ; lot F6 : un outil aussi (v2/outil.js) ; l'avis reste en dessous */
-    main.innerHTML = r[0]() + (sub ? feedback(h) + (/^(article|outil)-/.test(h) ? '' : related(h)) : '');
+    /* lot F5 : un article porte ses contenus liés et Précédent / Suivant (article.js) ; lot F6 : un outil aussi (v2/outil.js) ; lot F7 : un jeu aussi (v2/jeu.js) ; l'avis reste en dessous */
+    main.innerHTML = r[0]() + (sub ? feedback(h) : '');
     if (r[1]) r[1]();
   } catch(e){
     console.error('[' + h + ']', e);

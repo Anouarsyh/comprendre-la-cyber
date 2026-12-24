@@ -159,7 +159,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
-${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}${id && id.startsWith('jeu-') ? `<link rel="stylesheet" href="${u}v2/jeu.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -253,6 +253,8 @@ for (const lang of LANGS) {
       if (!art) { allErrors.push(`${lang}/${id}: gabarit d'article v2 absent`); continue; }
       body = clean(art, ctx).outerHTML;
     } else if (k === 'tool' || k === 'game') {
+      /* lot F7 : jeux sur le gabarit unique (v2/jeu.js) : en-tête avec la règle du jeu, lisible sans JavaScript ; ni « Jouer » ni zone de jeu */
+      const g7 = scope.querySelector('.c-g7'); if (g7) g7.querySelectorAll('.c-g7-go').forEach(n => n.remove());
       const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
       clean(head, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
@@ -284,6 +286,7 @@ for (const lang of LANGS) {
       }
       body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
       if (t6) body = `<div class="v2 c-t6" data-space="pratique">\n${body}\n</div>`;
+      if (g7) body = `<div class="v2 c-g7" data-space="pratique">\n${body}\n</div>`;
     } else {
       scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */

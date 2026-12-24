@@ -225,7 +225,8 @@ for (const lang of ['fr', 'en']) {
   const P = ctx.PatchTriage; let low = 0, n = 0;
   for (let s = 1; s <= 60; s++) { const wk = P.generate(s * 7919); if (!wk.ok) continue; n++; const k = wk.vulns.find(v => v.day === 1 && v.kind === 'K'); if (k && k.kev && k.epss < 10) low++; }
   ok(n >= 55 && low === n, `0B-07 Trier les failles : la faille KEV interne du jour guidé a une EPSS basse (${low}/${n} semaines)`);
-  const src = fs.readFileSync(path.join(SITE, 'game-triage.js'), 'utf8');
+  /* lot F7 : les textes anglais du jeu sont dans game-triage-en.js (chargé seulement en anglais) */
+  const src = ['game-triage.js', 'game-triage-en.js'].filter(f => fs.existsSync(path.join(SITE, f))).map(f => fs.readFileSync(path.join(SITE, f), 'utf8')).join('\n');
   ok(/l’EPSS est une prévision, elle ne remplace pas le KEV/.test(src) && /EPSS is a forecast, it does not replace KEV/.test(src), '0B-07 explication FR et EN dans le jour guidé');
 
   /* 0B-13 : SPF, marqueur visible */

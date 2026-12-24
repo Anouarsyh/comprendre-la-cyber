@@ -16,7 +16,7 @@
    Policy (septembre 2009), et le bulletin ITL du NIST d'octobre 2009 (consultés le 18 décembre 2026).
    ========================================================= */
 {
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG;
 const BK = 'cyber-parefeu';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,8 +36,8 @@ const IC = {
 
 const T = {
  fr: {
-  kick: 'Jeu de détente', title: 'Pare-feu express',
-  lead: 'Vous êtes le pare-feu. Des paquets arrivent : laissez passer ceux que la règle autorise, bloquez les autres. Attention, la règle change toutes les 20 secondes.',
+  title: 'Pare-feu express',
+  lead: 'Vous êtes le pare-feu : laissez passer les paquets que la règle autorise, bloquez les autres. La règle change toutes les 20 secondes.',
   modeL: 'Mode de jeu', modes: {chrono: 'Chrono', zen: 'Zen'},
   modeD: {chrono: 'Trois vies, des paquets de plus en plus rapides, trois minutes au plus. Un paquet qui arrive au pare-feu sans décision est bloqué par défaut.', zen: 'Sans vies ni chrono : les paquets attendent votre décision au pare-feu. Une partie compte 30 paquets.'},
   calmNote: 'Votre appareil demande moins de mouvement : le mode Zen se joue tour par tour, un paquet à la fois, sans défilement. Le mode Chrono fait défiler les paquets et demande des réflexes rapides.',
@@ -76,47 +76,7 @@ const T = {
   fict: 'Paquets et règles simplifiés, pour s’amuser. Rien ne quitte votre navigateur.',
   sep: ' : '
  },
- en: {
-  kick: 'Just for fun', title: 'Firewall rush',
-  lead: 'You are the firewall. Packets come in: let through the ones the rule allows, block the others. Careful, the rule changes every 20 seconds.',
-  modeL: 'Game mode', modes: {chrono: 'Timed', zen: 'Zen'},
-  modeD: {chrono: 'Three lives, faster and faster packets, three minutes at most. A packet that reaches the firewall without a decision is blocked by default.', zen: 'No lives, no clock: packets wait for your decision at the firewall. A game has 30 packets.'},
-  calmNote: 'Your device asks for less motion: Zen mode is played turn by turn, one packet at a time, with no scrolling. Timed mode scrolls the packets and needs quick reflexes.',
-  start: 'Start', pass: 'Let through', block: 'Block', pause: 'Pause', resume: 'Resume',
-  keys: 'Keyboard: up arrow or A to let through, down arrow or B to block, P to pause. On a touch screen: swipe up or down.',
-  shapes: {rond: ['circle', 'circles'], carre: ['square', 'squares'], triangle: ['triangle', 'triangles']},
-  pk: (s, l) => `${l} ${s}`,
-  rule: {
-   allowL: (s, l) => `Let through: ${l} packets. Block: everything else.`,
-   allowS: (s) => `Let through: ${s}. Block: everything else.`,
-   allowSL: (s, l) => `Let through: ${l} ${s}. Block: everything else.`,
-   blockL: (s, l) => `Block: ${l} packets. Let through: everything else.`,
-   blockS: (s) => `Block: ${s}. Let through: everything else.`
-  },
-  ruleH: 'Current rule', ruleNew: 'New rule!', deflt: 'If you do not decide: default rule, block.',
-  now: (p, lane) => `To decide: ${p} (lane ${lane})`, nowNone: 'Waiting for the next packet…',
-  score: 'Score', lives: 'Lives', left: 'Packets', time: 'Time', streak: 'Streak',
-  ok: {pass: p => `Good: ${p} let through.`, block: p => `Good: ${p} blocked.`},
-  ko: {pass: p => `Mistake: ${p} should have been blocked.`, block: p => `Mistake: ${p} should have gone through.`},
-  dflt: {ok: p => `Default rule: ${p} blocked, the right call.`, ko: p => `Default rule: ${p} blocked when it should have gone through.`},
-  paused: 'Game paused.',
-  overT: 'Game over', overLives: 'No lives left.', overTime: 'Three minutes are up.', overDone: 'All 30 packets are done.',
-  res: (s, n) => `${s} right decision${s > 1 ? 's' : ''} out of ${n}`, resStreak: n => `best streak: ${n}`,
-  best: 'Best', none: 'none', newBest: 'New best score!',
-  factT: 'Did you know?',
-  facts: [
-   'NIST’s firewall guide (SP 800-41 Rev. 1, 2009) generally recommends blocking all inbound and outbound traffic that the policy does not expressly allow: this is default deny.',
-   'A firewall also filters what goes out: blocking needless outbound traffic can hinder malware trying to reach the outside.',
-   'A firewall often reads its rules from top to bottom and applies the first one that matches: an overly broad rule at the top can make the rest useless.',
-   'A rule opened “just for a test” and never closed is a common oversight. NIST advises checking the rules before they go live, then regularly.',
-   'A firewall does not replace updates: it lets allowed traffic through, and a flaw in an allowed service can still be exploited.'
-  ],
-  factSrc: 'Sources: NIST SP 800-41, “Guidelines on Firewalls and Firewall Policy” (2002) and its Revision 1 (2009).',
-  again: 'Play again', other: m => m === 'chrono' ? 'Try Zen mode' : 'Try Timed mode', more: 'Play “Patch triage”',
-  fieldL: 'Playing field: three lanes lead to the firewall, on the right.', gate: 'Firewall',
-  fict: 'Simplified packets and rules, just for fun. Nothing leaves your browser.',
-  sep: ': '
- }
+ get en(){ const x = CY.ENG && CY.ENG.parefeu; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
 const rnd = n => Math.floor(Math.random() * n);
@@ -163,8 +123,8 @@ const best = () => { const b = +records()[mode]; return Number.isFinite(b) && b 
 
 /* ---------- affichage ---------- */
 function view(){
-  return head(g('kick'), g('title'), g('lead'), 'jeu-parefeu') + `<div class="wrap game-wrap pf-wrap"><div id="pf" class="pf-game"></div>
-  <p class="sr" id="pf-live" aria-live="polite" aria-atomic="true"></p><p class="note">${g('fict')}</p></div>`;
+  return CY.gpage('jeu-parefeu', g('title'), g('lead'), `<div class="wrap game-wrap pf-wrap"><div id="pf" class="pf-game"></div>
+  <p class="sr" id="pf-live" aria-live="polite" aria-atomic="true"></p><p class="note">${g('fict')}</p></div>`);
 }
 function menu(){
   return `<div class="pf-menu"><div class="pf-mode" role="group" aria-label="${g('modeL')}">${['chrono', 'zen'].map(m => `<button type="button" class="alt" data-mode="${m}" aria-pressed="${m === mode}">${g('modes')[m]}</button>`).join('')}</div>
@@ -199,6 +159,7 @@ function over(){
 function render(focus){
   const box = $('#pf'); if (!box) return;
   box.innerHTML = phase === 'menu' ? menu() : phase === 'over' ? over() : play();
+  if (phase === 'over') CY.gend({s: S.score, msg: `${g('overT')} · ${esc(S.end)}`, again: '#pf-again'});
   if (phase === 'play'){ layout(); S.packets.forEach(p => { p.el = null; }); draw(); now(); }
   if (focus){ const el = box.querySelector(focus); if (el) el.focus(); }
   kick();

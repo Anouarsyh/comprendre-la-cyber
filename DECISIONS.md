@@ -108,6 +108,15 @@ Présents : Maître, Architecte, CISO, Designer, Ingénieur Front, QA, Veille. B
 
 ---
 
+## Décisions de la refonte (lot F7, 24 déc. 2026)
+
+### R-F7 · Un seul gabarit pour les jeux ; jouer à deux sans aucune connexion
+- **Décision** : les 18 jeux suivent le même ordre (règle en 1 ou 2 phrases et « Jouer », zone de jeu, fin de partie, contenus liés) ; leurs règles et leurs données ne changent pas. Le multijoueur reste sans serveur et sans WebRTC : défi par lien (état après le `#`, ni nom ni pseudo, score non vérifié) et duo sur deux écrans relié seulement par un code dit à voix haute. Le mot du jour ne dépend que de la date locale. Les textes anglais des jeux ne sont plus chargés en français.
+- **Justification** : un parcours prévisible d'un jeu à l'autre ; aucune donnée qui circule (C-8, D-01) ; budget de vitesse tenu sans retirer de contenu. Revue CISO : `equipe-amelioration/refonte-2026-12-23/ciso-f7.md`.
+- **Conséquences** : l'illustration et le surtitre des anciennes pages de jeu, la fonction `related` et les icônes de pages d'`app.js` sont retirés ; les pages de jeu en anglais chargent un fichier de plus ; contrôles adaptés et notés (ARCHITECTURE, section 9).
+
+---
+
 ## Ordre des lots retenu
 
 0-bis corrections urgentes → 1 expérience (cartes, recherche, parcours, fondations techniques) → 2 jeux avancés (Incident Room, SOC Analyst, Vulnerability Management Challenge) → 3 outils (Triage avancé, EOL/EOS, Playbook) → 4 progression locale → 5 qualité (sources, quiz, accessibilité, SEO, performance) → 6 enrichissement.
