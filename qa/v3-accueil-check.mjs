@@ -353,7 +353,7 @@ function opener(dir) {
     const H = rd(`${l}/index.html`), d = new JSDOM(H).window.document;
     const acc = d.querySelector('main .cc-acc');
     if (!acc || d.querySelectorAll('main h1').length !== 1 || !acc.querySelector('.cc-acc-hero p.cc-display') || acc.querySelectorAll('.cc-porte').length !== 2 || acc.querySelectorAll('.cc-acc-etapes li').length !== 4
-      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || acc.querySelector('form, input, button, .cc-acc-q')
+      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelector('form, input, button, .cc-acc-q')
       || !/v3\/accueil\.css/.test(H) || !/v3\/visuels\.css/.test(H)) bad.push(`${l}/`);
     for (const p of ['comprendre', 'pratiquer']) {
       const F = `${l}/${p}/index.html`;
