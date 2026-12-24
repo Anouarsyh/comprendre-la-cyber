@@ -38,7 +38,9 @@
 .v3 .cc-atlas__chapter p { max-inline-size:42ch; color:var(--text-2); }
 .v3 .cc-atlas__chapter a { display:inline-flex; align-items:center; gap:.5rem; justify-self:start; min-block-size:var(--cible); color:var(--text); font-weight:var(--fw-gras); text-decoration-color:var(--u-accent); text-underline-offset:.25em; }
 .v3 .cc-atlas__chapter a:hover { text-decoration-thickness:2px; }
-.v3 .cc-ays-mark { display:block; inline-size:30px; block-size:24px; flex:none; }
+.v3 .cc-ays-mark { display:block; inline-size:30px; block-size:auto; aspect-ratio:76 / 44; flex:none; }
+.v3 .cc-topbar .cc-marque { display:inline-flex; align-items:center; gap:var(--sp-1); white-space:nowrap; }
+.v3 .cc-pied__marque .cc-ays-mark { inline-size:44px; block-size:auto; }
 .v3 .cc-pied__marque .cc-ays-mark { inline-size:50px; block-size:29px; }
 .v3 .cc-pied__marque .cc-marque { display:flex; align-items:center; gap:var(--sp-1); }
 @keyframes cc-atlas-pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.22); } }
