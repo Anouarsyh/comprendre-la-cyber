@@ -461,7 +461,8 @@ for (const lang of ['fr', 'en']) {
       ok(!lost.length, `1 ${lang} #${r} : les ${before.size} identifiants (ancres) d'avant le lot sont toujours là ${lost.slice(0, 5).join(' ')}`);
     }
   }
-  if (baseDir) ok(BASEPAGES[lang + '/keys'].every(k => D0.keys.includes(k)), `1 ${lang} : toutes les routes de ${BASE} existent encore (${BASEPAGES[lang + '/keys'].length})`);
+  /* phase 3 : #jeux-pedagogiques et #jeux-detente deviennent des alias (app.js) de #jeux-reflexion et #jeux-divertissement : qa/p3-nav-check.mjs, section 6 */
+  if (baseDir) ok(BASEPAGES[lang + '/keys'].every(k => D0.keys.includes(k) || /^jeux-(pedagogiques|detente)$/.test(k)), `1 ${lang} : toutes les routes de ${BASE} existent encore (${BASEPAGES[lang + '/keys'].length}, dont 2 en alias depuis la phase 3)`);
 }
 /* contact : l'adresse s'affiche au clic seulement, en lien mailto: */
 for (const lang of ['fr', 'en']) {
@@ -500,7 +501,7 @@ function sig(r, h) {
   else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
       /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms ;
          lot F6 : cyber-hygiene et cyber-recup (seulement si le visiteur le choisit) s'ajoutent, cyber-vulns-injectees n'est plus écrite */
-      .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees)<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Affichage choisi \(Clair, Sombre ou Auto\)/g, 'Thème choisi (Clair, Sombre, Auto ou Terminal)').replace(/Chosen display \(Light, Dark or Auto\)/g, 'Chosen theme (Light, Dark, Auto or Terminal)')   /* lot 3 de la V3 : Terminal retiré, « Affichage » */
+      .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees|menu)<\/code><\/td>[\s\S]*?<\/tr>/g, '')   /* phase 3 : cyber-menu (barre latérale repliée) */.replace(/Affichage choisi \(Clair, Sombre ou Auto\)/g, 'Thème choisi (Clair, Sombre, Auto ou Terminal)').replace(/Chosen display \(Light, Dark or Auto\)/g, 'Chosen theme (Light, Dark, Auto or Terminal)')   /* lot 3 de la V3 : Terminal retiré, « Affichage » */
       .replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
   return out;
 }
@@ -734,7 +735,7 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
   }
   if (baseDir) {
     const keysIn = dir => new Set(fs.readdirSync(dir).filter(f => f.endsWith('.js')).flatMap(f => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
-    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(['cyber-nav', 'cyber-hygiene', 'cyber-recup'].includes(k) && new RegExp(`'${k}': '`).test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F6 : cyber-hygiene et cyber-recup, déclarées dans la page Confidentialité */   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
+    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(['cyber-nav', 'cyber-hygiene', 'cyber-recup', 'cyber-menu'].includes(k) && new RegExp(`'${k}': '`).test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F6 : cyber-hygiene et cyber-recup, déclarées dans la page Confidentialité */   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
     ok(!extra.length, `9 clés localStorage : aucune nouvelle (${k1.size} noms « cyber-… » dans le code, tous déjà présents à ${BASE}) ${extra.join(' ')}`);
     fs.rmSync(baseDir, { recursive: true, force: true });
   }

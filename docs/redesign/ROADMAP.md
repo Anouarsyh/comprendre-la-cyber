@@ -102,3 +102,11 @@ Un lot n'est fini que si **tout** ce qui suit est vrai et écrit dans `PROGRESS.
 ## Ordre et parallélisme
 
 1 → 2 → 3 → 4, puis 5, 6 et 7 peuvent avancer en parallèle (gabarits indépendants), puis 8. Les tests des cœurs d'email, diagnostic et plan (préalable du lot 6) peuvent être écrits dès le lot 2, car ils ne touchent pas au visuel.
+
+## Phase 3 — navigation et catégories de jeux (25 déc. 2026, branche `phase3/navigation-jeux`, base `c05b90c`)
+
+D'après le schéma validé (parties 1 et 2) et le retour du propriétaire : décisions P3-01 à P3-10.
+
+- **Fait** : barre latérale sur ordinateur (repliable, rail sur tablette, absente de l'accueil) ; barre du bas Accueil, Comprendre, Pratiquer, Jeux, Aide, recherche dans l'en-tête sur mobile ; `#jeux` à deux grandes entrées illustrées, `#jeux-divertissement` (11) et `#jeux-reflexion` (7) avec une vignette dessinée par jeu et des filtres par famille ; transitions propres à chaque thème ; alias des anciennes adresses ; Pratiquer, panneau, tiroir, pied et accueil vers les deux entrées ; contrôle `qa/p3-nav-check.mjs`.
+- **Reste (définition de « fini »)** : captures réelles 360 → 1 440 px, clair et sombre ; Core Web Vitals mesurés (CLS de l'arrivée de la barre, attendu nul grâce à la place réservée) ; parcours clavier et lecteur d'écran réels ; retour du propriétaire (« Trouvez-vous n'importe quel jeu ou outil en deux clics ? », puis « Avez-vous envie de cliquer, et savez-vous où vous allez ? »).
+- **Suite du schéma** : partie 3 (gabarit « à quoi ça sert » des outils), partie 4 (nouveaux jeux 2D sur un socle canvas commun), après accord sur cette partie. Au lot de finition : barre latérale sous 3 Ko gzip (4,3 aujourd'hui), suppression de `v2/catalogue.css` et des contrôles qui ne lisent plus qu'elle.

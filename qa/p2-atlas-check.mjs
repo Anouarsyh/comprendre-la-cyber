@@ -153,7 +153,7 @@ for (const lang of ['fr', 'en']) {
   ok(B.scrollL.length === scroll0, `4 ${lang} aucun écouteur de défilement ajouté par Cyber Atlas`);
   const det = $('#main .cc-acc-detente'), cards = det ? [...det.querySelectorAll('.cc-card-jeu')] : [];
   ok(det && cards.map(c => c.querySelector('h3 a').getAttribute('href')).join() === '#jeu-morpion,#jeu-serpent,#jeu-code,#jeu-memoire' && cards.every(c => c.querySelector('.cc-card-jeu__decor svg') && c.querySelector('.cc-niveau'))
-    && det.querySelector('a.cc-btn[href="#pratiquer/p-detente"]') && det.previousElementSibling && det.previousElementSibling.matches('[data-ill="apercus"]'),
+    && det.querySelector('a.cc-btn[href="#jeux-divertissement"]') && det.querySelector('a.cc-btn[href="#jeux-reflexion"]') /* phase 3 : vers les deux catégories */ && det.previousElementSibling && det.previousElementSibling.matches('[data-ill="apercus"]'),
     `4 ${lang} accueil : section « ${txt(det && det.querySelector('h3'))} », Morpion, Serpent de données, Casse-code, Mémoire sécurité d'abord, lien « ${txt(det && det.querySelector('a.cc-btn'))} »`);
   await B.go('articles');
   ok(io.off, `4 ${lang} départ de l'accueil : observateur des chapitres déconnecté`);
@@ -220,11 +220,12 @@ for (const l of ['fr', 'en']) {
 /* ====================================================================== 8. #pratiquer */
 {
   const B = await boot('fr');
-  ok(B.$('#pn-pratiquer .cc-panneau__item[href="#pratiquer/p-detente"]') && B.$('#tiroir a[href="#pratiquer/p-detente"]'), '8 entrée « Jeux de détente » dans le panneau Pratiquer et dans le tiroir');
-  await B.go('pratiquer');
-  const sec = B.$('#p-detente'), lis = sec ? [...sec.querySelectorAll('li[data-id]')] : [];
-  ok(sec && lis.slice(0, 4).map(li => li.dataset.id).join() === 'jeu-morpion,jeu-serpent,jeu-code,jeu-memoire' && lis.length === B.w.CY.FUN().length && lis.slice(4).every(li => !li.querySelector('.cc-card-jeu') && li.querySelector('h3 a')),
-    `8 #pratiquer/p-detente : les 4 jeux cités en cartes d'abord, les ${lis.length - 4} autres accessibles dessous`);
+  /* phase 3 : l'entrée « Jeux de détente » devient « Divertissement » (#jeux-divertissement) ; #pratiquer/p-detente y mène (alias) */
+  ok(B.$('#pn-pratiquer .cc-panneau__item[href="#jeux-divertissement"]') && B.$('#tiroir a[href="#jeux-divertissement"]'), '8 entrée « Divertissement » dans le panneau Pratiquer et dans le tiroir');
+  await B.go('pratiquer/p-detente'); for (let i = 0; i < 30 && B.w.location.hash !== '#jeux-divertissement'; i++) await sleep(30); await sleep(80);
+  const lis = B.$$ ? B.$$('#main .cc-jx-grille > li') : [...B.d.querySelectorAll('#main .cc-jx-grille > li')];
+  ok(B.w.location.hash === '#jeux-divertissement' && lis.length === B.w.CY.FUN().length && ['jeu-morpion', 'jeu-serpent', 'jeu-code', 'jeu-memoire'].every(id => lis.some(li => li.querySelector(`h3 a[href="#${id}"]`))),
+    `8 #pratiquer/p-detente → #jeux-divertissement : les ${lis.length} jeux en cartes, dont les 4 cités`);
   ok(!B.errors.length, '8 aucune erreur JS');
   B.w.close();
 }

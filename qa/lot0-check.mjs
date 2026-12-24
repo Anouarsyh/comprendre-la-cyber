@@ -178,10 +178,12 @@ for (const lang of ['fr', 'en']) {
   }
 
   /* ---------- 6, 7, 8, 10 ---------- */
-  const G = await boot(lang, 'jeux'); const { $: g$, $$: g$$, go: ggo, until: guntil } = G;
-  /* lot F3 : la carte du catalogue v2 ne garde que la première phrase de la description ; les nombres sont lus dans la description
-     complète (CY.item, données du site), à condition que la carte en reprenne bien le début (sinon : description vide, donc échec) */
-  const desc = id => { const a = g$$('#main .c-cat-t a').find(x => x.getAttribute('href') === '#' + id), it = G.w.CY.item(id); if (!a || !it) return ''; const card = txt(a.closest('li').querySelector('.c-cat-d')), full = String(it.d).replace(/\s+/g, ' ').trim(); return card && full.startsWith(card) ? full : ''; };
+  /* phase 3 : plus de catalogue v2 ; chaque carte des deux catégories (v3/jeux.js) reprend la première phrase de la description */
+  const G = await boot(lang, 'jeux-reflexion'); const { $: g$, $$: g$$, go: ggo, until: guntil } = G, CARDS = {};
+  const grab = () => g$$('#main .cc-vg-carte').forEach(c => { CARDS[c.querySelector('h3 a').getAttribute('href').slice(1)] = txt(c.querySelector('.cc-vg-carte__d')); });
+  grab(); await ggo('jeux-divertissement'); grab();
+  /* les nombres sont lus dans la description complète (CY.item, données du site), à condition que la carte en reprenne bien le début (sinon : description vide, donc échec) */
+  const desc = id => { const it = G.w.CY.item(id), card = CARDS[id]; if (!card || !it) return ''; const full = String(it.d).replace(/\s+/g, ' ').trim(); return full.startsWith(card) ? full : ''; };
   const num = (s, re) => { const m = re.exec(s); if (!m) return NaN; const x = m[1].toLowerCase(); return /^\d+$/.test(x) ? +x : WORDS[lang][x]; };
   const D = {};
   for (const id of ['jeu-phishing', 'jeu-attaque', 'jeu-config', 'jeu-ia', 'jeu-verifier', 'jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-bits', 'jeu-triage']) D[id] = desc(id);

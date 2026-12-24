@@ -508,8 +508,8 @@ function opener(dir) {
     /* phase 2 (25 déc. 2026) : les routes des trois prototypes de jeux (enquête, salle de veille, serpent) ont leur propre plafond,
        +40 % au plus par rapport à c0b4c7d, contrôlé par qa/p2-jeux-check.mjs (contrôle adapté) ; toutes les autres restent comparées ici */
     const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
-    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
-    ok(heavier.length === 0, `13 ouverture de ${gains.length / 2} pages existantes (FR et EN) : aucune plus lourde que sur origin/main ; gain de ${Math.min(...gains)} à ${Math.max(...gains)} o gzip ${heavier.slice(0, 4).join(', ')}`);
+    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b * 1.03 && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
+    ok(heavier.length === 0, `13 ouverture de ${gains.length / 2} pages existantes (FR et EN) : aucune plus lourde de plus de 3 % que sur origin/main (budget de la phase 3, qa/p3-nav-check.mjs section 11) ; gain de ${Math.min(...gains)} à ${Math.max(...gains)} o gzip ${heavier.slice(0, 4).join(', ')}`);
     note(`13 #aide (nouvelle page) : ${after('aide', 'fr')} o gzip à l'ouverture (fr)`);
   }
   if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
@@ -527,9 +527,9 @@ function opener(dir) {
   const keys = new Set(fs.readdirSync(ROOT).filter(f => f.endsWith('.js')).concat(fs.readdirSync(path.join(ROOT, 'v2')).filter(f => f.endsWith('.js')).map(f => 'v2/' + f)).flatMap(f => [...rd(f).matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
   const pro = rd('pro.js');
   /* lot 3 de la V3 : la barre latérale est supprimée ; cyber-nav ne garde que le thème du filtre des catalogues (v2/catalogue.js) */
-  const cat = rd('v2/catalogue.js');
+  const cat = rd('v3/bibliotheque.js') + rd('v3/outils.js');   /* phase 3 : v2/catalogue.js supprimé ; le thème partagé est lu par la bibliothèque et le catalogue des outils */
   ok(keys.has('cyber-nav') && /'cyber-nav': 'Thème choisi dans le filtre/.test(pro) && /'cyber-nav': 'Topic chosen in the catalogue filter/.test(pro), '14 clé cyber-nav (thème du filtre des catalogues) décrite en FR et EN dans la page Confidentialité');
-  ok(/o\.v === 1/.test(cat) && /\{v: 1, sj:/.test(cat), '14 cyber-nav versionnée (v:1) et relue par une fonction qui valide (v2/catalogue.js)');
+  ok(/o\.v === 1/.test(cat) && /\{ ?v: 1, sj:/.test(cat), '14 cyber-nav versionnée (v:1) et relue en validant (v3/bibliotheque.js, v3/outils.js ; phase 3 : v2/catalogue.js supprimé)');
 }
 
 console.log(fail ? `✗ ${fail} échec(s)` : 'TOUT OK');

@@ -105,80 +105,16 @@ const MOB = (rules.find(r => /max-width:\s*767px/.test(r.media)) || {}).media ||
 }
 
 /* ====================================================================== 2, 3, 4, 5, 6. catalogues dans jsdom */
+/* phase 3 : #jeux, dernier catalogue v2, devient deux grandes entrées et deux catégories (v3/jeux.js, filtres par famille de jeux) :
+   les sections 2, 3, 4 (jsdom), 5 et 6 (annonce sur #jeux) sont retirées, contrôlées par qa/p3-nav-check.mjs (sections 7 et 8) ;
+   restent les règles CSS (sections 1 et 4), le thème mémorisé repris par la bibliothèque, les pages statiques et le poids */
 for (const lang of ['fr', 'en']) {
-  const B = await boot(lang, 'jeux');   /* lot 6 de la V3 : #jeux à la place de #outils */
-  const { w, d, $, $$ } = B, CY = w.CY, TH = CY.t('TH');
-  const F = Object.fromEntries(CY.FICHES.map(id => [id, CY.FICHE(id)]));
-  const ids = p => Object.values(F).filter(f => ALL[p].includes(f.f)).map(f => f.id), n = (p, k) => ids(p).filter(id => F[id].th === k).length;
-  /* 4. composants.css absent de ces pages (d'où la remise à zéro dans catalogue.css) */
-  ok(B.has('v2/catalogue.css') && !B.has('v2/composants.css'), `4 ${lang} #jeux : v2/catalogue.css chargée, v2/composants.css non (sa remise à zéro des listes ne s'applique pas ici)`);
-  /* jsdom ne calcule pas les var() : on vérifie que la règle de remise à zéro vise bien la grille rendue */
-  const g = $('#main ul.c-cat-grid, #main ul.c-cat-rows');
-  ok(g && g.matches('.v2 :is(.c-cat-grid, .c-cat-rows, .c-cat-empty ul)') && g.closest('.c-cat-r') && g.closest('.c-cat-r').parentElement === $('#main .c-cat') /* lot 6 de la V3 : sur #jeux, la grille est dans sa section */ && $('#main .c-cat-hd').parentElement === $('#main .c-cat'), `4 ${lang} #jeux : la grille rendue est visée par la remise à zéro, et sort du même conteneur que l'en-tête et les filtres`);
-  /* 2. aucun bouton à 0 */
-  for (const p of Object.keys(CATS)) {
-    await B.go(p);
-    const chips = $$('#main .c-cat-chip'), present = THEMES.filter(k => n(p, k) > 0), absent = THEMES.filter(k => !n(p, k));
-    ok(chips.map(b => b.dataset.th).join() === ['all', ...present].join() && chips.every(b => +txt(b.querySelector('.c-cat-c')) > 0) && absent.every(k => !$(`#main .c-cat-chip[data-th="${k}"]`)),
-      `2 ${lang} #${p} : ${chips.length} boutons, aucun à 0 (${chips.map(b => txt(b)).join(' | ')})${absent.length ? `, sans ${absent.map(k => TH[k]).join(', ')}` : ''}`);
-    ok(!$('#main .c-cat-sj') && $('#main .c-cat-kw') && !$('#main .c-cat-kw').children.length, `6 ${lang} #${p} : aucune annonce de thème quand rien n'est choisi`);
-  }
-  /* 2. thème absent choisi dans le « Sujet » : état vide vers les autres catalogues */
-  for (const [p, k] of [['jeux', 'risques']]) {   /* lot 6 de la V3 : sans #outils */
-    if (n(p, k)) { note(`2 ${lang} #${p} : « ${TH[k]} » a maintenant du contenu, cas non contrôlé`); continue; }
-    await B.go(p); await setSj(B, k);
-    const E = $('#main .c-cat-empty'), L = E ? [...E.querySelectorAll('li')].map(li => [li.querySelector('a').getAttribute('href').slice(1), +txt(li.querySelector('span'))]) : [];
-    const want = Object.keys(ALL).filter(c => c !== p).map(c => [c, ids(c).filter(id => F[id].th === k && !F[id].ap).length]).filter(c => c[1]);
-    ok(E && txt(E.querySelector('p')).includes(TH[k]) && JSON.stringify(L) === JSON.stringify(want) && E.querySelector('button[data-x="th"]') && !$$('#main .c-cat-chip[aria-pressed="true"]').length && $('#main .c-cat-sj'),
-      `2 ${lang} #${p}, « ${TH[k]} » choisi dans le « Sujet » : « ${txt(E && E.querySelector('p'))} », liens ${L.map(x => x.join(' ')).join(', ')}, annonce du thème en tête`);
-    await B.go(L[0][0]);
-    const bib = L[0][0] === 'articles' && $('#main .cc-bib');   /* lot 5 de la V3 : la bibliothèque reprend le thème partagé */
-    ok(bib ? $(`#main .cc-filtres[data-f="th"] .cc-filtre[data-v="${k}"][aria-pressed="true"]`) && $$('#main .cc-bib__lignes > li:not([hidden])').length === L[0][1] : $(`#main .c-cat-chip[data-th="${k}"][aria-pressed="true"]`) && $$('#main .c-cat-card, #main .c-cat-row').length === L[0][1], `2 ${lang} lien « ${L[0][0]} » de l'état vide : rubrique filtrée sur ce thème (${L[0][1]} entrées)`);
-    await setSj(B, 'all');
-  }
-  /* 3. #jeux : simulations et détente */
-  await setSj(B, 'comptes'); await B.go('jeux');   /* lot 6 de la V3 : thème partagé posé par le réglage (plus depuis #outils) */
-  const st = () => txt($('#main .c-cat-n')), cnt = k => [ids('jeux').filter(id => F[id].f === 'p' && (k === 'all' || F[id].th === k)).length, ids('jeux').filter(id => F[id].f === 'd' && (k === 'all' || F[id].th === k)).length];
-  const [e0, f0] = cnt('comptes');
-  ok(e0 === 0 && f0 > 0 && $('#main #g-edu .c-cat-none') && /^(Aucune simulation sur ce thème|No simulation on this topic)/.test(txt($('#main #g-edu .c-cat-none'))) && !$('#main #g-edu .c-cat-card') && !$('#main #cs-edu .c-cat-c') && $('#main #g-fun').open && $$('#main #g-fun .c-cat-row').length === f0,
-    `3 ${lang} #jeux, « ${TH.comptes} » (thème partagé) : « ${txt($('#main #g-edu .c-cat-none'))} », titre de section sans « 0 », « Pause détente » ouverte (${f0})`);
-  ok(st().startsWith(lang === 'fr' ? `0 simulation · ${f0} jeux de détente` : `0 simulations · ${f0} just-for-fun games`), `3 ${lang} compteur : « ${st()} »`);
-  const both = THEMES.find(k => cnt(k)[0] > 0 && cnt(k)[1] > 0);
-  click(w, $(`#main .c-cat-chip[data-th="${both}"]`)); await sleep(30);
-  const [e1, f1] = cnt(both);
-  ok(!$('#main #g-fun').open && !$('#main .c-cat-none') && $$('#main #g-edu .c-cat-card').length === e1 && new RegExp(`^${e1} simulations? · ${f1} `).test(st()), `3 ${lang} « ${TH[both]} » : ${e1} simulations, détente repliée, compteur « ${st()} »`);
-  click(w, $('#main .c-cat-chip[data-th="all"]')); await sleep(30);
-  const [e2, f2] = cnt('all');
-  ok(new RegExp(`^${e2} simulations · ${f2} `).test(st()) && !$('#main #g-fun').open, `3 ${lang} tous les thèmes : « ${st()} »`);
-  const inp = $('#main .c-cat-q input'); inp.value = lang === 'fr' ? 'serpent' : 'snake'; inp.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(30);
-  ok($('#main .c-cat-none') && $('#main #g-fun').open && /^(Aucune simulation pour cette recherche|No simulation for this search)/.test(txt($('#main .c-cat-none'))), `3 ${lang} recherche « ${inp.value} » (détente seulement) : « ${txt($('#main .c-cat-none'))} », détente ouverte`);
-  inp.value = ''; inp.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(30);
-  /* 5. barre latérale de #outils par thème : supprimée au lot 3 de la V3 (navigation par univers, qa/v3-shell-check.mjs) ;
-     le filtre par thème du catalogue reste (sections 2 à 4 et 6) */
-  await B.go('jeux');   /* lot 6 de la V3 */
-  ok(!$('#sb') && !$('#sb-b'), `5 ${lang} plus de barre latérale (lot 3 de la V3)`);
-  click(w, $('#main .c-cat-chip[data-th="failles"]')); await sleep(30);
-  /* 6. annonce du thème partagé, d'une rubrique à l'autre */
-  for (const p of ['jeux']) {   /* lot 5 de la V3 : la bibliothèque #articles reprend le thème sans annonce (contrôlée plus bas) ; lot 6 de la V3 : sans #outils */
-    await B.go(p);
-    const A = $('#main .c-cat-sj');
-    ok(A && txt(A).includes(TH.failles) && (lang === 'fr' ? /Il reste choisi dans Lire, Outils et Jeux\./ : /It stays selected in Read, Tools and Games\./).test(txt(A)) && A.querySelector('button[data-x="th"]') && A.closest('.c-cat-f') && (A.compareDocumentPosition($('#main .c-cat-r')) & 4),
-      `6 ${lang} #${p} : thème gardé annoncé en tête, « ${txt(A)} »`);
-  }
-  const btn = $('#main .c-cat-sj button'); btn.focus(); click(w, btn); await sleep(30);
-  ok(!$('#main .c-cat-sj') && $('#main .c-cat-chip[data-th="all"][aria-pressed="true"]') && d.activeElement === $('#main .c-cat-chip[data-th="all"]') && $$('#main .c-cat-card').length === ids('jeux').filter(id => F[id].f === 'p').length && JSON.parse(w.localStorage.getItem('cyber-nav')).sj === 'all',
-    `6 ${lang} « ${txt(btn)} » : thème effacé partout (réglage cyber-nav), liste complète, focus sur « ${txt($('#main .c-cat-chip[data-th="all"]'))} »`);
-  ok(B.errors.length === 0 && !B.net.some(u => !u.startsWith('local ')), `8 ${lang} aucune erreur JS, aucune requête hors du site ${B.errors.slice(0, 2).join(' | ')}`);
-  B.w.close();
-  /* 6. au chargement, avec un thème mémorisé */
   const C = await boot(lang, 'articles', { store: { 'cyber-nav': JSON.stringify({ v: 1, rail: false, sj: 'reseaux' }) } });
+  const F = Object.fromEntries(C.w.CY.FICHES.map(id => [id, C.w.CY.FICHE(id)]));
   /* lot 5 de la V3 : bibliothèque, le thème mémorisé est choisi dès l'affichage (filtre enfoncé, sommaire filtré) */
   ok(C.$('#main .cc-filtres[data-f="th"] .cc-filtre[data-v="reseaux"][aria-pressed="true"]') && C.$$('#main .cc-bib__lignes > li:not([hidden])').every(li => F[li.dataset.id].th === 'reseaux') && C.errors.length === 0, `6 ${lang} #articles ouverte avec un thème mémorisé : thème choisi dès l'affichage (« ${txt(C.$('#main .c-cat-sj span'))} »)`);
+  ok(C.errors.length === 0 && !C.net.some(u => !u.startsWith('local ')), `8 ${lang} aucune erreur JS, aucune requête hors du site ${C.errors.slice(0, 2).join(' | ')}`);
   C.w.close();
-  /* 1. mobile : même rangée de filtres, rendue sans erreur */
-  const M = await boot(lang, 'jeux', { wide: false });
-  ok(M.$('#main .c-cat-chips[role="group"]') && M.$$('#main .c-cat-chip').every(b => b.classList.contains('c-cat-chip')) && M.errors.length === 0, `1 ${lang} #jeux sur mobile : rangée de filtres rendue, ${M.$$('#main .c-cat-chip').length} boutons, aucune erreur`);
-  M.w.close();
 }
 
 /* ====================================================================== 6. contraste de l'annonce ; pages statiques */
@@ -238,7 +174,7 @@ const FALLBACK = { accueil: [117619, 148950], articles: [126816, 158015], fiches
 {
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]), idx = rd('index.html'), nf = rd('404.html');
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(nf).length > 0 && vs(nf).every(v => v === VER), `8 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(nf).length})`);
-  const LOT = ['v2/catalogue.js', 'v2/catalogue.css', 'v2/fiches-fr.js', 'v2/fiches-en.js'].map(rd).join('\n');   /* lot 3 de la V3 : v2/nav.js supprimé */
+  const LOT = ['v2/catalogue.css', 'v2/fiches-fr.js', 'v2/fiches-en.js'].map(rd).join('\n');   /* phase 3 : v2/catalogue.js supprimé */   /* lot 3 de la V3 : v2/nav.js supprimé */
   ok(!/\bAYS\b/.test(LOT) && !/\d+[,.]\d{2}\s*(\$|€)|\b(tarif|prix|price)\b/i.test(LOT), '8 ni « AYS », ni prix dans les fichiers du lot');
 }
 

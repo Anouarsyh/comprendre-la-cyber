@@ -54,7 +54,7 @@ ok(/type="text\/x-lazy"/.test(tag('v3/visuels.js')) && /data-after="accueil"/.te
   '1 v3/visuels.js (illustrations, aperçus) : après l\'affichage de l\'accueil, sans le retarder ; avec #pratiquer');
 ok(/data-routes="comprendre pratiquer( articles fiches)?( outils)?"/.test(tag('v3/univers.js')) /* lot 5 de la V3 : aussi la bibliothèque et les feuillets ; lot 6 de la V3 : et le catalogue #outils */ && /data-css="v3\/visuels\.css v3\/univers\.css"/.test(tag('v3/univers.js')) && /data-routes="comprendre"/.test(tag('v3/comprendre.js')) && /data-routes="pratiquer"/.test(tag('v3/pratiquer.js')),
   '1 socle v3/univers.js et pages v3/comprendre.js, v3/pratiquer.js à la demande de leur route');
-ok(!links.includes('v2/tokens.css') && !links.includes('v2/coque.css') && ['v2/jeu.js', 'v2/catalogue.js', 'aide.js', 'search.js'] /* lot 5 de la V3 : article.js, parcours.js, glossaire.js, memo.js passent sur v3/lire.css (qa/v3-contenus-check.mjs) ; lot 6 de la V3 : les outils (v3/outil.js, lab.js) passent sur v3/outil.css, sans couches v2 (qa/v3-outils-check.mjs) */.every(s => /data-css="v2\/tokens\.css v2\/coque\.css/.test(tag(s))),
+ok(!links.includes('v2/tokens.css') && !links.includes('v2/coque.css') && ['v2/jeu.js', 'aide.js', 'search.js'] /* phase 3 : v2/catalogue.js plus chargé (#jeux : v3/jeux.js, sans zone .v2) ; lot 5 de la V3 : article.js, parcours.js, glossaire.js, memo.js passent sur v3/lire.css (qa/v3-contenus-check.mjs) ; lot 6 de la V3 : les outils (v3/outil.js, lab.js) passent sur v3/outil.css, sans couches v2 (qa/v3-outils-check.mjs) */.every(s => /data-css="v2\/tokens\.css v2\/coque\.css/.test(tag(s))),
   '1 v2/tokens.css et v2/coque.css chargées en premier par chaque module qui affiche une zone .v2 (plus au démarrage)');
 ok(!links.includes('v3/components-plus.css') && /data-css="v3\/components-plus\.css v3\/kit\.css"/.test(tag('v3/kit.js')) && !/^\.v3 \.cc-(verdict|modale|toc)\b/m.test(rd('v3/components.css')) && /cc-verdict/.test(rd('v3/components-plus.css')),
   '1 composants que nulle page refondue n\'emploie encore (verdict, modale, sommaire…) : v3/components-plus.css, chargée par la vitrine seulement');
@@ -206,22 +206,18 @@ for (const lang of ['fr', 'en']) {
 /* ====================================================================== 4. #pratiquer */
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'pratiquer'), { $, $$, w } = B, CY = w.CY;
-  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]') && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 4, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 4 accès (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
+  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]') && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (phase 3 : Outils, Labos, Jeux) (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
   const ph = $$('#p-outils .cc-u-phares > li'), gr = $$('#p-outils .cc-u-grille > li');
   ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu svg')), `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
   ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu svg.cc-ill') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
-  const sims = $$('#simulations .cc-u-lignes > li').map(li => li.dataset.id);
-  ok(sims.length >= 7 && sims.every(id => SIM.includes(id) && CY.ROUTES[id]), `4 ${lang} simulations et labos : ${sims.length} contenus existants (${sims.join(', ')})`);
-  /* phase 2 : jeux pédagogiques et jeux de détente séparés ; détente : les 4 jeux cités par le propriétaire en cartes, en premier, les autres en lignes dessous */
-  const games = $$('#p-jeux li[data-id]'), modes = $$('#p-jeux .cc-card-jeu .cc-mode').map(m => m.dataset.mode), casual = $$('#p-detente li[data-id]'), cards = casual.filter(li => li.querySelector('.cc-card-jeu'));
-  const FUNI = CY.FUN().map(x => x.id), EDU = CY.GAMES().map(x => x.id);
-  /* les jeux pédagogiques déjà présentés en simulation (SIM) n'y sont pas répétés : chaque jeu pédagogique est dans l'une des deux rubriques */
-  const simIds = $$('#simulations li[data-id]').map(li => li.dataset.id);
-  ok($$('#p-jeux .cc-card-jeu').length >= 1 && games.length >= 1 && games.every(li => EDU.includes(li.dataset.id) && !SIM.includes(li.dataset.id) && /Solo|duo|défi|challenge/i.test(txt(li))) && EDU.every(id => simIds.includes(id) || games.some(li => li.dataset.id === id)),
-    `4 ${lang} jeux pédagogiques : ${games.map(li => li.dataset.id).join(', ')} (les autres sont dans Simulations et labos), chacun avec son mode, aucun jeu de détente`);
-  ok(casual.length === FUNI.length && casual.every(li => FUNI.includes(li.dataset.id)) && cards.map(li => li.dataset.id).join() === 'jeu-morpion,jeu-serpent,jeu-code,jeu-memoire' && casual.slice(0, 4).every(li => cards.includes(li))
-    && cards.every(li => li.querySelector('.cc-card-jeu__decor svg') && li.querySelector('.cc-card-jeu__titre a')) && $$('#main .cc-u-bandeau nav a[href="#pratiquer/p-detente"]').length === 1,
-    `4 ${lang} jeux de détente : ${casual.length} jeux, les 4 mis en avant d'abord (${cards.map(li => txt(li.querySelector('h3'))).join(', ')}), les ${casual.length - cards.length} autres dessous ; accès direct par le bandeau`);
+  /* phase 3 : « Simulations et labos », « Jeux pédagogiques » (un seul jeu) et « Jeux de détente » remplacés par les Labos et les deux grandes
+     entrées de jeux (Divertissement, Jeux de réflexion), chacune avec la liste de ses jeux ; détail : qa/p3-nav-check.mjs, section 8 */
+  const labs = $$('#p-labos .cc-u-lignes > li').map(li => li.dataset.id);
+  ok(labs.join() === 'outil-labo,outil-3d' && labs.every(id => SIM.includes(id) && CY.ROUTES[id]), `4 ${lang} labos : ${labs.join(', ')}`);
+  const FUNI = CY.FUN().map(x => x.id), EDU = CY.GAMES().map(x => x.id), ent = $$('#p-jx .cc-p-entree');
+  const inE = (k, L) => { const ids = [...ent[k].querySelectorAll('li[data-id]')].map(li => li.dataset.id); return ids.length === L.length && L.every(id => ids.includes(id)); };
+  ok(ent.length === 2 && ent.every(e => e.querySelector('.cc-card-jeu__decor svg') && e.querySelector('.cc-card-jeu__titre a')) && inE(0, FUNI) && inE(1, EDU) && !$('#main #simulations, #main #p-jeux, #main #p-detente'),
+    `4 ${lang} jeux : deux entrées (${ent.map(e => txt(e.querySelector('h3'))).join(', ')}) avec leurs ${FUNI.length} + ${EDU.length} jeux, plus de sections Simulations, Jeux pédagogiques, Jeux de détente`);
   const box = $('#main .cc-u-outils'), lv = box.querySelector('[data-f="lv"]');
   const vis = () => $$('#main li[data-id]:not([hidden])').map(li => li.dataset.id);
   ok(lv && lv.querySelectorAll('.cc-filtre').length === 4 && box.querySelector('[data-f="th"]'), `4 ${lang} filtres par niveau (${[...lv.querySelectorAll('.cc-filtre')].map(b => txt(b).replace(/\s*\d+$/, '')).join(', ')}) et par thème`);

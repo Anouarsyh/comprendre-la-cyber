@@ -338,10 +338,14 @@ for (const lang of ['fr', 'en']) {
 
 /* ====================================================================== 6. catalogue et fiches */
 for (const lang of ['fr', 'en']) {
-  const B = await boot(lang, 'jeux'), { w, $, $$ } = B;
-  const cards = $$('#main .c-cat-t a').map(a => a.getAttribute('href').slice(1));
-  ok(GAMES.every(g => cards.includes(g)) && cards.filter(c => c.startsWith('jeu-')).length === 18, `6 ${lang} #jeux : 18 jeux`);
-  const pl = id => txt($(`#main a[href="#${id}"]`).closest('li').querySelector('.c-cat-solo'));
+  /* phase 3 : plus de catalogue v2 ; les 18 jeux sont dans les deux catégories (v3/jeux.js), badge .cc-mode ; mots-clés des fiches
+     chargés avec la palette (v2/fiches-fr.js / -en.js ne viennent plus avec #jeux) */
+  const B = await boot(lang, 'jeux-reflexion'), { w, $, $$ } = B, pls = {};
+  const grab = () => $$('#main .cc-vg-carte').forEach(c => { pls[c.querySelector('h3 a').getAttribute('href').slice(1)] = txt(c.querySelector('.cc-mode')); });
+  grab(); await B.go('jeux-divertissement'); grab(); await w.CYLazy.need('palette');
+  const cards = Object.keys(pls);
+  ok(GAMES.every(g => cards.includes(g)) && cards.filter(c => c.startsWith('jeu-')).length === 18, `6 ${lang} #jeux-divertissement et #jeux-reflexion : 18 jeux`);
+  const pl = id => pls[id];
   const W = { fr: ['Solo ou duo', 'Solo ou défi', 'Solo'], en: ['Solo or duo', 'Solo or challenge', 'Solo'] }[lang];
   ok(pl('jeu-fraude') === W[0] && pl('jeu-phishing') === W[1] && pl('jeu-bits') === W[2], `6 ${lang} badges : « ${pl('jeu-fraude')} », « ${pl('jeu-phishing')} », « ${pl('jeu-bits')} »`);
   const f1 = w.CY.FICHE('jeu-fraude'), f2 = w.CY.FICHE('jeu-mot');
