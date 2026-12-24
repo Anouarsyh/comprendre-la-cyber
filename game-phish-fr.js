@@ -30,7 +30,17 @@ TX: {
   defi:'Défier un ami', defiL:'Lien du défi, à envoyer à un ami', copy:'Copier le lien', copied:'Lien copié.', copyNo:'Copie automatique impossible : le lien est sélectionné, copiez-le avec Ctrl + C.',
   defiIn:(s, n, m) => `Défi reçu : un ami a obtenu ${s} sur ${n} (${m}). À vous de jouer la même partie.`,
   defiSafe:'Ce lien contient seulement le nom du jeu, la partie et ce score : aucun nom, rien d’autre, et rien n’est envoyé. Score non vérifié : c’est un défi amical.',
-  defiOut:h => `Avant d’ouvrir un lien de défi, vérifiez qu’il commence par ${h}.`, defiCmp:(a, b, n) => `Vous : ${a} sur ${n} · votre ami : ${b} sur ${n}.`, defiBad:'Ce lien de défi n’est pas valide : la partie habituelle commence.'
+  defiOut:h => `Avant d’ouvrir un lien de défi, vérifiez qu’il commence par ${h}.`, defiCmp:(a, b, n) => `Vous : ${a} sur ${n} · votre ami : ${b} sur ${n}.`, defiBad:'Ce lien de défi n’est pas valide : la partie habituelle commence.',
+  /* prototype phase 2 (enquête) : textes de l'inspection, du carnet d'indices et du bilan par type d'indice */
+  invTip:'Enquêtez avant de trancher : touchez l’expéditeur, un lien, la pièce jointe ou un passage pour l’inspecter et le marquer comme indice. Ici rien ne s’ouvre ; dans un vrai message, ne touchez ni un lien ni une pièce jointe douteux.',
+  invList:n => `Éléments à inspecter (${n}), en liste`, invState:(s, m) => `Éléments inspectés : ${s} · indices marqués : ${m}`,
+  skip:'Je décide sans enquêter', lock:'Inspectez au moins un élément du message, ou choisissez « Je décide sans enquêter », pour débloquer votre réponse.',
+  mk:'indice marqué', unmk:'marque retirée', T:{de:'Expéditeur', lien:'Liens et adresses', pj:'Pièce jointe', ctx:'Contexte', ton:'Ton et demande'},
+  deSee:'Expéditeur affiché :', deDom:'Après le « @ » :', deH:'Comparez-le à ce que vous connaissez déjà de cet expéditeur. Un nom ou une adresse affichés peuvent être imités : en cas de doute, vérifiez par un autre canal.',
+  pjSee:'Pièce jointe :', pjExt:'Type de fichier :', pjH:'Rien ne s’ouvre dans ce jeu. Attendiez-vous ce fichier, et son type a-t-il du sens ?',
+  found:'repéré', missed:'manqué', invRes:(f, n, b) => b ? `Décidé sans enquêter : ${n} indice${n > 1 ? 's' : ''} à découvrir ci-dessous.` : `Indices repérés : ${f} sur ${n}.`,
+  invOf:(f, n) => `indices repérés ${f} sur ${n}`, bilT:'Bilan de l’enquête, par type d’indice', bilTyp:'Type d’indice', bilF:'Repérés',
+  bilBlind:n => `${n} message${n > 1 ? 's' : ''} tranché${n > 1 ? 's' : ''} sans enquête.`, bilNote:'Le score compte les bonnes réponses ; les indices repérés sont un bonus d’enquête, à part.'
 },
 NEW: {
   deb: [

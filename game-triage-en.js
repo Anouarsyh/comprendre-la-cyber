@@ -60,6 +60,23 @@ T: {
   gloss: [['CVSS', 'Technical severity score of a vulnerability, from 0 to 10 (version 4.0 published by FIRST). It is not a risk level.'], ['EPSS', 'Probability, estimated by FIRST, that a vulnerability will be exploited in the next 30 days.'], ['KEV', 'Catalogue kept by CISA (the US cybersecurity agency) listing vulnerabilities exploited in the wild.'], ['Workaround', 'A temporary measure that cuts the attack path (turning a feature off, filtering access) until the fix.'], ['SSVC', 'CISA decision tree: Track, Track*, Attend or Act, based on exploitation, exposure and impact.']],
   src: 'Further reading: CISA’s KEV catalogue, FIRST’s EPSS model and CVSS 4.0 FAQ, CISA’s SSVC guide and NIST SP 800-40 Rev. 4 on patch management (2022).',
   fict: 'Fictional vulnerabilities, DEMO identifiers, components and figures, for practice. No real CVE. Nothing leaves your browser.',
-  sep: ': '
+  sep: ': ',
+  /* phase 2 prototype (watch room): zone map, tools, night, the site's priority rule in the summary */
+  planT: 'Company map', zones: {internet: 'Internet', interne: 'Internal network', isole: 'Isolated'},
+  zoneD: {internet: 'Visible from the Internet: targeted as soon as a flaw is exploited.', interne: 'Reached only after a first intrusion.', isole: 'Off the network: never targeted in this game.'},
+  zoneNone: 'No open vulnerability here.',
+  toolsL: 'Tool to place', toolFix: 'Fix', toolMit: 'Workaround', left: n => `${n} left`,
+  toolHelp: 'Pick a tool, then tap a vulnerability on the map to place it (tap again to remove it). You can also drag the tool onto the vulnerability.',
+  stFix: 'fix placed', stMit: 'workaround placed', stUrg: 'targeted tonight', stComp: 'compromised', stPromo: 'added to KEV this morning',
+  placed: (id, w) => `${id}: ${w}.`, removed: id => `${id}: tool removed.`, mitFull: 'Only one workaround a day: it has been moved to this vulnerability.',
+  listV: 'List view: the same queue, with sorting and checkboxes',
+  nightT: 'The night on the map', outOk: 'blocked', outKo: 'intrusion', outPiv: 'pivot',
+  prioT: 'The site’s priority rule, applied to your week',
+  prioD: 'Same calculation as the “Vulnerability lifecycle” tool: context score = CVSS × exposure × criticality + exploitation bonus; an actively exploited flaw never drops below priority 1; exploited and exposed to the Internet, it becomes urgent; an EPSS of 10% or more moves the priority up one step, never above priority 1. Computed with what was known on the last day.',
+  prioC: ['Vulnerability', 'Asset', 'Priority', 'Why', 'Your week'],
+  pname: p => p === 0 ? 'Urgent' : `Priority ${p}`,
+  delays: ['within 24 to 72 hours, with an immediate workaround', 'within 7 days', 'within 30 days', 'within 90 days', 'at the next maintenance'],
+  vS: {urgent: 'Actively exploited and exposed to the Internet: the site’s rule makes it urgent.', floor: 'Actively exploited: never below priority 1, even off the Internet.', epss: 'An EPSS of 10% or more moves the priority up one step.', score: s => `Context score ${s} under the site’s rule.`},
+  yFix: d => `fixed on day ${d}`, yComp: d => `incident on the evening of day ${d}`, yOpen: 'left open', prioLink: 'The urgent flaws (P0) are the ones the game attacks from the evening they are exploited; an exploited flaw on the internal network (P1) is only attacked after a first intrusion.'
  }
 };

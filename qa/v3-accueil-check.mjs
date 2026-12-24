@@ -10,10 +10,9 @@
    3. #comprendre : bandeau, article à la une et sa couverture, index des articles, parcours, fiches, glossaire (termes existants),
       recherche et filtre par thème (vrai filtrage, message si vide), natures de cartes différentes
    4. #pratiquer : outils (2 outils phares + les autres), simulations et labos (seulement des contenus existants, ancre
-      #pratiquer/simulations), jeux et défis (mode de chaque jeu), filtres par niveau et par thème
+      #pratiquer/simulations), jeux pédagogiques et jeux de détente séparés, filtres par niveau et par thème
    5. liens : chaque lien interne des trois pages mène à une route existante
-   6. illustrations : SVG en ligne, texte alternatif FR et EN (role="img" + aria-label) ou décoratif (aria-hidden) ; aucune image,
-      aucun dégradé, aucun style en ligne, aucune adresse externe ; 41 isométriques (P-2) et images/accueil.svg supprimées, plus citées
+   6. illustrations : SVG au trait et scène Cyber Atlas locale avec texte alternatif FR/EN ; aucune image distante, aucun style en ligne, aucun service tiers ; 41 isométriques (P-2) et images/accueil.svg supprimées, plus citées
    7. mouvement : chorégraphie du héros (cascade, tracé), keyframes en transform / opacity / stroke-dashoffset seulement, durées
       des jetons, aucune animation infinie, tout coupé sous prefers-reduced-motion (règles et révélations)
    8. CSS des nouveaux fichiers : portée .v3, aucune couleur hors jetons, cibles de 44 px, aucun débordement à 360 px (calcul sur les
@@ -46,6 +45,11 @@ const VER = (/\?v=(\d+)/.exec(idx) || [])[1];
 const links = [...idx.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
 const tag = src => (new RegExp(`<script src="${src.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\?v=\\d+"[^>]*>`).exec(idx) || [''])[0];
 ok(links.includes('v3/accueil.css') && links.indexOf('v3/accueil.css') > links.indexOf('v3/coque.css'), '1 v3/accueil.css chargée au démarrage, après la coque');
+/* phase 2 : Cyber Atlas et la section « Jeux de détente » de l'accueil ne sont plus chargés à l'ouverture : v3/visuels.js les demande
+   (CYLazy.need('accueil-bas')) quand la section approche de l'écran ; contrôle détaillé : qa/p2-atlas-check.mjs */
+ok(!links.includes('v3/cyber-atlas.css') && /data-need="accueil-bas"/.test(tag('v3/cyber-atlas.js')) && !/data-routes=|data-after=/.test(tag('v3/cyber-atlas.js')) && /data-css="v3\/cyber-atlas\.css"/.test(tag('v3/cyber-atlas.js'))
+  && /data-need="accueil-bas"/.test(tag('v3/detente.js')) && !/data-routes=|data-after=/.test(tag('v3/detente.js')),
+  '1 Cyber Atlas (et sa feuille) et la section détente de l\'accueil : chargés à l\'approche du bas de l\'accueil seulement, rien à l\'ouverture');
 ok(/type="text\/x-lazy"/.test(tag('v3/visuels.js')) && /data-after="accueil"/.test(tag('v3/visuels.js')) && /data-routes="pratiquer"/.test(tag('v3/visuels.js')) && /data-css="v3\/visuels\.css"/.test(tag('v3/visuels.js')),
   '1 v3/visuels.js (illustrations, aperçus) : après l\'affichage de l\'accueil, sans le retarder ; avec #pratiquer');
 ok(/data-routes="comprendre pratiquer( articles fiches)?( outils)?"/.test(tag('v3/univers.js')) /* lot 5 de la V3 : aussi la bibliothèque et les feuillets ; lot 6 de la V3 : et le catalogue #outils */ && /data-css="v3\/visuels\.css v3\/univers\.css"/.test(tag('v3/univers.js')) && /data-routes="comprendre"/.test(tag('v3/comprendre.js')) && /data-routes="pratiquer"/.test(tag('v3/pratiquer.js')),
@@ -151,9 +155,13 @@ for (const lang of ['fr', 'en']) {
     `2 ${lang} aperçus : ${O.map(idOf).join(', ')} ; ${J.map(idOf).join(', ')} (aperçu ou décor, niveau et durée des fiches F3)`);
   const modes = J.map(c => (c.querySelector('.cc-mode') || { dataset: {} }).dataset.mode);
   ok(['solo', 'duo', 'defi'].every(m => modes.includes(m)) && J.every(c => txt(c.querySelector('.cc-mode'))), `2 ${lang} jeux avec leur mode : ${J.map(c => txt(c.querySelector('.cc-mode'))).join(', ')}`);
-  ok(!$('#main img') && !B.net.some(u => /images\//.test(u)), `2 ${lang} accueil : aucune image chargée (illustrations en SVG dans la page)`);
-  const body = txt(M) + txt($('#foot'));
-  ok(!/\bAYS\b|(\d+[,.]\d{2}\s*(\$|€))|\btarifs?\b|\bprix\b|\bprices?\b|\bdevis\b|\bservices?\b|\bemployeur\b|\bemployer\b/i.test(body), `2 ${lang} ni « AYS », ni prix, ni service, ni employeur`);
+  /* phase 2 : Cyber Atlas = emplacement vide à l'ouverture (rempli à l'approche, qa/p2-atlas-check.mjs) ; plus d'<img> ; signature dans le pied seulement */
+  const atlas = $('#main [data-cyber-atlas]');
+  ok(atlas && !atlas.firstChild && !$('#main .cc-atlas__scene img, #main img[src*="cyber-atlas"]') && !B.net.some(u => /cyber-atlas|detente/.test(u)) && !B.net.some(u => /^https?:/i.test(u)),
+    `2 ${lang} Cyber Atlas : emplacement présent, rien de téléchargé à l'ouverture, aucune image ni service tiers`);
+  const body = txt(M) + txt($('#foot')), mk = $$('svg.cc-ays');
+  ok(mk.length === 1 && $('#foot-name svg.cc-ays[role="img"]') && /^(Signature AYS|AYS signature)$/.test(mk[0].getAttribute('aria-label')) && txt($('#site-name')) === w.CY.S('nomSite') && !/(\d+[,.]\d{2}\s*(\$|€))|\btarifs?\b|\bprix\b|\bprices?\b|\bdevis\b|\bservices?\b|\bemployeur\b|\bemployer\b/i.test(body),
+    `2 ${lang} signature AYS : une seule, dans le pied, nom accessible « ${mk[0] && mk[0].getAttribute('aria-label')} » ; marque « ${txt($('#site-name'))} » seule en tête ; ni prix ni service`);
   ALL_ERR.push(...B.errors.map(e => `${lang}/accueil ${e}`));
   B.w.close();
 }
@@ -198,14 +206,22 @@ for (const lang of ['fr', 'en']) {
 /* ====================================================================== 4. #pratiquer */
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'pratiquer'), { $, $$, w } = B, CY = w.CY;
-  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]') && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
+  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]') && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 4, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 4 accès (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
   const ph = $$('#p-outils .cc-u-phares > li'), gr = $$('#p-outils .cc-u-grille > li');
   ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu svg')), `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
   ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu svg.cc-ill') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
   const sims = $$('#simulations .cc-u-lignes > li').map(li => li.dataset.id);
   ok(sims.length >= 7 && sims.every(id => SIM.includes(id) && CY.ROUTES[id]), `4 ${lang} simulations et labos : ${sims.length} contenus existants (${sims.join(', ')})`);
-  const games = $$('#p-jeux li[data-id]'), modes = $$('#p-jeux .cc-card-jeu .cc-mode').map(m => m.dataset.mode);
-  ok($$('#p-jeux .cc-card-jeu').length === 3 && modes.includes('defi') && games.length >= 10 && games.every(li => /Solo|duo|défi|challenge/i.test(txt(li))), `4 ${lang} jeux et défis : ${games.length} jeux, chacun avec son mode (solo, duo ou défi)`);
+  /* phase 2 : jeux pédagogiques et jeux de détente séparés ; détente : les 4 jeux cités par le propriétaire en cartes, en premier, les autres en lignes dessous */
+  const games = $$('#p-jeux li[data-id]'), modes = $$('#p-jeux .cc-card-jeu .cc-mode').map(m => m.dataset.mode), casual = $$('#p-detente li[data-id]'), cards = casual.filter(li => li.querySelector('.cc-card-jeu'));
+  const FUNI = CY.FUN().map(x => x.id), EDU = CY.GAMES().map(x => x.id);
+  /* les jeux pédagogiques déjà présentés en simulation (SIM) n'y sont pas répétés : chaque jeu pédagogique est dans l'une des deux rubriques */
+  const simIds = $$('#simulations li[data-id]').map(li => li.dataset.id);
+  ok($$('#p-jeux .cc-card-jeu').length >= 1 && games.length >= 1 && games.every(li => EDU.includes(li.dataset.id) && !SIM.includes(li.dataset.id) && /Solo|duo|défi|challenge/i.test(txt(li))) && EDU.every(id => simIds.includes(id) || games.some(li => li.dataset.id === id)),
+    `4 ${lang} jeux pédagogiques : ${games.map(li => li.dataset.id).join(', ')} (les autres sont dans Simulations et labos), chacun avec son mode, aucun jeu de détente`);
+  ok(casual.length === FUNI.length && casual.every(li => FUNI.includes(li.dataset.id)) && cards.map(li => li.dataset.id).join() === 'jeu-morpion,jeu-serpent,jeu-code,jeu-memoire' && casual.slice(0, 4).every(li => cards.includes(li))
+    && cards.every(li => li.querySelector('.cc-card-jeu__decor svg') && li.querySelector('.cc-card-jeu__titre a')) && $$('#main .cc-u-bandeau nav a[href="#pratiquer/p-detente"]').length === 1,
+    `4 ${lang} jeux de détente : ${casual.length} jeux, les 4 mis en avant d'abord (${cards.map(li => txt(li.querySelector('h3'))).join(', ')}), les ${casual.length - cards.length} autres dessous ; accès direct par le bandeau`);
   const box = $('#main .cc-u-outils'), lv = box.querySelector('[data-f="lv"]');
   const vis = () => $$('#main li[data-id]:not([hidden])').map(li => li.dataset.id);
   ok(lv && lv.querySelectorAll('.cc-filtre').length === 4 && box.querySelector('[data-f="th"]'), `4 ${lang} filtres par niveau (${[...lv.querySelectorAll('.cc-filtre')].map(b => txt(b).replace(/\s*\d+$/, '')).join(', ')}) et par thème`);
@@ -256,7 +272,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 7. mouvement */
-const NEW = ['v3/accueil.css', 'v3/visuels.css', 'v3/univers.css'];
+const NEW = ['v3/accueil.css', 'v3/visuels.css', 'v3/univers.css', 'v3/cyber-atlas.css'];
 {
   const all = NEW.map(rd).join('\n'), COMP = rd('v3/components.css');
   const kf = [...all.matchAll(/@keyframes\s+([\w-]+)\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g)];
@@ -347,7 +363,7 @@ function opener(dir) {
     const H = rd(`${l}/index.html`), d = new JSDOM(H).window.document;
     const acc = d.querySelector('main .cc-acc');
     if (!acc || d.querySelectorAll('main h1').length !== 1 || !acc.querySelector('.cc-acc-hero p.cc-display') || acc.querySelectorAll('.cc-porte').length !== 2 || acc.querySelectorAll('.cc-acc-etapes li').length !== 4
-      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('.cc-card-jeu').length !== 3 || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelector('form, input, button, .cc-acc-q')
+      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || acc.querySelectorAll('.cc-atlas [data-atlas-step]').length !== 4 || acc.querySelector('[data-atlas-pret], .cc-atlas [aria-current], .cc-atlas [data-etat]') || !/v3\/cyber-atlas\.css/.test(H) || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelector('form, input, button, .cc-acc-q')
       || !/v3\/accueil\.css/.test(H) || !/v3\/visuels\.css/.test(H)) bad.push(`${l}/`);
     for (const p of ['comprendre', 'pratiquer']) {
       const F = `${l}/${p}/index.html`;

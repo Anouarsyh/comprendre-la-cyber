@@ -236,10 +236,10 @@ Object.assign(EN_UI,
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 },
-{nv:['Home','Understand','Practise','Search','Help'], menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
+{nv:['Home','Understand','Practise','Search','Help'], aysL:'AYS signature', menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
   updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
   uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
-  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.']]]},
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.'], ['pratiquer/p-detente', 'Casual games', 'Tic-tac-toe, snake, code breaker, memory: take a break.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',

@@ -1,6 +1,6 @@
 /* =========================================================
-   Jeux de divertissement : morpion, serpent de données,
-   casse-code et mémoire. Jeux originaux, sans dépendance.
+   Jeux de divertissement : morpion, casse-code et mémoire. Jeux originaux, sans dépendance.
+   (Le serpent de données est dans game-serpent.js depuis le prototype de la phase 2.)
    ========================================================= */
 {
 const {$, esc, store, svgi, ICONS} = CY;
@@ -9,24 +9,37 @@ Object.assign(ICONS, {'histoire-chiffrement': '<circle cx="12" cy="12" r="9"/><c
 const L = () => CY.LANG;
 const T = {
  fr: {
-  best:'Record', score:'Score', again:'Rejouer', start:'Commencer', you:'Vous', cpu:'Machine', draw:'Nuls',
+  best:'Record', again:'Rejouer', you:'Vous', cpu:'Machine', draw:'Nuls',
   mT:'Morpion contre la machine', mL:'Alignez trois symboles avant la machine. Au niveau « Imbattable », elle calcule tous les coups possibles : le mieux que vous puissiez faire est un match nul.',
   lv:'Niveau', lvs:[['facile','Facile'],['moyen','Moyen'],['dur','Imbattable']], first:'Qui commence ?', firsts:[['moi','Moi'],['cpu','La machine']],
   yourTurn:'À vous de jouer (vous êtes ✕).', cpuTurn:'La machine réfléchit…', win:'Bravo, vous avez gagné !', lose:'La machine gagne cette fois.', tie:'Match nul.',
-  sT:'Serpent de données', sL:'Guidez le serpent vers les paquets de données. Tous les 5 paquets, un pare-feu apparaît : ne le touchez pas, ni les bords, ni votre queue.',
-  keys:'Flèches ou ZQSD au clavier, glisser du doigt sur mobile, Espace pour la pause.', over:'Fin de partie', paused:'Pause', packets:'paquets',
   cT:'Casse-code', cL:'La machine a choisi un code de 4 chiffres tous différents. Après chaque essai, elle indique combien de chiffres sont bien placés et combien sont présents mais mal placés.',
   guess:'Votre essai', try:'Essayer', tries:'Essais restants', good:'bien placés', mis:'mal placés', bad4:'Entrez 4 chiffres tous différents.', found:n => `Code trouvé en ${n} essai${n > 1 ? 's' : ''} !`, lost:c => `Perdu, le code était ${c}.`,
   tip:'Astuce : c’est le principe d’une attaque par force brute guidée par des indices. Un vrai système ne doit jamais dire « presque ».',
   oT:'Mémoire sécurité', oL:'Retournez deux cartes à la fois pour retrouver les paires de symboles. Moins de coups, meilleur score.',
   moves:'Coups', time:'Temps', done:(m, s) => `Terminé en ${m} coups et ${s} secondes !`,
-  dirs:['Haut','Gauche','Droite','Bas'], hidden:n => `Carte ${n}, face cachée`,
+  hidden:n => `Carte ${n}, face cachée`,
   /* libellés accessibles : la case dit sa position et son contenu ; les touches ⌫ et ↵ disent leur action */
   mBoard:'Grille du morpion, 3 cases sur 3', mCell:(i, v) => `Case ${i + 1}, ligne ${Math.floor(i / 3) + 1}, colonne ${i % 3 + 1} : ${v === 'X' ? '✕, à vous' : v === 'O' ? '◯, à la machine' : 'vide'}`,
   kDel:'Effacer le dernier chiffre', kOk:'Valider l’essai',
   names:{'outil-mdp':'Cadenas','jeu-attaque':'Bouclier','email':'Email','inject':'Seringue','norme':'Norme','star':'Étoile','histoire-chiffrement':'Chiffrement','jeu-code':'Code PIN'}
  },
- get en(){ const x = CY.ENG && CY.ENG.games; return x && x.T || this.fr; }
+ /* prototype phase 2 : textes anglais remis ici (ex-games-en.js) ; une balise de moins dans index.html, que chaque page télécharge */
+ en: {
+  best:'Best', again:'Play again', you:'You', cpu:'Machine', draw:'Draws',
+  mT:'Tic-tac-toe against the machine', mL:'Line up three symbols before the machine does. On “Unbeatable”, it calculates every possible move: the best you can do is a draw.',
+  lv:'Level', lvs:[['facile','Easy'],['moyen','Medium'],['dur','Unbeatable']], first:'Who starts?', firsts:[['moi','Me'],['cpu','The machine']],
+  yourTurn:'Your move (you are ✕).', cpuTurn:'The machine is thinking…', win:'Well done, you won!', lose:'The machine wins this time.', tie:'It’s a draw.',
+  cT:'Code breaker', cL:'The machine picked a code of 4 different digits. After each try it tells you how many digits are in the right place and how many are present but misplaced.',
+  guess:'Your guess', try:'Try', tries:'Tries left', good:'in place', mis:'misplaced', bad4:'Enter 4 different digits.', found:n => `Code found in ${n} ${n > 1 ? 'tries' : 'try'}!`, lost:c => `You lost, the code was ${c}.`,
+  tip:'Tip: this is how a brute-force attack guided by clues works. A real system should never say “almost”.',
+  oT:'Security memory', oL:'Turn over two cards at a time to find the pairs of symbols. Fewer moves, better score.',
+  moves:'Moves', time:'Time', done:(m, s) => `Finished in ${m} moves and ${s} seconds!`,
+  hidden:n => `Card ${n}, face down`,
+  mBoard:'Tic-tac-toe board, 3 by 3 squares', mCell:(i, v) => `Square ${i + 1}, row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}: ${v === 'X' ? '✕, yours' : v === 'O' ? '◯, the machine’s' : 'empty'}`,
+  kDel:'Delete the last digit', kOk:'Submit the guess',
+  names:{'outil-mdp':'Padlock','jeu-attaque':'Shield','email':'Email','inject':'Syringe','norme':'Standard','star':'Star','histoire-chiffrement':'Cipher','jeu-code':'PIN code'}
+ }
 };
 const g = k => T[L()][k];
 /* lot F7 : gabarit unique des jeux (v2/jeu.js) ; la règle en 1 ou 2 phrases est le texte d'introduction du jeu */
@@ -97,75 +110,7 @@ function initMorpion(){
   newM();
 }
 
-/* =================== Serpent de données =================== */
-const SK = 'cyber-serpent', N = 20;
-let SN = null;
-function viewSerpent(){
-  return page('sT', 'sL', 'jeu-serpent', `<div class="snake-box"><div class="snake-top"><span>${g('score')} <b id="s-sc">0</b></span><span>${g('best')} <b id="s-best">${rec(store.get(SK, 0), 0)}</b></span><button type="button" class="alt" id="s-go">${g('start')}</button></div>
-  <div class="snake-stage"><canvas id="snake" width="400" height="400" aria-label="${g('sT')}"></canvas><div class="snake-over" id="s-over"></div></div>
-  <div class="pad" aria-hidden="false"><button type="button" data-d="0,-1" aria-label="${g('dirs')[0]}"><span aria-hidden="true">↑</span></button><button type="button" data-d="-1,0" aria-label="${g('dirs')[1]}"><span aria-hidden="true">←</span></button><button type="button" data-d="1,0" aria-label="${g('dirs')[2]}"><span aria-hidden="true">→</span></button><button type="button" data-d="0,1" aria-label="${g('dirs')[3]}"><span aria-hidden="true">↓</span></button></div>
-  <p class="note">${g('keys')}</p></div>`);
-}
-const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#888';
-function freeCell(){ let p; do { p = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; } while (SN.body.some(c => c.x === p.x && c.y === p.y) || SN.walls.some(c => c.x === p.x && c.y === p.y) || (SN.food && SN.food.x === p.x && SN.food.y === p.y)); return p; }
-function startS(){
-  SN = {body: [{x: 8, y: 10}, {x: 7, y: 10}, {x: 6, y: 10}], dir: {x: 1, y: 0}, next: {x: 1, y: 0}, walls: [], food: null, score: 0, run: true, paused: false, speed: 140};
-  SN.food = freeCell(); $('#s-over').className = 'snake-over'; $('#s-sc').textContent = 0; $('#s-go').textContent = g('again'); tickS();
-}
-function tickS(){
-  const cv = $('#snake'); if (!alive(cv) || !SN || !SN.run) return;
-  if (!SN.paused){
-    SN.dir = SN.next;
-    const h = {x: SN.body[0].x + SN.dir.x, y: SN.body[0].y + SN.dir.y};
-    const hit = h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || SN.body.some(c => c.x === h.x && c.y === h.y) || SN.walls.some(c => c.x === h.x && c.y === h.y);
-    if (hit){ SN.run = false; drawS(); overS(); return; }
-    SN.body.unshift(h);
-    if (h.x === SN.food.x && h.y === SN.food.y){
-      SN.score++; $('#s-sc').textContent = SN.score; SN.speed = Math.max(70, SN.speed - 3);
-      if (SN.score % 5 === 0) SN.walls.push(freeCell());
-      SN.food = freeCell();
-    } else SN.body.pop();
-  }
-  drawS();
-  setTimeout(tickS, SN.speed);
-}
-function drawS(){
-  const cv = $('#snake'); if (!alive(cv)) return;
-  const x = cv.getContext('2d'), s = cv.width / N, a1 = cssv('--a1'), a2 = cssv('--a2'), red = cssv('--red'), line = cssv('--line');
-  x.clearRect(0, 0, cv.width, cv.height);
-  x.strokeStyle = line; x.lineWidth = 1;
-  for (let i = 1; i < N; i++){ x.beginPath(); x.moveTo(i * s, 0); x.lineTo(i * s, cv.height); x.moveTo(0, i * s); x.lineTo(cv.width, i * s); x.stroke(); }
-  if (!SN) return;
-  const rr = (cx, cy, w, r) => { x.beginPath(); x.roundRect ? x.roundRect(cx, cy, w, w, r) : x.rect(cx, cy, w, w); x.fill(); };
-  x.fillStyle = red; SN.walls.forEach(c => { rr(c.x * s + 2, c.y * s + 2, s - 4, 3); x.fillStyle = cssv('--bg'); x.fillRect(c.x * s + 5, c.y * s + s / 2 - 1, s - 10, 2); x.fillStyle = red; });
-  x.fillStyle = a2; x.shadowColor = a2; x.shadowBlur = 12; rr(SN.food.x * s + 4, SN.food.y * s + 4, s - 8, 3); x.shadowBlur = 0;
-  SN.body.forEach((c, i) => { x.globalAlpha = 1 - i / (SN.body.length + 6); x.fillStyle = i ? a1 : a2; rr(c.x * s + 1.5, c.y * s + 1.5, s - 3, 5); });
-  x.globalAlpha = 1;
-}
-function overS(){
-  const best = rec(store.get(SK, 0), 0); if (SN.score > best) store.set(SK, SN.score);
-  $('#s-best').textContent = Math.max(best, SN.score);
-  const o = $('#s-over'); o.innerHTML = `<b>${g('over')}</b><span>${SN.score} ${g('packets')}</span>`; o.className = 'snake-over show';
-  CY.gend({s: `${SN.score} ${g('packets')}`, msg: `${g('best')}${CY.t('sep')}${Math.max(best, SN.score)}`, again: startS});
-}
-function steer(dx, dy){ if (!SN || !SN.run) return; if (dx === -SN.dir.x && dy === -SN.dir.y) return; SN.next = {x: dx, y: dy}; }
-const KEYS = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0], z:[0,-1], w:[0,-1], s:[0,1], q:[-1,0], a:[-1,0], d:[1,0]};
-document.addEventListener('keydown', e => {
-  if (!alive($('#snake')) || /input|textarea|select/i.test(e.target.tagName || '')) return;
-  if (e.key === ' '){ e.preventDefault(); if (SN && SN.run){ SN.paused = !SN.paused; const o = $('#s-over'); o.innerHTML = `<b>${g('paused')}</b>`; o.className = 'snake-over' + (SN.paused ? ' show' : ''); } else startS(); return; }
-  const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!k) return;
-  e.preventDefault(); if (!SN || !SN.run) startS(); steer(...k);
-});
-function initSerpent(){
-  SN = null; drawS();
-  $('#s-go').addEventListener('click', startS);
-  document.querySelector('.pad').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; if (!SN || !SN.run) startS(); steer(...b.dataset.d.split(',').map(Number)); });
-  let t0 = null; const cv = $('#snake');
-  cv.addEventListener('touchstart', e => { t0 = e.touches[0]; }, {passive: true});
-  cv.addEventListener('touchend', e => { if (!t0) return; const t1 = e.changedTouches[0], dx = t1.clientX - t0.clientX, dy = t1.clientY - t0.clientY; t0 = null;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20){ if (!SN || !SN.run) startS(); return; }
-    if (!SN || !SN.run) startS(); Math.abs(dx) > Math.abs(dy) ? steer(Math.sign(dx), 0) : steer(0, Math.sign(dy)); });
-}
+/* Serpent de données : prototype phase 2, dans game-serpent.js (chargé seulement sur sa route). */
 
 /* =================== Casse-code =================== */
 const CK = 'cyber-cassecode';
@@ -233,8 +178,6 @@ function initMemo(){
 }
 
 CY.route('jeu-morpion', viewMorpion, initMorpion);
-CY.route('jeu-serpent', viewSerpent, initSerpent);
 CY.route('jeu-code', viewCode, initCode);
 CY.route('jeu-memoire', viewMemo, initMemo);
-CY.hooks.push(() => { if (SN) SN.run = false; });
 }

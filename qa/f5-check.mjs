@@ -417,7 +417,9 @@ const FALLBACK = { accueil: [102283, 133614], aide: [115251, 146582], debuter: [
   }
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]), nf = rd('404.html');
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(nf).length > 0 && vs(nf).every(v => v === VER), `11 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(nf).length})`);
-  const LOT = ['app.js', 'article.js', 'memo.js', 'memo-fr.js', 'memo-en.js', 'glossaire.js', 'glossaire-art.js', 'aide.js', 'v2/fiches.js', 'v2/lire.css', 'v2/article.css', 'v2/fiche.css'].map(rd).join('\n');
+  const LOT = ['app.js', 'article.js', 'memo.js', 'memo-fr.js', 'memo-en.js', 'glossaire.js', 'glossaire-art.js', 'aide.js', 'v2/fiches.js', 'v2/lire.css', 'v2/article.css', 'v2/fiche.css'].map(rd).join('\n')
+    /* phase 2 (mission du propriétaire) : seule la signature AYS du pied de page est admise, par son nom accessible (aysL, app.js) */
+    .replace(/aysL:'(Signature AYS|AYS signature)'/g, '');
   ok(!/\bAYS\b/.test(LOT) && !/\d+[,.]\d{2}\s*(\$|€)|\b(tarif|prix|price)\b/i.test(LOT) && !/google-analytics|gtag\(|matomo|plausible|hotjar|sendBeacon\(/i.test(LOT), '11 ni « AYS », ni prix, ni traceur dans les fichiers du lot');
   const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
   ok(idx.includes(`content="${CSP}"`) && !/<script>(?!<\/script>)/.test(idx) && !/<script[^>]+src="https?:/.test(idx), '11 CSP inchangée, aucun script en ligne ni externe');

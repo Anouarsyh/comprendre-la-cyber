@@ -1,0 +1,66 @@
+/* v3/cyber-atlas.css · Phase 2 : Cyber Atlas (accueil). Chargée avec v3/cyber-atlas.js, à l'approche de la section ; aussi par la page statique.
+   Sans [data-atlas-pret] (sans script, mobile, page statique) : carte entière, liaisons tracées, chapitres pleins.
+   Caméra = transform du SVG entier (origine en haut à gauche, translate en % de sa taille, échelle 1,4), durées et courbes des jetons. */
+.v3 .cc-atlas { overflow: clip; }
+.v3 .cc-atlas__intro { display: grid; gap: var(--sp-2); max-inline-size: 46rem; margin-block-end: var(--sp-6); }
+.v3 .cc-atlas__k { color: var(--u-accent-texte); }
+.v3 .cc-atlas__journey { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.v3 .cc-atlas__visual { position: sticky; inset-block-start: calc(var(--h-topbar) + var(--sp-3)); display: grid; gap: var(--sp-1); margin: 0; }
+.v3 .cc-atlas__scene { aspect-ratio: 3 / 2; overflow: clip; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); }
+.v3 .at { display: block; inline-size: 100%; block-size: auto; fill: none; stroke: var(--text); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.v3 .cc-atlas__art { block-size: 100%; transform-origin: 0 0; transition: transform var(--d-entree) var(--ease-sortie); }
+.v3 .at-z { fill: var(--u-teinte); stroke: var(--line-strong); stroke-width: 2; transition: fill var(--d-court) var(--ease-standard), stroke var(--d-court) var(--ease-standard); }
+.v3 .at-g { stroke: var(--line); stroke-width: 2; }
+.v3 .at-a { stroke: var(--u-accent); }
+.v3 .at-p { fill: var(--u-accent); stroke: none; }
+.v3 .at-s { fill: var(--surface); }
+.v3 .at-w { stroke: var(--alerte); }
+.v3 .at-wf { fill: var(--alerte-bg); }
+.v3 .at-pt { stroke-dasharray: 3 10; }
+.v3 .at-r { stroke: var(--u-accent); stroke-width: 4; }
+.v3 .at-r:not(.at-pt) { stroke-dasharray: 1; }
+.v3 .cc-atlas__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); color: var(--text-2); font-size: var(--fs-meta); font-weight: var(--fw-gras); }
+.v3 .cc-atlas__reperes { display: flex; gap: 6px; }
+.v3 .cc-atlas__reperes i { inline-size: 10px; block-size: 10px; border: var(--trait-fort) solid var(--line-strong); border-radius: 50%; transition: background-color var(--d-court) var(--ease-standard); }
+.v3 .cc-atlas__chapters { display: grid; margin: 0; padding: 0; list-style: none; }
+.v3 .cc-atlas__chapters li { min-block-size: 64vh; display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: center; gap: var(--sp-2); padding-block: var(--sp-5); border-block-start: var(--trait) solid var(--line); box-shadow: inset 0 0 0 transparent; transition: box-shadow var(--d-court) var(--ease-standard); }
+.v3 .cc-atlas__chapters li[aria-current] { box-shadow: inset var(--trait-fort) 0 0 var(--u-accent); }
+.v3 .cc-atlas__num { padding-inline-start: var(--sp-1); color: var(--text-3); font-family: var(--font-titre); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.v3 .cc-atlas__chapters li[aria-current] .cc-atlas__num { color: var(--u-accent-texte); }
+.v3 .cc-atlas__chapter { display: grid; gap: var(--sp-2); max-inline-size: 34rem; }
+.v3 .cc-atlas__chapter h3 { font-family: var(--font-titre); font-size: var(--fs-h2); font-weight: 400; line-height: var(--lh-titre); letter-spacing: var(--ls-titre); }
+.v3 .cc-atlas__chapter p { max-inline-size: 42ch; color: var(--text-2); }
+.v3 .cc-atlas__chapter a { justify-self: start; display: inline-flex; align-items: center; gap: .4em; min-block-size: var(--cible); color: var(--text); font-weight: var(--fw-gras); text-decoration-color: var(--u-accent); text-underline-offset: .25em; }
+.v3 .cc-atlas__chapter a:hover { text-decoration-thickness: 2px; }
+.v3 .cc-atlas__vignette { display: none; aspect-ratio: 26 / 17; overflow: clip; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); }
+/* états pilotés par le script (ordinateur seulement) */
+.v3 [data-atlas-pret] [data-t] { opacity: .3; transition: opacity var(--d-court) var(--ease-standard); }
+.v3 [data-atlas-pret] [data-t][data-etat="vu"] { opacity: .72; }
+.v3 [data-atlas-pret] [data-t][data-etat="actif"] { opacity: 1; }
+.v3 [data-t][data-etat="actif"] .at-z { fill: var(--u-surface); stroke: var(--u-accent); }
+.v3 [data-atlas-pret] .at-r:not(.at-pt) { stroke-dashoffset: 1; transition: stroke-dashoffset var(--d-moyen) var(--ease-sortie) var(--d-micro); }
+.v3 [data-atlas-pret] .at-r.at-pt { opacity: 0; transition: opacity var(--d-moyen) var(--ease-standard) var(--d-court); }
+.v3 [data-atlas-pret] .at-r.on { stroke-dashoffset: 0; opacity: 1; }
+.v3 [data-stage="1"] .cc-atlas__art { transform: scale(1.4); }
+.v3 [data-stage="2"] .cc-atlas__art { transform: translate(-40%, 0) scale(1.4); }
+.v3 [data-stage="3"] .cc-atlas__art { transform: translate(-40%, -40%) scale(1.4); }
+.v3 [data-stage="4"] .cc-atlas__art { transform: translate(0, -40%) scale(1.4); }
+.v3 [data-stage="1"] .cc-atlas__reperes i:nth-child(-n+1), .v3 [data-stage="2"] .cc-atlas__reperes i:nth-child(-n+2),
+.v3 [data-stage="3"] .cc-atlas__reperes i:nth-child(-n+3), .v3 [data-stage="4"] .cc-atlas__reperes i { background: var(--u-accent); border-color: var(--u-accent); }
+@media (max-width: 899px) {
+  .v3 .cc-atlas__journey { grid-template-columns: minmax(0, 1fr); }
+  .v3 .cc-atlas__visual { display: none; }
+  .v3 .cc-atlas__vignette { display: block; }
+  .v3 .cc-atlas__chapters li { min-block-size: 0; grid-template-columns: minmax(0, 1fr); padding-block: var(--sp-4); }
+  .v3 .cc-atlas__num { padding: 0; font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3 .cc-atlas__art { transform: none !important; transition: none; }
+  .v3 [data-atlas-pret] :is([data-t], .at-r, .at-z), .v3 .cc-atlas__chapters li, .v3 .cc-atlas__reperes i { transition: none; }
+}
+@media (forced-colors: active) {
+  .v3 .at, .v3 .at-a, .v3 .at-w, .v3 .at-r { stroke: CanvasText; }
+  .v3 :is(.at-z, .at-s, .at-wf) { fill: Canvas; }
+  .v3 .at-p { fill: CanvasText; }
+  .v3 .cc-atlas__chapters li[aria-current] { box-shadow: inset 4px 0 0 Highlight; }
+}

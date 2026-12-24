@@ -137,7 +137,7 @@ for (const lang of ['fr', 'en']) {
   ok(bc.getAttribute('aria-expanded') === 'true' && pc.dataset.etat === 'ouvert' && pp.dataset.etat === 'ferme' && pc.querySelectorAll('.cc-panneau__item').length === 4 && pc.querySelector('a[href="#comprendre"]'),
     `4 ${lang} Comprendre ouvre son panneau (4 entrées + « ${(pc.querySelector('a[href="#comprendre"]') || {}).textContent || '?'} »)`);
   B.click(bp); await sleep(10);
-  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 3, `4 ${lang} un seul panneau ouvert ; Pratiquer : 3 entrées (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
+  ok(bp.getAttribute('aria-expanded') === 'true' && bc.getAttribute('aria-expanded') === 'false' && pc.dataset.etat === 'ferme' && pp.querySelectorAll('.cc-panneau__item').length === 4 && !!pp.querySelector('.cc-panneau__item[href="#pratiquer/p-detente"]') /* phase 2 : entrée « Jeux de détente » */, `4 ${lang} un seul panneau ouvert ; Pratiquer : 4 entrées dont les jeux de détente (${[...pp.querySelectorAll('.cc-panneau__item strong')].map(x => x.textContent).join(', ')})`);
   pp.querySelector('a').focus(); B.key(pp.querySelector('a'), 'Escape'); await sleep(10);
   ok(pp.dataset.etat === 'ferme' && bp.getAttribute('aria-expanded') === 'false' && d.activeElement === bp, `4 ${lang} Échap ferme le panneau et rend le focus au bouton`);
   B.click(bc); await sleep(10); B.click($('#main h1')); await sleep(10);
