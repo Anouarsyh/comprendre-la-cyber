@@ -10,7 +10,7 @@ Mis à jour le 24 décembre 2026. Branche `redesign/experience-v3`, base `refont
 | 2. Fondations visuelles | **Livré, en attente de revue visuelle** : jetons, base, composants, mouvement, vitrine `#kit-v3`, charte `DESIGN-SYSTEM.md`, contrôle `qa/v3-tokens-check.mjs`, proposition visuelle privée ; rien n'est encore branché sur les pages (V3-12). Pas « fini » au sens de la ROADMAP : aucune capture réelle ni mesure CWV possible sans navigateur (Q1, Q2) |
 | 3. Expérience globale | **Fait sur la branche, en attente de revue visuelle** : coque V3 sur toutes les routes (barre du haut, panneaux d'univers, tiroir, barre du bas, pied), routes `#comprendre` et `#pratiquer` provisoires, `data-univers`, mouvement global, couches v1 et v2 en alias, contrôle `qa/v3-shell-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; refonte du contenu des 5 pages transverses non faite (voir ci-dessous) |
 | 4. Accueil et univers | **Fait sur la branche, en attente de revue visuelle** : accueil refait, pages d'univers `#comprendre` et `#pratiquer` (avec `#pratiquer/simulations`), illustrations V3, 42 SVG morts supprimés, contrôle `qa/v3-accueil-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu (Q1, Q2) ; catalogues, Aide et Débuter pas encore refondus (voir ci-dessous) |
-| 5. Contenus | À faire |
+| 5. Contenus | **Fait sur la branche, en attente de revue visuelle** : bibliothèque `#articles`, modèle d'article V3 en trois variantes (article, dossier, fiche mémo), feuillets `#fiches`, glossaire A–Z, parcours `#debuter`, corps des articles sortis de `data.js` (un fichier par article et par langue), contrôle `qa/v3-contenus-check.mjs`. Pas « fini » au sens de la ROADMAP : aucun rendu vu, aucune impression réelle (Q1, Q2) |
 | 6. Outils | À faire |
 | 7. Jeux | À faire |
 | 8. Finition | À faire |
@@ -21,7 +21,7 @@ Lot 2 : aucune page du site ne change de comportement ; `index.html` gagne deux 
 
 ## Pages terminées en V3
 
-Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 5 à 8.
+Contenu refait (lot 4, en attente de revue visuelle) : `accueil`, `comprendre`, `pratiquer`. Lot 5 (en attente de revue visuelle) : `articles`, les 16 `article-*`, `fiches`, les 6 `fiche-*`, `glossaire`, `debuter`. Les autres routes ont la coque V3 ; leur contenu est refondu aux lots 6 à 8.
 
 ## Fonctionnalités préservées
 
@@ -63,6 +63,46 @@ Détail et numéros dans `AUDIT-V3.md` § 8.
 8. 41 illustrations mortes (D9) ; thème Terminal et `theme-color` v1 (D15).
 9. Aucune capture réelle ni Core Web Vital mesuré à ce jour (D13).
 10. Réserves CISO ouvertes des lots F6 et F7 (D14).
+
+## Lot 5 — Contenus, univers Comprendre (24 déc. 2026)
+
+### Fait
+- **Bibliothèque `#articles`** (`v3/bibliotheque.js`, `v3/lire.css`) : bandeau (fil d'Ariane, titre « Articles et dossiers », chapô, onglets Articles · Débuter · Fiches · Glossaire avec leurs nombres), **une à la une** (le plus récent) avec grande couverture, **une sélection** de 3 articles de thèmes différents, puis **le sommaire complet** en lignes avec vignette, catégorie discrète (type · thème), chapô, niveau, durée et date. Recherche et filtres par thème et par niveau (fiches F3, socle `v3/univers.js`), thème retenu partagé avec les catalogues (`cyber-nav`, clé existante).
+- **Couvertures** (`v3/couvertures.js`, ≈ 4 Ko gzip, chargé à la demande sur `#articles` et après l'affichage d'un article) : 16 illustrations originales au trait, une par article, même grammaire que `v3/visuels.js` (traits et aplats liés aux jetons, clair et sombre, `aria-hidden`).
+- **Modèle d'article V3** (`article.js`) : titre fort, chapô, couverture, fiche d'identité (`dl` : type, thème, niveau, temps de lecture, date de publication, mise à jour), « Vous saurez répondre à » (questions du quiz qui se lisent seules), sommaire latéral collant dès 1 200 px et repliable (`details`) en dessous, progression de lecture en CSS seul (`animation-timeline`, absente si non gérée), « L'essentiel », encadrés définition, attention et exemple, sources, quiz, fiche mémo liée, outil ou jeu lié, contenus associés, précédent / suivant. **Variantes** : article d'introduction (niveau F3 débutant : premier paragraphe mis en avant, texte aéré) ; **dossier technique** (niveau F3 intermédiaire ou avancé : texte plus dense, sommaire numéroté, intertitres filetés, arbre « Dans ce thème » en troisième colonne dès 1 280 px) ; **fiche mémo** (une page A4, voir ci-dessous). Texte des articles inchangé (contrôlé contre db25803).
+- **Feuillets** : `#fiches` en 6 feuillets légers (fiche n sur 6, thème, résumé, « Une page · à imprimer », article d'origine) ; `#fiche-*` en feuillet V3 (`data-variante="fiche"`) avec fiche d'identité et bouton Imprimer ; impression A4 propre (`@page mm-a4`, `@media print` dans `v3/lire.css`, coque, boutons et décor masqués, noir sur blanc). `pro.css` n'a plus de règle de fiche.
+- **Glossaire** (`glossaire.js`) : barre collante (recherche instantanée, filtres par thème, **index A–Z complet** avec lettres inactives grisées, compteur), cartes de termes (définition, exemple quand il existe, « À lire », « En pratique » vers les outils et jeux, « Voir aussi » vers 3 termes liés). La page statique garde l'index A–Z.
+- **Parcours `#debuter`** (`parcours.js`) : présentation, fiche d'identité (niveau, durée, étapes, prérequis), objectifs (titres des 8 étapes), suivi collant avec barre en 8 segments (`role="progressbar"`, étape courante marquée), bouton principal « étape suivante », frise des 8 étapes (« À faire maintenant »), bilan, ressources « Pour la suite ». Clé `cyber-parcours` inchangée.
+- **Mouvement** : révélations `cc-lit` (transform / opacity, durées des jetons), progression de lecture, ouverture du sommaire ; tout est coupé sous `prefers-reduced-motion`.
+- **Poids** : le corps, « L'essentiel » et les sources de chaque article quittent `data.js`, `data-en.js` et `extras.js` (supprimé) pour `articles/<fr|en>/<slug>.js` (≈ 2,8 Ko gzip chacun), chargé par la seule page de l'article (et l'Aide pour les 4 articles qu'elle cite) ; `data.js` passe de 30,6 à 3,7 Ko gzip, `data-en.js` de 36,3 à 11,8 Ko. Le temps de lecture devient un champ `min` (mots ÷ 220). La recherche indexe les corps déjà chargés ; en anglais, les ancres françaises des intertitres sont précalculées (`CORPS.ids`).
+- **Hors ligne** : un article lu une fois reste lisible hors ligne (le service worker garde son fichier comme avant) ; un article jamais ouvert affiche hors ligne un message clair au lieu d'une page vide (avant, son texte venait de `data.js`).
+- **Pages statiques** (`tools/static/build.mjs`) : bibliothèque, articles, feuillets, fiches, glossaire et parcours rendus avec `v3/lire.css`, sans script ni contrôle, index A–Z conservé.
+
+### Poids à l'ouverture (gzip niveau 9, méthode de `qa/v3-shell-check.mjs`, db25803 → lot 5)
+| Page | FR | EN |
+|---|---|---|
+| Accueil | 89 327 → **62 920** | 125 561 → **74 698** |
+| `#comprendre` | 97 282 → **70 835** | 133 516 → **82 613** |
+| `#articles` | 101 045 → **82 291** | 137 110 → **94 069** |
+| Article (`reperer-phishing`, introduction) | 151 246 → **121 321** | 186 160 → **131 731** |
+| Dossier (`cycle-vulnerabilites`) | 151 246 → **121 585** | 186 160 → **132 034** |
+| `#fiches` | 114 568 → **86 561** | 150 193 → **97 899** |
+| `#fiche-compte-pirate` | 104 746 → **78 352** | 140 540 → **89 690** |
+| `#glossaire` | 105 579 → **82 871** | 141 232 → **94 068** |
+| `#debuter` | 99 335 → **77 699** | 135 569 → **89 477** |
+
+Les 66 routes contrôlées sont toutes au plus à leur poids de db25803, en FR et en EN. L'article reste au-dessus de son budget de la ROADMAP (≈ 121 Ko) : le reste tient au socle commun (lots 6 à 8).
+
+### Tests du lot 5
+`qa/v3-contenus-check.mjs` ajouté à `qa/all.sh` (balises et chargement à la demande ; textes, « L'essentiel », sources et ancres identiques à db25803 ; structure des 16 articles FR et EN et des deux variantes ; sommaire, progression, sources, quiz joué ; bibliothèque, filtres et feuillets ; fiche et impression ; glossaire A–Z et recherche ; parcours et progression locale ; règles CSS (portée, jetons, cibles de 44 px, responsive, mouvement réduit, couleurs forcées, impression) ; budget de poids ; pages statiques ; aucune erreur JS, aucune requête externe, aucun mot interdit, clés de stockage inchangées). Anciens contrôles adaptés avec une note « lot 5 de la V3 » : `quiz`, `articles`, `r4`, `r5b`, `r7`, `f2`, `f3`, `f3b`, `f4`, `f5`, `lot0`, `v3-accueil` ; `tests/i18n` et `tests/risques` ne chargent plus `extras.js`.
+
+### Reste à faire (lot 5)
+- [ ] Revue visuelle réelle (360, 390, 768, 1 280, 1 440 px, clair et sombre), impression réelle d'une fiche et d'un article, lecture au lecteur d'écran : aucun navigateur (Q1, Q2).
+- [ ] Article encore au-dessus de son budget ROADMAP (socle commun à alléger aux lots suivants).
+- [ ] `#aide` encore en v2 sous la coque V3 (lot 6 ou 8).
+
+### Ce qui n'a pas pu être vérifié
+Aucun rendu vu : composition des pages, couvertures, sommaire collant, progression de lecture (dépend de `animation-timeline`), impression A4, débordements réels. Débordements, cibles et contrastes contrôlés seulement par les règles CSS et jsdom.
 
 ## Lot 4 — Accueil et univers (24 déc. 2026)
 
