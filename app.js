@@ -93,7 +93,7 @@ Object.assign(UI.fr, {
   nv:['Accueil','Comprendre','Pratiquer','Recherche','Aide'], menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
   updOn:'Mis à jour le', nextC:'Contenu suivant', fRes:'Ressources', fFeed:'Flux des articles', fAll:'Tout le contenu, sans JavaScript', uK:'Univers', uAll:'Tout voir', uVue:'Vue d’ensemble', uAide:'Aide : ça m’arrive maintenant',
   uC:['Comprendre', 'Lire, apprendre, retenir : des contenus courts et sourcés, sans jargon.', [['articles', 'Articles et dossiers', 'Des articles courts et sourcés, sans jargon.'], ['debuter', 'Parcours', 'Huit étapes pour débuter, dans l’ordre.'], ['fiches', 'Fiches', 'L’essentiel d’un sujet sur une page, à imprimer.'], ['glossaire', 'Glossaire', 'Les mots de la cyber, expliqués simplement.']]],
-  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.']]]
+  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux', 'Jeux et défis', 'Pour prendre les bons réflexes, à votre rythme.'], ['pratiquer/simulations', 'Simulations et labos', 'Des situations réalistes et fictives, pas à pas.'], ['pratiquer/p-detente', 'Jeux de détente', 'Morpion, serpent, casse-code, mémoire : pour souffler.']]]
 });
 const UNIV = {comprendre: /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./, pratiquer: /^(pratiquer|outils|jeux|jeux-pedagogiques|jeux-detente)$|^(outil|jeu)-./};
 const univOf = h => UNIV.comprendre.test(h) ? 'comprendre' : UNIV.pratiquer.test(h) ? 'pratiquer' : 'transverse';
@@ -366,56 +366,7 @@ function home(){
 <div class="cc-acc-ill" data-ill="accueil"></div></div></section>
 <section class="cc-container cc-container--large cc-acc-portes" aria-label="${esc(t('uLbl'))}">${UNIVS.map(porte).join('')}</section>
 <section class="cc-section cc-container cc-container--large" aria-labelledby="h-e"><h2 id="h-e">${esc(t('eT'))}</h2><ol class="cc-acc-etapes" data-reveal>${t('eL').map(([n, l, h], i) => `<li><span aria-hidden="true">0${i + 1}</span><a href="#${h}">${esc(n)}</a><p>${esc(l)}</p></li>`).join('')}</ol></section>
-${(() => {
-  const chapters = LANG === 'en' ? [
-    ['Identity and access','Every digital world begins with people, accounts and permissions. Understand how identities are created, verified and protected.','#glossaire','Explore identity concepts'],
-    ['Data and exchanges','Information travels, rests and changes hands. Explore passwords, encryption and the safeguards that preserve confidentiality.','#outil-mdp','Explore password security'],
-    ['Threats and vulnerabilities','An exposed service, a deceptive message or an unpatched flaw can open a path into a system. Learn to spot the signals.','#article-reperer-phishing','Learn to spot phishing'],
-    ['Defence and resilience','Security is a continuous process: discover, prioritise, protect, verify and recover. Move from awareness to action.','#outil-vulns','Explore vulnerability management']
-  ] : [
-    ['Identités et accès','Tout univers numérique commence par des personnes, des comptes et des permissions. Comprendre comment les identités sont créées, vérifiées et protégées.','#glossaire','Explorer les notions d’identité'],
-    ['Données et échanges','L’information circule, se stocke et change de mains. Découvrir les mots de passe, le chiffrement et les protections de la confidentialité.','#outil-mdp','Explorer la sécurité des mots de passe'],
-    ['Menaces et vulnérabilités','Un service exposé, un message trompeur ou une faille non corrigée peut ouvrir une porte. Apprendre à reconnaître les signaux.','#article-reperer-phishing','Apprendre à repérer le phishing'],
-    ['Défense et résilience','La sécurité est un cycle : découvrir, prioriser, protéger, vérifier et récupérer. Passer de la compréhension à l’action.','#outil-vulns','Explorer la gestion des vulnérabilités']
-  ];
-  const intro = LANG === 'en'
-    ? ['CYBER ATLAS','Explore the digital world','A visual journey through the places, connections and risks that shape our digital lives. Scroll to travel from identity to resilience.']
-    : ['CYBER ATLAS','Explorer le monde numérique','Un voyage visuel à travers les territoires, les connexions et les risques qui façonnent nos vies numériques. Défilez pour passer de l’identité à la résilience.'];
-  return `<section class="cc-section cc-section--creux cc-atlas" data-cyber-atlas aria-labelledby="atlas-title">
-    <div class="cc-container cc-container--large">
-      <header class="cc-atlas__intro" data-reveal>
-        <p class="cc-label cc-atlas__eyebrow">${esc(intro[0])}</p>
-        <h2 id="atlas-title" class="cc-display">${esc(intro[1])}</h2>
-        <p class="cc-chapo">${esc(intro[2])}</p>
-      </header>
-      <div class="cc-atlas__journey">
-        <figure class="cc-atlas__visual" data-stage="0">
-          <div class="cc-atlas__scene">
-            <img src="images/v3/cyber-atlas.svg" alt="${LANG === 'en' ? 'An illustrated digital world: a central connected city surrounded by islands representing identity, data, defence and threats.' : 'Un monde numérique illustré : une ville connectée au centre, entourée de territoires représentant les identités, les données, la défense et les menaces.'}" width="1200" height="675" loading="lazy" decoding="async">
-            <svg class="cc-atlas__overlay" viewBox="0 0 1200 675" aria-hidden="true" focusable="false">
-              <path class="cc-atlas__path" data-atlas-path pathLength="1" d="M505 368 Q390 318 306 324"/>
-              <path class="cc-atlas__path" data-atlas-path pathLength="1" d="M704 360 Q820 310 927 322"/>
-              <path class="cc-atlas__path cc-atlas__path--gold" data-atlas-path pathLength="1" d="M668 418 Q780 487 868 501"/>
-              <path class="cc-atlas__path" data-atlas-path pathLength="1" d="M536 417 Q420 488 343 503"/>
-              <circle class="cc-atlas__node" data-node="0" cx="306" cy="324" r="11"/>
-              <circle class="cc-atlas__node" data-node="1" cx="927" cy="322" r="11"/>
-              <circle class="cc-atlas__node cc-atlas__node--gold" data-node="2" cx="868" cy="501" r="11"/>
-              <circle class="cc-atlas__node" data-node="3" cx="343" cy="503" r="11"/>
-            </svg>
-            <figcaption class="cc-atlas__caption"><span data-atlas-current>01 · ${esc(chapters[0][0])}</span><span>AYS / DIGITAL WORLDS</span></figcaption>
-          </div>
-          <div class="cc-atlas__progress"><progress max="100" value="0" aria-label="${LANG === 'en' ? 'Journey progress' : 'Progression du parcours'}">0%</progress></div>
-        </figure>
-        <ol class="cc-atlas__chapters">
-          ${chapters.map(([h,d,href,label],i)=>`<li data-atlas-step${i===0?' data-active aria-current="step"':''}>
-            <span class="cc-atlas__num" aria-hidden="true">0${i+1}</span>
-            <div class="cc-atlas__chapter"><h3>${esc(h)}</h3><p>${esc(d)}</p><a href="${href}">${esc(label)} <span aria-hidden="true">→</span></a></div>
-          </li>`).join('')}
-        </ol>
-      </div>
-    </div>
-  </section>`;
-})()}
+<section data-cyber-atlas></section>
 <section class="cc-section cc-section--creux" aria-labelledby="h-q"><div class="cc-container cc-container--large cc-acc-diag"><div class="cc-stack"><h2 id="h-q">${t('qT')}</h2><p class="cc-chapo">${t('qL')}</p></div>
 <div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>

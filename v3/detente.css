@@ -1,0 +1,5 @@
+/* v3/detente.css · Phase 2 : section « Jeux de détente » de l'accueil (v3/detente.js, chargée avec elle à l'approche du bas de l'accueil) */
+.v3 .cc-acc-detente { margin-block-start: var(--sp-bloc); padding-block-start: var(--sp-4); border-block-start: var(--trait) solid var(--line); }
+.v3 .cc-acc-detente h3 { font: 400 var(--fs-h2)/var(--lh-titre) var(--font-titre); }
+@media (min-width: 1024px) { .v3 .cc-acc-detente .cc-grid--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .v3 .cc-acc-detente * { transition: none; } }

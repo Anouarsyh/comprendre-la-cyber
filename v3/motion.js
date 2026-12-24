@@ -1,8 +1,4 @@
-/* v3/motion.js · Refonte V3 : mouvement sans dépendance, branché sur le routeur au lot 3. Expose window.CYMotion :
-   transition(maj, {type}) : View Transitions si présentes (type page, univers ou theme), sinon fondu court ; rien sous mouvement réduit.
-   reveal(racine) : seuls les blocs [data-reveal] situés sous l'écran attendent (IntersectionObserver) ; sans l'API, sous mouvement
-   réduit, au focus ou à l'impression, tout est visible (V3-13). reduced() : l'appareil demande moins de mouvement.
-   Aucune requête, aucun stockage, aucun style en ligne. Charte : docs/redesign/DESIGN-SYSTEM.md § 9 */
+/* v3/motion.js · V3 : CYMotion.transition (View Transitions ou fondu), reveal ([data-reveal], V3-13), reduced. Détails : docs/redesign/DESIGN-SYSTEM.md § 9 */
 (function () {
 'use strict';
 if (typeof window === 'undefined' || typeof document === 'undefined') return;
