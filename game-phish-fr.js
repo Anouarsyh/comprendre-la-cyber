@@ -32,7 +32,7 @@ TX: {
   defiSafe:'Ce lien contient seulement le nom du jeu, la partie et ce score : aucun nom, rien d’autre, et rien n’est envoyé. Score non vérifié : c’est un défi amical.',
   defiOut:h => `Avant d’ouvrir un lien de défi, vérifiez qu’il commence par ${h}.`, defiCmp:(a, b, n) => `Vous : ${a} sur ${n} · votre ami : ${b} sur ${n}.`, defiBad:'Ce lien de défi n’est pas valide : la partie habituelle commence.',
   /* prototype phase 2 (enquête) : textes de l'inspection, du carnet d'indices et du bilan par type d'indice */
-  invTip:'Enquêtez avant de trancher : touchez l’expéditeur, un lien, la pièce jointe ou un passage pour l’inspecter et le marquer comme indice.',
+  invTip:'Enquêtez avant de trancher : touchez l’expéditeur, un lien, la pièce jointe ou un passage pour l’inspecter et le marquer comme indice. Ici rien ne s’ouvre ; dans un vrai message, ne touchez ni un lien ni une pièce jointe douteux.',
   invList:n => `Éléments à inspecter (${n}), en liste`, invState:(s, m) => `Éléments inspectés : ${s} · indices marqués : ${m}`,
   skip:'Je décide sans enquêter', lock:'Inspectez au moins un élément du message, ou choisissez « Je décide sans enquêter », pour débloquer votre réponse.',
   mk:'indice marqué', unmk:'marque retirée', T:{de:'Expéditeur', lien:'Liens et adresses', pj:'Pièce jointe', ctx:'Contexte', ton:'Ton et demande'},

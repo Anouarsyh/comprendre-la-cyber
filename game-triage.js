@@ -301,12 +301,12 @@ const T = {
   listV: 'Vue liste : la même file, avec tri et cases à cocher',
   nightT: 'La nuit sur le plan', outOk: 'bloquée', outKo: 'intrusion', outPiv: 'rebond',
   prioT: 'La règle de priorité du site, appliquée à votre semaine',
-  prioD: 'Même calcul que l’outil « Cycle des vulnérabilités » : score de contexte = CVSS × exposition × criticité + bonus d’exploitation ; une faille exploitée activement ne descend jamais sous la priorité 1 ; exploitée et exposée sur Internet, elle passe en urgence ; une EPSS de 10 % ou plus avance la priorité d’un cran. Calculée avec ce que l’on savait le dernier jour.',
+  prioD: 'Même calcul que l’outil « Cycle des vulnérabilités » : score de contexte = CVSS × exposition × criticité + bonus d’exploitation ; une faille exploitée activement ne descend jamais sous la priorité 1 ; exploitée et exposée sur Internet, elle passe en urgence ; une EPSS de 10 % ou plus avance la priorité d’un cran, sans dépasser la priorité 1. Calculée avec ce que l’on savait le dernier jour.',
   prioC: ['Faille', 'Bien', 'Priorité', 'Pourquoi', 'Votre semaine'],
   pname: p => p === 0 ? 'Urgence' : `Priorité ${p}`,
   delays: ['sous 24 à 72 h, avec contournement immédiat', 'sous 7 jours', 'sous 30 jours', 'sous 90 jours', 'à la prochaine maintenance'],
   vS: {urgent: 'Exploitée activement et exposée sur Internet : la règle du site la place en urgence.', floor: 'Exploitée activement : jamais sous la priorité 1, même hors d’Internet.', epss: 'Une EPSS de 10 % ou plus avance la priorité d’un cran.', score: s => `Score de contexte ${s} selon la règle du site.`},
-  yFix: d => `corrigée le jour ${d}`, yComp: d => `incident le soir du jour ${d}`, yOpen: 'restée ouverte', prioLink: 'Les failles en urgence (P0) sont exactement celles que le jeu attaque chaque soir.'
+  yFix: d => `corrigée le jour ${d}`, yComp: d => `incident le soir du jour ${d}`, yOpen: 'restée ouverte', prioLink: 'Les failles en urgence (P0) sont celles que le jeu attaque dès le soir où elles sont exploitées ; une faille exploitée du réseau interne (P1) n’est attaquée qu’après une première intrusion.'
  },
  get en(){ const x = CY.ENG && CY.ENG.triage; return x && x.T || this.fr; }
 };

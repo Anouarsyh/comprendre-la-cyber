@@ -22,7 +22,7 @@ TX: {
   defiSafe:'This link only holds the game’s name, the game played and that score: no name, nothing else, and nothing is sent. Unverified score: it is a friendly challenge.',
   defiOut:h => `Before opening a challenge link, check that it starts with ${h}.`, defiCmp:(a, b, n) => `You: ${a} out of ${n} · your friend: ${b} out of ${n}.`, defiBad:'This challenge link is not valid: the usual game starts.',
   /* phase 2 prototype (investigation): inspection, clue notebook and summary by clue type */
-  invTip:'Investigate before deciding: tap the sender, a link, the attachment or a passage to inspect it and mark it as a clue.',
+  invTip:'Investigate before deciding: tap the sender, a link, the attachment or a passage to inspect it and mark it as a clue. Nothing opens here; in a real message, don’t tap a suspicious link or attachment.',
   invList:n => `Items to inspect (${n}), as a list`, invState:(s, m) => `Items inspected: ${s} · clues marked: ${m}`,
   skip:'I’ll decide without investigating', lock:'Inspect at least one item of the message, or choose “I’ll decide without investigating”, to unlock your answer.',
   mk:'clue marked', unmk:'mark removed', T:{de:'Sender', lien:'Links and addresses', pj:'Attachment', ctx:'Context', ton:'Tone and request'},

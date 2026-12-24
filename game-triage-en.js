@@ -72,11 +72,11 @@ T: {
   listV: 'List view: the same queue, with sorting and checkboxes',
   nightT: 'The night on the map', outOk: 'blocked', outKo: 'intrusion', outPiv: 'pivot',
   prioT: 'The site’s priority rule, applied to your week',
-  prioD: 'Same calculation as the “Vulnerability lifecycle” tool: context score = CVSS × exposure × criticality + exploitation bonus; an actively exploited flaw never drops below priority 1; exploited and exposed to the Internet, it becomes urgent; an EPSS of 10% or more moves the priority up one step. Computed with what was known on the last day.',
+  prioD: 'Same calculation as the “Vulnerability lifecycle” tool: context score = CVSS × exposure × criticality + exploitation bonus; an actively exploited flaw never drops below priority 1; exploited and exposed to the Internet, it becomes urgent; an EPSS of 10% or more moves the priority up one step, never above priority 1. Computed with what was known on the last day.',
   prioC: ['Vulnerability', 'Asset', 'Priority', 'Why', 'Your week'],
   pname: p => p === 0 ? 'Urgent' : `Priority ${p}`,
   delays: ['within 24 to 72 hours, with an immediate workaround', 'within 7 days', 'within 30 days', 'within 90 days', 'at the next maintenance'],
   vS: {urgent: 'Actively exploited and exposed to the Internet: the site’s rule makes it urgent.', floor: 'Actively exploited: never below priority 1, even off the Internet.', epss: 'An EPSS of 10% or more moves the priority up one step.', score: s => `Context score ${s} under the site’s rule.`},
-  yFix: d => `fixed on day ${d}`, yComp: d => `incident on the evening of day ${d}`, yOpen: 'left open', prioLink: 'The urgent flaws (P0) are exactly the ones the game attacks each evening.'
+  yFix: d => `fixed on day ${d}`, yComp: d => `incident on the evening of day ${d}`, yOpen: 'left open', prioLink: 'The urgent flaws (P0) are the ones the game attacks from the evening they are exploited; an exploited flaw on the internal network (P1) is only attacked after a first intrusion.'
  }
 };
