@@ -1,10 +1,29 @@
 # CYBER-ATLAS-AUDIT — audit de la scène d'accueil et du monogramme AYS
 
-24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Principal Digital Art Director. **Document seulement : aucun code n'est modifié.**
+24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Principal Digital Art Director. **Audit : document seulement.** Mise en œuvre : section « État » ci-dessous.
 
 Lu pour cet audit : `images/v3/cyber-atlas.svg`, `v3/cyber-atlas.js`, `v3/cyber-atlas.css`, la section Cyber Atlas de `home()` dans `app.js` (lignes 369 à 418) et sa balise de chargement dans `index.html` (`data-routes="accueil"`), `v3/accueil.css`, `images/v3/brand/ays-mark.svg` et son intégration (`chrome()` d'`app.js`, lignes 109 et 110), `images/favicon.svg`, la page statique `fr/index.html`, `v3/tokens.css`, `docs/redesign/DESIGN-SYSTEM.md` (§ 0, 2, 8, 9, 10, 11), `PHASE2.md`, `PROGRESS.md` (Phase 2).
 
 Les mesures de poids ci-dessous sont faites dans le dépôt (`wc -c`, `gzip -9`). Les contrastes sont calculés avec la formule WCAG 2.x de DESIGN-SYSTEM § 2.4. Aucune capture navigateur n'a été prise : les remarques de rendu viennent du code et du calcul, elles sont à confirmer en revue visuelle.
+
+## État de la mise en œuvre (24 déc. 2026, après l'audit)
+
+L'audit ci-dessous décrit l'état de 9a3b952. Le plan a été mis en œuvre sur la branche (décisions P2-1 à P2-4 de `DECISIONS.md`, suivi dans `PHASE2.md`), avec ces écarts :
+
+| Point du plan | État | Écart ou précision |
+|---|---|---|
+| § 3.1 carte au trait | fait | dans `v3/cyber-atlas.js` (pas de fichier `atlas-art.js`) ; groupes `[data-t]` et `[data-r]` plutôt que des identifiants (les vignettes reprennent le dessin sans dupliquer d'identifiant) ; ≈ 110 éléments |
+| § 3.2 caméra | fait | `transform` du SVG entier, échelle 1,4, panoramique autour de la carte ; pas de bascule de `will-change` (le navigateur promeut le calque pendant la transition) ; surcouche supprimée |
+| § 3.3 révélation | fait | territoires à venir .3, vus .72, actif 1 ; liaisons par `stroke-dashoffset` ; tout est dessiné sans script |
+| § 3.4 séquençage | fait | IntersectionObserver sur les chapitres, bande `-45% 0px -45% 0px` ; écritures au changement d'étape ; repères en 4 points ; focus clavier suivi |
+| § 3.5 transitions | fait | caméra 560 ms, liaisons 320 ms décalées de 120 ms, territoires 200 ms ; chapitres jamais estompés |
+| § 3.6 mobile | fait | vignettes recadrées (même chaîne SVG, autre `viewBox`, pas de `<use>`) ; pas de carte d'ensemble sous l'intro |
+| § 3.7 mouvement réduit | fait | pas de caméra, états directs |
+| § 3.8 pages statiques | fait | aucun état figé ; feuille liée par le sommaire statique |
+| § 3.9 textes | fait | dans le module (et non dans `UI.fr` / `UI.en` : ils arrivent avec la scène, à l'approche, pour ne rien ajouter à l'ouverture) ; liens proposés retenus ; **relecture CISO à faire** |
+| § 3.10 contrôle | fait | `qa/p2-atlas-check.mjs` ; captures et Core Web Vitals : non faits (pas de navigateur) |
+| § 3.11 budget | fait | Cyber Atlas 7,0 Ko gzip ; chargé à l'approche de la section (P2-2), accueil à l'ouverture sous origin/main |
+| § 4.3 AYS | fait, ajusté | SVG en ligne, `currentColor`, styles dans `v3/coque.css`, viewBox 84 × 40 (le point final demandait 8 unités de plus), trait 5, S en deux arcs égaux, point détaché ; **pied seulement**, 32 px (pas d'en-tête : une seule occurrence suffit et coûte moins sur chaque page) ; favicon SVG proposé, PNG non régénérés |
 
 ## 1. Résumé
 

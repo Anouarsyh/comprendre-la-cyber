@@ -4,9 +4,9 @@
 
 | Fichier | Usage | État | Notes |
 |---|---|---|---|
-| `images/v3/brand/ays-mark.svg` | Monogramme AYS dans l'en-tête et le pied de page | Intégré dans la branche phase 2 ; **à corriger** (voir `CYBER-ATLAS-AUDIT.md` § 4) | SVG vectoriel, 76 × 44, décoratif à côté du nom du site. Trait `#263d59` en dur (1,63:1 en sombre) ; styles chargés avec l'accueil seulement. |
-| `images/v3/cyber-atlas.svg` | Scène de la page d'accueil | Intégré dans la branche phase 2 ; **à remplacer** (voir `CYBER-ATLAS-AUDIT.md` § 2 et 3) | Illustration vectorielle originale, globe, ville, identités, données, menaces et défense. 7 403 o (2 443 o gzip). Hors charte : dégradés, flous, palette hors jetons, pas de thème sombre. |
-
+| `images/v3/brand/ays-mark.svg` | Fichier de référence du monogramme AYS (non chargé par les pages) | Redessiné (phase 2, P2-3) | viewBox 84 × 40, trait 5 en `currentColor`, point `#536BC5` ; 330 o. Les pages utilisent la même forme en SVG en ligne (`app.js`, pied de page). |
+| `images/favicon.svg` | Favicon (navigateurs qui lisent le SVG) | Proposition (phase 2, P2-3) | 32 × 32, carré encre `#171D29`, Y du monogramme en ivoire, point `#93A6EC` ; 302 o, sans dégradé. PNG (32, 180, 192, 512, masquables) inchangés (écusson v1) jusqu'à validation de la signature. |
+| ~~`images/v3/cyber-atlas.svg`~~ | Ancienne scène de l'accueil | **Supprimé** (phase 2, P2-1) | Remplacé par la carte au trait en SVG en ligne de `v3/cyber-atlas.js`. |
 ## Assets prévus (plan de la phase 2)
 
 24 décembre 2026. **Registre de travail : aucune image de ce tableau n'est créée par ce document.** « En place » = déjà dessiné dans le code de la branche (SVG en ligne, à revoir en revue visuelle) ; « à faire » = à dessiner ; « à corriger » / « à remplacer » = existe mais ne respecte pas la charte. Format commun, sauf mention : **SVG au trait, en ligne, local**, classes `il-*` (`il-t` encre, `il-d` atténué, `il-a` accent d'univers, `il-f` / `il-ft` secondaire, `il-s` surface, `il-p` aplat d'accent), trait 1,5, couleurs des jetons uniquement (thème clair et sombre automatiques), ni dégradé, ni filtre, ni texte dans l'image ; décoratif (`aria-hidden`) quand le titre est écrit à côté. Charte : `DESIGN-SYSTEM.md` § 8. Dimensions = `viewBox`.
@@ -16,19 +16,19 @@
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
 | Hero « De la page à l'interface » | `#accueil` `.cc-acc-ill[data-ill="accueil"]` | 520 × 440 | SVG en ligne (`v3/visuels.js`, `ACCUEIL`) | Comprendre, puis pratiquer : une ligne surlignée reliée à un panneau d'interface | en place |
-| Cyber Atlas — carte en 4 territoires | `#accueil` `.cc-atlas__scene` (remplace l'`<img>` et la surcouche `.cc-atlas__overlay`) | 1200 × 800 | SVG en ligne (`v3/atlas-art.js` prévu), groupes `#atlas-cam`, `#t-identite`, `#t-donnees`, `#t-menaces`, `#t-defense`, routes `#r-1` à `#r-4`, `#r-retour` | Une carte éditoriale parcourue en 4 séquences, caméra sur le SVG entier ; ≤ 350 éléments, ≤ 6 Ko gzip | à faire |
-| Cyber Atlas — vignettes mobiles | `#accueil` `.cc-atlas__chapters li[data-atlas-step]` (une par chapitre, < 900 px) | recadrage du territoire (≈ 400 × 300) | `<svg viewBox=…><use href="#t-…"/></svg>` qui réutilise la carte | Montrer le territoire à côté du texte quand le visuel n'est pas collant ; aucun poids en plus | à faire |
-| Cyber Atlas — repères d'étape | `#accueil` `.cc-atlas__progress` (remplace `<progress>`) | 4 points de 12 px | HTML + CSS | Progression discrète en 4 étapes nommées | à faire |
+| Cyber Atlas — carte en 4 territoires | `#accueil` `.cc-atlas__scene svg.cc-atlas__art` | 1200 × 800 | SVG en ligne (`v3/cyber-atlas.js`, `T` et `R`), groupes `[data-t="1…4"]`, liaisons `[data-r="1…5"]` (entrée, 1 → 2, 2 → 3, 3 → 4, retour pointillé 4 → 1), classes `at-*` sur les jetons | Carte éditoriale parcourue en 4 séquences, caméra sur le SVG entier ; 1 : porte, badge, téléphone, clé ; 2 : deux feuillets reliés à travers un coffre, base de sauvegarde ; 3 : mur et brèche, message à double fond, triangle d'alerte ; 4 : boucle à quatre repères, copie hors ligne débranchée. ≈ 110 éléments ; module 5,2 Ko gzip (textes FR / EN et contrôleur compris) | en place (phase 2) |
+| Cyber Atlas — vignettes mobiles | `#accueil` `.cc-atlas__vignette` dans chaque `li[data-atlas-step]` (< 900 px) | recadrages 520 × 340 (`VB`) | même chaîne SVG que le territoire, autre `viewBox` (pas de `<use>`, pas d'identifiant dupliqué) | Montrer le territoire à côté du texte quand le visuel n'est pas collant ; aucun octet téléchargé en plus | en place (phase 2) |
+| Cyber Atlas — repères d'étape | `#accueil` `.cc-atlas__caption` (« Étape n sur 4 » + `.cc-atlas__reperes`) | 4 points de 10 px | HTML + CSS | Progression discrète en 4 étapes nommées (remplace `<progress>`) | en place (phase 2) |
 | Vignettes des jeux de l'accueil | `#accueil` `.cc-acc-apercus .cc-card-jeu__decor` (Phishing, Fraude, Mot mystère) | 320 × 180 | SVG en ligne (`DECOR`) | Un décor par jeu : boîte de réception, appel, lettres du mot | en place |
-| Vignettes des jeux de détente | `#accueil` `.cc-acc-detente .cc-card-jeu__decor` (11 jeux) | 320 × 180 | SVG en ligne (`FUN_DECOR`, `DECOR`) | Voir la ligne « Jeux de détente » de la section Jeux : 6 vignettes manquent | en place pour 5, à faire pour 6 |
+| Vignettes des jeux de détente | `#accueil` `.cc-acc-detente .cc-card-jeu__decor` (les 4 jeux mis en avant, `v3/detente.js`) | 320 × 180 | SVG en ligne (`FUN_DECOR` de `v3/visuels.js`) | Morpion, Serpent, Casse-code, Mémoire ; les 7 autres sont en lignes, sans vignette | en place |
 
 ### Identité
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| Monogramme AYS en ligne (en-tête) | toutes routes, `#site-name .cc-ays-mark`, après le nom, ≥ 1024 px | viewBox 76 × 40, affiché 26-28 px de large | SVG en ligne, `stroke="currentColor"`, point `var(--u-accent)`, trait 4,5 | Signature discrète qui suit le thème ; masquée sous 768 px | à faire (correction de l'existant) |
-| Monogramme AYS en ligne (pied) | toutes routes, `#foot-name .cc-ays-mark` | viewBox 76 × 40, affiché 44 px | SVG en ligne, trait 3,1 | Signature, suivie d'une ligne explicative à valider par le propriétaire | à faire (correction de l'existant) |
-| Favicon V3 | `index.html` `<link rel="icon">`, `404.html`, pages statiques | 32 × 32 (SVG) ; PNG 32, 180, 192, 512 et masquables | SVG local + PNG dérivés | Carré encre, Y du monogramme en ivoire et point bleu ; repli sans AYS (« c » serif) tant que la signature n'est pas validée | à faire (remplace l'écusson v1 en dégradé) |
+| Monogramme AYS (en-tête) | — | — | — | Abandonné (P2-3) : l'en-tête ne porte que la marque « Comprendre la cyber » ; une seule signature, dans le pied | retiré |
+| Monogramme AYS en ligne (pied) | toutes routes, `#foot-name svg.cc-ays` ; pied des pages statiques | viewBox 84 × 40, affiché 32 px | SVG en ligne, `currentColor` (`--text-2`), point `var(--u-accent)`, trait 5 ; nom accessible « Signature AYS » / « AYS signature » ; styles `v3/coque.css` | Signature discrète qui suit le thème (≥ 3:1 en clair et en sombre) | en place (phase 2) |
+| Favicon V3 | `index.html` `<link rel="icon">`, `404.html`, pages statiques | 32 × 32 (SVG) ; PNG 32, 180, 192, 512 et masquables | SVG local ; PNG à dériver | Carré encre, Y du monogramme en ivoire et point bleu | SVG en place (proposition) ; PNG à régénérer après validation de la signature |
 
 ### Les deux univers
 

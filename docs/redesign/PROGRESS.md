@@ -267,7 +267,7 @@ Branche de travail : `phase2/cyber-atlas-ays-games`, basée sur `redesign/experi
 ### Implémenté dans cette branche
 
 - **Cyber Atlas (accueil)** : séquence narrative de quatre chapitres (identités, données, menaces, défense) ; image locale, visuel sticky sur grand écran, progression et tracés SVG synchronisés au scroll, chapitre actif annoncé, version non-sticky sur mobile.
-- **Illustration dédiée** : `images/v3/cyber-atlas.svg`, scène originale hébergée dans le dépôt, sans service tiers.
+- **Illustration dédiée** : `images/v3/cyber-atlas.svg` (remplacée ensuite par la carte au trait en SVG en ligne, voir plus bas).
 - **Signature AYS** : monogramme vectoriel `images/v3/brand/ays-mark.svg`, ajouté dans la marque d'en-tête et le pied de page sans remplacer le nom « Comprendre la cyber ».
 - **Pratiquer** : jeux pédagogiques et jeux de détente désormais séparés en deux sections distinctes ; les quatre jeux de détente possèdent des aperçus vectoriels propres.
 - **Contrôleur de mouvement** : `v3/cyber-atlas.js`, chargé à la demande sur l'accueil ; un seul gestionnaire scroll passif et un seul cycle requestAnimationFrame ; nettoyage quand on quitte la route.
@@ -282,4 +282,25 @@ Branche de travail : `phase2/cyber-atlas-ays-games`, basée sur `redesign/experi
 - Vérifier l'annonce des étapes et la progression au lecteur d'écran ; confirmer le comportement `prefers-reduced-motion`.
 - Les mécaniques internes des jeux n'ont pas été réécrites dans cette phase : leur refonte qualitative reste un chantier ultérieur.
 
-**Statut : implémentation branchée, revue navigateur et tests de régression non encore exécutés.** Ne pas fusionner ni publier avant ces vérifications.
+### Stabilisation et refonte de la scène (24 déc. 2026, ?v=202612242300)
+
+Les tests GitHub de la PR #1 étaient rouges. Corrigé :
+
+- `qa/v3-accueil-check.mjs` : erreur de syntaxe ligne 48 (expression régulière mal échappée) et sélecteurs `$` / `$$` (le contrôle ne tournait plus du tout) ;
+- `qa/r5-check.mjs` : le mot « service » venait du chapitre « Menaces » de Cyber Atlas (« un service exposé ») : texte réécrit, aucun service, offre ni prix ;
+- `qa/f2-check.mjs` : accueil à 68 211 o gzip à l'ouverture contre 62 020 sur origin/main (+6,2 Ko FR et EN) et `#debuter` +1,7 Ko (textes de la scène écrits dans `app.js`, donc payés par toutes les pages) : la scène et la section détente de l'accueil arrivent maintenant à l'approche (P2-2) ; accueil 61 935 o FR, 73 595 o EN ; aucune page plus lourde qu'origin/main ;
+- `qa/run.mjs` : deux échecs de rendu sur `#accueil` (lien `href="undefined"` : la section détente prenait les jeux sans leur adresse) ;
+- `qa/f4-check.mjs` : « AYS / DIGITAL WORLDS » dans `app.js` (retiré) ; seule la signature du pied est admise (`f4`, `f5`).
+
+Réalisé (décisions P2-1 à P2-4) :
+
+- **Cyber Atlas** : carte au trait en SVG en ligne (4 territoires, 5 liaisons, jetons clair / sombre), caméra CSS sur le SVG entier pilotée par un IntersectionObserver sur les chapitres (aucun écouteur de défilement), territoires précédents en retrait, liaisons révélées, `aria-current="step"`, focus clavier suivi ; mobile : vignettes recadrées sans script ; mouvement réduit : sans caméra ; sans JavaScript : tout lisible. `images/v3/cyber-atlas.svg` supprimé. 7,0 Ko gzip, à l'approche.
+- **Signature AYS** : monogramme redessiné (currentColor, point détaché), dans le pied seulement, 32 px, nom accessible FR / EN, styles dans `v3/coque.css` ; favicon SVG proposé (PNG inchangés).
+- **Jeux de détente** : section de l'accueil avec Morpion, Serpent de données, Casse-code, Mémoire sécurité et le lien vers les 11 ; `#pratiquer/p-detente` : les 4 en cartes puis les 7 autres ; entrée « Jeux de détente » dans le panneau, le tiroir et le pied.
+- **Contrôle** `qa/p2-atlas-check.mjs` dans `qa/all.sh`.
+
+Tests : `bash qa/all.sh` relancé le 24 déc. 2026 après tous les changements (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 37 contrôles `qa/` (dont le nouveau `p2-atlas-check`) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec. Build statique rejoué : `fr/` et `en/` régénérés (signature dans le pied, scène lisible sans JavaScript).
+
+Non vérifié : aucun rendu vu (pas de navigateur) ; Core Web Vitals non mesurés ; textes des chapitres à faire relire par le CISO.
+
+**Statut : branche stabilisée, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.
