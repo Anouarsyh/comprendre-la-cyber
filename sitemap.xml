@@ -456,18 +456,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-morpion/"/>
   </url>
   <url>
-    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
-  </url>
-  <url>
-    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
-  </url>
-  <url>
     <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-code/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-code/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-code/"/>
@@ -490,6 +478,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-memoire/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-memoire/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-memoire/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-serpent/"/>
   </url>
   <url>
     <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-config/</loc>

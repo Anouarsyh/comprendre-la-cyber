@@ -81,6 +81,9 @@ async function boot(lang, hash, { store = {} } = {}) {
 }
 const fire = (w, el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
 const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+/* phase 2 (prototype « enquête » de Phishing) : la réponse se débloque après une inspection ou « Je décide sans enquêter » ;
+   les parties jouées ici décident sans enquêter, comme avant (contrôle adapté, la mécanique d'enquête est dans qa/p2-jeux-check.mjs) */
+const ans = (w, $, a) => { const k = $('#p-skip'); if (k && !k.hidden) click(w, k); click(w, $(`#pg [data-a="${a}"]`)); };
 const setv = (w, el, v) => { el.value = v; fire(w, el, 'input'); };
 const pick = (w, d, name, v) => { const el = d.querySelector(`input[name="${name}"][value="${v}"]`); el.checked = true; fire(w, el, 'change'); };
 const jumps = root => { let prev = 0; const bad = []; for (const h of root.querySelectorAll('h1, h2, h3, h4, h5, h6')) { const n = +h.tagName[1]; if (prev && n > prev + 1) bad.push(`${h.tagName} « ${txt(h).slice(0, 30)} »`); prev = n; } return bad; };
@@ -92,7 +95,9 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.]/g, '\\.')}\\?v=[^"
 {
   const t = tagOf('v2/jeu.js');
   ok(/type="text\/x-lazy"/.test(t) && /data-routes="jeu-\*"/.test(t) && /data-css="(?:v2\/tokens\.css v2\/coque\.css )?v2\/jeu\.css"/.test(t) /* lot 4 de la V3 : couches v2 chargées avec le module (V3-22) */, '0 v2/jeu.js et v2/jeu.css : à la demande, sur les seules pages de jeu');
-  const EN = ['games', 'game-bits', 'game-cablage', 'game-cesar', 'game-config', 'game-ia', 'game-motsmeles', 'game-pixels', 'game-parefeu', 'game-triage', 'game-chaine', 'game-fraude', 'game-mot'];
+  /* phase 2 (prototype du serpent, 25 déc. 2026) : games.js (morpion, casse-code, mémoire) et game-serpent.js gardent leurs textes anglais
+     dans le même fichier, pour retirer deux balises d'index.html (téléchargé par chaque page) ; contrôle adapté, voir DECISIONS.md P2-8 */
+  const EN = ['game-bits', 'game-cablage', 'game-cesar', 'game-config', 'game-ia', 'game-motsmeles', 'game-pixels', 'game-parefeu', 'game-triage', 'game-chaine', 'game-fraude', 'game-mot'];
   ok(EN.every(b => /data-lang="en"/.test(tagOf(b + '-en.js')) && !/data-lang/.test(tagOf(b + '.js'))) && ['game-phish', 'game-verif'].every(b => /data-lang="fr"/.test(tagOf(b + '-fr.js')) && /data-lang="en"/.test(tagOf(b + '-en.js'))), `0 textes anglais des ${EN.length + 2} jeux dans leur fichier, chargés seulement en anglais (Phishing et Vérifier : une langue à la fois)`);
   ok(/data-routes="jeu-attaque"/.test(tagOf('data-pratique.js')) && !/jeu-phishing/.test(tagOf('data-pratique.js')), '0 data-pratique.js plus chargé sur Phishing (ses emails sont dans game-phish-fr.js)');
   ok(/data-need="search mot"/.test(tagOf('glossaire-fr.js')) && /data-need="search mot"/.test(tagOf('glossaire-en.js')), '0 définitions du glossaire demandées par le Mot mystère seulement en fin de partie (data-need « mot »)');
@@ -200,7 +205,7 @@ for (const lang of ['fr', 'en']) {
       const host = el.dataset.u.split('/')[0];
       if (![d1, d2, d3].every(d => d.includes('https://' + host) && /example|\.test|\.invalid/.test(host))) badLink.push(`${i} « ${d1.slice(0, 60)} »`);
     }
-    click(w, $('#pg [data-a="1"]')); click(w, $('#p-next'));
+    ans(w, $, 1); click(w, $('#p-next'));
   }
   ok(seen >= 6 && !badLink.length && !$$('#main #g7-zone a[href^="http"]').length, `2 ${lang} liens fictifs révélés au survol, au toucher et au clavier (${seen} messages) : adresse complète, domaine en gras, réservé (example) ; aucun vrai lien${badLink.length ? ' — ' + badLink.join(', ') : ''}`);
   /* fin de partie : la partie « tout phishing » se trompe sur les messages légitimes → rejouer les erreurs */
@@ -209,7 +214,7 @@ for (const lang of ['fr', 'en']) {
   const rep = $('#g7-end [data-g7="replay"]');
   ok(rep && txt(rep).includes(`(${legit})`) && $('#p-errs'), `2 ${lang} « Rejouer mes erreurs (${legit}) » dans la fin de partie et dans le jeu`);
   click(w, rep); await sleep(10);
-  const rp = []; for (let i = 0; i < legit; i++) { rp.push(P.deck('deb').length && txt($('#p-subj'))); click(w, $('#pg [data-a="0"]')); click(w, $('#p-next')); }
+  const rp = []; for (let i = 0; i < legit; i++) { rp.push(P.deck('deb').length && txt($('#p-subj'))); ans(w, $, 0); click(w, $('#p-next')); }
   ok(/(erreurs|mistakes)/i.test(txt($('#p-of')) || 'x') || txt($('#pg .result .big')) === `${legit} / ${legit}`, `2 ${lang} rejouer : seulement les ${legit} messages manqués, puis score ${txt($('#pg .result .big'))}`);
   ok(!$('#p-defi'), `2 ${lang} pas de défi par lien sur une partie « erreurs »`);
   /* entraînement par thème */
@@ -220,7 +225,7 @@ for (const lang of ['fr', 'en']) {
   ok(qr.length >= 2 && qr.every(e => e.kind === 'qr') && /\d+ /.test(txt($('#ph-mode-d'))) && $('#p-mail.ph-qr'), `2 ${lang} thème QR codes : ${qr.length} messages des deux niveaux, tous des QR codes`);
   ok(['mail', 'sms', 'qr', 'mfa', 'page'].reduce((t, k) => t + P.deck(k).length, 0) === 28, `2 ${lang} les 5 thèmes couvrent les 28 messages des deux niveaux`);
   /* défi par lien */
-  for (let i = 0; i < qr.length; i++) { click(w, $('#pg [data-a="1"]')); click(w, $('#p-next')); }
+  for (let i = 0; i < qr.length; i++) { ans(w, $, 1); click(w, $('#p-next')); }
   click(w, $('#p-defi')); await sleep(10);
   const url = $('#p-defi-u').value, frag = url.split('#')[1] || '';
   ok(/^jeu-phishing\/defi-1-qr-\d{1,2}-\d{1,2}$/.test(frag) && url.startsWith('https://site.test/') && !/[?&]/.test(url.split('#')[0].replace('https://site.test/index.html', '')), `2 ${lang} lien de défi : « …#${frag} » (jeu, partie, score, total ; rien avant le #)`);
@@ -232,7 +237,7 @@ for (const lang of ['fr', 'en']) {
   /* ouverture d'un lien de défi : écran qui dit ce que contient le lien, même partie, comparaison à la fin */
   const C = await boot(lang, 'jeu-phishing/defi-1-pro-7-12');
   ok(!C.$('#ph-defi').hidden && /7/.test(txt(C.$('#ph-defi'))) && /12/.test(txt(C.$('#ph-defi'))) && C.$('.ph-mode [data-mode="pro"][aria-pressed="true"]') && /site\.test/.test(txt(C.$('#ph-defi'))) && /(non vérifié|Unverified)/i.test(txt(C.$('#ph-defi'))), `2 ${lang} défi reçu : contenu du lien annoncé (score 7 sur 12, niveau Pro), « score non vérifié », adresse du site à vérifier ; même partie`);
-  for (let i = 0; i < 12; i++) { click(C.w, C.$('#pg [data-a="1"]')); click(C.w, C.$('#p-next')); }
+  for (let i = 0; i < 12; i++) { ans(C.w, C.$, 1); click(C.w, C.$('#p-next')); }
   ok(C.$('.ph-cmp') && /7/.test(txt(C.$('.ph-cmp'))), `2 ${lang} fin du défi : les deux scores côte à côte (« ${txt(C.$('.ph-cmp'))} »)`);
   C.w.close();
   for (const bad of ['defi-1-pro-13-12', 'defi-1-xx-1-12', 'defi-1-pro-3-9', 'defi-1-deb-5-16-Lea', 'defi-1-deb-<b>x</b>-16', 'defi-%E0%A4%A']) {
@@ -442,7 +447,7 @@ const FALLBACK = { accueil: [94504, 125835], jeux: [112376, 143707], 'jeu-phishi
     for (const r of ROUTES) { await B.go(r); if (!B.$('#main h1') || B.$('#main .oops')) errs.push(r); }
     /* on joue un peu à chaque nouveau jeu */
     await B.go('jeu-fraude'); click(B.w, B.$('[data-m="solo"]')); click(B.w, B.$('.fd-b')); await B.go('jeu-mot'); B.$('#mot-in').value = 'ABCDE'.slice(0, B.w.CY.MOT.wordOf(new Date(), lang)[0].length); B.$('#mot-form').dispatchEvent(new B.w.Event('submit', { cancelable: true, bubbles: true }));
-    await B.go('jeu-phishing'); click(B.w, B.$('#pg [data-a="1"]'));
+    await B.go('jeu-phishing'); ans(B.w, B.$, 1);
     const ext = B.net.filter(u => !u.startsWith('local '));
     const keys = Object.keys(B.w.localStorage).filter(k => !/^cyber-/.test(k));
     ok(!errs.length && !B.errors.length, `11 ${lang} ${ROUTES.length} routes sans erreur JS ${errs.join(', ')} ${B.errors.slice(0, 2).join(' | ')}`);

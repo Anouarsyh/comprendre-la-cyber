@@ -1,6 +1,6 @@
 # GAME-AUDIT — audit des 18 jeux et propositions de refonte
 
-24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Game UX & Interaction Designer. **Document seulement : aucun code n'est modifié.**
+24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Game UX & Interaction Designer. Audit : document seulement. **Mise à jour du 25 décembre 2026 : les trois prototypes recommandés sont réalisés en code (Phishing ou pas ?, Trier les failles, Serpent de données) ; voir « Prototypes réalisés » en fin de document.**
 
 Lu pour cet audit : `games.js`, `v2/jeu.js` (gabarit `CY.gpage` / `CY.gend`), chaque `game-*.js` avec ses fichiers `-fr` / `-en` et sa feuille `.css`, `v2/fiches.js` (format, thème, niveau, durée), `data-pratique.js` (`CHAIN`), `v3/pratiquer.js`, `v3/visuels.js`, `v3/univers.js` (liste `SIM`), `docs/redesign/AUDIT-V3.md` § 2.4 et § 3.2.
 
@@ -45,7 +45,7 @@ Le rangement actuel est noté dans chaque bloc. Constat transversal : `docs/rede
   - Mobile : un message à la fois, carnet d'indices en tiroir bas, zones de toucher ≥ 48 px (padding autour des extraits).
   - Données : `PHISH`, `NEW`, `HL` inchangés ; un champ facultatif « action conseillée » n'est **pas** nécessaire (déduit de `piege`).
 - **Effort estimé** : L (nouvelle interface, cibles tactiles autour d'extraits de texte, tests `qa/cas-check.mjs` à étendre aux zones).
-- **État** : à faire.
+- **État** : **prototype** (25 déc. 2026) : enquête visuelle avant le verdict, zones = indices `HL`, retour repérés / manqués, bilan par type d'indice ; cas, score, défi par lien inchangés. Voir « Prototypes réalisés ».
 
 ### 2. Vérifier avant d'agir
 
@@ -140,7 +140,7 @@ Le rangement actuel est noté dans chaque bloc. Constat transversal : `docs/rede
   - **`PatchTriage` n'est pas modifié** : l'interface lit `Core.open`, `Core.news`, `Core.endDay`, `Core.score` comme aujourd'hui.
   - Performance : mise à jour ciblée du jeton touché au lieu de redessiner tout le tableau.
 - **Effort estimé** : L.
-- **État** : à faire.
+- **État** : **prototype** (25 déc. 2026) : plan des trois zones, jetons, outils posés au toucher ou au glisser, nuit sur le plan, règle de priorité du site dans le bilan ; `PatchTriage` inchangé. Voir « Prototypes réalisés ».
 
 ### 7. Arrêtez la chaîne d'attaque
 
@@ -204,7 +204,7 @@ Constat commun : records seulement (jamais de progression, de niveaux débloqué
   - *Rejouabilité* : mode Zen (pas de mort sur les bords : le terrain boucle) et mode Classique.
   - *Mobile et accessibilité* : mode « tour par tour » en mouvement réduit (le serpent avance d'une case par commande), score et événements annoncés en `aria-live`, description texte de la tête et du paquet le plus proche à la demande (touche I).
 - **Effort estimé** : M.
-- **État** : à faire.
+- **État** : **prototype** (25 déc. 2026) : fichier à part, boucle rAF, jetons clair / sombre, pavé au pouce et glisser, pause, retours, niveaux, allure douce sous mouvement réduit. Voir « Prototypes réalisés ».
 
 ### 10. Casse-code
 
@@ -378,15 +378,15 @@ Constat commun : records seulement (jamais de progression, de niveaux débloqué
 
 | # | Jeu | Route | Catégorie | Limite principale | Refonte proposée | Effort | État |
 |---|---|---|---|---|---|---|---|
-| 1 | Phishing ou pas ? | `#jeu-phishing` | pédagogique (enquête) | quiz binaire, inspection non récompensée | boîte de réception en mode enquête, indices `HL` à trouver, action au lieu d'un verdict | L | à faire |
+| 1 | Phishing ou pas ? | `#jeu-phishing` | pédagogique (enquête) | quiz binaire, inspection non récompensée | boîte de réception en mode enquête, indices `HL` à trouver, action au lieu d'un verdict | L | prototype |
 | 2 | Vérifier avant d'agir | `#jeu-verifier` | pédagogique | QCM à 4 choix sans fil conducteur | une journée de demandes, procédures jouées par gestes, jauge de pertes | M | à faire |
 | 3 | Assistant IA : sûr ou piégé ? | `#jeu-ia` | pédagogique | on décide sans lire la source | garde-fou : pointer la ligne injectée et le paramètre fautif, journal des actions | M | à faire |
 | 4 | Trouvez l'erreur de configuration | `#jeu-config` | pédagogique (enquête) | ordre fixe, une tentative, pas de correction | revue en deux temps (repérer, corriger), ordre mélangé, erreurs rejouées | S puis M | à faire |
 | 5 | Désamorcez la fraude | `#jeu-fraude` | pédagogique (jeu de rôle) | solo court, pression seulement textuelle | appel en cours mis en scène, fin d'appel quand on raccroche | M | à faire |
-| 6 | Trier les failles | `#jeu-triage` | simulation | la simulation est cachée derrière un formulaire | salle de veille : plan des zones, jetons, nuit animée, chronologie | L | à faire |
+| 6 | Trier les failles | `#jeu-triage` | simulation | la simulation est cachée derrière un formulaire | salle de veille : plan des zones, jetons, nuit animée, chronologie | L | prototype |
 | 7 | Arrêtez la chaîne d'attaque | `#jeu-attaque` | simulation | 7 QCM indépendants, conséquence contredite | budget de défenses placé avant l'attaque, déroulé avec leçons | M | à faire |
 | 8 | Morpion contre la machine | `#jeu-morpion` | détente | aucune ambiance ni objectif | plateau tracé, choix segmentés, défi « 5 nuls », mode à deux | S | à faire |
-| 9 | Serpent de données | `#jeu-serpent` | détente | canvas inaccessible, mouvement réduit ignoré | niveaux, boucle rAF, pavé au pouce, tour par tour | M | à faire |
+| 9 | Serpent de données | `#jeu-serpent` | détente | canvas inaccessible, mouvement réduit ignoré | niveaux, boucle rAF, pavé au pouce, tour par tour | M | prototype |
 | 10 | Casse-code | `#jeu-code` | détente | aucune aide au raisonnement | coffre à molettes, carnet de chiffres, 3 difficultés | S | à faire |
 | 11 | Mémoire sécurité | `#jeu-memoire` | détente | une taille, symboles sans sens | mode Notions (terme ↔ pictogramme), 3 tailles | S | à faire |
 | 12 | Câblage réseau | `#jeu-cablage` | détente | pas d'optimal ni de parcours | optimal affiché, parcours de 12 grilles, zone invités | M | à faire |
@@ -428,3 +428,53 @@ Anouar demande trois prototypes : un jeu pédagogique d'enquête, une simulation
 ### Pour chaque prototype
 
 Sur une branche dédiée, présenté comme proposition (pas de fusion sans validation) ; captures réelles 360 / 390 / 768 / 1280 / 1440 px en clair et en sombre ; contrôle de mécanique (tests existants verts, résultats identiques sur les jeux d'essai) ; poids mesuré par la méthode de `qa/f7-check.mjs` sans dépasser le poids actuel de la page de plus de 10 Ko gzip sans raison écrite ; textes cyber nouveaux relus par le CISO.
+
+## Prototypes réalisés (25 décembre 2026)
+
+Sur la branche `phase2/cyber-atlas-ays-games` (PR #1), présentés comme **proposition** : rien n'est fusionné ni publié. Décisions : `DECISIONS.md` P2-5 à P2-8. Contrôle : `qa/p2-jeux-check.mjs` (dans `qa/all.sh`).
+
+### 1. Phishing ou pas ? : enquête visuelle
+
+- **Avant de trancher**, le message est un terrain d'enquête. Les zones à inspecter sont **les indices `HL` existants** (une zone par puce d'explication, posée par la même fonction `spot()` qu'avant), plus l'expéditeur, l'objet, les liens fictifs et la pièce jointe. Toutes ont le même soulignement pointillé neutre : aucune couleur ne trahit un indice (le `<mark>` n'a plus le fond jaune du navigateur).
+- Toucher, cliquer ou Entrée / Espace **inspecte** une zone : elle est marquée (fond teinté, trait plein, repère) et, pour l'expéditeur, un lien ou la pièce jointe, le détail s'affiche dans la zone `#p-dest` (adresse et partie après « @ », destination du lien comme avant, type de fichier), sans rien ouvrir.
+- **Réponse verrouillée** : « Légitime » / « Phishing » restent désactivés tant qu'aucune zone n'a été inspectée ; « Je décide sans enquêter » les débloque aussitôt (choix assumé, compté dans le bilan).
+- **Retour** : la carte reste en place avec les marques du joueur ; les indices numérotés s'allument comme avant ; chaque puce dit « repéré » ou « manqué » (mot + style, pas seulement la couleur) ; une ligne « Indices repérés : 2 sur 3 ». Un indice est repéré si sa zone est marquée, ou une zone qui le contient (sauf le corps entier) ou qu'il contient.
+- **Progression et bilan** : « indices repérés x sur y » dans la ligne de progression ; en fin de partie, un tableau par type d'indice (Expéditeur, Liens et adresses, Pièce jointe, Contexte, Ton et demande) et le nombre de messages tranchés sans enquête. **Le score officiel reste le nombre de bonnes réponses** (fin de partie, défi par lien) ; les indices repérés sont un bonus à part.
+- **Vue simple accessible** : la liste repliable « Éléments à inspecter (n), en liste » donne chaque zone en bouton de 48 px (type + extrait), synchronisée avec la carte. Au clavier, une zone qui en contient une autre n'est pas un bouton (pas de bouton dans un bouton) : la liste la rend accessible.
+- **Conservés** : niveaux Débutant / Pro, entraînement par thème, défi par lien (même `DEFI`, même validation), « Rejouer mes erreurs », liens révélés au survol, sources, phrase honnête de fin.
+- **Inchangé, vérifié** : `NEW`, `HL`, `PHISH` et tous les textes existants identiques à `c0b4c7d` en FR et EN (seuls des textes d'enquête sont ajoutés).
+
+### 2. Trier les failles : salle de veille
+
+- **Plan de l'entreprise** en trois zones au trait (Internet, réseau interne, isolé) : chaque faille ouverte est un jeton posé sur son bien (nom du composant), avec CVSS, EPSS (barre), KEV (pictogramme + mot), importance du bien (bordure + mot) et son état en mots (« correctif posé », « visée ce soir », « entrée au KEV ce matin », « compromise »).
+- **Budget** : deux outils, « Correctif (3 restants) » et « Contournement (1 restant) » ; on choisit l'outil puis on **touche** un jeton (retoucher retire), ou on **glisse** l'outil sur le jeton (pointeur : souris, doigt, stylet ; le fantôme suit en `transform`). Mêmes règles qu'avant : 3 correctifs, 1 contournement, jamais les deux sur la même faille.
+- **Vue liste** (la file d'avant, cases à cocher et tri) repliable sous le plan, ouverte d'office sur grand écran, **synchronisée** ; **mise à jour ciblée** : un choix met à jour classes, états et compteurs, sans redessiner (avant : tout le tableau à chaque case).
+- **Nuit** : le plan s'assombrit, une tentative part d'Internet vers chaque faille visée, dans l'ordre du moteur, puis le résultat se pose (« bloquée » / « intrusion » / « rebond ») ; en mouvement réduit, état final directement. Le compte rendu texte d'avant reste dessous (le plan de nuit est `aria-hidden`).
+- **Bilan** : comparaison aux deux stratégies, récapitulatif (avec le jour de correction) et, nouveau, **la règle de priorité du site appliquée à chaque faille de la semaine** : `CYPrio.prio()` de `calc-prio.js` (fichier inchangé, chargé aussi sur `#jeu-triage`), avec le palier, le délai, la raison (mêmes phrases que l'outil Vulnérabilités) et ce que le joueur en a fait. Les P0 sont exactement les menaces que le jeu attaque.
+- **`PatchTriage` inchangé** (cœur identique octet pour octet à `c0b4c7d`) ; 12 parties fixes (4 graines × référence, CVSS d'abord, hasard) jouées par l'interface donnent les mêmes résultats que le cœur seul.
+
+### 3. Serpent de données : détente soignée
+
+- **Fichier à part** `game-serpent.js` + `game-serpent.css`, chargés seulement sur `#jeu-serpent` ; `games.js` (morpion, casse-code, mémoire) perd tout le code du serpent.
+- **Règles d'origine gardées** : grille 20 × 20, 140 ms par pas, −3 ms par paquet (plancher 70 ms), un pare-feu tous les 5 paquets, fin sur un bord, la queue ou un pare-feu ; **niveaux** affichés (un par pare-feu).
+- **Ambiance** : terrain, paquets (enveloppes), pare-feu (briques), trajet du serpent relié et tête marquée, couleurs lues dans les jetons V3 (clair / sombre, relues au changement de thème), plus de lueur `shadowBlur`.
+- **Commandes** : flèches, ZQSD, WASD ; glisser sur le terrain (un virage dès 24 px, plusieurs dans un même geste) ; pavé en croix de 56 px avec pause au centre ; file de 3 virages, demi-tour refusé.
+- **Retours** : anneau au ramassage (canvas), annonce « Paquet ramassé. Score n. » et du niveau ; collision : secousse courte (`transform`), tête en couleur d'erreur, **cause écrite** (bord, queue, pare-feu), focus sur « Rejouer ».
+- **Boucle** `requestAnimationFrame` à pas fixe, arrêtée en pause, onglet caché (pause automatique annoncée) et hors de la route. **Pause** : bouton, Espace, P.
+- **Mouvement réduit** : allure « douce » (240 ms, −2 ms, plancher 150 ms) choisie d'office, aucun effet animé, pas de secousse ; l'allure reste réglable par tous.
+- **Accessibilité** : consignes, terrain nommé, annonces `aria-live`, touche I / bouton « Où est le serpent ? » qui décrit la tête et le paquet en cases.
+- **Record** : clé existante `cyber-serpent` (déjà décrite sur la page Confidentialité), valeur lue validée (une valeur piégée affiche 0).
+
+### Poids à l'ouverture (gzip 9, méthode de `qa/f7-check.mjs`, base `c0b4c7d`)
+
+| Route | FR avant → après | EN avant → après | Raison |
+|---|---|---|---|
+| `#jeu-phishing` | 85 622 → 89 980 o (+5,1 %) | 95 286 → 99 599 o (+4,5 %) | enquête, vue liste, bilan |
+| `#jeu-triage` | 81 767 → 90 568 o (+10,8 %) | 96 853 → 106 494 o (+10,0 %) | plan, outils, nuit, et `calc-prio.js` (2,5 Ko) pour la règle du bilan |
+| `#jeu-serpent` | 76 470 → 75 777 o (−0,9 %) | 89 505 → 87 437 o (−2,3 %) | serpent sorti de `games.js` |
+
+Toutes les autres routes sont **au plus aussi lourdes** qu'à `c0b4c7d` (FR et EN) : `index.html` perd les balises `games-en.js` et `game-serpent-en.js` (textes anglais remis dans `games.js` et `game-serpent.js`) pour compenser la balise du serpent ; morpion, casse-code et mémoire s'allègent (`games.js` 7,3 → 6,1 Ko avec l'anglais, `game-memoire.css` 1,7 → 1,5 Ko).
+
+### Non vérifié (pas de navigateur)
+
+Rendu réel à 360, 390, 768, 1280, 1440 px, clair et sombre ; glisser au doigt sur un vrai écran ; fluidité de la boucle du serpent et netteté du canvas (densité de pixels) ; lecteur d'écran (zones dans le texte, annonces) ; Core Web Vitals. Textes cyber nouveaux à faire relire par le CISO : détail de l'expéditeur et de la pièce jointe (Phishing), libellés des zones et du bilan de priorité (Triage).

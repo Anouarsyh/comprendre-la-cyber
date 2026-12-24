@@ -139,6 +139,8 @@ for (const lang of ['fr', 'en']) {
     if (m === 'pro') $('.ph-mode [data-mode="pro"]').click();
     const n = w.CY.phish.deck(m).length; let all = true, bad = [];
     for (let i = 0; i < n; i++) {
+      /* phase 2 (prototype « enquête ») : réponse débloquée par « Je décide sans enquêter » (contrôle adapté) */
+      if ($('#p-skip') && !$('#p-skip').hidden) $('#p-skip').click();
       $('#pg [data-a="1"]').click();
       const lis = $$('#p-fb .fb li'), lit = $$('#p-fb .fb li.ph-cl');
       const marks = $$('#p-mail .ph-hl');
@@ -149,6 +151,7 @@ for (const lang of ['fr', 'en']) {
     ok(all, `${lang} 2 ${m} : chaque puce de l’explication a sa bulle numérotée et son indice allumé dans le message (${n} messages)${bad.length ? ' — échecs : ' + bad.join(', ') : ''}`);
   }
   $('#pg #p-again').click();
+  $('#p-skip').click();
   $('#pg [data-a="0"]').click();
   const li1 = $('#p-fb .ph-cl');
   fire(w, li1, 'mouseover');

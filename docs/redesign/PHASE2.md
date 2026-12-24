@@ -13,7 +13,9 @@ Périmètre : consolider la V3 sans recommencer les lots déjà réalisés. **Ri
 5. **Accessibilité** : chapitres toujours lisibles, état actif exposé, progression discrète, clavier utilisable, mouvement réduit respecté, lisible sans JavaScript.
 6. **Performance** : aucune page plus lourde à l'ouverture qu'`origin/main` (règle du propriétaire : « ça ne doit pas être lent »).
 
-Décisions : `DECISIONS.md` P2-1 à P2-4. Audit de départ : `CYBER-ATLAS-AUDIT.md`.
+Décisions : `DECISIONS.md` P2-1 à P2-8. Audits de départ : `CYBER-ATLAS-AUDIT.md`, `GAME-AUDIT.md`.
+
+7. **Trois prototypes de jeux** (25 déc. 2026) : Phishing ou pas ? en enquête, Trier les failles en salle de veille, Serpent de données refait (voir plus bas et `GAME-AUDIT.md`, « Prototypes réalisés »).
 
 ## État (24 déc. 2026 : stabilisation, refonte de la scène, signature, accès détente)
 
@@ -68,4 +70,20 @@ Aucun rendu n'a été vu (pas de navigateur dans l'environnement de travail) :
 - Textes des quatre chapitres réécrits : **relecture CISO** à faire avant toute publication.
 - La rubrique « Jeux pédagogiques » de `#pratiquer` ne contient qu'un jeu (Phishing) ; les autres jeux pédagogiques sont dans « Simulations et labos » : décision éditoriale à prendre.
 - Favicon : seul le SVG est proposé ; PNG et icônes PWA restent l'écusson v1 tant que la signature n'est pas validée.
-- Les mécaniques des jeux de détente ne sont pas réécrites (voir `GAME-AUDIT.md`).
+- Seuls trois jeux ont une mécanique réécrite (prototypes ci-dessous) ; les quinze autres restent tels quels (propositions dans `GAME-AUDIT.md`).
+
+## Prototypes de jeux (25 déc. 2026, ?v=202612250100)
+
+Trois prototypes en code réel, présentés comme proposition (décisions P2-5 à P2-8, détail dans `GAME-AUDIT.md`, « Prototypes réalisés ») :
+
+| Jeu | Prototype | Fichiers | Ce qui ne change pas |
+|---|---|---|---|
+| Phishing ou pas ? (`#jeu-phishing`) | enquête : zones = indices `HL` + expéditeur, objet, liens, pièce jointe ; réponse débloquée par une inspection ou « Je décide sans enquêter » ; retour repérés / manqués ; bilan par type d'indice ; vue liste des zones | `game-phish.js`, `game-phish.css`, textes ajoutés dans `game-phish-fr.js` / `-en.js` | cas, indices, explications, score (bonnes réponses), défi par lien, rejouer mes erreurs, thèmes, niveaux |
+| Trier les failles (`#jeu-triage`) | plan des 3 zones, jetons sur les biens, outils au toucher ou au glisser, vue liste synchronisée, nuit sur le plan, règle de priorité du site dans le bilan | interface de `game-triage.js`, `game-triage.css`, `game-triage-en.js` ; `calc-prio.js` aussi chargé sur la route | cœur `PatchTriage`, `calc-prio.js`, règles, score, record |
+| Serpent de données (`#jeu-serpent`) | fichier à part, boucle rAF, jetons clair / sombre, clavier + glisser + pavé, pause, retours, niveaux, annonces, allure douce sous mouvement réduit | `game-serpent.js`, `game-serpent.css` (sortis de `games.js` et `game-memoire.css`) | règles (vitesse, pare-feu, collisions), record `cyber-serpent` |
+
+Poids à l'ouverture (gzip 9, base `c0b4c7d`) : `#jeu-phishing` +5,1 % FR / +4,5 % EN ; `#jeu-triage` +10,8 % / +10,0 % ; `#jeu-serpent` −0,9 % / −2,3 % ; toutes les autres routes au plus égales (FR et EN). Contrôle : `qa/p2-jeux-check.mjs` dans `qa/all.sh` ; anciens contrôles adaptés et notés : `qa/f7-check.mjs`, `qa/jeux2-check.mjs`, `qa/lot0bis-check.mjs` (réponse débloquée par « Je décide sans enquêter » ; liste des fichiers anglais ; `calc-prio.js` aussi sur `#jeu-triage`), `qa/f2-check.mjs` et `qa/v3-outils-check.mjs` (routes des prototypes plafonnées par le nouveau contrôle), `qa/p2-atlas-check.mjs` (version `?v=`).
+
+Tests : `bash qa/all.sh > /tmp/p2-jeux-all.out` relancé le 25 déc. 2026 après tous les changements (Node v22.23.5, jsdom 26.1.0, 12 min) : **code de sortie 0, « ✓ tous les contrôles passent »** : 38 contrôles `qa/` (dont le nouveau `p2-jeux-check`, 127 vérifications) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec. Un passage précédent avait vu échouer une fois le scénario « exemple » d'`outil-labo` dans `qa/v3-outils-check.mjs` (attente du calcul en tâche de fond sous charge), vert seul et au passage suivant : sans lien avec les jeux.
+
+À voir dans un navigateur : rendu à 360 / 390 / 768 / 1280 / 1440 px, clair et sombre ; glisser au doigt (triage, serpent) ; fluidité et netteté du serpent ; lecteur d'écran sur les zones d'enquête ; relecture CISO des textes nouveaux (détail de l'expéditeur et de la pièce jointe, bilan de priorité).

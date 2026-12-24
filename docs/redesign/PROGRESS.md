@@ -304,3 +304,14 @@ Tests : `bash qa/all.sh` relancé le 24 déc. 2026 après tous les changements (
 Non vérifié : aucun rendu vu (pas de navigateur) ; Core Web Vitals non mesurés ; textes des chapitres à faire relire par le CISO.
 
 **Statut : branche stabilisée, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.
+
+### Prototypes de jeux (25 déc. 2026, ?v=202612250100)
+
+- **Phishing ou pas ?** : enquête visuelle avant le verdict (zones = indices `HL`, réponse verrouillée jusqu'à une inspection ou « Je décide sans enquêter », retour repérés / manqués, bilan par type d'indice, vue liste) ; cas, score et défi par lien inchangés.
+- **Trier les failles** : plan des trois zones, jetons, outils au toucher ou au glisser, vue liste synchronisée, nuit animée sur le plan, règle de priorité du site (`calc-prio.js`) dans le bilan ; `PatchTriage` inchangé.
+- **Serpent de données** : sorti de `games.js` (`game-serpent.js`), boucle rAF, jetons clair / sombre, clavier + glisser + pavé, pause, retours, niveaux, annonces, allure douce en mouvement réduit.
+- **Contrôle** `qa/p2-jeux-check.mjs` dans `qa/all.sh` ; anciens contrôles adaptés (notés dans `PHASE2.md`).
+
+Tests : `bash qa/all.sh` relancé le 25 déc. 2026 : **code de sortie 0, « ✓ tous les contrôles passent »** (38 contrôles `qa/` dont `p2-jeux-check`, 12 fichiers de `tests/`, 570 vues sans échec). Non vérifié : rendu réel (pas de navigateur), relecture CISO des textes nouveaux.
+
+**Statut : prototypes sur la branche, en attente de revue visuelle et de la validation du propriétaire.** Ne pas fusionner ni publier sans validation.

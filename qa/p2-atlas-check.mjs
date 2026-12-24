@@ -45,7 +45,8 @@ ok(/type="text\/x-lazy"/.test(ta) && /data-need="accueil-bas"/.test(ta) && /data
   '1 Cyber Atlas et la section détente de l\'accueil : modules à la demande (data-need="accueil-bas"), rien au premier affichage');
 ok(!fs.existsSync(path.join(ROOT, 'images/v3/cyber-atlas.svg')) && !/cyber-atlas\.svg/.test(rd('app.js') + rd('v3/cyber-atlas.js') + rd('v3/visuels.js')), '1 ancienne image images/v3/cyber-atlas.svg supprimée et plus citée');
 const VER = (/\?v=(\d+)/.exec(idx) || [])[1], vAll = [...idx.matchAll(/\?v=(\d+)/g), ...v404.matchAll(/\?v=(\d+)/g)].map(m => m[1]);
-ok(VER === '202612242300' && vAll.every(v => v === VER), `1 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
+/* prototypes de jeux (25 déc. 2026) : ?v= passé à 202612250100 ; contrôle adapté (version au moins celle de la phase 2) */
+ok(+VER >= 202612242300 && vAll.every(v => v === VER), `1 ?v=${VER} partout dans index.html et 404.html (${vAll.length})`);
 const csp = h => (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h || '') || [])[1], oldIdx = gitShow('origin/main', 'index.html');
 ok(csp(idx) && (!oldIdx || csp(oldIdx) === csp(idx)) && !/<script>(?!\s*$)/.test(idx.replace(/<script[^>]+src=[^>]+><\/script>/g, '')) && !/\son[a-z]+="/i.test(idx),
   `1 CSP identique à origin/main${oldIdx ? '' : ' (historique absent)'}, aucun script ni gestionnaire en ligne`);
