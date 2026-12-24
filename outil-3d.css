@@ -80,7 +80,6 @@
 .d3-steps li.no .d3-ab{background:var(--line2)}
 .d3-steps .d3-res{margin-left:4px}
 .d3-note{margin-top:var(--s4);font-size:var(--fs-s)}
-.d3-more{margin:var(--s7) 0 var(--s5)}
 @media (max-width:900px){
   .d3-grid{grid-template-columns:1fr}
   .d3-stage-col{position:static}

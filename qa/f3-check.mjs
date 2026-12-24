@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612241300'; /* lot F3b, puis F4, puis F5 : nouvelle version */
+const VER = '202612241600'; /* lot F3b, puis F4, F5 et F6 : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -92,7 +92,8 @@ const tagOf = f => (new RegExp(`<script src="${f.replace(/[.*+?^${}()|[\]\\]/g, 
   ok(['fr', 'en'].every(l => { const t = tagOf(`v2/fiches-${l}.js`); return /type="text\/x-lazy"/.test(t) && new RegExp(`data-lang="${l}"`).test(t) && /data-need="palette"/.test(t) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(t); }),
     '1 parts FR et EN des fiches (mots-clés, résultats, textes des catalogues) : seulement dans la langue affichée, avec les catalogues et la palette');
   ok(/type="text\/x-lazy"/.test(cat) && /data-routes="articles fiches outils jeux jeux-pedagogiques jeux-detente"/.test(cat) && /data-css="v2\/catalogue\.css"/.test(cat), '1 v2/catalogue.js et v2/catalogue.css à la demande, sur les 6 routes des catalogues');
-  ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="outil-vulns jeu-phishing jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');
+  /* lot F6 : l'outil Vulnérabilités refait n'utilise plus CYCLE ni BACKLOG : data-pratique.js ne sert plus qu'aux deux jeux */
+  ok(/data-routes="outil-risques"/.test(tagOf('outil-risques.js')) && /data-routes="(outil-vulns )?jeu-phishing jeu-attaque" data-lang="fr"/.test(tagOf('data-pratique.js')), '1 registre des risques (outil-risques.js) et données des pages de pratique (data-pratique.js) sortis du chargement de chaque visite');
   ok(/data-routes="glossaire article-\*"/.test(tagOf('glossaire.js')), '1 glossaire.js n\'est plus chargé sur #articles (l\'onglet « Glossaire » remplace le bandeau)');
   const vs = h => [...h.matchAll(/\?v=(\d+)/g)].map(m => m[1]);
   ok(vs(idx).length > 60 && vs(idx).every(v => v === VER) && vs(rd('404.html')).length > 0 && vs(rd('404.html')).every(v => v === VER), `1 ?v=${VER} partout dans index.html (${vs(idx).length}) et 404.html (${vs(rd('404.html')).length})`);
@@ -112,7 +113,7 @@ for (const lang of ['fr', 'en']) {
   ok(all.length >= 48 && all.every(id => F[id]) && CY.FICHES.every(id => all.includes(id)), `2 ${lang} une fiche par contenu : ${all.length} contenus (${D.art.length} articles, ${D.memo.length} fiches mémo, ${D.tools.length} outils, ${D.edu.length} + ${D.fun.length} jeux), aucune fiche orpheline`);
   const bad = all.filter(id => { const f = F[id]; return !f || f.f !== want(id) || !THEMES.includes(f.th) || ![1, 2, 3].includes(f.lv) || !f.k || ![rd('v2/fiches-fr.js'), rd('v2/fiches-en.js')].every(src => new RegExp(`\n    '${id}':'[^']{3,}'`).test(src.slice(src.indexOf('fKw:'), src.indexOf('fRes:')))); });
   ok(!bad.length, `2 ${lang} format conforme à la rubrique, thème parmi les 6, niveau 1 à 3, mots-clés FR et EN (v2/fiches-fr.js, v2/fiches-en.js) ${bad.join(' ')}`);
-  ok(D.tools.every(id => F[id].r && CY.UI[lang].fRes[id] && [rd('v2/fiches-fr.js'), rd('v2/fiches-en.js')].every(src => src.slice(src.indexOf('fRes:')).includes(`'${id}':'`))) && D.tools.length === 10, `2 ${lang} résultat obtenu pour les 10 outils (${F['outil-vulns'].r} ; ${F['outil-entetes'].r})`);
+  ok(D.tools.every(id => F[id].r && CY.UI[lang].fRes[id] && [rd('v2/fiches-fr.js'), rd('v2/fiches-en.js')].every(src => src.slice(src.indexOf('fRes:')).includes(`'${id}':'`))) && D.tools.length === 12, `2 ${lang} résultat obtenu pour les 12 outils (lot F6 : + hygiène, récupération) (${F['outil-vulns'].r} ; ${F['outil-entetes'].r})`);
   /* durées : articles et fiches mémo sur le texte affiché, mots ÷ 220 ; outils et jeux : estimation affichée « environ » */
   const words = s => String(s).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, rm = n => Math.max(1, Math.round(n / 220));
   const durBad = [];
@@ -254,7 +255,7 @@ for (const lang of ['fr', 'en']) {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const parse = f => { const doc = new JSDOM('').window; const x = new doc.DOMParser().parseFromString(fs.readFileSync(path.join(dir, f), 'utf8'), 'image/svg+xml'); return !x.querySelector('parsererror') && x.documentElement.localName === 'svg'; };
   const sizes = tools.map(id => fs.existsSync(path.join(dir, id + '.svg')) ? fs.statSync(path.join(dir, id + '.svg')).size : 1e9);
-  ok(tools.length === 10 && files.length === 10 && tools.every(id => files.includes(id + '.svg')) && sizes.every(n => n < 8192) && files.every(parse), `7 10 aperçus SVG valides, un par outil, de moins de 8 Ko (${Math.min(...sizes)} à ${Math.max(...sizes)} o)`);
+  ok(tools.length === 12 && files.length === 12 && tools.every(id => files.includes(id + '.svg')) && sizes.every(n => n < 8192) && files.every(parse), `7 12 aperçus SVG valides (lot F6 : + hygiène, récupération), un par outil, de moins de 8 Ko (${Math.min(...sizes)} à ${Math.max(...sizes)} o)`);
   ok(files.every(f => !/<script|on\w+=|href=|xlink|https?:/i.test(fs.readFileSync(path.join(dir, f), 'utf8').replace('xmlns="http://www.w3.org/2000/svg"', ''))), '7 aperçus sans script, sans lien ni ressource externe');
   const A = await boot('fr', 'accueil');
   ok(!A.$('#main img[src*="images/resultat/"]') && !A.has('v2/catalogue.js') && !A.has('v2/fiches-fr.js') && !A.net.some(u => /images\/resultat\//.test(u)), '7 accueil : ni aperçu ni code des catalogues chargé');

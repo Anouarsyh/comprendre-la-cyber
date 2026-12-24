@@ -217,5 +217,7 @@ CY.hooks.push(h => {
   if (h === 'outil-radiographie') hookRadio();
   if (h === 'outil-entetes') hookHeaders();
 });
+/* lot F6 : chargé après l'affichage (v2/outil.js) : appliqué tout de suite à la page ouverte */
+{ const h0 = CY.here ? CY.here() : ''; if (h0 === 'outil-radiographie') hookRadio(); if (h0 === 'outil-entetes') hookHeaders(); }
 CY.ANIMPROS = {routeNodes, fmtDelta, IDS, get shields(){ return {...shState}; }};
 })();

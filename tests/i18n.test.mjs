@@ -24,7 +24,8 @@ const ctx = {
 ctx.window = ctx;
 vm.createContext(ctx);
 /* Les scripts partagent le même contexte, comme les balises <script> de index.html. */
-['data.js', 'data-en.js', 'extras.js', 'ui-text.js', 'app.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
+/* lot F6 : les libellés français du gabarit d'outil sont dans v2/outil.js (chargé avec les pages d'outil), les anglais dans data-en.js. */
+['data.js', 'data-en.js', 'extras.js', 'ui-text.js', 'app.js', 'v2/outil.js'].forEach(f => vm.runInContext(read(f), ctx, {filename: f}));
 const UI = ctx.CY && ctx.CY.UI;
 assert.ok(UI && UI.fr && UI.en, 'app.js exposes CY.UI with fr and en');
 /* copies made in this realm, so assert.deepEqual compares plain arrays */

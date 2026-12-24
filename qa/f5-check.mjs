@@ -24,7 +24,7 @@
    9. accessibilité : contrastes AA des textes des nouveaux encadrés (clair, sombre) ; cibles de 44 px ; aucune animation,
       transitions sur jetons de durée ; v2/*.css du lot sous .v2 (contrôle complet : qa/f1-check.mjs)
    10. poids (méthode de qa/f4-check.mjs) : aucune page plus lourde qu'en 07e77b5 (FR et EN), la page d'article plus légère
-   11. ?v=202612241300 partout ; aucune erreur JS sur 33 routes ; aucune requête hors du site ; ni « AYS », ni prix, ni traceur
+   11. ?v=202612241600 partout (lot F6) ; aucune erreur JS sur 33 routes ; aucune requête hors du site ; ni « AYS », ni prix, ni traceur
       dans les fichiers du lot ; CSP inchangée
    NE MESURE PAS : le rendu réel (positions, retours à la ligne, polices chargées), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
@@ -41,7 +41,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
 const norm = s => String(s).replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-const VER = '202612241300', BASE = '07e77b5';
+const VER = '202612241600', BASE = '07e77b5';   /* lot F6 : nouvelle version */
 const idx = rd('index.html');
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f4-check.mjs) */

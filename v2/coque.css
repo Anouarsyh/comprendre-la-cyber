@@ -1,10 +1,4 @@
-/* =========================================================
-   v2/coque.css · lot F2 : la coque de toutes les pages (barre du haut, barre latérale et rail, tiroir, barre du bas).
-   Seules valeurs : les jetons de v2/tokens.css (qa/f1-check.mjs, sections 3 et 4). Chaque élément de la coque porte la
-   classe .v2 ; le contenu des pages garde l'ancien CSS jusqu'aux lots suivants.
-   Ordinateur (>= 1024 px) : barre du haut 56 px, barre latérale 256 px repliable en rail de 64 px (rubriques seulement).
-   Mobile (< 1024 px) : barre du haut « ☰ + titre », tiroir de 288 px, barre du bas à 5 entrées.
-   ========================================================= */
+/* ========================================================= v2/coque.css · lot F2 (détail : ARCHITECTURE.md) */
 .c-shell { display: flex; align-items: flex-start; }
 .c-main { flex: 1; min-width: 0; }
 .c-top [hidden], .c-sb [hidden], .c-scrim[hidden] { display: none !important; }

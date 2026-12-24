@@ -1,9 +1,9 @@
 /* Contrôle jsdom du lot jeux 2 (« les outils deviennent réactifs » + « Pixels cachés »), FR et EN :
-   - chargement à la demande : rien de nouveau sur l’accueil ; game-pixels.js sur jeu-pixels, anim-outils.js sur les quatre outils ;
+   - chargement à la demande : rien de nouveau sur l’accueil ; game-pixels.js sur jeu-pixels, anim-outils.js sur trois outils (lot F6 : après l’affichage) ;
    - Pixels cachés : grilles à solution unique, clavier, appui long, partie gagnée, lien de l’icône, record local ;
    - Phishing ou pas ? : chaque puce de l’explication reliée à un indice allumé, dans tous les messages des deux niveaux ;
    - email : le sort de l’usurpation suit la politique collée (none, quarantine, reject, t=y, pct, +all) ;
-   - vulnérabilités : faille qui fait le tour de l’anneau, Pause, flèches de mouvement au changement de tri ;
+   - vulnérabilités : (lot F6) anneau retiré avec l’ancien outil ;
    - labo : course sur échelle logarithmique avec les vitesses de CY.CRACK, jamais le mot de passe tapé ;
    - risques : flèche inhérent → résiduel ; Confidentialité : toutes les clés cyber-… ; mouvement réduit ;
    - pages statiques ; aucune requête réseau, aucune erreur JavaScript. */
@@ -50,7 +50,8 @@ async function boot(lang, opts = {}) {
     const sc = w.document.createElement('script'); sc.textContent = fs.readFileSync(path.join(ROOT, m[1]), 'utf8'); w.document.body.appendChild(sc);
   }
   w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await sleep(250);
-  const go = async r => { w.location.hash = '#' + r; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await sleep(200); };
+  /* lot F6 : sur trois outils, l'animation arrive après l'affichage (au plus 1,5 s) */
+  const go = async r => { w.location.hash = '#' + r; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await sleep(200); if (/^outil-(email|labo|risques)$/.test(r)) { for (let i = 0; i < 60 && !(w.CY.ANIM && w.document.querySelector('#ao-mail, #ao-race, #ao-risk')); i++) await sleep(50); await sleep(50); } };
   return { w, go, errors };
 }
 const until = async (f, ms = 5000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(30); } return false; };
@@ -66,7 +67,8 @@ const key = (w, el, k) => el.dispatchEvent(new w.KeyboardEvent('keydown', { key:
 /* ---------- 0. index.html et fichiers ---------- */
 const tag = f => (html.match(new RegExp(`<script src="${f.replace('.', '\\.')}\\?v=[^"]+"[^>]*>`)) || [''])[0];
 ok(/type="text\/x-lazy"/.test(tag('game-pixels.js')) && /data-routes="jeu-pixels"/.test(tag('game-pixels.js')) && /data-css="game-pixels\.css"/.test(tag('game-pixels.js')), '0 game-pixels.js : balise inerte, route jeu-pixels, style game-pixels.css');
-ok(/type="text\/x-lazy"/.test(tag('anim-outils.js')) && /data-routes="outil-email outil-vulns outil-labo outil-risques"/.test(tag('anim-outils.js')) && /data-css="anim-outils\.css"/.test(tag('anim-outils.js')) && /data-ready="CY\.ANIM"/.test(tag('anim-outils.js')), '0 anim-outils.js : balise inerte, quatre routes, data-ready CY.ANIM');
+/* lot F6 : anim-outils.js n'a plus de routes : v2/outil.js le demande (data-need) après l'affichage de l'outil, quand son repère devient visible */
+ok(/type="text\/x-lazy"/.test(tag('anim-outils.js')) && /data-need="anim-outils"/.test(tag('anim-outils.js')) && !/data-routes=/.test(tag('anim-outils.js')) && /data-css="anim-outils\.css"/.test(tag('anim-outils.js')) && /data-ready="CY\.ANIM"/.test(tag('anim-outils.js')), '0 anim-outils.js : balise inerte demandée après l\'affichage (data-need), data-ready CY.ANIM');
 ok(!/three|scene3d/.test(tag('anim-outils.js') + tag('game-pixels.js')), '0 aucun Three.js dans le lot');
 for (const f of NEW) {
   const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -188,27 +190,7 @@ for (const lang of ['fr', 'en']) {
   ok(fl('v=spf1 include:_spf.example.net -all', 'v=DMARC1; p=none').legit.dmarc === 'pass', `${lang} 3 logique : SPF valide → DMARC réussi pour l’email légitime`);
   ok(fl('v=spf1 ip4:0.0.0.0/0 -all', 'v=DMARC1; p=reject').spoof.dest === 'inbox', `${lang} 3 logique : SPF ouvert à tout Internet → usurpation livrée`);
 
-  /* ---------- 4. Cycle des vulnérabilités ---------- */
-  await go('outil-vulns');
-  ok($('#ring-box #ao-orbit') && $('#ring-box .ao-bug') && $('#ring-box .ao-arc'), `${lang} 4 anneau : faille fictive et arc de l’étape posés sur l’anneau`);
-  const cap = () => flat($('.ao-orbit-cap').textContent);
-  ok(/DEMO-2026-0420/.test(cap()), `${lang} 4 légende : « ${cap()} »`);
-  const pp = $('.ao-pp');
-  ok(pp && /Pause/.test(pp.textContent), `${lang} 4 boucle de plus de 5 s : bouton Pause`);
-  pp.click(); ok(/Lecture|Play/.test(pp.textContent), `${lang} 4 Pause : la boucle s’arrête (bouton « ${pp.textContent} »)`);
-  pp.click();
-  $('#ring-box [data-i="4"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await sleep(30);
-  ok($('#ring-box #ao-orbit') && $('#ring-box .ao-orbit-bar'), `${lang} 4 après un clic sur une étape (anneau redessiné), l’animation reste en place`);
-  $('#i-name').value = 'Faille de test'; $('#i-id').value = 'DEMO-2026-7777'; $('#i-go').click(); await sleep(30);
-  ok(/DEMO-2026-7777/.test(cap()), `${lang} 4 faille injectée : elle fait le tour (« ${cap()} »)`);
-  $('.bc-tabs [data-v="combo"]').click();
-  const shiftsB = $$('#bc-list .bc-row .bc-shift');
-  ok(shiftsB.length === 6 && shiftsB.some(b => b.classList.contains('up')) && shiftsB.some(b => b.classList.contains('down')), `${lang} 4 changement de tri : une flèche de mouvement par ligne (${shiftsB.map(b => b.textContent).join(' ')})`);
-  const Sx = A.shifts(['a', 'b', 'c'], ['c', 'a', 'b']);
-  ok(Sx.c === 2 && Sx.a === -1 && Sx.b === -1, `${lang} 4 logique des flèches (monte de 2, descend de 1)`);
-  $('.bc-tabs [data-v="combo"]').focus(); key(w, $('.bc-tabs [data-v="combo"]'), 'ArrowRight');
-  ok($('.bc-tabs [data-v="cvss"]').getAttribute('aria-selected') === 'true' && $$('#bc-list .bc-shift').length === 6, `${lang} 4 au clavier aussi (flèche droite sur les onglets)`);
-  ok(Math.abs(A.orbitPos(0, 6).a - (-60)) < 1e-9 && A.orbitPos(2.2 * 6, 6).stage === 0 && A.orbitPos(2.2 * 2 + 0.1, 6).stage === 2, `${lang} 4 logique de l’orbite`);
+  /* ---------- 4. (lot F6) l'anneau de l'ancien outil Vulnérabilités est retiré avec lui : outil refait, contrôlé par qa/f6-check.mjs ---------- */
 
   /* ---------- 5. Labo de cassage ---------- */
   await go('outil-labo');
@@ -258,13 +240,6 @@ for (const lang of ['fr', 'en']) {
   await go('outil-email');
   $('.em-ex [data-ex="strong"]').click(); await sleep(30);
   ok($('#ao-mail .ao-d-reject').classList.contains('hit-s') && $('#ao-mail .ao-d-inbox').classList.contains('hit-l') && $$('#ao-mail .ao-mk.pass, #ao-mail .ao-mk.fail').length === 6, 'fr 8 email : image finale tout de suite (usurpation au rejet, email livré, 6 contrôles marqués)');
-  await go('outil-vulns');
-  const pp = $('.ao-pp'), c1 = $('.ao-orbit-cap').textContent;
-  ok(/Étape suivante/.test(pp.textContent), 'fr 8 anneau : pas de boucle automatique, bouton « Étape suivante »');
-  await sleep(300);
-  ok($('.ao-orbit-cap').textContent === c1, 'fr 8 anneau immobile');
-  pp.click();
-  ok($('.ao-orbit-cap').textContent !== c1 && flat($('.ao-orbit-cap').textContent).endsWith(': ' + w.CY.D().CYCLE[1].nom) && !/étape \d/.test(flat($('.ao-orbit-cap').textContent)), 'fr 8 « Étape suivante » avance d’une étape (lot 0 : la légende nomme la phase, sans second compteur)');
   await go('outil-labo');
   ok($$('#ao-race .ao-run.done').length === 2 && $$('#ao-race .ao-val').every(t => t.textContent), 'fr 8 course : résultat final affiché sans animation');
   ok(!errors.length, `fr 8 aucune erreur JavaScript ${errors.slice(0, 2).join(' | ')}`);

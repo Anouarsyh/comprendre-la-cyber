@@ -50,7 +50,8 @@ async function boot(lang, opts = {}) {
     const sc = w.document.createElement('script'); sc.textContent = fs.readFileSync(path.join(ROOT, m[1]), 'utf8'); w.document.body.appendChild(sc);
   }
   w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await sleep(250);
-  const go = async r => { w.location.hash = '#' + r; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await sleep(200); };
+  /* lot F6 : l'animation arrive après l'affichage de l'outil (au plus 1,5 s) */
+  const go = async r => { w.location.hash = '#' + r; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await sleep(200); if (/^outil-(radiographie|entetes)$/.test(r)) { for (let i = 0; i < 60 && !w.CY.ANIMPROS; i++) await sleep(50); await sleep(50); } };
   return { w, go, errors };
 }
 const until = async (f, ms = 5000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(30); } return false; };
@@ -64,7 +65,8 @@ const tag = f => (html.match(new RegExp(`<script src="${f.replace('.', '\\.')}\\
 /* ---------- 0. index.html : balises inertes ---------- */
 ok(/type="text\/x-lazy"/.test(tag('game-triage.js')) && /data-routes="jeu-triage"/.test(tag('game-triage.js')) && /data-css="game-triage\.css"/.test(tag('game-triage.js')), '0 game-triage.js : balise inerte, route jeu-triage, game-triage.css');
 ok(/type="text\/x-lazy"/.test(tag('game-parefeu.js')) && /data-routes="jeu-parefeu"/.test(tag('game-parefeu.js')) && /data-css="game-parefeu\.css"/.test(tag('game-parefeu.js')), '0 game-parefeu.js : balise inerte, route jeu-parefeu, game-parefeu.css');
-ok(/type="text\/x-lazy"/.test(tag('anim-pros.js')) && /data-routes="outil-radiographie outil-entetes"/.test(tag('anim-pros.js')) && /data-css="anim-pros\.css"/.test(tag('anim-pros.js')), '0 anim-pros.js : balise inerte, routes outil-radiographie et outil-entetes');
+/* lot F6 : anim-pros.js n'a plus de routes : v2/outil.js le demande (data-need) après l'affichage de la Radiographie et de l'analyseur d'en-têtes */
+ok(/type="text\/x-lazy"/.test(tag('anim-pros.js')) && /data-need="anim-pros"/.test(tag('anim-pros.js')) && !/data-routes=/.test(tag('anim-pros.js')) && /data-css="anim-pros\.css"/.test(tag('anim-pros.js')), '0 anim-pros.js : balise inerte demandée après l\'affichage (data-need)');
 const order = f => html.indexOf(f + '?v=');
 ok(order('anim-pros.js') > order('tool-radiographie.js') && order('anim-pros.js') > order('sectest.js'), '0 anim-pros.js placé après tool-radiographie.js et sectest.js');
 const CSS = NEW.filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');

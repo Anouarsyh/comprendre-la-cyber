@@ -97,7 +97,9 @@ async function precache() {
   const html = await res.clone().text();
   await put(PAGES, SCOPE, res);
   const urls = new Set();
-  for (const m of html.matchAll(/\s(?:src|href)="([^"#]+)"/g)) {
+  /* lot F6 : fichiers chargés à chaque visite d'abord, modules à la demande (text/x-lazy) ensuite, dans la limite de 80 */
+  const tags = [...html.matchAll(/<[^>]*\s(?:src|href)="([^"#]+)"[^>]*>/g)];
+  for (const m of [...tags.filter(t => !/text\/x-lazy/.test(t[0])), ...tags.filter(t => /text\/x-lazy/.test(t[0]))]) {
     let u; try { u = new URL(m[1], SCOPE); } catch (e) { continue; }
     if (keepable(u) && FILE_RE.test(u.pathname)) urls.add(keyOf(u));
   }

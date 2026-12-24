@@ -159,7 +159,7 @@ function page({ lang, depth, id, title, desc, body, ld, alt, canonical }) {
 <link rel="stylesheet" href="${u}pro.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/tokens.css?v=${VER}">
 <link rel="stylesheet" href="${u}v2/coque.css?v=${VER}">
-${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
+${/^(article-|fiche-|glossaire$)/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/lire.css?v=${VER}">\n` : ''}${id && id.startsWith('article-') ? `<link rel="stylesheet" href="${u}v2/article.css?v=${VER}">\n` : ''}${id && id.startsWith('fiche-') ? `<link rel="stylesheet" href="${u}v2/fiche.css?v=${VER}">\n` : ''}${/^(articles|fiches|outils|jeux)$/.test(id || '') ? `<link rel="stylesheet" href="${u}v2/catalogue.css?v=${VER}">\n` : ''}${id === 'aide' ? `<link rel="stylesheet" href="${u}v2/aide.css?v=${VER}">\n` : ''}${id && id.startsWith('outil-') ? `<link rel="stylesheet" href="${u}v2/outil.css?v=${VER}">\n` : ''}<link rel="stylesheet" href="${u}static.css?v=${VER}">
 <script src="${u}theme.js?v=${VER}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="static">
@@ -258,9 +258,23 @@ for (const lang of LANGS) {
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;
       /* outils sur le gabarit commun (lot R8) : les blocs lisibles sans JavaScript (contexte, interprétation, action),
          sans ce qui dépend d'une saisie (data-dyn), sans rail ni numéro d'étape ; saisie, analyse et résultat : le lien ci-dessus */
-      const tp = scope.querySelector('.tp');
+      const tp = scope.querySelector('.tp'), t6 = scope.querySelector('.c-t6');
       let blocks = '';
-      if (tp) {
+      /* outils sur le gabarit unique (lot F6, v2/outil.js) : en-tête (contexte), mode d'emploi déplié, interprétation et
+         « Que faire maintenant », lisibles sans JavaScript ; ce qui dépend d'une saisie (data-dyn, tables calculées, verdict) est
+         retiré ; saisie et résultat : le lien « Ouvrir l'outil » ci-dessus */
+      if (t6) {
+        t6.querySelectorAll('[data-dyn], [role=tablist], #t6-v, .c-vx-q2, .c-vx-tw').forEach(n => n.remove());
+        const wrap = doc.createElement('div'); wrap.className = 'tp-st c-t6-st';
+        const aide = t6.querySelector('#t6-aide');
+        if (aide && aide.querySelector('.c-t6-aide-b').textContent.trim()) {
+          const sec = doc.createElement('section'); sec.className = 'c-t6-s'; sec.id = 't6-aide';
+          sec.innerHTML = `<h2 class="c-t6-h2">${esc(aide.querySelector('summary').textContent.trim())}</h2>${aide.querySelector('.c-t6-aide-b').innerHTML}`;
+          wrap.append(clean(sec, ctx));
+        }
+        ['t6-int', 't6-do'].map(x => t6.querySelector('#' + x)).filter(Boolean).forEach(sec => { clean(sec, ctx); sec.querySelectorAll('[tabindex]').forEach(e => e.removeAttribute('tabindex')); if ([...sec.children].some(c => !c.matches('h2') && c.textContent.trim())) wrap.append(sec); });
+        blocks = '\n' + wrap.outerHTML;
+      } else if (tp) {
         tp.querySelectorAll('[data-dyn], .tp-rail, .tp-n, [role=tablist]').forEach(n => n.remove());
         tp.querySelectorAll('[role=tabpanel]').forEach(n => ['role', 'aria-labelledby', 'tabindex'].forEach(a => n.removeAttribute(a)));
         const wrap = doc.createElement('div'); wrap.className = 'wrap tp-st';
@@ -269,6 +283,7 @@ for (const lang of LANGS) {
         blocks = '\n' + wrap.outerHTML;
       }
       body = head.outerHTML + '\n' + cta + blocks + (go ? '\n' + go.outerHTML : '') + (relSec ? '\n' + relSec.outerHTML : '');
+      if (t6) body = `<div class="v2 c-t6" data-space="pratique">\n${body}\n</div>`;
     } else {
       scope.querySelectorAll('.pp-priv, .gl-tools, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */

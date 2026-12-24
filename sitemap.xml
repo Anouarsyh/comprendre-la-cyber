@@ -396,6 +396,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-radiographie/"/>
   </url>
   <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-hygiene/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-hygiene/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/outil-hygiene/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-hygiene/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/outil-hygiene/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-hygiene/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/outil-hygiene/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-hygiene/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-recuperation/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-recuperation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/outil-recuperation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-recuperation/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/outil-recuperation/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-recuperation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/outil-recuperation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/outil-recuperation/"/>
+  </url>
+  <url>
     <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-phishing/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-phishing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-phishing/"/>

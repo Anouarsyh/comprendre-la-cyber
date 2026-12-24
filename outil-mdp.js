@@ -1,113 +1,7 @@
 /* Outil Mot de passe (#outil-mdp), sorti d'app.js au lot R8 tel quel, sur le gabarit commun (outil.js). */
 (() => {
 if (!window.CY) return;
-/* textes de l'outil (lot R8 : déplacés tels quels d'ui-text.js et d'app.js, chargés avec l'outil seulement) */
-Object.assign(CY.UI.fr, {
-  labLink:'Tester la résistance de ce mot de passe au labo',
-  pCmp:'Comparaison',
-  pCommon:'Ce mot de passe figure parmi les plus courants : il serait deviné immédiatement.',
-  pHyp:'Hypothèse : la base du site a été volée et l’attaquant teste les combinaisons hors ligne avec une seule carte graphique haut de gamme (mêmes vitesses que le labo, mesures publiques hashcat de décembre 2022). Le temps dépend surtout de la façon dont le site stocke les mots de passe. C’est un temps moyen (la moitié des combinaisons) et la formule suppose un tirage au hasard : un mot de passe inventé par un humain est souvent bien plus faible. L’estimation retire donc ce que valent les motifs repérés (mot courant, année…), comme un attaquant avec un dictionnaire ; le labo montre ces étapes.',
-  pInfo:(l,p)=>`${l} caractères, alphabet de ${p} symboles`,
-  pLabel:'Mot de passe à tester',
-  pPattern:'Mot suivi de chiffres et d’un symbole : un schéma très prévisible.',
-  pReadMore:'Lire l’explication',
-  pShow:'Afficher',
-  pType:'Tapez un mot de passe.',
-  pYou:'Votre mot de passe',
-  pf:{
-    commonSub:w => `C’est « ${w} », un mot de passe très courant, à peine déguisé par des substitutions : les outils de cassage testent ces variantes en premier.`,
-    word:w => `Contient « ${w} », un mot très courant : les dictionnaires des attaquants l’essaient en premier.`,
-    site:w => `Contient « ${w} », un mot lié à ce site ou à son sujet : c’est l’un des premiers essais d’un attaquant qui vise un site précis.`,
-    leetWord:w => `« ${w} » ressemble à un mot ordinaire déguisé : les outils de cassage disposent de dictionnaires de centaines de milliers de mots et appliquent ces substitutions automatiquement.`,
-    subs:l => `Substitutions courantes (${l}) : elles font partie des règles de base de tout outil de cassage et n’ajoutent presque rien.`,
-    walk:w => `« ${w} » suit les touches du clavier (AZERTY ou QWERTY) : ces suites sont dans toutes les listes.`,
-    repeat:w => `« ${w} » répète le même caractère ou le même bloc : c’est presque gratuit à deviner.`,
-    seq:w => `« ${w} » est une suite (alphabet ou chiffres, à l’endroit ou à l’envers).`,
-    year:w => `« ${w} » ressemble à une année (naissance, mariage, année en cours) : il n’y en a qu’une centaine à essayer.`,
-    date:w => `« ${w} » ressemble à une date : quelques dizaines de milliers de possibilités, et souvent une date facile à trouver sur vous.`,
-    digits:'Des lettres puis des chiffres à la fin : un schéma très prévisible.',
-    phrase:n => `Structure de phrase de passe (${n} mots) : si les mots sont tirés au hasard, chacun ajoute environ 13 bits. L’estimation retient ce cas, plus prudent que le simple comptage des caractères.`
-  },
-  pfNone:'Aucun motif courant repéré. La liste intégrée reste courte : un vrai outil de cassage en compte des millions.',
-  pfRaw:b => `sans les motifs : ${b} bits`,
-  pfSev:{high:'Élevée', med:'Moyenne', low:'Faible', ok:'Bon point'},
-  pfSevLbl:'Gravité',
-  pfT:'Ce que l’analyse a repéré',
-  pVd:'Verdict', pVdL:['Très faible','Faible','Moyen','Bon','Très bon'],
-  pfTip:'Plutôt qu’un mot déguisé, choisissez une phrase de passe : 5 ou 6 mots tirés au hasard (avec des dés ou un gestionnaire de mots de passe), sans citation ni paroles de chanson, séparés par des espaces ou des tirets. Elle est longue, facile à retenir, et un gestionnaire peut s’occuper de tous les autres comptes.',
-  refs:['8 caractères aléatoires','12 minuscules aléatoires','4 mots Diceware','6 mots Diceware','16 caractères aléatoires'],
-  stdCols:['Référentiel','Exigence','Votre mot de passe'],
-  stdKo:'non conforme',
-  stdL:'Les exigences de longueur et de contenu viennent de référentiels publics. Voici où se situe le mot de passe saisi.',
-  stdNotes:[
-    '<strong>NIST SP 800-63B</strong> (États-Unis) : ne plus imposer de mélange de types de caractères, ne plus forcer un changement périodique sans raison, accepter au moins 64 caractères et vérifier chaque nouveau mot de passe contre une liste de mots de passe compromis.',
-    '<strong>OWASP ASVS 5.0</strong> (mai 2025) : le standard de vérification des applications web, utilisé pour auditer un formulaire de connexion. Il reprend la logique du NIST : la longueur avant la complexité, aucune règle de composition imposée, au moins 64 caractères acceptés, pas de changement périodique forcé, et un contrôle contre les mots de passe divulgués.',
-    '<strong>PCI DSS v4.0.1</strong> (révision limitée de juin 2024, qui remplace la v4.0 retirée fin 2024) : obligatoire pour qui traite des cartes bancaires. Quand le mot de passe est le seul facteur d’authentification, il faut le changer au moins tous les 90 jours, ou analyser en continu la sécurité du compte pour décider des accès (exigence 8.3.9).',
-    '<strong>ISO/IEC 27002:2022</strong> (mesure 5.17) et <strong>ANSSI</strong> (France) : pas de longueur imposée dans la norme ISO, mais une politique de gestion des secrets ; l’ANSSI raisonne en entropie et recommande la double authentification.'
-  ],
-  stdOk:'conforme',
-  stdRows:[
-    ['NIST SP 800-63B (rév. 4)','Au moins 15 caractères si le mot de passe est le seul facteur','len15'],
-    ['NIST SP 800-63B (rév. 4)','Au moins 8 caractères s’il est combiné à une double authentification','len8'],
-    ['NIST SP 800-63B (rév. 4)','Absent des listes de mots de passe courants ou déjà divulgués','nolist'],
-    ['OWASP ASVS 5.0.0 (V6.2.1, mai 2025)','Au moins 8 caractères (15 fortement recommandés)','len8'],
-    ['PCI DSS v4.0.1 (exigence 8.3.6, juin 2024)','Au moins 12 caractères, avec des lettres et des chiffres','pci']
-  ],
-  stdT:'Ce que disent les normes'
-});
-Object.assign(CY.UI.en, {
-  labLink:'Test this password in the cracking lab',
-  pCmp:'Comparison',
-  pCommon:'This password is among the most common: it would be guessed instantly.',
-  pHyp:'Assumption: the site’s database was stolen and the attacker tests combinations offline with a single high-end graphics card (same speeds as the lab, public hashcat measurements from December 2022). The time depends mostly on how the site stores passwords. It is an average time (half of all combinations), and the formula assumes a random draw: a password invented by a human is often much weaker. So the estimate removes what the patterns found are worth (common word, year…), as an attacker with a dictionary would; the lab shows these steps.',
-  pInfo:(l,p)=>`${l} characters, alphabet of ${p} symbols`,
-  pLabel:'Password to test',
-  pPattern:'A word followed by digits and a symbol: a very predictable pattern.',
-  pReadMore:'Read the explanation',
-  pShow:'Show',
-  pType:'Type a password.',
-  pYou:'Your password',
-  pf:{
-    commonSub:w => `This is “${w}”, a very common password, barely disguised by substitutions: cracking tools try these variants first.`,
-    word:w => `Contains “${w}”, a very common word: attackers’ dictionaries try it first.`,
-    site:w => `Contains “${w}”, a word linked to this site or its topic: one of the first guesses of an attacker targeting a specific site.`,
-    leetWord:w => `“${w}” looks like an ordinary word in disguise: cracking tools have dictionaries of hundreds of thousands of words and apply these substitutions automatically.`,
-    subs:l => `Common substitutions (${l}): they are among the basic rules of every cracking tool and add almost nothing.`,
-    walk:w => `“${w}” follows the keys of the keyboard (AZERTY or QWERTY): such runs are on every list.`,
-    repeat:w => `“${w}” repeats the same character or block: it is almost free to guess.`,
-    seq:w => `“${w}” is a sequence (letters or digits, forwards or backwards).`,
-    year:w => `“${w}” looks like a year (birth, wedding, current year): there are only about a hundred to try.`,
-    date:w => `“${w}” looks like a date: a few tens of thousands of possibilities, and often a date that is easy to find about you.`,
-    digits:'Letters then digits at the end: a very predictable pattern.',
-    phrase:n => `Passphrase structure (${n} words): if the words are picked at random, each one adds about 13 bits. The estimate uses this case, which is more cautious than simply counting characters.`
-  },
-  pfNone:'No common pattern found. The built-in list is short: a real cracking tool has millions of entries.',
-  pfRaw:b => `without patterns: ${b} bits`,
-  pfSev:{high:'High', med:'Medium', low:'Low', ok:'Good sign'},
-  pfSevLbl:'Severity',
-  pfT:'What the analysis found',
-  pVd:'Verdict', pVdL:['Very weak','Weak','Fair','Good','Very good'],
-  pfTip:'Rather than a disguised word, choose a passphrase: 5 or 6 words picked at random (with dice or a password manager), no quotes or song lyrics, separated by spaces or hyphens. It is long and easy to remember, and a password manager can take care of all your other accounts.',
-  refs:['8 random characters','12 random lowercase letters','4 Diceware words','6 Diceware words','16 random characters'],
-  stdCols:['Framework','Requirement','Your password'],
-  stdKo:'falls short',
-  stdL:'Length and content requirements come from public frameworks. Here is where the password you typed stands.',
-  stdNotes:[
-    '<strong>NIST SP 800-63B</strong> (United States): stop imposing character-type mixes, stop forcing periodic changes without a reason, accept at least 64 characters and check every new password against a list of compromised passwords.',
-    '<strong>OWASP ASVS 5.0</strong> (May 2025): the web application verification standard, used to audit a login form. It follows NIST’s logic: length before complexity, no composition rules, at least 64 characters accepted, no forced periodic change, and a check against leaked passwords.',
-    '<strong>PCI DSS v4.0.1</strong> (limited revision of June 2024, replacing v4.0, retired at the end of 2024): mandatory for anyone handling payment cards. When the password is the only authentication factor, it must be changed at least every 90 days, or the account’s security posture must be analysed continuously to decide on access (requirement 8.3.9).',
-    '<strong>ISO/IEC 27002:2022</strong> (control 5.17) and <strong>ANSSI</strong> (France): the ISO standard sets no length, but asks for a policy on managing secrets; ANSSI reasons in entropy and recommends two-factor authentication.'
-  ],
-  stdOk:'meets it',
-  stdRows:[
-    ['NIST SP 800-63B (rev. 4)','At least 15 characters when the password is the only factor','len15'],
-    ['NIST SP 800-63B (rev. 4)','At least 8 characters when combined with two-factor authentication','len8'],
-    ['NIST SP 800-63B (rev. 4)','Not on lists of common or already leaked passwords','nolist'],
-    ['OWASP ASVS 5.0.0 (V6.2.1, May 2025)','At least 8 characters (15 strongly recommended)','len8'],
-    ['PCI DSS v4.0.1 (requirement 8.3.6, June 2024)','At least 12 characters, with letters and digits','pci']
-  ],
-  stdT:'What the standards say'
-});
+/* lot F6 : textes français dans outil-mdp-fr.js, anglais dans outil-mdp-en.js (balises data-lang : chacun chargé dans sa langue seulement) */
 const {$, esc, t, svgi, COMMON, CRACK, dur, pwFold} = CY;
 
 const REFBITS = [8 * Math.log2(94), 12 * Math.log2(26), 4 * Math.log2(7776), 6 * Math.log2(7776), 16 * Math.log2(94)];
@@ -207,20 +101,33 @@ function pwLevel(bits, whole, F){
   if (whole) k = 0; else if (F.some(f => f.sev === 'high')) k = Math.min(k, 1);
   return k;
 }
+/* lot F6 : gabarit unique (v2/outil.js) : mode d'emploi replié, verdict en mot + icône, 1 à 3 actions ; calcul inchangé */
+const F6 = {
+ fr: {s: b => `Environ ${b} bits d’entropie estimée : le temps de cassage dépend surtout de la façon dont le site stocke les mots de passe.`,
+  todo: [['Utilisez un gestionnaire de mots de passe : un mot de passe différent pour chaque compte, sans avoir à les retenir.', '#fiche-mots-de-passe', 'Fiche mémo : mots de passe et gestionnaire'],
+   ['Activez la double authentification, en commençant par votre messagerie : un mot de passe volé ne suffit plus.', '#fiche-double-authentification', 'Fiche mémo : double authentification'],
+   ['Voyez comment un attaquant devine un mot de passe, et pourquoi un stockage lent le freine.', '#outil-labo', 'Ouvrir le labo de cassage']]},
+ en: {s: b => `About ${b} bits of estimated entropy: the cracking time depends mostly on how the site stores passwords.`,
+  todo: [['Use a password manager: a different password for every account, without having to remember them.', '#fiche-mots-de-passe', 'Cheat sheet: passwords and managers'],
+   ['Turn on two-step verification, starting with your email: a stolen password is no longer enough.', '#fiche-double-authentification', 'Cheat sheet: two-step verification'],
+   ['See how an attacker guesses a password, and why slow storage holds them back.', '#outil-labo', 'Open the cracking lab']]}
+};
+const f6 = k => F6[CY.LANG === 'en' ? 'en' : 'fr'][k];
 function viewPwd(){
   return CY.tpage('outil-mdp', t('pT'), t('pL'), [
   `<p>${t('pHyp')}</p><p class="note">${t('crackSrc')}</p><p><a href="#article-mots-de-passe-longs">${t('pReadMore')}</a></p>`,
-  `<div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" value="${CY.LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label class="chk"><input type="checkbox" id="pw-show"> ${t('pShow')}</label></div>`,
+  `<div class="panelbox"><label>${t('pLabel')}<input id="pw" type="password" autocomplete="off" spellcheck="false" data-t6-main value="${CY.LANG === 'en' ? 'sunshine2026!' : 'soleil2026!'}"></label><label class="chk"><input type="checkbox" id="pw-show"> ${t('pShow')}</label></div>`,
   `<div class="pw-finds" id="pw-finds"></div><h3>${t('pCmp')}</h3><div class="bars" id="pw-bars"></div>`,
-  `<div class="result" id="pw-res" role="status" aria-live="polite"></div>`,
+  `<div class="result" id="pw-res"></div>`,
   `<h3>${svgi('norme')} ${t('stdT')}</h3><p>${t('stdL')}</p><div id="pw-std" data-dyn></div><div class="std-notes">${t('stdNotes').map(n => `<p>${n}</p>`).join('')}</div>`,
-  `<p class="pw-tip">${t('pfTip')}</p><div class="btns"><a class="btn glow" href="#outil-labo">${t('labLink')} <span class="arrow">→</span></a></div>`]);
+  `<p class="pw-tip">${t('pfTip')}</p>`], {todo: f6('todo')});
 }
 function drawPwd(){
   const v = $('#pw').value, len = [...v].length;
   const {bits, raw, pool, listed, finds, level} = pwAnalyse(v);
   const c = bits < 40 ? 'c4' : bits < 60 ? 'c3' : bits < 80 ? 'c2' : 'c1';
   CY.tstate(len ? 'ok' : 'vide');
+  if (len) CY.tverdict(level <= 1 ? 'bad' : level === 2 ? 'warn' : 'ok', `${t('pVd')}${t('sep')}${t('pVdL')[level]}`, f6('s')(Math.round(bits)));
   $('#pw-res').innerHTML = len ? `<div><p class="pw-vd">${t('pVd')}${t('sep')}<span class="pill ${['c4', 'c4', 'c3', 'c2', 'c1'][level]}">${t('pVdL')[level]}</span></p><div class="big">${Math.round(bits)} bits</div><div class="note">${t('pInfo')(len, pool)}${Math.round(raw) > Math.round(bits) ? ' · ' + t('pfRaw')(Math.round(raw)) : ''}</div></div><div class="pw-times"><p>${t('pTime')}</p><ul>${t('crack').map(([k, n]) => { const x = Math.pow(2, bits - 1) / CRACK[k]; return `<li><span>${n}</span><span class="pill ${x < 3600 ? 'c4' : x < 31557600 ? 'c3' : x < 31557600e3 ? 'c2' : 'c1'}">${dur(bits, CRACK[k])}</span></li>`; }).join('')}</ul></div>` : `<div class="empty"><b>${t('pType')}</b></div>`;
   const sevC = {high:'c4', med:'c3', low:'c2', ok:'c1'};
   $('#pw-finds').innerHTML = len ? `<h3>${t('pfT')}</h3>${finds.length ? `<ul>${finds.map(f => `<li><span class="pill ${sevC[f.sev]}"><span class="vp-sr">${t('pfSevLbl')}${t('sep')}</span>${t('pfSev')[f.sev]}</span><span>${f.x}</span></li>`).join('')}</ul>` : `<p class="note">${t('pfNone')}</p>`}` : '';

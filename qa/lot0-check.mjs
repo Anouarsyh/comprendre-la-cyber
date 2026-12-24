@@ -93,7 +93,8 @@ for (const lang of ['fr', 'en']) {
   const PW = ['a', 'P@ssw0rd', 'Tr0ub4dor&3', '12/05/1998', 'qwertyuiop', 'aaaaaaaa', 'Le petit chat est mort', 'marrakech2024', 'Motdepasse!2026', 'été-hiver-printemps-automne-x', 'lune vélo orange piano'];
   const bad = PW.filter(p => { const r = P(p); return (r.inList && r.level !== 0) || (r.finds.some(f => f.sev === 'high') && r.level > 1) || r.level > (r.bits < 28 ? 0 : r.bits < 40 ? 1 : r.bits < 60 ? 2 : r.bits < 80 ? 3 : 4); });
   ok(!bad.length, `${lang} 1 verdict cohérent avec les motifs et les bits sur ${PW.length} autres mots de passe ${bad.join(' | ')}`);
-  ok(/motifs repérés|patterns found/.test(txt(main)) && /labo|lab/.test(txt($('#tp-0'))), `${lang} 1 l'hypothèse dit que l'estimation tient compte des motifs, comme le labo`);
+  /* lot F6 : l'hypothèse est dans « Mode d'emploi et explications » du gabarit v2 (#t6-aide) */
+  ok(/motifs repérés|patterns found/.test(txt(main)) && /labo|lab/.test(txt($('#t6-aide') || $('#tp-0'))), `${lang} 1 l'hypothèse dit que l'estimation tient compte des motifs, comme le labo`);
   setv('#pw', def);
   const toolMd5 = txt($$('#pw-res .pw-times li')[0]);
 
@@ -218,13 +219,13 @@ for (const lang of ['fr', 'en']) {
   ok(doors.length === 3 && !empty.length && doors.every(dd => !dd.querySelector('.otag') || txt(dd.querySelector('.otag')) !== txt(dd.querySelector('h3'))), `${lang} 7 accueil : 3 portes, aucune étiquette vide ni répétant le titre (${doors.map(dd => txt(dd.querySelector('h3')) + (dd.querySelector('.otag') ? ' [' + txt(dd.querySelector('.otag')) + ']' : '')).join(', ')})`);
 
   const STEP = /(É|E)tape \d+ sur \d+|\bStep \d+ of \d+/i;
+  /* lot F6 : gabarit unique des outils (v2/outil.js) : toujours aucun « Étape n sur 6 » ; les zones sont Essayer, Résultat,
+     Interprétation, Que faire maintenant et Contenus liés. La roue du cycle et son animation ont disparu avec l'ancien outil Vulnérabilités. */
   for (const r of ['outil-vulns', 'outil-mdp', 'outil-entetes', 'outil-email', 'outil-radiographie']) {
     await ggo(r); await sleep(60);
-    ok(!STEP.test(txt(G.main)) && !g$('#main .tp-n') && g$$('#main .tp-s > h2').length === 6, `${lang} 8 #${r} : aucun « Étape n sur 6 », six noms de zone`);
+    ok(!STEP.test(txt(G.main)) && !g$('#main .tp-n') && g$$('#main .c-t6-s > h2').map(h => h.parentElement.id).join() === 't6-in,t6-res,t6-int,t6-do,t6-rel', `${lang} 8 #${r} : aucun « Étape n sur 6 », zones du gabarit dans l'ordre`);
   }
-  await ggo('outil-vulns'); await guntil(() => g$('#stage .kicker'));
-  ok((FR ? /^Phase 3 du cycle, sur 6$/ : /^Lifecycle phase 3 of 6$/).test(txt(g$('#stage .kicker'))), `${lang} 8 roue du cycle : « ${txt(g$('#stage .kicker'))} »`);
-  ok(!/(étape|step) \d+ (sur|of)/i.test(fs.readFileSync(path.join(SITE, 'anim-outils.js'), 'utf8').match(/orbCap:[^\n]*/g).join(' ')), `${lang} 8 animation du cycle : plus de second compteur d'étapes`);
+  ok(!/orbCap/.test(fs.readFileSync(path.join(SITE, 'anim-outils.js'), 'utf8')), `${lang} 8 animation du cycle retirée : plus de second compteur d'étapes`);
 
   await ggo('fiche-faux-message');
   const firstUl = g$('#main .mm-b ul');

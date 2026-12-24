@@ -1,11 +1,5 @@
-/* =========================================================
-   Contact, mentions légales, confidentialité (pages de pro.js), glossaire, parcours « Débuter »,
-   quiz de fin d'article, fiches mémo, couche Atelier (orientation, en-tête, accueil).
-   Lot M2 : les règles de l'ancienne page Services (absente du site) sont retirées ;
-   boutons, champs, pastilles, accordéons, alertes, barres de progression : ui.css.
-   ========================================================= */
-/* === Pages du lot R7 (DESIGN-SYSTEM.md § 3, § 10) : en-tête commun .ph (app.js) ; corps .pg-b ===
-   Débuter et fiches : Découvrir (orange) ; glossaire : Comprendre ; à propos, contact, pages légales : neutres (encre). */
+/* ========================================================= Contact, mentions légales, confidentialité (pages de pro.js), (détail : ARCHITECTURE.md) */
+/* === Pages du lot R7 (DESIGN-SYSTEM.md § 3, § 10) (détail : ARCHITECTURE.md) */
 .pg-b{padding-bottom:var(--space-8)}
 .pg-b li::marker{color:var(--text-secondary)}
 .ab-l{max-width:var(--measure);margin:var(--space-4) 0 var(--space-6)}
@@ -95,11 +89,7 @@
   .mm-pf{display:block!important;margin:7pt 0 0;padding-top:4pt;border-top:.6pt solid #999;font-size:7.5pt}
 }
 
-/* === Atelier (déc. 2026), repris par Fusion (lots M0 et M1) ===
-   Couleurs, rayons et ombres : plus aucune valeur ici, tout vient de tokens.css par les alias de style.css.
-   Titres : Instrument Serif (base de style.css), fin de la chasse fixe ; police mono du système seulement pour les étiquettes.
-   Couleurs d'orientation (DESIGN-SYSTEM.md § 3), toujours avec le mot à côté : rubrique active de l'en-tête,
-   trois cartes d'entrée de l'accueil, liens de destination. Écran seulement (l'impression n'est pas touchée). */
+/* === Atelier (déc. 2026), repris par Fusion (lots M0 et M1) === Couleurs, rayons et ombres (détail : ARCHITECTURE.md) */
 @media screen{
 :root .kicker{font-family:var(--font-lab)}
 :root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}

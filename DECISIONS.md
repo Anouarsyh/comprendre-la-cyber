@@ -99,6 +99,15 @@ Présents : Maître, Architecte, CISO, Designer, Ingénieur Front, QA, Veille. B
 
 ---
 
+## Décisions de la refonte (lot F6, 24 déc. 2026)
+
+### R-F6 · Un seul gabarit pour les outils ; l'outil Vulnérabilités applique la règle C-4 sans la changer
+- **Décision** : les 12 outils suivent le même ordre (contexte, Essayer, Résultat avec le verdict en premier, Interprétation, Que faire maintenant, Contenus liés, « dans votre navigateur ») ; le verdict est toujours un mot et une icône. L'outil Vulnérabilités refait lit un vecteur CVSS 4.0, reçoit l'EPSS et la présence au KEV saisis à la main (aucune requête vers le FIRST ou la CISA), et calcule par `calc-prio.js` (C-4), sans le modifier ; ses questions de décision sont « inspirées de » SSVC, jamais présentées comme l'arbre officiel. Deux outils pour débutants s'ajoutent (Score d'hygiène, Plan de récupération), sans comparaison à une population, sans secret enregistré, avec un stockage local seulement sur choix.
+- **Justification** : un parcours prévisible d'un outil à l'autre ; aucune deuxième règle de priorité (TECH-07) ; aucune donnée envoyée (C-8). Revue CISO : `equipe-amelioration/refonte-2026-12-23/ciso-f6.md`.
+- **Conséquences** : `outil.js` et `outil.css` (lot R8) supprimés ; l'anneau animé et l'injection de failles de l'ancien outil Vulnérabilités retirés (la clé `cyber-vulns-injectees` n'est plus écrite) ; contrôles adaptés et notés (ARCHITECTURE, section 9).
+
+---
+
 ## Ordre des lots retenu
 
 0-bis corrections urgentes → 1 expérience (cartes, recherche, parcours, fondations techniques) → 2 jeux avancés (Incident Room, SOC Analyst, Vulnerability Management Challenge) → 3 outils (Triage avancé, EOL/EOS, Playbook) → 4 progression locale → 5 qualité (sources, quiz, accessibilité, SEO, performance) → 6 enrichissement.

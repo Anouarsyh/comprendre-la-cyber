@@ -220,7 +220,8 @@ async function worker() {
     const UI = CY.UI;
     const flatStr = o => { const out = new Set(); (function f(v) { if (typeof v === 'string') out.add(v.trim()); else if (Array.isArray(v)) v.forEach(f); else if (v && typeof v === 'object') Object.values(v).forEach(f); })(o); return out; };
     const otherOnlyFor = l => { const own = flatStr(UI[l]); return new Set([...flatStr(UI[l === 'fr' ? 'en' : 'fr'])].filter(s => s && !own.has(s))); };
-    const otherOnlyCache = { fr: otherOnlyFor('fr'), en: otherOnlyFor('en') };
+    /* lot F6 : une partie des libellés anglais arrive avec data-en.js (EN_UI) : le cache est refait quand UI.en grandit */
+    const otherOnlyCache = {}, otherOnlyOf = l => { const k = l + ':' + Object.keys(UI.en).length + ':' + Object.keys(UI.fr).length; return otherOnlyCache[k] || (otherOnlyCache[k] = otherOnlyFor(l)); };
     const nfTitle = l => UI[l].nfT;
 
     const articleSlugs = l => ((CY.D && (l === CY.LANG ? CY.D() : null)) || { ARTICLES: [] }).ARTICLES.map(a => a.slug);
@@ -252,7 +253,7 @@ async function worker() {
       // langue
       if (doc.documentElement.lang !== l) add('error', `<html lang="${doc.documentElement.lang}"> au lieu de "${l}"`);
       const chromeTexts = [...doc.querySelectorAll('.mainnav .nav-item > a, .nav-more-b, .nav-more-p a, .tabbar a, .tb-more, .sheet-more a, #foot-cols h2, #foot-cols a, #foot-legal a, #to-top, #skip')].map(e => e.textContent.replace(/[→↑]/g, '').trim()).filter(Boolean);
-      const otherOnly = otherOnlyCache[l];
+      const otherOnly = otherOnlyOf(l);
       const wrongLang = chromeTexts.filter(s => otherOnly.has(s) || otherOnly.has(s + ' ↑'));
       // mots typiques de l'autre langue dans les libellés du menu et du pied de page (attrape aussi un libellé recopié non traduit)
       const MARK = l === 'en' ? /\b(outils?|jeux|propos|accueil|mentions|légales|confidentialité|aller|contenu|haut|retour|rubriques?|le|la|les|du|des|et)\b|[àâçéèêëîïôûùœ]/i

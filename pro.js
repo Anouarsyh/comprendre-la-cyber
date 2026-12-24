@@ -79,7 +79,9 @@ const TX = {
    'cyber-lang': 'Langue choisie (français ou anglais).',
    'cyber-risques-v1': 'Votre registre des risques (outil « Registre et matrice des risques »).',
    'cyber-risques-modifie': 'Indique que vous avez modifié le registre d’exemple.',
-   'cyber-vulns-injectees': 'Les failles fictives injectées dans le bac à sable des vulnérabilités.',
+   'cyber-vulns-injectees': 'Les failles fictives injectées dans l’ancien bac à sable des vulnérabilités (l’outil n’en enregistre plus depuis la refonte ; vous pouvez l’effacer).',
+   'cyber-hygiene': 'Vos réponses au « Score d’hygiène numérique », seulement si vous avez coché « Garder mes réponses ».',
+   'cyber-recup': 'Votre « Plan de récupération de comptes » (noms de comptes et cases cochées, jamais un mot de passe ni un code), seulement si vous avez coché « Garder ce plan ».',
    'cyber-diag': 'Vos réponses à l’auto-diagnostic NIST CSF 2.0, et le nom d’organisation si vous l’avez saisi.',
    'cyber-morpion': 'Vos victoires, nuls et défaites au morpion.',
    'cyber-serpent': 'Votre record au Serpent de données.',
@@ -153,7 +155,9 @@ const TX = {
    'cyber-lang': 'Chosen language (French or English).',
    'cyber-risques-v1': 'Your risk register (“Risk register and matrix” tool).',
    'cyber-risques-modifie': 'Records that you edited the example register.',
-   'cyber-vulns-injectees': 'The fictional flaws injected into the vulnerability sandbox.',
+   'cyber-vulns-injectees': 'The fictional flaws injected into the former vulnerability sandbox (the tool no longer saves any since the redesign; you can clear it).',
+   'cyber-hygiene': 'Your answers to the “Digital hygiene score”, only if you ticked “Keep my answers”.',
+   'cyber-recup': 'Your “Account recovery plan” (account names and ticked boxes, never a password or a code), only if you ticked “Keep this plan”.',
    'cyber-diag': 'Your answers to the NIST CSF 2.0 self-assessment, and the organisation name if you typed one.',
    'cyber-morpion': 'Your tic-tac-toe wins, draws and losses.',
    'cyber-serpent': 'Your Data snake record.',
@@ -189,7 +193,7 @@ const CACHE = {};
 const tx = k => { const l = L(); CACHE[l] = CACHE[l] || (l === 'fr' ? deep(TX.fr) : TX.en); return CACHE[l][k]; };
 
 /* libellé du type « Page » dans la recherche */
-UI.fr.typ.page = 'Page'; UI.en.typ.page = 'Page';
+UI.fr.typ.page = 'Page'; if (UI.en.typ) UI.en.typ.page = 'Page';   /* lot F6 : en anglais, typ arrive avec data-en.js */
 
 
 /* ---------- email affiché au clic ----------

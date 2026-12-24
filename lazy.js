@@ -1,12 +1,5 @@
-/* =========================================================
-   Chargement à la demande. index.html déclare les modules dans des balises inertes
-   <script src="…?v=…" type="text/x-lazy" data-…>, que le navigateur ne télécharge pas ; ce fichier ajoute
-   le vrai <script> (même origine, même ?v=) quand la page en a besoin. Attributs (détail : ARCHITECTURE.md) :
-   data-routes (routes, ou préfixe « article-* »), data-css, data-ready (ce que le module crée : présent = chargé),
-   data-need (« search » : à l'ouverture de la recherche), data-after (après l'affichage d'une route, sans l'attendre), data-lib, et data-lang : données d'une seule langue
-   (data-en.js ; questions du quiz et termes du glossaire), chargées seulement quand le site est dans cette langue.
-   Les outils de build et de test qui insèrent tous les scripts de index.html fonctionnent toujours : rien n'est rechargé.
-   ========================================================= */
+/* Chargement à la demande des balises inertes <script type="text/x-lazy" data-…> de index.html
+   (attributs data-routes, data-css, data-ready, data-need, data-after, data-lib, data-lang : ARCHITECTURE.md). */
 (() => {
 const SEL = 'script[type="text/x-lazy"]';
 const tags = () => [...document.querySelectorAll(SEL)];

@@ -380,7 +380,9 @@ note('1 et 4 : gabarit R4 remplacé au lot F5 (modèle v2) : structure et contra
   const files = ['data.js', 'data-en.js', 'extras.js'], base = files.map(atBase);
   /* lot F3 : les données des pages de pratique (CYCLE, BACKLOG, PHISH, CHAIN) sont sorties telles quelles de data.js dans data-pratique.js ;
      data.js doit être le début exact de l'ancien fichier (articles inchangés) et ces données s'y retrouver mot pour mot */
-  const same = (f, i) => f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && rd('data-pratique.js').includes(base[i].slice(cut + 1).trimEnd()); })();
+  /* lot F6 : data-en.js reçoit à la fin les libellés anglais de l'interface (EN_UI, chargés seulement en anglais) ;
+     l'ancien fichier doit en être le début exact (articles inchangés) */
+  const same = (f, i) => f === 'data-en.js' ? rd(f).startsWith(base[i]) && /\nconst EN_UI = \{/.test(rd(f).slice(base[i].length)) : f !== 'data.js' ? rd(f) === base[i] : (() => { const cut = base[i].indexOf('\nconst CYCLE = ['); return cut > 0 && rd(f) === base[i].slice(0, cut + 1) && rd('data-pratique.js').includes(base[i].slice(cut + 1).trimEnd()); })();
   if (base.every(Boolean)) ok(files.every(same), `2 data.js (articles), data-pratique.js, data-en.js et extras.js identiques à main ${BASE} : aucun texte d'article modifié`);
   else note(`2 historique git absent : comparaison avec main ${BASE} non faite (qa/f5-check.mjs compare le texte rendu aux données)`);
 }

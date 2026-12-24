@@ -496,8 +496,9 @@ function sig(r, h) {
   else if (r === 'a-propos') Object.assign(out, { note: T(q('.note') || q('.ph .lead')), dom: T(q('h2')), list: qa('h2 + ul li').map(T), contact: bare(q('a[href="#contact"]')) });
   else if (r === 'contact') Object.assign(out, { lead: T(q('.lead')), labels: qa('.three h3, .co-l h2').map(T), mail: T(q('.pm-show')), hint: T(q('.pm-h')), li: q('a[href*="linkedin.com"]').outerHTML, tipsH: T(q('.box h3, .co-tips h2')), tips: qa('.box li, .co-tips li').map(T) });
   else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
-      /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms */
-      .replace(/<tr><td[^>]*><code>cyber-nav<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
+      /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms ;
+         lot F6 : cyber-hygiene et cyber-recup (seulement si le visiteur le choisit) s'ajoutent, cyber-vulns-injectees n'est plus écrite */
+      .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees)<\/code><\/td>[\s\S]*?<\/tr>/g, '').replace(/Clair, Sombre, Auto ou Terminal/g, 'Nuit, Jour, Terminal ou Auto').replace(/Light, Dark, Auto or Terminal/g, 'Night, Day, Terminal or Auto')),   /* F1 : JetBrains Mono retirée des polices du site */   /* seul changement voulu : le bouton de l'email passe de .alt à .btn-2 (même composant secondaire) */ note: T(q('.lg-note')) });
   return out;
 }
 if (!baseDir) note(`2 historique git (main ${BASE}) indisponible : contenu non comparé`);
@@ -728,7 +729,7 @@ ok(['fr', 'en'].every(l => ['debuter', 'glossaire', 'fiches', ...DATA.fr.sheets]
   }
   if (baseDir) {
     const keysIn = dir => new Set(fs.readdirSync(dir).filter(f => f.endsWith('.js')).flatMap(f => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/['"`](cyber-[a-z0-9-]+)['"`]/g)].map(m => m[1])));
-    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(k === 'cyber-nav' && /'cyber-nav': '/.test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
+    const k0 = keysIn(baseDir), k1 = keysIn(ROOT), extra = [...k1].filter(k => !k0.has(k) && !(['cyber-nav', 'cyber-hygiene', 'cyber-recup'].includes(k) && new RegExp(`'${k}': '`).test(fs.readFileSync(path.join(ROOT, 'pro.js'), 'utf8'))));   /* lot F6 : cyber-hygiene et cyber-recup, déclarées dans la page Confidentialité */   /* lot F2 : cyber-nav (barre latérale repliée, sujet), versionnée et décrite dans la page Confidentialité */
     ok(!extra.length, `9 clés localStorage : aucune nouvelle (${k1.size} noms « cyber-… » dans le code, tous déjà présents à ${BASE}) ${extra.join(' ')}`);
     fs.rmSync(baseDir, { recursive: true, force: true });
   }

@@ -22,7 +22,7 @@ if (needEn()) CYLazy.en().catch(() => {});
 const D = () => DATA[LANG];
 const S = k => (LANG === 'en' && SITE[k + '_en']) || SITE[k] || '';
 
-/* Textes de l’interface FR/EN : dans ui-text.js (chargé juste avant ce fichier), complétés plus bas. */
+/* Textes de l’interface FR/EN (détail : ARCHITECTURE.md) */
 const UI = UI_TEXT;
 const t = k => UI[LANG][k];
 /* ---------- phase 6 strings: themes, games, articles (bac à sable des vulnérabilités et normes des mots de passe : outil-vulns.js, outil-mdp.js) ---------- */
@@ -30,13 +30,8 @@ Object.assign(UI.fr, {
   themes:[['light','Clair','Fond clair, texte foncé'],['dark','Sombre','Sombre et sobre, accent orange'],['terminal','Terminal','Vert sur noir, façon console']], themeLbl:'Thème',
   gEdu:'Pédagogiques', gEduL:'Pour s’entraîner aux bons réflexes de sécurité, avec une explication à chaque réponse.', gFun:'Détente', gFunL:'Pour souffler entre deux articles : réflexion, réflexes et mémoire.',
   fun:[['jeu-morpion','Morpion contre la machine','Trois niveaux, du débutant à l’imbattable. Réussirez-vous au moins le match nul ?'],['jeu-serpent','Serpent de données','Ramassez les paquets de données, évitez les pare-feu et votre propre queue.'],['jeu-code','Casse-code','Trouvez le code secret à 4 chiffres en 8 essais, guidé par les indices.'],['jeu-memoire','Mémoire sécurité','Retrouvez les paires de symboles de sécurité en un minimum de coups.']]});
-Object.assign(UI.en, {
-  themes:[['light','Light','Light background, dark text'],['dark','Dark','Dark and understated, orange accent'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
-  gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
-  fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]});
 /* === Thèmes et icônes : chaînes === */
 Object.assign(UI.fr, { thAuto:['Auto (système)', now => `Suit le réglage de l’appareil (${now} en ce moment)`] });
-Object.assign(UI.en, { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] });
 UI.fr.tools.push(['outil-labo','Labo de cassage de mots de passe','Voyez comment un attaquant devine un mot de passe : liste, dictionnaire, règles puis force brute. En local.']);
 UI.en.tools.push(['outil-labo','Password cracking lab','See how an attacker guesses a password: list, dictionary, rules, then brute force. Runs locally.']);
 /* Two families of games: educational (learn a security reflex) and just for fun. Every menu, badge and pager uses them. */
@@ -44,9 +39,6 @@ UI.fr.games.push(['jeu-config','Trouvez l’erreur de configuration','Huit confi
 UI.en.games.push(['jeu-config','Spot the misconfiguration','Eight fictional configurations, one dangerous line in each: find it and learn the safe setting.']);
 Object.assign(UI.fr, {
   gEdu:'Pédagogiques', gFun:'Détente', famLbl:{edu:'Jeu pédagogique', fun:'Jeu de détente'}, inFam:{edu:'Tous les jeux pédagogiques', fun:'Tous les jeux de détente'}
-});
-Object.assign(UI.en, {
-  gEdu:'Educational', gFun:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'}
 });
 
 /* ---------- v2 strings: navigation, breadcrumbs, related content ---------- */
@@ -57,16 +49,8 @@ Object.assign(UI.fr, {
   nfL:'L’adresse a peut-être changé, ou une lettre s’est glissée dans le lien. Voici les rubriques du site.',
   fSite:'Le site', fAbout:'À propos', fContact:'Contact', navGl:'Glossaire', navMemo:'Fiches mémo'
 });
-Object.assign(UI.en, {
-  skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', crumbLbl:'Breadcrumb', crumbHome:'Home',
-  related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game'},
-  prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
-  nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
-  fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navMemo:'Cheat sheets'
-});
 /* Services pour les professionnels, mentions légales et confidentialité (pages et textes dans pro.js) : libellés du menu et du pied de page */
 Object.assign(UI.fr, {fLegal:'Mentions légales', fPrivacy:'Confidentialité', fLegalLbl:'Informations légales'});
-Object.assign(UI.en, {fLegal:'Legal notice', fPrivacy:'Privacy', fLegalLbl:'Legal information'});
 /* Safety net (a view that fails to draw), publication dates and the visitor feedback links (GitHub issue, nothing sent by the site). */
 Object.assign(UI.fr, {
   errK:'Erreur', errT:'Cette page n’a pas pu s’afficher', errL:'Un problème est survenu pendant l’affichage. Rechargez la page ; si le souci persiste, revenez à l’accueil.', errReload:'Recharger la page',
@@ -76,16 +60,7 @@ Object.assign(UI.fr, {
   fbPrivate:'Ce message sera public : n’y mettez aucune donnée personnelle (nom, email, mot de passe, informations sur votre entreprise).',
   topicBody:'Ce que vous aimeriez comprendre sur ce sujet (facultatif) :'
 });
-Object.assign(UI.en, {
-  errK:'Error', errT:'This page could not be displayed', errL:'Something went wrong while displaying it. Reload the page; if the problem persists, go back to the home page.', errReload:'Reload the page',
-  fbQ:'Was this page helpful?', fbYes:'Yes', fbNo:'No, something is missing', fbNote:'Opens a public form on GitHub (account needed). This site sends nothing.',
-  fbPage:'Page', fbLang:'Language',
-  fbBodyYes:'What helped you (optional):', fbBodyNo:'What is missing or unclear:',
-  fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
-  topicBody:'What you would like to understand about this topic (optional):'
-});
-/* Feedback without a tracker: a plain link to a pre-filled GitHub issue; the visitor sees and sends it there, or not.
-   Issue titles stay in French in both languages (« [Retour] … : utile / à améliorer », « [Sujet] … ») so they sort together on GitHub. */
+/* Feedback without a tracker (détail : ARCHITECTURE.md) */
 const ISSUES = 'https://github.com/Anouarsyh/comprendre-la-cyber/issues/new';
 const issueUrl = (title, body) => ISSUES + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
 const pageUrl = h => location.origin + location.pathname + '#' + h;
@@ -130,11 +105,8 @@ const RUBRICS = () => [
   ['outils', t('nav')[1], '', TOOLS().map(x => x.id)],
   ['jeux', t('nav')[2], '', [...GAMES(), ...FUN()].map(x => x.id), FAMS()]
 ];
-/* === Lot F2 : la coque v2 (barre du haut, barre latérale ou tiroir, barre du bas), sur toutes les pages ===
-   Cinq rubriques : Débuter, Lire, Outils, Jeux, Aide. Styles : v2/coque.css (jetons v2/tokens.css). Chargés à la demande :
-   la barre latérale et le tiroir (v2/nav.js, avec les rubriques ou au premier appui sur ☰), la palette de recherche (search.js). */
+/* === Lot F2 : la coque v2 (barre du haut, barre latérale ou tiroir, barre du bas), sur toutes les pages === Cinq rubriques (détail : ARCHITECTURE.md) */
 Object.assign(UI.fr, {nv:['Débuter','Lire','Outils','Jeux','Aide'], menuO:'Ouvrir le menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', updOn:'Mis à jour le', nextC:'Contenu suivant', fRub:'Rubriques', fRes:'Ressources'});
-Object.assign(UI.en, {nv:['Start here','Read','Tools','Games','Help'], menuO:'Open the menu', srchV:'Search…', srchL:'Search the site', updOn:'Updated', nextC:'Next up', fRub:'Sections', fRes:'Resources'});
 /* rubrique d'une route : lire, outils, jeux, debuter, aide, ou '' (accueil, pages du site : pas de barre latérale) */
 const rubOf = h => /^(articles?|fiches?|glossaire)/.test(h) ? 'lire' : /^outil/.test(h) ? 'outils' : /^jeu/.test(h) ? 'jeux' : h === 'debuter' || h === 'aide' ? h : '';
 const RUBS = ['debuter', 'lire', 'outils', 'jeux', 'aide'], RHREF = r => r === 'lire' ? 'articles' : r;
@@ -205,7 +177,9 @@ $('#year').textContent = new Date().getFullYear();
 document.addEventListener('click', e => {
   const b = e.target.closest('.lang button[data-l]'); if (!b || b.dataset.l === LANG) return;
   const inDr = !!b.closest('#sb');
-  const l = b.dataset.l, go = () => { LANG = l; store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); if (inDr && CY.NAV){ CY.NAV.drawer(true); const nb = $(`#sb .lang button[data-l="${l}"]`); if (nb) nb.focus(); } };
+  /* lot F6 : les textes de la page dans l'autre langue (balises data-lang de la route) sont chargés avant l'affichage, pour que le focus reste sur la langue choisie */
+  const show = () => { store.set('cyber-lang', LANG); catF = 'all'; chrome(); render(true); if (inDr && CY.NAV){ CY.NAV.drawer(true); const nb = $(`#sb .lang button[data-l="${l}"]`); if (nb) nb.focus(); } };
+  const l = b.dataset.l, go = () => { const was = LANG; LANG = l; const w = window.CYLazy ? CYLazy.pending(here_()) : []; if (!w.length) return show(); LANG = was; Promise.all(w.map(t => CYLazy.load(t).catch(() => {}))).then(() => { LANG = l; show(); }); };
   if (l === 'en' && typeof EN === 'undefined' && window.CYLazy){
     if (b.getAttribute('aria-busy')) return;
     b.setAttribute('aria-busy', 'true');
@@ -265,17 +239,13 @@ Object.assign(ICONS, {
  'introuvable':'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M9.2 9.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11 14.6v.01"/>',
  'formats':'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M7.5 17h6"/>'
 });
-const PICS = new Set(['outil-risques','outil-vulns','outil-mdp','outil-labo','jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
-/* Outil « Analyseur d’en-têtes de sécurité » (code et textes dans sectest.js) : listes, groupe, liens, icône et image */
+const PICS = new Set(['jeu-phishing','jeu-attaque','jeu-morpion','jeu-serpent','jeu-code','jeu-memoire','jeu-config']);
 UI.fr.tools.push(['outil-entetes','Analyseur d’en-têtes de sécurité','Collez les en-têtes HTTP de votre site : une note de A+ à F et un conseil pour chaque protection. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-entetes','Security headers checker','Paste your site’s HTTP headers: a grade from A+ to F and advice for each protection. Nothing is sent.']);
 ICONS['outil-entetes'] = '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 13h5M7 16.5h3"/><path d="m14 15 1.8 1.8L19 13.5"/>';
-PICS.add('outil-entetes');
-/* Outil « Auto-diagnostic NIST CSF 2.0 » (code et textes dans diagnostic.js, styles dans diagnostic.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-diagnostic','Auto-diagnostic NIST CSF 2.0','Vingt questions sur les six fonctions du NIST CSF 2.0 : un score, un radar et vos trois priorités. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-diagnostic','NIST CSF 2.0 self-assessment','Twenty questions across the six NIST CSF 2.0 functions: a score, a radar chart and your top three priorities. Nothing is sent.']);
 ICONS['outil-diagnostic'] = '<path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5l4 2.6-1 5.2-4.6 1.6-2.2-4.6z"/>';
-PICS.add('outil-diagnostic');
 /* Articles « injection de prompt », « passkeys » et « sauvegarde contre les rançongiciels » : liens dans les deux sens et icônes */
 /* Article « Qui garde les gardiens ? » : contenus liés et icône */
 ICONS['qui-garde-les-gardiens'] = '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
@@ -291,29 +261,28 @@ Object.assign(ICONS, {
  'mettre-a-jour-ses-appareils':'<path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/><path d="M12 8.5v6M9.5 12l2.5 2.5 2.5-2.5"/>',
  'wifi-public-vpn':'<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 13 0"/><path d="M8.6 15.6a5 5 0 0 1 6.8 0"/><path d="M12 19h.01"/>'
 });
-/* Outil « Vérificateur SPF, DKIM et DMARC » (code et textes dans tool-email.js, styles dans tool-email.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-email','Vérificateur SPF, DKIM et DMARC','Collez les enregistrements DNS de votre domaine : une note de A à F et les corrections pour empêcher l’usurpation de vos emails. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-email','SPF, DKIM and DMARC checker','Paste your domain’s DNS records: a grade from A to F and the fixes that stop your emails being spoofed. Nothing is sent.']);
 ICONS['outil-email'] = '<rect x="3" y="5" width="15" height="11" rx="2"/><path d="m3.5 6 7 5.5 7-5.5"/><path d="M17 12.5l4 1.5v3c0 2.3-1.7 3.8-4 4.5-2.3-.7-4-2.2-4-4.5v-3z"/><path d="m15.3 17.1 1.2 1.2 2.2-2.4"/>';
-PICS.add('outil-email');
-/* Outil « Radiographie d'un email suspect » (code et textes dans tool-radiographie.js, styles dans tool-radiographie.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-radiographie','Radiographie d’un email suspect','Collez les en-têtes d’un email reçu : expéditeur affiché contre expéditeur réel, avis SPF, DKIM et DMARC, trajet des serveurs et domaines sosies. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-radiographie','Suspicious email X-ray','Paste the headers of an email you received: displayed sender versus real sender, SPF, DKIM and DMARC results, server route and lookalike domains. Nothing is sent.']);
 /* mots du quotidien pour la recherche (search.js lit UI[lang].rxL) */
 UI.fr.rxL = 'email bizarre, mail suspect, arnaque, faux expéditeur, usurpation, hameçonnage, phishing, en-têtes, Return-Path, Received, Authentication-Results, Reply-To, punycode, domaine sosie';
 UI.en.rxL = 'strange email, suspicious mail, scam, fake sender, spoofing, phishing, headers, Return-Path, Received, Authentication-Results, Reply-To, punycode, lookalike domain';
 ICONS['outil-radiographie'] = '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/><circle cx="16.5" cy="16.5" r="4"/><path d="m19.4 19.4 2.1 2.1"/><path d="M15 16.5h3M16.5 15v3"/>';
-PICS.add('outil-radiographie');
-/* Outil « Plan de réponse à incident express » (code et textes dans tool-plan.js, styles dans tool-plan.css) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-plan','Plan de réponse à incident express','Treize questions pour préparer la première heure d’une cyberattaque : un plan d’une page à imprimer, qui appeler et qui prévenir. Rien n’est envoyé.']);
 UI.en.tools.push(['outil-plan','Express incident response plan','Thirteen questions to prepare the first hour of a cyberattack: a one-page plan to print, who to call and who to notify. Nothing is sent.']);
 ICONS['outil-plan'] = '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16M8.5 15.5H16"/>';
-PICS.add('outil-plan');
-/* Outil « Défenses en 3D » (code et textes dans outil-3d.js, styles dans outil-3d.css, dessin 3D dans scene3d.js chargé à la demande) : listes, groupe, liens, icône et image */
 UI.fr.tools.push(['outil-3d','Défenses en 3D','Faites tourner deux maquettes en 3D : six couches de défense autour de vos données, puis un réseau segmenté face à un rançongiciel. Retirez une protection pour voir ce qui passe.']);
 UI.en.tools.push(['outil-3d','Cyber defences in 3D','Turn two 3D models: six layers of defence around your data, then a segmented network facing ransomware. Remove a protection to see what gets through.']);
 ICONS['outil-3d'] = '<path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/><circle cx="12" cy="12" r="2.2"/>';
-PICS.add('outil-3d');
+/* outils (lot F6 : pages sur le gabarit v2/outil.js, sans illustration d'en-tête ; code et textes dans leurs modules) */
+UI.fr.tools.push(['outil-hygiene','Mon score d’hygiène numérique','Dix questions sur vos habitudes : un radar et vos trois priorités, chacune avec le contenu qui explique quoi faire. Rien n’est envoyé.'],
+ ['outil-recuperation','Mon plan de récupération de comptes','Préparez, avant d’en avoir besoin, de quoi reprendre la main sur vos comptes : une liste à cocher et à imprimer, sans aucun secret.']);
+UI.en.tools.push(['outil-hygiene','My digital hygiene score','Ten questions about your habits: a radar chart and your top three priorities, each with the content that explains what to do. Nothing is sent.'],
+ ['outil-recuperation','My account recovery plan','Prepare, before you need it, what it takes to get your accounts back: a checklist to tick and print, with no secrets in it.']);
+ICONS['outil-hygiene'] = '<path d="M12 3 20 7v5c0 4.6-3.3 8.1-8 9-4.7-.9-8-4.4-8-9V7z"/><path d="M12 8v8M8 12h8"/>';
+ICONS['outil-recuperation'] = '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 4v4.5H16"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>';
 Object.assign(ICONS, {
  'prompt-injection-ia':'<path d="M4 4.5h16v11.5h-8.5L6.5 20v-4H4z"/><path d="m12 6.8 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
  'passkeys-mfa':'<path d="M5 9.5a8 8 0 0 1 14 0"/><path d="M7.4 19.5a11 11 0 0 1-1-4.6 5.6 5.6 0 0 1 11.2 0v.6"/><path d="M10.2 21a13 13 0 0 1-1-5.9 2.8 2.8 0 0 1 5.6 0c0 1.7.2 3.3.8 4.9"/><path d="M12 15v.6c0 1.9.3 3.6 1 5.2"/>',
@@ -328,9 +297,6 @@ PICS.add('jeu-ia');
 UI.fr.fun.push(['jeu-cablage','Câblage réseau','Tournez les câbles pour relier chaque appareil au routeur. Une grille toujours soluble, de 4 × 4 à 6 × 6.'],
  ['jeu-cesar','Roue de César','Tournez la roue de chiffrement jusqu’à ce que le conseil de sécurité devienne lisible. Moins de tours, plus de points.'],
  ['jeu-bits','Bits à bits','Basculez huit interrupteurs pour écrire un nombre en binaire. En mode Zen, sans chrono, ou en 60 secondes chrono.']);
-UI.en.fun.push(['jeu-cablage','Patch the network','Turn the cables to connect every device to the router. A grid that can always be solved, from 4 × 4 to 6 × 6.'],
- ['jeu-cesar','Caesar wheel','Turn the cipher wheel until the security tip reads clearly. Fewer turns, more points.'],
- ['jeu-bits','Bit by bit','Flip eight switches to write a number in binary. Relax in Zen mode or race a 60-second clock.']);
 ICONS['jeu-cablage'] = '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>';
 ICONS['jeu-cesar'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m10.5 1.5 1.5 1.5 1.5-1.5"/>';
 ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><circle cx="18.25" cy="7.75" r="1.5"/><rect x="2.5" y="13" width="19" height="6.5" rx="3.25"/><circle cx="5.75" cy="16.25" r="1.5"/>';
@@ -339,19 +305,16 @@ ICONS['jeu-bits'] = '<rect x="2.5" y="4.5" width="19" height="6.5" rx="3.25"/><c
 UI.fr.games.push(['jeu-verifier','Vérifier avant d’agir','Un SMS « de la banque », un appel « de la direction », un nouveau RIB : exécuter, rappeler, double validation ou signaler ? Deux contextes, Vie perso et Travail.']);
 UI.en.games.push(['jeu-verifier','Check before you act','A text “from the bank”, a call “from the boss”, new bank details: go ahead, call back, second approval or report? Two settings, Personal life and Work.']);
 UI.fr.fun.push(['jeu-mots-meles','Mots mêlés cyber','Retrouvez les mots du glossaire cachés dans la grille. Chaque mot trouvé affiche sa définition.']);
-UI.en.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hidden in the grid. Each word you find shows its definition.']);
 ICONS['jeu-verifier'] = '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/><path d="m14 6 2 2 4-4"/>';
 ICONS['jeu-mots-meles'] = '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h7"/><path d="m14 10.5 4 4"/>';
 ['jeu-verifier', 'jeu-mots-meles'].forEach(id => PICS.add(id));
 /* Lot jeux 2 : « Pixels cachés » (détente, game-pixels.js), chargé à la demande */
 UI.fr.fun.push(['jeu-pixels','Pixels cachés','Noircissez les cases indiquées par les nombres des lignes et des colonnes : une icône de sécurité apparaît.']);
-UI.en.fun.push(['jeu-pixels','Hidden pixels','Fill in the squares shown by the row and column numbers: a security icon appears.']);
 ICONS['jeu-pixels'] = '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18M5 11h2v2H5zM11 5h2v2h-2z"/><path d="m16.5 16.5 3 3m0-3-3 3"/>';
 /* Lot jeux 3 : game-triage.js et game-parefeu.js, chargés à la demande */
 UI.fr.games.push(['jeu-triage','Trier les failles','Une semaine de failles fictives (CVSS, EPSS, KEV) et trois correctifs par jour : lesquels d’abord ?']);
 UI.en.games.push(['jeu-triage','Patch triage','A week of fictional flaws (CVSS, EPSS, KEV) and three patches a day: which ones first?']);
 UI.fr.fun.push(['jeu-parefeu','Pare-feu express','Vous êtes le pare-feu : laissez passer ou bloquez les paquets selon la règle du moment.']);
-UI.en.fun.push(['jeu-parefeu','Firewall rush','You are the firewall: let packets through or block them by the current rule.']);
 ICONS['jeu-triage'] = '<path d="M3 5h18M3 11h18M3 17h9m4 1 2 2 3-4"/>';
 ICONS['jeu-parefeu'] = '<rect x="14" y="3" width="7" height="18" rx="1"/><path d="M14 12h7M3 8h7M3 16h7"/>';
 ['jeu-triage', 'jeu-parefeu'].forEach(id => PICS.add(id));
@@ -388,8 +351,7 @@ const head = (k, tt, l, ic) => {
 };
 
 /* ---------- pages ---------- */
-/* === Accueil (lot F4) : promesse, UNE action principale (Débuter ou Reprendre), Aide, trois portes, « Par où commencer ? »
-   (calculé dans la page, rien d'envoyé ni d'enregistré). Rien n'apparaît au défilement. ARCHITECTURE.md, « Pages d'entrée ». === */
+/* === Accueil (lot F4) (détail : ARCHITECTURE.md) */
 Object.assign(UI.fr, {
   oD:'Découvrir',
   hLead:'Des gestes simples pour protéger vos comptes, repérer les arnaques et savoir quoi faire si ça arrive, sans jargon.',
@@ -403,19 +365,6 @@ Object.assign(UI.fr, {
   qWhy:{aide:'Les situations urgentes, avec les gestes à faire dans l’ordre.', path:'Huit étapes courtes, dans l’ordre, environ une heure.', easy:'Un premier contenu de niveau Débutant, à faire en quelques minutes.', pro:'Pour le métier : un contenu de niveau Intermédiaire ou Avancé.'},
   qPath:'Le parcours Débuter', qAide:'L’aide : ça m’arrive maintenant', dAboutH:n => `environ ${n} min`
 });
-Object.assign(UI.en, {
-  oD:'Discover',
-  hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',
-  hGo:'Start the path', hGoOn:(n, m) => `Pick up the path · step ${n} of ${m}`, hHelp:'It’s happening to me now',
-  hTrust:'No account, no tracker: everything happens in your browser.',
-  dT:'Read, try, play', dL:'Three ways in, each with an easy place to start.',
-  doors:[['Read', 'Short, sourced articles, without jargon.', 'All articles'], ['Tools', 'Tools that run in your browser: nothing is sent.', 'All tools'], ['Games', 'Games to build the right habits, at your own pace.', 'All games']],
-  qT:'Where should I start?', qL:'Three questions, one suggestion. Your answers stay on this page: nothing is sent or saved.',
-  qs:[['What brings you here?', ['Something is happening to me right now', 'I want to pick up good habits', 'I work in IT or security']], ['How much time do you have?', ['A few minutes', 'About an hour']], ['You would rather…', ['Read', 'Try a tool', 'Play']]],
-  qWait:'Answer the questions: the suggestion appears here.', qMore:'One more question and the suggestion appears.', qK:'Our suggestion', qReset:'Clear my answers',
-  qWhy:{aide:'The urgent situations, with the steps to take in order.', path:'Eight short steps, in order, about an hour.', easy:'A first Beginner-level piece, done in a few minutes.', pro:'For professionals: an Intermediate or Advanced piece.'},
-  qPath:'The Start here path', qAide:'Help: it’s happening to me now', dAboutH:n => `about ${n} min`
-});
 const ORIENT = [['decouvrir', 'oD'], ['comprendre', 'oC'], ['pratiquer', 'oP']];
 /* same : le mot est déjà le titre ; lot 0 : les portes de l’accueil dans ce cas n’ont plus d’étiquette (plus de carré vide) */
 /* k < 0 : page neutre (à l'encre, mot « Le site ») : À propos, Contact, pages légales */
@@ -426,8 +375,7 @@ const pcDone = () => { const v = store.get('cyber-parcours', null); return v && 
 /* portes : [catalogue, espace, contenus de niveau Débutant (fiches F3)] */
 const DOORS = [['articles', 'principal', ['article-reperer-phishing', 'article-compte-pirate-premiere-heure', 'article-mots-de-passe-longs']],
   ['outils', 'pratique', ['outil-mdp', 'outil-3d']], ['jeux', 'pratique', ['jeu-phishing', 'jeu-verifier']]];
-/* lot F5 : durée des outils et des jeux des portes, reprise de leur fiche F3 (v2/fiches.js, que l'accueil ne charge pas ; accord
-   vérifié par qa/f5-check.mjs) ; les articles gardent leur durée calculée sur le texte */
+/* lot F5 : durée des outils et des jeux des portes, reprise de leur fiche F3 (v2/fiches.js, que l'accueil ne charge pas (détail : ARCHITECTURE.md) */
 const DMIN = {'outil-mdp':2, 'outil-3d':5, 'jeu-phishing':10, 'jeu-verifier':8};
 /* réponses [raison, temps, préférence] → [lien, titre, raison], null s'il manque une réponse */
 const QPICK = {easy:['article-reperer-phishing', 'outil-mdp', 'jeu-phishing'], pro:['article-cycle-vulnerabilites', 'outil-vulns', 'jeu-triage']};
@@ -477,13 +425,8 @@ const phead = (k, kick, tt, lead, x = '') => `<div class="wrap page-h ph">${crum
 
 /* ---------- tool: password ---------- */
 const COMMON = ['123456','123456789','12345678','password','motdepasse','azerty','azertyuiop','qwerty','111111','000000','admin','bonjour','soleil','iloveyou','password1','abc123','1234567890','marrakech','casablanca','maroc','sunshine','welcome','letmein','monkey','dragon'];
-/* Vitesses de cassage hors ligne : une seule source pour le testeur de mot de passe et le labo (lab.js lit CY.CRACK).
-   Mesures publiques pour une seule carte RTX 4090, forum hashcat, 29 décembre 2022 (https://hashcat.net/forum/post-56468.html) :
-   MD5 149,8 GH/s ; SHA2-256 21,2 GH/s ; bcrypt 185,1 kH/s à 32 itérations (coût 5), soit environ 5 800/s au coût 10 (1 024 itérations).
-   Arrondis volontaires, à lire comme des ordres de grandeur. Libellés : UI.*.crack (ui-text.js). */
-/* PBKDF2-HMAC-SHA256 à 600 000 itérations (réglage recommandé par l’OWASP Password Storage Cheat Sheet) : pas de mesure publique
-   dans la même série ; estimation déduite de la vitesse SHA-256 ci-dessus. Chaque itération coûte deux calculs SHA-256
-   (HMAC, états intérieur et extérieur précalculés), soit 1,2 million de calculs par essai : 2e10 / 1,2e6 ≈ 17 000 essais par seconde. */
+/* Vitesses de cassage hors ligne (détail : ARCHITECTURE.md) */
+/* PBKDF2-HMAC-SHA256 à 600 000 itérations (réglage recommandé par l’OWASP Password Storage Cheat Sheet) (détail : ARCHITECTURE.md) */
 const CRACK = {date:'2022-12', md5:1.5e11, sha256:2e10, bcrypt10:5e3, pbkdf2:Math.round(2e10 / 1.2e6), pbkdf2Iter:600000};
 function dur(bits, speed){
   const s = Math.pow(2, bits - 1) / (speed || CRACK.md5), w = t('dur');
@@ -506,18 +449,23 @@ const about = () => phead(-1, '', t('abK'), t('abNote')) +
 const notFound = () => head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
 
 /* ---------- links between parts: related content and previous / next ---------- */
-function related(h){
+/* lot F6 : Précédent / Contenu suivant, aussi sous les pages d'outil (v2/outil.js, CY.pager) */
+/* lot F2 : « Contenu suivant » suit le thème du contenu dans sa rubrique (ordre du catalogue), sinon toute la rubrique */
+function pager(h){
   const x = item(h); if (!x) return '';
-  const R = RUBRICS(), F = x.fam && FAMS().find(r => r[0] === x.fam), list = F ? F[3] : R.find(r => r[0] === x.rub)[3];
-  /* lot F3 : liens croisés calculés par thème depuis les fiches (v2/fiches.js, CY.REL), fin de la table REL tenue à la main :
-     3 contenus du même thème, de formats différents si possible, jamais hors thème (une case vide plutôt qu'un lien sans rapport) */
-  const rel = (window.CY && CY.REL ? CY.REL(h) : []).map(item).filter(Boolean), TH = t('TH') || {};
-  /* lot F2 : « Contenu suivant » suit le thème du contenu dans sa rubrique (ordre du catalogue), sinon toute la rubrique */
+  const R = RUBRICS(), F = x.fam && FAMS().find(r => r[0] === x.fam), list = F ? F[3] : R.find(r => r[0] === x.rub)[3], TH = t('TH') || {};
   const th = thOf(h), same = th ? list.filter(id => thOf(id) === th) : [], seq = same.length > 1 ? same : list, j = seq.indexOf(h), m = seq.length;
   const pv = item(seq[(j + m - 1) % m]), nx = item(seq[(j + 1) % m]);
+  return `<nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextC')}${th && seq === same && TH[th] ? ' · ' + esc(TH[th]) : ''} →</small><b>${esc(nx.t)}</b></a></nav>`;
+}
+function related(h){
+  const x = item(h); if (!x) return '';
+  /* lot F3 : liens croisés calculés par thème depuis les fiches (v2/fiches.js, CY.REL), fin de la table REL tenue à la main (détail : ARCHITECTURE.md) */
+  const th = thOf(h), F = x.fam && FAMS().find(r => r[0] === x.fam);
+  const rel = (window.CY && CY.REL ? CY.REL(h) : []).map(item).filter(Boolean), TH = t('TH') || {};
   return `<section class="wrap related" aria-labelledby="rel-h"><div class="sec-h"><div><span class="kicker">${t('relK')}${th && TH[th] && rel.length ? ' · ' + esc(TH[th]) : ''}</span><h2 id="rel-h">${t('related')}</h2></div><a class="more" href="#${F ? F[2] : x.rub}">${F ? t('inFam')[F[0]] : x.rub === 'articles' ? t('allArt') : t('inRubric')[x.rub]} <span class="arrow">→</span></a></div>
   ${rel.length ? `<div class="cards">${rel.map(r => `<a class="card rel-card" href="${r.href}">${icon(r.ic)}<span class="rel-t">${esc(CY.FMT ? CY.FMT(r.id) : t('typ')[r.type])}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="go">${/^(article|fiche)$/.test(r.type) ? t('read') : t('open')}</span></a>`).join('')}</div>` : ''}
-  <nav class="pager" aria-label="${t('prevItem')} / ${t('nextItem')}"><a class="pv" href="${pv.href}" rel="prev"><small>← ${t('prevItem')}</small><b>${esc(pv.t)}</b></a><a class="nx" href="${nx.href}" rel="next"><small>${t('nextC')}${th && seq === same && TH[th] ? ' · ' + esc(TH[th]) : ''} →</small><b>${esc(nx.t)}</b></a></nav></section>`;
+${pager(h)}</section>`;
 }
 
 /* ---------- router ---------- */
@@ -535,8 +483,7 @@ const ROUTES = {
 };
 let last = '', first = true;
 function render(keepScroll){
-  /* scripts loaded on demand (lazy.js) that this page needs (a tool, a game, the quiz and glossary of an article…):
-     fetch them, then draw; the current page stays until then. A script that fails is not asked for again. */
+  /* scripts loaded on demand (lazy.js) that this page needs (a tool, a game, the quiz and glossary of an article…) (détail : ARCHITECTURE.md) */
   const h = here_(), wait = window.CYLazy ? CYLazy.pending(h) : [];
   if (wait.length){
     main.setAttribute('aria-busy', 'true');
@@ -555,8 +502,8 @@ function draw(keepScroll){
   const r = h.startsWith('article-') ? [() => article(h.slice(8))] : own || [notFound];
   const sub = /^(article-|outil-|jeu-)/.test(h) && (own || h.startsWith('article-'));
   try {
-    /* lot F5 : un article porte ses contenus liés et Précédent / Suivant (article.js) ; l'avis reste en dessous */
-    main.innerHTML = r[0]() + (sub ? feedback(h) + (h.startsWith('article-') ? '' : related(h)) : '');
+    /* lot F5 : un article porte ses contenus liés et Précédent / Suivant (article.js) ; lot F6 : un outil aussi (v2/outil.js) ; l'avis reste en dessous */
+    main.innerHTML = r[0]() + (sub ? feedback(h) + (/^(article|outil)-/.test(h) ? '' : related(h)) : '');
     if (r[1]) r[1]();
   } catch(e){
     console.error('[' + h + ']', e);
@@ -614,8 +561,7 @@ function readProgress(){
 }
 addEventListener('scroll', readProgress, {passive:true});
 const TH_COLOR = {dark:'#121316', light:'#f6f4ef', terminal:'#03100a'}; /* = --background de tokens.css */
-/* Theme preference: light (default), dark, terminal, or auto (follows the device: light → light, anything else → dark).
-   The preference is stored raw in cyber-theme (theme.js reads it before first paint); the resolved theme goes in data-theme. */
+/* Theme preference: light (default), dark, terminal, or auto (follows the device (détail : ARCHITECTURE.md) */
 const lightQ = matchMedia('(prefers-color-scheme: light)');
 const thOk = v => v === 'auto' || !!TH_COLOR[v];
 let thPref = (() => { try { const v = localStorage.getItem('cyber-theme'); return thOk(v) ? v : document.documentElement.dataset.theme || 'light'; } catch(e){ return document.documentElement.dataset.theme || 'light'; } })();
@@ -667,8 +613,7 @@ new MutationObserver(() => document.querySelectorAll('.stack tbody td:not([data-
 /* même page, autre section (#article-slug/s-…) : on défile sans redessiner la page */
 window.addEventListener('hashchange', () => { if (here_() === last && anchor_() && toAnchor(anchor_())) return; render(); });
 /* ---------- shared API for the extra modules (games.js, lab.js…) ---------- */
-/* Page hooks and search pages added by the modules run in the order of their <script> tags in index.html,
-   even when a module arrives later on demand (lazy.js): an article is then built exactly as before. */
+/* Page hooks and search pages added by the modules run in the order of their <script> tags in index.html, even when a modu (détail : ARCHITECTURE.md) */
 const ordOf = () => {
   const s = document.currentScript; if (!s) return Infinity;
   const src = s.getAttribute('src'), all = [...document.scripts], i = all.findIndex(x => src ? x.getAttribute('src') === src : x === s);
@@ -679,7 +624,7 @@ const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, rubOf, THS, SHELL: {RUBS, RHREF, RIC}, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, readMin: minutes, TOOLS, GAMES, FUN, crumbs, cover,
+  $, esc, store, t, D, S, fmt, head, rubOf, THS, SHELL: {RUBS, RHREF, RIC}, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, COVERS, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, cover,
   /* search: each module adds its pages ([id, title, lead, text]) with addPages(fn) */
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },

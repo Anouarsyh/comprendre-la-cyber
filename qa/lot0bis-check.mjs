@@ -6,7 +6,7 @@
        db.js et config.js supprimés ; les jeux gardent leur record local) ;
      - Confidentialité sans la promesse d'effacement automatique (90 jours, nettoyage chaque nuit, 100 meilleurs) ;
      - testeur de mot de passe : citations et phrases qui ont un sens notées bas, vraie phrase aléatoire ≈ 65 bits ;
-     - outil Vulnérabilités : faille exploitée interne ≥ P1 ; donnée stockée d'ancien format sans plantage ;
+     - outil Vulnérabilités : faille exploitée interne ≥ P1 ; donnée stockée d'ancien format sans plantage (lot F6 : outil refait, plus lue) ;
      - verdict annoncé (aria-describedby du bouton « Suivant ») : Phishing ou pas ?, Chaîne d'attaque, Erreur de configuration ;
      - #constructor, #__proto__, #toString : « Page introuvable » ;
      - records piégés dans le navigateur : pas de HTML injecté ;
@@ -121,27 +121,29 @@ for (const lang of ['fr', 'en']) {
   r = await pw(FR ? 'soleil2026!' : 'sunshine2026!');
   ok(r.bits > 0 && r.bits < 40, `${lang} exemple par défaut toujours faible : ${r.bits} bits`);
 
-  /* ---------- 0B-05/06 : priorité ---------- */
+  /* ---------- 0B-05/06 : priorité (lot F6 : outil refait sur le gabarit v2 ; même règle, calc-prio.js) ---------- */
   await go('outil-vulns');
   ok(loads.includes('calc-prio.js') && w.CYPrio, `${lang} 0B-05 calc-prio.js chargé avec la page`);
   const setv = (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new w.Event('input', { bubbles: true })); };
-  setv('#v-cvss', '5'); setv('#v-expl', 'actif'); setv('#v-expo', 'interne'); setv('#v-crit', 'important'); await sleep(10);
-  const pill = $('#v-res .pill').textContent;
-  ok(/1$/.test(pill.trim()) && /jamais moins que P1|never lower than P1/.test($('#v-res').textContent), `${lang} 0B-06 exploitée, interne, CVSS 5 : « ${pill} » avec explication`);
-  setv('#v-expo', 'isole'); setv('#v-cvss', '0'); await sleep(10);
-  ok(/1$/.test($('#v-res .pill').textContent.trim()), `${lang} 0B-06 exploitée, isolée, CVSS 0 : « ${$('#v-res .pill').textContent} »`);
-  setv('#v-expo', 'internet'); await sleep(10);
-  ok($('#v-res .pill').classList.contains('urgent'), `${lang} 0B-06 exploitée et exposée : urgence`);
+  const pick = (name, v) => { const el = $(`input[name="${name}"][value="${v}"]`); el.checked = true; el.dispatchEvent(new w.Event('change', { bubbles: true })); };
+  const man = $('#v-manual'); man.checked = true; man.dispatchEvent(new w.Event('change', { bubbles: true }));
+  setv('#v-note', '5'); pick('v-kev', 'non'); pick('v-expl', 'actif'); pick('v-expo', 'interne'); pick('v-crit', 'important'); await sleep(10);
+  const vd = () => $('#t6-v').textContent.replace(/\s+/g, ' ');
+  ok(/(Priorité|Priority) 1/.test(vd()) && /jamais sous la priorité 1|never below priority 1/.test(vd()), `${lang} 0B-06 exploitée, interne, CVSS 5 : « ${vd().slice(0, 90)} » avec explication`);
+  pick('v-expo', 'isole'); setv('#v-note', '0'); await sleep(10);
+  ok(/(Priorité|Priority) 1/.test(vd()), `${lang} 0B-06 exploitée, isolée, CVSS 0 : « ${vd().slice(0, 40)} »`);
+  pick('v-expo', 'internet'); await sleep(10);
+  ok($('#t6-v').dataset.v === 'bad' && /^(Urgence|Urgent)/.test(vd().trim()), `${lang} 0B-06 exploitée et exposée : urgence`);
   ok(FR ? /Modèle pédagogique du site, pas une norme/.test(main.textContent) && /jamais sous la priorité 1/.test(main.textContent) : /teaching model, not a standard/.test(main.textContent) && /never drops below priority 1/.test(main.textContent), `${lang} 0B-06 texte de politique : plancher expliqué, « modèle pédagogique »`);
-  const rows = $$('#backlog tbody tr').map(tr => tr.textContent);
-  ok(rows.length >= 4 && rows.every(t => !/(Exploitée activement|Actively exploited)[^P]*P[34]/.test(t)), `${lang} 0B-06 file fictive : aucune faille exploitée en P3 ou P4`);
+  const rows = $$('#v-queue tbody tr').map(tr => tr.textContent);
+  ok(rows.length >= 4 && rows.every(t => !(/KEV (oui|yes)/.test(t) && /P[34] ·/.test(t))), `${lang} 0B-06 file fictive : aucune faille exploitée en P3 ou P4`);
   w.close();
 
-  /* ---------- 0B-15 : donnée stockée d'ancien format ---------- */
+  /* ---------- 0B-15 : donnée stockée d'ancien format (lot F6 : l'outil refait ne lit ni n'écrit plus cyber-vulns-injectees) ---------- */
   {
-    const C = await boot(lang, 'outil-vulns', { 'cyber-vulns-injectees': [{ nom: 'Vieille faille', cvss: 7, expl: 'oui', expo: 'dmz', crit: 'haute' }, null, 'x', { name: '<img src=x onerror=alert(1)>', cvss: 'abc', crit: 'toString' }] });
-    ok(!/pas pu s’afficher|could not be displayed/i.test(C.main.textContent) && C.d.querySelector('#backlog tbody tr') && /Vieille faille/.test(C.main.textContent), `${lang} 0B-15 donnée d’ancien format : outil affiché, entrée relue`);
-    ok(!C.d.querySelector('#backlog img'), `${lang} 0B-15 texte stocké échappé (aucune balise injectée)`);
+    const C = await boot(lang, 'outil-vulns', { 'cyber-vulns-injectees': [{ nom: 'Vieille faille', cvss: 7, expl: 'oui', expo: 'dmz', crit: 'haute' }, null, 'x', { name: '<img src=x onerror=alert(1)>' }] });
+    ok(!/pas pu s’afficher|could not be displayed/i.test(C.main.textContent) && C.d.querySelector('#t6-v') && !/Vieille faille/.test(C.main.textContent), `${lang} 0B-15 ancienne donnée stockée : l'outil s'ouvre et ne l'affiche plus`);
+    ok(!C.d.querySelector('#main img[src="x"]'), `${lang} 0B-15 aucune balise injectée`);
     ok(!C.errors.length, `${lang} 0B-15 aucune erreur ${C.errors.slice(0, 2).join(' | ')}`);
     C.w.close();
   }
