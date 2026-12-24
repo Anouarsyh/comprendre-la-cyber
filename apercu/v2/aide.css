@@ -1,0 +1,27 @@
+/* v2/aide.css · lot F4 : page #aide (aide.js), chargée avec elle. Jetons de v2/tokens.css seulement, tout sous .v2 (qa/f1-check.mjs). En-tête commun : v2/coque.css. */
+.v2 .c-ai-list { display: grid; gap: var(--s-8); max-width: var(--lecture-max); }
+.v2 .c-ai-s { border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .c-ai-s[open] { border-color: var(--accent-line); }
+.v2 .c-ai-s > summary { display: flex; align-items: center; gap: var(--s-16); min-height: var(--h-ctl-lg); padding: var(--s-8) var(--s-16); border-radius: var(--r); list-style: none; cursor: pointer; }
+.v2 .c-ai-s > summary::-webkit-details-marker { display: none; }
+.v2 .c-ai-s > summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: var(--trait-fort) solid var(--text-2); border-bottom: var(--trait-fort) solid var(--text-2); transform: rotate(45deg); transition: transform var(--t-moyen) var(--ease); }
+.v2 .c-ai-s[open] > summary::after { transform: rotate(-135deg); }
+.v2 .c-ai-t { flex: 1; margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-16); font-weight: var(--fw-gras); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); }
+.v2 .c-ai-n { flex: none; font-size: var(--fs-13); color: var(--text-2); }
+.v2 .c-ai-b { padding: var(--s-0) var(--s-16) var(--s-16); }
+.v2 .c-ai-g { display: grid; gap: var(--s-16); counter-reset: g; }
+.v2 .c-ai-g li { position: relative; padding-left: var(--s-32); font-size: var(--fs-16); line-height: var(--lh-ui); counter-increment: g; }
+.v2 .c-ai-g li::before { content: counter(g); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-rond); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-fort); }
+.v2 .c-ai-src { margin: var(--s-16) var(--s-0) var(--s-0); font-size: var(--fs-13); font-weight: var(--fw-gras); color: var(--text-2); }
+.v2 .c-ai-go a { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--cible); color: var(--accent); font-size: var(--fs-14); font-weight: var(--fw-gras); }
+.v2 .c-ai-go small { font-size: var(--fs-13); font-weight: var(--fw-normal); color: var(--text-2); }
+.v2 :is(.c-ai-q, .c-ai-fs) { max-width: var(--lecture-max); margin-top: var(--s-48); }
+.v2 .c-ai-h2 { margin-bottom: var(--s-16); font-size: var(--fs-20); }
+.v2 .c-ai-f { display: grid; gap: var(--s-8); }
+.v2 .c-ai-f label { display: block; margin: var(--s-0); font-size: var(--fs-14); font-weight: var(--fw-gras); color: var(--text); }
+.v2 .c-ai-in { display: flex; gap: var(--s-8); }
+.v2 .c-ai-in input { flex: 1; width: auto; min-height: var(--h-ctl-lg); margin: var(--s-0); padding: var(--s-0) var(--s-16); border: var(--trait) solid var(--line-field); border-radius: var(--r-ctl); background: var(--surface); color: var(--text); font-family: var(--font-ui); font-size: var(--fs-16); box-shadow: var(--e-0); }
+.v2 .c-ai-in input:focus { border-color: var(--focus); outline: var(--focus-w) solid var(--focus); outline-offset: var(--s-0); }
+.v2 .c-ai-f small, .v2 .c-ai-msg { margin: var(--s-0); font-size: var(--fs-13); color: var(--text-2); }
+.v2 .c-ai-msg { margin-top: var(--s-16); font-size: var(--fs-14); }
+.v2 .c-ai-msg a { display: inline-flex; align-items: center; min-height: var(--cible); color: var(--accent); font-weight: var(--fw-gras); }

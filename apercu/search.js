@@ -253,10 +253,12 @@ function restore(){
 /* Glossary, memo sheets, help page, article extras and legal pages are loaded on demand (lazy.js, data-need="search"):
    the dialog opens at once, and the index is rebuilt as soon as they arrive. */
 const more = () => (window.CYLazy && CYLazy.need ? CYLazy.need('search') : Promise.resolve(0)).catch(() => 0);
-function open(){
+/* q (lot F4) : mots déjà tapés ailleurs (champ de la page #aide), placés dans le champ de la palette */
+function open(q){
   if (dlg.open) return;
   lastFocus = document.activeElement;
   frame();
+  if (typeof q === 'string' && q) $d('#srch-q').value = q.slice(0, 120);
   update();
   document.documentElement.classList.add('c-pal-on');
   dlg.showModal();

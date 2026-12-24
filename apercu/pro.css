@@ -27,8 +27,7 @@
 .pm-st{color:var(--success)}
 .pm-st:empty{display:none}
 .lg-mail p{margin:0 0 6px}
-/* pages légales */
-.lg-upd,.gl-count,.pc-count{margin:0 0 var(--space-6);font:500 13px var(--font-lab);color:var(--text-secondary)}
+.lg-upd,.gl-count{margin:0 0 var(--space-6);font:500 13px var(--font-lab);color:var(--text-secondary)}
 .lg-g{display:grid;gap:var(--space-5)}
 .lg-toc{font-size:var(--fs-small)}
 .lg-toc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--divider)}
@@ -86,55 +85,13 @@
 .gl-band{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:0 0 var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .gl-band p{flex:1 1 280px;margin:0;color:var(--mute);font-size:var(--fs-s)}
 .gl-band .ico svg{width:22px;height:22px}
-
-/* parcours « Débuter en cyber » (Découvrir, maquette 08) : progression à côté, frise des étapes */
-.pc-page{display:grid;gap:var(--space-6)}
-.pc-prog{padding:var(--space-4);border:1px solid var(--divider);border-top:2px solid var(--o);border-radius:var(--radius);background:var(--surface)}
-.pc-prog h2,.mm-more h2{margin:0 0 6px;font:600 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
-.pc-count{margin:0 0 var(--space-2);color:var(--text-primary)}
-.pc-prog p:not(.pc-count){margin:var(--space-3) 0 0;font-size:var(--fs-small);color:var(--text-secondary)}
-.pc-steps{list-style:none;margin:0;padding:0}
-.pc-step{position:relative;padding:0 0 22px 64px}
-.pc-step::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--divider)}
-.pc-step:last-child::after{display:none}
-.pc-num{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--o);border-radius:50%;background:var(--background);color:var(--o);font:700 15px var(--font-lab)}
-.is-done .pc-num{background:var(--o);color:var(--on-primary);font-size:0}
-.is-done .pc-num::after{content:"✓";font-size:16px}
+.mm-more h2{margin:0 0 6px;font:600 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
+.mm-more ul{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.mm-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--background);font-size:var(--fs-small);text-decoration:none}
+.mm-more a:hover{border-color:var(--text-primary)}
 .is-cur .card{border:2px solid var(--text-primary)}
-.pc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;font:500 var(--fs-lab) var(--font-lab);color:var(--text-secondary)}
-.pc-meta b{color:var(--text-primary)}
-.pc-meta .badge::before{content:"✓"}
-.pc-step:not(.is-done) .badge,.pc-step:not(.is-cur) .pc-meta b{display:none}
-.pc-step h2{margin:0;font:650 19px/1.3 var(--font-text);letter-spacing:-.01em}
-.pc-step dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:2px 0 0;font-size:15px}
-.pc-step dt{padding-top:2px;font:600 12.5px var(--font-lab);color:var(--text-secondary)}
-.pc-step dd{margin:0}
-:is(.pc-res,.mm-more ul){display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
-:is(.pc-res,.mm-more) a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--background);font-size:var(--fs-small);text-decoration:none}
-:is(.pc-res,.mm-more) a:hover{border-color:var(--text-primary)}
-.pc-check{margin-top:6px;padding-top:8px;border-top:1px solid var(--divider)}
-.pc-end{margin:var(--space-4) 0 0 64px;padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius)}
-.pc-end p{margin:0 0 var(--space-3)}
-.pc-end .btns{margin:0}
-.pc-mark[aria-pressed=true]{border-color:var(--text-primary)}
-@media(min-width:1024px){.pc-page{grid-template-columns:280px minmax(0,1fr);gap:var(--space-7);align-items:start}.pc-side{position:sticky;top:92px}}
-@media(max-width:767px){.pc-step{padding-left:52px}.pc-num{width:34px;height:34px;font-size:13.5px}.pc-step::after{left:16px;top:34px}.pc-res a{width:100%}.pc-end{margin-left:0}}
-/* l’encart suit les piliers (qui gardent --sec-y en bas) et précède « Par où commencer ? » : pas de marge en plus */
-.pc-band-s{padding:0}
-.pc-band{display:flex;align-items:center;gap:var(--s4);padding:var(--s5);border:1px solid var(--divider);border-top:2px solid var(--o,var(--divider));border-radius:var(--r);background:var(--ot,var(--card))}
-.pc-band .otag{margin-bottom:4px}
-.pc-band .ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);border:1px solid var(--line2);background:var(--card2,var(--card))}
-.pc-band .ico svg{width:22px;height:22px}
-.pc-band > div{flex:1}
-.pc-band p{margin:0;color:var(--mute)}
-.pc-band .pc-band-t{color:var(--ink);font-weight:600;font-size:18px;margin-bottom:4px}
-.pc-band-p{display:inline-block;margin-left:6px;font:500 var(--fs-xs,12px) var(--mono);color:var(--a1)}
-@media(max-width:640px){.pc-band{flex-direction:column;align-items:flex-start}}
-@media print{.pc-check,.pc-side,.pc-band-s,.pc-mark{display:none!important}.pc-step{break-inside:avoid}}
-
 /* fiches mémo (Découvrir) : liste en cartes, fiche à l'écran sous l'en-tête commun */
 .mm-list{padding:0;list-style:none}
-.hc h2{margin:0;font:650 20px/1.25 var(--font-text);letter-spacing:-.01em}
 .mm-how{margin-top:var(--space-5)}
 .mm-sub{margin:0 0 var(--space-3);font:500 var(--fs-small) var(--font-lab);color:var(--text-secondary)}
 .mm-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);margin:var(--space-5) 0 0}
@@ -199,20 +156,15 @@ ul.mm-warn li::before{content:"!";left:13px;top:.7em;width:18px;height:18px;box-
 @media screen{
 :root .kicker{font-family:var(--font-lab)}
 :root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}
-:root:not([data-theme=terminal]) .band .sec-h .kicker::before{color:var(--faint)}
+
 /* illustrations : un même cadre et une teinte assourdie, en attendant des schémas au trait */
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic){padding:0;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--bg2)}
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic) img{border-radius:0;box-shadow:none;filter:saturate(.45) sepia(.18)}
-:root:not([data-theme=terminal]) .card:hover .cover img{transform:none;filter:saturate(.8) sepia(.1)}
-/* orientation : Découvrir (orange), Comprendre (violet), Pratiquer (sarcelle) ; le libellé reste écrit et passe en gras */
-.hub a[href="#fiches"]{--o:var(--orient-decouvrir)}
-.hub a[href="#articles"],.hub a[href="#glossaire"],.more[href="#articles"]{--o:var(--orient-comprendre)}
-.hub a[href="#outils"],.hub a[href="#jeux"]{--o:var(--orient-pratiquer)}
-/* accueil (lot R5) : portes et à la une dans style.css ; ici le lien de destination Comprendre et le sommaire */
+.more[href="#articles"]{--o:var(--orient-comprendre)}
+
+/* lien de destination Comprendre */
 .more[href="#articles"]{color:var(--o);background-image:linear-gradient(var(--o),var(--o))}
-.hub ul{list-style:none;margin:var(--s6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.hub a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r-s);color:var(--ink);text-decoration:none;font-size:var(--fs-small)}
-.hub a:hover{border-color:var(--o,var(--text-primary));color:var(--ink)}
-.hub small{color:var(--o,var(--text-secondary));font:600 var(--fs-lab) var(--font-lab)}
 }
 /* === fin d'Atelier === */
+/* parcours à l'impression (lot F4 : écran dans v2/coque.css) */
+@media print{.pc-check,.pc-side,.pc-mark{display:none!important}.pc-step{break-inside:avoid}}
