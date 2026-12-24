@@ -1,0 +1,101 @@
+# ROADMAP — refonte V3 « Comprendre la cyber »
+
+24 décembre 2026. Branche `redesign/experience-v3` (base `refonte-v2` @ `20d0955`, décision V3-01). Huit lots, dans l'ordre de la mission. Le constat de départ est dans [`AUDIT-V3.md`](AUDIT-V3.md), les choix dans [`DECISIONS.md`](DECISIONS.md), l'état dans [`PROGRESS.md`](PROGRESS.md), les références dans [`BENCHMARK.md`](BENCHMARK.md).
+
+Rien n'est fusionné ni publié sans validation du propriétaire (V3-11).
+
+## Définition commune de « fini » (lots 2 à 8)
+
+Un lot n'est fini que si **tout** ce qui suit est vrai et écrit dans `PROGRESS.md` :
+
+1. **Captures réelles** de chaque page du périmètre, prises dans un vrai navigateur (pas jsdom) : mobile (360 × 740 et 390 × 844), tablette (768 × 1024), ordinateur (1280 × 800 et 1440 × 900) ; en **clair et en sombre** ; en français, plus un échantillon en anglais. Chemins des captures notés. Sans navigateur réel, le lot reste « en attente de revue visuelle », jamais « fini ».
+2. **WCAG 2.2 AA** : contrastes calculés sur les jetons (texte ≥ 4,5:1, grand texte et composants ≥ 3:1) dans les deux thèmes ; focus visible et non masqué par la barre collante (2.4.11) ; cibles ≥ 24 px (2.5.8 ; le projet vise 44 px, 48 px pour les actions de jeu) ; aucune action qui n'existe qu'en glisser (2.5.7) ; aide au même endroit sur chaque page (3.2.6) ; pas de saisie redondante (3.3.7) ; information jamais portée par la couleur seule ; un seul `h1`, titres sans saut ; navigation complète au clavier ; mouvement réduit respecté ; contrôle au lecteur d'écran sur au moins une page par gabarit.
+3. **Core Web Vitals mesurés** (LCP, CLS, INP) sur les pages du périmètre, dans un navigateur réel, avec l'outil, le profil d'appareil et de réseau, et la date ; **aucun chiffre estimé ou inventé** (V3-09). Cible : LCP ≤ 2,5 s, CLS ≤ 0,1, INP ≤ 200 ms au profil mobile choisi. Non mesurable = écrit « non mesuré » et le lot n'est pas fini.
+4. **Poids** mesurés par la méthode de `qa/f7-check.mjs` (gzip niveau 9), polices et images à part ; aucune page plus lourde à l'ouverture qu'au lot précédent sans raison écrite ; accueil ≤ 91,7 Ko gzip (code, aujourd'hui).
+5. **Tests verts** : `bash qa/all.sh` passe, contrôles de forme remplacés selon V3-10 et notés ; nouveau contrôle du lot ajouté à `qa/all.sh`.
+6. **Calculs et mécaniques inchangés** : tests unitaires de `tests/` et contrôles d'identité des calculs (`qa/f6-check.mjs`, `qa/lot0-check.mjs`, `qa/cas-check.mjs`…) verts ; aucun cœur de calcul modifié (V3-07).
+7. FR et EN complets ; aucune requête hors du site ; CSP inchangée ; toute clé de stockage nouvelle décrite dans Confidentialité.
+8. Textes cyber relus par le CISO ; pages statiques régénérées (`node tools/static/build.mjs`) et sortie reproductible.
+
+---
+
+## Lot 1 — Audit et benchmark *(en cours)*
+
+- **Périmètre** : tout le site (67 routes), sans changement de code. Livrables : `AUDIT-V3.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` (ce lot, rôle Architecte / Frontend / QA) et `BENCHMARK.md` (Recherche / Direction artistique).
+- **Dépendances** : aucune.
+- **Fini quand** : les cinq documents sont sur la branche, `bash qa/all.sh` est vert sur la base, les questions au propriétaire sont posées (`PROGRESS.md`, « Questions ouvertes »).
+
+## Lot 2 — Fondations visuelles
+
+- **Périmètre** :
+  - jetons V3 dans `v2/tokens.css` (valeurs remplacées, rôles gardés, V3-05) : palette ivoire / encre / bleu à tester, variante sombre du bleu, accents par univers (Comprendre / Pratiquer) sur le mécanisme `data-space`, statuts, focus ; typographie (P-4), échelle, espacements, rayons, élévations, durées ;
+  - thèmes : Clair (défaut), Sombre, Auto ; décision sur Terminal et Contraste élevé (P-1) ; `theme.js` et `theme-color` alignés ;
+  - **une seule bibliothèque de composants** (V3-06) : bouton, lien d'action, carte, puce, badge, champ, onglets, accordéon, verdict, états vide / chargement / erreur, fil d'Ariane, pagination « Précédent / Suivant » ;
+  - icônes (jeu unique de traits) et style d'illustration ; suppression des illustrations mortes (P-2) ;
+  - page `#kit` refaite en vitrine du système ; `DESIGN-SYSTEM.md` ;
+  - outillage : moyen de capture et de mesure CWV (Q2), contrôle `qa/v3-l2-check.mjs` (valeurs hors jeton refusées, contrastes des deux thèmes), version lue dans `index.html` par les contrôles (V3-10).
+- **Composants touchés** : `v2/tokens.css`, `v2/composants.css`, `v2/kit.js`, `v2/kit.css`, `theme.js`, `app.js` (`TH_COLOR`), `qa/f1-check.mjs`.
+- **Dépendances** : lot 1 ; réponses P-1 à P-4.
+- **Fini quand** : définition commune, appliquée à `#kit` et à 3 pages témoins non refondues (accueil, un article, un outil) pour vérifier que rien ne casse avec les nouvelles valeurs.
+
+## Lot 3 — Expérience globale
+
+- **Périmètre** : la coque et tout ce qui est sur chaque page.
+  - barre du haut (univers Comprendre / Pratiquer, Aide, recherche, FR / EN, thème), navigation mobile (tiroir, barre du bas), barre latérale ou filtre par thème (P-5), fil d'Ariane, « Contenu suivant » ;
+  - pied de page V3 (remplace `.foot` v1), fond décoratif v1 (`.bg`, `.bg-grid`, `.bg-glow`) et barre de lecture retirés ou refaits, bloc d'avis (`retours.css`) ;
+  - palette de recherche (`search.js`, `v2/palette.css`) ;
+  - transitions de page (V3-03 : règles `::view-transition-*` sorties de `style.css`) ;
+  - pages transverses v1 : `a-propos`, `contact`, `mentions-legales`, `confidentialite`, page introuvable et `404.html` ;
+  - même coque sur les pages statiques (`tools/static/build.mjs`, `static.css`).
+- **Routes** : toutes (coque) ; refonte complète de `a-propos`, `contact`, `mentions-legales`, `confidentialite`, 404.
+- **Dépendances** : lot 2.
+- **Fini quand** : définition commune sur ces 5 pages + la coque vue sur une page de chaque gabarit ; adresse de contact toujours au clic (`qa/email-check.mjs`) ; liste des clés de Confidentialité complète.
+
+## Lot 4 — Accueil et univers
+
+- **Périmètre** :
+  - `accueil` refait autour des deux univers (garder la proposition calculée « Par où commencer ? » et « Reprendre le parcours ») ;
+  - page d'univers **Comprendre** (articles et dossiers, parcours, fiches, glossaire) et page d'univers **Pratiquer** (outils, jeux et défis, simulations et labos), à partir des fiches F3 (`v2/fiches.js`) ; rangement « simulations et labos » à décider (proposition dans `AUDIT-V3.md` § 2.4) ;
+  - catalogues `articles`, `fiches`, `outils`, `jeux` refaits ; `jeux-pedagogiques`, `jeux-detente` gardés comme adresses (V3-08) ; nouvelles routes d'univers si retenues, avec alias ;
+  - `aide` (5 situations) et `debuter` alignés.
+- **Composants** : `app.js` (`home`), `v2/catalogue.js`, `v2/catalogue.css`, `v2/fiches.js` (éventuel champ « univers » ou « sous-famille »), `aide.js`, `parcours.js`, `v2/nav.js`.
+- **Dépendances** : lots 2 et 3.
+- **Fini quand** : définition commune ; l'accueil ne charge toujours aucun module à la demande ; poids de l'accueil ≤ 91,7 Ko gzip (code).
+
+## Lot 5 — Contenus (Comprendre)
+
+- **Périmètre** : gabarit d'article (F5 repris : en-tête, sommaire, encadrés, sources, quiz, liens), 16 articles, 6 fiches mémo et leur impression A4, glossaire (65 termes), parcours (8 étapes) ;
+  - **corps d'articles sortis de `data.js` et `data-en.js`** (−27,2 Ko gzip sur chaque page hors article ; durées calculées au build, recherche servie autrement) ;
+  - quiz et glossaire chargés après l'affichage de l'article (budget « démarrage + 45 Ko » dépassé de 22 Ko aujourd'hui) ;
+  - réserves CISO restantes (sources KEV / EPSS à rouvrir, verrouillage du téléphone) ; cohérence des 8 gestes « Compte piraté » gardée.
+- **Composants** : `article.js`, `v2/article.css`, `v2/lire.css`, `memo.js`, `v2/fiche.css`, `glossaire.js`, `glossaire-art.js`, `parcours.js`, `data.js`, `data-en.js`, `extras.js`, `quiz.js`, `search.js`, `tools/static/build.mjs`.
+- **Dépendances** : lots 2 à 4.
+- **Fini quand** : définition commune ; textes identiques aux données (`qa/f5-check.mjs`) ; quiz et sources intacts.
+
+## Lot 6 — Outils (Pratiquer)
+
+- **Périmètre** : gabarit d'outil V3 (repris de `CY.tpage`) et les **12 outils** ; zones intérieures encore v1 refaites sur la bibliothèque V3 : `outil-mdp`, `outil-labo`, `outil-entetes`, `outil-email`, `outil-radiographie`, `outil-risques`, `outil-diagnostic`, `outil-plan`, `outil-3d` (feuilles `outil-mdp.css`, `tool-*.css`, `diagnostic.css`, `outil-3d.css`, `anim-*.css`) ; visuel V3 pour `outil-vulns`, `outil-hygiene`, `outil-recuperation` ; aperçus `images/resultat/`.
+- **Préalable** : tests unitaires des cœurs d'`tool-email.js`, `diagnostic.js`, `tool-plan.js` qui figent leurs résultats actuels (V3-07), ajoutés **avant** toute retouche.
+- **Dépendances** : lots 2 et 3 (4 pour le catalogue).
+- **Fini quand** : définition commune ; résultats identiques sur les jeux d'essai (`tests/*`, `qa/f6-check.mjs` 648 combinaisons, `qa/lot0-check.mjs`) ; 3D toujours au clic.
+
+## Lot 7 — Jeux (Pratiquer)
+
+- **Périmètre** : gabarit de jeu V3 (repris de `CY.gpage` / `CY.gend`) et les **18 jeux** ; zones intérieures v1 refaites (14 feuilles `game-*.css`, `games.js`) ; simulations (`jeu-attaque`, `jeu-triage`, `jeu-fraude`, `jeu-verifier`, `jeu-ia`, `jeu-config`) présentées comme telles ; mots mêlés lisibles sur mobile (EXP-15).
+- **Dépendances** : lots 2 et 3 (4 pour le catalogue).
+- **Fini quand** : définition commune ; mécaniques inchangées (`tests/triage`, `tests/pixels`, `qa/cas-check.mjs`, `qa/f7-check.mjs` : défi par lien, code de la fraude, mot du jour) ; actions de jeu ≥ 48 px.
+
+## Lot 8 — Finition
+
+- **Périmètre** :
+  - retrait de la couche v1 : `tokens.css`, alias de `style.css`, `ui.css`, partie écran de `pro.css` (garder l'impression des fiches) une fois les 27 feuilles migrées ;
+  - service worker : précache ≤ accueil, modules mis en cache à la première ouverture, `saveData` respecté (TECH-04) ; noms de fichiers à empreinte si retenu (TECH-21) ;
+  - CSP : retrait de `'unsafe-inline'` en `style-src` si les 24 `style=` sont remplacés (TECH-16) ;
+  - audit WCAG 2.2 AA complet et CWV mesurés sur toutes les routes ; pages statiques, `sitemap.xml`, flux ; documentation (`ARCHITECTURE.md`, `DESIGN-SYSTEM.md`) ;
+  - préparation de la bascule (aperçu puis mise en ligne) **seulement sur validation écrite**.
+- **Dépendances** : lots 2 à 7.
+- **Fini quand** : définition commune sur les 67 routes ; plus aucune référence aux alias v1 ; `bash qa/all.sh` vert ; retour arrière en une commande documenté.
+
+## Ordre et parallélisme
+
+1 → 2 → 3 → 4, puis 5, 6 et 7 peuvent avancer en parallèle (gabarits indépendants), puis 8. Les tests des cœurs d'email, diagnostic et plan (préalable du lot 6) peuvent être écrits dès le lot 2, car ils ne touchent pas au visuel.
