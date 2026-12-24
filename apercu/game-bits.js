@@ -6,13 +6,13 @@
    local. Jeu original, sans dépendance, rien n'est envoyé.
    ========================================================= */
 {
-const {$, store, head} = CY;
+const {$, store} = CY;
 const L = () => CY.LANG;
 const BK = 'cyber-bits', DUR = 60, W = [128, 64, 32, 16, 8, 4, 2, 1];
 const T = {
  fr: {
-  back:'← Tous les jeux', kK:'Détente', kT:'Bits à bits',
-  kL:'Un nombre cible s’affiche en décimal : basculez les huit interrupteurs pour écrire le même nombre en binaire. Le mode Zen se joue sans chrono, le mode Chrono vous laisse 60 secondes pour battre votre record.',
+  kT:'Bits à bits',
+  kL:'Basculez les huit interrupteurs pour écrire en binaire le nombre affiché. Le mode Zen se joue sans chrono, le mode Chrono en 60 secondes.',
   mode:'Mode', modes:[['zen','Zen : sans chrono'],['chrono','Chrono : 60 secondes']], again:'Nouvelle partie',
   target:'Cible', value:'Valeur', solved:'Trouvées', time:'Temps', best:'Record chrono', noTime:'Sans limite',
   board:'Les huit bits, du poids fort au poids faible', state:on => on ? 'allumé' : 'éteint', bit:(w, on) => `Bit ${w}, ${on ? 'allumé' : 'éteint'}`,
@@ -25,24 +25,11 @@ const T = {
   left:s => `Plus que ${s} secondes.`,
   over:(n, rec) => `Temps écoulé : ${n} cible${n > 1 ? 's' : ''} trouvée${n > 1 ? 's' : ''}.${rec ? ' Nouveau record !' : ''}`
  },
- en: {
-  back:'← All games', kK:'Just for fun', kT:'Bit by bit',
-  kL:'A target number appears in decimal: flip the eight switches to write the same number in binary. Zen mode has no clock, while Chrono mode gives you 60 seconds to beat your record.',
-  mode:'Mode', modes:[['zen','Zen: no clock'],['chrono','Chrono: 60 seconds']], again:'New game',
-  target:'Target', value:'Value', solved:'Solved', time:'Time', best:'Chrono record', noTime:'No limit',
-  board:'The eight bits, from most to least significant', state:on => on ? 'on' : 'off', bit:(w, on) => `Bit ${w}, ${on ? 'on' : 'off'}`,
-  keys:'Keyboard: Tab moves from one bit to the next, Space or Enter flips it. When the game has focus, keys 1 to 8 also flip the bits from left to right.',
-  edu:'Did you know? An IPv4 address such as 192.168.1.10 is made of four bytes like this one: 8 bits each, so a number from 0 to 255. Hexadecimal (0x…) groups the bits by four.',
-  zen:n => `Zen mode, no clock. Target: ${n}.`,
-  chrono:n => `Chrono mode: 60 seconds, the clock starts at your first flip. Target: ${n}.`,
-  go:'Clock started: 60 seconds.',
-  ok:(n, b, nx) => `Solved: ${n} is ${b} in binary. Next target: ${nx}.`,
-  left:s => `${s} seconds left.`,
-  over:(n, rec) => `Time is up: ${n} target${n > 1 ? 's' : ''} solved.${rec ? ' New record!' : ''}`
- }
+ get en(){ const x = CY.ENG && CY.ENG.bits; return x && x.T || this.fr; }
 };
 const g = k => T[L()][k];
-const page = body => head(g('kK'), g('kT'), g('kL'), 'jeu-bits') + `<div class="wrap game-wrap" style="padding-bottom:56px"><p><a class="back" href="#jeux">${g('back')}</a></p>${body}</div>`;
+/* lot F7 : gabarit unique des jeux (v2/jeu.js) */
+const page = body => CY.gpage('jeu-bits', g('kT'), g('kL'), `<div class="wrap game-wrap">${body}</div>`);
 const bin = n => n.toString(2).padStart(8, '0').replace(/^(\d{4})/, '$1 ');
 const hex = n => '0x' + n.toString(16).toUpperCase().padStart(2, '0');
 
@@ -115,6 +102,7 @@ function finish(){
   const had = document.activeElement && document.activeElement.closest && document.activeElement.closest('#bits-board');
   draw();
   B.msg = () => g('over')(B.solved, B.rec); say(B.msg());
+  CY.gend({s: B.solved, msg: g('over')(B.solved, B.rec), again: '#bits-new'});
   if (had){ const n = $('#bits-new'); if (n) n.focus(); }
 }
 function flip(i){

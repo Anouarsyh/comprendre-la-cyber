@@ -78,7 +78,7 @@ const link = (k, x) => x ? `<li><a href="${x.href}"><small>${tx(k)}</small> ${es
 const FICHES = () => (CY.FICHES || []).filter(id => id.startsWith('fiche-')).map(id => [id, (CY.FICHE(id) || {}).t]).filter(x => x[1]);
 function view(){
   const S = SIT.map(sit), F = FICHES(), fm = CY.FICHE ? (CY.FICHE('fiche-faux-message') || {}).t : '';
-  return `<div class="v2 c-ai" data-space="principal"><header class="c-ai-hd">${CY.crumbs(tx('t'))}<p class="c-ai-k">${esc(tx('k'))}</p><h1 class="c-ai-h1">${esc(tx('t'))}</h1><p class="c-ai-l">${esc(tx('l'))}</p></header>
+  return `<div class="v2 c-ai" data-univers="comprendre"><header class="c-ai-hd">${CY.crumbs(tx('t'))}<p class="c-ai-k">${esc(tx('k'))}</p><h1 class="c-ai-h1">${esc(tx('t'))}</h1><p class="c-ai-l">${esc(tx('l'))}</p></header>
    <ol class="c-ai-list">${S.map(x => `<li><details class="c-ai-s" id="${x.id}"><summary><h2 class="c-ai-t">${esc(x.t)}</h2><span class="c-ai-n">${esc(tx('n')(x.g.length))}</span></summary>
     <div class="c-ai-b">${x.pre ? `<p class="c-ai-pre"><b>${esc(x.pre[0])}</b> ${esc(x.pre[1])}</p>` : ''}<ol class="c-ai-g">${x.g.map(([b, r]) => `<li>${b ? `<b>${esc(b)}</b>` : ''}${esc(r)}</li>`).join('')}</ol>
     <p class="c-ai-src">${esc(tx('src'))}</p><ul class="c-ai-go">${link('fiche', x.f)}${link('art', x.a)}</ul></div></details></li>`).join('')}</ol>

@@ -1,0 +1,24 @@
+/* v3/visuels.css · Refonte V3, lot 4 : illustrations au trait (couleurs des jetons : elles suivent le thème et l'univers), tracé
+   à l'arrivée, cartes d'outil et de jeu des aperçus. Chargée avec v3/visuels.js : après l'affichage de l'accueil, avec #comprendre
+   et #pratiquer. Charte : docs/redesign/DESIGN-SYSTEM.md § 8 et 9 */
+.v3 .cc-ill { inline-size: 100%; block-size: auto; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.v3 .il-t { stroke: var(--text); }
+.v3 .il-d { opacity: .45; }
+.v3 .il-a { stroke: var(--u-accent); }
+.v3 .il-p { fill: var(--u-accent); }
+.v3 .il-f { fill: var(--u-2); }
+.v3 .il-ft { stroke: var(--u-2); }
+.v3 .il-s { fill: var(--surface); }
+.v3 .il-o { stroke: var(--on-accent); }
+.v3 .il-m { fill: var(--text); stroke: none; font: 13px var(--font-mono); }
+.v3 .cc-ill .cc-trace { --long: 1; }
+.v3 .cc-apparait { animation: cc-paraitre var(--d-entree) var(--ease-sortie) both; animation-delay: calc(var(--i, 0) * var(--d-decalage)); }
+@keyframes cc-paraitre { from { opacity: 0; } }
+.v3 .cc-mode { justify-self: start; padding: var(--sp-05) var(--sp-1); border: var(--trait) solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--text-2); font-size: var(--fs-legende); font-weight: var(--fw-gras); }
+.v3 .cc-mode:not([data-mode="solo"]) { border-color: var(--u-accent); color: var(--u-accent-texte); }
+.v3 .cc-card-outil__pied .cc-meta { color: var(--text-2); }
+.v3 .cc-card-outil__apercu { aspect-ratio: 5 / 2; }
+.v3 .cc-acc-apercus { display: grid; gap: var(--sp-bloc); }
+@media (min-width: 768px) and (max-width: 1023px) { .v3 .cc-acc-apercus .cc-grid--3 > :last-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .v3 :is(.cc-apparait, .cc-ill .cc-trace) { animation: none !important; } }
+@media (forced-colors: active) { .v3 .cc-mode { border-color: CanvasText; } }

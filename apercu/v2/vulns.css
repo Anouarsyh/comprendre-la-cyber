@@ -62,3 +62,5 @@
 }
 @media (forced-colors: active) { .v2 .c-vx-o input:checked + span { border-color: Highlight; } .v2 :is(.c-vx-o span, .c-vx-build, .c-vx-copy, .c-vx-q2, .c-vx-bar) { border-color: CanvasText; } }
 @media print { .v2 :is(.c-vx-bar, .c-vx-demo, .c-vx-build, .c-vx-copy .btns) { display: none; } }
+/* lot F7 : étapes après le palier (EPSS, plancher, urgence), flèche décorative */
+.v2 .c-t6-eq .c-t6-to { display: inline; color: var(--text-2); }

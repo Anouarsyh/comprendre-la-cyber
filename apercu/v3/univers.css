@@ -1,0 +1,65 @@
+/* v3/univers.css · Refonte V3, lot 4 : pages d'entrée des univers #comprendre (éditoriale) et #pratiquer (interactive), chargée avec
+   v3/univers.js. Illustrations et cartes : v3/visuels.css ; tête de section : v3/accueil.css. Valeurs : v3/tokens.css */
+.v3 .cc-u-bandeau { padding-block: var(--sp-4) var(--sp-6); background: var(--u-teinte); }
+.v3 .cc-u-bandeau__in { display: grid; gap: var(--sp-4); align-items: end; }
+.v3 .cc-u-bandeau__ill { inline-size: 100%; max-inline-size: 260px; }
+.v3 .cc-u-corps { display: grid; gap: var(--sp-section); padding-block: var(--sp-bloc) 0; }
+.v3 .cc-u-sec { min-inline-size: 0; }
+.v3 .cc-u-outils { display: grid; gap: var(--sp-2); padding-block: var(--sp-3); border-block: var(--trait) solid var(--line); }
+.v3 .cc-u-q { display: grid; gap: var(--sp-05); max-inline-size: 28rem; font-weight: var(--fw-gras); }
+.v3 .cc-u-q input { min-block-size: var(--h-ctl); padding: var(--sp-1) var(--sp-2); border: var(--trait) solid var(--line-strong); border-radius: var(--r-ctl); background: var(--surface); font-weight: var(--fw-texte); }
+.v3 .cc-u-q input::placeholder { color: var(--text-3); opacity: 1; }
+.v3 .cc-u-q input:focus-visible { border-color: var(--focus); }
+.v3 .cc-u-n { color: var(--text-2); font-size: var(--fs-meta); }
+.v3 .cc-u-vide { margin-block-start: var(--sp-3); padding: var(--sp-3); border: var(--trait) dashed var(--line-strong); border-radius: var(--r-surface); color: var(--text-2); }
+.v3 .cc-u-une .cc-card-edito__fig { aspect-ratio: 8 / 5; }
+.v3 .cc-u-index li, .v3 .cc-u-lignes li { position: relative; display: grid; gap: var(--sp-1) var(--sp-3); padding-block: var(--sp-3); border-block-start: var(--trait) solid var(--line); }
+.v3 :is(.cc-u-index, .cc-u-lignes) li:first-child { border-block-start-color: var(--text); }
+.v3 .cc-u-index__n { font-family: var(--font-titre); font-size: 1.75rem; line-height: 1; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.v3 .cc-u-index__corps { display: grid; gap: var(--sp-05); min-inline-size: 0; }
+.v3 .cc-u-index__t { font-family: var(--font-titre); font-weight: 400; font-size: clamp(1.375rem, 1.25rem + .6vw, 1.75rem); line-height: 1.15; }
+.v3 :is(.cc-u-index__t, .cc-u-lignes h3) a { color: var(--text); text-decoration: none; }
+.v3 :is(.cc-u-index__t, .cc-u-lignes h3) a::after { content: ""; position: absolute; inset: 0; }
+.v3 :is(.cc-u-index, .cc-u-lignes) li:hover :is(h3) a { text-decoration: underline; text-decoration-thickness: var(--trait); text-underline-offset: .15em; }
+.v3 :is(.cc-u-index, .cc-u-lignes) li:focus-within { outline: var(--focus-w) solid var(--focus); outline-offset: var(--sp-05); }
+.v3 :is(.cc-u-index, .cc-u-lignes) a:focus-visible { outline: none; }
+.v3 :is(.cc-u-index__c, .cc-u-lignes p:not(.cc-label, .cc-meta)) { color: var(--text-2); max-inline-size: 64ch; }
+.v3 .cc-u-lignes h3 { font-size: var(--fs-carte); }
+.v3 .cc-u-parcours { display: grid; gap: var(--sp-3); align-items: center; padding: var(--sp-4) var(--sp-3); border-radius: var(--r-surface); background: var(--u-surface); }
+.v3 .cc-u-fiches { display: grid; gap: var(--sp-4) var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.v3 .cc-u-fiches li { position: relative; isolation: isolate; }
+.v3 .cc-u-fiches li::before { content: ""; position: absolute; inset: 0; z-index: -1; border: var(--trait) solid var(--line-strong); background: var(--u-surface); transform: translate(var(--sp-05), var(--sp-05)) rotate(1.5deg); transition: transform var(--d-court) var(--ease-sortie); }
+.v3 .cc-u-fiches li:hover::before { transform: translate(var(--sp-1), var(--sp-1)) rotate(3deg); }
+.v3 .cc-u-feuille { display: grid; gap: var(--sp-1); align-content: start; block-size: 100%; min-block-size: 12rem; padding: var(--sp-3); border: var(--trait) solid var(--line-strong); background: var(--surface); color: var(--text); text-decoration: none; }
+.v3 .cc-u-feuille strong { font-family: var(--font-titre); font-weight: 400; font-size: 1.5rem; line-height: 1.15; text-wrap: balance; }
+.v3 .cc-u-feuille > span:not(.cc-label, .cc-meta) { color: var(--text-2); font-size: var(--fs-meta); }
+.v3 .cc-u-feuille .cc-meta { margin-block-start: auto; padding-block-start: var(--sp-1); border-block-start: var(--trait) dashed var(--line); }
+.v3 .cc-u-feuille:hover strong { text-decoration: underline; text-decoration-thickness: var(--trait); }
+.v3 .cc-u-glossaire { display: grid; gap: var(--sp-2); padding-block: var(--sp-4); border-block: var(--trait) solid var(--line); }
+.v3 .cc-u-mots { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); font-family: var(--font-titre); font-size: 1.625rem; }
+.v3 .cc-u-mots a { display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text); text-decoration-color: var(--u-accent); text-underline-offset: .2em; }
+.v3 :is(.cc-u-phares, .cc-u-grille) { display: grid; gap: var(--sp-3); }
+.v3 .cc-u-phares { margin-block-end: var(--sp-bloc); }
+.v3 .cc-u-phares li { display: grid; gap: var(--sp-1); align-content: start; }
+.v3 .cc-u-phares .cc-card-outil__apercu { padding: var(--sp-4); }
+.v3 .cc-u-grille { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.v3 .cc-u-grille .cc-card-outil, .v3 .cc-u-grille li { block-size: 100%; }
+.v3 .cc-u-sims { padding: var(--sp-bloc) var(--sp-3); border-radius: var(--r-surface); background: var(--u-teinte); }
+.v3 #p-jeux .cc-grid { margin-block-end: var(--sp-bloc); }
+@media (min-width: 768px) {
+  .v3 .cc-u-bandeau__ill { max-inline-size: 340px; }
+  .v3 .cc-u-index li { grid-template-columns: 3.5rem minmax(0, 1fr) 12.5rem; align-items: baseline; }
+  .v3 .cc-u-lignes li { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .v3 .cc-u-phares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v3 .cc-u-sims { padding-inline: var(--sp-5); }
+}
+@media (min-width: 1024px) {
+  .v3 .cc-u-bandeau { padding-block: var(--sp-6) var(--sp-8); }
+  .v3 .cc-u-bandeau__in { grid-template-columns: 7fr 5fr; }
+  .v3 .cc-u-bandeau__ill { justify-self: end; max-inline-size: 440px; }
+  .v3 .cc-u-parcours { grid-template-columns: minmax(0, 1fr) 17.5rem auto; padding-inline: var(--sp-5); }
+  .v3 .cc-u-outils { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); align-items: end; }
+  .v3 .cc-u-outils > :not(.cc-u-q) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .v3 .cc-u-fiches li::before { transition: none; } }
+@media (forced-colors: active) { .v3 :is(.cc-u-parcours, .cc-u-sims) { border: var(--trait) solid CanvasText; } }

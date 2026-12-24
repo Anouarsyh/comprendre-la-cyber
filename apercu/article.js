@@ -116,7 +116,7 @@ function view(slug){
   const rel = (CY.REL ? CY.REL(id) : []).map(card).filter(Boolean);
   const all = A.map(y => 'article-' + y.slug), th = f ? f.th : '', same = th ? all.filter(j => CY.themeOf(j) === th) : [], seq = same.length > 1 ? same : all, j = seq.indexOf(id), m = seq.length;
   const pv = CY.item(seq[(j + m - 1) % m]), nx = CY.item(seq[(j + 1) % m]);
-  return `<div class="v2 c-ar" data-space="principal">
+  return `<div class="v2 c-ar" data-univers="comprendre">
   <header class="c-ar-hd">${CY.crumbs(a.titre)}
    <ul class="c-ar-meta" aria-label="${esc(s('meta'))}">${meta}</ul>
    <h1 class="c-ar-h1" id="ar-t">${esc(a.titre)}</h1><p class="c-ar-chapo chapo">${esc(a.chapo)}</p>

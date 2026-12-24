@@ -79,7 +79,7 @@ function sheetView(slug){
     ? `<ol class="mm-items" start="${n + 1}">${items.map(v => `<li><span class="mm-no" aria-hidden="true">${++n}</span>${esc(typo(v))}</li>`).join('')}</ol>`
     : `<ul class="mm-items${flag === 'warn' ? ' mm-warn' : ''}">${items.map(v => `<li>${flag === 'warn' ? '<span class="mm-ic" aria-hidden="true">!</span>' : ''}${esc(typo(v))}</li>`).join('')}</ul>`;
   const meta = f ? [`<li class="c-ar-fmt">${esc(CY.FMT(id))}</li>`, `<li>${esc(CY.t('TH')[f.th])}</li>`, `<li>${esc(CY.LV(f.lv))}</li>`, CY.durTxt(id) ? `<li>${esc(CY.durTxt(id))}</li>` : ''].join('') : '';
-  return `<div class="v2 c-mm" data-space="principal"><article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
+  return `<div class="v2 c-mm" data-univers="comprendre"><article class="mm-fiche${x.ordered ? ' is-ordered' : ''}" aria-labelledby="mm-title">
   <header class="c-ar-hd mm-top">${CY.crumbs(typo(x.t))}
    <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>
    ${meta ? `<ul class="c-ar-meta">${meta}</ul>` : ''}

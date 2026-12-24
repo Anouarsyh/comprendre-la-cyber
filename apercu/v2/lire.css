@@ -77,3 +77,4 @@
 /* ---------- couleurs forcées, impression ---------- */
 @media (forced-colors: active) { .v2 :is(.c-ar-meta li, .c-gl-e, .c-gl-chip, .c-gl-idx a) { border-color: CanvasText; } }
 @media print { .v2 :is(.c-gl-f, .c-gl-idx) { display: none; } }
+@media print { :is(.v2, body) :is(.gl-idx, .gl-tools, .gl-pop) { display: none; } }

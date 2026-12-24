@@ -1,0 +1,49 @@
+/* v2/entrees.css · en-tête commun des pages Aide et Débuter, et page Débuter (parcours) ; sortie de v2/coque.css au lot 3 de la V3 pour alléger le démarrage (chargée avec aide.js et parcours.js). Jetons : alias de v2/tokens.css. */
+.v2:is(.c-ai, .c-pc) { max-width: var(--page-max); margin: var(--s-0) auto; padding: var(--s-24) var(--s-24) var(--s-64); color: var(--text); }
+.v2 :is(.c-ai-hd, .c-pc-hd) { display: grid; gap: var(--s-8); margin-bottom: var(--s-24); }
+.v2 :is(.c-ai-k, .c-pc-k) { margin: var(--s-0); font-size: var(--fs-13); font-weight: var(--fw-gras); color: var(--accent); }
+.v2 :is(.c-ai-h1, .c-pc-h1) { margin: var(--s-0); font-family: var(--font-titre); font-weight: var(--fw-normal); font-size: var(--fs-32); line-height: var(--lh-titre); letter-spacing: normal; color: var(--text); text-wrap: balance; }
+.v2 :is(.c-ai-l, .c-pc-l) { margin: var(--s-0); max-width: 62ch; font-size: var(--fs-17); line-height: var(--lh-lecture); color: var(--text-2); text-wrap: pretty; }
+.v2 .c-pc-g { display: grid; gap: var(--s-24); }
+.v2 .c-pc-p { display: grid; gap: var(--s-16); padding: var(--s-24); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .c-pc-p p { margin: var(--s-0); }
+.v2 .c-pc-ph { margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-14); font-weight: var(--fw-gras); letter-spacing: normal; color: var(--text-2); }
+.v2 .c-pc-p .pc-count { font-size: var(--fs-16); font-weight: var(--fw-gras); color: var(--text); }
+.v2 .pc-bar { height: 8px; border-radius: var(--r-pill); background: var(--bg-3); overflow: hidden; }
+.v2 .pc-bar i { display: block; height: 100%; background: var(--accent); transition: width var(--t-moyen) var(--ease); }
+.v2 .c-pc-go .c-cta { width: 100%; }
+.v2 .c-pc-p .c-pc-priv { font-size: var(--fs-13); color: var(--text-2); }
+.v2 .c-pc-p .c-cta2 { justify-self: start; min-height: var(--cible); font-size: var(--fs-14); }
+.v2 .pc-steps { display: grid; gap: var(--s-16); }
+.v2 .c-pc-c { display: grid; gap: var(--s-8); padding: var(--s-24); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.v2 .is-cur .c-pc-c { border-color: var(--accent-line); box-shadow: var(--e-survol); }
+.v2 .pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-8); margin: var(--s-0); font-size: var(--fs-13); color: var(--text-2); }
+.v2 .pc-meta > span:nth-child(n+3):not(.c-pc-ok)::before { content: "·"; margin-right: var(--s-8); color: var(--text-3); }
+.v2 .pc-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border: var(--trait-fort) solid var(--accent); border-radius: var(--r-rond); color: var(--accent); font-size: var(--fs-14); font-weight: var(--fw-fort); }
+.v2 .is-done .pc-num { border-color: var(--accent-uni); background: var(--accent-uni); color: var(--on-accent); }
+.v2 .c-pc-ok { display: none; align-items: center; min-height: var(--h-badge); margin-left: auto; padding: var(--s-0) var(--s-8); border: var(--trait) solid var(--ok-line); border-radius: var(--r-pill); background: var(--ok-bg); color: var(--ok); font-size: var(--fs-12); font-weight: var(--fw-gras); }
+.v2 .is-done .c-pc-ok { display: inline-flex; }
+.v2 .c-pc-t { margin: var(--s-0); font-family: var(--font-ui); font-size: var(--fs-20); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; color: var(--text); }
+.v2 .c-pc-dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4) var(--s-16); margin: var(--s-0); font-size: var(--fs-16); line-height: var(--lh-ui); }
+.v2 .c-pc-dl dt { padding-top: var(--s-4); font-size: var(--fs-13); font-weight: var(--fw-gras); color: var(--text-2); }
+.v2 .c-pc-dl dd { margin: var(--s-0); }
+.v2 .pc-res { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.v2 .pc-res a { display: grid; gap: var(--s-4); min-height: var(--cible); padding: var(--s-8) var(--s-16); border: var(--trait) solid var(--line-2); border-radius: var(--r-ctl); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-gras); text-decoration: none; }
+.v2 .pc-res a:hover { border-color: var(--line-field); background: var(--bg-3); }
+.v2 .pc-check { display: flex; align-items: center; gap: var(--s-8); min-height: var(--cible); margin: var(--s-8) var(--s-0) var(--s-0); padding: var(--s-8) var(--s-0) var(--s-0); border-top: var(--trait) solid var(--line); font-size: var(--fs-14); font-weight: var(--fw-gras); color: var(--text); cursor: pointer; }
+.v2 .pc-check input { width: 20px; height: 20px; margin: var(--s-0); accent-color: var(--accent); }
+.v2 .c-pc-end { margin-top: var(--s-24); padding: var(--s-24); border: var(--trait) solid var(--ok-line); border-radius: var(--r); background: var(--ok-bg); }
+.v2 .c-pc-end p { margin: var(--s-0); color: var(--text); }
+.v2 .c-pc-ea { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-top: var(--s-16); }
+@media (min-width: 1024px) {
+  .v2 .c-pc-g { grid-template-columns: 280px minmax(0, 1fr); gap: var(--s-32); align-items: start; }
+  .v2 .c-pc-p { position: sticky; top: calc(var(--topbar-h) + var(--s-24)); }
+}
+@media (max-width: 767px) {
+  .v2:is(.c-ai, .c-pc) { padding: var(--s-16) var(--s-16) var(--s-48); }
+  .v2 :is(.c-ai-h1, .c-pc-h1) { font-size: var(--fs-24); }
+  .v2 :is(.c-ai-l, .c-pc-l) { font-size: var(--fs-16); line-height: var(--lh-ui); }
+  .v2 .c-pc-p { gap: var(--s-8); padding: var(--s-16); }
+  .v2 :is(.c-pc-c) { padding: var(--s-16); }
+  .v2 .c-pc-dl { grid-template-columns: 1fr; }
+}

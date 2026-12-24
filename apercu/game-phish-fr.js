@@ -1,0 +1,140 @@
+/* Jeu « Phishing ou pas ? » : textes et cas en français (lot F7 : une seule langue chargée, balise data-lang de index.html ; le code est dans
+   game-phish.js). Cas, explications et indices repris tels quels de game-phish.js et data-pratique.js (PHISH) : aucune donnée changée. */
+if (window.CY) (CY.PHX = CY.PHX || {}).fr = {
+PHISH: [
+ {de:'Banque Atlas <securite@banqueatlas-verification.example.net>', objet:'Action requise : votre compte sera suspendu sous 24 h', corps:'Bonjour,\n\nSuite à une activité inhabituelle, votre accès en ligne sera suspendu dans les 24 heures.\nPour éviter la suspension, confirmez vos identifiants ici : <span class="fake">banqueatlas-verification.example.net/connexion</span>\n\nService sécurité', pj:'', piege:true, why:['Le domaine n’est pas celui de la banque : il est rallongé avec « -verification ».','L’urgence (24 h) sert à vous faire agir sans réfléchir.','Une banque ne demande jamais vos identifiants par email.']},
+ {de:'Service RH <rh@entreprise.example>', objet:'Rappel : campagne des entretiens annuels', corps:'Bonjour à toutes et à tous,\n\nLa campagne des entretiens annuels se déroule jusqu’au 31 janvier. Vos managers vous proposeront un créneau.\nLe guide de l’entretien est disponible sur l’intranet habituel, rubrique Ressources humaines.\n\nL’équipe RH', pj:'', piege:false, why:['L’expéditeur est le domaine habituel de l’entreprise.','Aucune urgence, aucune donnée demandée, aucun lien à cliquer.','Il renvoie vers un outil que vous connaissez déjà.']},
+ {de:'ColisExpress <suivi@colisexpress-livraison.example.info>', objet:'Votre colis est bloqué : frais de douane de 12,90 €', corps:'Votre colis n° 7781-2209 est retenu au centre de tri.\nRéglez les frais de 12,90 € avant ce soir pour éviter son retour à l’expéditeur : <span class="fake">colisexpress-livraison.example.info/payer</span>', pj:'', piege:true, why:['Un petit montant rassure : le but est de récupérer votre numéro de carte.','Attendiez-vous vraiment un colis de ce transporteur ?','Le domaine ne correspond pas au site officiel du transporteur.']},
+ {de:'Karim, Directeur général <k.directeur.entreprise@mail-perso.example>', objet:'Urgent et confidentiel', corps:'Bonjour,\n\nJe suis en réunion et ne peux pas être joint. J’ai besoin que tu effectues un virement de 85 000 € aujourd’hui pour finaliser une acquisition. Le sujet est strictement confidentiel, n’en parle à personne.\nJe t’envoie les coordonnées bancaires dans un instant.', pj:'', piege:true, why:['C’est la « fraude au président » : autorité, urgence et secret.','L’adresse est une messagerie personnelle, pas celle de l’entreprise.','Toute demande de virement inhabituelle se vérifie par téléphone, avec un numéro connu.']},
+ {de:'CloudNote <no-reply@comptes.cloudnote.example>', objet:'Nouvelle connexion à votre compte', corps:'Nouvelle connexion détectée depuis Chrome sur Windows, Casablanca, aujourd’hui à 09:12.\n\nSi c’est vous, vous n’avez rien à faire.\nSinon, ouvrez l’application CloudNote et changez votre mot de passe depuis vos paramètres.', pj:'', piege:false, why:['Le message informe sans exiger d’action immédiate.','Il ne contient aucun lien : il vous renvoie vers l’application que vous utilisez déjà.','Le domaine correspond au service.']},
+ {de:'Partage de documents <partage@docs-cloudnote-share.example.com>', objet:'Facture_2026 a été partagée avec vous', corps:'Un document a été partagé avec vous.\nOuvrez la pièce jointe et connectez-vous avec votre adresse professionnelle pour le consulter.', pj:'Facture_2026.html', piege:true, why:['Une pièce jointe .html qui demande de « se connecter » est un faux formulaire de connexion.','Vous ne savez pas qui partage ce document.','Le domaine imite un service connu avec des mots ajoutés.']},
+ {de:'Support informatique <support-it@entreprlse.example>', objet:'Votre boîte mail est pleine à 98 %', corps:'Votre quota de messagerie est presque atteint. Les nouveaux messages seront refusés.\nValidez votre compte pour obtenir 5 Go supplémentaires : <span class="fake">entreprlse.example/quota</span>', pj:'', piege:true, why:['Regardez bien le domaine : « entreprlse » avec un L à la place du I.','Le support informatique ne demande pas de « valider » un compte par lien.','Le prétexte technique et la menace de perte de messages poussent à agir vite.']},
+ {de:'Club de lecture Médina <lettre@clubmedina.example>', objet:'Notre sélection de décembre', corps:'Bonjour,\n\nVoici les trois livres retenus ce mois-ci, avec les dates de nos prochaines rencontres.\n\nVous recevez cette lettre car vous êtes inscrit à notre club. Pour ne plus la recevoir, utilisez le lien de désinscription en bas de page.', pj:'', piege:false, why:['Une lettre d’information à laquelle vous êtes inscrit, au contenu attendu.','Aucune demande d’argent, d’identifiants ou d’action urgente.','Le lien de désinscription est un élément normal d’une lettre légitime.']}
+],
+TX: {
+  modeL:'Niveau', modes:{deb:'Débutant', pro:'Pro'},
+  modeD:{deb:'Vie de tous les jours : emails, SMS, QR codes et demandes de validation sur votre téléphone.', pro:'Au travail : consentement d’application, notifications de double authentification, fournisseurs, faux support et faux rappels.'},
+  kind:{mail:'Email', sms:'SMS', qr:'QR code', mfa:'Notification de double authentification', oauth:'Demande d’accès d’une application', chat:'Message instantané', page:'Page web'},
+  smsFrom:'SMS de', qrSees:'En le scannant, votre téléphone propose d’ouvrir :', ctx:'Contexte :',
+  mfaTitle:'Demande de connexion', mfaQ:'Est-ce vous qui essayez de vous connecter ?', mfaOk:'Approuver', mfaNo:'Refuser',
+  oaTitle:'Une application demande l’accès à votre compte', oaPub:'Éditeur', oaWants:'Elle pourra :', oaAllow:'Accepter', oaDeny:'Annuler',
+  fakeBtn:'(image : les boutons ne sont pas cliquables)',
+  wasPh:'c’était un piège', tip:'Bon réflexe :', clueSr:n => `Indice ${n}, surligné dans le message :`,
+  good:'Bon score. Relisez les explications des messages manqués.', end:n => `${n} messages, dont des SMS, un QR code et une demande de validation : les pièges ne passent pas que par l’email.`,
+  toPro:'Passer au niveau Pro', toDeb:'Revenir au niveau Débutant', xray:'Radiographier un email suspect',
+  src:'Sources : Cybermalveillance.gouv.fr (smishing, quishing), CISA (fatigue MFA, 2022 ; guide contre l’hameçonnage, 2023).',
+  of:(a, b, s) => `Message ${a} sur ${b} · score ${s}`,
+  th:'Entraînement par thème', ths:{all:'Tous les messages du niveau', mail:'Emails', sms:'SMS et messageries', qr:'QR codes', mfa:'Validations et demandes d’accès', page:'Pages web'}, thOf:n => `${n} messages, des deux niveaux`,
+  dest:'Où mène ce lien (adresse fictive) :', destH:'Le nom avant le premier « / » dit chez qui mène vraiment le lien : comparez-le à l’expéditeur.', link:'voir où mène ce lien', linkTip:'Touchez ou survolez un lien du message pour voir où il mène, sans l’ouvrir.',
+  errs:'Vos erreurs à rejouer', honest:'Repérer un faux message aide, mais la règle qui protège, c’est vérifier par un autre canal.',
+  defi:'Défier un ami', defiL:'Lien du défi, à envoyer à un ami', copy:'Copier le lien', copied:'Lien copié.', copyNo:'Copie automatique impossible : le lien est sélectionné, copiez-le avec Ctrl + C.',
+  defiIn:(s, n, m) => `Défi reçu : un ami a obtenu ${s} sur ${n} (${m}). À vous de jouer la même partie.`,
+  defiSafe:'Ce lien contient seulement le nom du jeu, la partie et ce score : aucun nom, rien d’autre, et rien n’est envoyé. Score non vérifié : c’est un défi amical.',
+  defiOut:h => `Avant d’ouvrir un lien de défi, vérifiez qu’il commence par ${h}.`, defiCmp:(a, b, n) => `Vous : ${a} sur ${n} · votre ami : ${b} sur ${n}.`, defiBad:'Ce lien de défi n’est pas valide : la partie habituelle commence.'
+},
+NEW: {
+  deb: [
+   {kind:'sms', de:'06 •• •• •• •• (numéro inconnu)', objet:'SMS reçu à 08:14', corps:'Livraison : votre colis n’a pas pu être remis. Des frais de réexpédition de 1,99 € sont à régler avant ce soir : <span class="fake">livraison-suivi.example.com/xk2</span>', piege:true,
+    why:['Un petit montant à payer par lien : le but est de récupérer votre numéro de carte, pas 1,99 €.','Le message vient d’un numéro de portable inconnu, sans nom de transporteur précis.','Un transporteur ne réclame pas de frais par SMS avec un lien raccourci ou inconnu : suivez le colis depuis le site ou l’application que vous connaissez.'],
+    tip:'En France, transférez ce SMS au 33700 (service gratuit), puis supprimez-le.'},
+   {kind:'qr', de:'Autocollant sur un parcmètre', objet:'« Payez sans monnaie : scannez ici »', corps:'Un autocollant « Paiement rapide » est collé sur le parcmètre, par-dessus les instructions habituelles.', url:'stationnement-paiement.example.net/ville', piege:true,
+    why:['De faux QR codes sont collés sur des parcmètres et des bornes de recharge pour mener à un faux site de paiement.','L’autocollant recouvre les instructions officielles : signe qu’il a été ajouté.','L’adresse affichée n’est pas celle de la commune ni de l’application de stationnement officielle.'],
+    tip:'Lisez l’adresse proposée avant de l’ouvrir. Au moindre doute, payez à la machine ou dans l’application officielle.'},
+   {kind:'mfa', de:'Application d’authentification CloudNote', objet:'Notification à 02:47', meta:[['Compte','vous@exemple.example'],['Lieu','Pays inconnu'],['Appareil','Navigateur inconnu'],['Demande','4e demande en 3 minutes']],
+    ctx:'Vous dormiez : vous n’avez essayé de vous connecter nulle part.', piege:true,
+    why:['Si vous n’êtes pas en train de vous connecter, la demande vient de quelqu’un d’autre : il a sans doute déjà votre mot de passe.','Plusieurs demandes à la suite, c’est la « fatigue MFA » : l’attaquant espère un « Approuver » par erreur ou par lassitude.','Refusez, puis changez votre mot de passe depuis l’application ou le site habituel.'],
+    tip:'Activez si possible la saisie d’un nombre affiché à l’écran (« number matching ») ou une clé d’accès : un simple « Approuver » ne suffit plus.'},
+   {kind:'sms', de:'Banque Atlas', objet:'SMS reçu à 19:02', corps:'Banque Atlas : un paiement de 849,00 € est en cours sur votre carte. Si vous n’en êtes pas à l’origine, appelez immédiatement notre service fraude au 0X XX XX XX XX (numéro masqué dans ce jeu).', piege:true,
+    why:['C’est le scénario du « faux conseiller » : le numéro mène à un escroc qui vous fera « annuler » la fraude… en validant ses opérations.','Le nom affiché d’un SMS peut être usurpé : il ne prouve pas que la banque l’a envoyé.','La peur d’une grosse dépense pousse à appeler sans vérifier.'],
+    tip:'Appelez le numéro au dos de votre carte ou passez par l’application de la banque. Votre banque ne vous demandera jamais de valider une opération pour en « annuler » une autre.'},
+   {kind:'sms', de:'CloudNote', objet:'SMS reçu à 10:31', corps:'CloudNote : votre code de connexion est 482913. Il expire dans 10 minutes. Ne le communiquez à personne : nous ne vous le demanderons jamais.', ctx:'Vous venez de taper votre mot de passe sur le site CloudNote, que vous avez ouvert vous-même.', piege:false,
+    why:['Vous attendiez ce code : vous venez de demander à vous connecter.','Il n’y a aucun lien, aucune demande d’argent, et le message rappelle de ne pas partager le code.','Si un jour vous recevez ce code sans l’avoir demandé, quelqu’un a votre mot de passe : changez-le.'],
+    tip:'Ne donnez jamais ce code à quelqu’un qui vous appelle ou vous écrit, même s’il se présente comme le service client.'}
+  , {kind:'mail', de:'Impôts, remboursements <remboursement@remboursement-impot.example.net>', objet:'Votre remboursement d’impôt', corps:'Bonjour,\n\nVous avez droit à un remboursement d’impôt. Pour le recevoir, indiquez votre numéro de carte bancaire ici : <span class="fake">remboursement-impot.example.net/formulaire</span>\n\nSans réponse avant le 31 décembre, il sera annulé.', piege:true,
+    why:['Personne n’a besoin de votre carte pour vous verser de l’argent : c’est elle que le formulaire veut voler.','Le domaine n’est pas celui de l’administration.','Bonne nouvelle, délai, menace de perte : tout pousse à agir sans vérifier.'],
+    tip:'Tapez vous-même l’adresse officielle du site des impôts pour vérifier.'},
+   {kind:'sms', de:'RapidoColis', objet:'SMS reçu à 11:20', corps:'RapidoColis : votre colis de Librairie du Port arrive demain entre 9 h et 13 h. Rien à payer. Suivi : <span class="fake">rapidocolis.example/suivi</span>', ctx:'Hier, vous avez commandé un livre chez Librairie du Port ; son email de confirmation annonce RapidoColis et ce site de suivi.', piege:false,
+    why:['Vous attendez ce colis, de ce transporteur.','Ni paiement, ni code, ni urgence.','Le site de suivi est celui donné par la boutique.'],
+    tip:'Dans le doute, suivez le colis depuis votre compte sur le site de la boutique.'},
+   {kind:'page', de:'pdf-convertir-gratuit.example (site trouvé par une recherche)', objet:'Êtes-vous un humain ?', corps:'Après la case « Je ne suis pas un robot », la page affiche :\n« Pour finir la vérification : 1. Touche Windows + R. 2. Ctrl + V (le code a été copié pour vous). 3. Entrée. »\n\n[commande masquée dans ce jeu]', piege:true,
+    why:['Aucun vrai contrôle anti-robot ne fait ouvrir la fenêtre Exécuter de votre ordinateur.','Le « code » copié est une commande : la coller puis valider lance vous-même le programme de l’attaquant.','Un site inconnu, trouvé par une recherche.'],
+    tip:'Fermez l’onglet sans rien coller. Si c’est fait : débranchez l’appareil d’internet, prévenez le support, changez vos mots de passe depuis un autre appareil.'}
+  ],
+  pro: [
+   {kind:'oauth', de:'Page ouverte depuis un email « Document à signer »', objet:'PDF Signature Express', pub:'Éditeur non vérifié', perms:['Lire, modifier et envoyer vos emails','Lire vos contacts','Garder l’accès quand vous n’êtes pas connecté'],
+    ctx:'Vous avez cliqué sur « Ouvrir le document » dans un email d’un expéditeur externe. La page de connexion était la vraie, celle de votre entreprise ; puis cette demande est apparue.', piege:true,
+    why:['C’est un « hameçonnage par consentement » : pas besoin de voler votre mot de passe, l’application demande elle-même un accès durable à votre messagerie.','Un outil de signature n’a aucune raison de lire et d’envoyer vos emails ni de garder l’accès hors connexion.','« Éditeur non vérifié » et un lien arrivé par email externe : deux signaux d’alerte.'],
+    tip:'Annulez et prévenez l’équipe sécurité. Côté administration : limiter le consentement des utilisateurs aux éditeurs vérifiés et faire valider les autres demandes.'},
+   {kind:'chat', de:'« Support IT » (compte externe)', objet:'Message instantané à 06:14', corps:'Bonjour, ici le support informatique. Nous migrons votre compte ce matin : vous allez recevoir plusieurs demandes de validation sur votre téléphone. Merci d’approuver la prochaine pour terminer la migration.', ctx:'Votre téléphone vient d’afficher cinq demandes de connexion de suite, alors que vous ne vous connectiez à rien.', piege:true,
+    why:['Bombardement de notifications puis faux support qui demande d’approuver : c’est la fatigue MFA, avec une touche d’ingénierie sociale.','Le support ne vous demande jamais d’approuver une connexion que vous n’avez pas lancée.','Le message vient d’un compte externe à l’entreprise, à une heure inhabituelle.'],
+    tip:'Refusez toutes les demandes, signalez-les à l’équipe sécurité par un canal connu, et changez votre mot de passe : il est probablement compromis.'},
+   {kind:'mfa', de:'Application d’authentification de l’entreprise', objet:'Notification à 09:03', meta:[['Compte','vous@entreprise.example'],['Lieu','Votre ville, réseau de l’entreprise'],['Application','Intranet'],['Nombre à saisir','Celui affiché sur votre écran : 47']],
+    ctx:'Vous venez d’ouvrir l’intranet vous-même et de taper votre mot de passe ; l’écran de connexion affiche le nombre 47.', piege:false,
+    why:['Vous êtes à l’origine de la connexion, à l’instant, depuis votre poste.','Le lieu et l’application correspondent à ce que vous faites.','La saisie du nombre affiché à l’écran (« number matching ») empêche d’approuver la connexion de quelqu’un d’autre par réflexe.'],
+    tip:'Le bon réflexe reste le même : n’approuvez que ce que vous venez de lancer vous-même.'},
+   {kind:'qr', de:'Email de « Sécurité des comptes » <securite@comptes-entreprise.example.net>', objet:'Votre double authentification expire aujourd’hui', corps:'Pour éviter le blocage de votre compte, scannez ce QR code avec votre téléphone et confirmez votre identité avant 17 h.', url:'mfa-reactivation.example.net/login', piege:true,
+    why:['Un QR code dans un email sert souvent à contourner les filtres : le lien n’est pas lisible par la passerelle de messagerie, et le téléphone personnel est moins protégé.','Le domaine de l’expéditeur et celui du QR code ne sont pas ceux de l’entreprise.','L’urgence (« aujourd’hui », « blocage ») est un levier classique.'],
+    tip:'Ne scannez pas un QR code reçu par email pour vous connecter. Signalez le message avec le bouton de votre messagerie.'},
+   {kind:'mail', de:'Comptabilité Bureautique Plus <compta@bureautique-plus.example>', objet:'Changement de nos coordonnées bancaires', corps:'Bonjour,\n\nSuite à un changement de banque, merci d’utiliser à partir d’aujourd’hui nos nouvelles coordonnées bancaires (ci-jointes) pour le règlement de la facture F-2026-118 de 14 380 €, qui arrive à échéance vendredi.\n\nCordialement,\nService comptable', pj:'Nouvelles_coordonnees.pdf', ctx:'Ce fournisseur est réel et l’adresse est bien la sienne, déjà utilisée dans vos échanges.', piege:true,
+    why:['C’est la fraude au changement de coordonnées bancaires : la boîte du fournisseur peut avoir été piratée, l’adresse exacte ne prouve donc rien.','La demande arrive juste avant une échéance, avec un montant élevé.','Ce genre de changement se vérifie toujours par téléphone, avec un numéro déjà connu (pas celui du message), et passe par une double validation.'],
+    tip:'Procédure : rappel du fournisseur sur un numéro de référence, validation par une deuxième personne, et attention renforcée sur le premier virement.'},
+   {kind:'mail', de:'GéoSécurité Plus <facturation@geosecurite-plus.example.com>', objet:'Confirmation de renouvellement : 399,99 €', corps:'Votre abonnement annuel GéoSécurité Plus a été renouvelé automatiquement. Montant prélevé : 399,99 €.\n\nSi vous n’êtes pas à l’origine de ce renouvellement, appelez notre service d’annulation sous 24 h au 0X XX XX XX XX (numéro masqué dans ce jeu).', ctx:'Votre entreprise n’a jamais utilisé ce service.', piege:true,
+    why:['C’est un « rappel piégé » : pas de lien ni de pièce jointe à bloquer, seulement un numéro. Au téléphone, un faux conseiller vous fera installer un outil de prise en main à distance.','Un abonnement que personne ne connaît, avec un délai court pour réagir.','Le but est de vous faire appeler vous-même, ce qui inspire confiance.'],
+    tip:'N’appelez pas. Vérifiez auprès de la comptabilité et signalez le message à l’équipe sécurité.'},
+   {kind:'sms', de:'DSI-INFO', objet:'SMS reçu à 07:55', corps:'DSI : votre accès VPN sera désactivé ce soir suite à la mise à jour de sécurité. Reconnectez-vous ici pour le conserver : <span class="fake">vpn-entreprise-maj.example.com</span>', piege:true,
+    why:['Le nom affiché d’un SMS (« DSI-INFO ») se falsifie facilement.','Le lien n’est pas un domaine de l’entreprise, et le service informatique ne demande pas de se reconnecter par SMS.','La menace de coupure le soir même pousse à agir vite.'],
+    tip:'Ne cliquez pas, et vérifiez sur l’intranet ou auprès du support par un canal connu.'},
+   {kind:'mail', de:'Direction des systèmes d’information <dsi@entreprise.example>', objet:'Maintenance de la messagerie samedi de 8 h à 12 h', corps:'Bonjour,\n\nUne maintenance de la messagerie aura lieu samedi de 8 h à 12 h. Le service pourra être interrompu quelques minutes.\n\nVous n’avez rien à faire. Le détail est publié sur l’intranet, rubrique Informatique.\n\nLa DSI', ctx:'Cette maintenance a été annoncée à la dernière réunion d’équipe.', piege:false,
+    why:['L’expéditeur est le domaine habituel de l’entreprise et le contenu confirme une annonce déjà faite.','Aucun lien, aucune pièce jointe, aucune action demandée.','Il renvoie vers l’intranet que vous connaissez, sans adresse à taper.'],
+    tip:'Même légitime, un message n’a jamais à vous demander votre mot de passe.'},
+   {kind:'mail', de:'Inès, chef de projet <ines.projet@entreprise.example>', objet:'Compte rendu de la réunion d’hier', corps:'Bonjour à tous,\n\nComme convenu hier, voici le compte rendu de la réunion de lancement. Il est rangé dans l’espace partagé du projet, sur l’intranet : <span class="fake">intranet.entreprise.example/projets/lancement</span>\n\nBonne journée,\nInès', ctx:'Inès avait annoncé ce compte rendu en fin de réunion.', piege:false,
+    why:['Message attendu, d’une collègue identifiée, depuis le domaine de l’entreprise.','Le lien mène à l’intranet habituel, sans page de connexion inattendue.','Aucune urgence, aucun montant, aucune pièce jointe exécutable.'],
+    tip:'En cas de doute sur un lien, passez par vos favoris ou l’intranet plutôt que par l’email.'}
+  , {kind:'mail', de:'Paie <paie@rh-portail-salaries.example.com>', objet:'Clôture de la paie ce soir', corps:'Bonjour,\n\nPour que votre salaire soit versé à temps, connectez-vous au portail avant ce soir et confirmez votre RIB : <span class="fake">rh-portail-salaries.example.com/connexion</span>', ctx:'Votre entreprise utilise entreprise.example ; la paie se gère dans l’intranet.', piege:true,
+    why:['Le domaine n’est pas celui de l’entreprise.','Le faux portail vole votre mot de passe, puis votre RIB est remplacé pour détourner le salaire.','Une urgence de fin de mois, crédible.'],
+    tip:'Ouvrez le portail RH depuis l’intranet ou vos favoris, et signalez le message.'},
+   {kind:'chat', de:'Recruteuse « Quarvelle » (compte récent)', objet:'Réseau professionnel, 21:40', corps:'Bonjour ! Poste d’ingénieur sécurité bien payé chez Quarvelle. Petit test technique : téléchargez le projet et lancez-le sur votre poste de travail. <span class="fake">quarvelle-recrutement.example.net/test.zip</span>', ctx:'Vous n’avez postulé nulle part.', piege:true,
+    why:['Lancer le projet d’un inconnu, c’est exécuter son code : vol de mots de passe, de sessions, d’accès.','Compte récent, proposition flatteuse non demandée : le scénario des faux recrutements de profils techniques.','Le poste de travail est celui qui a le plus d’accès.'],
+    tip:'Ne lancez jamais le code d’un inconnu. Vérifiez l’entreprise par son site officiel et signalez le compte.'},
+   {kind:'mail', de:'Support informatique <support@entreprise.example>', objet:'Ticket INC-4821 : accès approuvé', corps:'Bonjour,\n\nVotre demande d’accès à l’outil de comptabilité (ticket INC-4821, créé ce matin) est approuvée. L’outil apparaît dans votre portail d’applications habituel. Rien d’autre à faire.', ctx:'Vous avez ouvert ce ticket vous-même ce matin.', piege:false,
+    why:['Il répond à votre propre demande, avec le bon numéro.','Domaine de l’entreprise ; ni lien, ni pièce jointe, ni mot de passe.','Il renvoie vers un portail connu.'],
+    tip:'Un « accès approuvé » que vous n’avez pas demandé, ou avec un lien de connexion : signalez-le.'}
+  ]
+},
+HL: {
+  mail: [
+   ['-verification', 'dans les 24 heures', 'confirmez vos identifiants'],
+   ['rh@entreprise.example', '@body', 'l’intranet habituel'],
+   ['12,90 €', 'Votre colis n°', 'colisexpress-livraison.example.info'],
+   ['Urgent et confidentiel', 'mail-perso.example', 'effectues un virement'],
+   ['Si c’est vous, vous n’avez rien à faire.', 'ouvrez l’application CloudNote', 'comptes.cloudnote.example'],
+   ['@pj', 'Un document a été partagé avec vous.', 'docs-cloudnote-share.example.com'],
+   ['entreprlse', 'Validez votre compte', 'Les nouveaux messages seront refusés.'],
+   ['vous êtes inscrit à notre club', '@body', 'lien de désinscription']
+  ],
+  deb: [
+   ['1,99 €', '@de', '@url'],
+   ['@de', 'par-dessus les instructions habituelles', '@url'],
+   ['@ctx', '4e demande en 3 minutes', '@btns'],
+   ['appelez immédiatement notre service fraude', '@de', '849,00 €'],
+   ['@ctx', 'Ne le communiquez à personne', 'votre code de connexion est 482913']
+  , ['numéro de carte bancaire', '@url', 'il sera annulé'],
+   ['@ctx', 'Rien à payer.', '@url'],
+   ['Touche Windows + R.', 'le code a été copié pour vous', '@de']
+  ],
+  pro: [
+   ['@perms', '@subj', 'Éditeur non vérifié'],
+   ['@ctx', 'Merci d’approuver la prochaine', '@de'],
+   ['@ctx', 'Votre ville, réseau de l’entreprise', 'Celui affiché sur votre écran'],
+   ['scannez ce QR code', 'comptes-entreprise.example.net', 'avant 17 h'],
+   ['nos nouvelles coordonnées bancaires', 'qui arrive à échéance vendredi', '@pj'],
+   ['appelez notre service d’annulation', '@ctx', '0X XX XX XX XX'],
+   ['@de', '@url', 'sera désactivé ce soir'],
+   ['dsi@entreprise.example', 'Vous n’avez rien à faire.', 'publié sur l’intranet'],
+   ['ines.projet@entreprise.example', '@url', '@body']
+  , ['@de', 'confirmez votre RIB', 'avant ce soir'],
+   ['téléchargez le projet et lancez-le', '@de', 'sur votre poste de travail'],
+   ['ticket INC-4821, créé ce matin', 'support@entreprise.example', 'votre portail d’applications habituel']
+  ]
+}
+};

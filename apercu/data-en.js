@@ -658,7 +658,7 @@ EN.CHAIN = [
 /* lot F6 : textes d'interface anglais sortis d'ui-text.js (seuls tools et games y restent, complétés par app.js) : chargés seulement
    en anglais, avant le premier affichage (app.js, needEn) ; une clé déjà posée par app.js ou un module garde sa valeur. */
 const EN_UI = {
-  nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Switch theme', langLbl:'Language', loading:'Loading…',
+  nav:['Articles','Tools','Games','About','Contact'], footNote:'Personal content, for learning purposes. All examples are fictional.', footBase:'Handmade, no trackers, no cookies', top:'Back to top ↑', theme:'Change the display', langLbl:'Language', loading:'Loading…',
   sep:': ', oC:'Understand', oP:'Practise', read:'Read', min:'min', open:'Open', all:'All',
   heroA:'Cybersecurity,', heroB:'without the fog.',
   allArt:'All articles',
@@ -669,15 +669,15 @@ const EN_UI = {
   gamesK:'Learn by playing', gamesT:'Games and simulations', gamesL:'A few minutes to train the right reflexes.',
   rK:'GRC tool', rT:'Risk register and matrix', rL:'Add a risk, rate its likelihood and impact from 1 to 5: it lands on the matrix. Your data stays in your browser.',
   levels:['Critical','High','Moderate','Low'],
-  vT:'The vulnerability management lifecycle', vL:'Click a step to see what it produces, then test prioritisation on a sample queue.',
+  vL:'Click a step to see what it produces, then test prioritisation on a sample queue.',
   pT:'Password strength', pL:'Type a password to see its entropy and the average time needed to guess it. The calculation runs in your browser: nothing is sent or stored.',
   pTime:'Average time to guess it, depending on storage:', crack:[['md5','MD5 (obsolete, unsalted)','150 billion / s'],['sha256','SHA-256 (fast, not advised alone)','20 billion / s'],['bcrypt10','bcrypt, cost 10 (recommended)','5,000 / s']], crackSrc:'Rounded speeds for an RTX 4090 card, measurements published on the hashcat forum (December 2022); bcrypt scaled from the measured cost 5 to cost 10.', 
   dur:{lt1:'less than a second', univ:'longer than the age of the universe', u:['billion years','million years','years','days','hours','minutes','seconds']},
-  phK:'Game', phT:'Phishing or not?', phL:'Email, text message, QR code or approval request: decide whether it is legitimate or a trap. Two levels, Beginner and Pro; the companies and addresses are fictional.',
+  phT:'Phishing or not?', phL:'Email, text message, QR code or approval request: decide whether it is legitimate or a trap. Two levels, Beginner and Pro; the companies and addresses are fictional.',
   phPerfect:'Flawless. Your reflexes are solid.', phLow:'Fraudsters are skilled: reread the phishing article and play again.',
-  again:'Play again', readArticle:'Read the article', phOf:(a,b,s)=>`Email ${a} of ${b} · score ${s}`, from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
+  again:'Play again', readArticle:'Read the article', from:'From:', att:'Attachment:', legit:'Legitimate', phish:'Phishing',
   right:'Correct', wrong:'Missed', wasPh:'it was phishing', wasOk:'it was a legitimate email', nextMail:'Next email', myScore:'See my score',
-  chK:'Simulation', chT:'Stop the attack chain', chL:'A fictional small business is targeted. At each of the seven steps of the attack chain, choose the most useful defence.',
+  chT:'Stop the attack chain', chL:'A fictional small business is targeted. At each of the seven steps of the attack chain, choose the most useful defence.',
   chOkSr:': good defence', chKoSr:': defence missed', chSrc:'The seven steps follow the “Cyber Kill Chain” (Lockheed Martin, 2011). The last step follows CISA’s #StopRansomware Guide (2023): ransomware groups often steal data as well as encrypting it, then threaten to publish it (double extortion).',
   chLost:'The attack went all the way. Play again to find the right defences.', chWon:(n,e)=>`With your choices, the attack could have been stopped as early as step ${n} (${e}). Each extra good defence is a second chance: that is defence in depth.`,
   chStep:(n,e)=>`Step ${n}: ${e}`, chGood:'Good defence.', chBad:'That wasn’t the best choice.', chAns:'The answer:', chNext:'Next step', chEnd:'See the result',
@@ -687,24 +687,23 @@ const EN_UI = {
   coK:'Contact', coT:'Contact me', coL:'A question about an article, a tool or a game, a mistake to report, an idea for a topic: write to me.',
   coSoon:'Contact details are coming soon.', coTips:'For a useful exchange', coTipsL:['The page concerned: article, tool or game.','Your question, or what you noticed.','No sensitive data: no passwords, no confidential information.'],
   nfK:'Oops', nfT:'Page not found', home:'Back to home',
-  term:['inventory --network demo','42 assets found · 3 without an owner','scan --vulnerabilities','● CRITICAL','VPN gateway      active exploit · Internet','● HIGH','web server       public exploit','● LOW','test machine     isolated','prioritise --context','P1 within 7 days: VPN gateway','scan · demo-network'],
   /* lot F6 : gabarit des pages d'outil (v2/outil.js) */
   t6S:{in:'Try it', res:'Result', int:'Interpretation', do:'What to do now', rel:'Related content', aide:'How to use it, and background'}, t6Meta:'About this tool', t6Lvl:'Level', t6All:'All tools', t6Loc:'Everything happens in your browser: nothing is sent.', t6Wait:['Waiting', 'The verdict will appear here as soon as the input is complete.'], t6Fix:'Input to correct', tpE:['The result will appear here.', 'Fill in the input, then run the analysis.'], tpErr:'Error', tpMiss:'Missing data'
 };
 /* lot F6 : compléments anglais venus de app.js (même ordre ; le dernier l’emporte) */
 Object.assign(EN_UI,
 {
-  themes:[['light','Light','Light background, dark text'],['dark','Dark','Dark and understated, orange accent'],['terminal','Terminal','Green on black, console style']], themeLbl:'Theme',
+  themes:[['light','Light','Ivory background, ink text'],['dark','Dark','Ink background, ivory text']], themeLbl:'Display',
   gEdu:'Educational', gEduL:'Practise good security habits, with an explanation for every answer.', gFun:'Just for fun', gFunL:'Take a break between two articles: logic, reflexes and memory.',
   fun:[['jeu-morpion','Tic-tac-toe against the machine','Three levels, from beginner to unbeatable. Can you at least get a draw?'],['jeu-serpent','Data snake','Collect the data packets, avoid the firewalls and your own tail.'],['jeu-code','Code breaker','Find the secret 4-digit code in 8 tries, guided by the clues.'],['jeu-memoire','Security memory','Find the pairs of security symbols in as few moves as possible.']]},
 { thAuto:['Auto (system)', now => `Follows your device setting (${now} right now)`] },
 {
-  gEdu:'Educational', gFun:'Just for fun', famLbl:{edu:'Educational game', fun:'Just for fun'}, inFam:{edu:'All educational games', fun:'All just-for-fun games'}
+  gEdu:'Educational', gFun:'Just for fun',
 },
 {
   skip:'Skip to content', navLbl:'Sections', tabLbl:'Main navigation', crumbLbl:'Breadcrumb', crumbHome:'Home',
-  related:'Go further', relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game', page:'Page'},
-  prevItem:'Previous', nextItem:'Next', inRubric:{outils:'The tools', jeux:'The games'},
+  relK:'Related content', typ:{article:'Article', tool:'Tool', game:'Game', page:'Page'},
+  prevItem:'Previous', nextItem:'Next',
   nfL:'The address may have changed, or the link has a typo. Here are the site’s sections.',
   fSite:'The site', fAbout:'About', fContact:'Contact', navGl:'Glossary', navMemo:'Cheat sheets'
 },
@@ -717,14 +716,20 @@ Object.assign(EN_UI,
   fbPrivate:'This message will be public: do not include any personal data (name, email, password, details about your organisation).',
   topicBody:'What you would like to understand about this topic (optional):'
 },
-{nv:['Start here','Read','Tools','Games','Help'], menuO:'Open the menu', srchV:'Search…', srchL:'Search the site', updOn:'Updated', nextC:'Next up', fRub:'Sections', fRes:'Resources'},
+{nv:['Home','Understand','Practise','Search','Help'], menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
+  updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
+  uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux', 'Games and challenges', 'Build good habits, at your own pace.'], ['pratiquer/simulations', 'Simulations and labs', 'Realistic, fictional situations, step by step.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',
   hGo:'Start the path', hGoOn:(n, m) => `Pick up the path · step ${n} of ${m}`, hHelp:'It’s happening to me now',
   hTrust:'No account, no tracker: everything happens in your browser.',
-  dT:'Read, try, play', dL:'Three ways in, each with an easy place to start.',
-  doors:[['Read', 'Short, sourced articles, without jargon.', 'All articles'], ['Tools', 'Tools that run in your browser: nothing is sent.', 'All tools'], ['Games', 'Games to build the right habits, at your own pace.', 'All games']],
+  hK:'Personal content, for learning purposes',
+  uLbl:'The two sections', uGo:n => `Explore the ${n} section`, uSt:['articles', 'learning path steps', 'tools', 'games and simulations'],
+  eT:'Four steps forward',
+  eL:[['Discover', 'Three questions to find where to start.', 'accueil/h-q'], ['Understand', 'Short, sourced articles, read in a few minutes.', 'comprendre'], ['Experiment', 'The tool or game that goes with it, right after reading.', 'pratiquer'], ['Master', 'A quiz at the end of each article, then the simulations.', 'pratiquer/simulations']],
+  sT:'Worth reading', sAll:'All articles', pT:'Ready to practise', pL:'Two tools and three games to start with. Everything happens in your browser.', pAll:'All of Practise', LV:['Beginner', 'Intermediate', 'Advanced'],
   qT:'Where should I start?', qL:'Three questions, one suggestion. Your answers stay on this page: nothing is sent or saved.',
   qs:[['What brings you here?', ['Something is happening to me right now', 'I want to pick up good habits', 'I work in IT or security']], ['How much time do you have?', ['A few minutes', 'About an hour']], ['You would rather…', ['Read', 'Try a tool', 'Play']]],
   qWait:'Answer the questions: the suggestion appears here.', qMore:'One more question and the suggestion appears.', qK:'Our suggestion', qReset:'Clear my answers',
@@ -737,4 +742,7 @@ EN_UI.fun.push(['jeu-cablage','Patch the network','Turn the cables to connect ev
 EN_UI.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hidden in the grid. Each word you find shows its definition.']);
 EN_UI.fun.push(['jeu-pixels','Hidden pixels','Fill in the squares shown by the row and column numbers: a security icon appears.']);
 EN_UI.fun.push(['jeu-parefeu','Firewall rush','You are the firewall: let packets through or block them by the current rule.']);
+EN_UI.fun.push(['jeu-mot','Mystery word of the day','A glossary word to find in six tries, the same for everyone that day.']);
 if (typeof UI_TEXT !== 'undefined') for (const k in EN_UI) if (!(k in UI_TEXT.en)) UI_TEXT.en[k] = EN_UI[k];
+/* lot F7 : la liste anglaise des jeux pédagogiques est dans ui-text.js (complétée par app.js) */
+if (typeof UI_TEXT !== 'undefined' && !UI_TEXT.en.games.some(x => x[0] === 'jeu-fraude')) UI_TEXT.en.games.push(['jeu-fraude','Defuse the fraud','A fake call demands a transfer or a code: apply the call-back rule. Alone, or as two players on two screens.']);

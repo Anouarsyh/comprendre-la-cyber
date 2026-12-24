@@ -7,12 +7,12 @@ const {UI, ICONS} = CY;
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
 Object.assign(UI.fr, {
   TH:{comptes:'Comptes et mots de passe', arnaques:'Arnaques et e-mails', failles:'Failles et sites web', reseaux:'Réseaux et appareils', risques:'Risques et gouvernance', ia:'IA'},
-  FMT:{a:'Article', f:'Fiche mémo', o:'Outil', p:'Jeu pédagogique', d:'Jeu de détente'}, LV:['Débutant', 'Intermédiaire', 'Avancé'],
+  FMT:{a:'Article', f:'Fiche mémo', o:'Outil', p:'Jeu pédagogique', d:'Jeu de détente'},
   dMin:n => `${n} min`, dAbout:n => `environ ${n} min`, cTabs:['Articles', 'Fiches mémo', 'Glossaire'], cTabsL:'Formats à lire'
 });
 Object.assign(UI.en, {
   TH:{comptes:'Accounts and passwords', arnaques:'Scams and emails', failles:'Flaws and websites', reseaux:'Networks and devices', risques:'Risk and governance', ia:'AI'},
-  FMT:{a:'Article', f:'Cheat sheet', o:'Tool', p:'Educational game', d:'Just for fun'}, LV:['Beginner', 'Intermediate', 'Advanced'],
+  FMT:{a:'Article', f:'Cheat sheet', o:'Tool', p:'Educational game', d:'Just for fun'},
   dMin:n => `${n} min`, dAbout:n => `about ${n} min`, cTabs:['Articles', 'Cheat sheets', 'Glossary'], cTabsL:'Formats to read'
 });
 ICONS.fiches = ICONS.fiches || '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5v2h6v-2"/><path d="m8.5 11 1.5 1.5 3-3M8.5 16.5h7"/>';
@@ -68,6 +68,8 @@ jeu-bits d reseaux 1 3 binaire
 jeu-mots-meles d arnaques 1 5 - ap
 jeu-pixels d comptes 1 5 - ap
 jeu-parefeu d reseaux 1 3 reseau
+jeu-fraude p arnaques 1 5 appel,virement
+jeu-mot d comptes 1 3 - ap
 `.trim().split('\n').forEach(l => { const [id, f, th, lv, min, tg, ap] = l.split(' '); F[id] = {f, th, lv: +lv, min: +min, tg: tg === '-' ? [] : tg.split(','), ap: ap === 'ap'}; });
 /* fiches mémo : [titre, sous-titre] FR et EN, repris de memo.js ; ART : article dont la fiche reprend l'essentiel (lien « Fiche mémo de cet article », lot F5) */
 const MEMO = {
@@ -118,6 +120,7 @@ CY.LV = n => t('LV')[n - 1] || '';
 CY.minOf = minOf;
 CY.durTxt = id => { const m = minOf(id); return m ? t(m.about ? 'dAbout' : 'dMin')(m.n) : ''; };
 CY.REL = REL;
+/* lot F7 : jeux à deux ou en défi par lien (CY.PLAY) et libellés des niveaux (LV) : dans app.js depuis le lot 4 de la V3 (accueil) */
 /* fiche mémo d'un article (lot F5 : memo.js n'est plus chargé sur les articles) */
 CY.ficheOf = id => Object.keys(ART).find(k => ART[k] === id) || '';
 /* onglets de Lire (styles : v2/coque.css) */
@@ -125,6 +128,6 @@ CY.lireTabs = cur => `<nav class="c-tabl" aria-label="${CY.esc(t('cTabsL'))}">${
 
 CY.hooks.push(h => {
   const hd = h === 'glossaire' && document.querySelector('#main .page-h'); if (!hd || document.querySelector('#main .c-tabl')) return;
-  hd.insertAdjacentHTML('afterend', `<div class="v2 c-tabw" data-space="principal">${CY.lireTabs('glossaire')}</div>`);
+  hd.insertAdjacentHTML('afterend', `<div class="v2 c-tabw" data-univers="comprendre">${CY.lireTabs('glossaire')}</div>`);
 });
 })();

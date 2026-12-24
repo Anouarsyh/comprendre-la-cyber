@@ -1,0 +1,19 @@
+/* Jeu « Désamorcez la fraude » (game-fraude.js, lot F7) : zone de jeu ; le gabarit de la page est dans v2/jeu.css. */
+.fd-game .fd-h{margin:0 0 var(--s-16,16px);font-family:var(--font-ui,sans-serif);font-size:var(--fs-20,20px);line-height:1.3;outline:none}
+.fd-game .btns{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s-16,16px) 0}
+.fd-codebox{font-size:var(--fs-20,20px)}
+.fd-codebox b{display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid var(--accent-line,currentColor);border-radius:8px;letter-spacing:.2em;font-size:var(--fs-32,32px)}
+.fd-warn{padding:12px 16px;border-left:4px solid var(--warn,#a15c00);background:var(--warn-bg,transparent)}
+.fd-line{margin:0 0 var(--s-16,16px);padding:16px 20px;border-left:4px solid var(--accent,currentColor);border-radius:0 8px 8px 0;background:var(--bg-2,transparent);font-size:var(--fs-17,17px);line-height:1.55}
+.fd-ctx{color:var(--text-2,inherit)}
+.fd-ch{display:grid;gap:8px}
+.fd-ch .fd-b{justify-content:flex-start;min-height:48px;padding:10px 16px;text-align:left;white-space:normal}
+.fd-ch .fd-b.picked{outline:2px solid var(--accent,currentColor);outline-offset:2px}
+.fd-fb{margin-top:var(--s-16,16px)}
+.fd-code{display:grid;gap:8px;max-width:22em}
+.fd-code input{font-family:var(--font-mono,monospace);font-size:var(--fs-24,24px);letter-spacing:.2em;text-transform:uppercase}
+.fd-err{min-height:1.5em;margin:0;color:var(--danger,#b00020)}
+.fd-rec,.fd-ges{display:grid;gap:8px;padding-left:1.4em}
+.fd-rec li span{display:block;font-size:var(--fs-13,13px);font-weight:600}
+.fd-rec .n2 span{color:var(--ok,inherit)}.fd-rec .n1 span{color:var(--warn,inherit)}.fd-rec .n0 span{color:var(--danger,inherit)}
+@media (forced-colors:active){.fd-line,.fd-warn{border-color:CanvasText}}

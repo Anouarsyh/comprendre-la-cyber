@@ -7,7 +7,7 @@
    Jeu original, sans dépendance : tout reste dans le navigateur.
    ========================================================= */
 {
-const {$, esc, store, head} = CY;
+const {$, esc, store} = CY;
 const L = () => CY.LANG;
 const BK = 'cyber-cesar';
 const N = 5;                 /* messages per round */
@@ -15,8 +15,8 @@ const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const STEP = 360 / 26;
 const T = {
  fr: {
-  back:'← Tous les jeux', k:'Détente', t:'Roue de César',
-  l:'Un conseil de sécurité a été chiffré avec le code de César : chaque lettre est décalée du même nombre de rangs dans l’alphabet. Tournez la roue jusqu’à ce que le message devienne lisible. Moins de tours, plus de points.',
+  t:'Roue de César',
+  l:'Tournez la roue de César jusqu’à ce que le conseil de sécurité chiffré devienne lisible. Moins de tours, plus de points.',
   msg:'Message', score:'Score', turns:'Tours', best:'Record',
   cipher:'Message chiffré', plain:'Ce que vous lisez avec la roue',
   outer:'Extérieur : lettres chiffrées', inner:'Intérieur : lettres en clair',
@@ -33,25 +33,7 @@ const T = {
   edu:'Le code de César n’a que 25 clés : un ordinateur les essaie toutes en un instant, alors qu’un chiffrement moderne comme AES en compte tellement qu’aucune machine ne pourrait toutes les tester.',
   more:'Lire l’histoire du chiffrement', rules:'Chaque message rapporte jusqu’à 100 points, moins quelques points par tour superflu.'
  },
- en: {
-  back:'← All games', k:'Just for fun', t:'Caesar wheel',
-  l:'A security tip was encrypted with the Caesar cipher: every letter is shifted by the same number of places in the alphabet. Turn the wheel until the message reads clearly. Fewer turns, more points.',
-  msg:'Message', score:'Score', turns:'Turns', best:'Best',
-  cipher:'Encrypted message', plain:'What you read with the wheel',
-  outer:'Outer ring: encrypted letters', inner:'Inner ring: plain letters',
-  wheel:'Cipher wheel. Left and right arrow keys to turn, Enter to read the resulting text.',
-  left:'Turn the inner ring one notch to the left', right:'Turn the inner ring one notch to the right',
-  shift:n => `Current shift: ${n}`, shiftLive:n => `Shift ${n}`,
-  ok:'It reads!', hint:'Hint (−30 points)', hintUsed:'Hint used',
-  hintTxt:(c, p) => `Hint: the encrypted letter “${c}” reads “${p}”.`,
-  notYet:'Not readable yet: keep turning the wheel (−15 points).',
-  won:(p, k) => `Well done, shift ${k} found: +${p} points.`,
-  reads:t => `The message: ${t}`,
-  next:'Next message', see:'See the result', again:'Play again',
-  endT:'Round over', endS:(s, m) => `Your score: ${s} out of ${m}.`, newBest:'New best score!', bestIs:b => `Your best: ${b}.`,
-  edu:'The Caesar cipher has only 25 keys, so a computer tries them all in an instant, whereas modern encryption such as AES has so many keys that no machine could ever test them all.',
-  more:'Read the history of encryption', rules:'Each message is worth up to 100 points, minus a few points per unnecessary turn.'
- }
+ get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.T || this.fr; }
 };
 /* Fifteen original security tips per language (accents are dropped before encryption; spaces and punctuation stay as they are). */
 const MSG = {
@@ -72,26 +54,10 @@ const MSG = {
   'Une clé USB trouvée ne se branche pas',
   'Moins de droits, moins de dégâts'
  ],
- en: [
-  'A long passphrase beats a clever password',
-  'Turn on two-factor authentication everywhere',
-  'Install updates, do not snooze them',
-  'Keep one backup offline and far away',
-  'Urgent links deserve a second look',
-  'One account, one unique password',
-  'Lock your screen when you walk away',
-  'Check the sender before you click',
-  'Let a password manager remember for you',
-  'Never share a code sent by text',
-  'A backup you never tested is only a hope',
-  'Public wifi is not your friend',
-  'When in doubt, call them back directly',
-  'Do not plug in a USB stick you found',
-  'Fewer rights mean less damage'
- ]
+ get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.MSG || this.fr; }
 };
 const g = k => T[L()][k];
-const page = body => head(g('k'), g('t'), g('l'), 'jeu-cesar') + `<div class="wrap game-wrap cz-game" style="padding-bottom:56px"><p><a class="back" href="#jeux">${g('back')}</a></p>${body}</div>`;
+const page = body => CY.gpage('jeu-cesar', g('t'), g('l'), `<div class="wrap game-wrap cz-game">${body}</div>`);
 const alive = el => el && document.body.contains(el);
 const mod = (n, m = 26) => ((n % m) + m) % m;
 
@@ -174,6 +140,7 @@ function renderEnd(box){
    <ol class="cz-list">${G.picks.map((p, i) => `<li><span lang="${G.lang}">${esc(norm(p.m))}</span><b>+${G.gains[i] || 0}</b></li>`).join('')}</ol>
    <p class="cz-edu">${g('edu')}</p>
    <div class="cz-act"><button type="button" class="glowb" id="cz-again">${g('again')}</button><a class="btn alt" href="#article-histoire-chiffrement">${g('more')}</a></div></div>`;
+  CY.gend({s: sc, n: N * 100, msg: g('endS')(sc, N * 100), again: '#cz-again'});
   const h = $('#cz-endh'); if (h) h.focus({preventScroll:true});
 }
 /* updates the moving parts only, so focus stays on the control in use */

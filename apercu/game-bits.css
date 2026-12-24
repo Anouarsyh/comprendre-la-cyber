@@ -32,8 +32,8 @@
 .bit:hover:not(:disabled){color:var(--ink);transform:none;background:var(--card2);border-color:color-mix(in srgb,var(--a2) 45%,var(--line2));box-shadow:none}
 .bit:disabled{cursor:default;opacity:.6;transform:none}
 .bit-w{font:600 12px/1 var(--mono);color:var(--mute)}
-.bit-sw{position:relative;display:block;width:24px;height:42px;border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--bg2)}
-.bit-sw::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:16px;border-radius:var(--r-pill);background:var(--faint);transition:transform var(--dur2) var(--ease),background var(--dur1),box-shadow var(--dur2)}
+.bit-sw{position:relative;display:block;width:24px;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line2);background:var(--bg2)}
+.bit-sw::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:16px;border-radius:var(--r-ctl);background:var(--faint);transition:transform var(--dur2) var(--ease),background var(--dur1),box-shadow var(--dur2)}
 .bit-v{font:700 22px/1 var(--mono);color:var(--faint)}
 .bit[aria-pressed=true]{border-color:color-mix(in srgb,var(--a2) 70%,var(--line2));background:color-mix(in srgb,var(--a2) 12%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 14%,transparent),0 10px 30px -14px color-mix(in srgb,var(--a2) 70%,transparent)}
 .bit[aria-pressed=true]:hover:not(:disabled){background:color-mix(in srgb,var(--a2) 16%,var(--card));border-color:var(--a2);box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 18%,transparent)}

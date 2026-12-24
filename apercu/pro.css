@@ -1,9 +1,4 @@
-/* ========================================================= Contact, mentions légales, confidentialité (pages de pro.js), (détail : ARCHITECTURE.md) */
-/* === Pages du lot R7 (DESIGN-SYSTEM.md § 3, § 10) (détail : ARCHITECTURE.md) */
-.pg-b{padding-bottom:var(--space-8)}
-.pg-b li::marker{color:var(--text-secondary)}
-.ab-l{max-width:var(--measure);margin:var(--space-4) 0 var(--space-6)}
-.ab-l li+li{margin-top:var(--space-2)}
+/* pro.css · pages Contact, Mentions légales, Confidentialité (pro.js) et impression A4 des fiches mémo ; chargée avec ces pages seulement depuis le lot 3 de la V3 (data-css de pro.js et memo.js). */
 :is(.co-l,.co-tips,.lg-sum) h2{font:650 var(--fs-h3)/var(--lh-card) var(--font-text);letter-spacing:-.01em;margin:var(--space-3) 0 var(--space-2)}
 :is(.co-l,.lg-sum){list-style:none;margin:0 0 var(--space-7);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--grid-gap)}
 :is(.co-l,.lg-sum)>li{min-width:0;padding:var(--space-5);border:1px solid var(--divider);border-radius:var(--radius);background:var(--surface)}
@@ -11,7 +6,6 @@
 .pc-v a{overflow-wrap:anywhere}
 .co-tips,.lg-body,.gl-note,.mm-how{max-width:var(--measure)}
 .co-tips ol{margin:0;padding-left:1.2em}
-/* email affiché au clic */
 .pro-mail{display:grid;gap:8px;justify-items:start}
 .pm-show .i{width:18px;height:18px}
 .pm-out{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
@@ -34,7 +28,6 @@
 .lg-s li+li{margin-top:6px}
 .lg-note{margin-top:var(--space-7);padding:var(--space-4);border:1px dashed var(--border);border-radius:var(--radius)}
 @media(min-width:1024px){.lg-g{grid-template-columns:220px minmax(0,1fr);gap:var(--space-7);align-items:start}.lg-toc{position:sticky;top:96px}}
-/* tableau des clés du stockage local */
 .pk .scroll-x{overflow-x:auto}
 .pk-t{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .pk-t th{text-align:start;font:600 var(--fs-micro) var(--font-lab);color:var(--text-secondary);padding:8px 10px;border-bottom:2px solid var(--border)}
@@ -48,10 +41,6 @@
 .pk-ask{flex-basis:100%;margin:0;font-size:var(--fs-small)}
 @media(max-width:720px){.pk-t td:first-child{white-space:normal}.pk-t code{overflow-wrap:anywhere}}
 @media(max-width:600px){.pk .scroll-x{overflow:visible}.pk-t.stack td{padding:3px 0;padding-inline-start:8em;border:0}}
-
-/* glossaire et fiches mémo à l'écran : v2/lire.css (lot F5) ; ici seulement l'impression */
-@media print{.gl-idx,.gl-tools,.gl-pop{display:none}}
-/* Impression : la fiche seule, sur une page A4, en noir sur blanc, avec le nom du site et l’adresse de la fiche */
 @page mm-a4{size:A4 portrait;margin:11mm 13mm}
 @media print{
   .mm-art,.mm-act,.mm-how,.mm-top .crumbs,.mm-top>ul{display:none!important}
@@ -88,20 +77,12 @@
   .mm-u{display:inline!important;font:7.5pt var(--font-lab);word-break:break-all}
   .mm-pf{display:block!important;margin:7pt 0 0;padding-top:4pt;border-top:.6pt solid #999;font-size:7.5pt}
 }
-
-/* === Atelier (déc. 2026), repris par Fusion (lots M0 et M1) === Couleurs, rayons et ombres (détail : ARCHITECTURE.md) */
 @media screen{
 :root .kicker{font-family:var(--font-lab)}
 :root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}
-
-/* illustrations : un même cadre et une teinte assourdie, en attendant des schémas au trait */
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic){padding:0;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--bg2)}
 :root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic) img{border-radius:0;box-shadow:none;filter:saturate(.45) sepia(.18)}
 .more[href="#articles"]{--o:var(--orient-comprendre)}
-
-/* lien de destination Comprendre */
 .more[href="#articles"]{color:var(--o);background-image:linear-gradient(var(--o),var(--o))}
 }
-/* === fin d'Atelier === */
-/* parcours à l'impression (lot F4 : écran dans v2/coque.css) */
 @media print{.pc-check,.pc-side,.pc-mark{display:none!important}.pc-step{break-inside:avoid}}
