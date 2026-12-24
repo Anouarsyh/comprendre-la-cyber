@@ -215,3 +215,27 @@ Aucun rendu vu : polices, mise en page, débordements, mouvement, responsive, pr
 - [x] État initial et tests (`PROGRESS.md`)
 - [x] Benchmark (`BENCHMARK.md`, équipe Recherche)
 - [ ] Réponses à Q1, Q2, Q3
+
+## Phase 2 — enrichissement artistique, motion design et jeux
+
+Branche de travail : `phase2/cyber-atlas-ays-games`, basée sur `redesign/experience-v3`. Cette phase est distincte de la branche de refonte principale ; aucun changement n'est publié sur `main`.
+
+### Implémenté dans cette branche
+
+- **Cyber Atlas (accueil)** : séquence narrative de quatre chapitres (identités, données, menaces, défense) ; image locale, visuel sticky sur grand écran, progression et tracés SVG synchronisés au scroll, chapitre actif annoncé, version non-sticky sur mobile.
+- **Illustration dédiée** : `images/v3/cyber-atlas.svg`, scène originale hébergée dans le dépôt, sans service tiers.
+- **Signature AYS** : monogramme vectoriel `images/v3/brand/ays-mark.svg`, ajouté dans la marque d'en-tête et le pied de page sans remplacer le nom « Comprendre la cyber ».
+- **Pratiquer** : jeux pédagogiques et jeux de détente désormais séparés en deux sections distinctes ; les quatre jeux de détente possèdent des aperçus vectoriels propres.
+- **Contrôleur de mouvement** : `v3/cyber-atlas.js`, chargé à la demande sur l'accueil ; un seul gestionnaire scroll passif et un seul cycle requestAnimationFrame ; nettoyage quand on quitte la route.
+- **Documentation** : `docs/redesign/PHASE2.md` et `docs/redesign/ASSETS.md`.
+
+### À faire avant validation
+
+- Revoir l'illustration, les transitions et les étapes à 360, 390, 768, 1280 et 1440 px, en clair et en sombre.
+- Vérifier l'activation du contrôleur après navigation vers l'accueil, retour vers d'autres routes et bascule FR/EN.
+- Contrôler les liens vers les catalogues pédagogiques et de détente, ainsi que les filtres de recherche.
+- Exécuter `bash qa/all.sh` et le build statique ; ajouter des contrôles ciblés pour Cyber Atlas et la séparation pédagogique/détente.
+- Vérifier l'annonce des étapes et la progression au lecteur d'écran ; confirmer le comportement `prefers-reduced-motion`.
+- Les mécaniques internes des jeux n'ont pas été réécrites dans cette phase : leur refonte qualitative reste un chantier ultérieur.
+
+**Statut : implémentation branchée, revue navigateur et tests de régression non encore exécutés.** Ne pas fusionner ni publier avant ces vérifications.
