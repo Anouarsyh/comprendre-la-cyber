@@ -1,3 +1,3 @@
 Aperçu caché de la refonte, produit par tools/apercu.mjs.
-Source : HEAD @ 260ea35
+Source : HEAD @ aa4359a
 Ne pas lier, ne pas indexer. Supprimé à la bascule.
