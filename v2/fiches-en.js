@@ -68,7 +68,10 @@ Object.assign(CY.UI.en, {
   cThL:'Filter by topic', cAll:'All', cSrch:{articles:'Search the articles', fiches:'Search the cheat sheets', outils:'Search the tools', jeux:'Search the games'},
   cPh:'E.g. phishing, password, CVSS', cN:{articles:['article', 'articles'], fiches:['cheat sheet', 'cheat sheets'], outils:['tool', 'tools'], jeux:['game', 'games']},
   cCount:(n, w) => n ? `${n} ${w[n > 1 ? 1 : 0]}` : `No ${w[1]}`, cOn:th => ` on “${th}”`, cFor:q => ` for “${q}”`,
-  cEmptyTh:'Nothing in this section on this topic yet.', cElse:'On this topic elsewhere on the site:', cAllBtn:'Show everything',
+  cCountJ:(e, f) => `${e} simulation${e === 1 ? '' : 's'} · ${f} just-for-fun game${f === 1 ? '' : 's'}`,
+  cNoSim:'No simulation on this topic yet. The just-for-fun games on this topic are open below.', cNoSimQ:'No simulation for this search. The just-for-fun games found are open below.',
+  cKept:th => `Topic: ${th}. It stays selected in Read, Tools and Games.`,
+  cEmptyTh:th => `Nothing here on “${th}” yet.`, cElse:'This topic, filtered in the other sections:', cAllBtn:'Show everything',
   cEmptyQ:'No results. Check the spelling or try a shorter word.', cClear:'Clear the search',
   cEdu:'Simulations and educational games', cFun:'Take a break', cSolo:'Solo', cRes:'Result', cFict:'Previews: example results, on fictional data.',
   cAlt:{

@@ -125,7 +125,8 @@ for (const lang of ['fr', 'en']) {
   /* contenu de chaque rubrique */
   await B.go('outils');
   const groups = () => $$('#sb-b details.c-sb-g > summary').map(txt);
-  ok(groups().length === 4 && $$('#sb-b details a').length >= 10, `2 ${lang} Outils : 4 groupes (${groups().join(', ')}), ${$$('#sb-b details a').length} outils`);
+  /* lot F3b : outils rangés par thème (un groupe par thème qui a des outils), plus par familles (qa/f3b-check.mjs) */
+  ok(groups().length === 5 && $$('#sb-b details a').length >= 10, `2 ${lang} Outils : 5 groupes de thème (${groups().join(', ')}), ${$$('#sb-b details a').length} outils`);
   await B.go('jeux');
   ok(groups().length === 2 && $$('#sb-b details a').length >= 15, `2 ${lang} Jeux : pédagogiques et détente (${groups().join(', ')})`);
   await B.go('articles');
@@ -147,7 +148,7 @@ for (const lang of ['fr', 'en']) {
   ok(sel && [...sel.options].map(o => o.textContent).join('|') === [lang === 'fr' ? 'Tous' : 'All', ...W.TH].join('|'), `3 ${lang} « Sujet » : Tous + 6 thèmes`);
   sel.value = 'failles'; sel.dispatchEvent(new w.Event('change', { bubbles: true }));
   const vis = () => $$('#sb-b details .c-sb-l').filter(a => !a.hidden).map(a => a.getAttribute('href'));
-  ok(vis().join() === '#outil-entetes,#outil-vulns' && navStore(w).sj === 'failles', `3 ${lang} Sujet « ${W.TH[2]} » : seuls ${vis().join(', ')} restent, choix mémorisé`);
+  ok(vis().sort().join() === '#outil-entetes,#outil-vulns' && navStore(w).sj === 'failles', `3 ${lang} Sujet « ${W.TH[2]} » : seuls ${vis().join(', ')} restent, choix mémorisé`);
   await B.go('jeux');
   /* lot F3 : « Arrêtez la chaîne d'attaque » passe dans Réseaux et appareils (fiches de v2/fiches.js, maquette jeux du 23 déc.) */
   ok($('#sujet').value === 'failles' && vis().every(h => ['#jeu-config', '#jeu-triage'].includes(h)) && vis().length === 2, `3 ${lang} le sujet suit la navigation (Jeux : ${vis().join(', ')})`);

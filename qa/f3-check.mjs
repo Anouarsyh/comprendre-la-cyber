@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; r
 const note = m => console.log('· ' + m);
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
 const THEMES = ['comptes', 'arnaques', 'failles', 'reseaux', 'risques', 'ia'];
-const VER = '202612240700';
+const VER = '202612240900'; /* lot F3b : nouvelle version */
 
 /* ====================================================================== banc : jsdom + chargeur de fichiers (comme qa/f2-check.mjs) */
 const ORIGIN = 'https://site.test/';
@@ -167,7 +167,9 @@ for (const lang of ['fr', 'en']) {
     /* 5. filtres */
     const grp = $('#main .c-cat-chips[role="group"][aria-label]'), chips = grp ? [...grp.querySelectorAll('button[aria-pressed]')] : [];
     const n = k => ids.filter(id => k === 'all' || F[id].th === k).length;
-    ok(chips.length === 7 && chips.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1 && chips.map(b => b.dataset.th).join() === ['all', ...THEMES].join() && chips.every(b => +txt(b.querySelector('.c-cat-c')) === n(b.dataset.th)), `5 ${lang} #${p} : Tous + 6 thèmes, un seul enfoncé, compteurs justes (${chips.map(b => txt(b.querySelector('.c-cat-c'))).join(' ')})`);
+    /* lot F3b : seuls les thèmes présents dans ce catalogue ont un bouton (qa/f3b-check.mjs) */
+    const present = THEMES.filter(x => n(x) > 0);
+    ok(chips.length === 1 + present.length && chips.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1 && chips.map(b => b.dataset.th).join() === ['all', ...present].join() && chips.every(b => +txt(b.querySelector('.c-cat-c')) === n(b.dataset.th)), `5 ${lang} #${p} : Tous + ${present.length} thèmes présents, un seul enfoncé, compteurs justes (${chips.map(b => txt(b.querySelector('.c-cat-c'))).join(' ')})`);
     const st = $('#main .c-cat-n[role="status"]'), k = THEMES.find(x => n(x) > 0 && n(x) < ids.length);
     const ch = chips.find(b => b.dataset.th === k), mainEl = $('#main .c-cat');
     ch.focus(); click(w, ch); await sleep(30);
@@ -187,9 +189,10 @@ for (const lang of ['fr', 'en']) {
   await B.go('outils');
   const empty = THEMES.find(x => !D.tools.some(id => F[id].th === x));
   if (empty) {
-    click(w, $(`#main .c-cat-chip[data-th="${empty}"]`)); await sleep(30);
+    /* lot F3b : plus de bouton pour un thème absent ; on le choisit dans le « Sujet » ; l'état vide mène aux autres catalogues */
+    const s0 = $('#sujet'); s0.value = empty; s0.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(30);
     const E = $('#main .c-cat-empty'), links = E ? [...E.querySelectorAll('a')].map(a => a.getAttribute('href').slice(1)) : [];
-    ok(E && links.length > 0 && links.every(id => F[id] && F[id].th === empty && !F[id].ap && F[id].f !== 'o') && E.querySelector('button[data-x="th"]') && /^(Aucun outil|No tools)/.test(txt($('#main .c-cat-n'))), `5 ${lang} #outils, thème « ${TH[empty]} » sans outil : état vide, ${links.length} contenus du même thème ailleurs (${links.join(', ')}), « ${txt(E && E.querySelector('button'))} »`);
+    ok(E && links.length > 0 && links.every(c => ['articles', 'fiches', 'jeux'].includes(c) && Object.values(F).some(f => f.th === empty && !f.ap && CATS[c].includes(f.f))) && E.querySelector('button[data-x="th"]') && /^(Aucun outil|No tools)/.test(txt($('#main .c-cat-n'))), `5 ${lang} #outils, thème « ${TH[empty]} » sans outil : état vide, ${links.length} autres catalogues qui en ont (${links.join(', ')}), « ${txt(E && E.querySelector('button'))} »`);
     click(w, E.querySelector('button')); await sleep(30);
     ok($('#main .c-cat-chip[data-th="all"]').getAttribute('aria-pressed') === 'true' && d.activeElement === $('#main .c-cat-chip[data-th="all"]') && $$('#main .c-cat-card').length === D.tools.length, `5 ${lang} « Voir tout » : tous les outils, focus sur « ${txt($('#main .c-cat-chip[data-th="all"]'))} »`);
   } else note(`5 ${lang} chaque thème a un outil : pas d'état vide de thème à contrôler sur #outils`);
