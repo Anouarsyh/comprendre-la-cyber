@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
-const { esc, t, item, lvl, ARR, PLAY } = CY;
+const { esc, t, item, lvl, ARR, PLAY, FUN } = CY;
 const TX = {
   fr: { alt: 'Une page de texte dont une ligne surlignée est reliée par un fil pointillé à un petit panneau d’interface : un champ, un choix et une coche. Comprendre, puis pratiquer.',
         open: 'Ouvrir', play: 'Jouer', mode: { solo: 'Solo', duo: 'Solo ou duo', defi: 'Solo ou défi' } },
@@ -39,13 +39,29 @@ const CARD = {
 };
 /* niveau et durée des aperçus de l'accueil (fiches F3 de v2/fiches.js, non chargé sur l'accueil ; identité contrôlée par qa/v3-accueil-check.mjs) */
 const HM = { 'outil-vulns': [3, 5], 'outil-hygiene': [1, 5], 'jeu-phishing': [1, 10], 'jeu-fraude': [1, 5], 'jeu-mot': [1, 3] };
+/* Aperçus propres aux jeux de détente : chaque vignette annonce une mécanique différente. */
+const FUN_DECOR = {
+ 'jeu-morpion': ill('320 180', '<rect class="il-s il-t" x="104" y="22" width="112" height="112" rx="8"/><path class="il-t il-d" stroke-width="3" d="M141 22v112m38-112v112M104 59h112m-112 38h112"/><circle class="il-a" stroke-width="5" cx="122" cy="40" r="11"/><path class="il-a" stroke-width="5" d="m157 73 20 20m0-20-20 20m2 20 20 20m0-20-20 20"/>'),
+ 'jeu-serpent': ill('320 180', '<rect class="il-s il-t" x="42" y="24" width="236" height="132" rx="10"/><path class="il-a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M78 120h52V78h54v44h54"/><circle class="il-p" cx="78" cy="120" r="8"/><rect class="il-t" x="220" y="52" width="16" height="16" rx="3"/><path class="il-t il-d" d="M58 44h44m-44 16h26"/>'),
+ 'jeu-code': ill('320 180', '<rect class="il-s il-t" x="62" y="28" width="196" height="124" rx="12"/><g class="il-a"><rect x="83" y="48" width="30" height="34" rx="5"/><rect x="123" y="48" width="30" height="34" rx="5"/><rect x="163" y="48" width="30" height="34" rx="5"/><rect x="203" y="48" width="30" height="34" rx="5"/></g><path class="il-t il-d" stroke-width="3" d="M83 101h150m-150 19h100"/><circle class="il-p" cx="239" cy="120" r="7"/>'),
+ 'jeu-memoire': ill('320 180', '<g class="il-t"><rect x="74" y="28" width="48" height="58" rx="7"/><rect x="136" y="28" width="48" height="58" rx="7"/><rect x="198" y="28" width="48" height="58" rx="7"/><rect x="74" y="99" width="48" height="58" rx="7"/><rect x="136" y="99" width="48" height="58" rx="7"/><rect x="198" y="99" width="48" height="58" rx="7"/></g><path class="il-a" stroke-width="4" d="m91 57 7 7 14-17m45 79 7 7 14-17"/>')
+};
 function fill(h) {
   if (h !== 'accueil') return;
   const m = document.getElementById('main'), a = m && m.querySelector('[data-ill="accueil"]:empty'), b = m && m.querySelector('[data-ill="apercus"]:empty');
   const L = (ids, f, c) => `<ul class="cc-grid cc-grid--${c}">${ids.map(item).filter(Boolean).map(x => `<li>${f(x, HM[x.id][0], t('dAboutH')(HM[x.id][1]))}</li>`).join('')}</ul>`;
   if (a) a.innerHTML = ill('520 440', ACCUEIL, tx().alt);
-  if (b) b.innerHTML = L(['outil-vulns', 'outil-hygiene'], (x, n, d) => CARD.outil(x, n, d, APERCU[x.id]), 2) + L(['jeu-phishing', 'jeu-fraude', 'jeu-mot'], (x, n, d) => CARD.jeu(x, n, d, DECOR[x.id]), 3);
+  if (b) {
+    const featured = L(['outil-vulns', 'outil-hygiene'], (x, n, d) => CARD.outil(x, n, d, APERCU[x.id]), 2)
+      + L(['jeu-phishing', 'jeu-fraude', 'jeu-mot'], (x, n, d) => CARD.jeu(x, n, d, DECOR[x.id]), 3);
+    const relax = FUN().map(x => {
+      const f = CY.FICHE ? CY.FICHE(x.id) : null;
+      return `<li>${CARD.jeu(x, f ? f.lv : 1, CY.durTxt ? CY.durTxt(x.id) : '', FUN_DECOR[x.id])}</li>`;
+    }).join('');
+    const pause = `<section class="cc-acc-detente" aria-labelledby="h-detente" data-reveal><div class="cc-acc-tete"><div class="cc-stack"><p class="cc-label cc-label--univers">${LANG === 'en' ? 'TAKE A BREAK' : 'FAIRE UNE PAUSE'}</p><h3 id="h-detente">${LANG === 'en' ? 'Casual games' : 'Jeux de détente'}</h3><p class="cc-chapo">${LANG === 'en' ? 'A few minutes of logic, memory and fun.' : 'Quelques minutes de logique, de mémoire et de jeu.'}</p></div><a class="cc-btn cc-btn--discret" href="#pratiquer/p-detente">${LANG === 'en' ? 'Explore casual games' : 'Découvrir les jeux'} ${ARR}</a></div><ul class="cc-grid cc-grid--4">${relax}</ul></section>`;
+    b.innerHTML = featured + pause;
+  }
 }
 CY.hooks.push(fill);
-CY.VISUELS = { ill, FRAME, APERCU, DECOR, CARD, mt };
+CY.VISUELS = { ill, FRAME, APERCU, DECOR, FUN_DECOR, CARD, mt };
 })();
