@@ -55,7 +55,8 @@ Object.assign(CY.UI.fr, {
     'jeu-parefeu':'pare-feu, paquets, règles, réseau',
     'jeu-fraude':'fraude au président, faux conseiller, RIB, contre-appel, duo, deux joueurs',
     'jeu-mot':'mot du jour, vocabulaire, glossaire, devinette',
-    'jeu-lumi':'plateforme, sonde, tour radio, clés de session, parasites, pare-feu'
+    'jeu-lumi':'plateforme, sonde, tour radio, clés de session, parasites, pare-feu',
+    'jeu-faisceau':'serpent, faisceau, paquets, pare-feu, combo, arène'
   },
   fRes:{
     'outil-risques':'Matrice 5 × 5 et registre exportable',

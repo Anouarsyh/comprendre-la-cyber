@@ -71,6 +71,7 @@ jeu-parefeu d reseaux 1 3 reseau
 jeu-fraude p arnaques 1 5 appel,virement
 jeu-mot d comptes 1 3 - ap
 jeu-lumi d comptes 1 8 session,reseau
+jeu-faisceau d reseaux 1 3 reseau,segmentation
 `.trim().split('\n').forEach(l => { const [id, f, th, lv, min, tg, ap] = l.split(' '); F[id] = {f, th, lv: +lv, min: +min, tg: tg === '-' ? [] : tg.split(','), ap: ap === 'ap'}; });
 const MEMO = {
   'fiche-faux-message':[['Repérer un faux message', 'Email, SMS, appel'], ['Spot a fake message', 'Email, text, call']],
