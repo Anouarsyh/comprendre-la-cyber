@@ -113,7 +113,8 @@ const badKf = kf.filter(([, n, body]) => [...body.matchAll(/([\w-]+)\s*:/g)].map
 ok(kf.length >= 8 && !badKf.length, `3 ${kf.length} animations, seulement transform / opacity (et tracé de trait, découpe d'univers) ${badKf.join(', ')}`);
 
 /* ====================================================================== 4. URL externes, polices */
-const V3 = fs.readdirSync(path.join(ROOT, 'v3')).map(f => 'v3/' + f);
+/* phase 3, partie 3 (P3-11) : sous-dossier v3/usages/ (textes de chaque outil) parcouru aussi ; contrôle adapté */
+const V3 = (function ls(d) { return fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? ls(d + '/' + e.name) : [d + '/' + e.name]); })('v3');
 const ext = V3.filter(f => { const s = rd(f).replace(/\/\*[\s\S]*?\*\//g, ''); return /https?:\/\/|url\(\s*["']?\/\/|@import|src=["']\/\//i.test(s); });
 ok(!ext.length, `4 aucune URL externe ni @import dans v3/ (${V3.length} fichiers) ${ext.join(', ')}`);
 const fonts = [...BASE.matchAll(/url\(([^)]+)\)/g)].map(m => m[1].replace(/["']/g, ''));

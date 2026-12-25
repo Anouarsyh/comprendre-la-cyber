@@ -246,7 +246,8 @@ for (const l of ['fr', 'en']) {
   const now = weigh(ROOT), en = tmp && base ? [now + gz('data-en.js'), base + gz('data-en.js', tmp)] : null;
   if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
   if (base == null) note('9 origin/main indisponible : poids de l\'accueil comparé dans qa/f2-check.mjs seulement');
-  else ok(now <= base && en[0] <= en[1], `9 accueil à l'ouverture : FR ${now} o ≤ ${base} (origin/main), EN ${en[0]} ≤ ${en[1]} ; Cyber Atlas et détente arrivent ensuite, à l'approche`);
+  /* phase 3, partie 3 (P3-13) : balises des textes de chaque outil dans index.html ; accueil au plus +1 % par rapport à origin/main (contrôle adapté) */
+  else ok(now <= base * 1.01 && en[0] <= en[1] * 1.01, `9 accueil à l'ouverture : FR ${now} o ≤ ${base} (origin/main) + 1 %, EN ${en[0]} ≤ ${en[1]} + 1 % ; Cyber Atlas et détente arrivent ensuite, à l'approche`);
 }
 
 console.log(fail ? `✗ ${fail} échec(s)` : '✓ TOUT OK');

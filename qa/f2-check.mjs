@@ -486,7 +486,11 @@ for (const ref of ['origin/main', '7c2d86e']) {
   try { tmp = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'f2-base-')); execFileSync('bash', ['-c', `git -C "$1" archive "$2" | tar -x -C "$3"`, '_', ROOT, ref, tmp], { stdio: ['ignore', 'ignore', 'ignore'] }); base = weigh(tmp); }
   catch { base = null; } finally { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
   if (!base) { note(`13 ${ref} indisponible dans l'historique : valeur notée`); base = FALLBACK[ref]; }
-  ok(now.code <= base.code && now.fonts <= base.fonts, `13 accueil : ${now.code} o gzip (${now.n} fichiers, dont CSS ${now.css}) ≤ ${base.code} (${ref}), écart ${now.code - base.code} o ; polices ${now.fonts} ≤ ${base.fonts}`);
+  /* phase 3, partie 3 du schéma (outils, usages, P3-13) : les balises des textes de chaque outil (v3/usages/, chargés sur leur seule route)
+     ajoutent quelques octets à index.html ; budget de la partie : accueil au plus +1 % par rapport à origin/main (contrôle adapté, dans
+     qa/p3-outils-check.mjs § 8 aussi) ; 7c2d86e (lot F1) reste une borne stricte */
+  const lim = ref === 'origin/main' ? Math.floor(base.code * 1.01) : base.code;
+  ok(now.code <= lim && now.fonts <= base.fonts, `13 accueil : ${now.code} o gzip (${now.n} fichiers, dont CSS ${now.css}) ≤ ${lim} (${ref}${ref === 'origin/main' ? ' + 1 %' : ''}), écart ${now.code - base.code} o ; polices ${now.fonts} ≤ ${base.fonts}`);
 }
 /* ouverture de chaque page (accueil + modules de sa route, données de sa langue) : aucune page existante plus lourde que sur origin/main */
 function opener(dir) {
@@ -508,7 +512,8 @@ function opener(dir) {
     /* phase 2 (25 déc. 2026) : les routes des trois prototypes de jeux (enquête, salle de veille, serpent) ont leur propre plafond,
        +40 % au plus par rapport à c0b4c7d, contrôlé par qa/p2-jeux-check.mjs (contrôle adapté) ; toutes les autres restent comparées ici */
     const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
-    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b * 1.03 && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
+    /* phase 3, partie 3 (P3-13) : les pages d'outil ont leur propre budget, +8 % par rapport à d248be2 (qa/p3-outils-check.mjs) ; contrôle adapté */
+    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b * 1.03 && !P2J.includes(r) && !/^outil-/.test(r)) heavier.push(`${r} ${l} +${a - b}`); }
     ok(heavier.length === 0, `13 ouverture de ${gains.length / 2} pages existantes (FR et EN) : aucune plus lourde de plus de 3 % que sur origin/main (budget de la phase 3, qa/p3-nav-check.mjs section 11) ; gain de ${Math.min(...gains)} à ${Math.max(...gains)} o gzip ${heavier.slice(0, 4).join(', ')}`);
     note(`13 #aide (nouvelle page) : ${after('aide', 'fr')} o gzip à l'ouverture (fr)`);
   }

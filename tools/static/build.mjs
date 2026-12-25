@@ -279,7 +279,7 @@ for (const lang of LANGS) {
          « Que faire maintenant », lisibles sans JavaScript ; ce qui dépend d'une saisie (data-dyn, tables calculées, verdict) est
          retiré ; saisie et résultat : le lien « Ouvrir l'outil » ci-dessus */
       if (t6) {
-        t6.querySelectorAll('[data-dyn], [role=tablist], #t6-v, .c-vx-q2, .c-vx-tw').forEach(n => n.remove());
+        t6.querySelectorAll('[data-dyn], [role=tablist], #t6-v, .c-vx-q2, .c-vx-tw, .c-t6-exb').forEach(n => n.remove());
         head.querySelectorAll('details.cc-outil__intro-d').forEach(n => n.setAttribute('open', ''));   /* lot 6 de la V3 : intro dépliée sans JavaScript */
         const wrap = doc.createElement('div'); wrap.className = 'tp-st c-t6-st';
         const aide = t6.querySelector('#t6-aide');
@@ -304,7 +304,7 @@ for (const lang of LANGS) {
     } else {
       /* lot 5 de la V3 : glossaire statique, l'index A–Z reste (liens vers les lettres), sans recherche ni filtres */
       scope.querySelectorAll('.gl-tools').forEach(g => { [...g.children].filter(c => !c.matches('.gl-idx')).forEach(c => c.remove()); g.classList.remove('gl-tools', 'c-gl-f'); });
-      scope.querySelectorAll('.cc-u-outils, .pp-priv, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f, .cc-jx .cc-filtres').forEach(n => n.remove());
+      scope.querySelectorAll('.cc-u-outils, .cc-o-sit, .pp-priv, .gl-none, .pc-side, .pc-check, .pc-end, .pc-meta > :is(.badge, b), .c-pc-ok, .c-ai-f, .hub-f, .c-cat-f, .cc-jx .cc-filtres').forEach(n => n.remove());
       scope.querySelectorAll('.is-cur').forEach(n => n.classList.remove('is-cur'));   /* parcours (lot R7) : pas d'étape « en cours » sans progression */
       clean(scope, ctx);
       body = scope.innerHTML;

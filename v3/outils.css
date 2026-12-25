@@ -14,3 +14,6 @@
 .v3 .cc-o .cc-u-grille li > .cc-card-outil { block-size: 100%; }
 @media (min-width: 1024px) { .v3 .cc-o-phare__in { grid-template-columns: 7fr 5fr; padding: var(--sp-5); } .v3 .cc-o-phare__ap { order: 2; } }
 @media (forced-colors: active) { .v3 .cc-o-phare__in { border-color: CanvasText; } }
+.v3 .cc-o-pour { font-size: var(--fs-meta); color: var(--text-2); }
+.v3 .cc-o-pour span { font-weight: var(--fw-gras); color: var(--text); }
+.v3 .cc-o-sit { display: grid; gap: var(--sp-2); margin-block-end: var(--sp-5); }

@@ -360,7 +360,7 @@ function opener(dir) {
     for (const l of ['fr', 'en']) for (const r of ROUTES) {
       const b = before(/^jeux-(divertissement|reflexion)$/.test(r) ? 'jeux' : r, l), a = after(r, l);   /* phase 3 : les deux catégories, nouvelles, comparées à #jeux */
       if (GAME.includes(r)) { lines.push(`${r} ${l} ${b} → ${a} (${a >= b ? '+' : ''}${a - b} o, ${a >= b ? '+' : ''}${((a - b) / b * 100).toFixed(1)} %)`); if (a > b * 1.4) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
-      else if (a > b * 1.03) heavier.push(`${r} ${l} +${a - b}`);   /* phase 3 : budget de 3 % (qa/p3-nav-check.mjs, section 11) */
+      else if (a > b * 1.03 && !/^outil-/.test(r)) heavier.push(`${r} ${l} +${a - b}`);   /* phase 3 : budget de 3 % (qa/p3-nav-check.mjs, section 11) ; partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, contrôlées par qa/p3-outils-check.mjs (contrôle adapté) */
     }
     ok(!heavier.length, `6 poids à l'ouverture (gzip 9) : les 3 routes des prototypes au plus +40 % par rapport à ${BASE}, aucune des ${ROUTES.length - 3} autres routes plus lourde de plus de 3 % (FR et EN) ${heavier.join(', ')}`);
     lines.forEach(x => note('6 ' + x));

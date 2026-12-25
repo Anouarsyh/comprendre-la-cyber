@@ -249,7 +249,9 @@ ok(VUES.size >= 6 && ['echelle', 'jauge', 'radar', 'matrice', 'chronologie'].eve
 function $$s(B, s) { return [...B.d.querySelectorAll(s)]; }
 
 /* ====================================================================== 5. résultats identiques à 42898e4 */
-const norm = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, 'hh:mm').replace(/\d[\d\s\u00a0\u202f.,]*\s?(ms|s)(?![a-zà-ÿ])/g, '#$1').replace(/\d[\d\s\u00a0\u202f.,]*\s?(essais par seconde|guesses per second)/g, '#$1').trim();
+const norm = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, 'hh:mm').replace(/\d[\d\s\u00a0\u202f.,]*\s?(ms|s)(?![a-zà-ÿ])/g, '#$1').replace(/\d[\d\s\u00a0\u202f.,]*\s?(essais par seconde|guesses per second)/g, '').trim();
+/* phase 3, partie 3 : le débit du labo (« essais par seconde ») ne s'affiche que si l'attaque dure assez longtemps, ce qui dépend de la charge
+   de la machine (échec intermittent observé pendant qa/all.sh) : retiré du texte comparé, comme les durées ; contrôle adapté */
 function blockText(el) { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[data-cc], h2, #t6-v, script, style, svg title').forEach(n => n.remove()); return norm(c.textContent); }
 function snap(B) {
   const v = B.$('#t6-v');
@@ -401,7 +403,9 @@ if (BASEDIR) {
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   /* phase 2 (25 déc. 2026) : routes des trois prototypes de jeux plafonnées à +40 % par rapport à c0b4c7d par qa/p2-jeux-check.mjs (contrôle adapté) */
   const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
-  for (const r of AUD) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (a > b * 1.03 && !P2J.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
+  /* phase 3, partie 3 du schéma (outils, usages, P3-11) : les 12 pages d'outil ont leur propre budget, +8 % par rapport à d248be2, contrôlé par
+     qa/p3-outils-check.mjs (bloc « À quoi ça sert », exemple, résultat expliqué) ; contrôle adapté */
+  for (const r of AUD) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (a > b * 1.03 && !P2J.includes(r) && !TOOLS.includes(r)) heavier.push(`${r} ${l} +${a - b}`); }
   ok(AUD.length === 66 && !heavier.length, `10 aucune des ${AUD.length} routes plus lourde de plus de 3 % (budget de la phase 3) à l'ouverture qu'à ${BASE} (FR et EN, gzip 9, modules data-after et feuilles comptés) ${heavier.slice(0, 6).join(', ')}`);
   for (const r of ['accueil', 'pratiquer', 'outils', ...TOOLS]) note(`10 ${r} : ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} (${after(r, l) - before(r, l)})`).join(' ; ')}`);
   const plus = ['v3/outil-plus.js', 'v3/outil-plus.css'].reduce((t, f) => t + zlib.gzipSync(rd(f), { level: 9 }).length, 0);
