@@ -54,7 +54,10 @@ Object.assign(CY.UI.fr, {
     'jeu-pixels':'pixels, logique, icônes de sécurité',
     'jeu-parefeu':'pare-feu, paquets, règles, réseau',
     'jeu-fraude':'fraude au président, faux conseiller, RIB, contre-appel, duo, deux joueurs',
-    'jeu-mot':'mot du jour, vocabulaire, glossaire, devinette'
+    'jeu-mot':'mot du jour, vocabulaire, glossaire, devinette',
+    'jeu-lumi':'plateforme, sonde, tour radio, clés de session, parasites, pare-feu',
+    'jeu-faisceau':'serpent, faisceau, paquets, pare-feu, combo, arène',
+    'jeu-crise':'rançongiciel, ransomware, gestion de crise, réponse à incident, sauvegarde, plainte'
   },
   fRes:{
     'outil-risques':'Matrice 5 × 5 et registre exportable',

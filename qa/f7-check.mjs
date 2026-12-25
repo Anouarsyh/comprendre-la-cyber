@@ -344,7 +344,7 @@ for (const lang of ['fr', 'en']) {
   const grab = () => $$('#main .cc-vg-carte').forEach(c => { pls[c.querySelector('h3 a').getAttribute('href').slice(1)] = txt(c.querySelector('.cc-mode')); });
   grab(); await B.go('jeux-divertissement'); grab(); await w.CYLazy.need('palette');
   const cards = Object.keys(pls);
-  ok(GAMES.every(g => cards.includes(g)) && cards.filter(c => c.startsWith('jeu-')).length === 18, `6 ${lang} #jeux-divertissement et #jeux-reflexion : 18 jeux`);
+  ok(GAMES.every(g => cards.includes(g)) && cards.filter(c => c.startsWith('jeu-')).length === 21 /* partie 4 de la phase 3 : 18 + Lumi, Faisceau, Cellule de crise (qa/p3-jeux-check.mjs) */, `6 ${lang} #jeux-divertissement et #jeux-reflexion : ${cards.filter(c => c.startsWith('jeu-')).length} jeux (18 du lot F7 et 3 de la partie 4)`);
   const pl = id => pls[id];
   const W = { fr: ['Solo ou duo', 'Solo ou défi', 'Solo'], en: ['Solo or duo', 'Solo or challenge', 'Solo'] }[lang];
   ok(pl('jeu-fraude') === W[0] && pl('jeu-phishing') === W[1] && pl('jeu-bits') === W[2], `6 ${lang} badges : « ${pl('jeu-fraude')} », « ${pl('jeu-phishing')} », « ${pl('jeu-bits')} »`);

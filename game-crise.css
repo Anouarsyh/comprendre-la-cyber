@@ -1,0 +1,83 @@
+/* Jeu « Cellule de crise » (game-crise.js). Jetons V3 seulement ; état des systèmes porté par la forme et le mot (légende), pas
+   par la seule couleur ; jauges animées en transform seulement, sous prefers-reduced-motion: no-preference ; cartes ≥ 48 px. */
+.cr{display:grid;gap:18px;max-width:980px;margin:0 auto}
+.cr-start{display:grid;gap:10px;max-width:68ch}
+.cr-start button,.cr button{min-height:var(--cible-jeu)}
+.cr-ent{font-size:var(--fs-chapo);line-height:var(--lh-chapo);margin:0}
+.cr-tete{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.cr-heure{margin:0;font-family:var(--font-mono);font-size:15px;color:var(--text)}
+.cr-frise{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.cr-frise li{width:26px;height:8px;border-radius:var(--r-pill);background:var(--bg-creux);border:1px solid var(--line-strong)}
+.cr-frise li[data-e="fait"]{background:var(--u-accent);border-color:var(--u-accent)}
+.cr-frise li[data-e="en-cours"]{background:var(--surface);border:2px solid var(--u-accent)}
+.cr-bord{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.cr-carte{margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--r-jeu);background:var(--surface)}
+.cr-plan{display:block;width:100%;height:auto}
+.cr-zone{fill:var(--bg-creux);stroke:var(--line);stroke-width:1}
+.cr-zone--b{stroke-dasharray:4 3}
+.cr-zt{fill:var(--text-2);font:600 9px var(--font-texte);letter-spacing:.04em;text-transform:uppercase}
+.cr-net path{fill:none;stroke:var(--line-strong);stroke-width:2}
+.cr-n rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+.cr-n text{fill:var(--text);font:600 11px var(--font-texte)}
+.cr-n .cr-dot{fill:var(--succes)}
+.cr-n[data-s="touche"] rect,.cr-n[data-s="isole"] rect{fill:var(--surface);stroke:var(--erreur);stroke-width:2.5}
+.cr-n[data-s="isole"] rect{stroke-dasharray:5 3}
+.cr-n[data-s="touche"] .cr-dot,.cr-n[data-s="isole"] .cr-dot{fill:var(--erreur)}
+.cr-n[data-s="perdu"] rect{fill:var(--erreur);stroke:var(--erreur)}
+.cr-n[data-s="perdu"] text{fill:var(--text-inverse)}
+.cr-n[data-s="perdu"] .cr-dot{fill:var(--text-inverse)}
+.cr-n[data-s="protege"] rect{stroke:var(--bleu);stroke-width:2.5}
+.cr-n[data-s="protege"] .cr-dot{fill:var(--bleu)}
+.cr-n[data-s="restaure"] rect{fill:var(--vert-teinte);stroke:var(--succes);stroke-width:2}
+.cr-n[data-s="eteint"]{opacity:.55}
+.cr-n[data-s="eteint"] .cr-dot{fill:var(--text-3)}
+.cr-leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--text-2)}
+.cr-leg b{color:var(--text)}
+.cr-ld{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--succes);vertical-align:baseline}
+.cr-leg [data-s="touche"] .cr-ld,.cr-leg [data-s="isole"] .cr-ld,.cr-leg [data-s="perdu"] .cr-ld{background:var(--erreur)}
+.cr-leg [data-s="protege"] .cr-ld{background:var(--bleu)}
+.cr-leg [data-s="eteint"] .cr-ld{background:var(--text-3)}
+.cr-jauges{display:grid;gap:14px}
+.cr-j p{margin:0;display:flex;justify-content:space-between;gap:8px}
+.cr-j b{font-family:var(--font-mono);font-size:18px;font-variant-numeric:tabular-nums}
+.cr-j .cr-jd{font-size:13px;color:var(--text-2)}
+.cr-bar{position:relative;height:12px;margin:6px 0 4px;border-radius:var(--r-pill);background:var(--bg-creux);border:1px solid var(--line);overflow:hidden}
+.cr-bar i{position:absolute;inset:0;background:var(--u-accent);transform:scaleX(var(--v,0));transform-origin:left center}
+.cr-bar[data-niv="moyen"] i{background:var(--alerte)}
+.cr-bar[data-niv="bas"] i{background:var(--erreur)}
+.cr-sit{padding:16px 18px;border-left:4px solid var(--u-accent);background:var(--u-surface);border-radius:0 var(--r-surface) var(--r-surface) 0}
+.cr-sit h2,.cr-ret h2,.cr-bilan h2{margin:0 0 6px;font-family:var(--font-texte);font-weight:600;font-size:var(--fs-h3);line-height:var(--lh-h3)}
+.cr-sit p{margin:0}
+.cr-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cr-c{position:relative;display:grid;align-content:start;gap:6px;min-height:var(--cible-jeu);padding:16px 16px 16px 50px;text-align:left;border:1px solid var(--line-strong);border-radius:var(--r-jeu);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.cr-c b{font-size:16px;line-height:1.35}
+.cr-c span:not(.cr-cn){font-size:14px;color:var(--text-2)}
+.cr-cn{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--u-teinte);color:var(--u-accent-texte);font:600 14px var(--font-mono)}
+.cr-c:hover{border-color:var(--u-accent)}
+.cr-c:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.cr-ret{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--succes);border-radius:var(--r-surface);background:var(--surface)}
+.cr-ret[data-q="1"]{border-left-color:var(--alerte)}
+.cr-ret[data-q="0"]{border-left-color:var(--erreur)}
+.cr-ret h3,.cr-bilan h3{margin:14px 0 6px;font-size:16px}
+.cr-mieux{color:var(--text-2)}
+.cr-delta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.cr-delta li{padding:2px 10px;border-radius:var(--r-pill);border:1px solid var(--line-strong);font:600 14px var(--font-mono)}
+.cr-delta [data-sens="plus"]{border-color:var(--succes);color:var(--succes)}
+.cr-delta [data-sens="moins"]{border-color:var(--erreur);color:var(--erreur)}
+.cr-ev{margin:0;padding-left:20px}
+.cr-bilan{display:grid;gap:4px}
+.cr-sc{font-size:var(--fs-chapo);margin:0}
+.cr-fin{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 0;padding:0;list-style:none;font-family:var(--font-mono)}
+.cr-hist{display:grid;gap:10px;padding-left:22px}
+.cr-hist li p{margin:0 0 2px}
+.cr-hist li[data-q="0"]>p:first-child b{color:var(--erreur)}
+.cr-hist li[data-q="2"]>p:first-child b{color:var(--succes)}
+.cr-ref{display:grid;gap:6px;padding-left:20px}
+@media (max-width:820px){.cr-bord{grid-template-columns:minmax(0,1fr)}.cr-cartes{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  .cr-bar i{transition:transform var(--d-moyen) var(--ease-standard)}
+  .cr-ret:not([hidden]),.cr-cartes:not([hidden]){animation:cr-in var(--d-court) var(--ease-sortie) both}
+}
+@keyframes cr-in{from{opacity:0;transform:translateY(6px)}}
+@media (forced-colors:active){.cr-c,.cr-n rect,.cr-bar{border-color:CanvasText;stroke:CanvasText}.cr-bar i{background:Highlight}}
+@media print{.cr-cartes,.cr-start button{display:none}}

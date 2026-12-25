@@ -389,3 +389,39 @@ Budget tenu : pages d'outil au plus +8 % (entre +3,9 et +5,7 %), toutes les autr
 Rendu réel des scènes et du bloc d'en-tête à 360, 768, 1 280 et 1 440 px, en clair et en sombre ; contrastes à l'écran ; défilement doux et focus sur « Votre résultat » dans le panneau collé (ordinateur) ; lecteur d'écran réel ; Core Web Vitals.
 
 **Statut : sur la branche `phase3/outils-usages`, non poussée ;** la vérification en ligne et la mise en production reviennent au Maître.
+
+## Phase 3, partie 4 — nouveaux jeux (25 déc. 2026, ?v=202612250800)
+
+Branche `phase3/nouveaux-jeux`, base `main` 2ee3674 (en production). Décisions P3-14 à P3-16 ; détail des jeux : GAME-AUDIT.md, « Phase 3, partie 4 ».
+
+### Réalisé
+
+- **Socle 2D** (`game-2d.js`, `game-2d.css`) : jetons relus au changement de thème, boucle à pas fixe arrêtée en pause, onglet caché, jeu hors de l'écran et hors de la route, touches tenues, boutons tactiles multitouches de 64 px, pause (bouton, P, Échap), allure lente, annonces, record validé.
+- **Lumi et la tour des relais** (`#jeu-lumi`, Divertissement › Réflexes) : plateforme à défilement horizontal, 3 niveaux dessinés à la main, physique réglée (inertie, saut variable, temps de grâce, saut mémorisé), caméra amortie, parallaxe 3 plans, particules, meilleur temps par niveau (`cyber-lumi`, allure normale).
+- **Faisceau** (`#jeu-faisceau`, Divertissement › Réflexes) : serpent libre, ruban lumineux, combos, pare-feu mobiles, bouclier, ralenti, vagues qui resserrent l'arène, record (`cyber-faisceau`).
+- **Cellule de crise** (`#jeu-crise`, Jeux de réflexion › Décisions) : rançongiciel fictif chez Transports Belvent, 7 heures × 3 cartes, jauges Activité / Confiance / Preuves, plan des systèmes et légende écrite, événements, bilan et 7 bons réflexes, record (`cyber-crise`). Relecture CISO : `equipe-amelioration/refonte-2026-12-23/ciso-nouveaux-jeux.md`.
+- **Intégration** : Divertissement 13, Jeux de réflexion 8 ; vignettes SVG originales animées au survol ; index `#jeux` (21), Pratiquer, recherche, pages statiques FR / EN et plan du site ; trois clés décrites sur Confidentialité. Aucun jeu existant modifié (fichiers identiques octet pour octet à 2ee3674).
+
+### Poids à l'ouverture (gzip 9, méthode de `qa/p3-nav-check.mjs`, base `2ee3674`)
+
+| Route | FR avant → après | EN avant → après |
+|---|---|---|
+| accueil | 62 812 → 63 122 o (+0,5 %) | 74 410 → 74 902 o (+0,7 %) |
+| `#jeux`, `#jeux-divertissement`, `#jeux-reflexion` (hausse la plus forte) | 73 274 → 73 733 o (+0,6 %) | 84 872 → 85 513 o (+0,8 %) |
+| `#outils` | 73 541 → 73 885 o (+0,5 %) | 85 067 → 85 593 o (+0,6 %) |
+| `#jeu-serpent` | 76 161 → 76 505 o (+0,5 %) | 87 759 → 88 285 o (+0,6 %) |
+| `#jeu-lumi` (nouvelle) | — → 85 135 o | — → 96 915 o |
+| `#jeu-faisceau` (nouvelle) | — → 81 462 o | — → 93 242 o |
+| `#jeu-crise` (nouvelle) | — → 80 275 o | — → 91 662 o |
+
+Code des nouveaux jeux (gzip 9) : Lumi 15,9 Ko (socle 4,6 + jeu 11,3), Faisceau 12,2 Ko (socle + 7,6), Cellule de crise 10,2 Ko (5,3 + textes d'une langue 4,9 / 4,5) ; styles : `game-2d.css` 1,2 Ko, `game-crise.css` 2,0 Ko. Budget tenu : chaque jeu ≤ 25 Ko ; aucune des 69 routes existantes plus lourde de plus de 1 % (FR et EN). Pour y arriver : commentaires détaillés de `v3/jeux.js` retirés (−0,7 Ko gzip, renvoi à DECISIONS), descriptions courtes, anglais de Cellule de crise dans `data-en.js`.
+
+### Tests
+
+`qa/p3-jeux-check.mjs` ajouté à `qa/all.sh` (chargement sur la route seulement, catégories 13 / 8, vignettes, clavier, tactile, pause, records piégés refusés, mouvement réduit, aucune requête, FR et EN, simulations sans affichage, jouabilité calculée des niveaux de Lumi, 2 187 parties de Cellule de crise, budget). **Anciens contrôles contredits, adaptés (commentaires « partie 4 »)** : `p3-nav` (21 jeux, 13 / 8, Réflexes et Décisions à 4, accueil au plus +1 % au lieu de « pas plus lourd » par rapport à c05b90c), `f7` (21 jeux dans les deux catégories), `p2-jeux` § 6 (les trois nouvelles routes, absentes de c0b4c7d, sortent de la comparaison), `p3-outils` § 5 (`v2/fiches.js` et `data-en.js` comparés à d248be2 sans les lignes des trois jeux et les comptes « thirteen / eight ») et § 8 (autres routes au plus +2 % par rapport à d248be2 : +1 % de la partie 3, +1 % de la partie 4), `r7` (clés `cyber-lumi`, `cyber-faisceau`, `cyber-crise`, décrites sur Confidentialité). `bash qa/all.sh > /tmp/p3-jeux-all.out` relancé le 25 déc. 2026 après les commits (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 41 contrôles `qa/` (dont le nouveau `p3-jeux-check`) et les 12 fichiers de `tests/`.
+
+### Non vérifié (pas de navigateur)
+
+Dessin réel des canevas (lisibilité des sprites, parallaxe, ruban), sensation des sauts et des virages, fluidité à 60 images/s sur un téléphone d'entrée de gamme, multitouche sur un vrai écran, rendu des vignettes et du plan de Cellule de crise à 360 → 1 440 px en clair et en sombre, lecteur d'écran réel, Core Web Vitals.
+
+**Statut : sur la branche `phase3/nouveaux-jeux`, non poussée ;** la revue du propriétaire et la mise en production reviennent au Maître.

@@ -1,6 +1,4 @@
-/* v3/jeux.js · Phase 3 : #jeux (deux grandes entrées), #jeux-divertissement et #jeux-reflexion (vignette dessinée par jeu, filtres,
-   transition propre à chaque thème). Anciennes adresses (#jeux-detente, #jeux-pedagogiques, #pratiquer/p-…) : alias d'app.js.
-   Règles et données des jeux inchangées. Décisions P3-06 à P3-10 (docs/redesign/DECISIONS.md) ; styles : v3/jeux.css, v3/visuels.css. */
+/* v3/jeux.js · #jeux, #jeux-divertissement, #jeux-reflexion : décisions P3-06 à P3-10 et P3-15 (docs/redesign/DECISIONS.md), commentaires détaillés dans DECISIONS (budget de poids). */
 (function () {
 'use strict';
 if (typeof window === 'undefined' || !window.CY) return;
@@ -20,19 +18,20 @@ const TX = {
     altD: 'A bouncing ball, a data snake, a tic-tac-toe grid and word tiles: reflex and logic games.', altR: 'A magnifying glass over one line of a message, linked to a decision tree: investigate, then choose.' }
 };
 const X = () => TX[CY.LANG] || TX.fr;
-/* familles : la répartition du schéma validé (11 / 7) */
 const FAM = {
-  d: { reflexes: ['jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] },
-  r: { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] }
+  d: { reflexes: ['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] },
+  r: { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] }
 };
 const ids = c => Object.values(FAM[c]).flat();
 const famOf = (c, id) => Object.keys(FAM[c]).find(k => FAM[c][k].includes(id));
 const R = { d: 'jeux-divertissement', r: 'jeux-reflexion' };
 const svg = (vb, body, alt) => `<svg class="cc-ill" viewBox="0 0 ${vb}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true" focusable="false"'}>${body}</svg>`;
-/* vignettes : chacune montre le jeu lui-même ; le groupe .vg-* s'anime au survol ou au focus de la carte (rien sous mouvement réduit) */
 const F = '<rect class="il-s il-t" x="24" y="14" width="272" height="152" rx="10"/>';
 const T = (x, y, s, c) => `<text class="vg-t${c ? ' ' + c : ''}" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
 const VG = {
+  'jeu-lumi': F + '<path class="il-t" stroke-width="2" d="M40 150h100M168 150h112"/><path class="il-t il-d" d="M46 150l12 14m0-14-12 14M70 150l12 14m0-14-12 14M94 150l12 14m0-14-12 14M118 150l12 14m0-14-12 14"/><rect class="il-f" x="146" y="106" width="66" height="7" rx="2"/><path class="il-t" stroke-width="2" d="M256 150l14-60 14 60M261 128h18M265 110h10"/><circle class="il-p" cx="270" cy="86" r="4"/><path class="il-a" stroke-width="2" d="M258 76a17 17 0 0 1 24 0M252 68a26 26 0 0 1 36 0"/><path class="il-a il-d" stroke-dasharray="2 6" stroke-width="2" d="M60 132q34-58 74-24"/><path class="vg-a" d="M231 140L226 142L225 147L220 144L215 144L217 140L215 136L220 136L225 133L226 138Z"/><g class="vg-pop"><path class="il-p" d="M179 66l9 12-9 12-9-12z"/></g><g class="vg-gl"><circle class="il-p il-d" cx="84" cy="136" r="16"/><circle class="il-s il-t" stroke-width="3" cx="84" cy="136" r="11"/><circle class="vg-t" cx="88" cy="135" r="3.5"/><path class="il-t" stroke-width="2" d="M81 125l-4-8"/></g>',
+  'jeu-faisceau': F + '<rect class="il-t il-d" x="40" y="28" width="240" height="124" rx="4" stroke-dasharray="6 5"/><path class="il-t" stroke-width="7" stroke-linecap="round" d="M206 46v36M96 126h34"/><rect class="il-p" x="236" y="104" width="14" height="12" rx="3"/><rect class="il-p" x="150" y="44" width="14" height="12" rx="3"/><path class="il-ft" stroke-width="18" stroke-linecap="round" d="M60 110c20-50 60-60 90-30s50 40 70 10"/><path class="il-a vg-dr" pathLength="1" stroke-width="9" stroke-linecap="round" d="M60 110c20-50 60-60 90-30s50 40 70 10"/><circle class="vg-t" cx="220" cy="90" r="7"/><circle class="il-s" cx="223" cy="88" r="2"/>',
+  'jeu-crise': '<rect class="il-s il-t" x="24" y="18" width="150" height="100" rx="8"/><path class="il-t il-d" stroke-width="2" d="M72 46h22M118 46v24M94 46h24"/><rect class="il-p" x="36" y="36" width="36" height="20" rx="4"/><rect class="il-s il-t" x="94" y="36" width="48" height="20" rx="4" stroke-dasharray="4 3"/><rect class="il-s il-t" x="94" y="70" width="48" height="20" rx="4"/><rect class="il-f" x="36" y="84" width="36" height="20" rx="4"/>' + [[30, 92], [52, 60], [74, 120]].map(([y, w]) => `<rect class="il-s il-t" x="190" y="${y}" width="110" height="10" rx="5"/><rect class="il-p" x="190" y="${y}" width="${w * .9}" height="10" rx="5"/>`).join('') + [40, 124, 208].map((x, i) => `${i === 1 ? '<g class="vg-pop">' : ''}<rect class="${i === 1 ? 'il-f' : 'il-s'} il-t" x="${x}" y="128" width="72" height="38" rx="7"/>${T(x + 16, 154, String(i + 1), 'vg-s')}<path class="il-t il-d" d="M${x + 30} 142h30M${x + 30} 152h22"/>${i === 1 ? '</g>' : ''}`).join(''),
   'jeu-morpion': '<rect class="il-s il-t" x="104" y="34" width="112" height="112" rx="8"/><path class="il-t il-d" stroke-width="3" d="M141 34v112m38-112v112M104 71h112m-112 38h112"/><path class="il-a" stroke-width="5" d="m112 42 20 20m0-20-20 20m18 18 20 20m0-20-20 20"/><circle class="il-t" stroke-width="5" cx="197" cy="52" r="11"/><g class="vg-pop"><circle class="il-t" stroke-width="5" cx="197" cy="127" r="11"/></g><path class="il-a" stroke-width="5" d="m112 117 20 20m0-20-20 20"/>',
   'jeu-serpent': F + '<path class="il-t il-d" stroke-dasharray="1 15" d="M40 54h240M40 90h240M40 126h240"/><g class="vg-gl"><path class="il-a" stroke-width="12" d="M58 126h58V90h66"/><circle class="il-p" cx="182" cy="90" r="9"/></g><rect class="il-f" x="222" y="80" width="20" height="20" rx="4"/><path class="il-t" stroke-width="4" d="M266 30v38m0 44v38"/>',
   'jeu-parefeu': F + '<path class="il-t il-d" d="M40 90h150"/><g class="vg-gl"><rect class="il-f" x="52" y="78" width="30" height="24" rx="5"/><rect class="il-f" x="100" y="78" width="30" height="24" rx="5"/></g><rect class="il-s il-a" stroke-width="2" x="148" y="78" width="30" height="24" rx="5"/><path class="il-a" stroke-width="3" d="m156 82 14 16m0-16-14 16"/><path class="il-t" stroke-width="8" d="M200 30v44m0 32v44"/><rect class="il-s il-t" x="226" y="66" width="48" height="48" rx="6"/><path class="il-t il-d" d="M236 80h28M236 90h28M236 100h18"/><path class="il-t il-d" d="M44 40h60"/>',
@@ -52,7 +51,6 @@ const VG = {
   'jeu-triage': '<rect class="il-s il-t" x="20" y="22" width="88" height="136" rx="8" stroke-dasharray="6 4"/><rect class="il-s il-t" x="116" y="22" width="88" height="136" rx="8"/><rect class="il-f" x="212" y="22" width="88" height="136" rx="8"/><path class="il-t il-d" d="M32 40h40M128 40h40M224 40h40"/><path class="il-t" d="M40 70h48v30H40zm96 0h48v30h-48zm0 54h48v22h-48zm96-54h48v30h-48z"/><circle class="il-t" cx="182" cy="128" r="5"/><circle class="il-t" cx="276" cy="68" r="5"/><circle class="il-p" cx="86" cy="68" r="7"/><g class="vg-pop"><circle class="il-a" stroke-width="2" cx="86" cy="68" r="14"/></g>' + T(64, 132, 'P0', 'vg-a'),
   'jeu-attaque': '<path class="il-t" stroke-width="2.5" d="M48 90h52m30 0h20"/><path class="il-t il-d" stroke-width="2.5" d="M190 90h22m28 0h30"/>' + [[48, 'il-p'], [118, 'il-p'], [176, 'il-s il-t'], [228, 'il-s il-t il-d'], [280, 'il-s il-t il-d']].map(([x, c]) => `<circle class="${c}" cx="${x}" cy="90" r="16"/>`).join('') + '<path class="il-t il-d" d="M30 140h260"/><g class="vg-pop"><path class="il-a" stroke-width="4" d="m196 70 14 40m0-40-14 40"/></g>'
 };
-/* grandes illustrations : Divertissement plein d'énergie, Réflexion posée */
 const ILL_D = '<path class="il-t il-d" stroke-dasharray="2 10" d="M60 270c40-150 120-170 170-60s110 40 140-50"/><g class="jx-bond"><circle class="il-p" cx="370" cy="150" r="26"/><path class="il-o" stroke-width="2.5" d="M356 140a18 18 0 0 1 20-6"/></g><path class="il-t" stroke-width="2" d="m348 98-10-18m32 12 6-20m14 32 18-10"/><path class="il-a" stroke-width="16" d="M70 300h90v-70h80"/><circle class="il-p" cx="240" cy="230" r="13"/><g transform="rotate(-12 470 110)"><rect class="il-s il-t" x="420" y="60" width="100" height="100" rx="10"/><path class="il-t il-d" stroke-width="2.5" d="M453 60v100m34-100v100M420 93h100m-100 34h100"/><path class="il-a" stroke-width="5" d="m428 68 18 18m0-18-18 18"/><circle class="il-t" stroke-width="5" cx="470" cy="110" r="10"/></g><g transform="rotate(8 470 270)"><rect class="il-p" x="410" y="250" width="34" height="34" rx="6"/><rect class="il-s il-t" x="452" y="250" width="34" height="34" rx="6"/><rect class="il-f" x="494" y="250" width="34" height="34" rx="6"/></g><path class="il-t" stroke-width="2" d="M120 80h28m-14-14v28M560 190h20m-10-10v20"/><circle class="il-a" stroke-width="2" cx="210" cy="70" r="7"/>';
 const ILL_R = '<rect class="il-s il-t" x="60" y="40" width="250" height="260" rx="8"/><path class="il-t il-d" d="M90 80h150M90 110h180M90 140h160M90 200h170M90 230h140M90 260h110"/><rect class="il-f" x="84" y="158" width="196" height="24" rx="4"/><path class="il-a" stroke-width="2" d="M90 170h170"/><g class="jx-loupe"><circle class="il-t" stroke-width="2.5" cx="250" cy="170" r="38"/><path class="il-t" stroke-width="6" d="m278 198 30 30"/></g><path class="il-a" stroke-dasharray="2 7" stroke-width="2" d="M310 170c50 0 60-70 110-70"/><circle class="il-s il-a" stroke-width="2.5" cx="440" cy="100" r="18"/><path class="il-t" stroke-width="2" d="M440 118v30m0 0-50 50m50-50 50 50"/><circle class="il-s il-t" cx="390" cy="214" r="16"/><circle class="il-p" cx="490" cy="214" r="16"/><path class="il-o" stroke-width="2.5" d="m482 214 6 6 10-12"/><path class="il-t il-d" d="M370 270h140"/>';
 const one = s => { s = String(s || ''); const m = /^[\s\S]+?[.!?…](?=\s+[A-ZÀ-ÖØ-Þ«“"]|$)/.exec(s); return m ? m[0] : s; };
@@ -75,7 +73,6 @@ function cat(c) {
 <p class="cc-jx-n" role="status" aria-live="polite"></p><ul class="cc-grid cc-grid--3 cc-jx-grille">${all.map(id => carte(c, id)).join('')}</ul>
 <p class="cc-jx-autre">${esc(x.autre)} <a class="cc-btn cc-btn--discret" href="#${R[o]}">${esc(x[o][0])} ${ARR}</a></p></div></div>`;
 }
-/* filtre : état dans l'adresse (#jeux-reflexion/enquetes), sans rechargement ; la barre latérale suit. Chaque bouton porte l'id du filtre */
 function init(c) {
   const m = document.querySelector('#main .cc-jx[data-cat]'); if (!m) return;
   const B = [...m.querySelectorAll('.cc-filtre')], out = m.querySelector('.cc-jx-n'), all = ids(c);
@@ -88,13 +85,10 @@ function init(c) {
   };
   m.addEventListener('click', e => { const b = e.target.closest('.cc-filtre'); if (b) set(b.dataset.v, true); });
   set(CY.anchor(), false);
-  /* lien vers un filtre depuis la même page (barre latérale) : le routeur donne le focus au bouton du filtre (id = filtre), on l'applique */
   sur = () => { if (m.isConnected && CY.here() === R[c]) set(CY.anchor(), false); };
 }
 let sur = () => {};
 addEventListener('hashchange', () => sur());
-/* transition au clic sur une grande entrée : « le rebond » (Divertissement), « la mise au point » (Réflexion) ; View Transitions si
-   l'API existe, sinon l'entrée des cartes (transform, opacity) ; rien sous mouvement réduit */
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('.cc-jx-tuile h2 a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   const c = a.closest('.cc-jx-tuile').dataset.cat, M = window.CYMotion, html = document.documentElement;
