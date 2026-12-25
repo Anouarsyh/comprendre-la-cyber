@@ -49,8 +49,8 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| 6 pictogrammes de thème (comptes, arnaques, failles, réseaux, risques, IA) | `#comprendre` et `#pratiquer` `.cc-filtres .cc-filtre` ; `#glossaire` en-têtes de groupe ; `#accueil` repères des chapitres de l'Atlas | 24 × 24 | SVG en ligne, famille d'icônes du site (`v3/kit.js`), trait 1,5, `currentColor` | Reconnaître un thème d'un coup d'œil, toujours avec son nom écrit ; ni cadenas, ni bouclier, ni capuche | à faire |
-| 4 glyphes de territoire de l'Atlas | `#accueil` `.cc-atlas__num` (à côté du numéro) | 24 × 24 | extraits simplifiés de la carte (`<use>`) | Relier chaque chapitre à son territoire | à faire |
+| 6 pictogrammes de thème (comptes, arnaques, failles, réseaux, risques, IA) | `#comprendre` et `#pratiquer` `.cc-filtres .cc-filtre` ; `#glossaire` filtres par thème | 24 × 24 | SVG en ligne depuis `CY.ICONS` (`app.js`) ; réemploi de 3 icônes existantes (e-mail, document, norme) et ajout de 4 symboles (compte, faille, réseau, IA) ; trait 1,5, `currentColor` | Reconnaître les thèmes d'un coup d'œil, avec le nom conservé à côté ; sans cadenas, bouclier ni capuche | en place |
+| 4 glyphes de territoire de l'Atlas | `#accueil` `.cc-atlas__num` (à côté du numéro) | 24 × 24 | SVG en ligne depuis `CY.ICONS` (`app.js`) ; compte, document, faille et cycle de résilience (formes communes réutilisées) | Relier chaque chapitre à son territoire sans remplacer son numéro ni son titre | en place |
 
 ### Outils
 

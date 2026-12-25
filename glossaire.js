@@ -143,6 +143,8 @@ const linksHtml = ids => { const l = ids.map(id => [id, title(id)]).filter(x => 
    (l'outil ou le jeu où l'on voit le terme à l'œuvre : l'exemple), « Voir aussi » (termes qui renvoient aux mêmes contenus).
    Aucun texte nouveau : définitions et liens viennent de glossaire-fr.js / glossaire-en.js et de TERMS. Lisible sans JavaScript (page statique). */
 const thOf = x => { for (const id of x.links){ const t = CY.themeOf ? CY.themeOf(id) : ''; if (t) return t; } return ''; };
+const THEME_ICONS = {comptes: 'comptes', arnaques: 'email', failles: 'failles', reseaux: 'reseaux', risques: 'norme', ia: 'ia'};
+const themeSvg = k => { const p = CY.ICONS && CY.ICONS[THEME_ICONS[k]]; return p ? '<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>' : ''; };
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 /* termes voisins : ceux qui partagent le plus de contenus liés, puis l'ordre alphabétique ; trois au plus */
 const near = (x, all) => all.filter(y => y.id !== x.id).map(y => [y, y.links.filter(l => x.links.includes(l)).length]).filter(p => p[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 3).map(p => p[0]);
@@ -155,7 +157,7 @@ function view(){
   return `<div class="v3 c-gl cc-gl" data-univers="comprendre"><header class="c-ar-hd c-gl-hd cc-gl__tete"><div class="cc-container cc-container--large cc-stack cc-stack--3">${CY.crumbs(tx('t'))}<p class="cc-label cc-label--univers c-ar-k">${tx('k')}</p><h1 class="c-ar-h1">${tx('t')}</h1><p class="c-ar-chapo cc-chapo">${tx('l')}</p>${CY.lireTabs ? CY.lireTabs('glossaire') : ''}</div></header>
    <div class="cc-gl__outils"><div class="cc-container cc-container--large c-gl-f gl-tools">
     <label class="c-gl-q cc-gl__q" for="gl-q"><span>${tx('filter')}</span><input type="search" id="gl-q" placeholder="${esc(tx('filterPh'))}" autocomplete="off" spellcheck="false"></label>
-    ${ths.length ? `<div class="c-gl-chips cc-filtres" role="group" aria-label="${esc(tx('thL'))}"><button type="button" class="c-gl-chip cc-filtre" data-th="all" aria-pressed="true">${tx('allTh')} <span class="c-gl-c cc-filtre__n">${all.length}</span></button>${ths.map(([k, n]) => `<button type="button" class="c-gl-chip cc-filtre" data-th="${k}" aria-pressed="false">${esc(TH[k] || k)} <span class="c-gl-c cc-filtre__n">${n}</span></button>`).join('')}</div>` : ''}
+    ${ths.length ? `<div class="c-gl-chips cc-filtres" role="group" aria-label="${esc(tx('thL'))}"><button type="button" class="c-gl-chip cc-filtre" data-th="all" aria-pressed="true">${tx('allTh')} <span class="c-gl-c cc-filtre__n">${all.length}</span></button>${ths.map(([k, n]) => `<button type="button" class="c-gl-chip cc-filtre" data-th="${k}" aria-pressed="false">${themeSvg(k)}<span>${esc(TH[k] || k)}</span><span class="c-gl-c cc-filtre__n">${n}</span></button>`).join('')}</div>` : ''}
     <nav class="c-gl-idx gl-idx cc-az" aria-label="${tx('idx')}"><ul>${az.map(c => groups.has(c) ? `<li><a href="#gl-l-${key(c)}" data-gl-l="${key(c)}">${c}</a></li>` : `<li><span class="cc-az__vide" aria-hidden="true">${c}</span></li>`).join('')}</ul></nav>
     <p class="c-gl-n gl-count" id="gl-count" role="status" aria-live="polite">${tx('count')(all.length)}</p>
    </div></div>
