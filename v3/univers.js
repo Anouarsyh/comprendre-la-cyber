@@ -16,12 +16,14 @@ const ill = (vb, body, alt) => `<svg class="cc-ill" viewBox="0 0 ${vb}"${alt ? `
 const one = s => { s = String(s || ''); const m = /^[\s\S]+?[.!?…](?=\s+[A-ZÀ-ÖØ-Þ«“"]|$)/.exec(s); return m ? m[0] : s; };
 const F = id => CY.FICHE(id) || {};
 const TH = () => t('TH') || {};
+const THEME_ICONS = {comptes: 'comptes', arnaques: 'email', failles: 'failles', reseaux: 'reseaux', risques: 'norme', ia: 'ia'};
+const themeIcon = k => { const p = CY.ICONS && CY.ICONS[THEME_ICONS[k]]; return p ? '<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>' : ''; };
 const dur = id => CY.durTxt(id);
 /* chaque contenu filtrable : <li data-id> ; texte de recherche replié (titre, résumé, thème de la fiche F3) */
 const find = id => { const x = item(id); return pwFold([x.t, x.d, TH()[F(id).th]].join(' ')); };
 const li = (id, html) => `<li data-id="${id}">${html}</li>`;
 const vide = () => `<p class="cc-u-vide" hidden>${esc(tx().none)}</p>`;
-const chips = (ids, key, L, lbl) => `<div class="cc-filtres" role="group" aria-label="${esc(lbl)}" data-f="${key}">${L.map(([k, n], i) => `<button type="button" class="cc-filtre" data-v="${k}" aria-pressed="${!i}">${esc(n)}${k === 'all' ? '' : ` <span class="cc-filtre__n">${ids.filter(id => String(F(id)[key]) === String(k)).length}</span>`}</button>`).join('')}</div>`;
+const chips = (ids, key, L, lbl) => `<div class="cc-filtres" role="group" aria-label="${esc(lbl)}" data-f="${key}">${L.map(([k, n], i) => `<button type="button" class="cc-filtre" data-v="${k}" aria-pressed="${!i}">${themeIcon(k)}<span>${esc(n)}</span>${k === 'all' ? '' : ` <span class="cc-filtre__n">${ids.filter(id => String(F(id)[key]) === String(k)).length}</span>`}</button>`).join('')}</div>`;
 function bandeau(k, links, art) {
   const [n, d] = t(k === 'comprendre' ? 'uC' : 'uP');
   return `<section class="cc-u-bandeau"><div class="cc-container cc-container--large cc-u-bandeau__in"><div class="cc-stack cc-stack--3">${crumbs(n)}<p class="cc-label cc-label--univers cc-entree">${esc(t('uK'))}</p><h1 class="cc-entree cc-d1">${esc(n)}</h1><p class="cc-chapo cc-entree cc-d2">${esc(d)}</p>
