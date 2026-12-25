@@ -63,6 +63,20 @@ const SHEETS = [
 const MM = () => { const M = CY.MM || {}; return M[L()] || M.fr || M.en || {}; };
 const sheet = s => { const [slug, art, links, ordered] = s; return Object.assign({slug, id: 'fiche-' + slug, art, links, ordered, t: '', sub: '', intro: '', blocks: [], key: ''}, MM()[slug]); };
 
+/* Illustrations éditoriales des six fiches mémo : SVG local, vectoriel et adapté aux thèmes clair/sombre. */
+const MM_ART = {
+ 'faux-message': '<rect class="il-s il-t" x="42" y="42" width="250" height="190" rx="12"/><circle class="il-f" cx="68" cy="70" r="12"/><path class="il-t" d="M94 66h145M94 82h92M62 112h205M62 132h180M62 152h126"/><rect class="il-f" x="62" y="176" width="154" height="28" rx="6"/><path class="il-t" d="M76 190h100"/><circle class="il-s il-a" cx="360" cy="130" r="64"/><path class="il-a" stroke-width="4" d="m404 175 42 42M324 130h72m-36-36v72"/><path class="il-a" stroke-width="3" d="m346 130 10 10 22-24"/>',
+ 'mots-de-passe': '<rect class="il-s il-t" x="44" y="54" width="264" height="156" rx="12"/><path class="il-t il-d" d="M68 88h210M68 114h150M68 140h190"/><g class="il-f"><rect x="66" y="164" width="42" height="28" rx="5"/><rect x="116" y="164" width="42" height="28" rx="5"/><rect x="166" y="164" width="42" height="28" rx="5"/><rect x="216" y="164" width="42" height="28" rx="5"/></g><path class="il-a" stroke-width="4" d="M344 112a50 50 0 1 1-12 68M344 112v-22m0 22h22"/><circle class="il-p" cx="344" cy="146" r="12"/><path class="il-t" d="M344 158v26h18v-12h12v-12"/>',
+ 'double-authentification': '<rect class="il-s il-t" x="44" y="58" width="132" height="186" rx="16"/><rect class="il-s il-t" x="304" y="88" width="116" height="144" rx="12"/><path class="il-t il-d" d="M86 84h48M86 210h48M328 116h68M328 136h48M328 156h58"/><circle class="il-p" cx="110" cy="140" r="26"/><path class="il-o" stroke-width="3" d="m98 140 9 9 17-20"/><path class="il-a" stroke-width="3" d="M178 150h106m-14-14 14 14-14 14"/><path class="il-a" stroke-width="3" d="M226 86v-22h48"/>',
+ 'sauvegardes': '<rect class="il-s il-t" x="44" y="76" width="112" height="148" rx="10"/><rect class="il-s il-t" x="184" y="76" width="112" height="148" rx="10"/><rect class="il-f" x="324" y="76" width="112" height="148" rx="10"/><path class="il-t il-d" d="M64 112h72M204 112h72M344 112h72"/><path class="il-a" stroke-width="3" d="M76 160a26 26 0 1 1 46 17m-1-25 1 25-24-5M216 160a26 26 0 1 1 46 17m-1-25 1 25-24-5"/><path class="il-a" stroke-width="3" d="M296 150h28m-10-10 10 10-10 10"/>',
+ 'compte-pirate': '<circle class="il-s il-t" cx="154" cy="116" r="58"/><circle class="il-p" cx="154" cy="98" r="18"/><path class="il-a" stroke-width="4" d="M112 162c9-28 29-40 42-40s34 12 42 40"/><path class="il-t" d="M74 212h160"/><circle class="il-s il-a" cx="336" cy="142" r="72"/><path class="il-a" stroke-width="4" d="M336 94v52l32 20"/><path class="il-t" d="M300 58h72M310 44h52"/><path class="il-p" d="M388 80l22 38h-44z"/><path class="il-o" stroke-width="3" d="M388 92v12m0 7v.01"/>',
+ 'assistant-ia': '<rect class="il-s il-t" x="42" y="42" width="230" height="192" rx="10"/><path class="il-t il-d" d="M68 76h160M68 100h150M68 124h174M68 172h142M68 196h110"/><path class="il-a" stroke-width="3" stroke-dasharray="5 6" d="M68 148h172"/><path class="il-a" d="M272 148h50c26 0 28-46 56-46"/><rect class="il-f il-t" x="342" y="76" width="94" height="112" rx="14"/><path class="il-a" stroke-width="3" d="M365 112h48m-48 20h48m-48 20h30"/><circle class="il-p" cx="392" cy="58" r="12"/>'
+};
+const coverArt = slug => MM_ART[slug]
+ ? `<svg class="cc-ill cc-mm-art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">${MM_ART[slug]}</svg>`
+ : '';
+
+
 /* adresse lisible de la fiche (sa page statique), pour l’en-tête imprimé */
 const base = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
 const pageUrl = id => base() + L() + '/' + id + '/';
@@ -87,6 +101,7 @@ function sheetView(slug){
   <header class="c-ar-hd mm-top cc-feuillet__tete">${CY.crumbs(typo(x.t))}
    <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>
    <p class="cc-label cc-label--univers mm-k">${esc(tx('kick')(k + 1, SHEETS.length))}</p>
+   <figure class="mm-illustration">${coverArt(slug)}</figure>
    <h1 class="c-ar-h1 cc-feuillet__titre" id="mm-title">${esc(typo(x.t))}</h1><p class="mm-sub">${esc(typo(x.sub))}</p><p class="c-ar-chapo mm-intro cc-chapo">${esc(typo(x.intro))}</p>
    ${meta ? `<dl class="cc-fiche c-ar-meta" aria-label="${esc(tx('about'))}">${meta}</dl>` : ''}
    <p class="mm-act"><button type="button" class="c-cta cc-btn cc-btn--primaire mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="c-ar-lnk cc-btn cc-btn--discret" href="#fiches">${tx('all')} <span aria-hidden="true">→</span></a></p>
@@ -115,5 +130,5 @@ CY.addPages(() => [
   ...SHEETS.map(sheet).map(x => [x.id, typo(x.t), typo(x.intro), x.blocks.map(b => b[0] + ' ' + b[1].join(' ')).join(' ') + ' ' + x.key])]);
 
 /* lot F2 : la barre latérale (Lire, Aide) liste les fiches ; la page Aide reprend leurs phrases */
-CY.MEMO = {label: () => tx('nav'), title: () => tx('t'), lead: () => tx('l'), how: () => tx('how'), ids: () => SHEETS.map(s => 'fiche-' + s[0]), list: () => SHEETS.map(sheet).map(x => [x.id, typo(x.t)]), sheet: id => { const s = SHEETS.find(x => 'fiche-' + x[0] === id); return s ? sheet(s) : null; }, typo};
+CY.MEMO = {label: () => tx('nav'), title: () => tx('t'), lead: () => tx('l'), how: () => tx('how'), ids: () => SHEETS.map(s => 'fiche-' + s[0]), list: () => SHEETS.map(sheet).map(x => [x.id, typo(x.t)]), sheet: id => { const s = SHEETS.find(x => 'fiche-' + x[0] === id); return s ? sheet(s) : null; }, coverArt, typo};
 })();
