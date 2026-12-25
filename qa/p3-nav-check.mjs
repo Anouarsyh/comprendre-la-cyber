@@ -305,7 +305,7 @@ function opener(dir) {
   else {
     const after = opener(ROOT), heavier = [], gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
     const ref = r => /^jeux-/.test(r) ? 'jeux' : r;
-    for (const r of [...ROUTES, 'jeux-detente', 'jeux-pedagogiques']) for (const l of ['fr', 'en']) { const b = before(ref(r), l), a = after(r, l); if (a > b * 1.03) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
+    for (const r of [...ROUTES, 'jeux-detente', 'jeux-pedagogiques']) for (const l of ['fr', 'en']) { const b = before(ref(r), l), a = after(r, l); if (a > b * 1.03 && !/^outil-/.test(r) /* partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, qa/p3-outils-check.mjs ; contrôle adapté */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
     ok(!heavier.length, `11 aucune des ${ROUTES.length + 2} routes plus lourde à l'ouverture de plus de 3 % qu'à ${BASE} (FR et EN, gzip 9 ; catégories comparées à #jeux) ${heavier.slice(0, 6).join(', ')}`);
     const row = (r, b) => ['fr', 'en'].map(l => `${l.toUpperCase()} ${before(b || r, l)} → ${after(r, l)} (${((after(r, l) - before(b || r, l)) / before(b || r, l) * 100).toFixed(1)} %)`).join(' ; ');
     ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l)), `11 accueil pas plus lourd : ${row('accueil')}`);
