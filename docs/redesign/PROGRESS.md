@@ -351,3 +351,41 @@ Barre latérale, demandée après l'affichage (hors accueil) : `v3/lateral.js` 2
 Rendu réel à 360, 390, 768, 1 280 et 1 440 px, clair et sombre ; transitions View Transitions et animations des vignettes à l'écran ; infobulles du rail (position, débordement) ; défilement interne de la barre sur un écran bas ; Core Web Vitals (CLS de l'arrivée de la barre attendu nul : place réservée) ; lecteur d'écran réel.
 
 **Statut : sur la branche `phase3/navigation-jeux`, non poussée ;** la vérification en ligne et la mise en production reviennent au Maître (schéma, étapes 7 et 8).
+
+## Phase 3, partie 3 — à quoi sert chaque outil (25 déc. 2026, ?v=202612250500)
+
+Branche `phase3/outils-usages`, partie de `main` @ `d248be2` (en production). Source : schéma validé (partie 3 : gabarit d'outil, tableau « qui s'en sert, quand ») et retour du propriétaire (« on peut traverser l'outil sans savoir où on utilise ça »). Décisions P3-11 à P3-13.
+
+### Réalisé
+
+- **10 outils et 2 labos** : en tête de page, avant l'interface, bloc « À quoi ça sert » : scène SVG originale au trait (jetons du site, clair et sombre, décorative), cas fictif, repères « Qui s'en sert », « Quand », « Ce que vous obtenez ». L'intro détaillée existante reste, repliée (« En détail : l'outil et vos données »).
+- **« Essayer avec l'exemple »** : remplit l'outil par ses propres contrôles (exemples existants : vulnérabilités DEMO-2026-0101, en-têtes « moyen », email « faible » sur example.com, radiographie « usurpé » en `.example` ; sinon saisies fictives), descend jusqu'au résultat et y met le focus (sans animation sous mouvement réduit) ; réponses déjà saisies remplacées seulement au deuxième appui (hygiène, récupération, diagnostic, plan enregistré) ; l'exemple des risques n'est jamais ajouté deux fois.
+- **Résultat expliqué** : sous le verdict, « Ce que ça veut dire pour vous » (selon le ton du verdict donné par l'outil) et « Et ensuite ? » (1 à 3 gestes et une lecture existante) ; masqué sans verdict, pendant un calcul et sur une erreur.
+- **Catalogue `#outils`** : « Pour : public · « situation » » sur les 12 cartes ; tri par situation (message douteux, comptes, site ou serveurs, équipe), combinable avec la recherche et les filtres.
+- **Calculs intacts** : aucun fichier d'outil modifié ; 40 fichiers (cœurs, interfaces, textes, exemples, fiches, données) identiques octet pour octet à d248be2 ; chaque exemple donne exactement le résultat des mêmes saisies faites à la main sur d248be2 ; les 41 scénarios de `qa/v3-outils-check.mjs` inchangés.
+- **Relecture CISO** : `equipe-amelioration/refonte-2026-12-23/ciso-outils-usages.md` (6 phrases corrigées, dont la phrase du schéma « P0 — urgence, à traiter avant tout le reste », non reprise).
+
+### Poids à l'ouverture (gzip 9, méthode de `qa/v3-outils-check.mjs`, base `d248be2`)
+
+| Route | FR avant → après | EN avant → après |
+|---|---|---|
+| accueil | 62 564 → 62 812 o (+0,4 %) | 74 162 → 74 410 o (+0,3 %) |
+| `#pratiquer` | 73 925 → 74 191 o (+0,4 %) | 85 523 → 85 789 o (+0,3 %) |
+| `#outils` | 72 980 → 73 541 o (+0,8 %) | 84 578 → 85 067 o (+0,6 %) |
+| `#outil-risques` (hausse la plus forte) | 77 221 → 81 593 o (+5,7 %) | 88 579 → 92 805 o (+4,8 %) |
+| `#outil-vulns` | 96 434 → 100 883 o (+4,6 %) | 107 617 → 111 950 o (+4,0 %) |
+| `#outil-mdp` | 82 535 → 86 754 o (+5,1 %) | 93 803 → 97 932 o (+4,4 %) |
+| `#outil-recuperation` | 77 468 → 81 633 o (+5,4 %) | 88 988 → 93 067 o (+4,6 %) |
+| `#outil-radiographie` (hausse la plus faible) | 97 939 → 102 262 o (+4,4 %) | 109 153 → 113 362 o (+3,9 %) |
+
+Budget tenu : pages d'outil au plus +8 % (entre +3,9 et +5,7 %), toutes les autres routes au plus +1 % (+248 o d'`index.html` pour les 24 balises des textes d'outil, qui ne chargent rien hors de leur route). Détail : `v3/outil.js` +2,3 Ko, `v3/outil.css` +0,5 Ko, libellés +0,3 Ko, textes de l'outil ouvert 0,9 à 1,2 Ko.
+
+### Tests
+
+`bash qa/all.sh > /tmp/p3-outils-all.out` relancé le 25 déc. 2026 après les commits (Node v22.23.5, jsdom 26.1.0) : **code de sortie 0, « ✓ tous les contrôles passent »** : 40 contrôles `qa/` (dont le nouveau `p3-outils-check`) et les 12 fichiers de `tests/` ; `qa/run.mjs` : 570 vues sans échec.
+
+### Non vérifié (pas de navigateur)
+
+Rendu réel des scènes et du bloc d'en-tête à 360, 768, 1 280 et 1 440 px, en clair et en sombre ; contrastes à l'écran ; défilement doux et focus sur « Votre résultat » dans le panneau collé (ordinateur) ; lecteur d'écran réel ; Core Web Vitals.
+
+**Statut : sur la branche `phase3/outils-usages`, non poussée ;** la vérification en ligne et la mise en production reviennent au Maître.

@@ -249,7 +249,9 @@ ok(VUES.size >= 6 && ['echelle', 'jauge', 'radar', 'matrice', 'chronologie'].eve
 function $$s(B, s) { return [...B.d.querySelectorAll(s)]; }
 
 /* ====================================================================== 5. résultats identiques à 42898e4 */
-const norm = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, 'hh:mm').replace(/\d[\d\s\u00a0\u202f.,]*\s?(ms|s)(?![a-zà-ÿ])/g, '#$1').replace(/\d[\d\s\u00a0\u202f.,]*\s?(essais par seconde|guesses per second)/g, '#$1').trim();
+const norm = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, 'hh:mm').replace(/\d[\d\s\u00a0\u202f.,]*\s?(ms|s)(?![a-zà-ÿ])/g, '#$1').replace(/\d[\d\s\u00a0\u202f.,]*\s?(essais par seconde|guesses per second)/g, '').trim();
+/* phase 3, partie 3 : le débit du labo (« essais par seconde ») ne s'affiche que si l'attaque dure assez longtemps, ce qui dépend de la charge
+   de la machine (échec intermittent observé pendant qa/all.sh) : retiré du texte comparé, comme les durées ; contrôle adapté */
 function blockText(el) { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[data-cc], h2, #t6-v, script, style, svg title').forEach(n => n.remove()); return norm(c.textContent); }
 function snap(B) {
   const v = B.$('#t6-v');

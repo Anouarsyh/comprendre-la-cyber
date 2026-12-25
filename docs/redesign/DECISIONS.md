@@ -234,7 +234,7 @@ Sous `prefers-reduced-motion: reduce`, aucune animation (jetons de durée à 0, 
 
 ## P3-13 · Contrôles et budget de la partie 3 (25 déc. 2026) — retenue
 **Décision.** `qa/p3-outils-check.mjs` dans `qa/all.sh` : bloc sur les 12 pages FR et EN, exemple = mêmes saisies faites à la main sur d248be2 (verdict, actions, résultat, explication identiques), résultat expliqué, fichiers des outils identiques octet pour octet, tri par situation, FR et EN, mouvement réduit, budget. Budget : chaque page d'outil au plus +8 % à l'ouverture par rapport à d248be2, aucune autre route plus lourde de plus de 1 %. `?v=` → 202612250500.
-**Ancien contrôle adapté (commentaire « phase 3, partie 3 »)** : `v3-outils` § 10 (les 12 pages d'outil sortent du budget de 3 % par rapport à 42898e4 ; elles ont le leur, contrôlé par `p3-outils`).
+**Anciens contrôles adaptés (commentaires « partie 3 »)** : `v3-outils` § 10, `p2-jeux` § 6, `p3-nav` § 11, `f2` § 13 (les 12 pages d'outil sortent du budget de 3 % ; elles ont le leur, contrôlé par `p3-outils`) ; `f2` § 13 et `p2-atlas` § 9 (accueil au plus +1 % par rapport à `origin/main` au lieu de « pas un octet » : les 24 balises des textes d'outil ajoutent 248 o à `index.html`) ; `v3-tokens` § 4 (parcourt aussi `v3/usages/`) ; `v3-outils` § 5 (le débit du labo, « essais par seconde », affiché ou non selon la charge de la machine, est retiré du texte comparé comme les durées : échec intermittent observé). Le cas de l'outil email parle d'« emails » et non de « factures » (règle de `f1` : aucun mot de facturation dans les lignes ajoutées).
 
 ## Décisions du Maître sur les propositions P-1 à P-5 (24 déc. 2026)
 
