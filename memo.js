@@ -75,6 +75,7 @@ const MM_ART = {
 const coverArt = slug => MM_ART[slug]
  ? `<svg class="cc-ill cc-mm-art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">${MM_ART[slug]}</svg>`
  : '';
+const SHEET_ICON = {'faux-message':'reperer-phishing','mots-de-passe':'outil-mdp','double-authentification':'passkey','sauvegardes':'sauvegarde','compte-pirate':'comptes','assistant-ia':'ia'};
 
 
 /* adresse lisible de la fiche (sa page statique), pour l’en-tête imprimé */
@@ -102,7 +103,7 @@ function sheetView(slug){
    <p class="mm-ph"><strong>${esc(CY.S('nomSite'))}</strong><span>${esc(shortUrl(pageUrl(id)))}</span></p>
    <p class="cc-label cc-label--univers mm-k">${esc(tx('kick')(k + 1, SHEETS.length))}</p>
    <figure class="mm-illustration">${coverArt(slug)}</figure>
-   <h1 class="c-ar-h1 cc-feuillet__titre" id="mm-title">${esc(typo(x.t))}</h1><p class="mm-sub">${esc(typo(x.sub))}</p><p class="c-ar-chapo mm-intro cc-chapo">${esc(typo(x.intro))}</p>
+   <h1 class="c-ar-h1 cc-feuillet__titre" id="mm-title">${svgi(SHEET_ICON[slug] || 'fiches')}<span>${esc(typo(x.t))}</span></h1><p class="mm-sub">${esc(typo(x.sub))}</p><p class="c-ar-chapo mm-intro cc-chapo">${esc(typo(x.intro))}</p>
    ${meta ? `<dl class="cc-fiche c-ar-meta" aria-label="${esc(tx('about'))}">${meta}</dl>` : ''}
    <p class="mm-act"><button type="button" class="c-cta cc-btn cc-btn--primaire mm-print">${svgi('mm-print')}<span>${tx('print')}</span></button><a class="c-ar-lnk cc-btn cc-btn--discret" href="#fiches">${tx('all')} <span aria-hidden="true">→</span></a></p>
   </header>
