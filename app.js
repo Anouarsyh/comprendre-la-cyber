@@ -216,6 +216,11 @@ document.addEventListener('click', e => {
 });
 
 const ICONS = {
+ 'comptes':'<circle cx="8.5" cy="8" r="3.2"/><path d="M2.5 20a6 6 0 0 1 12 0M16 6h5M16 10h5M16 14h4"/>',
+ 'failles':'<path d="M8.5 8.5A3.5 3.5 0 0 1 12 5a3.5 3.5 0 0 1 3.5 3.5V16a3.5 3.5 0 0 1-7 0z"/><path d="M12 5V3M9 3 7 5m8-2 2 2M4 10h5m6 0h5M4 15h5m6 0h5M12 5v14"/>',
+ 'reseaux':'<rect x="9" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="16" width="6" height="6" rx="1.5"/><rect x="15.5" y="16" width="6" height="6" rx="1.5"/><path d="M12 8.5V12M5.5 16v-4h13v4"/>',
+ 'ia':'<path d="M12 5.5a3.3 3.3 0 0 0-6 1.7 3.2 3.2 0 0 0-1 5.5 3.1 3.1 0 0 0 2.4 5.1 3.3 3.3 0 0 0 4.6 1.2 3.3 3.3 0 0 0 4.6-1.2 3.1 3.1 0 0 0 2.4-5.1 3.2 3.2 0 0 0-1-5.5 3.3 3.3 0 0 0-6-1.7z"/><path d="M12 5.5v13M8 9h4m0 4h4m-8 3h4"/>',
+ 'atlas-resilience':'<path d="M20 7V3m0 4h-4M4 17v4m0-4h4"/><path d="M5.8 9A7 7 0 0 1 18 6.5L20 7M4 17l2-1.5A7 7 0 0 0 18.2 15"/><path d="M9 10.5c0-1.5 6-1.5 6 0v5c0 1.5-6 1.5-6 0zM9 10.5c0 1.5 6 1.5 6 0"/>',
  'outil-mdp':'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>',
  'jeu-attaque':'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12h7M12 8.5v7"/>',
  'outil-labo':'<path d="M9 3h6M10 3v6L4.5 18.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
