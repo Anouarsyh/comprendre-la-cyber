@@ -1,20 +1,17 @@
-/* v3/outils.js · Refonte V3, lot 6 : catalogue #outils (remplace la route « outils » de v2/catalogue.js). Un outil phare mis en
-   avant, puis chaque outil en carte avec un aperçu fictif de son résultat (SVG au trait, couleurs des jetons), ce qu'on obtient,
-   niveau et durée (fiches F3) ; recherche et filtres par thème et par niveau (socle v3/univers.js, état en mémoire seulement) ;
-   les labos à part, avec un lien vers #pratiquer/simulations, leur lieu. Styles : v3/univers.css, v3/visuels.css, v3/outils.css.
-   Aucune requête, aucun stockage, aucun style en ligne. Décision V3-29. */
+/* v3/outils.js · catalogue #outils (V3-29, P3-11) : outil phare, cartes (aperçu SVG fictif du résultat, « Vous obtenez », « Pour »), tri par
+   situation, recherche et filtres (v3/univers.js, état en mémoire) ; labos à part. Textes : v3/outils-<langue>.js. Aucune requête ni stockage. */
 (function () {
 'use strict';
 if (typeof window === 'undefined' || !window.CY || !CY.UNIVERS) return;
 const { esc, t, item, TOOLS, ARR, lvl, crumbs } = CY;
 const { tx, ill, one, F, dur, li, vide, chips, outils, init, SIM } = CY.UNIVERS;
-CY.UNIVERS.P.outils = {
-  fr: { k: 'Pratiquer', l: 'Des outils qui tournent dans votre navigateur : vous répondez, ils calculent, rien n’est envoyé. Chaque carte montre le résultat que vous obtiendrez.', nav: 'Dans cette page', phare: 'Outil phare', open: 'Ouvrir l’outil', obt: 'Vous obtenez', data: 'Vos données', loc: 'Rien n’est envoyé', lvLbl: 'Niveau', durLbl: 'Durée', qP: 'Chercher un outil', lvL: 'Filtrer par niveau', lvAll: 'Tous niveaux', oT: 'Tous les outils', oL: 'Choisissez par thème ou par niveau ; chaque outil commence en mode simple, avec des valeurs d’exemple fictives.', labT: 'Labos', labL: 'Deux labos pour voir une attaque se dérouler pas à pas. Ils sont rangés avec les simulations, dans Pratiquer.', labAll: 'Toutes les simulations et labos',
-    O: { 'outil-risques': 'Une matrice 5 × 5 et un registre exportable', 'outil-vulns': 'Une priorité de P0 à P4, un délai et la justification', 'outil-mdp': 'Un verdict et le temps pour le deviner', 'outil-labo': 'L’étape où le mot de passe tombe', 'outil-entetes': 'Une note de A+ à F et les corrections', 'outil-diagnostic': 'Un score, un radar et trois priorités', 'outil-email': 'Une note de A à F et les corrections', 'outil-radiographie': 'L’expéditeur réel et les signaux d’alerte', 'outil-plan': 'Un plan d’une page à imprimer', 'outil-3d': 'Ce qui passe quand une protection manque', 'outil-hygiene': 'Un score sur 20, un radar et trois priorités', 'outil-recuperation': 'Une liste à cocher et à imprimer' } },
-  en: { k: 'Practise', l: 'Tools that run in your browser: you answer, they work it out, nothing is sent. Each card shows the result you will get.', nav: 'On this page', phare: 'Flagship tool', open: 'Open the tool', obt: 'You get', data: 'Your data', loc: 'Nothing is sent', lvLbl: 'Level', durLbl: 'Time', qP: 'Search for a tool', lvL: 'Filter by level', lvAll: 'All levels', oT: 'All tools', oL: 'Choose by topic or level; each tool starts in simple mode, with fictional example values.', labT: 'Labs', labL: 'Two labs to watch an attack unfold step by step. They are kept with the simulations, in Practise.', labAll: 'All simulations and labs',
-    O: { 'outil-risques': 'A 5 × 5 matrix and an exportable register', 'outil-vulns': 'A priority from P0 to P4, a deadline and the reasoning', 'outil-mdp': 'A verdict and the time to guess it', 'outil-labo': 'The step where the password falls', 'outil-entetes': 'A grade from A+ to F and the fixes', 'outil-diagnostic': 'A score, a radar chart and three priorities', 'outil-email': 'A grade from A to F and the fixes', 'outil-radiographie': 'The real sender and the warning signs', 'outil-plan': 'A one-page plan to print', 'outil-3d': 'What gets through when a protection is missing', 'outil-hygiene': 'A score out of 20, a radar chart and three priorities', 'outil-recuperation': 'A checklist to tick and print' } }
-};
-/* aperçus fictifs du RÉSULTAT de chaque outil (cadre 240 × 96) : verdict, échelle, jauge, matrice, radar, trajet, plan */
+CY.UNIVERS.P.outils = { get fr() { return (window.CY_TX || {}).outilsFr || {}; }, get en() { return (window.CY_TX || {}).outilsEn || this.fr; } };
+/* P3-11 : public et situation (« Pour »), tri par situation */
+const SIT = { mail: ['outil-radiographie', 'outil-email'], comptes: ['outil-mdp', 'outil-recuperation', 'outil-hygiene', 'outil-labo'], site: ['outil-entetes', 'outil-vulns', 'outil-email'], equipe: ['outil-plan', 'outil-diagnostic', 'outil-risques', 'outil-3d', 'outil-labo'] };
+const U = { risques: 'dir equipe', vulns: 'it site', mdp: 'tous comptes', labo: 'form comptes', entetes: 'dev site', diagnostic: 'dir equipe', email: 'it mail', radiographie: 'tous mail', plan: 'dir equipe', '3d': 'form equipe', hygiene: 'part comptes', recuperation: 'part comptes' };
+const pour = id => { const [a, k] = U[id.slice(6)].split(' '); return `<p class="cc-o-pour"><span>${esc(X().pour + t('sep').trimEnd())}</span> ${esc(X().A[a])} · ${X().q.replace('$', esc(X().si[k]))}</p>`; };
+const situations = () => `<section class="cc-o-sit" aria-labelledby="o-si"><h2 id="o-si">${esc(X().siT)}</h2><p>${esc(X().siL)}</p><div class="cc-filtres">${Object.keys(SIT).map(k => `<button type="button" class="cc-filtre" data-si="${k}" aria-pressed="false">${esc(X().si[k])} <span class="cc-filtre__n">${SIT[k].length}</span></button>`).join('')}</div></section>`;
+/* aperçus fictifs du résultat (240 × 96) */
 const CADRE = '<rect class="il-s il-t" x="8" y="8" width="224" height="80" rx="8"/>';
 const PAS = (n, k, x0, w, y) => Array.from({ length: n }, (_, i) => `<rect class="${i === k ? 'il-p' : 'il-f'}" x="${x0 + i * (w + 4)}" y="${y}" width="${w}" height="8" rx="4"/>`).join('');
 const AP = {
@@ -34,8 +31,8 @@ const AP = {
 const ap = id => ill('240 96', CADRE + (AP[id] || ''));
 const X = () => tx('outils');
 const carte = id => { const x = item(id), f = F(id); if (!x) return '';
-  return `<article class="cc-card-outil"><div class="cc-card-outil__apercu">${ap(id)}</div><div class="cc-card-outil__corps"><h3 class="cc-card-outil__titre"><a href="${x.href}">${esc(x.t)}</a></h3><p class="cc-card-outil__desc">${esc(one(x.d))}</p><p class="cc-o-obt"><span>${esc(X().obt + t('sep').trimEnd())}</span> ${esc(X().O[id] || '')}</p></div><div class="cc-card-outil__pied"><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span></p><span class="cc-card-outil__action" aria-hidden="true">${esc(X().open)} →</span></div></article>`; };
-const ligne = id => { const x = item(id), f = F(id); return x ? li(id, `<div class="cc-stack"><p class="cc-label cc-label--univers">${esc(X().labT)}</p><h3><a href="${x.href}">${esc(x.t)}</a></h3><p>${esc(one(x.d))}</p><p class="cc-o-obt"><span>${esc(X().obt + t('sep').trimEnd())}</span> ${esc(X().O[id] || '')}</p></div><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span></p>`) : ''; };
+  return `<article class="cc-card-outil"><div class="cc-card-outil__apercu">${ap(id)}</div><div class="cc-card-outil__corps"><h3 class="cc-card-outil__titre"><a href="${x.href}">${esc(x.t)}</a></h3><p class="cc-card-outil__desc">${esc(one(x.d))}</p><p class="cc-o-obt"><span>${esc(X().obt + t('sep').trimEnd())}</span> ${esc(X().O[id] || '')}</p>${pour(id)}</div><div class="cc-card-outil__pied"><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span></p><span class="cc-card-outil__action" aria-hidden="true">${esc(X().open)} →</span></div></article>`; };
+const ligne = id => { const x = item(id), f = F(id); return x ? li(id, `<div class="cc-stack"><p class="cc-label cc-label--univers">${esc(X().labT)}</p><h3><a href="${x.href}">${esc(x.t)}</a></h3><p>${esc(one(x.d))}</p><p class="cc-o-obt"><span>${esc(X().obt + t('sep').trimEnd())}</span> ${esc(X().O[id] || '')}</p>${pour(id)}</div><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span></p>`) : ''; };
 const PHARE = 'outil-vulns';
 function catalogue() {
   const T = X(), all = TOOLS().map(x => x.id), labs = all.filter(id => SIM.includes(id)), O = all.filter(id => !labs.includes(id)), p = item(PHARE), pf = F(PHARE);
@@ -44,7 +41,8 @@ function catalogue() {
 <section class="cc-u-bandeau"><div class="cc-container cc-container--large cc-stack cc-stack--3">${crumbs(t('toolsT'))}<p class="cc-label cc-label--univers cc-entree">${esc(T.k)}</p><h1 class="cc-entree cc-d1">${esc(t('toolsT'))}</h1><p class="cc-chapo cc-entree cc-d2">${esc(T.l)}</p>
 <nav class="cc-filtres cc-entree cc-d3" aria-label="${esc(T.nav)}"><a class="cc-filtre" href="#outils/o-outils">${esc(T.oT)} <span class="cc-filtre__n">${O.length}</span></a><a class="cc-filtre" href="#outils/o-labos">${esc(T.labT)} <span class="cc-filtre__n">${labs.length}</span></a></nav></div></section>
 <div class="cc-container cc-container--large cc-u-corps">
-<ul class="cc-o-phare">${p ? li(PHARE, `<section class="cc-o-phare__in" aria-labelledby="o-ph"><div class="cc-o-phare__ap">${ap(PHARE)}</div><div class="cc-stack cc-stack--3"><p class="cc-label cc-label--univers">${esc(T.phare)}</p><h2 id="o-ph">${esc(p.t)}</h2><p class="cc-chapo">${esc(p.d)}</p>
+${situations()}
+<ul class="cc-o-phare">${p ? li(PHARE, `<section class="cc-o-phare__in" aria-labelledby="o-ph"><div class="cc-o-phare__ap">${ap(PHARE)}</div><div class="cc-stack cc-stack--3"><p class="cc-label cc-label--univers">${esc(T.phare)}</p><h2 id="o-ph">${esc(p.t)}</h2><p class="cc-chapo">${esc(p.d)}</p>${pour(PHARE)}
 <dl class="cc-o-fiche"><div><dt>${esc(T.obt)}</dt><dd>${esc(T.O[PHARE])}</dd></div><div><dt>${esc(T.lvLbl)}</dt><dd>${lvl(pf.lv)}</dd></div><div><dt>${esc(T.durLbl)}</dt><dd>${esc(dur(PHARE))}</dd></div><div><dt>${esc(T.data)}</dt><dd>${esc(T.loc)}</dd></div></dl>
 <p><a class="cc-btn cc-btn--primaire cc-btn--grand" href="${p.href}">${esc(T.open)} ${ARR}</a></p></div></section>`) : ''}</ul>
 ${outils([...O, ...labs], T.qP, chips([...O, ...labs], 'lv', lv, T.lvL))}
@@ -54,14 +52,16 @@ ${outils([...O, ...labs], T.qP, chips([...O, ...labs], 'lv', lv, T.lvL))}
 <ul class="cc-u-lignes">${labs.map(ligne).join('')}</ul>${vide()}</section>
 </div></div>`;
 }
-/* thème partagé avec la bibliothèque et les jeux (clé existante cyber-nav, {v: 1, sj}) : lu à l'ouverture, écrit au choix d'un thème */
+/* thème partagé (clé cyber-nav existante) */
 function initO() {
-  init();
+  let si = '';
+  const run = init(id => !si || SIT[si].includes(id)), S = document.querySelector('#main .cc-o-sit');
+  if (S && run) S.addEventListener('click', e => { const b = e.target.closest('[data-si]'); if (!b) return; si = si === b.dataset.si ? '' : b.dataset.si; S.querySelectorAll('[data-si]').forEach(x => x.setAttribute('aria-pressed', x.dataset.si === si)); run(); });
   const g = document.querySelector('#main .cc-u-outils .cc-filtres[data-f="th"]'); if (!g) return;
   const o = CY.store.get('cyber-nav', null), T = new Set(CY.THEMES || []), k = o && o.v === 1 && T.has(o.sj) ? o.sj : 'all', b = k !== 'all' && g.querySelector(`.cc-filtre[data-v="${k}"]`);
   if (b) b.click();
   g.addEventListener('click', e => { const x = e.target.closest('.cc-filtre[data-v]'); if (x) CY.store.set('cyber-nav', { v: 1, sj: T.has(x.dataset.v) ? x.dataset.v : 'all' }); });
 }
 CY.route('outils', catalogue, initO);
-CY.OUTILS = { catalogue, AP };
+CY.OUTILS = { catalogue, AP, SIT };
 })();
