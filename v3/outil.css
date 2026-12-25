@@ -110,3 +110,20 @@
 @media (prefers-reduced-motion: reduce) { .cc-outil *, .cc-outil ::before, .cc-outil ::after { animation: none !important; transition: none !important; } }
 @media (forced-colors: active) { .cc-outil :is(.c-t6-v, .c-t6-vi, .c-t6-todo li, .c-t6-card, .cc-outil__mode, .c-t6-u, .c-t6-sens) { border: 1px solid CanvasText; } }
 @media print { .cc-outil { display: block; } .cc-outil :is(.c-t6-rel, .cc-outil__mode, .cc-outil__copie, .cc-outil__aller, .cc-outil__vis, .c-t6-exb) { display: none; } }
+
+/* Icones de titre et dessins contextuels des trois outils qui en avaient encore besoin. */
+.cc-outil .c-t6-h1 { display: flex; align-items: center; gap: var(--sp-2); }
+.cc-outil .c-t6-title-icon { display: inline-grid; place-items: center; flex: none; inline-size: 1.25em; block-size: 1.25em; color: var(--u-accent-texte); }
+.cc-outil .c-t6-title-icon .i { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.cc-outil__tete .c-t6-art { display: block; inline-size: min(100%, 380px); max-block-size: 170px; justify-self: end; margin-block: 0 var(--sp-1); }
+.cc-outil__tete .c-t6-art .il-t { stroke: var(--text); }
+.cc-outil__tete .c-t6-art .il-d { opacity: .45; }
+.cc-outil__tete .c-t6-art .il-a { stroke: var(--u-accent); }
+.cc-outil__tete .c-t6-art .il-p { fill: var(--u-accent); }
+.cc-outil__tete .c-t6-art .il-f { fill: var(--u-2); }
+.cc-outil__tete .c-t6-art .il-s { fill: var(--surface); }
+.cc-outil__tete .c-t6-art .il-ft { stroke: var(--u-2); }
+.cc-outil__tete .c-t6-art { animation: c-t6-art-in 460ms var(--ease-sortie) both; }
+@keyframes c-t6-art-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) { .cc-outil__tete .c-t6-art { justify-self: start; inline-size: min(100%, 300px); max-block-size: 145px; } }
+@media (prefers-reduced-motion: reduce) { .cc-outil__tete .c-t6-art { animation: none !important; } }
