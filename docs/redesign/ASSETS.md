@@ -76,16 +76,16 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 | Fichier de configuration | `#jeu-config` `.cfg-card` | fluide | HTML + CSS | Revue en deux temps, ligne corrigée en surbrillance | à faire |
 | Appel en cours | `#jeu-fraude` `#fd` | 360 × 640 | SVG en ligne + HTML | Écran d'appel, bulles de répliques | à faire |
 | Vignette Vérifier avant d'agir | `#jeux`, cartes de jeu `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Une décision vérifiée avant l'action | en place |
-| Vignette Assistant IA | `#jeux` `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Demande, source et action proposée | en place |
-| Vignette Erreur de configuration | `#jeux` `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Fichier de configuration et ligne à repérer | en place |
-| Vignette Trier les failles | `#jeux` `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Classement de jetons par priorité | en place |
-| Vignette Chaîne d'attaque | `#jeux` `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Trajet d'attaque et barrières | en place |
-| Vignette Câblage réseau | `#pratiquer` `#p-detente` et `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Le décor `CABLAGE` existe dans `v3/pratiquer.js` mais n'est jamais affiché : à déplacer dans `FUN_DECOR` | à corriger |
+| Vignette Assistant IA | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Demande, source et action proposée | en place |
+| Vignette Erreur de configuration | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Fichier de configuration et ligne à repérer | en place |
+| Vignette Trier les failles | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Classement de jetons par priorité | en place |
+| Vignette Chaîne d'attaque | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Trajet d'attaque et barrières | en place |
+| Vignette Câblage réseau | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`, et décor historique `v3/pratiquer.js`) | Vignette disponible dans le catalogue ; son réemploi dans la sélection de détente reste à raccorder | en place dans le catalogue ; raccordement détente à faire |
 | Vignette Roue de César | `#pratiquer` `#p-detente`, `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Deux alphabets concentriques décalés | à faire |
-| Vignette Bits à bits | idem | 320 × 180 | SVG en ligne | Huit interrupteurs, trois allumés | à faire |
-| Vignette Mots mêlés | idem | 320 × 180 | SVG en ligne | Grille de lettres, un mot tracé | à faire |
-| Vignette Pixels cachés | idem | 320 × 180 | SVG en ligne | Grille à moitié noircie, indices en bord | à faire |
-| Vignette Pare-feu express | idem | 320 × 180 | SVG en ligne | Trois voies, une barrière, formes rond / carré / triangle | à faire |
+| Vignette Bits à bits | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Huit interrupteurs, trois allumés | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Mots mêlés | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Grille de lettres, un mot tracé | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Pixels cachés | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Grille à moitié noircie, indices en bord | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Pare-feu express | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Trois voies, une barrière, formes rond / carré / triangle | en place dans le catalogue ; raccordement détente à faire |
 | Vignettes Morpion, Serpent, Casse-code, Mémoire | idem | 320 × 180 | SVG en ligne (`FUN_DECOR`) | Une mécanique par vignette | en place |
 | Environnements des 11 jeux de détente | `#jeu-<id>` `#g7-zone` | fluide (grille du jeu) | CSS aux jetons V3 + SVG en ligne | Plateaux au trait sur surface vert-gris, remplaçant les styles v1 (`game-*.css`) | à faire |
 
