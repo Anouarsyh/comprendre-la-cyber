@@ -102,5 +102,5 @@ document.addEventListener('click', e => {
 CY.route('jeux', hub);
 CY.route(R.d, () => cat('d'), () => init('d'));
 CY.route(R.r, () => cat('r'), () => init('r'));
-CY.JEUX = { FAM, VG, R, ids, art: id => VG[id] ? svg('320 180', VG[id]) : '' };
+CY.JEUX = { FAM, VG, R, ids };
 })();
