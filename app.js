@@ -538,6 +538,19 @@ const inOrder = (arr, x) => { x.ord = ordOf(); let i = arr.length; while (i > 0 
 const hooks = [];
 hooks.push = (...fs) => { fs.forEach(f => inOrder(hooks, f)); return hooks.length; };
 const pageSets = [];
+
+/* Pictogrammes complémentaires : même grille 24 × 24, tracé monoligne, sans remplissage décoratif. */
+Object.assign(ICONS, {
+ 'risques':'<path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/><circle cx="12" cy="8" r="2"/>',
+ 'bouclier':'<path d="M12 2.8 20 6v5.2c0 5-3.2 8.2-8 10-4.8-1.8-8-5-8-10V6z"/><path d="m8.2 12.2 2.4 2.4 5.2-5.3"/>',
+ 'passkey':'<circle cx="8.5" cy="12" r="5.5"/><path d="M14 12h7m-3 0v3m-3-3v2"/><circle cx="8.5" cy="12" r="1.4"/>',
+ 'sauvegarde':'<ellipse cx="12" cy="5.5" rx="8.5" ry="3"/><path d="M3.5 5.5v6c0 1.7 3.8 3 8.5 3M20.5 5.5v5"/><path d="M3.5 11.5v6c0 1.7 3.8 3 8.5 3"/><path d="M16 14a4 4 0 1 1-1 5m1-5v3h3"/>',
+ 'telephone':'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4m-3 12.5h2"/><path d="M3 9v6m18-6v6"/>',
+ 'verification':'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5l2 2 4-4"/>',
+ 'priorite':'<path d="M4 20V12h4v8M10 20V8h4v12M16 20V4h4v16"/><path d="M3 6h4m-2-2 2 2-2 2"/>',
+ 'recuperation':'<path d="M20 8V3m0 5h-5M4 16v5m0-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6l2 2M4 16l2-1.5A7 7 0 0 0 18.2 15"/>'
+});
+
 window.CY = {
   $, esc, store, t, D, S, fmt, head, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),

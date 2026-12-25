@@ -43,7 +43,7 @@
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
 | 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]` et `#article-<slug>` `[data-couv]` (après l’affichage) | 480 × 300 (emplacement réservé) | SVG en ligne (`v3/couvertures.js`) | Une idée par article (décision V3-26) | en place |
-| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne, même module que les articles | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié | à faire |
+| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne (`memo.js`, `MM_ART`) | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié | en place (visuels 2026-12-25) |
 
 ### Concepts
 
@@ -57,9 +57,9 @@
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
 | 12 aperçus d'outil | `#outils` `.cc-card-outil__apercu` et `.cc-o-phare__ap` (`v3/outils.js`, `AP`) ; `#pratiquer` (`APERCU`, `MINI`) | 240 × 96 | SVG en ligne | Représentation fidèle et fictive du résultat de chaque outil | en place |
-| Visuel d'en-tête : Vulnérabilités | `#outil-vulns` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | La file de priorités P0 à P4 et le délai, données fictives (ROADMAP, lot 6) | à faire |
-| Visuel d'en-tête : Score d'hygiène | `#outil-hygiene` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | Le radar des gestes et les trois priorités | à faire |
-| Visuel d'en-tête : Plan de récupération | `#outil-recuperation` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne | Liste d'étapes cochées dans l'ordre | à faire |
+| Visuel d'en-tête : Vulnérabilités | `#outil-vulns` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | File de priorités, niveaux et délai, données fictives | en place (chargement ciblé) |
+| Visuel d'en-tête : Score d'hygiène | `#outil-hygiene` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Radar des gestes, mesures et priorités | en place (chargement ciblé) |
+| Visuel d'en-tête : Plan de récupération | `#outil-recuperation` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Liste d'étapes et boucle de reprise | en place (chargement ciblé) |
 
 ### Environnements des jeux
 
@@ -75,17 +75,17 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 | Journal de l'assistant | `#jeu-ia` `#g7-zone` | 960 × 540 | HTML + pictogrammes 24 px existants | Demande, source, action, journal | à faire |
 | Fichier de configuration | `#jeu-config` `.cfg-card` | fluide | HTML + CSS | Revue en deux temps, ligne corrigée en surbrillance | à faire |
 | Appel en cours | `#jeu-fraude` `#fd` | 360 × 640 | SVG en ligne + HTML | Écran d'appel, bulles de répliques | à faire |
-| Vignette Vérifier avant d'agir | `#jeux`, cartes de jeu `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un message et quatre procédures | à faire |
-| Vignette Assistant IA | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Demande, source avec une ligne marquée, action | à faire |
-| Vignette Erreur de configuration | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un fichier dont une ligne ressort | à faire |
-| Vignette Trier les failles | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Trois jetons sur un plan | à faire |
-| Vignette Chaîne d'attaque | `#jeux` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Un trajet en sept sauts et un mur | à faire |
-| Vignette Câblage réseau | `#pratiquer` `#p-detente` et `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Le décor `CABLAGE` existe dans `v3/pratiquer.js` mais n'est jamais affiché : à déplacer dans `FUN_DECOR` | à corriger |
+| Vignette Vérifier avant d'agir | `#jeux`, cartes de jeu `.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Une décision vérifiée avant l'action | en place |
+| Vignette Assistant IA | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Demande, source et action proposée | en place |
+| Vignette Erreur de configuration | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Fichier de configuration et ligne à repérer | en place |
+| Vignette Trier les failles | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Classement de jetons par priorité | en place |
+| Vignette Chaîne d'attaque | `#jeux` `.cc-card-jeu__decor.cc-vg` | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Trajet d'attaque et barrières | en place |
+| Vignette Câblage réseau | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`, et décor historique `v3/pratiquer.js`) | Vignette disponible dans le catalogue ; son réemploi dans la sélection de détente reste à raccorder | en place dans le catalogue ; raccordement détente à faire |
 | Vignette Roue de César | `#pratiquer` `#p-detente`, `#accueil` `.cc-acc-detente` `.cc-card-jeu__decor` | 320 × 180 | SVG en ligne | Deux alphabets concentriques décalés | à faire |
-| Vignette Bits à bits | idem | 320 × 180 | SVG en ligne | Huit interrupteurs, trois allumés | à faire |
-| Vignette Mots mêlés | idem | 320 × 180 | SVG en ligne | Grille de lettres, un mot tracé | à faire |
-| Vignette Pixels cachés | idem | 320 × 180 | SVG en ligne | Grille à moitié noircie, indices en bord | à faire |
-| Vignette Pare-feu express | idem | 320 × 180 | SVG en ligne | Trois voies, une barrière, formes rond / carré / triangle | à faire |
+| Vignette Bits à bits | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Huit interrupteurs, trois allumés | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Mots mêlés | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Grille de lettres, un mot tracé | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Pixels cachés | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Grille à moitié noircie, indices en bord | en place dans le catalogue ; raccordement détente à faire |
+| Vignette Pare-feu express | `#jeux` `.cc-card-jeu__decor.cc-vg` ; `#pratiquer` `#p-detente` en complément | 320 × 180 | SVG en ligne (`v3/jeux.js`, `VG`) | Trois voies, une barrière, formes rond / carré / triangle | en place dans le catalogue ; raccordement détente à faire |
 | Vignettes Morpion, Serpent, Casse-code, Mémoire | idem | 320 × 180 | SVG en ligne (`FUN_DECOR`) | Une mécanique par vignette | en place |
 | Environnements des 11 jeux de détente | `#jeu-<id>` `#g7-zone` | fluide (grille du jeu) | CSS aux jetons V3 + SVG en ligne | Plateaux au trait sur surface vert-gris, remplaçant les styles v1 (`game-*.css`) | à faire |
 

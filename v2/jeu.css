@@ -32,3 +32,7 @@
 }
 @media (forced-colors: active) { .v2 :is(.c-g7-rl li, .c-g7-meta li) { border-color: CanvasText; } }
 @media print { .v2 :is(.c-g7-rel, .c-g7-go) { display: none; } }
+
+/* Pictogramme contextuel à côté du titre : le nom du jeu reste autonome. */
+.v2 .c-g7-h1 { display: flex; align-items: flex-start; gap: var(--s-8); }
+.v2 .c-g7-h1 .i { flex: none; width: 1em; height: 1em; margin-block-start: .12em; color: var(--accent); stroke-width: 1.7; }

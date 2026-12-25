@@ -428,3 +428,25 @@
   .v3 .mm-u { display: inline !important; font: 7.5pt var(--font-mono); word-break: break-all; }
   .v3 .mm-pf { display: block !important; margin: 0; padding-block-start: 4pt; border-block-start: .6pt solid #999999; font-size: 7.5pt; }
 }
+
+/* Fiches mémo illustrées : six couvertures vectorielles, cohérentes avec les articles et imprimables sans décor inutile. */
+.v3 .cc-feuillet-carte__visuel { display: grid; place-items: center; aspect-ratio: 8 / 5; margin-block: var(--sp-1) var(--sp-2); overflow: hidden; border-block: var(--trait) solid var(--line); background: var(--u-teinte); }
+.v3 .cc-feuillet-carte__visuel .cc-mm-art { inline-size: 100%; block-size: 100%; }
+.v3 .mm-illustration { display: block; inline-size: min(100%, 430px); margin: 0 0 0 auto; }
+.v3 .mm-illustration .cc-mm-art { inline-size: 100%; max-block-size: 180px; }
+.v3 .cc-mm-art { display: block; inline-size: 100%; block-size: auto; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.v3 .cc-mm-art .il-t { stroke: var(--text); }
+.v3 .cc-mm-art .il-d { stroke: var(--text-3); opacity: .5; }
+.v3 .cc-mm-art .il-a { stroke: var(--u-accent); }
+.v3 .cc-mm-art .il-p { fill: var(--u-accent); stroke: var(--u-accent); }
+.v3 .cc-mm-art .il-f { fill: var(--u-2); }
+.v3 .cc-mm-art .il-s { fill: var(--surface); }
+.v3 .cc-mm-art .il-o { fill: none; stroke: var(--on-accent); }
+.v3 .cc-feuillet-carte__visuel .cc-mm-art, .v3 .mm-illustration .cc-mm-art { animation: cc-mm-art-in 420ms var(--ease-sortie) both; }
+@keyframes cc-mm-art-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) { .v3 .mm-illustration { inline-size: 100%; margin-inline: auto; } .v3 .mm-illustration .cc-mm-art { max-block-size: 145px; } }
+@media (prefers-reduced-motion: reduce) { .v3 .cc-feuillet-carte__visuel .cc-mm-art, .v3 .mm-illustration .cc-mm-art { animation: none !important; } }
+@media print { .v3 .mm-illustration, .v3 .cc-feuillet-carte__visuel { display: none !important; } }
+
+.v3 .mm-top .cc-feuillet__titre { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.v3 .mm-top .cc-feuillet__titre > .i { flex: none; inline-size: 1.05em; block-size: 1.05em; margin-block-start: .12em; color: var(--u-accent-texte); stroke-width: 1.7; }
