@@ -440,3 +440,6 @@
 @media (max-width: 767px) { .v3 .mm-illustration { inline-size: 100%; margin-inline: auto; } .v3 .mm-illustration .cc-mm-art { max-block-size: 145px; } }
 @media (prefers-reduced-motion: reduce) { .v3 .cc-feuillet-carte__visuel .cc-mm-art, .v3 .mm-illustration .cc-mm-art { animation: none !important; } }
 @media print { .v3 .mm-illustration, .v3 .cc-feuillet-carte__visuel { display: none !important; } }
+
+.v3 .mm-top .cc-feuillet__titre { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.v3 .mm-top .cc-feuillet__titre > .i { flex: none; inline-size: 1.05em; block-size: 1.05em; margin-block-start: .12em; color: var(--u-accent-texte); stroke-width: 1.7; }
