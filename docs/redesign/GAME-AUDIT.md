@@ -493,3 +493,21 @@ Le classement par mécanique de cet audit (pédagogique 5, simulation 2, détent
 | Jeux de réflexion | Simulations | Trier les failles, Arrêtez la chaîne d'attaque | plan des trois zones et faille P0 ; chaîne d'attaque coupée |
 
 Les vignettes sont dans `v3/jeux.js` (`CY.JEUX.VG`) ; chacune a un groupe qui s'anime une fois au survol ou au focus de sa carte, fixe sous mouvement réduit. Les décors de l'accueil (quatre jeux de détente) sont dans `v3/detente.js`.
+
+## Phase 3, partie 4 : trois nouveaux jeux (25 déc. 2026)
+
+Demande du propriétaire : des jeux « plus sophistiqués », 2D ou 3D, inspirés des classiques de son enfance, refaits sans copyright. Règle tenue : **genres et mécaniques inspirés seulement** ; personnages, décors, noms, niveaux, objets et visuels inventés pour le site, dessinés en code aux jetons (clair et sombre), aucun son. Décisions P3-14 à P3-16 ; relecture CISO : `equipe-amelioration/refonte-2026-12-23/ciso-nouveaux-jeux.md`.
+
+| Jeu | Catégorie, famille | Ce qui est inspiré | Ce qui est inventé |
+|---|---|---|---|
+| **Lumi et la tour des relais** (`#jeu-lumi`) | Divertissement, Réflexes | le genre « plateforme à défilement horizontal » des années 90 : courir, sauter, ramasser, éviter, écraser d'un saut, checkpoints | Lumi (sonde lumineuse à antenne), la tour de relais radio, les clés de session (losanges), les parasites (bestioles électriques à pointes), les terminaux pare-feu, les arcs électriques, les ressorts, interrupteurs et portes, l'antenne d'arrivée ; trois niveaux dessinés pour le site (« Le pied de la tour », « Les passerelles », « Le sommet ») |
+| **Faisceau** (`#jeu-faisceau`) | Divertissement, Réflexes | le principe du serpent qui s'allonge en mangeant | déplacement libre sans grille, ruban lumineux, combos, pare-feu mobiles, bonus bouclier et ralenti, arène qui se resserre par vagues |
+| **Cellule de crise** (`#jeu-crise`) | Jeux de réflexion, Décisions | la gestion au tour par tour (cartes de décision et jauges) | l'entreprise fictive Transports Belvent, ses sept systèmes sur un plan, les 21 cartes, les événements, le bilan et les bons réflexes relus par le CISO |
+
+**Socle commun** (`game-2d.js`, P3-14) : jetons relus au changement de thème, canevas net (densité ≤ 2), boucle `requestAnimationFrame` à pas fixe arrêtée en pause, onglet caché, jeu hors de l'écran et hors de la route, touches tenues, boutons tactiles multitouches de 64 px, pause (bouton, P, Échap), allure lente proposée sous mouvement réduit, annonces, record validé.
+
+**Accessibilité.** Consignes écrites sous chaque jeu ; scène nommée, focus visible ; annonces `aria-live` (clés, parasites, pare-feu, vies, combos, vagues, bonus, fin) ; tout se joue au clavier (Lumi : flèches, ZQSD, WASD, Espace ; Faisceau : flèches, Q / A, D, Espace, I pour décrire la position ; Cellule de crise : Tab et Entrée ou 1, 2, 3) ; allure lente pour tous ; sous `prefers-reduced-motion` : allure lente cochée d'office, un tiers des particules, aucun écrasement ni secousse, aucune pulsation.
+
+**Lumi, réglages de jeu.** Vitesse 190 px/s, accélération 1 500 px/s² au sol (950 en l'air), freinage 1 800 ; gravité 1 500 (× 1,35 en chute, × 1,7 bouton relâché) ; saut à 500 px/s (3,4 cases), coupé à 190 px/s au relâchement (1 case) ; temps de grâce 0,1 s ; saut mémorisé 0,12 s ; ressort 700 px/s (6,8 cases) ; parasite écrasé : rebond, plus haut si le saut est tenu. Jouabilité vérifiée par calcul (sauts ≤ 3 cases vers le haut, ≤ 4 de côté) : antenne et 5 clés atteignables à chaque niveau.
+
+**Ce qui n'a pas pu être vu** (pas de navigateur) : le dessin réel du canevas, la sensation des sauts, la fluidité à 60 images/s sur un téléphone d'entrée de gamme, le toucher multitouche sur un vrai écran, la lisibilité des vignettes à l'écran. Prochaine étape du schéma : prototype montré au propriétaire, version complète si le prototype convainc ; « Filtre à briques », « Prisme » et « Chronologie d'une intrusion » restent à faire.

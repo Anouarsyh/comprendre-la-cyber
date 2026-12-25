@@ -155,8 +155,9 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 5 à 8. barre du bas, alias, jeux */
-const FAM_D = { reflexes: ['jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] };
-const FAM_R = { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
+/* partie 4 (nouveaux jeux) : Lumi et Faisceau dans Réflexes, Cellule de crise dans Décisions ; 13 / 8, 21 jeux (contrôle adapté) */
+const FAM_D = { reflexes: ['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] };
+const FAM_R = { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
 const D = Object.values(FAM_D).flat(), Rf = Object.values(FAM_R).flat();
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'jeu-morpion'), FR = lang === 'fr';
@@ -178,11 +179,11 @@ for (const lang of ['fr', 'en']) {
   ok(T2.length === 2 && T2.every(t => t.querySelector('svg.cc-ill[role="img"][aria-label]') && t.querySelectorAll('a').length === 1 && t.querySelector('h2 a')) && T2.map(t => t.querySelector('h2 a').getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion',
     `7 ${lang} #jeux : 2 grandes tuiles illustrées (${T2.map(t => txt(t.querySelector('h2'))).join(', ')}), un seul lien chacune`);
   const ix = B.$$('#main .cc-jx-index li a').map(a => a.getAttribute('href').slice(1));
-  ok(ix.length === 18 && new Set(ix).size === 18 && [...D, ...Rf].every(id => ix.includes(id)), `7 ${lang} #jeux : index des 18 jeux (tout jeu à 2 clics ou 2 touches depuis la barre du bas)`);
+  ok(ix.length === 21 && new Set(ix).size === 21 && [...D, ...Rf].every(id => ix.includes(id)), `7 ${lang} #jeux : index des 21 jeux (tout jeu à 2 clics ou 2 touches depuis la barre du bas)`);
   ok(B.$('#main .cc-ariane a[href="#pratiquer"]') && B.$('#main h1') && txt(B.$('#main h1')) === (FR ? 'Jeux' : 'Games'), `7 ${lang} #jeux : fil d'Ariane Accueil › Pratiquer › ${txt(B.$('#main h1'))}`);
   /* catégories */
   const VGS = new Set(), badV = [];
-  for (const [r, F, n] of [['jeux-divertissement', FAM_D, 11], ['jeux-reflexion', FAM_R, 7]]) {
+  for (const [r, F, n] of [['jeux-divertissement', FAM_D, 13], ['jeux-reflexion', FAM_R, 8]]) {
     await B.go(r);
     const li = B.$$('#main .cc-jx-grille > li'), got = li.map(x => x.querySelector('h3 a').getAttribute('href').slice(1));
     ok(li.length === n && Object.entries(F).every(([k, L]) => L.every(id => li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id && x.dataset.f === k))), `7 ${lang} #${r} : ${n} jeux, chacun dans sa famille (${Object.keys(F).join(', ')})`);
@@ -204,7 +205,7 @@ for (const lang of ['fr', 'en']) {
     ok(B.$$('#main .cc-jx-grille > li[hidden]').length === 0 && B.w.location.hash === `#${r}`, `7 ${lang} #${r} : « ${txt(chips[0])} » rend toute la liste`);
     ok(B.$('#main .cc-jx-autre a[href="#' + (r === 'jeux-divertissement' ? 'jeux-reflexion' : 'jeux-divertissement') + '"]'), `7 ${lang} #${r} : lien vers l'autre catégorie`);
   }
-  ok(!badV.length && VGS.size === 18, `7 ${lang} une vignette SVG par jeu (${VGS.size} différentes), chacune avec un groupe animé, un seul lien, niveau, durée, mode ${badV.join(', ')}`);
+  ok(!badV.length && VGS.size === 21, `7 ${lang} une vignette SVG par jeu (${VGS.size} différentes), chacune avec un groupe animé, un seul lien, niveau, durée, mode ${badV.join(', ')}`);
   /* fil d'Ariane et format */
   const badB = [];
   for (const id of [...D.slice(0, 3), ...Rf.slice(0, 3), 'jeu-attaque']) {
@@ -217,8 +218,8 @@ for (const lang of ['fr', 'en']) {
   /* 8. entrées */
   await B.go('pratiquer');
   const pids = B.$$('#main .cc-p-jeux li[data-id]').map(x => x.dataset.id);
-  ok(B.$$('#main .cc-p-entree h3 a').map(a => a.getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion' && pids.length === 18 && !B.$('#main #p-detente, #main #p-jeux, #main #simulations') && B.$('#main #p-labos') && !/p[ée]dagogiques|Learning games/i.test(txt(B.$('#main'))),
-    `8 ${lang} #pratiquer : deux entrées (Divertissement, Jeux de réflexion) avec leurs 18 jeux, Labos à part, plus de « Jeux pédagogiques »`);
+  ok(B.$$('#main .cc-p-entree h3 a').map(a => a.getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion' && pids.length === 21 && !B.$('#main #p-detente, #main #p-jeux, #main #simulations') && B.$('#main #p-labos') && !/p[ée]dagogiques|Learning games/i.test(txt(B.$('#main'))),
+    `8 ${lang} #pratiquer : deux entrées (Divertissement, Jeux de réflexion) avec leurs 21 jeux, Labos à part, plus de « Jeux pédagogiques »`);
   const pp = B.$$('#pn-pratiquer .cc-panneau__item').map(a => a.getAttribute('href')), tr = B.$$('#tiroir a').map(a => a.getAttribute('href')), ft = B.$$('#foot-cols a').map(a => a.getAttribute('href'));
   ok(['#jeux-divertissement', '#jeux-reflexion'].every(h => pp.includes(h) && tr.includes(h) && ft.includes(h)) && pp.length === 4, `8 ${lang} panneau Pratiquer de l'en-tête, tiroir et pied de page : ${B.$$('#pn-pratiquer .cc-panneau__item strong').map(txt).join(' · ')}`);
   await B.go('accueil');
@@ -308,7 +309,7 @@ function opener(dir) {
     for (const r of [...ROUTES, 'jeux-detente', 'jeux-pedagogiques']) for (const l of ['fr', 'en']) { const b = before(ref(r), l), a = after(r, l); if (a > b * 1.03 && !/^outil-/.test(r) /* partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, qa/p3-outils-check.mjs ; contrôle adapté */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
     ok(!heavier.length, `11 aucune des ${ROUTES.length + 2} routes plus lourde à l'ouverture de plus de 3 % qu'à ${BASE} (FR et EN, gzip 9 ; catégories comparées à #jeux) ${heavier.slice(0, 6).join(', ')}`);
     const row = (r, b) => ['fr', 'en'].map(l => `${l.toUpperCase()} ${before(b || r, l)} → ${after(r, l)} (${((after(r, l) - before(b || r, l)) / before(b || r, l) * 100).toFixed(1)} %)`).join(' ; ');
-    ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l)), `11 accueil pas plus lourd : ${row('accueil')}`);
+    ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l) * 1.01) /* partie 4 : trois jeux (6 balises, 3 entrées de catalogue), accueil au plus +1 % ; budget de la partie 4 dans qa/p3-jeux-check.mjs § 7 (contrôle adapté) */, `11 accueil au plus +1 % : ${row('accueil')}`);
     const L = gz('v3/lateral.js') + gz('v3/lateral.css');
     note(`11 barre latérale, chargée après l'affichage (hors accueil) : v3/lateral.js ${gz('v3/lateral.js')} o + v3/lateral.css ${gz('v3/lateral.css')} o = ${L} o gzip`);
     for (const r of ['a-propos', 'outils', 'article-reperer-phishing', 'jeu-morpion', 'jeu-phishing', 'pratiquer']) note(`11 ${r} : ${row(r)} ; avec la barre (après affichage) FR +${((after(r, 'fr') + L - before(r, 'fr')) / before(r, 'fr') * 100).toFixed(1)} %`);
@@ -326,7 +327,7 @@ function opener(dir) {
     const S = rd(F), e = new JSDOM(S).window.document, scripts = [...e.querySelectorAll('script')].filter(s => !/theme\.js\?v=/.test(s.getAttribute('src') || '') && s.type !== 'application/ld+json');
     const n = e.querySelectorAll('main .cc-jx-grille > li').length;
     if (e.documentElement.dataset.univers !== 'pratiquer' || e.querySelectorAll('main h1').length !== 1 || scripts.length || !/v3\/jeux\.css/.test(S) || e.querySelector('main button')
-      || (p === 'jeux' ? e.querySelectorAll('main .cc-jx-tuile').length !== 2 || e.querySelectorAll('main .cc-jx-index li').length !== 18 : n !== (p === 'jeux-divertissement' ? 11 : 7))
+      || (p === 'jeux' ? e.querySelectorAll('main .cc-jx-tuile').length !== 2 || e.querySelectorAll('main .cc-jx-index li').length !== 21 : n !== (p === 'jeux-divertissement' ? 13 : 8))
       || e.querySelectorAll('.cc-barre-bas__l').length !== 5) bad.push(F);
   }
   const sm = rd('sitemap.xml');

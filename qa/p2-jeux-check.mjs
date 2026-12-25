@@ -357,7 +357,7 @@ function opener(dir) {
     const after = opener(ROOT), H = rd('index.html');
     const ROUTES = [...new Set([...H.matchAll(/data-routes="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(r => r && !r.endsWith('*')).concat(['accueil', 'jeux', 'jeu-morpion', 'jeu-code', 'jeu-memoire', 'confidentialite']))];
     const GAME = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'], heavier = [], lines = [];
-    for (const l of ['fr', 'en']) for (const r of ROUTES) {
+    for (const l of ['fr', 'en']) for (const r of ROUTES.filter(x => !['jeu-lumi', 'jeu-faisceau', 'jeu-crise'].includes(x)) /* partie 4 : trois nouvelles routes, absentes de c0b4c7d, budget dans qa/p3-jeux-check.mjs § 7 (contrôle adapté) */) {
       const b = before(/^jeux-(divertissement|reflexion)$/.test(r) ? 'jeux' : r, l), a = after(r, l);   /* phase 3 : les deux catégories, nouvelles, comparées à #jeux */
       if (GAME.includes(r)) { lines.push(`${r} ${l} ${b} → ${a} (${a >= b ? '+' : ''}${a - b} o, ${a >= b ? '+' : ''}${((a - b) / b * 100).toFixed(1)} %)`); if (a > b * 1.4) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
       else if (a > b * 1.03 && !/^outil-/.test(r)) heavier.push(`${r} ${l} +${a - b}`);   /* phase 3 : budget de 3 % (qa/p3-nav-check.mjs, section 11) ; partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, contrôlées par qa/p3-outils-check.mjs (contrôle adapté) */
