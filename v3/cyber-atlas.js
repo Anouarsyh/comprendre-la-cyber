@@ -35,6 +35,9 @@ const T = [
   /* 4. Défense et résilience : la boucle (découvrir, prioriser, corriger, vérifier) et la copie hors ligne, débranchée */
   '<path class="at-z" d="M120 486c80-40 260-34 350-20 70 12 102 62 90 128-12 66 10 118-54 146-86 36-246 24-326 12-64-10-104-58-92-126 10-60-26-106 32-140z"/><circle cx="250" cy="606" r="88"/><path class="at-a" d="M308.4 530.5 312 544l-13.5-3.6M325.5 664.4 312 668l3.6-13.5M191.6 681.5 188 668l13.5 3.6M174.5 547.6 188 544l-3.6 13.5"/><circle class="at-s" cx="250" cy="518" r="16"/><circle class="at-s" cx="338" cy="606" r="16"/><circle class="at-s" cx="250" cy="694" r="16"/><circle class="at-s" cx="162" cy="606" r="16"/><circle cx="247" cy="515" r="6"/><path d="m251.5 519.5 6 6M330 600h16M330 606h11M330 612h6M243 694h14M250 687v14"/><path class="at-a" d="m155 606 5 5 9-11"/><rect x="404" y="560" width="112" height="70" rx="8"/><path d="M420 608h44M460 630v28c0 14 14 20 34 20M508 678h12"/><circle class="at-p" cx="496" cy="584" r="5"/><rect x="520" y="670" width="20" height="16" rx="3"/>'
 ];
+/* Glyphes des quatre territoires : famille d'icônes du site, repris à 24 × 24. */
+const GLYPHS = ['comptes', 'articles', 'failles', 'atlas-resilience'];
+const glyphSvg = key => { const p = CY.ICONS && CY.ICONS[key]; return p ? '<svg class="cc-i cc-i--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>' : ''; };
 /* Liaisons dans l'ordre du récit : entrée dans la carte, 1 → 2, 2 → 3, 3 → 4 ; retour pointillé 4 → 1 (la résilience boucle le cycle) */
 const R = ['M14 236c26 0 42 4 58 12', 'M488 214c70-52 110-54 160-18', 'M1002 356c10 34-8 58-20 92', 'M664 640c-40 0-64-30-102-32', 'M246 460c-16-34 0-58 14-82'];
 /* recadrages des vignettes mobiles (même dessin) */
@@ -47,7 +50,7 @@ function view() {
   const X = tx();
   return `<div class="cc-container cc-container--large"><header class="cc-atlas__intro"><p class="cc-label cc-atlas__k">${esc(X.k)}</p><h2 id="atlas-t">${esc(X.h)}</h2><p class="cc-chapo">${esc(X.l)}</p></header>
 <div class="cc-atlas__journey"><figure class="cc-atlas__visual" aria-hidden="true"><div class="cc-atlas__scene">${svg('0 0 1200 800', ART, 'cc-atlas__art')}</div><figcaption class="cc-atlas__caption"><span data-atlas-cap>${esc(X.e(0))}</span><span class="cc-atlas__reperes">${'<i></i>'.repeat(4)}</span></figcaption></figure>
-<ol class="cc-atlas__chapters">${X.c.map(([h, d, href, l], i) => `<li data-atlas-step="${i + 1}"><span class="cc-atlas__num" aria-hidden="true">0${i + 1}</span><div class="cc-atlas__chapter"><div class="cc-atlas__vignette">${svg(VB[i], T[i])}</div><h3>${esc(h)}</h3><p>${esc(d)}</p><a href="${href}">${esc(l)} <span aria-hidden="true">→</span></a></div></li>`).join('')}</ol></div></div>`;
+<ol class="cc-atlas__chapters">${X.c.map(([h, d, href, l], i) => `<li data-atlas-step="${i + 1}"><span class="cc-atlas__num" aria-hidden="true">${glyphSvg(GLYPHS[i])}<span class="cc-atlas__num-label">0${i + 1}</span></span><div class="cc-atlas__chapter"><div class="cc-atlas__vignette">${svg(VB[i], T[i])}</div><h3>${esc(h)}</h3><p>${esc(d)}</p><a href="${href}">${esc(l)} <span aria-hidden="true">→</span></a></div></li>`).join('')}</ol></div></div>`;
 }
 let stop = null;
 function control(root) {
