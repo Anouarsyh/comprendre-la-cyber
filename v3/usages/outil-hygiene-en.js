@@ -1,0 +1,6 @@
+/* v3/usages/outil-hygiene-en.js · P3-11 : « À quoi ça sert » et résultat expliqué de cet outil (v3/outil.js) ; relecture CISO : ciso-outils-usages.md */
+if (window.CY) ((CY.T6U = CY.T6U || {})['en'] = CY.T6U['en'] || {})['outil-hygiene'] = {sc: '<rect class="s" x="34" y="22" width="38" height="74" rx="7"/><path d="M47 88h12"/><path class="o" d="m44 56 6 6 12-13"/><rect class="s" x="96" y="38" width="68" height="44" rx="3"/><path d="M86 88h88"/><path class="a n" d="M138 60a8 8 0 1 1-3-6m3-5v6h-6"/>',
+ x: ['Individuals', 'To take stock of your habits in a few minutes.', 'A score out of 20, a radar chart and three priorities.', 'You update when you think of it, back up now and then… Five minutes to find out where you really stand.'],
+ m: {warn:['Several simple habits are still missing: each one really reduces the risk, and most take a few minutes to set up.', 'Start with the first of your three priorities.', 'Turn on automatic updates on your phone and computer.'],
+ info:['Good basics, with gaps: fill them one by one.', 'Follow your three priorities, one a week.'],
+ ok:['Good habits: keep them and take stock again from time to time.', 'Take the test again in a few months or after changing phones.']}};

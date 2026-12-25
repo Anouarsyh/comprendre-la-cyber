@@ -63,6 +63,38 @@
 @keyframes cc-o-radar { from { opacity: 0; transform: scale(.7); } }
 .cc-outil[data-vue="matrice"] .heat .tag, .cc-outil[data-vue="chronologie"] :is(.rx-hops, .lab-steps) > li { animation: cc-o-pose var(--d-moyen) var(--ease-sortie) both; }
 @keyframes cc-o-pose { from { opacity: 0; transform: scale(.9); } }
+/* phase 3 (outils, usages, P3-11) : « À quoi ça sert » (scène, cas fictif, trois repères, exemple) et résultat expliqué */
+.cc-outil .c-t6-u { display: grid; gap: var(--sp-2) var(--sp-4); align-items: start; margin-block-start: var(--sp-1); padding: var(--sp-3); border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--u-teinte); }
+.cc-outil .c-t6-sc { max-inline-size: 168px; }
+.cc-outil .c-t6-sc svg { display: block; inline-size: 100%; block-size: auto; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cc-outil .c-t6-sc .s { fill: var(--surface); }
+.cc-outil .c-t6-sc :is(.f, .p, .ef) { stroke: none; fill: var(--u-2); }
+.cc-outil .c-t6-sc .p { fill: var(--u-accent); }
+.cc-outil .c-t6-sc .ef { fill: var(--erreur); }
+.cc-outil .c-t6-sc .a { stroke: var(--u-accent); }
+.cc-outil .c-t6-sc .ft { stroke: var(--u-2); }
+.cc-outil .c-t6-sc .e { stroke: var(--erreur); }
+.cc-outil .c-t6-sc .o { stroke: var(--succes); }
+.cc-outil .c-t6-sc .d { opacity: .45; }
+.cc-outil .c-t6-sc .n { animation: cc-o-pouls 1.2s var(--ease-standard) 4 alternate; }
+@keyframes cc-o-pouls { to { opacity: .35; } }
+.cc-outil .c-t6-ub { display: grid; gap: var(--sp-2); min-inline-size: 0; }
+.cc-outil :is(.c-t6-uh, .c-t6-sens h3) { margin: 0; font-family: var(--font-texte); font-size: var(--fs-label); font-weight: var(--fw-gras); letter-spacing: var(--ls-label); line-height: var(--lh-ui); text-transform: uppercase; color: var(--u-accent-texte); }
+.cc-outil .c-t6-cas { margin: 0; max-inline-size: var(--mesure); color: var(--text); }
+.cc-outil .c-t6-cas b { display: block; font-size: var(--fs-meta); font-weight: var(--fw-gras); color: var(--text-2); }
+.cc-outil .c-t6-rep { display: grid; gap: var(--sp-1); margin: 0; }
+.cc-outil .c-t6-rep div { display: grid; gap: var(--sp-05); padding-block-start: var(--sp-1); border-block-start: var(--trait) solid var(--line); }
+.cc-outil .c-t6-rep dt { font-size: var(--fs-meta); font-weight: var(--fw-gras); color: var(--text); }
+.cc-outil .c-t6-rep dd { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.cc-outil .c-t6-exb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin: 0; }
+.cc-outil .c-t6-exn { flex: 1 1 16em; font-size: var(--fs-meta); color: var(--text-2); }
+.cc-outil .c-t6-sens { display: grid; gap: var(--sp-1); padding: var(--sp-3); border-radius: var(--r-surface); background: var(--u-teinte); }
+.cc-outil .c-t6-sens[hidden] { display: none; }
+.cc-outil .c-t6-sens h3 + * { margin-block-end: var(--sp-1); }
+.cc-outil .c-t6-sp { margin: 0; color: var(--text); }
+.cc-outil .c-t6-sg { display: grid; gap: var(--sp-1); margin: 0; padding-inline-start: 1.25em; color: var(--text-2); }
+.cc-outil .c-t6-sg li::marker { color: var(--u-accent-texte); }
+@media (min-width: 768px) { .cc-outil .c-t6-u { grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); } .cc-outil .c-t6-sc { max-inline-size: none; } .cc-outil .c-t6-rep { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-3); } }
 @media (min-width: 768px) { .cc-outil__intro { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-4); } }
 @media (min-width: 1024px) {
   .cc-outil { display: grid; grid-template: "tete tete" "in res" "int res" "do res" auto "rel rel" "loc loc" / minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--sp-6); align-items: start; }
@@ -76,5 +108,5 @@
 }
 @media (max-width: 767px) { .cc-outil :is(.c-t6-s, .c-t6-v) { padding-block: var(--sp-3); } .cc-outil .c-t6-v { padding-inline: var(--sp-2); } .cc-outil .c-t6-todo li { padding-inline-start: var(--sp-6); } .cc-outil .c-t6-todo li::before { inset-inline-start: var(--sp-1); } .cc-outil :where(.c-t6-s) :where(textarea) { min-block-size: 7em; } }
 @media (prefers-reduced-motion: reduce) { .cc-outil *, .cc-outil ::before, .cc-outil ::after { animation: none !important; transition: none !important; } }
-@media (forced-colors: active) { .cc-outil :is(.c-t6-v, .c-t6-vi, .c-t6-todo li, .c-t6-card, .cc-outil__mode) { border: 1px solid CanvasText; } }
-@media print { .cc-outil { display: block; } .cc-outil :is(.c-t6-rel, .cc-outil__mode, .cc-outil__copie, .cc-outil__aller, .cc-outil__vis) { display: none; } }
+@media (forced-colors: active) { .cc-outil :is(.c-t6-v, .c-t6-vi, .c-t6-todo li, .c-t6-card, .cc-outil__mode, .c-t6-u, .c-t6-sens) { border: 1px solid CanvasText; } }
+@media print { .cc-outil { display: block; } .cc-outil :is(.c-t6-rel, .cc-outil__mode, .cc-outil__copie, .cc-outil__aller, .cc-outil__vis, .c-t6-exb) { display: none; } }
