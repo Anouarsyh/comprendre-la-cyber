@@ -1,0 +1,40 @@
+/* Socle commun des jeux 2D (game-2d.js) : Lumi et la tour des relais, Faisceau. Jetons V3 seulement ; animations en transform /
+   opacity, sous prefers-reduced-motion: no-preference ; boutons tactiles de 64 px (≥ 56 px), multitouche, sans défilement au toucher. */
+.g2{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.g2-hud{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--font-mono);font-size:14px;color:var(--text-2)}
+.g2-hud b{color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}
+.g2-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g2-ctl button,.g2-ctl select{min-height:var(--cible-jeu)}
+.g2-ctl label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2)}
+.g2-ctl select{width:auto}
+.g2-pace{margin-left:auto}
+.g2-stage{position:relative;width:100%;touch-action:none;border-radius:var(--r-jeu);outline:none;-webkit-user-select:none;user-select:none}
+.g2-stage--large{aspect-ratio:16/9}
+.g2-stage--carre{aspect-ratio:4/3;max-width:min(100%,86vh)}
+.g2-stage:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.g2-stage canvas{display:block;width:100%;height:100%;border-radius:var(--r-jeu);border:1px solid var(--line-strong);background:var(--surface)}
+.g2-over{position:absolute;inset:0;display:none;place-content:center;place-content:safe center;overflow:auto;justify-items:center;text-align:center;gap:8px;padding:16px;border-radius:var(--r-jeu);background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--text)}
+.g2-over.show{display:grid}
+.g2-over b{font-size:26px}
+.g2-over span{max-width:46ch}
+.g2-over button{min-height:var(--cible-jeu)}
+.g2-pad{display:flex;justify-content:space-between;gap:12px;touch-action:none}
+.g2-pad>div{display:flex;gap:10px}
+.g2-b{display:grid;place-items:center;width:64px;height:64px;min-height:0;padding:0;border:1px solid var(--line-strong);border-radius:var(--r-surface);background:var(--surface);color:var(--text);font-size:24px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.g2-b.on,.g2-b:active{background:var(--u-teinte);border-color:var(--u-accent)}
+.g2-b--saut{width:88px}
+.g2 .note{margin:0}
+.g2-tip{font-size:15px;color:var(--text-2)}
+.g2-where{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g2-where button{min-height:var(--cible-jeu)}
+@media (hover:hover) and (pointer:fine){.g2-pad{display:none}}
+@media (any-pointer:coarse){.g2-pad{display:flex}}
+@media (max-width:640px){.g2-pace{margin-left:0}.g2-hud{font-size:13px}.g2-over{gap:4px;padding:8px}.g2-over b{font-size:20px}.g2-tip{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+  .g2-over.show{animation:g2-in var(--d-court) var(--ease-sortie) both}
+  .g2-stage.g2-choc{animation:g2-choc var(--d-moyen) var(--ease-standard) both}
+}
+@keyframes g2-in{from{opacity:0;transform:scale(.97)}}
+@keyframes g2-choc{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+@media (forced-colors:active){.g2-stage canvas{border-color:CanvasText}.g2-b{border-color:ButtonText}}
+@media print{.g2-pad,.g2-ctl{display:none}}

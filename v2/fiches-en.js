@@ -54,7 +54,8 @@ Object.assign(CY.UI.en, {
     'jeu-pixels':'pixels, logic, security icons',
     'jeu-parefeu':'firewall, packets, rules, network',
     'jeu-fraude':'CEO fraud, fake adviser, bank details, call back, duo, two players',
-    'jeu-mot':'word of the day, vocabulary, glossary, guessing'
+    'jeu-mot':'word of the day, vocabulary, glossary, guessing',
+    'jeu-lumi':'platformer, probe, radio tower, session keys, glitches, firewall'
   },
   fRes:{
     'outil-risques':'5 × 5 matrix and exportable register',

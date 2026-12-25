@@ -236,7 +236,7 @@ Object.assign(EN_UI,
 {nv:['Home','Understand','Practise','Games','Help'], aysL:'AYS signature', menuO:'Open the menu', menuC:'Close the menu', drLbl:'Menu', srchV:'Search…', srchL:'Search the site', skipS:'Skip to search',
   updOn:'Updated', nextC:'Next up', fRes:'Resources', fFeed:'Article feed', fAll:'All content, without JavaScript', uK:'Section', uAll:'See all', uVue:'Overview', uAide:'Help: it’s happening to me now',
   uC:['Understand', 'Read, learn, remember: short, sourced content, without jargon.', [['articles', 'Articles and guides', 'Short, sourced articles, without jargon.'], ['debuter', 'Learning path', 'Eight steps to get started, in order.'], ['fiches', 'Cheat sheets', 'The essentials of a topic on one page, to print.'], ['glossaire', 'Glossary', 'Cyber words, explained simply.']]],
-  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux-divertissement', 'Just for fun', 'Reflexes, logic and words: eleven games to take a break.'], ['jeux-reflexion', 'Thinking games', 'Investigate, decide, simulate: seven cyber situations.'], ['outils/o-labos', 'Labs', 'Hands-on: passwords, defences in 3D.']]]},
+  uP:['Practise', 'Try, train, play: everything runs in your browser, nothing is sent.', [['outils', 'Tools', 'Tools that run in your browser.'], ['jeux-divertissement', 'Just for fun', 'Reflexes, logic and words: twelve games to take a break.'], ['jeux-reflexion', 'Thinking games', 'Investigate, decide, simulate: seven cyber situations.'], ['outils/o-labos', 'Labs', 'Hands-on: passwords, defences in 3D.']]]},
 {
   oD:'Discover',
   hLead:'Simple steps to protect your accounts, spot scams and know what to do if something happens, without jargon.',
@@ -260,6 +260,7 @@ EN_UI.fun.push(['jeu-mots-meles','Cyber word search','Find the glossary words hi
 EN_UI.fun.push(['jeu-pixels','Hidden pixels','Fill in the squares shown by the row and column numbers: a security icon appears.']);
 EN_UI.fun.push(['jeu-parefeu','Firewall rush','You are the firewall: let packets through or block them by the current rule.']);
 EN_UI.fun.push(['jeu-mot','Mystery word of the day','A glossary word to find in six tries, the same for everyone that day.']);
+EN_UI.fun.push(['jeu-lumi','Lumi and the relay tower','Platformer: guide a glowing probe to the top of a radio tower, past session keys and glitches.']);
 if (typeof UI_TEXT !== 'undefined') for (const k in EN_UI) if (!(k in UI_TEXT.en)) UI_TEXT.en[k] = EN_UI[k];
 /* lot F7 : la liste anglaise des jeux pédagogiques est dans ui-text.js (complétée par app.js) */
 if (typeof UI_TEXT !== 'undefined' && !UI_TEXT.en.games.some(x => x[0] === 'jeu-fraude')) UI_TEXT.en.games.push(['jeu-fraude','Defuse the fraud','A fake call demands a transfer or a code: apply the call-back rule. Alone, or as two players on two screens.']);

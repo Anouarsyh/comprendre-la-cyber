@@ -90,7 +90,7 @@ Object.assign(UI.fr, {
   nv:['Accueil','Comprendre','Pratiquer','Jeux','Aide'], aysL:'Signature AYS', menuO:'Ouvrir le menu', menuC:'Fermer le menu', drLbl:'Menu', srchV:'Rechercher…', srchL:'Rechercher sur le site', skipS:'Aller à la recherche',
   updOn:'Mis à jour le', nextC:'Contenu suivant', fRes:'Ressources', fFeed:'Flux des articles', fAll:'Tout le contenu, sans JavaScript', uK:'Univers', uAll:'Tout voir', uVue:'Vue d’ensemble', uAide:'Aide : ça m’arrive maintenant',
   uC:['Comprendre', 'Lire, apprendre, retenir : des contenus courts et sourcés, sans jargon.', [['articles', 'Articles et dossiers', 'Des articles courts et sourcés, sans jargon.'], ['debuter', 'Parcours', 'Huit étapes pour débuter, dans l’ordre.'], ['fiches', 'Fiches', 'L’essentiel d’un sujet sur une page, à imprimer.'], ['glossaire', 'Glossaire', 'Les mots de la cyber, expliqués simplement.']]],
-  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux-divertissement', 'Divertissement', 'Réflexes, logique et mots : onze jeux pour souffler.'], ['jeux-reflexion', 'Jeux de réflexion', 'Enquêter, décider, simuler : sept situations cyber.'], ['outils/o-labos', 'Labos', 'Manipuler pour voir : mots de passe, défenses en 3D.']]]
+  uP:['Pratiquer', 'Essayer, s’entraîner, jouer : tout se passe dans votre navigateur, rien n’est envoyé.', [['outils', 'Outils', 'Des outils qui tournent dans le navigateur.'], ['jeux-divertissement', 'Divertissement', 'Réflexes, logique et mots : douze jeux pour souffler.'], ['jeux-reflexion', 'Jeux de réflexion', 'Enquêter, décider, simuler : sept situations cyber.'], ['outils/o-labos', 'Labos', 'Manipuler pour voir : mots de passe, défenses en 3D.']]]
 });
 const UNIV = {comprendre: /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./, pratiquer: /^(pratiquer|outils|jeux.*)$|^(outil|jeu)-./};
 const univOf = h => UNIV.comprendre.test(h) ? 'comprendre' : UNIV.pratiquer.test(h) ? 'pratiquer' : 'transverse';
@@ -293,6 +293,7 @@ UI.en.games.push(['jeu-triage','Patch triage','A week of fictional flaws (CVSS, 
 UI.fr.fun.push(['jeu-parefeu','Pare-feu express','Vous êtes le pare-feu : laissez passer ou bloquez les paquets selon la règle du moment.']);
 UI.fr.games.push(['jeu-fraude','Désamorcez la fraude','Un faux appel réclame un virement ou un code : appliquez le contre-appel. Seul, ou à deux sur deux écrans.']);
 UI.fr.fun.push(['jeu-mot','Mot mystère du jour','Un mot du glossaire à trouver en six essais, le même pour tous ce jour-là.']);
+UI.fr.fun.push(['jeu-lumi','Lumi et la tour des relais','Plateforme : guidez une sonde lumineuse au sommet d’une tour radio, entre clés de session et parasites.']);
 const plain = h => String(h).replace(/<[^>]+>/g, '');
 const here_ = () => (location.hash.slice(1) || 'accueil').split('/')[0] || 'accueil';
 const anchor_ = () => { const a = location.hash.slice(1).split('/')[1] || ''; try { return decodeURIComponent(a); } catch(e){ return a; } };
