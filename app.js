@@ -359,15 +359,20 @@ const ARR = '<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const lvl = n => n ? `<span class="cc-niveau" data-n="${n}"><span class="cc-niveau__reperes" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('LV')[n - 1])}</span>` : '';
 const edito = (x, n, dur, lbl, hn = 'h3', fig = '') => `<article class="cc-card-edito">${fig ? `<div class="cc-card-edito__fig">${fig}</div>` : ''}<p class="cc-label cc-label--univers">${esc(lbl)}</p><${hn} class="cc-card-edito__titre"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="cc-card-edito__chapo">${esc(x.d)}</p><p class="cc-meta">${lvl(n)}${dur ? `<span>${esc(dur)}</span>` : ''}</p></article>`;
 const tete = (id, h, all, href, l) => `<div class="cc-acc-tete"><div class="cc-stack"><h2 id="${id}">${esc(h)}</h2>${l ? `<p class="cc-chapo">${esc(l)}</p>` : ''}</div>${all ? `<a class="cc-btn cc-btn--discret" href="${href}">${esc(all)} ${ARR}</a>` : ''}</div>`;
+/* phase 4 (P4-03) : scène du bandeau */
+const MTX = {
+  fr: {alt:'Illustration animée : un globe tourne, parcouru par un réseau de machines qui échangent des signaux. Quand l’une d’elles est repérée comme menace, l’anneau de défense l’isole, puis elle est rétablie.', leg:['Signal', 'Menace repérée', 'Isolée', 'Rétablie'], n:'Menaces isolées (démonstration fictive) :'},
+  en: {alt:'Animated illustration: a globe turns, crossed by a network of machines exchanging signals. When one of them is flagged as a threat, the defence ring isolates it, then it is restored.', leg:['Signal', 'Threat flagged', 'Isolated', 'Restored'], n:'Threats isolated (fictional demo):'}
+};
 function home(){
-  const A = D().ARTICLES, go = pcGo(), S = t('uSt'), N = [A.length, PC_IDS.length, TOOLS().length, GAMES().length + FUN().length], Q = t('qs');
+  const M = MTX[LANG] || MTX.fr, A = D().ARTICLES, go = pcGo(), S = t('uSt'), N = [A.length, PC_IDS.length, TOOLS().length, GAMES().length + FUN().length], Q = t('qs');
   const porte = (k, i) => { const [n, d, L] = uTx(k);
     return `<div class="cc-porte" data-univers="${k}"><p class="cc-label cc-label--univers">${esc(t('uK'))} ${i + 1}</p><h2 class="cc-porte__titre">${esc(n)}</h2><p class="cc-chapo">${esc(d)}</p><p class="cc-porte__stats">${[0, 1].map(j => `<span><b>${N[2 * i + j]}</b> ${esc(S[2 * i + j])}</span>`).join('')}</p><ul class="cc-porte__entrees">${L.slice(0, 3).map(([h, tt, l]) => `<li><a href="#${h}"><strong>${esc(tt)}</strong><span>${esc(l)}</span></a></li>`).join('')}</ul><p><a class="cc-btn cc-btn--secondaire" href="#${k}">${esc(t('uGo')(n))} ${ARR}</a></p></div>`; };
   return `<div class="v3 cc-acc">
 <section class="cc-container cc-container--large cc-acc-hero" aria-labelledby="h-t"><div class="cc-hero"><div class="cc-stack cc-stack--4"><p class="cc-label cc-entree">${esc(t('hK'))}</p>
 <h1 class="cc-display cc-hero__titre" id="h-t"><span class="cc-entree cc-d1">${t('heroA')}</span> <span class="cc-entree cc-d2">${t('heroB')}</span></h1><p class="cc-chapo cc-entree cc-d3">${t('hLead')}</p>
 <div class="cc-acc-act cc-entree cc-d4"><a class="cc-btn cc-btn--primaire cc-btn--grand" href="${go[0]}">${esc(go[1])} ${ARR}</a><a class="cc-btn cc-btn--discret" href="#aide">${svgi('aide')}<span>${t('hHelp')}</span></a></div><p class="cc-meta cc-entree cc-d4">${t('hTrust')}</p></div>
-<div class="cc-acc-ill" data-ill="accueil"></div></div></section>
+<figure class="cc-monde cc-acc-monde" data-monde="accueil"><div class="cc-monde__scene" role="img" aria-label="${esc(M.alt)}"></div><figcaption class="cc-monde__hud"><ul class="cc-monde__leg">${M.leg.map((l, i) => `<li><i data-k="${'smir'[i]}"></i>${esc(l)}</li>`).join('')}</ul><p class="cc-monde__n">${esc(M.n)} <b data-monde-n>0</b></p></figcaption></figure></div></section>
 <section class="cc-container cc-container--large cc-acc-portes" aria-label="${esc(t('uLbl'))}">${UNIVS.map(porte).join('')}</section>
 <section class="cc-section cc-container cc-container--large" aria-labelledby="h-e"><h2 id="h-e">${esc(t('eT'))}</h2><ol class="cc-acc-etapes" data-reveal>${t('eL').map(([n, l, h], i) => `<li><span aria-hidden="true">0${i + 1}</span><a href="#${h}">${esc(n)}</a><p>${esc(l)}</p></li>`).join('')}</ol></section>
 <section data-cyber-atlas></section>
@@ -551,8 +556,24 @@ Object.assign(ICONS, {
  'recuperation':'<path d="M20 8V3m0 5h-5M4 16v5m0-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6l2 2M4 16l2-1.5A7 7 0 0 0 18.2 15"/>'
 });
 
+/* phase 4 (P4-02) : moteur des scènes [data-monde] chargé à l'approche */
+let mIO = [];
+function monde(root){
+  const go = el => CYLazy.need('monde').then(() => window.CY.MONDE && CY.MONDE.mount(el));
+  if (!root){ mIO.forEach(o => o.disconnect()); mIO = []; }
+  (root || main).querySelectorAll('[data-monde]:not([data-monde-vu])').forEach(el => {
+    el.setAttribute('data-monde-vu', '');
+    if (!window.CYLazy) return;
+    if (!window.IntersectionObserver) return go(el);
+    const o = new IntersectionObserver(e => { if (e[e.length - 1].isIntersecting){ o.disconnect(); go(el); } }, {rootMargin:'25% 0px'});
+    o.observe(el); mIO.push(o);
+  });
+}
+const mondeBox = (k, alt, cls) => `<div class="cc-monde${cls ? ' ' + cls : ''}" data-monde="${k}"><div class="cc-monde__scene" role="img" aria-label="${esc(alt)}"></div></div>`;
+hooks.push(() => monde());
+
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
+  $, esc, store, t, D, S, fmt, head, monde, mondeBox, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },
