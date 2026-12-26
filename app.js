@@ -191,6 +191,10 @@ document.addEventListener('keydown', e => {
 const wideQ = matchMedia('(min-width: 1024px)');
 if (wideQ.addEventListener) wideQ.addEventListener('change', () => { if (wideQ.matches) tiroir(false); else panneau(null); });
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* P4-12 : data-m joué à l'apparition */
+let mio = null;
+const bouge = () => { if (calm() || !window.IntersectionObserver) return;
+  document.querySelectorAll('#main svg:not([data-vu]):not([data-arme])').forEach(v => { if (v.querySelector('[data-m]') && !v.closest('.cc-card-outil__apercu, .cc-o-phare__ap')){ mio = mio || new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting){ e.target.removeAttribute('data-arme'); e.target.setAttribute('data-vu', ''); mio.unobserve(e.target); } }), {rootMargin: '0px 0px -10% 0px'}); v.setAttribute('data-arme', ''); mio.observe(v); } }); };
 const palNeed = () => window.CYLazy && CYLazy.need ? CYLazy.need('palette').catch(() => 0) : Promise.resolve(0);
 const palOpen = () => palNeed().then(() => { panneau(null); tiroir(false); if (CY.PAL) CY.PAL.open(); });
 ['pointerover', 'pointerdown', 'focus'].forEach(ev => $('#srch-btn').addEventListener(ev, () => { palNeed(); }, {passive:true, once:true}));
@@ -480,6 +484,7 @@ function draw(keepScroll){
   }
   last = h; first = false;
   if (window.CYMotion) CYMotion.reveal(main);
+  bouge();
   if (window.CYLazy && CYLazy.after){ const had = new Set(hooks); CYLazy.after(h).then(n => { if (n && here_() === h) hooks.filter(f => !had.has(f)).forEach(f => { try { f(h); } catch(e){ console.error('[hook ' + h + ']', e); } }); }); }
 }
 const TH_COLOR = {light:'#F7F6F2', dark:'#12161F'};
@@ -573,7 +578,7 @@ const mondeBox = (k, alt, cls) => `<div class="cc-monde${cls ? ' ' + cls : ''}" 
 hooks.push(() => monde());
 
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, monde, mondeBox, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
+  $, esc, store, t, D, S, fmt, head, monde, mondeBox, bouge, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },

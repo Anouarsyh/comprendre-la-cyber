@@ -97,6 +97,7 @@ function clean(node, ctx) {
     if (!e.getAttribute('class')) e.removeAttribute('class');
   });
   node.querySelectorAll('[style*="--i"]').forEach(e => e.removeAttribute('style'));
+  node.querySelectorAll('[data-arme], [data-vu], [data-fixe]').forEach(e => ['data-arme', 'data-vu', 'data-fixe'].forEach(k => e.removeAttribute(k))); /* phase 4 : illustrations au dessin final, sans attente */
   node.querySelectorAll('a[data-to]').forEach(a => a.setAttribute('href', '#' + a.getAttribute('data-to')));
   node.querySelectorAll('a[href]').forEach(a => { a.setAttribute('href', link(a.getAttribute('href'), node, ctx)); });
   node.querySelectorAll('a[data-glst]').forEach(a => { const id = a.getAttribute('data-glst'); a.removeAttribute('data-glst'); a.setAttribute('href', node.querySelector('[id="gl-' + id + '"]') ? '#gl-' + id : (ctx.pages.has('glossaire') ? (ctx.depth === 2 ? '../' : '') + 'glossaire/' : up(ctx.depth) + '?lang=' + ctx.lang + '#glossaire') + '#gl-' + id); });

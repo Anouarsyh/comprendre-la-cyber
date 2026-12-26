@@ -450,3 +450,23 @@
 
 .v3 .mm-top .cc-feuillet__titre { display: flex; align-items: flex-start; gap: var(--sp-2); }
 .v3 .mm-top .cc-feuillet__titre > .i { flex: none; inline-size: 1.05em; block-size: 1.05em; margin-block-start: .12em; color: var(--u-accent-texte); stroke-width: 1.7; }
+/* phase 4 (P4-12) : un mouvement par illustration (data-m), à l’apparition (data-vu, app.js) puis au survol ; DECISIONS.md */
+.v3 [data-m] { transform-box: fill-box; transform-origin: 50% 50%; }
+.v3 [data-m="w"] { stroke-dasharray: 1 3; }
+.v3 :is([data-vu], [data-arme]) [data-m] { animation: cc-m-w var(--d-entree) var(--ease-sortie) var(--d-micro) both; }
+.v3 :is([data-vu], [data-arme]) [data-m="s"] { animation-name: cc-m-s; } .v3 :is([data-vu], [data-arme]) [data-m="x"] { animation-name: cc-m-x; } .v3 :is([data-vu], [data-arme]) [data-m="u"] { animation-name: cc-m-u; } .v3 :is([data-vu], [data-arme]) [data-m="f"] { animation-name: cc-m-f; }
+.v3 [data-arme] [data-m] { animation-play-state: paused; }
+.v3 :is(article, li):hover [data-vu] [data-m], .v3 [data-vu]:hover [data-m] { animation-name: cc-m-w2; }
+.v3 :is(article, li):hover [data-vu] [data-m="s"], .v3 [data-vu]:hover [data-m="s"] { animation-name: cc-m-s2; } .v3 :is(article, li):hover [data-vu] [data-m="x"], .v3 [data-vu]:hover [data-m="x"] { animation-name: cc-m-x2; } .v3 :is(article, li):hover [data-vu] [data-m="u"], .v3 [data-vu]:hover [data-m="u"] { animation-name: cc-m-u2; } .v3 :is(article, li):hover [data-vu] [data-m="f"], .v3 [data-vu]:hover [data-m="f"] { animation-name: cc-m-f2; }
+@keyframes cc-m-w { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes cc-m-s { from { opacity: 0; transform: scale(.3); } }
+@keyframes cc-m-x { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes cc-m-u { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cc-m-f { from { transform: scaleY(.05); } }
+@keyframes cc-m-w2 { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes cc-m-s2 { from { opacity: 0; transform: scale(.3); } }
+@keyframes cc-m-x2 { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes cc-m-u2 { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cc-m-f2 { from { transform: scaleY(.05); } }
+@media (prefers-reduced-motion: reduce) { .v3 [data-m] { animation: none !important; } }
+@media print { .v3 [data-m] { animation: none !important; } }
