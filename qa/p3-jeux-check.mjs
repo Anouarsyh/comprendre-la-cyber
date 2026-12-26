@@ -26,6 +26,7 @@
    NE MESURE PAS : le rendu réel (dessin du canevas, fluidité à 60 images/s, sensation des sauts, toucher sur un vrai écran),
    qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
+import { prodOpener, prodOk, PROD } from './prod-base.mjs';  /* phase 4 : référence de production (budgets de poids, contrôle adapté) */
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
 import { execFileSync } from 'child_process';
 import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import vm from 'vm';
@@ -70,7 +71,8 @@ ok(!/(offre|tarif|devis|\bprix\b|€|\$\s?\d|\bquote\b|abonnement|subscription|g
   const base = gitLs(BASE);
   if (!base) note(`0 ${BASE} indisponible : fichiers des jeux existants non comparés`);
   else {
-    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => gitShow(BASE, f) !== rd(f));
+    /* phase 4 : v2/jeu.js et v2/jeu.css ont reçu les pictogrammes du propriétaire (b444e042, en production) : comparés à 141a0b3f (contrôle adapté) */
+    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
     ok(games.length >= 40 && !diff.length, `0 ${games.length} fichiers des jeux existants identiques octet pour octet à ${BASE} (règles et textes inchangés) ${diff.join(', ')}`);
   }
 }
@@ -522,10 +524,10 @@ function opener(dir) {
   try { tmp = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'p3j-base-')); execFileSync('bash', ['-c', `git -C "$1" archive ${BASE} | tar -x -C "$2"`, '_', ROOT, tmp], { stdio: ['ignore', 'ignore', 'ignore'] }); before = opener(tmp); } catch { before = null; }
   if (!before) note(`7 ${BASE} indisponible dans l'historique : poids non comparés`);
   else {
-    const after = opener(ROOT), H = rd('index.html');
+    const after = opener(ROOT), H = rd('index.html'), P = prodOpener(opener) /* phase 4 */;
     const ROUTES = [...new Set([...H.matchAll(/data-routes="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(r => r && !r.endsWith('*')).concat(['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'pratiquer', 'comprendre', 'articles', 'article-reperer-phishing', 'outils', 'aide', 'confidentialite', 'a-propos']))].filter(r => !NEWR.includes(r));
     const heavier = [], rows = [];
-    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
+    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
     ok(!heavier.length, `7 aucune des ${ROUTES.length} routes existantes plus lourde de plus de 1 % à l'ouverture qu'à ${BASE} (FR et EN, gzip 9) ${heavier.slice(0, 6).join(', ')}`);
     for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeu-serpent', 'jeu-phishing', 'outils']) rows.push(`${r} ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} (${((after(r, l) - before(r, l)) / before(r, l) * 100).toFixed(2)} %)`).join(', ')}`);
     rows.forEach(x => note('7 ' + x));

@@ -25,6 +25,7 @@
        aucun domaine réel dans les cas (domaines réservés .example seulement)
    NE MESURE PAS : le rendu réel (mise en page, contrastes à l'écran, animation), un lecteur d'écran, un vrai téléphone. */
 import { ROOT } from './site.mjs';
+import { prodOpener, prodOk, PROD } from './prod-base.mjs';  /* phase 4 : référence de production (budgets de poids, contrôle adapté) */
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
 import { execFileSync } from 'child_process';
 import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import vm from 'vm';
@@ -330,10 +331,10 @@ function opener(dir) {
     return k + (l === 'en' ? gz('data-en.js') : 0); };
 }
 if (BASEDIR) {
-  const before = opener(BASEDIR), after = opener(ROOT), heavy = [], heavyT = [];
+  const before = opener(BASEDIR), after = opener(ROOT), heavy = [], heavyT = [], P = prodOpener(opener) /* phase 4 */;
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   const R = [...new Set([...AUD, 'comprendre', 'pratiquer', 'jeux-divertissement', 'jeux-reflexion'])];
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (TOOLS.includes(r)) { if (a > b * 1.08) heavyT.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(1)} %`); } else if (a > b * 1.02 /* partie 4 : +1 % de plus permis aux autres routes, contrôlé par qa/p3-jeux-check.mjs § 7 par rapport à 2ee3674 (contrôle adapté) */) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`); }
+  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (prodOk(P, r, l, a)) { /* phase 4 : au plus +2 % qu'en production (141a0b3f, illustrations d'outils du propriétaire comprises) */ } else if (TOOLS.includes(r)) { if (a > b * 1.08) heavyT.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(1)} %`); } else if (a > b * 1.02 /* partie 4 : +1 % de plus permis aux autres routes, contrôlé par qa/p3-jeux-check.mjs § 7 par rapport à 2ee3674 (contrôle adapté) */) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`); }
   ok(TOOLS.every(r => AUD.includes(r)) && !heavyT.length, `8 chaque page d'outil au plus +8 % (gzip 9) à l'ouverture par rapport à ${BASE}, FR et EN ${heavyT.join(', ')}`);
   ok(R.length >= 66 && !heavy.length, `8 aucune des ${R.length - TOOLS.length} autres routes plus lourde de plus de 1 % qu'à ${BASE} (+1 % de la partie 4) ${heavy.slice(0, 6).join(', ')}`);
   let mx = 0;

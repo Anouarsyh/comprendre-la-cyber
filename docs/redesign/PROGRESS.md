@@ -425,3 +425,49 @@ Code des nouveaux jeux (gzip 9) : Lumi 15,9 Ko (socle 4,6 + jeu 11,3), Faisceau 
 Dessin réel des canevas (lisibilité des sprites, parallaxe, ruban), sensation des sauts et des virages, fluidité à 60 images/s sur un téléphone d'entrée de gamme, multitouche sur un vrai écran, rendu des vignettes et du plan de Cellule de crise à 360 → 1 440 px en clair et en sombre, lecteur d'écran réel, Core Web Vitals.
 
 **Statut : sur la branche `phase3/nouveaux-jeux`, non poussée ;** la revue du propriétaire et la mise en production reviennent au Maître.
+
+## Phase 4 — le « monde animé » (26 déc. 2026, ?v=202612262100)
+
+Branche `phase4/monde-anime`, base `main` 141a0b3f (en production, pictogrammes et illustrations du propriétaire compris). Retour du propriétaire : les images fixes ajoutées partout sont mal vues ; l'animation 3D du « monde attaqué » d'avant la refonte était meilleure et doit servir de base, déclinée pour chaque partie. Décisions P4-01 à P4-08 ; relecture CISO : `equipe-amelioration/phase4/ciso.md`.
+
+### Réalisé
+
+- **Moteur partagé** `v3/monde.js` + `v3/monde.css` : globe en 3D projetée sur canvas 2D (réseau de machines regroupées sur les continents, profondeur, graticule, arcs de signaux au-dessus du globe, halos prérendus, attraction vers le pointeur), 15 réglages par scène interpolés image par image ; une seule boucle `requestAnimationFrame`, rien d'alloué par image ; ≤ 220 nœuds sur ordinateur, ≤ 110 et 30 i/s sur mobile ; netteté haute densité ; arrêt hors écran, onglet caché, changement de route ; Pause commune (WCAG 2.2.2) ; image fixe sous mouvement réduit ; couleurs des jetons V3 (clair, sombre, univers). Chargé à l'approche d'une scène (app.js, `data-need="monde"`), jamais au premier affichage ; boîtes réservées dans `v3/accueil.css` (aucun décalage).
+- **Accueil** : le globe devient la scène principale du bandeau (figure carrée jusqu'à 600 px) : signaux, menace qui rougit, faisceau tiré de l'anneau de défense, cage hexagonale, retour au vert ; légende en 4 repères aux formes distinctes, compteur « Menaces isolées (démonstration fictive) », Pause avec libellé. L'illustration « De la page à l'interface » est supprimée.
+- **Cyber Atlas** : la carte au trait est retirée ; sur ordinateur, une scène collante dont les réglages glissent d'une séquence à l'autre (identités et accès, flux chiffrés, menaces et vulnérables qui clignotent, défense et reprise), étape donnée par l'IntersectionObserver des chapitres (aucun écouteur de défilement) ; sur mobile, une petite scène par chapitre ; textes et liens des chapitres inchangés.
+- **Déclinaisons** : en-têtes animés de `#comprendre` (pages qui s'éclairent), `#pratiquer` et `#outils` (faisceau et instruments en orbite), `#jeux` (globe joueur à particules), tuiles Divertissement et Jeux de réflexion, en-têtes de `#jeux-divertissement` et `#jeux-reflexion` ; illustrations fixes d'en-tête (`ART` de Comprendre et Pratiquer, `ILL_D`, `ILL_R`) et leurs animations de survol supprimées. Pictogrammes, vignettes de cartes et couvertures gardés.
+
+### Poids (gzip 9)
+
+| Élément | Avant (141a0b3f) | Après |
+|---|---|---|
+| Accueil à l'ouverture, méthode de `qa/p2-atlas-check.mjs` | FR 63 037 o | FR 63 539 o (+502 o, +0,8 %) |
+| Accueil à l'ouverture, méthode de `qa/p4-monde-check.mjs` (modules de route comptés) | FR 63 937 o, EN 75 717 o | FR 64 471 o, EN 76 251 o (+534 o) |
+| `#comprendre` | FR 72 157 o | FR 73 016 o (+1,2 %) |
+| `#outils` (hausse la plus forte) | FR 74 827 o | FR 76 193 o (+1,8 %) |
+| `#jeux` | FR 74 548 o | FR 75 178 o (+0,8 %) |
+| Moteur, chargé après l'affichage | — | `v3/monde.js` 9 176 o + `v3/monde.css` 603 o |
+| Cyber Atlas, chargé à l'approche | 7 171 o (script 5 334 + feuille 1 837) | 5 191 o (script 3 800 + feuille 1 391) |
+
+Budget de la phase tenu : accueil bien sous +6 Ko, aucune autre page plus lourde de plus de 2 %, moteur ≤ 9 Ko.
+
+### Tests
+
+`qa/p4-monde-check.mjs` ajouté à `qa/all.sh` (moteur à la demande, une seule boucle, aucun écouteur de défilement, dessin sans allocation, plafonds de nœuds et 30 i/s, scène de l'accueil, Pause commune, arrêts hors écran, onglet caché et route, mouvement réduit, 4 séquences interpolées de l'Atlas, scènes par chapitre sur mobile, déclinaisons décrites en FR et en EN, pages statiques, budget).
+
+**Contrôles contredits, adaptés (commentaires « phase 4 »)** :
+- `qa/p2-atlas-check.mjs` : la carte au trait (territoires, liaisons, caméra, vignettes recadrées) devient le globe : structure de la scène, état transmis, scène par chapitre sur mobile.
+- `qa/v3-accueil-check.mjs` : illustrations du héros et des bandeaux → scènes décrites (`.cc-monde__scene[role="img"]`) ; le tracé d'arrivée du héros n'existe plus.
+- `qa/p3-nav-check.mjs` : tuiles des jeux décrites par leur scène.
+
+**Échecs déjà présents sur 141a0b3f (ajouts du propriétaire du 25 déc.), corrigés ou adaptés** :
+- `?v=` différent entre `index.html` (202612251705) et `404.html` (202612250800) : corrigé (202612262100 partout).
+- Budgets de poids mesurés contre des bases anciennes (`qa/v3-outils-check.mjs`, `qa/p2-jeux-check.mjs`, `qa/p3-nav-check.mjs`, `qa/p3-outils-check.mjs`, `qa/p3-jeux-check.mjs`) : les illustrations des fiches et des outils les dépassaient (#fiches +3,9 %, pages d'outil +8,6 %, accueil +1,8 %). Nouveau module `qa/prod-base.mjs` : une route reste admise si elle tient son budget d'origine ou si elle n'est pas plus lourde de plus de 2 % qu'en production (141a0b3f), l'accueil de plus de 6 Ko.
+- `qa/p3-jeux-check.mjs` : `v2/jeu.js` et `v2/jeu.css` (pictogrammes du propriétaire) comparés à 141a0b3f plutôt qu'à 2ee3674 ; les règles des jeux restent identiques.
+- `qa/jeux2-check.mjs` : le titre des pages statiques des jeux porte désormais un pictogramme ; l'expression du contrôle l'admet.
+
+### Non vérifié (pas de navigateur)
+
+Le globe a été contrôlé par un rendu approché (ordres du canevas enregistrés dans jsdom puis redessinés hors navigateur : cadrage, anneau, arcs, états de l'Atlas, déclinaisons en clair et en sombre), pas dans un vrai navigateur : restent à voir la beauté réelle (dégradés, halos, anti-crénelage), la fluidité à 60 i/s et à 30 i/s sur un téléphone d'entrée de gamme, la netteté sur écran haute densité, les transitions de l'Atlas au défilement, la mise en page des en-têtes de 360 à 1 440 px, le rendu en couleurs forcées, les Core Web Vitals (CLS, INP).
+
+**Statut : sur la branche `phase4/monde-anime`, non poussée ;** la revue du propriétaire et la mise en production reviennent au Maître.
