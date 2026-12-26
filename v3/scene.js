@@ -29,11 +29,11 @@ function mount(id){
   const pb = document.createElement('button'), u = box.closest('#t6-u') || box;
   pb.type = 'button'; pb.className = 'c-t6-pause'; pb.id = 't6-pause'; box.appendChild(pb);
   S.sync = () => {
+    if (!box.isConnected){ if (cur === S) stop(); return; }
     const on = !paused && S.vis && !S.over && !document.hidden && box.isConnected, M = TX[CY.LANG] || TX.fr;
     A.forEach(x => on ? x.play() : x.pause()); S.on = on;
     pb.setAttribute('aria-label', M[+paused]); pb.title = M[+paused]; pb.setAttribute('aria-pressed', String(paused));
     pb.innerHTML = `<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true">${ICO[+paused]}</svg>`;
-    if (!box.isConnected) stop();
   };
   pb.addEventListener('click', () => { paused = !paused; S.sync(); });
   sv.addEventListener('pointerenter', () => { S.over = true; S.sync(); }); sv.addEventListener('pointerleave', () => { S.over = false; S.sync(); });
