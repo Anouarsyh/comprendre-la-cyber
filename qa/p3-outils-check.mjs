@@ -256,7 +256,10 @@ for (const lang of ['fr', 'en']) {
     'outil-3d.js', 'outil-3d-fr.js', 'outil-3d-en.js', 'outil-hygiene.js', 'outil-recuperation.js', 'v3/outil-plus.js', 'v2/fiches.js', 'data.js', 'data-en.js', 'tests/prio.test.mjs'];
   /* partie 4 (nouveaux jeux, qa/p3-jeux-check.mjs) : v2/fiches.js et data-en.js gagnent seulement les lignes des trois jeux et les
      comptes de jeux (thirteen, eight) ; ces ajouts retirés, ils doivent rester identiques à d248be2 (contrôle adapté) */
-  const strip4 = (f, b) => f === 'v2/fiches.js' ? Buffer.from(b.toString('utf8').replace(/^jeu-(lumi|faisceau|crise) .*\n/gm, ''))
+  /* phase 4, outils animés (qa/p4-outils-check.mjs) : v3/outil-plus.js gagne seulement le bloc « résultat animé » (P4-10) ; ce bloc retiré,
+     il doit rester identique à d248be2 (contrôle adapté) */
+  const strip4 = (f, b) => f === 'v3/outil-plus.js' ? Buffer.from(b.toString('utf8').replace(/\/\* phase 4 \(P4-10\)[\s\S]*?(?=\/\* animations d'agrément)/, ''))
+    : f === 'v2/fiches.js' ? Buffer.from(b.toString('utf8').replace(/^jeu-(lumi|faisceau|crise) .*\n/gm, ''))
     : f === 'data-en.js' ? Buffer.from(b.toString('utf8').replace(/^EN_UI\.fun\.push\(\['jeu-lumi'.*\n/m, '').replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-crise'\)\).*\n/m, '').replace('thirteen games', 'eleven games').replace('eight cyber situations', 'seven cyber situations')) : b;
   const changed = FILES.filter(f => { const o = gitShow(BASE, f); return !o || !o.equals(strip4(f, fs.readFileSync(path.join(ROOT, f)))); });
   ok(BASEDIR && !changed.length, `5 calculs identiques octet pour octet à ${BASE} : ${FILES.length} fichiers des outils (cœurs de calcul, interfaces, textes, exemples, fiches, données) inchangés ${changed.join(' ')}`);
@@ -300,14 +303,17 @@ for (const lang of ['fr', 'en']) {
 {
   const css = rd('v3/outil.css'), bad = [];
   const kf = /@keyframes cc-o-pouls \{([^}]*\})\s*\}?/.exec(css), an = /\.c-t6-sc \.n \{ animation: cc-o-pouls ([\d.]+)s [^;]*? (\d+) alternate; \}/.exec(css);
-  if (!kf || /(^|[{;\s])(?!opacity)[a-z-]+\s*:/.test(kf[1].replace(/\b(from|to|\d+%)\s*\{/g, '{'))) bad.push('images clés hors opacité');
-  if (!an || +an[1] * +an[2] >= 5) bad.push('répétitions : ' + (an ? an[1] + ' s × ' + an[2] : 'absentes'));
+  /* phase 4, outils animés : le pouls d'opacité des scènes (.n) est remplacé par les mini-animations de v3/scene.js (boucle douce avec
+     Pause, arrêts hors écran, onglet caché, survol, focus ; aucune sous mouvement réduit), contrôlées par qa/p4-outils-check.mjs (adapté) */
+  const p4 = !kf && !an && fs.existsSync(path.join(ROOT, 'v3/scene.js')) && /iterations: Infinity/.test(rd('v3/scene.js')) && /prefers-reduced-motion: reduce/.test(rd('v3/scene.js'));
+  if (!p4 && (!kf || /(^|[{;\s])(?!opacity)[a-z-]+\s*:/.test(kf[1].replace(/\b(from|to|\d+%)\s*\{/g, '{')))) bad.push('images clés hors opacité');
+  if (!p4 && (!an || +an[1] * +an[2] >= 5)) bad.push('répétitions : ' + (an ? an[1] + ' s × ' + an[2] : 'absentes'));
   if (!/prefers-reduced-motion: reduce\) \{ \.cc-outil \*, \.cc-outil ::before, \.cc-outil ::after \{ animation: none !important; transition: none !important; \}/.test(css)) bad.push('mouvement réduit');
   if (/transition:[^;]*\b(?!transform|opacity|border-color|background-color|box-shadow|color)\w+/.test(rd('v3/outils.css').split('/* phase 3')[1] || '')) bad.push('outils.css');
   const B = await boot(ROOT, 'fr', 'outil-mdp', { reduce: true }); click(B.w, B.$('#t6-ex')); await sleep(200);
   if (!B.scrolls.some(([e, bh]) => e === 't6-res' && bh === 'auto')) bad.push('défilement animé sous mouvement réduit');
   B.w.close();
-  ok(!bad.length, `7 mouvement : scènes animées en opacité seulement, ${an ? an[2] + ' répétitions de ' + an[1] + ' s' : ''} (moins de 5 s), coupé sous « réduire les animations » ; défilement immédiat sous mouvement réduit ${bad.join(' | ')}`);
+  ok(!bad.length, `7 mouvement : scènes animées ${an ? 'en opacité seulement, ' + an[2] + ' répétitions de ' + an[1] + ' s (moins de 5 s)' : 'par v3/scene.js (phase 4, avec Pause)'}, coupé sous « réduire les animations » ; défilement immédiat sous mouvement réduit ${bad.join(' | ')}`);
   const colors = ['v3/outil.css', 'v3/outils.css'].flatMap(f => [...rd(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/gi)].map(m => f + ' ' + m[0])).filter(x => !/#0000$/.test(x));
   ok(!colors.length && /\.c-t6-sens\[hidden\] \{ display: none; \}/.test(css) && /forced-colors: active\) \{ \.cc-outil :is\([^)]*\.c-t6-u, \.c-t6-sens\)/.test(css) && /\.c-t6-exb\) \{ display: none; \}/.test(css), `7 CSS : jetons seulement (scènes en clair et en sombre), bloc masqué respecté, couleurs forcées, bouton masqué à l'impression ${colors.join(' ')}`);
 }

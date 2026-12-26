@@ -70,3 +70,14 @@
 .v3 .cc-p-jeux { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); margin: 0; padding: 0; list-style: none; }
 .v3 .cc-p-jeux a { display: inline-flex; align-items: center; min-block-size: var(--cible); color: var(--text-2); }
 @media (min-width: 768px) { .v3 .cc-p-entrees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phase 4 (P4-12) : couverture « À la une » (base et images de survol : v3/visuels.css) */
+.v3 :is([data-vu], [data-arme]) [data-m] { animation: cc-m-w var(--d-entree) var(--ease-sortie) var(--d-micro) both; }
+.v3 :is([data-vu], [data-arme]) [data-m="s"] { animation-name: cc-m-s; } .v3 :is([data-vu], [data-arme]) [data-m="x"] { animation-name: cc-m-x; } .v3 :is([data-vu], [data-arme]) [data-m="u"] { animation-name: cc-m-u; } .v3 :is([data-vu], [data-arme]) [data-m="f"] { animation-name: cc-m-f; }
+.v3 [data-arme] [data-m] { animation-play-state: paused; }
+.v3 :is(article, li):hover [data-vu] [data-m], .v3 [data-vu]:hover [data-m] { animation-name: cc-m-w2; }
+.v3 :is(article, li):hover [data-vu] [data-m="s"], .v3 [data-vu]:hover [data-m="s"] { animation-name: cc-m-s2; } .v3 :is(article, li):hover [data-vu] [data-m="x"], .v3 [data-vu]:hover [data-m="x"] { animation-name: cc-m-x2; } .v3 :is(article, li):hover [data-vu] [data-m="u"], .v3 [data-vu]:hover [data-m="u"] { animation-name: cc-m-u2; } .v3 :is(article, li):hover [data-vu] [data-m="f"], .v3 [data-vu]:hover [data-m="f"] { animation-name: cc-m-f2; }
+@keyframes cc-m-w { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes cc-m-s { from { opacity: 0; transform: scale(.3); } }
+@keyframes cc-m-x { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes cc-m-u { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cc-m-f { from { transform: scaleY(.05); } }

@@ -366,7 +366,8 @@ const LOT_CSS = ['v3/outil.css', 'v3/outil-plus.css', 'v3/outils.css', 'outil-ri
   const bad = [];
   for (const f of LOT_CSS.filter(f => f !== 'outil-risques.css')) {
     const css = rd(f);
-    for (const m of css.matchAll(/@keyframes\s+[\w-]+\s*\{([\s\S]*?\})\s*\}/g)) if (/(?:^|[{;\s])(?!transform|opacity)[a-z-]+\s*:/.test(m[1].replace(/\b(from|to|\d+%)\s*\{/g, '{'))) bad.push(f + ' @keyframes');
+    /* phase 4, outils animés : le tracé des dessins d'en-tête (cc-m-w, cc-m-w2, P4-12) anime stroke-dashoffset seulement (contrôle adapté) */
+    for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{([\s\S]*?\})\s*\}/g)) if (/(?:^|[{;\s])(?!transform|opacity)[a-z-]+\s*:/.test((/^cc-m-w2?$/.test(m[1]) ? m[2].replace(/stroke-dashoffset\s*:/g, '') : m[2]).replace(/\b(from|to|\d+%)\s*\{/g, '{'))) bad.push(f + ' @keyframes');
     for (const m of css.matchAll(/transition:\s*([^;}]+)/g)) for (const part of m[1].split(',')) { const p = part.trim().split(/\s+/)[0]; if (!/^(transform|opacity|none|border-color|box-shadow|background-color|color)$/.test(p)) bad.push(`${f} transition ${p}`); }
     if (/animation|transition/.test(css) && !/@media \(prefers-reduced-motion: reduce\)/.test(css)) bad.push(f + ' sans mouvement réduit');
   }
