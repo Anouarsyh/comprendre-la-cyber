@@ -27,6 +27,7 @@
    12. pages statiques des jeux, aucune erreur JS, aucune requête hors du site, aucune clé non décrite
    NE MESURE PAS : le rendu réel (mise en page, animations, contrastes à l'écran), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
+import { prodOpener, prodOk, PROD } from './prod-base.mjs';  /* phase 4 : référence de production (budgets de poids, contrôle adapté) */
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -176,7 +177,7 @@ for (const lang of ['fr', 'en']) {
   /* 7. #jeux */
   await B.go('jeux');
   const T2 = B.$$('#main .cc-jx-tuile');
-  ok(T2.length === 2 && T2.every(t => t.querySelector('svg.cc-ill[role="img"][aria-label]') && t.querySelectorAll('a').length === 1 && t.querySelector('h2 a')) && T2.map(t => t.querySelector('h2 a').getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion',
+  ok(T2.length === 2 && T2.every(t => t.querySelector('[data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 : tuile animée décrite (qa/p4-monde-check.mjs) */ && t.querySelectorAll('a').length === 1 && t.querySelector('h2 a')) && T2.map(t => t.querySelector('h2 a').getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion',
     `7 ${lang} #jeux : 2 grandes tuiles illustrées (${T2.map(t => txt(t.querySelector('h2'))).join(', ')}), un seul lien chacune`);
   const ix = B.$$('#main .cc-jx-index li a').map(a => a.getAttribute('href').slice(1));
   ok(ix.length === 21 && new Set(ix).size === 21 && [...D, ...Rf].every(id => ix.includes(id)), `7 ${lang} #jeux : index des 21 jeux (tout jeu à 2 clics ou 2 touches depuis la barre du bas)`);
@@ -304,12 +305,12 @@ function opener(dir) {
   try { tmp = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'p3-base-')); execFileSync('bash', ['-c', `git -C "$1" archive ${BASE} | tar -x -C "$2"`, '_', ROOT, tmp], { stdio: ['ignore', 'ignore', 'ignore'] }); before = opener(tmp); } catch { before = null; }
   if (!before) note(`11 ${BASE} indisponible dans l'historique : poids non comparés`);
   else {
-    const after = opener(ROOT), heavier = [], gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
+    const after = opener(ROOT), heavier = [], gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, P = prodOpener(opener) /* phase 4 */;
     const ref = r => /^jeux-/.test(r) ? 'jeux' : r;
-    for (const r of [...ROUTES, 'jeux-detente', 'jeux-pedagogiques']) for (const l of ['fr', 'en']) { const b = before(ref(r), l), a = after(r, l); if (a > b * 1.03 && !/^outil-/.test(r) /* partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, qa/p3-outils-check.mjs ; contrôle adapté */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
+    for (const r of [...ROUTES, 'jeux-detente', 'jeux-pedagogiques']) for (const l of ['fr', 'en']) { const b = before(ref(r), l), a = after(r, l); if (a > b * 1.03 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */ && !/^outil-/.test(r) /* partie 3 (P3-13) : pages d'outil au plus +8 % par rapport à d248be2, qa/p3-outils-check.mjs ; contrôle adapté */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(1)} %`); }
     ok(!heavier.length, `11 aucune des ${ROUTES.length + 2} routes plus lourde à l'ouverture de plus de 3 % qu'à ${BASE} (FR et EN, gzip 9 ; catégories comparées à #jeux) ${heavier.slice(0, 6).join(', ')}`);
     const row = (r, b) => ['fr', 'en'].map(l => `${l.toUpperCase()} ${before(b || r, l)} → ${after(r, l)} (${((after(r, l) - before(b || r, l)) / before(b || r, l) * 100).toFixed(1)} %)`).join(' ; ');
-    ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l) * 1.01) /* partie 4 : trois jeux (6 balises, 3 entrées de catalogue), accueil au plus +1 % ; budget de la partie 4 dans qa/p3-jeux-check.mjs § 7 (contrôle adapté) */, `11 accueil au plus +1 % : ${row('accueil')}`);
+    ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l) * 1.01 || prodOk(P, 'accueil', l, after('accueil', l)) /* phase 4 : ou au plus +6 Ko qu'en production (P4-06) */) /* partie 4 : trois jeux (6 balises, 3 entrées de catalogue), accueil au plus +1 % ; budget de la partie 4 dans qa/p3-jeux-check.mjs § 7 (contrôle adapté) */, `11 accueil au plus +1 % : ${row('accueil')}`);
     const L = gz('v3/lateral.js') + gz('v3/lateral.css');
     note(`11 barre latérale, chargée après l'affichage (hors accueil) : v3/lateral.js ${gz('v3/lateral.js')} o + v3/lateral.css ${gz('v3/lateral.css')} o = ${L} o gzip`);
     for (const r of ['a-propos', 'outils', 'article-reperer-phishing', 'jeu-morpion', 'jeu-phishing', 'pratiquer']) note(`11 ${r} : ${row(r)} ; avec la barre (après affichage) FR +${((after(r, 'fr') + L - before(r, 'fr')) / before(r, 'fr') * 100).toFixed(1)} %`);

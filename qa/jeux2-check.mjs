@@ -253,7 +253,7 @@ for (const lang of ['fr', 'en']) {
 for (const lang of ['fr', 'en']) {
   const f = path.join(ROOT, lang, 'jeu-pixels', 'index.html');
   const ex = fs.existsSync(f), s = ex ? fs.readFileSync(f, 'utf8') : '';
-  ok(ex && /<h1[^>]*>[^<]*(Pixels cachés|Hidden pixels)/.test(s) && !/\b(undefined|NaN)\b/.test(s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')) && !/px-grid|<button/.test(s), `9 page statique ${lang}/jeu-pixels : titre, rien de cassé`);
+  ok(ex && /<h1[^>]*>(?:<svg[\s\S]*?<\/svg>)?(?:<span>)?[^<]*(Pixels cachés|Hidden pixels)/.test(s) /* phase 4 : pictogramme du propriétaire dans le titre (b444e042), contrôle adapté */ && !/\b(undefined|NaN)\b/.test(s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')) && !/px-grid|<button/.test(s), `9 page statique ${lang}/jeu-pixels : titre, rien de cassé`);
 }
 const sm = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
 ok(/fr\/jeu-pixels\//.test(sm) && /en\/jeu-pixels\//.test(sm), '9 sitemap : fr et en jeu-pixels');

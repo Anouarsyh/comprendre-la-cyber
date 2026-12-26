@@ -1,0 +1,10 @@
+/* v3/monde.css · Phase 4 : canevas et bouton Pause des scènes « monde » (v3/monde.js) ; boîte réservée : v3/accueil.css */
+.v3 .cc-monde__scene canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.v3 .cc-monde__pause { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--cible); padding: 0 var(--sp-2); border: var(--trait) solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-meta); font-weight: var(--fw-gras); cursor: pointer; }
+.v3 .cc-monde__hud .cc-monde__pause { margin-inline-start: auto; }
+.v3 .cc-monde__pause:hover { border-color: var(--text); }
+.v3 .cc-monde__pause:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v3 .cc-monde__pause .cc-i { inline-size: 16px; block-size: 16px; fill: currentColor; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
+.v3 .cc-monde__pause--icone { position: absolute; inset-block-end: var(--sp-1); inset-inline-end: var(--sp-1); z-index: 2; inline-size: var(--cible); padding: 0; justify-content: center; background: var(--surface); }
+.v3 .cc-monde__pause[hidden] { display: none; }
+@media (forced-colors: active) { .v3 .cc-monde__pause { border-color: ButtonText; } }

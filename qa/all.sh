@@ -4,6 +4,7 @@
 # Phase 3 (25 déc. 2026) : p3-nav-check.mjs (barre latérale, barre du bas, deux catégories de jeux, vignettes, alias, poids) ajouté.
 # Phase 3, partie 3 (25 déc. 2026) : p3-outils-check.mjs (à quoi sert chaque outil, exemple, résultat expliqué, tri par situation, poids) ajouté.
 # Phase 3, partie 4 (25 déc. 2026) : p3-jeux-check.mjs (Lumi, Faisceau, Cellule de crise : chargement, catégories, clavier, tactile, pause, records, simulations, poids) ajouté.
+# Phase 4 (26 déc. 2026) : p4-monde-check.mjs (globe animé de l'accueil, Cyber Atlas en 4 séquences, déclinaisons des en-têtes, moteur, budget) ajouté.
 # Usage : bash qa/all.sh [dossier du site]   (par défaut : la racine du dépôt)
 # Prérequis : `npm ci` à la racine du dépôt (jsdom, version exacte de package-lock.json).
 # Code de sortie : 0 si tout passe, 1 sinon. Aucune requête réseau : les pages sont rendues dans jsdom, hors ligne.
@@ -11,7 +12,7 @@ set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SITE="$(cd "${1:-$REPO}" && pwd)"
 fail=0
-for t in run nocom-check2 email-check pc-check quiz-check articles-check pwa-check r1-check r3-check r4-check r5-check r5b-check r6-check r7-check r8-check f1-check f2-check f3-check f3b-check f4-check f5-check f6-check apercu-check lot0bis-check jeux1-check jeux2-check jeux3-check reseau-check lot0-check cas-check f7-check v3-tokens-check v3-shell-check v3-accueil-check v3-contenus-check v3-outils-check p2-atlas-check p2-jeux-check p3-nav-check p3-outils-check p3-jeux-check; do
+for t in run nocom-check2 email-check pc-check quiz-check articles-check pwa-check r1-check r3-check r4-check r5-check r5b-check r6-check r7-check r8-check f1-check f2-check f3-check f3b-check f4-check f5-check f6-check apercu-check lot0bis-check jeux1-check jeux2-check jeux3-check reseau-check lot0-check cas-check f7-check v3-tokens-check v3-shell-check v3-accueil-check v3-contenus-check v3-outils-check p2-atlas-check p2-jeux-check p3-nav-check p3-outils-check p3-jeux-check p4-monde-check; do
   out="$(node "$REPO/qa/$t.mjs" "$SITE" 2>&1)"; rc=$?
   echo "$t (rc=$rc) : $(printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -1)"
   if [ "$rc" -ne 0 ]; then fail=1; printf '%s\n' "$out" | grep -E '^(✗|.*Error)' | head -20; fi

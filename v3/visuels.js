@@ -4,14 +4,11 @@
 if (typeof window === 'undefined' || !window.CY) return;
 const { esc, t, item, lvl, ARR, PLAY } = CY;
 const TX = {
-  fr: { alt: 'Une page de texte dont une ligne surlignée est reliée par un fil pointillé à un petit panneau d’interface : un champ, un choix et une coche. Comprendre, puis pratiquer.',
-        open: 'Ouvrir', play: 'Jouer', mode: { solo: 'Solo', duo: 'Solo ou duo', defi: 'Solo ou défi' } },
-  en: { alt: 'A page of text with one highlighted line linked by a dotted thread to a small interface panel: a field, a choice and a tick. Understand, then practise.',
-        open: 'Open', play: 'Play', mode: { solo: 'Solo', duo: 'Solo or duo', defi: 'Solo or challenge' } }
+  fr: { open: 'Ouvrir', play: 'Jouer', mode: { solo: 'Solo', duo: 'Solo ou duo', defi: 'Solo ou défi' } },
+  en: { open: 'Open', play: 'Play', mode: { solo: 'Solo', duo: 'Solo or duo', defi: 'Solo or challenge' } }
 };
 const tx = () => TX[CY.LANG] || TX.fr;
 const ill = (vb, body, alt) => `<svg class="cc-ill" viewBox="0 0 ${vb}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true" focusable="false"'}>${body}</svg>`;
-const ACCUEIL = '<rect class="il-s il-t cc-apparait" x="36" y="56" width="236" height="316" rx="4"/><path class="il-t cc-trace cc-d1" pathLength="1" stroke-width="5" d="M64 104h150"/><path class="il-t il-d cc-trace cc-d2" pathLength="1" d="M64 146h176M64 170h160M64 194h178M64 242h170M64 266h150M64 290h176M64 314h120"/><rect class="il-f cc-apparait cc-d2" x="58" y="206" width="190" height="24" rx="3"/><path class="il-a cc-trace cc-d3" pathLength="1" stroke-width="2.5" d="M64 218h168"/><path class="il-a cc-apparait cc-d3" stroke-dasharray="2 6" d="M248 218c30 0 22 37 52 37"/><g class="cc-apparait cc-d3"><rect class="il-s il-t" x="300" y="150" width="184" height="232" rx="12"/><path class="il-t il-d" d="M322 182h80M334 211h72M322 296h140M322 316h110M364 352h80"/><rect class="il-t" x="322" y="196" width="140" height="30" rx="6"/><rect class="il-t" x="322" y="242" width="64" height="26" rx="13"/><rect class="il-p" x="398" y="242" width="64" height="26" rx="13"/><circle class="il-a" cx="340" cy="352" r="12"/></g><path class="il-a cc-trace cc-d4" pathLength="1" stroke-width="2" d="m334 352 4.5 4.5 8-9"/>';
 const FRAME = '<rect class="il-s il-t" x="8" y="8" width="224" height="80" rx="8"/>';
 const APERCU = {
   'outil-vulns': ill('240 96', FRAME + '<path class="il-t il-d" d="M22 28h60M22 46h90"/><rect class="il-t" x="22" y="58" width="44" height="16" rx="8"/><rect class="il-p" x="72" y="58" width="44" height="16" rx="8"/><rect class="il-f" x="140" y="20" width="80" height="56" rx="6"/><path class="il-a" stroke-width="5" d="M152 40h40"/><path class="il-t il-d" d="M152 58h54"/>'),
@@ -34,9 +31,8 @@ const CARD = {
 const HM = { 'outil-vulns': [3, 5], 'outil-hygiene': [1, 5], 'jeu-phishing': [1, 10], 'jeu-fraude': [1, 5], 'jeu-mot': [1, 3] };
 function fill(h) {
   if (h !== 'accueil') return;
-  const m = document.getElementById('main'), a = m && m.querySelector('[data-ill="accueil"]:empty'), b = m && m.querySelector('[data-ill="apercus"]:empty');
+  const m = document.getElementById('main'), b = m && m.querySelector('[data-ill="apercus"]:empty');
   const L = (ids, f, c) => `<ul class="cc-grid cc-grid--${c}">${ids.map(item).filter(Boolean).map(x => `<li>${f(x, HM[x.id][0], t('dAboutH')(HM[x.id][1]))}</li>`).join('')}</ul>`;
-  if (a) a.innerHTML = ill('520 440', ACCUEIL, tx().alt);
   const at = m && m.querySelector('[data-cyber-atlas]:empty'), go = () => CYLazy.need('accueil-bas').then(() => CY.ATLAS || at.remove());
   if (at && window.CYLazy && !CY.ATLAS) { if (window.IntersectionObserver) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '0px 0px 100% 0px' }); io.observe(at); } else go(); }
   if (b) b.innerHTML = L(['outil-vulns', 'outil-hygiene'], (x, n, d) => CARD.outil(x, n, d, APERCU[x.id]), 2) + L(['jeu-phishing', 'jeu-fraude', 'jeu-mot'], (x, n, d) => CARD.jeu(x, n, d, DECOR[x.id]), 3);

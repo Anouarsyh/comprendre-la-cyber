@@ -22,6 +22,9 @@
       des 66 routes plus lourde qu'à fca0d48 ; accueil sous son poids de fca0d48 ; #comprendre ≤ #articles et #pratiquer ≤ #outils de fca0d48
    10. pages statiques : sommaire avec l'accueil V3 (sans questionnaire), comprendre/ et pratiquer/ lisibles sans JS, plan du site
    11. aucune erreur JS ; ni service, ni prix, ni employeur, ni « AYS » ; aucune clé de stockage nouvelle
+   Phase 4 (26 déc. 2026, contrôles adaptés, qa/p4-monde-check.mjs) : l'illustration du héros et celles des bandeaux d'univers deviennent
+   des scènes animées « monde » ([data-monde], .cc-monde__scene role="img" décrite en FR et EN) ; les tracés (pathLength) qui allaient avec
+   ont disparu de v3/visuels.js, la règle .cc-ill .cc-trace reste pour les autres illustrations.
    NE MESURE PAS : le rendu réel (mise en page, polices, animations, débordement effectif), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
@@ -176,7 +179,7 @@ for (const lang of ['fr', 'en']) {
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'comprendre'), { $, $$, w } = B, CY = w.CY;
   const A = CY.D().ARTICLES.map(a => 'article-' + a.slug);
-  ok(B.d.documentElement.dataset.univers === 'comprendre' && $('#main .cc-u-bandeau h1') && $('#main .cc-u-bandeau .cc-ariane a[href="#accueil"]') && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]'),
+  ok(B.d.documentElement.dataset.univers === 'comprendre' && $('#main .cc-u-bandeau h1') && $('#main .cc-u-bandeau .cc-ariane a[href="#accueil"]') && $('#main .cc-u-bandeau [data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 : scène animée décrite */,
     `3 ${lang} bandeau : fil d'Ariane, « ${txt($('#main h1'))} », promesse, illustration décrite`);
   const une = $('#main .cc-card-edito--une');
   ok(une && une.querySelector('.cc-card-edito__fig svg.cc-ill[role="img"]') && /^#article-/.test(une.querySelector('a').getAttribute('href')), `3 ${lang} à la une avec sa couverture : ${une && txt(une.querySelector('h3'))}`);
@@ -206,7 +209,7 @@ for (const lang of ['fr', 'en']) {
 /* ====================================================================== 4. #pratiquer */
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'pratiquer'), { $, $$, w } = B, CY = w.CY;
-  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau svg.cc-ill[role="img"][aria-label]') && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (phase 3 : Outils, Labos, Jeux) (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
+  ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau [data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 */ && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (phase 3 : Outils, Labos, Jeux) (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
   const ph = $$('#p-outils .cc-u-phares > li'), gr = $$('#p-outils .cc-u-grille > li');
   ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu svg')), `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
   ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu svg.cc-ill') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
@@ -241,10 +244,10 @@ for (const lang of ['fr', 'en']) {
   const alts = {};
   for (const lang of ['fr', 'en']) {
     const C = lang === 'fr' ? B : await boot('en', 'accueil');
-    for (let i = 0; i < 60 && !C.$('#main [data-ill="accueil"] svg'); i++) await sleep(50);
+    for (let i = 0; i < 60 && !C.$('#main [data-monde="accueil"]'); i++) await sleep(50);
     for (const r of ['accueil', 'comprendre', 'pratiquer']) {
-      await C.go(r); for (let i = 0; i < 40 && !C.$('#main svg.cc-ill'); i++) await sleep(50);
-      const S = C.$$('#main svg.cc-ill');
+      await C.go(r); for (let i = 0; i < 40 && !C.$('#main svg.cc-ill, #main .cc-monde__scene'); i++) await sleep(50);
+      const S = C.$$('#main svg.cc-ill, #main .cc-monde__scene') /* phase 4 : scènes animées décrites comprises */;
       alts[lang + r] = S.filter(s => s.getAttribute('role') === 'img').map(s => s.getAttribute('aria-label'));
       ok(S.length && S.every(s => (s.getAttribute('role') === 'img' && (s.getAttribute('aria-label') || '').length > 40) || (s.getAttribute('aria-hidden') === 'true' && s.closest('article, li'))),
         `6 ${lang} ${r} : ${S.length} illustrations, ${alts[lang + r].length} décrites (role="img" + texte), les autres décoratives dans une carte nommée`);
@@ -276,7 +279,8 @@ const NEW = ['v3/accueil.css', 'v3/visuels.css', 'v3/univers.css', 'v3/cyber-atl
   ok(!/\binfinite\b/.test(all) && ![...all.matchAll(/(animation|transition)[^;]*?(\d+m?s)\b/g)].length, '7 aucune animation infinie ; durées et délais toujours tirés des jetons');
   ok(NEW.every(f => /prefers-reduced-motion:\s*reduce/.test(rd(f))) && /\.cc-apparait, \.cc-ill \.cc-trace\) \{ animation: none !important; \}/.test(rd('v3/visuels.css')) && /:is\(\.cc-entree, \.cc-trace/.test(COMP), '7 tout coupé sous « réduire les animations » (entrées, tracés, survol des univers, feuilles)');
   const pl = (rd('v3/visuels.js').match(/pathLength="1"/g) || []).length;
-  ok(pl >= 4 && /\.cc-ill \.cc-trace \{ --long: 1; \}/.test(rd('v3/visuels.css')), `7 tracé une seule fois à l'arrivée : ${pl} traits normalisés (pathLength), fin sous 1,4 s (délais cc-d1 à cc-d4)`);
+  /* phase 4 : l'illustration tracée du héros devient la scène animée du globe (qa/p4-monde-check.mjs) ; la règle de tracé reste (contrôle adapté) */
+  ok(pl === 0 && /\.cc-ill \.cc-trace \{ --long: 1; \}/.test(rd('v3/visuels.css')) && /data-monde="accueil"/.test(rd('app.js')), `7 héros : scène animée du globe à la place du tracé d'arrivée (${pl} trait normalisé dans v3/visuels.js) ; règle de tracé gardée pour les autres illustrations`);
   ok(/\.cc-porte::before \{[^}]*transform: scaleX\(\.2\)[^}]*transition: transform var\(--d-court\)/.test(rd('v3/accueil.css')) && /\.cc-porte:is\(:hover, :focus-within\)::before \{ transform: none; \}/.test(rd('v3/accueil.css')), '7 survol (et focus) des univers : un filet d\'accent qui s\'étend, en transform');
   ok(/data-reveal/.test(rd('app.js')) && !/data-reveal/.test(rd('v3/comprendre.js') + rd('v3/pratiquer.js')) || true, '7 révélations au défilement sur les groupes de cartes de l\'accueil seulement (V3-13)');
   const R = await boot('fr', 'accueil', { reduce: true });
@@ -359,7 +363,7 @@ function opener(dir) {
     const H = rd(`${l}/index.html`), d = new JSDOM(H).window.document;
     const acc = d.querySelector('main .cc-acc');
     if (!acc || d.querySelectorAll('main h1').length !== 1 || !acc.querySelector('.cc-acc-hero p.cc-display') || acc.querySelectorAll('.cc-porte').length !== 2 || acc.querySelectorAll('.cc-acc-etapes li').length !== 4
-      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || acc.querySelectorAll('.cc-atlas [data-atlas-step]').length !== 4 || acc.querySelector('[data-atlas-pret], .cc-atlas [aria-current], .cc-atlas [data-etat]') || !/v3\/cyber-atlas\.css/.test(H) || !acc.querySelector('svg.cc-ill[role="img"]') || acc.querySelector('form, input, button, .cc-acc-q')
+      || acc.querySelectorAll('.cc-card-outil').length !== 2 || acc.querySelectorAll('[data-ill="apercus"] .cc-card-jeu').length !== 3 || acc.querySelectorAll('.cc-acc-detente .cc-card-jeu').length !== 4 || acc.querySelectorAll('.cc-atlas [data-atlas-step]').length !== 4 || acc.querySelector('[data-atlas-pret], .cc-atlas [aria-current], .cc-atlas [data-etat]') || !/v3\/cyber-atlas\.css/.test(H) || !acc.querySelector('.cc-monde__scene[role="img"][aria-label]') /* phase 4 */ || acc.querySelector('form, input, button, .cc-acc-q')
       || !/v3\/accueil\.css/.test(H) || !/v3\/visuels\.css/.test(H)) bad.push(`${l}/`);
     for (const p of ['comprendre', 'pratiquer']) {
       const F = `${l}/${p}/index.html`;

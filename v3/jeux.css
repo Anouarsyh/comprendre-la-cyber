@@ -7,7 +7,8 @@
 .v3 .cc-jx-tuile { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: var(--trait-fort) solid var(--u-accent); border-radius: var(--r-jeu); background: var(--surface); color: var(--text); isolation: isolate; transition: transform var(--d-court) var(--ease-sortie), box-shadow var(--d-court) var(--ease-sortie); }
 .v3 .cc-jx-tuile[data-cat="d"] { background: var(--u-surface); }
 .v3 .cc-jx-tuile[data-vt-src] { view-transition-name: jx-tuile; }
-.v3 .cc-jx-tuile__ill { aspect-ratio: 600 / 340; padding: var(--sp-2) var(--sp-2) 0; }
+.v3 .cc-jx-tuile__ill { position: relative; padding: var(--sp-1) var(--sp-1) 0; }
+.v3 .cc-jx-tuile__ill .cc-monde__scene { aspect-ratio: 600 / 340; }
 .v3 .cc-jx-tuile[data-cat="r"] .cc-jx-tuile__ill { background: var(--bg-creux); border-block-end: var(--trait) solid var(--line); }
 .v3 .cc-jx-tuile__txt { display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-3); }
 .v3 .cc-jx-tuile h2 { font-size: clamp(2rem, 1.6rem + 1.8vw, 3rem); }
@@ -20,11 +21,6 @@
 .v3 .cc-jx-tuile:hover { transform: translateY(-3px); box-shadow: var(--ombre-2); }
 .v3 .cc-jx-tuile .cc-i { inline-size: 18px; block-size: 18px; transition: transform var(--d-court) var(--ease-sortie); }
 .v3 .cc-jx-tuile:is(:hover, :focus-within) .cc-jx-tuile__go .cc-i { transform: translateX(3px); }
-.v3 .jx-bond, .v3 .jx-loupe { transform-box: fill-box; transform-origin: center; }
-.v3 .cc-jx-tuile[data-cat="d"]:is(:hover, :focus-within) .jx-bond { animation: jx-bond 560ms cubic-bezier(.3, 0, .4, 1) 2; }
-.v3 .cc-jx-tuile[data-cat="r"]:is(:hover, :focus-within) .jx-loupe { animation: jx-loupe 720ms var(--ease-standard) 1; }
-@keyframes jx-bond { 50% { transform: translateY(-34px) scale(1.06, .94); } }
-@keyframes jx-loupe { 50% { transform: translateX(-46px); } }
 .v3 .cc-jx-index { display: grid; gap: var(--sp-2); padding-block: var(--sp-bloc) 0; border-block-start: var(--trait) solid var(--line); }
 .v3 .cc-jx-index__cols { display: grid; gap: var(--sp-4); }
 .v3 .cc-jx-index h3 { font-size: var(--fs-h3); }
@@ -84,7 +80,7 @@
   .v3 .cc-jx-tuile__txt { padding: var(--sp-4); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v3 .cc-jx :is(.cc-jx-grille > li, .cc-vg *, .jx-bond, .jx-loupe) { animation: none !important; }
+  .v3 .cc-jx :is(.cc-jx-grille > li, .cc-vg *) { animation: none !important; }
   .v3 .cc-jx :is(.cc-jx-tuile, .cc-i) { transition: none !important; transform: none !important; }
   html[data-vt]::view-transition-group(jx-tuile) { animation: none !important; }
 }

@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `images/v3/brand/ays-mark.svg` | Fichier de référence du monogramme AYS (non chargé par les pages) | Redessiné (phase 2, P2-3) | viewBox 84 × 40, trait 5 en `currentColor`, point `#536BC5` ; 330 o. Les pages utilisent la même forme en SVG en ligne (`app.js`, pied de page). |
 | `images/favicon.svg` | Favicon (navigateurs qui lisent le SVG) | Proposition (phase 2, P2-3) | 32 × 32, carré encre `#171D29`, Y du monogramme en ivoire, point `#93A6EC` ; 302 o, sans dégradé. PNG (32, 180, 192, 512, masquables) inchangés (écusson v1) jusqu'à validation de la signature. |
-| ~~`images/v3/cyber-atlas.svg`~~ | Ancienne scène de l'accueil | **Supprimé** (phase 2, P2-1) | Remplacé par la carte au trait en SVG en ligne de `v3/cyber-atlas.js`. |
+| ~~`images/v3/cyber-atlas.svg`~~ | Ancienne scène de l'accueil | **Supprimé** (phase 2, P2-1) | Remplacé par la carte au trait de `v3/cyber-atlas.js`, elle-même remplacée par le globe animé (phase 4, P4-04). |
 ## Assets prévus (plan de la phase 2)
 
 24 décembre 2026. **Registre de travail : aucune image de ce tableau n'est créée par ce document.** « En place » = déjà dessiné dans le code de la branche (SVG en ligne, à revoir en revue visuelle) ; « à faire » = à dessiner ; « à corriger » / « à remplacer » = existe mais ne respecte pas la charte. Format commun, sauf mention : **SVG au trait, en ligne, local**, classes `il-*` (`il-t` encre, `il-d` atténué, `il-a` accent d'univers, `il-f` / `il-ft` secondaire, `il-s` surface, `il-p` aplat d'accent), trait 1,5, couleurs des jetons uniquement (thème clair et sombre automatiques), ni dégradé, ni filtre, ni texte dans l'image ; décoratif (`aria-hidden`) quand le titre est écrit à côté. Charte : `DESIGN-SYSTEM.md` § 8. Dimensions = `viewBox`.
@@ -15,9 +15,11 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| Hero « De la page à l'interface » | `#accueil` `.cc-acc-ill[data-ill="accueil"]` | 520 × 440 | SVG en ligne (`v3/visuels.js`, `ACCUEIL`) | Comprendre, puis pratiquer : une ligne surlignée reliée à un panneau d'interface | en place |
-| Cyber Atlas — carte en 4 territoires | `#accueil` `.cc-atlas__scene svg.cc-atlas__art` | 1200 × 800 | SVG en ligne (`v3/cyber-atlas.js`, `T` et `R`), groupes `[data-t="1…4"]`, liaisons `[data-r="1…5"]` (entrée, 1 → 2, 2 → 3, 3 → 4, retour pointillé 4 → 1), classes `at-*` sur les jetons | Carte éditoriale parcourue en 4 séquences, caméra sur le SVG entier ; 1 : porte, badge, téléphone, clé ; 2 : deux feuillets reliés à travers un coffre, base de sauvegarde ; 3 : mur et brèche, message à double fond, triangle d'alerte ; 4 : boucle à quatre repères, copie hors ligne débranchée. ≈ 110 éléments ; module 5,2 Ko gzip (textes FR / EN et contrôleur compris) | en place (phase 2) |
-| Cyber Atlas — vignettes mobiles | `#accueil` `.cc-atlas__vignette` dans chaque `li[data-atlas-step]` (< 900 px) | recadrages 520 × 340 (`VB`) | même chaîne SVG que le territoire, autre `viewBox` (pas de `<use>`, pas d'identifiant dupliqué) | Montrer le territoire à côté du texte quand le visuel n'est pas collant ; aucun octet téléchargé en plus | en place (phase 2) |
+| ~~Hero « De la page à l'interface »~~ | ~~`#accueil` `.cc-acc-ill`~~ | — | — | Remplacé par le globe animé (phase 4, P4-03) | **supprimé** |
+| Globe animé du bandeau (« monde attaqué ») | `#accueil` `figure.cc-monde[data-monde="accueil"]` | carré, ≤ 600 px (boîte réservée dans `v3/accueil.css`) | canvas 2D dessiné par `v3/monde.js` (réglages `accueil`), aucun fichier image | Réseau mondial de machines sur un globe en 3D projetée, arcs de signaux, menace repérée puis isolée par l'anneau de défense et rétablie ; légende en 4 repères, compteur « démonstration fictive », Pause ; image fixe sous mouvement réduit | en place (phase 4) |
+| ~~Cyber Atlas — carte en 4 territoires~~ (remplacée par le globe, phase 4, P4-04) | ~~`#accueil` `.cc-atlas__scene svg.cc-atlas__art`~~ | 1200 × 800 | SVG en ligne (`v3/cyber-atlas.js`, `T` et `R`), groupes `[data-t="1…4"]`, liaisons `[data-r="1…5"]` (entrée, 1 → 2, 2 → 3, 3 → 4, retour pointillé 4 → 1), classes `at-*` sur les jetons | Carte éditoriale parcourue en 4 séquences, caméra sur le SVG entier ; 1 : porte, badge, téléphone, clé ; 2 : deux feuillets reliés à travers un coffre, base de sauvegarde ; 3 : mur et brèche, message à double fond, triangle d'alerte ; 4 : boucle à quatre repères, copie hors ligne débranchée. ≈ 110 éléments ; module 5,2 Ko gzip (textes FR / EN et contrôleur compris) | en place (phase 2) |
+| Cyber Atlas — globe en 4 séquences | `#accueil` `.cc-atlas__visual [data-monde="atlas"]` (≥ 900 px, collant) | 5 / 4, borné à la hauteur de l'écran | canvas 2D, `v3/monde.js` (états `a1` à `a4`, interpolés) | Identités et accès (comptes reliés à un relais), Données et échanges (flux chiffrés en pointillés), Menaces et vulnérabilités (vulnérables qui clignotent, propagation), Défense et résilience (anneau, isolement, reprise) | en place (phase 4) |
+| Cyber Atlas — une scène par chapitre (mobile) | `#accueil` `.cc-atlas__vignette [data-monde="atlas"][data-monde-etat="1…4"]` (< 900 px) | 16 / 10 | canvas 2D, même moteur, ≤ 110 nœuds, 30 i/s | Remplace les vignettes recadrées de la carte au trait ; seule la scène approchée est montée | en place (phase 4) |
 | Cyber Atlas — repères d'étape | `#accueil` `.cc-atlas__caption` (« Étape n sur 4 » + `.cc-atlas__reperes`) | 4 points de 10 px | HTML + CSS | Progression discrète en 4 étapes nommées (remplace `<progress>`) | en place (phase 2) |
 | Vignettes des jeux de l'accueil | `#accueil` `.cc-acc-apercus .cc-card-jeu__decor` (Phishing, Fraude, Mot mystère) | 320 × 180 | SVG en ligne (`DECOR`) | Un décor par jeu : boîte de réception, appel, lettres du mot | en place |
 | Vignettes des jeux de détente | `#accueil` `.cc-acc-detente .cc-card-jeu__decor` (les 4 jeux mis en avant, `v3/detente.js`) | 320 × 180 | SVG en ligne (`FUN_DECOR` de `v3/visuels.js`) | Morpion, Serpent, Casse-code, Mémoire ; les 7 autres sont en lignes, sans vignette | en place |
@@ -34,9 +36,13 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| « Lire entre les lignes » | `#comprendre` `.cc-u-bandeau__ill` | 480 × 360 | SVG en ligne (`v3/comprendre.js`, `ART`) | Trois feuillets, une ligne soulignée renvoyée à une note en marge | en place |
+| ~~« Lire entre les lignes »~~ | `#comprendre` `.cc-u-bandeau__ill` | — | — | Remplacé par le globe de connaissances (phase 4, P4-05) | **supprimé** |
+| Globe de connaissances | `#comprendre` `.cc-u-bandeau__ill [data-monde="comprendre"]` | 4 / 3 | canvas 2D, `v3/monde.js` (réglages `comprendre`) | Nœuds-pages qui s'éclairent tour à tour comme des pages lues | en place (phase 4) |
 | Illustration « À la une » | `#comprendre` `section[aria-labelledby="u-une"] .cc-card-edito__fig` | 480 × 300 | SVG en ligne (`UNE_ART`) | Accompagner l'article à la une | en place |
-| « Banc d'essai » | `#pratiquer` `.cc-u-bandeau__ill` | 480 × 360 | SVG en ligne (`v3/pratiquer.js`, `ART`) | Trois panneaux d'interface superposés : formulaire, réglette, file | en place |
+| ~~« Banc d'essai »~~ | `#pratiquer` `.cc-u-bandeau__ill` | — | — | Remplacé par le globe aux instruments (phase 4, P4-05) | **supprimé** |
+| Globe aux instruments | `#pratiquer` et `#outils` `.cc-u-bandeau__ill [data-monde="pratiquer"|"outils"]` | 4 / 3 | canvas 2D, `v3/monde.js` (réglages `pratiquer`) | Faisceau de mesure qui balaie le globe, deux instruments en orbite qui visent les nœuds éclairés | en place (phase 4) |
+| Globe joueur | `#jeux` `.cc-jx-tete__ill [data-monde="jeux"]` ; tuile Divertissement et en-tête `#jeux-divertissement` (`jeux-d`) | 4 / 3 ; tuile 600 / 340 | canvas 2D, `v3/monde.js` (réglages `jeux`) | Particules colorées en orbite, arcs qui rebondissent ; remplace l'illustration fixe `ILL_D` | en place (phase 4) |
+| Globe de réflexion | tuile Jeux de réflexion et en-tête `#jeux-reflexion` (`jeux-r`) | tuile 600 / 340 ; en-tête 4 / 3 | canvas 2D, `v3/monde.js` (réglages `jeux-r`) | Nœuds suspects qui clignotent, faisceau qui les examine, anneau qui les isole ; remplace l'illustration fixe `ILL_R` | en place (phase 4) |
 
 ### Couvertures
 
@@ -89,6 +95,13 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 | Vignettes Morpion, Serpent, Casse-code, Mémoire | idem | 320 × 180 | SVG en ligne (`FUN_DECOR`) | Une mécanique par vignette | en place |
 | Environnements des 11 jeux de détente | `#jeu-<id>` `#g7-zone` | fluide (grille du jeu) | CSS aux jetons V3 + SVG en ligne | Plateaux au trait sur surface vert-gris, remplaçant les styles v1 (`game-*.css`) | à faire |
 
+## Moteur des scènes animées (phase 4)
+
+| Fichier | Usage | Poids (gzip 9) | Notes |
+|---|---|---|---|
+| `v3/monde.js` | Moteur partagé des scènes « monde » (canvas 2D), chargé à l'approche d'une scène, jamais au premier affichage | 9,0 Ko | Aucune image, aucune requête, aucun texte dans le dessin ; couleurs = jetons V3 de l'hôte (thème clair, sombre, univers) ; réglages par scène (DECISIONS P4-01 à P4-08) |
+| `v3/monde.css` | Canevas plein cadre et bouton Pause commun | 0,6 Ko | Chargée avec le moteur ; la boîte réservée (sans décalage) est dans `v3/accueil.css`, chargée à l'ouverture |
+
 ## Règles
 
 - Héberger les assets dans le dépôt : pas de CDN requis.
@@ -96,4 +109,5 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 - Chaque image informative doit avoir un texte alternatif pertinent ; les images décoratives doivent avoir un attribut alt vide.
 - Vérifier le rendu en clair et en sombre, ainsi que les variantes mobile.
 - Ne pas remplacer une illustration par un rectangle ou un pictogramme générique en déclarant l'asset terminé.
+- Phase 4 : les en-têtes des univers, du catalogue des outils et des jeux, l'accueil et l'Atlas portent une scène animée du même globe plutôt qu'une image fixe (retour du propriétaire, 26 déc. 2026) ; une scène animée a toujours un texte alternatif FR / EN, une Pause et une image fixe sous mouvement réduit.
 - Toute nouvelle ressource doit indiquer son usage, sa licence/source, son poids et ses dimensions.

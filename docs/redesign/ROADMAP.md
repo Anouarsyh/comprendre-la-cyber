@@ -127,3 +127,10 @@ D'après le schéma validé (partie 4) et le retour du propriétaire (« des jeu
 - **Reste (définition de « fini »)** : jouer sur de vrais écrans (360 → 1 440 px, clair et sombre, tactile multitouche, 60 images/s sur un téléphone d'entrée de gamme) ; réglage fin des sauts et de la difficulté après essais ; testeurs (Camille sur mobile, Karim sur ordinateur) ; retour du propriétaire sur les prototypes, puis mise en ligne par le Maître.
 - **Suite du schéma** : « Filtre à briques » (casse-briques), « Prisme » (puzzle de lumière), « Chronologie d'une intrusion » (enquête sur tableau), sur le même socle, si les trois premiers convainquent ; éventuellement un mode deux joueurs pour Faisceau.
 
+## Phase 4 — le « monde animé » (26 déc. 2026, branche `phase4/monde-anime`, base `141a0b3f`, `?v=202612262100`)
+
+D'après le retour du propriétaire (images fixes mal vues ; l'animation 3D du « monde attaqué » était meilleure, à décliner pour chaque partie) : décisions P4-01 à P4-08.
+
+- **Fait** : moteur partagé `v3/monde.js` (globe 3D projeté sur canvas 2D, chargé à l'approche) ; accueil (globe, signaux, menaces isolées par l'anneau de défense, légende, compteur, Pause) ; Cyber Atlas en 4 séquences interpolées (une scène par chapitre sur mobile) ; en-têtes animés de Comprendre, Pratiquer, Outils, Jeux (et tuiles), Divertissement, Jeux de réflexion ; illustrations fixes d'en-tête et carte au trait supprimées ; relecture CISO des textes (`equipe-amelioration/phase4/ciso.md`).
+- **Reste (définition de « fini »)** : voir le globe dans de vrais navigateurs (clair, sombre, couleurs forcées ; 360 → 1 440 px ; écran haute densité ; téléphone d'entrée de gamme) ; mesurer les Core Web Vitals (CLS de la boîte réservée, INP pendant l'animation) ; retour du propriétaire, qui passera partie par partie.
+- **Pistes** : silhouette des continents en points discrets ; mode « nuit » plus contrasté ; variantes pour les pages d'outils et de jeux si le propriétaire le souhaite.
