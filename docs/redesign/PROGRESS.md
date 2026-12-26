@@ -471,3 +471,47 @@ Budget de la phase tenu : accueil bien sous +6 Ko, aucune autre page plus lourde
 Le globe a été contrôlé par un rendu approché (ordres du canevas enregistrés dans jsdom puis redessinés hors navigateur : cadrage, anneau, arcs, états de l'Atlas, déclinaisons en clair et en sombre), pas dans un vrai navigateur : restent à voir la beauté réelle (dégradés, halos, anti-crénelage), la fluidité à 60 i/s et à 30 i/s sur un téléphone d'entrée de gamme, la netteté sur écran haute densité, les transitions de l'Atlas au défilement, la mise en page des en-têtes de 360 à 1 440 px, le rendu en couleurs forcées, les Core Web Vitals (CLS, INP).
 
 **Statut : sur la branche `phase4/monde-anime`, non poussée ;** la revue du propriétaire et la mise en production reviennent au Maître.
+
+## Phase 4 — outils animés, vignettes et couvertures (26 déc. 2026)
+
+Branche `phase4/outils-anim`, base `d8a2b9fb` (en production : globe animé). Retour du propriétaire : les images fixes ajoutées partout sont mal vues, la version animée d'avant était plus sophistiquée ; outils plus avancés, affichage plus agréable. Décisions P4-09 à P4-14. `?v=202612262300`.
+
+### Fait
+
+- **12 mini-animations « À quoi ça sert »** (10 outils, 2 labos) : la scène raconte le cas fictif en 3,5 à 4,6 s, puis boucle douce (6,4 à 7 s). Dessin dans son état final dans `v3/usages/<outil>-<langue>.js` (`sc`), pas dans `an` ; moteur `v3/scene.js` (Web Animations : transform, opacity, stroke-dashoffset). Pause ronde dans la scène, arrêts hors écran, onglet caché, survol, focus dans le bloc, changement de route ; dessin final et aucun bouton sous mouvement réduit. Textes des outils inchangés.
+- **Résultat animé quand il change** (`v3/outil-plus.js`, après l'affichage) : verdict qui bascule, note qui se retourne, barres du mot de passe qui glissent depuis leur valeur précédente, listes qui arrivent une à une ; animations de rendu seulement. Les animations existantes (email, labo, risques, radiographie, en-têtes ; radar, matrice et étapes en CSS) sont gardées.
+- **Affichage des outils** : étapes numérotées (1 à 4), grand verdict en Instrument Serif, explication d'une phrase, bord supérieur du résultat à la couleur du ton et ombre légère sur ordinateur, transitions douces ; sur petit écran, le résultat remonte en haut de l'écran après le bouton principal (focus sur « Votre résultat »).
+- **Vignettes d'outils** (`#outils`, `#pratiquer`, accueil) : un mouvement au survol ou au focus (jauge, note, radar, trajet, coche, case).
+- **Couvertures** (16 articles, 6 fiches, « À la une », dessins d'en-tête des outils Vulnérabilités, Hygiène et Récupération) : un mouvement joué à l'apparition, rejoué au survol, jamais en boucle ; pages statiques au dessin final.
+- **Pictogrammes du 25 déc.** (thèmes, filtres, titres d'outils et de jeux) : identiques.
+- Relecture CISO : `equipe-amelioration/phase4/ciso-outils.md` (deux corrections d'image : mot de passe court qui tombe à côté de la phrase longue qui résiste ; point du portable volé sur la ligne de probabilité 4).
+
+### Mesures (gzip 9, à l'ouverture, par rapport à `d8a2b9fb`)
+
+| Route | FR | EN |
+|---|---|---|
+| Accueil | 64 471 → 65 027 o (+0,86 %) | 76 251 → 76 807 o (+0,73 %) |
+| `#outils` | 76 193 → 77 097 o (+1,19 %) | 87 901 → 88 805 o (+1,03 %) |
+| `#pratiquer` | 75 774 → 76 684 o (+1,20 %) | 87 554 → 88 464 o (+1,04 %) |
+| `#comprendre` | 73 016 → 73 884 o (+1,19 %) | 84 796 → 85 664 o (+1,02 %) |
+| `#articles` (hausse la plus forte hors outils) | 85 152 → 86 473 o (+1,55 %) | 96 932 → 98 253 o (+1,36 %) |
+| `#fiches` | 90 592 → 91 865 o (+1,41 %) | 101 932 → 103 205 o (+1,25 %) |
+| Page d'outil, hausse la plus forte (risques) | 84 309 → 87 809 o (+4,15 %) | 95 703 → 99 198 o (+3,65 %) |
+| Page d'outil, hausse la plus faible (vulnérabilités) | 104 476 → 107 952 o (+3,33 %) | 115 725 → 119 202 o (+3,00 %) |
+
+Budgets tenus : pages d'outil ≤ +5 %, pages de lecture et catalogues ≤ +3 %, accueil ≤ +1 %. `v3/scene.js` 2,6 Ko gzip (à l'ouverture des pages d'outil) ; `v3/outil-plus.js` 2,6 Ko gzip (après l'affichage, comme avant).
+
+### Tests
+
+`qa/p4-outils-check.mjs` ajouté à `qa/all.sh`. **Contrôles contredits, adaptés (commentaires « phase 4, outils animés »)** :
+- `qa/p3-outils-check.mjs` : § 5, `v3/outil-plus.js` comparé à d248be2 sans le bloc « résultat animé » ; § 7, le pouls d'opacité des scènes (`.n`) est remplacé par les mini-animations (contrôlées par `qa/p4-outils-check.mjs`).
+- `qa/prod-base.mjs` : seconde référence `d8a2b9fb` ; une route qui tient le budget de ce lot est admise par les budgets plus anciens (`v3-outils`, `p2-jeux`, `p3-nav`, `p3-outils`, `p3-jeux`).
+- `qa/p4-monde-check.mjs` § 8 : pages d'outil au plus +5 % (au lieu de +2 %) par rapport à `origin/main`.
+- `qa/v3-accueil-check.mjs` § 7 : les `pathLength="1"` des tracés de vignettes (`data-m="w"`) ne comptent pas comme le tracé d'arrivée du héros.
+- `qa/v3-contenus-check.mjs` § 9 et `qa/v3-outils-check.mjs` § 8 : les images clés de tracé `cc-m-w` / `cc-m-w2` animent `stroke-dashoffset`.
+
+### Non vérifié (pas de navigateur)
+
+Les Web Animations ont été vérifiées par un enregistreur dans jsdom (images clés, durées, lecture et pause), pas à l'écran : restent à voir le rythme et la lisibilité réels des 12 mini-animations (clair, sombre, couleurs forcées), la fluidité sur un téléphone d'entrée de gamme, le tracé `pathLength` sur les chemins en plusieurs morceaux, la pastille d'étape et le grand verdict de 360 à 1 440 px, la remontée du résultat sur un vrai téléphone.
+
+**Statut : sur la branche `phase4/outils-anim`, non poussée.**

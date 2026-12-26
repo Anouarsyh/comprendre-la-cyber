@@ -38,7 +38,7 @@
 |---|---|---|---|---|---|
 | ~~« Lire entre les lignes »~~ | `#comprendre` `.cc-u-bandeau__ill` | — | — | Remplacé par le globe de connaissances (phase 4, P4-05) | **supprimé** |
 | Globe de connaissances | `#comprendre` `.cc-u-bandeau__ill [data-monde="comprendre"]` | 4 / 3 | canvas 2D, `v3/monde.js` (réglages `comprendre`) | Nœuds-pages qui s'éclairent tour à tour comme des pages lues | en place (phase 4) |
-| Illustration « À la une » | `#comprendre` `section[aria-labelledby="u-une"] .cc-card-edito__fig` | 480 × 300 | SVG en ligne (`UNE_ART`) | Accompagner l'article à la une | en place |
+| Illustration « À la une » | `#comprendre` `section[aria-labelledby="u-une"] .cc-card-edito__fig` | 480 × 300 | SVG en ligne (`UNE_ART`) | Accompagner l'article à la une ; le soulignement du faux domaine se trace à l'apparition puis au survol (P4-12) | en place (animée, phase 4) |
 | ~~« Banc d'essai »~~ | `#pratiquer` `.cc-u-bandeau__ill` | — | — | Remplacé par le globe aux instruments (phase 4, P4-05) | **supprimé** |
 | Globe aux instruments | `#pratiquer` et `#outils` `.cc-u-bandeau__ill [data-monde="pratiquer"|"outils"]` | 4 / 3 | canvas 2D, `v3/monde.js` (réglages `pratiquer`) | Faisceau de mesure qui balaie le globe, deux instruments en orbite qui visent les nœuds éclairés | en place (phase 4) |
 | Globe joueur | `#jeux` `.cc-jx-tete__ill [data-monde="jeux"]` ; tuile Divertissement et en-tête `#jeux-divertissement` (`jeux-d`) | 4 / 3 ; tuile 600 / 340 | canvas 2D, `v3/monde.js` (réglages `jeux`) | Particules colorées en orbite, arcs qui rebondissent ; remplace l'illustration fixe `ILL_D` | en place (phase 4) |
@@ -48,8 +48,8 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]` et `#article-<slug>` `[data-couv]` (après l’affichage) | 480 × 300 (emplacement réservé) | SVG en ligne (`v3/couvertures.js`) | Une idée par article (décision V3-26) | en place |
-| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne (`memo.js`, `MM_ART`) | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié | en place (visuels 2026-12-25) |
+| 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]` et `#article-<slug>` `[data-couv]` (après l’affichage) | 480 × 300 (emplacement réservé) | SVG en ligne (`v3/couvertures.js`) | Une idée par article (décision V3-26) ; un seul mouvement (`data-m`) joué à l'apparition puis au survol, jamais en boucle (P4-12) | en place (animée, phase 4) |
+| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne (`memo.js`, `MM_ART`) | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié ; un seul mouvement joué à l'apparition puis au survol (P4-12) | en place (visuels 2026-12-25, animée phase 4) |
 
 ### Concepts
 
@@ -62,10 +62,10 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| 12 aperçus d'outil | `#outils` `.cc-card-outil__apercu` et `.cc-o-phare__ap` (`v3/outils.js`, `AP`) ; `#pratiquer` (`APERCU`, `MINI`) | 240 × 96 | SVG en ligne | Représentation fidèle et fictive du résultat de chaque outil | en place |
-| Visuel d'en-tête : Vulnérabilités | `#outil-vulns` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | File de priorités, niveaux et délai, données fictives | en place (chargement ciblé) |
-| Visuel d'en-tête : Score d'hygiène | `#outil-hygiene` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Radar des gestes, mesures et priorités | en place (chargement ciblé) |
-| Visuel d'en-tête : Plan de récupération | `#outil-recuperation` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Liste d'étapes et boucle de reprise | en place (chargement ciblé) |
+| 12 aperçus d'outil | `#outils` `.cc-card-outil__apercu` et `.cc-o-phare__ap` (`v3/outils.js`, `AP`) ; `#pratiquer` (`APERCU`, `MINI`) | 240 × 96 | SVG en ligne | Représentation fidèle et fictive du résultat de chaque outil ; un seul mouvement (`data-m`), joué au survol ou au focus de la carte (P4-12) | en place (animée, phase 4) |
+| Visuel d'en-tête : Vulnérabilités | `#outil-vulns` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | File de priorités, niveaux et délai, données fictives ; la courbe se trace à l'apparition puis au survol (P4-12) | en place (animée, phase 4) |
+| Visuel d'en-tête : Score d'hygiène | `#outil-hygiene` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Radar des gestes, mesures et priorités ; le radar se trace à l'apparition puis au survol (P4-12) | en place (animée, phase 4) |
+| Visuel d'en-tête : Plan de récupération | `#outil-recuperation` `#tp .c-t6-hd` | 480 × 240 | SVG en ligne (`v3/outil-art.js`) | Liste d'étapes et boucle de reprise ; l'aiguille se trace à l'apparition puis au survol (P4-12) | en place (animée, phase 4) |
 
 ### Environnements des jeux
 
@@ -95,6 +95,25 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 | Vignettes Morpion, Serpent, Casse-code, Mémoire | idem | 320 × 180 | SVG en ligne (`FUN_DECOR`) | Une mécanique par vignette | en place |
 | Environnements des 11 jeux de détente | `#jeu-<id>` `#g7-zone` | fluide (grille du jeu) | CSS aux jetons V3 + SVG en ligne | Plateaux au trait sur surface vert-gris, remplaçant les styles v1 (`game-*.css`) | à faire |
 
+## Mini-animations des outils (phase 4, P4-09)
+
+Bloc « À quoi ça sert » de `#outil-<id>`, `.c-t6-sc svg` (200 × 120). Dessin au trait dans `v3/usages/<outil>-<langue>.js` (`sc`, état final, classes du jeu de traits, aucun texte) et pas de l'animation (`an`) ; moteur `v3/scene.js` (Web Animations : transform, opacity, stroke-dashoffset). Récit de 3,5 à 4,6 s, boucle douce de 6,4 à 7 s, Pause, arrêt hors écran, onglet caché, survol et focus ; dessin final sous mouvement réduit. Décoratif (`aria-hidden`), le cas est écrit à côté.
+
+| Outil | Ce que raconte l'animation | État |
+|---|---|---|
+| Vulnérabilités | l'alerte tombe sur la passerelle exposée, voyant qui clignote, jauge de priorité qui monte au cran du haut | en place |
+| Mot de passe | un essai fait tomber un mot de passe court ; les suivants butent sur une phrase longue | en place |
+| Labo | liste, dictionnaire, règles (le mot de passe tombe), force brute jamais atteinte | en place |
+| En-têtes | quatre boucliers s'allument un par un, le cinquième reste barré | en place |
+| SPF/DKIM/DMARC | l'email légitime passe la barrière, le faux expéditeur bute et est rejeté | en place |
+| Radiographie | l'email traverse les serveurs, la loupe remonte le trajet, le vrai départ se révèle | en place |
+| Risques | trois points glissent sur la matrice, le portable volé finit en zone haute puis entre au registre | en place |
+| Diagnostic | le radar se dessine, trois priorités ressortent | en place |
+| Plan d'incident | l'aiguille de la première heure tourne, trois appels partent | en place |
+| Hygiène | le radar des gestes se remplit, trois priorités ressortent | en place |
+| Récupération | chaque compte se reconnecte par son moyen de secours | en place |
+| 3D | les couches se posent, une attaque arrêtée au bord, l'autre atteint les données par la couche manquante | en place |
+
 ## Moteur des scènes animées (phase 4)
 
 | Fichier | Usage | Poids (gzip 9) | Notes |
@@ -110,4 +129,5 @@ Surface vert-gris (`--vert-surface`) ; l'élément à trouver ressort par la for
 - Vérifier le rendu en clair et en sombre, ainsi que les variantes mobile.
 - Ne pas remplacer une illustration par un rectangle ou un pictogramme générique en déclarant l'asset terminé.
 - Phase 4 : les en-têtes des univers, du catalogue des outils et des jeux, l'accueil et l'Atlas portent une scène animée du même globe plutôt qu'une image fixe (retour du propriétaire, 26 déc. 2026) ; une scène animée a toujours un texte alternatif FR / EN, une Pause et une image fixe sous mouvement réduit.
+- Phase 4, outils animés : les petites scènes, les vignettes et les couvertures gardent leur dessin, qui est leur état final ; le mouvement s'ajoute (un seul par vignette ou couverture, jamais en boucle ; boucle douce avec Pause pour les mini-animations des outils), et rien ne bouge sous « réduire les animations » ni dans les pages statiques.
 - Toute nouvelle ressource doit indiquer son usage, sa licence/source, son poids et ses dimensions.
