@@ -5,6 +5,9 @@
    jusqu'à ce que le message devienne lisible. Manches de
    cinq messages, moins de tours = plus de points, record local.
    Jeu original, sans dépendance : tout reste dans le navigateur.
+   Phase 6 (renforts) : en fin de manche, histogramme animé des lettres
+   d'un message chiffré à côté des fréquences de la langue (analyse de
+   fréquence) ; règles, tirage, points et record inchangés.
    ========================================================= */
 {
 const {$, esc, store} = CY;
@@ -31,7 +34,23 @@ const T = {
   next:'Message suivant', see:'Voir le résultat', again:'Rejouer',
   endT:'Manche terminée', endS:(s, m) => `Votre score : ${s} sur ${m}.`, newBest:'Nouveau record !', bestIs:b => `Votre record : ${b}.`,
   edu:'Le code de César n’a que 25 clés : un ordinateur les essaie toutes en un instant, alors qu’un chiffrement moderne comme AES en compte tellement qu’aucune machine ne pourrait toutes les tester.',
-  more:'Lire l’histoire du chiffrement', rules:'Chaque message rapporte jusqu’à 100 points, moins quelques points par tour superflu.'
+  more:'Lire l’histoire du chiffrement', rules:'Chaque message rapporte jusqu’à 100 points, moins quelques points par tour superflu.',
+  fqT:'Pourquoi César se casse',
+  fqL:'Un attaquant n’a pas besoin de la roue : il compte les lettres. Dans un texte, certaines lettres reviennent bien plus souvent que d’autres, et César les décale toutes du même nombre de crans.',
+  fqPick:'Message analysé', fqN:(i, t) => `Message ${i} : ${t}`,
+  fqMsg:'Lettres du message', fqRef:'Français courant', fqCi:'chiffré', fqRd:'lu',
+  fqAlign:k => `Décaler les barres de ${k} crans`, fqBack:'Revoir le message chiffré',
+  fqViewC:'Barres du message chiffré : les pics ne tombent pas sur ceux du français.', fqViewR:k => `Barres décalées de ${k} crans : les pics du message rejoignent ceux du français.`,
+  fqE:(x, k) => `Dans ce message chiffré, la lettre la plus fréquente est ${x}. En français, c’est le E : en essayant le décalage qui amène ${x} sur E (${k}), on lit tout le message, sans essayer les 25 clés.`,
+  fqTieE:(xs, x, k) => `Ici, ${xs} arrivent à égalité en tête, et ${x} se lit E : un attaquant essaie ces quelques décalages, dont ${k}, et lit le message.`,
+  fqNotE:(xs, y) => `Ici, la lettre la plus fréquente, ${xs}, se lit ${y} : sur un message aussi court, le E n’est pas toujours en tête. Plus le texte chiffré est long, plus ses barres ressemblent à celles du français, et plus le décalage saute aux yeux.`,
+  fqTieNotE:xs => `Ici, ${xs} arrivent à égalité en tête, et aucune ne se lit E : sur un message aussi court, le E n’est pas toujours en tête. Plus le texte chiffré est long, plus ses barres ressemblent à celles du français, et plus le décalage saute aux yeux.`,
+  fqRound:(x, n, m) => x === 'E' ? `Sur les cinq messages de cette manche, lus en clair, le E arrive bien en tête : ${n} lettres sur ${m}.` : `Sur les cinq messages de cette manche, lus en clair, la lettre la plus fréquente est ${x} (${n} lettres sur ${m}).`,
+  fqRoundTie:(xs, n, m) => `Sur les cinq messages de cette manche, lus en clair, ${xs} arrivent à égalité en tête (${n} lettres chacune sur ${m}).`,
+  and:' et ',
+  fqTab:'Voir les chiffres en tableau', fqCap:n => `Fréquence de chaque lettre, en pourcentage : message de ${n} lettres, et français courant.`,
+  fqCols:['Lettre', 'Message chiffré', 'Message lu', 'Français courant'], fqLow:'moins de 0,1',
+  fqSrc:'Fréquences de référence : français, corpus de Thomas Tempé (lettres accentuées regroupées avec leur lettre de base, total ramené à 100 %) ; anglais, R. Lewand, Cryptological Mathematics (2000). Valeurs reprises de la page « Letter frequency » de Wikipédia en anglais, consultée le 27 décembre 2026.'
  },
  get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.T || this.fr; }
 };
@@ -56,6 +75,16 @@ const MSG = {
  ],
  get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.MSG || this.fr; }
 };
+/* Reference letter frequencies, A to Z, in percent (phase 6, sources in the visible line fqSrc and in the CISO review file):
+   English: R. Lewand, Cryptological Mathematics (MAA, 2000), as tabled on Wikipedia "Letter frequency" (consulted 27 Dec 2026);
+   French: corpus of Thomas Tempé, same Wikipedia table, accented letters added to their base letter (é è ê ë → E, à â → A, ç → C,
+   î ï → I, ô → O, ù û → U ; œ left out), as the game itself drops accents before encrypting; each list is then scaled to a total of 100 %. */
+/* The published French column adds up to 101.04 % (a to z 98.208, accented letters 2.832): once grouped, each language is scaled to 100 %. */
+const to100 = a => { const t = a.reduce((s, x) => s + x, 0); return a.map(x => 100 * x / t); };
+const REF = {
+ fr: to100([8.173, 0.901, 3.345, 3.669, 16.716, 1.066, 0.866, 0.937, 7.579, 0.813, 0.074, 5.456, 2.968, 7.095, 5.819, 2.521, 1.362, 6.693, 7.948, 7.244, 6.429, 1.838, 0.049, 0.427, 0.708, 0.326]),
+ en: to100([8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772, 4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978, 2.360, 0.150, 1.974, 0.074])
+};
 const g = k => T[L()][k];
 const page = body => CY.gpage('jeu-cesar', g('t'), g('l'), `<div class="wrap game-wrap cz-game">${body}</div>`);
 const alive = el => el && document.body.contains(el);
@@ -66,6 +95,8 @@ const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase
 const shiftText = (s, k) => norm(s).replace(/[A-Z]/g, c => A[mod(A.indexOf(c) + k)]);
 const encrypt = (s, k) => shiftText(s, k);
 const decrypt = (s, k) => shiftText(s, -k);
+/* letter counts A to Z of an already normalised text */
+const counts = s => { const c = new Array(26).fill(0); for (const ch of s){ const i = A.indexOf(ch); if (i >= 0) c[i]++; } return c; };
 
 /* ---------- state ---------- */
 let G = null;           /* {lang, picks:[{m, k}], i, total, rot, turns, hints, miss, solved, hint, gains:[]} */
@@ -139,7 +170,9 @@ function renderEnd(box){
   box.innerHTML = `<div class="panelbox cz-end" role="status"><h2 id="cz-endh" tabindex="-1">${g('endT')}</h2><p class="cz-big">${g('endS')(sc, N * 100)}</p><p>${isNew ? `<b class="cz-new">${g('newBest')}</b>` : esc(g('bestIs')(b))}</p>
    <ol class="cz-list">${G.picks.map((p, i) => `<li><span lang="${G.lang}">${esc(norm(p.m))}</span><b>+${G.gains[i] || 0}</b></li>`).join('')}</ol>
    <p class="cz-edu">${g('edu')}</p>
-   <div class="cz-act"><button type="button" class="glowb" id="cz-again">${g('again')}</button><a class="btn alt" href="#article-histoire-chiffrement">${g('more')}</a></div></div>`;
+   <div class="cz-act"><button type="button" class="glowb" id="cz-again">${g('again')}</button><a class="btn alt" href="#article-histoire-chiffrement">${g('more')}</a></div></div>
+   <section class="panelbox cz-fq" id="cz-fq" aria-labelledby="cz-fq-h"></section>`;
+  FQ = {i: longest(), al: false}; freq();
   CY.gend({s: sc, n: N * 100, msg: g('endS')(sc, N * 100), again: '#cz-again'});
   const h = $('#cz-endh'); if (h) h.focus({preventScroll:true});
 }
@@ -161,6 +194,69 @@ function say(txt, now){
   clearTimeout(liveT);
   const put = () => { const el = $('#cz-live'); if (alive(el)) el.textContent = txt; };
   if (now) put(); else liveT = setTimeout(put, 450);
+}
+
+/* ---------- phase 6 : frequency analysis of one message of the finished round ----------
+   Bars: transform scaleY only, staggered; under reduced motion they show their final height at once.
+   The chart is decorative (aria-hidden); the same figures are in the table below it and in the sentence. */
+let FQ = null;          /* {i: message shown, al: bars shifted back by the key} */
+const refLang = () => MSG[G.lang] === MSG.fr ? 'fr' : 'en';   /* texts and messages fall back to French together */
+const lettersOf = i => encrypt(G.picks[i].m, G.picks[i].k).replace(/[^A-Z]/g, '');
+const longest = () => G.picks.reduce((b, p, i) => lettersOf(i).length > lettersOf(b).length ? i : b, 0);
+const pct = (n, m) => m ? 100 * n / m : 0;
+const num = v => v < 0.05 && v > 0 ? g('fqLow') : v.toLocaleString(G.lang === 'en' ? 'en-GB' : 'fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const tops = c => { const mx = Math.max(...c); return mx ? c.map((n, i) => n === mx ? A[i] : '').filter(Boolean) : []; };
+const list = xs => xs.length < 2 ? xs[0] || '' : xs.slice(0, -1).join(', ') + g('and') + xs[xs.length - 1];
+function fqSentence(i){
+  const k = G.picks[i].k, top = tops(counts(lettersOf(i))), plain = x => A[mod(A.indexOf(x) - k)], toE = top.find(x => plain(x) === 'E');
+  if (top.length === 1) return toE ? g('fqE')(toE, k) : g('fqNotE')(top[0], plain(top[0]));
+  return toE ? g('fqTieE')(list(top), toE, k) : g('fqTieNotE')(list(top));
+}
+function fqRound(){
+  const c = counts(G.picks.map(p => norm(p.m)).join('').replace(/[^A-Z]/g, '')), m = c.reduce((s, x) => s + x, 0), t = tops(c);
+  return g(t.length > 1 ? 'fqRoundTie' : 'fqRound')(list(t), Math.max(...c), m);
+}
+function freq(){
+  const box = $('#cz-fq'); if (!box || !G || !G.over || !FQ) return;
+  const i = FQ.i, k = G.picks[i].k, ct = lettersOf(i), m = ct.length, cc = counts(ct), pc = counts(decrypt(ct, k)), ref = REF[refLang()];
+  const mx = Math.max(...cc.map(n => pct(n, m)), ...ref), top = tops(cc), topR = top.map(x => A[mod(A.indexOf(x) - k)]);
+  box.innerHTML = `<h3 id="cz-fq-h">${g('fqT')}</h3><p class="cz-fq-l">${g('fqL')}</p>
+   <div class="cz-fq-pick" role="group" aria-label="${esc(g('fqPick'))}">${G.picks.map((p, j) => `<button type="button" class="alt" data-fq="${j}" aria-pressed="${j === i}" aria-label="${esc(g('fqN')(j + 1, norm(p.m)))}">${j + 1}</button>`).join('')}</div>
+   <p class="cz-fq-ct mono" id="cz-fq-ct" lang="${G.lang}">${esc(FQ.al ? norm(G.picks[i].m) : encrypt(G.picks[i].m, k))}</p>
+   <div class="cz-fq-ch${FQ.al ? ' al' : ''}" id="cz-fq-ch" aria-hidden="true">${A.split('').map((x, j) => `<div class="cz-fq-c${(FQ.al ? topR : top).includes(x) ? ' top' : ''}"><span class="cz-fq-bars"><i class="cz-fq-m" data-j="${j}"></i><i class="cz-fq-r" data-j="${j}"></i></span><b>${x}</b></div>`).join('')}</div>
+   <p class="cz-fq-key note" aria-hidden="true"><span class="cz-fq-km"></span><span id="cz-fq-kt">${g('fqMsg')} (${FQ.al ? g('fqRd') : g('fqCi')})</span> · <span class="cz-fq-kr"></span>${g('fqRef')}</p>
+   <p class="cz-fq-v" id="cz-fq-v">${FQ.al ? g('fqViewR')(k) : g('fqViewC')}</p>
+   <p class="cz-act"><button type="button" class="alt" id="cz-fq-al" aria-pressed="${FQ.al}" aria-describedby="cz-fq-v">${FQ.al ? g('fqBack') : g('fqAlign')(k)}</button></p>
+   <p class="cz-fq-s">${fqSentence(i)} ${fqRound()}</p>
+   <details class="cz-fq-t"><summary>${g('fqTab')}</summary><table><caption>${g('fqCap')(m)}</caption><thead><tr>${g('fqCols').map((h, j) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody>${A.split('').map((x, j) => `<tr><th scope="row">${x}</th><td>${num(pct(cc[j], m))}</td><td>${num(pct(pc[j], m))}</td><td>${num(ref[j])}</td></tr>`).join('')}</tbody></table></details>
+   <p class="note cz-fq-src">${g('fqSrc')}</p><div class="sr" id="cz-fq-live" aria-live="polite" aria-atomic="true"></div>`;
+  bars(FQ.al ? pc : cc, m, ref, mx, true);
+}
+/* sets the bar heights; the first drawing grows from zero, a toggle morphs the message bars */
+function bars(c, m, ref, mx, grow){
+  const ch = $('#cz-fq-ch'); if (!ch) return;
+  const put = () => ch.querySelectorAll('i').forEach(e => { const j = +e.dataset.j, v = e.classList.contains('cz-fq-m') ? pct(c[j], m) : ref[j]; e.style.transform = `scaleY(${(v / mx).toFixed(4)})`; });
+  if (!grow || CY.calm()){ put(); return; }
+  ch.classList.add('grow');
+  ch.querySelectorAll('i').forEach(e => { e.style.transform = 'scaleY(0)'; });
+  void ch.offsetWidth;
+  (window.requestAnimationFrame || setTimeout)(() => { if (alive(ch)) put(); });
+}
+function fqAlign(){
+  if (!FQ) return;
+  FQ.al = !FQ.al;
+  const i = FQ.i, k = G.picks[i].k, ct = lettersOf(i), m = ct.length, cc = counts(ct), pc = counts(decrypt(ct, k)), ref = REF[refLang()];
+  const mx = Math.max(...cc.map(n => pct(n, m)), ...ref), top = tops(cc), topR = top.map(x => A[mod(A.indexOf(x) - k)]);
+  const ch = $('#cz-fq-ch'), b = $('#cz-fq-al'); if (!ch || !b) return;
+  ch.classList.toggle('al', FQ.al); ch.classList.remove('grow');
+  ch.querySelectorAll('.cz-fq-c').forEach((e, j) => e.classList.toggle('top', (FQ.al ? topR : top).includes(A[j])));
+  bars(FQ.al ? pc : cc, m, ref, mx, false);
+  b.setAttribute('aria-pressed', FQ.al); b.textContent = FQ.al ? g('fqBack') : g('fqAlign')(k);
+  const v = $('#cz-fq-v'); if (v) v.textContent = FQ.al ? g('fqViewR')(k) : g('fqViewC');
+  const kt = $('#cz-fq-kt'), tx = $('#cz-fq-ct'); if (kt) kt.textContent = `${g('fqMsg')} (${FQ.al ? g('fqRd') : g('fqCi')})`;
+  if (tx) tx.textContent = FQ.al ? norm(G.picks[i].m) : encrypt(G.picks[i].m, k);
+  const lv = $('#cz-fq-live'); if (lv) lv.textContent = FQ.al ? g('fqViewR')(k) : g('fqViewC');
 }
 
 /* ---------- actions ---------- */
@@ -231,6 +327,8 @@ function init(){
     else if (b.id === 'cz-ok') validate();
     else if (b.id === 'cz-hint') hint();
     else if (b.id === 'cz-next') next();
+    else if (b.id === 'cz-fq-al') fqAlign();
+    else if (b.dataset.fq != null && FQ){ FQ = {i: +b.dataset.fq, al: false}; freq(); const nb = document.querySelector(`#cz-fq [data-fq="${b.dataset.fq}"]`); if (nb) nb.focus({preventScroll:true}); }
     else if (b.id === 'cz-again'){ newRound(); render(); const w = $('#cz-wheel'); if (w) w.focus({preventScroll:true}); }
   });
   box.addEventListener('keydown', e => {

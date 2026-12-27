@@ -49,6 +49,52 @@
 .bits-play .note{margin:0}
 .bits-edu{margin:0;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--a1);border-radius:12px;background:var(--panel);font-size:14px;color:var(--mute)}
 
+/* phase 6 : exercice « Masque de sous-réseau » */
+.bits-game [hidden]{display:none!important}
+.bits-kind select{min-width:0}
+.bits-net{display:grid;gap:16px}
+.nb-play{display:grid;gap:12px}
+.nb-play > p{margin:0}
+.nb-intro{color:var(--mute)}
+.nb-ip b{font-size:clamp(26px,6vw,44px);overflow-wrap:anywhere}
+.nb-ip small{font-size:.6em;color:var(--a2);margin-left:2px}
+.nb-pre{font-weight:600}
+.nb-map{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.nb-lb{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.nb-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nb-o{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px}
+.nb-row i{display:block;font:600 11px/20px var(--mono);font-style:normal;text-align:center;border-radius:3px;color:var(--faint);background:color-mix(in srgb,var(--line) 60%,transparent);transition:background var(--dur2) var(--ease),color var(--dur1)}
+.nb-a i.n{background:color-mix(in srgb,var(--a1) 18%,var(--panel));color:var(--ink)}
+.nb-a i.h{background:color-mix(in srgb,var(--amber) 18%,var(--panel));color:var(--ink)}
+.nb-row i.cut{box-shadow:-3px 0 0 0 var(--ink)}
+.nb-m i.on{background:var(--a2);color:var(--on-primary,#fff)}
+.nb-m.ok i.on{background:var(--green)}
+.nb-leg{display:flex;gap:6px;font:600 11.5px/1.3 var(--mono)}
+.nb-leg > span{flex-basis:0;min-width:0;padding:4px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-ln{background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--ink)}
+.nb-lh{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--ink)}
+.nb-mask{font-size:15px}
+.nb-qh{margin:4px 0 8px;font-size:clamp(17px,2.2vw,19px)}
+.nb-qh:focus{outline:none}
+.nb-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.nb-opt{min-height:48px;justify-content:center}
+.nb-opt.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card));opacity:1}
+.nb-opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));opacity:1}
+.nb-opt:disabled{cursor:default;transform:none}
+.nb-res{margin-top:12px;display:grid;gap:8px}
+.nb-res p{margin:0}
+.nb-fb.ok b{color:var(--green)}
+.nb-fb.ko b{color:var(--red)}
+.nb-res button{min-height:48px}
+.nb-scope{font-size:13px}
+:root[data-theme=terminal] :is(.nb-map,.nb-leg > span){border-radius:6px}
+@media(max-width:520px){
+  .nb-map{grid-template-columns:minmax(0,1fr);padding:10px}
+  .nb-row{gap:4px}
+  .nb-row i{font-size:9.5px;line-height:18px}
+  .nb-map > span:empty{display:none}
+}
+
 /* Jour : lueurs plus discrètes sur fond clair */
 :root[data-theme=light] .bit[aria-pressed=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 14%,transparent)}
 :root[data-theme=light] .bit[aria-pressed=true] .bit-sw::after,:root[data-theme=light] .bits-board.ok .bit[aria-pressed=true] .bit-sw::after{box-shadow:none}
@@ -73,4 +119,4 @@
   .bit:not(:disabled):active{transform:scale(.97)}
 }
 @keyframes bitsOk{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--green) 0%,transparent)}}
-@media(prefers-reduced-motion:reduce){.bits-board,.bit,.bit-sw::after,.bits-time b{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.bits-board,.bit,.bit-sw::after,.bits-time b,.nb-row i{animation:none!important;transition:none!important}}
