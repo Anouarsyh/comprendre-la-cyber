@@ -1,0 +1,73 @@
+/* Jeu « Ma maison numérique » (game-maison.js). Jetons V3 pour l'interface ; la maison est une scène encre (même famille que les
+   vignettes de la phase 5), belle sur fond ivoire comme sur fond sombre. État porté par la forme et le mot (pastille « ! » ou coche,
+   liste des pièces), pas par la seule couleur ; lumière des pièces en fondu sous prefers-reduced-motion: no-preference seulement. */
+.mn{display:grid;gap:18px;max-width:1040px;margin:0 auto}
+.mn-start{display:grid;gap:10px;max-width:68ch}
+.mn button{min-height:var(--cible-jeu)}
+.mn-ent{font-size:var(--fs-chapo);line-height:var(--lh-chapo);margin:0}
+.mn-jeu{display:grid;gap:18px}
+.mn-hud{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-surface);background:var(--surface)}
+.mn-hud p{margin:0;display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--text-2)}
+.mn-hud b{font-family:var(--font-mono);font-size:17px;color:var(--text);font-variant-numeric:tabular-nums}
+.mn-bord{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.mn-scene{margin:0;border-radius:var(--r-jeu);overflow:hidden;background:#141924;box-shadow:0 1px 2px rgba(10,13,20,.18),0 10px 28px -14px rgba(10,13,20,.45)}
+.mn-maison{display:block;width:100%;height:auto}
+.mn-hit{fill:transparent;stroke:none}
+.mn-obj{cursor:pointer;outline:none}
+.mn-obj:hover .mn-hit,.mn-obj[aria-current] .mn-hit{fill:#93A6EC;fill-opacity:.14;stroke:#93A6EC;stroke-opacity:.6;stroke-width:1.2}
+.mn-obj:focus-visible .mn-hit{fill:#F7F6F2;fill-opacity:.1;stroke:#F7F6F2;stroke-width:2.4;stroke-dasharray:5 3}
+.mn-on{opacity:0}
+.is-on .mn-on{opacity:1}
+.mn-b-ok{display:none}
+.is-ok .mn-b-ok{display:inline}
+.is-ok .mn-b-todo{display:none}
+.mn-led{fill:#93A6EC}
+.mn-led[fill="none"]{fill:none;stroke:#93A6EC}
+.is-on .mn-led{fill:#7BCF9C}
+.is-on .mn-led[fill="none"]{fill:none;stroke:#7BCF9C}
+.is-on .mn-ecran{fill:#7088DA}
+.mn-piece:not(.is-on) .mn-obj:not(.is-ok) .mn-b-todo circle{stroke-width:2}
+.mn-q{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--u-accent);border-radius:var(--r-surface);background:var(--surface)}
+.mn-q h2,.mn-bilan h2,.mn-liste h2{margin:0;font-family:var(--font-texte);font-weight:600;font-size:var(--fs-h3);line-height:var(--lh-h3)}
+.mn-q-s{margin:0;color:var(--text-2)}
+.mn-ch{display:grid;gap:10px}
+.mn-c{position:relative;display:block;min-height:var(--cible-jeu);padding:12px 14px 12px 50px;text-align:left;font:inherit;font-size:15px;line-height:1.4;color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-jeu);background:var(--surface);cursor:pointer}
+.mn-cn{position:absolute;left:12px;top:11px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--u-teinte);color:var(--u-accent-texte);font:600 14px var(--font-mono)}
+.mn-c:hover{border-color:var(--u-accent)}
+.mn-c:focus-visible,.mn-reg:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.mn-c[disabled]{cursor:default;color:var(--text-2);border-style:dashed;text-decoration:line-through;text-decoration-color:var(--erreur)}
+.mn-c[disabled] .mn-cn{background:var(--bg-creux);color:var(--erreur)}
+.mn-fb{display:grid;gap:6px}
+.mn-fb p{margin:0}
+.mn-ko{color:var(--erreur)}
+.mn-ok b,.mn-lit b{color:var(--succes)}
+.mn-liste{display:grid;gap:10px}
+.mn-pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.mn-pl{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-surface);background:var(--surface)}
+.mn-pl.is-on{border-color:var(--succes);background:var(--vert-teinte)}
+.mn-pl h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:16px}
+.mn-pl small{font:500 13px var(--font-mono);color:var(--text-2)}
+.mn-pl ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.mn-pl li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.mn-reg{min-height:44px!important;padding:6px 0;text-align:left;font:inherit;font-size:14px;color:var(--text);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mn-reg[aria-current]{font-weight:600}
+.mn-st{font-size:13px;color:var(--text-2)}
+.mn-st[data-e="ok"]{color:var(--succes)}
+.mn-st[data-e="ok"]::before{content:"✓ "}
+.mn-bilan{display:grid;gap:8px}
+.mn-sc{font-size:var(--fs-chapo);margin:0}
+.mn-scene--fin{max-width:640px}
+.mn-bilan h3{margin:14px 0 4px;font-size:17px}
+.mn-recap{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.mn-recap h4{margin:0 0 4px;font-size:15px}
+.mn-recap ul{display:grid;gap:8px;margin:0;padding-left:18px}
+.mn-recap p{margin:0}
+@media (max-width:860px){.mn-bord{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  .mn-on{transition:opacity .9s var(--ease-standard)}
+  .mn-led,.mn-ecran{transition:fill .6s var(--ease-standard)}
+  .mn-fb:not([hidden]),.mn-ch:not([hidden]){animation:mn-in var(--d-court) var(--ease-sortie) both}
+}
+@keyframes mn-in{from{opacity:0;transform:translateY(6px)}}
+@media (forced-colors:active){.mn-c,.mn-q,.mn-pl{border-color:CanvasText}.mn-obj:focus-visible .mn-hit{stroke:Highlight}}
+@media print{.mn-ch,.mn-start button,.mn-scene{display:none}}

@@ -54,7 +54,8 @@ const SYN = [
   ['2fa mfa otp passkey passkeys', 'article-passkeys-mfa fiche-double-authentification'],
   ['chatgpt llm copilot gemini prompt', 'article-prompt-injection-ia fiche-assistant-ia jeu-ia'],
   ['deepfake président president', 'article-fraude-president-deepfake'],
-  ['vpn wifi', 'article-wifi-public-vpn'],
+  ['vpn wifi', 'article-wifi-public-vpn jeu-maison'],
+  ['box routeur router domotique iot caméra camera enceinte speaker imprimante printer invité guest', 'jeu-maison article-mettre-a-jour-ses-appareils'],
   ['nist csf', 'outil-diagnostic'], ['iso 27005 ebios', 'outil-risques']
 ];
 /* commandes : la requête entière (une fois pliée) mène d'abord à ce contenu */
