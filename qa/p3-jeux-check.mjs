@@ -72,7 +72,7 @@ ok(!/(offre|tarif|devis|\bprix\b|€|\$\s?\d|\bquote\b|abonnement|subscription|g
   if (!base) note(`0 ${BASE} indisponible : fichiers des jeux existants non comparés`);
   else {
     /* phase 4 : v2/jeu.js et v2/jeu.css ont reçu les pictogrammes du propriétaire (b444e042, en production) : comparés à 141a0b3f (contrôle adapté) */
-    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
+    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => f !== 'games.js' /* phase 4, jeux (P4-25) : trois modes en plus ; mode d'origine rejoué à l'identique par qa/p4-jeux-check.mjs § 8 */ && gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
     ok(games.length >= 40 && !diff.length, `0 ${games.length} fichiers des jeux existants identiques octet pour octet à ${BASE} (règles et textes inchangés) ${diff.join(', ')}`);
   }
 }
@@ -190,7 +190,7 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'jeu-lumi', { store: { 'cyber-lumi': '<b class="pwn">x</b>' } }), { w, d, $, $$, click, key, ptr, frame } = B, FR = lang === 'fr', L = w.CY.LUMI;
   ok(B.net.includes('game-2d.js') && B.net.includes('game-2d.css') && B.net.includes('game-lumi.js') && !B.net.some(u => /game-(faisceau|crise|serpent)|games\.js/.test(u)), `2 ${lang} #jeu-lumi : seuls game-2d.js (+ css) et game-lumi.js chargés`);
   ok(L && txt($('#main h1')) === NAMES[lang][0] && txt($('#lm-bt')) === '—' && !$('#main .pwn'), `3 ${lang} titre « ${txt($('#main h1'))} » ; record piégé refusé (affiché « — », aucun HTML)`);
-  ok($('#lm-stage[role="group"][aria-label][tabindex="0"]') && /(ZQSD|WASD)/.test(txt($('#lm-help'))) && $('#lm-live[aria-live="polite"]') && $$('.g2-lm .g2-b[data-k]').length === 3 && $$('.g2-lm .g2-b').every(b => b.getAttribute('aria-label')) && $('#lm-pause') && $('#lm-pace') && $('#lm-lvl').options.length === 3 && $$('#lm-hud b').length === 6,
+  ok($('#lm-stage[role="group"][aria-label][tabindex="0"]') && /(ZQSD|WASD)/.test(txt($('#lm-help'))) && $('#lm-live[aria-live="polite"]') && $$('.g2-lm .g2-b[data-k]').length === 3 && $$('.g2-lm .g2-b').every(b => b.getAttribute('aria-label')) && $('#lm-pause') && $('#lm-pace') && $('#lm-lvl').options.length === 3 + (w.CY.LUMI.core.LV.length - 3) /* phase 4 (P4-22) : 4e niveau bonus, contrôlé par qa/p4-jeux-check.mjs */ && $$('#lm-hud b').length === 6,
     `3 ${lang} consignes, scène nommée, annonces (aria-live), 3 boutons tactiles nommés, pause, allure, choix du niveau, tableau de bord (${$$('#lm-hud span').map(txt).join(' · ')})`);
   click($('[data-g7-play]')); await sleep(20);
   ok(d.activeElement === $('#lm-go'), `3 ${lang} « ${FR ? 'Jouer' : 'Play'} » : focus sur « ${txt($('#lm-go'))} »`);
@@ -324,7 +324,7 @@ for (const lang of ['fr', 'en']) {
     return { keys, kOk, exit, doors: Object.keys(o).join('') };
   };
   const P = C.LV.map(play);
-  ok(P.every(p => p.exit && p.keys >= 4 && p.kOk === p.keys) && C.LV.every(L => L.map.every(r => r.length <= L.w)) && C.LV.length === 3, `3 jouabilité calculée des 3 niveaux : antenne et clés atteignables (${P.map((p, i) => `niveau ${i + 1} : ${p.kOk}/${p.keys} clés${p.doors ? ', portes ' + p.doors.toUpperCase() : ''}`).join(' ; ')})`);
+  ok(P.every(p => p.exit && p.keys >= 4 && p.kOk === p.keys) && C.LV.every(L => L.map.every(r => r.length <= L.w)) && C.LV.length >= 3 /* phase 4 (P4-22) : niveau bonus en plus, sa porte et ses terminaux contrôlés par qa/p4-jeux-check.mjs */, `3 jouabilité calculée des 3 niveaux : antenne et clés atteignables (${P.map((p, i) => `niveau ${i + 1} : ${p.kOk}/${p.keys} clés${p.doors ? ', portes ' + p.doors.toUpperCase() : ''}`).join(' ; ')})`);
   B.done();
 }
 
@@ -357,7 +357,14 @@ for (const lang of ['fr', 'en']) {
   ok(S.n === 3 && S.combo === 3 && c1 === 1 && S.score === 60 && S.len === l0 + 66 && txt($('#fx-sc')) === '60' && /3/.test(txt($('#fx-live'))), `4 ${lang} paquets et combo : 3 paquets enchaînés = 10 + 20 + 30 points, ruban allongé, annonce « ${txt($('#fx-live'))} »`);
   const nw = S.walls.length, in0 = S.insetT; eat(); eat(); eat();
   ok(S.wave === 2 && S.insetT === in0 + 16 && S.walls.length === nw + 1 && txt($('#fx-va')) === '2' && /2/.test(txt($('#fx-live'))), `4 ${lang} vague 2 après 6 paquets : l'arène se resserre (${in0} → ${S.insetT} px), un pare-feu de plus, annonce`);
+  /* contrôle stabilisé (27 déc. 2026) : la vague 2 ajoute un pare-feu à une place tirée au hasard (Math.random) et le 4e paquet un
+     bonus tiré au hasard. Le pare-feu croisait parfois la trajectoire de la tête (240 → 342 px, y = 180) pendant la seconde qui suit
+     (environ 1 partie sur 10, à f2724e52 comme sur la branche) : partie finie, puis Espace relançait une partie neuve et les contrôles
+     suivants (bonus, pause, bord, fin) échouaient en cascade. Le bonus au hasard pouvait de même être ramassé (ralenti déjà actif).
+     Les règles ne changent pas : le nouveau pare-feu est rangé comme les autres et le bonus au hasard retiré avant la suite. */
+  S.walls.forEach(x => { x.x0 = 460; x.y0 = 20; x.amp = 0; }); S.bonus = null;
   home(); F.A.tick(120);
+  S.packets.forEach(p => { p.x = 430; p.y = 300; });   /* paquets replacés au hasard pendant le resserrement : rangés dans un coin, hors des trajectoires suivantes */
   const inMid = S.inset > in0; home();
   S.bonus = { x: S.x + 6, y: S.y, kind: 'shield', t: 8 }; F.A.tick(1); const sh = S.shield;
   S.walls.push({ cx: 0, cy: 0, x0: S.x + 10, y0: S.y, ang: Math.PI / 2, rot: 0, L: 60, amp: 0, ax: 0, ay: 1, per: 3, ph: 0, x1: 0, y1: 0, x2: 0, y2: 0 });
@@ -527,7 +534,7 @@ function opener(dir) {
     const after = opener(ROOT), H = rd('index.html'), P = prodOpener(opener) /* phase 4 */;
     const ROUTES = [...new Set([...H.matchAll(/data-routes="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(r => r && !r.endsWith('*')).concat(['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'pratiquer', 'comprendre', 'articles', 'article-reperer-phishing', 'outils', 'aide', 'confidentialite', 'a-propos']))].filter(r => !NEWR.includes(r));
     const heavier = [], rows = [];
-    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
+    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */ && !/^jeu-/.test(r) /* phase 4, jeux (P4-21) : pages de jeu au plus +12 % par rapport à f2724e52, contrôlé par qa/p4-jeux-check.mjs */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
     ok(!heavier.length, `7 aucune des ${ROUTES.length} routes existantes plus lourde de plus de 1 % à l'ouverture qu'à ${BASE} (FR et EN, gzip 9) ${heavier.slice(0, 6).join(', ')}`);
     for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeu-serpent', 'jeu-phishing', 'outils']) rows.push(`${r} ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} (${((after(r, l) - before(r, l)) / before(r, l) * 100).toFixed(2)} %)`).join(', ')}`);
     rows.forEach(x => note('7 ' + x));

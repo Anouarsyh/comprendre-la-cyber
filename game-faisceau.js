@@ -195,9 +195,15 @@ function init(){
 
 /* ---------- dessin ---------- */
 let demo = null;
+/* phase 4 (P4-23) : rendu seulement. Vague annoncée en grand dans l'arène (bandeau, bord qui pulse, chevrons vers l'intérieur),
+   pare-feu qui se matérialisent, ruban en trois couches effilé de la queue à la tête, étincelles le long du ruban, lueur de tête ;
+   traits épaissis quand l'arène est affichée petite (téléphone). Aucune règle, aucune donnée, aucun score changé. */
+let wv = {s: null, n: 1, at: -1e9}; const born = new WeakMap();
 function draw(x, t, col){
   const s = S || (demo || (demo = (() => { const d = make(() => .37); for (let i = 0; i < 90; i++) step(d, {r: i > 30 && i < 70}, 1 / 30); d.parts = []; d.ev = []; return d; })()));
-  const cm = G.calm(), tt = cm ? 0 : t / 1000, I = s.inset;
+  const cm = G.calm(), tt = cm ? 0 : t / 1000, I = s.inset, cw = x.canvas && x.canvas.clientWidth, zk = cw ? Math.max(1, Math.min(1.7, W / cw * .8)) : 1;
+  if (wv.s !== s){ wv = {s, n: s.wave, at: -1e9}; } else if (s.wave !== wv.n){ wv.n = s.wave; wv.at = t; }
+  const wa = (t - wv.at) / 1600;
   x.fillStyle = col.creux; x.fillRect(0, 0, W, H);
   x.fillStyle = col.surface; x.fillRect(I, I, W - 2 * I, H - 2 * I);
   x.fillStyle = col.line; for (let X = I + 20; X < W - I; X += 24) for (let Y = I + 20; Y < H - I; Y += 24) x.fillRect(X, Y, 1.5, 1.5);
@@ -205,6 +211,14 @@ function draw(x, t, col){
   x.strokeStyle = shrink ? col.warn : col.line2; x.lineWidth = shrink ? 3 : 2;
   if (shrink && !cm){ x.setLineDash([8, 6]); x.lineDashOffset = -t / 40; }
   x.strokeRect(I, I, W - 2 * I, H - 2 * I); x.setLineDash([]);
+  if (wa >= 0 && wa < 1){
+    const k = cm ? .6 : 1 - wa; x.globalAlpha = .5 * k; x.strokeStyle = col.warn; x.lineWidth = 6 * zk; x.strokeRect(I + 3, I + 3, W - 2 * I - 6, H - 2 * I - 6);
+    x.fillStyle = col.warn; for (let k2 = 0; k2 < 4; k2++){ const d = cm ? 10 : 6 + ((wa * 3 + k2 * .25) % 1) * 18, a = k2 * 1.5708, cxx = W / 2 + Math.cos(a) * (W / 2 - I - d), cyy = H / 2 + Math.sin(a) * (H / 2 - I - d);
+      x.save(); x.translate(cxx, cyy); x.rotate(a + Math.PI); x.beginPath(); x.moveTo(-6, -7); x.lineTo(2, 0); x.lineTo(-6, 7); x.lineTo(-2, 0); x.fill(); x.restore(); }
+    const sc = cm ? 1 : .8 + .2 * Math.min(1, wa * 6); x.globalAlpha = Math.min(1, k * 1.6) * .92; x.save(); x.translate(W / 2, H / 2 - 30); x.scale(sc, sc);
+    x.fillStyle = col.haute; rr(x, -78, -20, 156, 40, 20); x.fill(); x.strokeStyle = col.warn; x.lineWidth = 2; x.stroke();
+    x.fillStyle = col.text; x.font = '700 20px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(`${g('wave')} ${s.wave}`, 0, 1); x.restore(); x.textAlign = 'start'; x.textBaseline = 'alphabetic'; x.globalAlpha = 1;
+  }
   /* paquets de données */
   for (const p of s.packets){
     if (!cm){ x.globalAlpha = .35 * (1 - (p.t * .8) % 1); x.strokeStyle = col.bleu; x.lineWidth = 1.5; x.beginPath(); x.arc(p.x, p.y, 8 + ((p.t * .8) % 1) * 10, 0, 6.3); x.stroke(); x.globalAlpha = 1; }
@@ -213,7 +227,9 @@ function draw(x, t, col){
   }
   /* pare-feu mobiles */
   for (const w of s.walls){
-    x.lineCap = 'round'; x.strokeStyle = col.ko; x.lineWidth = 8; x.beginPath(); x.moveTo(w.x1, w.y1); x.lineTo(w.x2, w.y2); x.stroke();
+    if (!born.has(w)) born.set(w, S ? t : -1e9); const bk = cm ? 1 : Math.min(1, (t - born.get(w)) / 600);
+    if (bk < 1){ x.globalAlpha = .5 * (1 - bk); x.strokeStyle = col.ko; x.lineWidth = 2; x.beginPath(); x.arc((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2, w.L / 2 * (1.6 - bk * .6), 0, 6.3); x.stroke(); }
+    x.globalAlpha = .25 + .75 * bk; x.lineCap = 'round'; x.strokeStyle = col.ko; x.lineWidth = 8 * zk; x.beginPath(); x.moveTo(w.x1, w.y1); x.lineTo(w.x2, w.y2); x.stroke(); x.globalAlpha = 1;
     x.strokeStyle = col.surface; x.lineWidth = 2; x.beginPath();
     for (let k = .2; k < .9; k += .2){ const px = w.x1 + (w.x2 - w.x1) * k, py = w.y1 + (w.y2 - w.y1) * k, nx = -(w.y2 - w.y1) / w.L * 3, ny = (w.x2 - w.x1) / w.L * 3; x.moveTo(px - nx, py - ny); x.lineTo(px + nx, py + ny); }
     x.stroke(); x.lineCap = 'butt';
@@ -233,9 +249,14 @@ function draw(x, t, col){
     if (gr && gr.addColorStop){ gr.addColorStop(0, col.teinte); gr.addColorStop(1, col.acc); }
     x.lineCap = 'round'; x.lineJoin = 'round';
     const path = () => { x.beginPath(); x.moveTo(P[0].x, P[0].y); for (let i = 1; i < n; i++) x.lineTo(P[i].x, P[i].y); x.lineTo(s.x, s.y); };
-    x.globalAlpha = .22; x.strokeStyle = col.acc; x.lineWidth = 16; path(); x.stroke();
-    x.globalAlpha = 1; x.strokeStyle = gr || col.acc; x.lineWidth = 2 * R; path(); x.stroke();
-    x.globalAlpha = .7; x.strokeStyle = col.haute; x.lineWidth = 1.5; path(); x.stroke(); x.globalAlpha = 1;
+    x.globalAlpha = .1; x.strokeStyle = col.acc; x.lineWidth = 26 * zk; path(); x.stroke();
+    x.globalAlpha = .22; x.lineWidth = 14 * zk; path(); x.stroke();
+    x.globalAlpha = 1; x.strokeStyle = gr || col.acc;
+    const T = Math.min(n, 12); for (let i = 0; i < n; i++){ const a = P[i], b = i + 1 < n ? P[i + 1] : s; x.lineWidth = 2 * R * zk * (i >= T ? 1 : .35 + .65 * i / T); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    x.globalAlpha = .75; x.strokeStyle = col.haute; x.lineWidth = 1.5 * zk; path(); x.stroke();
+    if (!cm){ x.fillStyle = col.haute; for (let i = 2; i < n; i += 3){ const q = P[i], f = (tt * 2 + i * .13) % 1; x.globalAlpha = .8 * (1 - f); x.fillRect(q.x - 1 + Math.sin(i + tt * 4) * 4 * f, q.y - 1 + Math.cos(i * 1.7 + tt * 3) * 4 * f, 2, 2); } }
+    x.globalAlpha = 1;
+    if (x.createRadialGradient){ const L = x.createRadialGradient(s.x, s.y, 1, s.x, s.y, 34 * zk); if (L && L.addColorStop){ L.addColorStop(0, col.teinte); L.addColorStop(1, 'transparent'); x.globalAlpha = cm ? .5 : .6 + .15 * Math.sin(tt * 5); x.fillStyle = L; x.fillRect(s.x - 40 * zk, s.y - 40 * zk, 80 * zk, 80 * zk); x.globalAlpha = 1; } }
   }
   const blink = s.inv > 0 && Math.floor(s.inv * 10) % 2;
   x.globalAlpha = blink ? .45 : 1;

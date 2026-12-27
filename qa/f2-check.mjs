@@ -513,7 +513,7 @@ function opener(dir) {
        +40 % au plus par rapport à c0b4c7d, contrôlé par qa/p2-jeux-check.mjs (contrôle adapté) ; toutes les autres restent comparées ici */
     const P2J = ['jeu-phishing', 'jeu-triage', 'jeu-serpent'];
     /* phase 3, partie 3 (P3-13) : les pages d'outil ont leur propre budget, +8 % par rapport à d248be2 (qa/p3-outils-check.mjs) ; contrôle adapté */
-    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b * 1.03 && !P2J.includes(r) && !/^outil-/.test(r)) heavier.push(`${r} ${l} +${a - b}`); }
+    for (const r of ROUTES30.filter(r => !['aide', 'page-qui-n-existe-pas'].includes(r))) for (const l of ['fr', 'en']) { const a = after(r, l), b = before(r, l); gains.push(b - a); if (a > b * 1.03 && !P2J.includes(r) && !/^outil-/.test(r) && !/^jeu-/.test(r) /* phase 4, jeux (P4-21) : pages de jeu au plus +12 % par rapport à f2724e52, contrôlé par qa/p4-jeux-check.mjs */) heavier.push(`${r} ${l} +${a - b}`); }
     ok(heavier.length === 0, `13 ouverture de ${gains.length / 2} pages existantes (FR et EN) : aucune plus lourde de plus de 3 % que sur origin/main (budget de la phase 3, qa/p3-nav-check.mjs section 11) ; gain de ${Math.min(...gains)} à ${Math.max(...gains)} o gzip ${heavier.slice(0, 4).join(', ')}`);
     note(`13 #aide (nouvelle page) : ${after('aide', 'fr')} o gzip à l'ouverture (fr)`);
   }
