@@ -37,24 +37,7 @@
 .v3 .cc-jx[data-cat="r"] .cc-vg-carte { background: var(--surface); border: var(--trait) solid var(--line); }
 .v3 .cc-jx[data-cat="r"] .cc-vg { background: var(--bg-creux); }
 .v3 .cc-jx-autre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); padding-block-start: var(--sp-3); border-block-start: var(--trait) solid var(--line); color: var(--text-2); }
-/* vignettes : textes et groupes animés (au survol ou au focus de la carte, une fois) */
-.v3 .cc-vg .vg-t { fill: var(--text); stroke: none; font: var(--fw-gras) 24px var(--font-mono); }
-.v3 .cc-vg .vg-s { fill: var(--text); stroke: none; font: var(--fw-moyen) 14px var(--font-mono); }
-.v3 .cc-vg .vg-n { fill: var(--u-accent-texte); stroke: none; font: var(--fw-fort) 13px var(--font-texte); }
-.v3 .cc-vg .vg-a { fill: var(--u-accent-texte); }
-.v3 .cc-vg :is(.vg-pop, .vg-tr, .vg-fl) { transform-box: fill-box; transform-origin: center; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-pop { animation: vg-pop 480ms var(--ease-sortie) both; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-d1 { animation-delay: 120ms; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-d2 { animation-delay: 240ms; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-gl { animation: vg-gl 600ms var(--ease-standard) both; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-tr { animation: vg-tr 600ms var(--ease-sortie) both; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-fl { animation: vg-fl 480ms var(--ease-standard) both; }
-.v3 .cc-vg-carte:is(:hover, :focus-within) .vg-dr { stroke-dasharray: 1; animation: vg-dr 600ms var(--ease-sortie) both; }
-@keyframes vg-pop { 50% { transform: scale(1.25); } }
-@keyframes vg-gl { 50% { transform: translateX(14px); } }
-@keyframes vg-tr { from { transform: rotate(-90deg); } }
-@keyframes vg-fl { 50% { transform: scaleX(0); } }
-@keyframes vg-dr { from { stroke-dashoffset: 1; } }
+/* vignettes : phase 5, images animées autonomes (images/v5/jeu-*.svg, règle d'affichage dans v3/components.css) */
 /* entrée des cartes : « le rebond » (Divertissement), « la mise au point » (Réflexion) */
 .v3 .cc-jx[data-cat] .cc-jx-grille > li { animation: jx-rebond 360ms cubic-bezier(.34, 1.4, .64, 1) both; animation-delay: calc(var(--n, 0) * 40ms); }
 .v3 .cc-jx[data-cat="r"] .cc-jx-grille > li { animation: jx-net 480ms var(--ease-sortie) both; }

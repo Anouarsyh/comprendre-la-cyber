@@ -189,9 +189,10 @@ for (const lang of ['fr', 'en']) {
     const li = B.$$('#main .cc-jx-grille > li'), got = li.map(x => x.querySelector('h3 a').getAttribute('href').slice(1));
     ok(li.length === n && Object.entries(F).every(([k, L]) => L.every(id => li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id && x.dataset.f === k))), `7 ${lang} #${r} : ${n} jeux, chacun dans sa famille (${Object.keys(F).join(', ')})`);
     for (const x of li) {
-      const s = x.querySelector('.cc-vg svg.cc-ill'), id = x.querySelector('h3 a').getAttribute('href').slice(1);
-      if (!s || !s.querySelector('[class*="vg-"]') || x.querySelectorAll('a').length !== 1 || !x.querySelector('.cc-meta') || !x.querySelector('.cc-mode')) badV.push(id);
-      if (s) VGS.add(s.innerHTML);
+      /* phase 5 : vignette = image animée autonome images/v5/<jeu>.svg (décorative, à la demande) au lieu d'un schéma SVG en ligne */
+      const id = x.querySelector('h3 a').getAttribute('href').slice(1), s = x.querySelector(`.cc-vg > img[src="images/v5/${id}.svg"][alt=""][loading="lazy"][decoding="async"]`);
+      if (!s || x.querySelector('.cc-vg svg') || x.querySelectorAll('a').length !== 1 || !x.querySelector('.cc-meta') || !x.querySelector('.cc-mode')) badV.push(id);
+      if (s) VGS.add(s.getAttribute('src'));
     }
     const chips = B.$$('#main .cc-filtres[role="group"] .cc-filtre');
     ok(chips.length === 4 && chips[0].getAttribute('aria-pressed') === 'true' && chips.every(b => b.tagName === 'BUTTON') && chips.slice(1).every((b, i) => +txt(b.querySelector('.cc-filtre__n')) === Object.values(F)[i].length) && B.$('#main .cc-jx-n[role="status"]'),
@@ -206,7 +207,7 @@ for (const lang of ['fr', 'en']) {
     ok(B.$$('#main .cc-jx-grille > li[hidden]').length === 0 && B.w.location.hash === `#${r}`, `7 ${lang} #${r} : « ${txt(chips[0])} » rend toute la liste`);
     ok(B.$('#main .cc-jx-autre a[href="#' + (r === 'jeux-divertissement' ? 'jeux-reflexion' : 'jeux-divertissement') + '"]'), `7 ${lang} #${r} : lien vers l'autre catégorie`);
   }
-  ok(!badV.length && VGS.size === 21, `7 ${lang} une vignette SVG par jeu (${VGS.size} différentes), chacune avec un groupe animé, un seul lien, niveau, durée, mode ${badV.join(', ')}`);
+  ok(!badV.length && VGS.size === 21, `7 ${lang} une vignette animée par jeu (${VGS.size} différentes, images/v5), un seul lien, niveau, durée, mode ${badV.join(', ')}`);
   /* fil d'Ariane et format */
   const badB = [];
   for (const id of [...D.slice(0, 3), ...Rf.slice(0, 3), 'jeu-attaque']) {
@@ -248,7 +249,9 @@ for (const lang of ['fr', 'en']) {
   ok(animated.length && animated.every(p => /^(transform|opacity|stroke-dashoffset)$/.test(p)), `9 images clés : ${[...new Set(animated)].join(', ')} seulement`);
   ok(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*animation: none !important[\s\S]*view-transition-group\(jx-tuile\) \{ animation: none !important; \}/.test(JC) && /prefers-reduced-motion: reduce\) \{ :root\[data-lat\] \.v3 \.cc-lat \* \{ transition: none !important; \}/.test(LC),
     '9 animations des cartes, vignettes, tuiles et barre coupées sous prefers-reduced-motion');
-  ok(/:is\(:hover, :focus-within\) \.vg-pop/.test(JC) && !/infinite/.test(JC + LC), '9 vignettes animées au survol et au focus, aucune animation infinie');
+  /* phase 5 : les vignettes s'animent dans leur propre fichier (images/v5/jeu-*.svg, boucle calme, coupée en mouvement réduit : qa/p5-jeux-check.mjs) ;
+     plus d'animation au survol dans v3/jeux.css, et toujours aucune animation infinie dans les feuilles du site */
+  ok(!/\.vg-(pop|gl|tr|fl|dr)\b/.test(JC) && !/infinite/.test(JC + LC), '9 plus d\'animation de vignette au survol dans la feuille (elle vit dans l\'image), aucune animation infinie');
 }
 
 /* ====================================================================== 10. CSS */
