@@ -282,6 +282,21 @@ for (const lang of ['fr', 'en']) {
   ok(/\.v3 \.cc-gl__corps \.cc-u-vide \{[^}]*dashed/.test(rd('v3/lire.css')), '10 glossaire : « aucun résultat » stylé par v3/lire.css (avant : seulement si v3/univers.css avait été chargée par une autre page)');
 }
 
+/* ====================================================================== 11. pages statiques : mêmes libellés que l'application */
+{
+  /* tools/static/build.mjs : cartes du sommaire et lien des pages d'outil et de jeu = « Ouvrir l'outil » / « Jouer » comme les cartes de
+     l'application (avant : « Ouvrir » pour les deux, « Lancer le jeu ») ; lien du flux du pied de page = libellé de l'application */
+  const B = rd('tools/static/build.mjs'), get = (lang, k) => (new RegExp(`${lang}: \\{[\\s\\S]*?\\b${k}: '([^']*)'`).exec(B) || [])[1];
+  const spaFeed = { fr: /fFeed:'([^']*)'/.exec(rd('app.js'))[1], en: /fFeed:'([^']*)'/.exec(rd('data-en.js'))[1] };
+  const want = { fr: ['Ouvrir l’outil', 'Jouer'], en: ['Open the tool', 'Play'] }, bad = [];
+  for (const l of ['fr', 'en']) {
+    if (get(l, 'openTool') !== want[l][0] || get(l, 'openGame') !== want[l][1]) bad.push(`${l} ${get(l, 'openTool')} / ${get(l, 'openGame')}`);
+    if (get(l, 'fFeed') !== spaFeed[l]) bad.push(`${l} flux « ${get(l, 'fFeed')} » ≠ « ${spaFeed[l]} »`);
+  }
+  if (!/group\('outils', 'tool', t\.tool, t\.openTool\)/.test(B) || !/group\('jeux', 'game', t\.game, t\.openGame\)/.test(B) || !/'feed-en\.xml'\), t\.fFeed\]/.test(B)) bad.push('emploi des libellés');
+  ok(!bad.length, `11 générateur des pages statiques : « ${want.fr.join(' », « ')} » / « ${want.en.join(' », « ')} » et libellé du flux comme l'application ${bad.join(' ; ')}`);
+}
+
 /* ====================================================================== 8. poids */
 function opener(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
