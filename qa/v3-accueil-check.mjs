@@ -154,7 +154,7 @@ for (const lang of ['fr', 'en']) {
   const O = $$('#main [data-ill="apercus"] .cc-card-outil'), J = $$('#main [data-ill="apercus"] .cc-card-jeu');
   const lvOf = c => +(c.querySelector('.cc-niveau') || { dataset: {} }).dataset.n, minOf = c => +(/(\d+) min/.exec(txt(c.querySelector('.cc-meta'))) || [])[1];
   const idOf = c => c.querySelector('h3 a').getAttribute('href').slice(1);
-  ok(O.length === 2 && J.length === 3 && [...O, ...J].every(c => FI[idOf(c)] && FI[idOf(c)].lv === lvOf(c) && FI[idOf(c)].min === minOf(c)) && O.every(c => c.querySelector('.cc-card-outil__apercu svg.cc-ill[aria-hidden="true"]')) && J.every(c => c.querySelector('.cc-card-jeu__decor > img[src^="images/v5/jeu-"][alt=""][loading="lazy"]')) /* phase 5 : décor = vignette animée images/v5 */,
+  ok(O.length === 2 && J.length === 3 && [...O, ...J].every(c => FI[idOf(c)] && FI[idOf(c)].lv === lvOf(c) && FI[idOf(c)].min === minOf(c)) && O.every(c => c.querySelector('.cc-card-outil__apercu > img[src^="images/v5/outil-"][alt=""][loading="lazy"]')) /* phase 5 : aperçu d'outil = vignette animée images/v5 */ && J.every(c => c.querySelector('.cc-card-jeu__decor > img[src^="images/v5/jeu-"][alt=""][loading="lazy"]')) /* phase 5 : décor = vignette animée images/v5 */,
     `2 ${lang} aperçus : ${O.map(idOf).join(', ')} ; ${J.map(idOf).join(', ')} (aperçu ou décor, niveau et durée des fiches F3)`);
   const modes = J.map(c => (c.querySelector('.cc-mode') || { dataset: {} }).dataset.mode);
   ok(['solo', 'duo', 'defi'].every(m => modes.includes(m)) && J.every(c => txt(c.querySelector('.cc-mode'))), `2 ${lang} jeux avec leur mode : ${J.map(c => txt(c.querySelector('.cc-mode'))).join(', ')}`);

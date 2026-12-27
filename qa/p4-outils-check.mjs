@@ -306,7 +306,8 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
   const vcss = rd('v3/visuels.css');
   if (!/\.v3 :is\(\.cc-card-outil, \.cc-o-phare__in\):is\(:hover, :focus-within\) :is\(\.cc-card-outil__apercu, \.cc-o-phare__ap\) \[data-m\] \{ animation: cc-m-w2 var\(--d-entree\) var\(--ease-sortie\) both; \}/.test(vcss) || !/prefers-reduced-motion: reduce\) \{ \.v3 \[data-m\] \{ animation: none !important; \} \}/.test(vcss) || /infinite/.test(vcss)) bad.push('visuels.css');
   const vs = rd('v3/visuels.js'), ap = (/const APERCU = \{([\s\S]*?)\n\};/.exec(vs) || [])[1] || '';
-  if (MARKS(ap).length !== 2) bad.push('accueil : aperçus');
+  /* phase 5 : les aperçus d'outils de l'accueil sont les vignettes animées images/v5 (contrôlées par qa/p5-outils-check.mjs et v3-accueil-check) */
+  if ((ap.match(/oimg\('outil-[a-z]+'\)/g) || []).length !== 2 && MARKS(ap).length !== 2) bad.push('accueil : aperçus');
   ok(!bad.length, `9 vignettes d'outils (#outils, #pratiquer, accueil) : un seul mouvement chacune, joué au survol ou au focus seulement, une fois, fixe sous mouvement réduit ${bad.join(' | ')}`);
 }
 
@@ -323,7 +324,7 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
   /* textes alternatifs, décoratifs : comme à d8a2b9fb, data-m et pathLength retirés */
   const strip = s => s.replace(/ data-m="[a-z]"( pathLength="1")?/g, '').replace(/'il-p" data-m="s'/g, "'il-p'");
   /* phase 5 : v3/outils.js et v3/pratiquer.js ont perdu leurs aperçus au trait (AP, MINI) pour les vignettes animées : comparés par qa/p5-outils-check.mjs */
-  for (const f of ['v3/couvertures.js', 'memo.js', 'v3/comprendre.js', 'v3/outil-art.js', 'v3/visuels.js']) {
+  for (const f of ['v3/couvertures.js', 'memo.js', 'v3/comprendre.js', 'v3/outil-art.js']) {   /* phase 5 : v3/visuels.js a changé ses aperçus pour les vignettes images/v5 */
     const o = gitShow(BASE, f); if (!o) continue;
     let a = rd(f); if (f === 'v3/couvertures.js') a = a.replace("  if (CY.bouge) CY.bouge();\n", '');
     if (f === 'v3/outils.js') a = a.replace(', m) => Array', ') => Array').replace(`\${i === k && m ? ' data-m="s"' : ''}`, '').replace('PAS(5, 3, 124, 16, 30, 1)', 'PAS(5, 3, 124, 16, 30)');

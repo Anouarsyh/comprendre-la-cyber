@@ -439,7 +439,7 @@ if (BASEDIR) {
   const R = [...new Set([...AUD, 'comprendre', 'pratiquer', 'jeux', 'jeux-divertissement', 'jeux-reflexion', ...GAMES])];
   const cap = r => /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.005;
   let mj = 0, mc = 0, mo = 0;
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.005 && a < b * 0.995)) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
+  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.005 && a < b * 0.995 && !/^(accueil|outils|pratiquer)$/.test(r)) /* phase 5 : vignettes en images à la demande, accueil, #outils et #pratiquer plus légers */) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
   ok(R.length >= 60 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : pages de jeu ≤ +12 % (scène comprise), #jeux et catégories ≤ +3 %, accueil et autres pages ± 0,5 % par rapport à ${BASE} ${heavy.join(', ')}`);
   for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'outils', ...GAMES]) M.push(`${r} ${['fr', 'en'].map(l => { const b = before(r, l), a = after(r, l); return `${l.toUpperCase()} ${b} → ${a} (${((a / b - 1) * 100).toFixed(2)} %)`; }).join(' ; ')}`);
   M.forEach(m => note('11 ' + m));

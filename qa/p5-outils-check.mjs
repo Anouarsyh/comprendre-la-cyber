@@ -172,8 +172,9 @@ for (const lang of ['fr', 'en']) {
   if (/const AP = |const CADRE|const PAS = |il-t il-d/.test(o)) bad.push('v3/outils.js');
   if (/const MINI = |APERCU|V\(\)\.FRAME|il-t il-d/.test(p)) bad.push('v3/pratiquer.js');
   const apc = t => (/const APERCU = \{[\s\S]*?\n\};/.exec(t) || [''])[0];
-  if (BASEDIR && (!apc(rd('v3/visuels.js')) || apc(rd('v3/visuels.js')) !== apc(rd('v3/visuels.js', BASEDIR)))) bad.push('v3/visuels.js : aperçus d\'outils de l\'accueil changés');
-  ok(!bad.length, `9 anciens aperçus au trait retirés (AP, CADRE, PAS de v3/outils.js ; MINI de v3/pratiquer.js) ; aperçus d'outils de l'accueil (APERCU de v3/visuels.js) inchangés ${bad.join(' | ')}`);
+  /* fusion phase 5 : l'accueil prend aussi les vignettes animées pour ses deux aperçus d'outils */
+  if ((rd('v3/visuels.js').match(/oimg\('outil-(vulns|hygiene)'\)/g) || []).length !== 2) bad.push('v3/visuels.js : aperçus d\'outils de l\'accueil sans vignette animée');
+  ok(!bad.length, `9 anciens aperçus au trait retirés (AP, CADRE, PAS de v3/outils.js ; MINI de v3/pratiquer.js) ; aperçus d'outils de l'accueil (APERCU de v3/visuels.js) en vignettes animées ${bad.join(' | ')}`);
 }
 
 /* ====================================================================== 10. rien d'autre ne change */

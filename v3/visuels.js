@@ -10,8 +10,7 @@ const TX = {
 const tx = () => TX[CY.LANG] || TX.fr;
 const ill = (vb, body, alt) => `<svg class="cc-ill" viewBox="0 0 ${vb}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true" focusable="false"'}>${body}</svg>`;
 const FRAME = '<rect class="il-s il-t" x="8" y="8" width="224" height="80" rx="8"/>';
-/* phase 5 : aperçus des outils de l'accueil = mêmes vignettes animées que #outils (images/v5/<id>.svg), décoratives, chargées à la demande */
-const oimg = id => `<img class="cc-vignette" src="images/v5/${id}.svg" alt="" width="480" height="192" loading="lazy" decoding="async">`;
+const oimg = id => `<img src="images/v5/${id}.svg" class="cc-vignette" alt="" width="480" height="192" loading="lazy" decoding="async">`;
 const APERCU = { 'outil-vulns': oimg('outil-vulns'), 'outil-hygiene': oimg('outil-hygiene') };
 /* phase 5 : décors des jeux = petites scènes animées autonomes (images/v5/<jeu>.svg), chargées à la demande et décoratives */
 const jimg = id => `<img src="images/v5/${id}.svg" alt="" width="320" height="180" loading="lazy" decoding="async">`;
