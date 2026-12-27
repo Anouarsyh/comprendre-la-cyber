@@ -327,7 +327,9 @@ function crumbs(here, upd){
   const u = upd && /^\d{4}-\d{2}-\d{2}$/.test(upd) ? `<p class="c-upd"><time datetime="${upd}">${t('updOn')} ${esc(new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'}).format(new Date(upd + 'T12:00:00')))}</time></p>` : '';
   return `<nav class="crumbs cc-ariane" aria-label="${t('crumbLbl')}"><ol>${parts.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}<li><span aria-current="page">${esc(plain(here))}</span></li></ol>${u}</nav>`;
 }
-const head = (k, tt, l, ic) => `<div class="wrap page-h">${crumbs(tt)}${ic && ICONS[ic] ? `<span class="ico big fade-up"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[ic]}</svg></span>` : ''}<span class="kicker fade-up">${k}</span><h1 class="fade-up d1">${tt}</h1>${l ? `<p class="lead fade-up d2">${l}</p>` : ''}</div>`;
+/* phase 9 : en-tête V3 des pages du site (À propos, Contact, Mentions légales, Confidentialité, page introuvable ; même gabarit dans 404.html) */
+const head = (k, tt, l) => `<header class="cc-page__tete"><div class="cc-container cc-container--large cc-stack cc-stack--3">${crumbs(tt)}<p class="cc-label">${k}</p><h1>${tt}</h1>${l ? `<p class="cc-chapo">${l}</p>` : ''}</div></header>`;
+const page = (k, tt, l, body, x = '') => `<div class="v3 cc-page">${head(k, tt, l)}<div class="cc-container cc-container--large cc-page__corps${x}">${body}</div></div>`;
 
 Object.assign(UI.fr, {
   oD:'Découvrir',
@@ -405,7 +407,7 @@ function article(slug){
   return v || notFound();
 }
 
-const phead = (k, kick, tt, lead, x = '') => `<div class="wrap page-h ph">${crumbs(tt)}<p class="kick">${otag(k, kick)}</p><h1>${tt}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${x}</div>`;
+const phead = (kick, tt, lead, body, x) => page(t('fSite') + (kick ? ' · ' + kick : ''), tt, lead, body, x);
 
 const COMMON = ['123456','123456789','12345678','password','motdepasse','azerty','azertyuiop','qwerty','111111','000000','admin','bonjour','soleil','iloveyou','password1','abc123','1234567890','marrakech','casablanca','maroc','sunshine','welcome','letmein','monkey','dragon'];
 const CRACK = {date:'2022-12', md5:1.5e11, sha256:2e10, bcrypt10:5e3, pbkdf2:Math.round(2e10 / 1.2e6), pbkdf2Iter:600000};
@@ -420,10 +422,10 @@ function dur(bits, speed){
 const pwFold = c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || c;
 
 
-const about = () => phead(-1, '', t('abK'), t('abNote')) +
-  `<div class="wrap pg-b"><h2>${t('abDom')}</h2><ul class="ab-l">${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul><p><a class="btn-2" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></p></div>`;
+const about = () => phead('', t('abK'), t('abNote'),
+  `<div class="cc-page__texte"><h2>${t('abDom')}</h2><ul class="cc-page__liste">${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul><p><a class="cc-btn cc-btn--secondaire" href="#contact">${t('contactMe')} ${ARR}</a></p></div>`);
 let isNF = false;
-const notFound = () => (isNF = true, '') + head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${[...UNIVS.map(k => { const [n, , L] = uTx(k); return [k, n, L.map(x => x[1]).join(', ')]; }), ['aide', t('nv')[4], t('hHelp')], ['contact', t('coT'), t('coL')]].map(([k, n, d]) => `<li><a href="#${k}"><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join('')}</ul></div>`;
+const notFound = () => (isNF = true, '') + page(t('nfK'), t('nfT'), t('nfL'), `<p><a class="cc-btn cc-btn--primaire" href="#accueil">${t('home')} ${ARR}</a></p><ul class="nf-links">${[...UNIVS.map(k => { const [n, , L] = uTx(k); return [k, n, L.map(x => x[1]).join(', ')]; }), ['aide', t('nv')[4], t('hHelp')], ['contact', t('coT'), t('coL')]].map(([k, n, d]) => `<li><a href="#${k}"><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join('')}</ul>`, ' cc-stack cc-stack--bloc');
 
 function pager(h){
   const x = item(h); if (!x) return '';
@@ -580,7 +582,7 @@ const mondeBox = (k, alt, cls) => `<div class="cc-monde${cls ? ' ' + cls : ''}" 
 hooks.push(() => monde());
 
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, monde, mondeBox, bouge, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, couv, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
+  $, esc, store, t, D, S, fmt, head, page, monde, mondeBox, bouge, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, couv, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },

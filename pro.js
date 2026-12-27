@@ -199,7 +199,7 @@ UI.fr.typ.page = 'Page'; if (UI.en.typ) UI.en.typ.page = 'Page';
 
 
 let mailN = 0;
-const mailWidget = () => { if (!email()) return ''; const n = ++mailN; return `<div class="pro-mail" data-mail><button type="button" class="btn-2 pm-show" aria-expanded="false" aria-controls="pm-o-${n}" aria-describedby="pm-h-${n}">${svgi('email')}<span>${tx('mailShow')}</span></button><div class="pm-out" id="pm-o-${n}" hidden></div><p class="pm-h" id="pm-h-${n}">${tx('mailHint')}</p><p class="pm-st" role="status" aria-live="polite"></p></div>`; };
+const mailWidget = () => { if (!email()) return ''; const n = ++mailN; return `<div class="pro-mail" data-mail><button type="button" class="cc-btn cc-btn--secondaire pm-show" aria-expanded="false" aria-controls="pm-o-${n}" aria-describedby="pm-h-${n}">${svgi('email')}<span>${tx('mailShow')}</span></button><div class="pm-out" id="pm-o-${n}" hidden></div><p class="pm-h" id="pm-h-${n}">${tx('mailHint')}</p><p class="pm-st" role="status" aria-live="polite"></p></div>`; };
 function bindMail(root){
   (root || document).querySelectorAll('[data-mail]').forEach(box => {
     const show = box.querySelector('.pm-show'), out = box.querySelector('.pm-out'), st = box.querySelector('.pm-st');
@@ -210,7 +210,7 @@ function bindMail(root){
       const at = m.lastIndexOf('@'), parts = [m.slice(0, at), m.slice(at + 1)], addr = parts.join('@');
       out.textContent = '';
       const a = document.createElement('a'); a.className = 'pm-addr'; a.href = 'mailto:' + addr; a.textContent = addr;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn-2 btn-s pm-copy'; c.textContent = tx('mailCopy');
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'cc-btn cc-btn--secondaire pm-copy'; c.textContent = tx('mailCopy');
       c.addEventListener('click', () => {
         const ok = () => { st.textContent = tx('mailCopied'); };
         const fail = () => { st.textContent = tx('mailCopyFail'); const r = document.createRange(); r.selectNodeContents(a); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
@@ -233,9 +233,9 @@ function contactView(){
     li ? ['linkedin', 'LinkedIn', `<a href="${esc(li)}" rel="noopener noreferrer" aria-label="${esc(tx('liOpen'))}">${esc(bare(li))}</a>`] : null,
     gh ? ['github', 'GitHub', `<a href="${esc(gh)}" rel="noopener noreferrer" aria-label="${esc(tx('ghOpen'))}">${esc(bare(gh))}</a>`] : null
   ].filter(Boolean);
-  return phead(-1, t('coK'), t('coT'), items.length ? t('coL') : '') +
-  `<div class="wrap pg-b">${items.length ? `<ul class="co-l">${items.map(([ic, h, b]) => `<li>${icon(ic)}<h2>${h}</h2><div class="pc-v">${b}</div></li>`).join('')}</ul>` : `<p class="muted">${t('coSoon')}</p>`}
-  <section class="co-tips" aria-labelledby="co-t"><h2 id="co-t">${t('coTips')}</h2><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></section></div>`;
+  return phead(t('coK'), t('coT'), items.length ? t('coL') : '',
+  `${items.length ? `<ul class="co-l">${items.map(([ic, h, b]) => `<li>${icon(ic)}<h2>${h}</h2><div class="pc-v">${b}</div></li>`).join('')}</ul>` : `<p class="cc-chapo">${t('coSoon')}</p>`}
+  <section class="co-tips" aria-labelledby="co-t"><h2 id="co-t">${t('coTips')}</h2><ol>${t('coTipsL').map(x => `<li>${x}</li>`).join('')}</ol></section>`, ' cc-stack cc-stack--bloc');
 }
 CY.route('contact', contactView, () => bindMail($('#main')));
 
@@ -251,20 +251,19 @@ function keysTable(){
   const row = (k, d) => `<tr><td><code>${esc(k)}</code></td><td>${esc(d)}</td><td><span class="pk-st ${have.includes(k) ? 'on' : ''}">${have.includes(k) ? tx('kYes') : tx('kNo')}</span></td></tr>`;
   return `<div class="pk" id="pk"><div class="scroll-x"><table class="pk-t stack"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${Object.entries(K).map(([k, d]) => row(k, d)).join('')}${extra.map(k => row(k, tx('kOther'))).join('')}</tbody></table></div>
    <p class="pk-n" id="pk-n" role="status">${have.length ? tx('kCount')(have.length) : tx('kNone')}</p>
-   <div class="btns pk-b" id="pk-b"><button type="button" class="alt" id="pk-clear"${have.length ? '' : ' disabled'}>${tx('kClear')}</button></div></div>`;
+   <div class="pk-b" id="pk-b"><button type="button" class="cc-btn cc-btn--secondaire" id="pk-clear"${have.length ? '' : ' disabled'}>${tx('kClear')}</button></div></div>`;
 }
 function legalPage(kind){
   const priv = kind === 'privacy', secs = tx(priv ? 'pSec' : 'mSec'), m = email();
   const fill = h => h === '@pub' ? publisher() : h === '@keys' ? keysTable() : h === '@upd' ? tx('upd')(UPDATED[L()]) : h === '@rights' ? tx('rights') + (m ? tx('rightsMail') + mailWidget() : tx('rightsNoMail')) + tx('rightsLocal') : h.replace('@keys', keysTable());
-  const top = phead(-1, tx('legalK'), tx(priv ? 'pT' : 'mT'), tx(priv ? 'pL' : 'mL'));
   const toc = secs.map(([h], i) => `<li><a href="#${priv ? 'confidentialite' : 'mentions-legales'}" data-to="lg-${i}">${h}</a></li>`).join('');
-  return top + `<div class="wrap pg-b">
+  return phead(tx('legalK'), tx(priv ? 'pT' : 'mT'), tx(priv ? 'pL' : 'mL'), `
    <p class="lg-upd">${tx('updated')} <time datetime="2026-12-19">${UPDATED[L()]}</time></p>
    ${priv ? `<ul class="lg-sum" aria-label="${tx('pSumLbl')}">${tx('pSum').map(([h, p], k) => `<li>${icon(['confidentialite', 'pro-notrack', 'pro-local', 'jeux'][k])}<h2 class="lg-sum-h">${h}</h2><p>${p}</p></li>`).join('')}</ul>` : ''}
    <div class="lg-g"><nav class="lg-toc" aria-label="${tx(priv ? 'pT' : 'mT')}"><ol>${toc}</ol></nav>
    <div class="lg-body">${secs.map(([h, b], i) => `<section class="lg-s" aria-labelledby="lg-${i}"><h2 id="lg-${i}" tabindex="-1"><span class="lg-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${h}</h2>${fill(b)}</section>`).join('')}
    <p class="lg-note">${tx('note')}</p></div></div>
-   </div>`;
+   `, ' cc-stack cc-stack--bloc');
 }
 function initLegal(){
   const m = $('#main');
@@ -281,7 +280,7 @@ function initLegal(){
   btn.addEventListener('click', () => {
     if (!armed){
       armed = true;
-      box.innerHTML = `<p class="pk-ask" id="pk-ask">${tx('kAsk')}</p><button type="button" class="danger" id="pk-yes" aria-describedby="pk-ask">${tx('kConfirm')}</button><button type="button" class="alt" id="pk-no">${tx('kCancel')}</button>`;
+      box.innerHTML = `<p class="pk-ask" id="pk-ask">${tx('kAsk')}</p><button type="button" class="cc-btn cc-btn--danger" id="pk-yes" aria-describedby="pk-ask">${tx('kConfirm')}</button><button type="button" class="cc-btn cc-btn--secondaire" id="pk-no">${tx('kCancel')}</button>`;
       $('#pk-yes').focus();
       $('#pk-no').addEventListener('click', () => { CY.render(true); setTimeout(() => { const b = $('#pk-clear'); if (b) b.focus(); }, 0); });
       $('#pk-yes').addEventListener('click', () => {
