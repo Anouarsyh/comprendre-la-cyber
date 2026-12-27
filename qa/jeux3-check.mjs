@@ -97,9 +97,10 @@ for (const lang of ['fr', 'en']) {
   ok(famOf('jeu-triage') === 'edu' && famOf('jeu-parefeu') === 'fun', `${lang} 1 familles : pédagogique et détente`);
   /* lot F3 : la carte v2 d'un jeu n'a plus d'illustration (aperçus réservés aux outils), mais le badge « Solo » ; le jeu de détente reste une ligne sans image */
   /* phase 3 : chaque jeu a sa carte avec une vignette SVG dessinée (jamais une image) et son badge « Solo » */
-  await go('jeux-reflexion'); const tri = $('#main .cc-vg-carte h3 a[href="#jeu-triage"]'), triOk = tri && tri.closest('.cc-vg-carte').querySelector('.cc-mode') && tri.closest('.cc-vg-carte').querySelector('.cc-vg svg') && !tri.closest('.cc-vg-carte').querySelector('img');
+  await go('jeux-reflexion'); const tri = $('#main .cc-vg-carte h3 a[href="#jeu-triage"]'), triOk = tri && tri.closest('.cc-vg-carte').querySelector('.cc-mode') && tri.closest('.cc-vg-carte').querySelector('.cc-vg > img[src="images/v5/jeu-triage.svg"][alt=""]') && !tri.closest('.cc-vg-carte').querySelector('.cc-vg svg');
   await go('jeux-divertissement'); const pf = $('#main .cc-vg-carte h3 a[href="#jeu-parefeu"]');
-  ok(triOk && pf && pf.closest('.cc-vg-carte').querySelector('.cc-vg svg') && !pf.closest('.cc-vg-carte').querySelector('img'), `${lang} 1 cartes : Trier les failles et Pare-feu express en cartes avec vignette SVG et « Solo », sans image`);
+  /* phase 5 : la vignette n'est plus un schéma SVG en ligne mais une image animée autonome, décorative et chargée à la demande (images/v5/) */
+  ok(triOk && pf && pf.closest('.cc-vg-carte').querySelector('.cc-vg > img[src="images/v5/jeu-parefeu.svg"][alt=""][loading="lazy"]') && !pf.closest('.cc-vg-carte').querySelector('.cc-vg svg'), `${lang} 1 cartes : Trier les failles et Pare-feu express en cartes avec vignette animée (images/v5) et « Solo »`);
   ok(NEW.every(f => !loaded(f)), `${lang} 1 hub : toujours rien de nouveau chargé`);
 
   /* ---------- 2. Trier les failles ---------- */
