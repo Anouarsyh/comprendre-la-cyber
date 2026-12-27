@@ -1,4 +1,4 @@
-/* Contrôle de la phase 5, partie « jeux » : vignettes animées des 21 jeux (images/v5/jeu-*.svg).
+/* Contrôle de la phase 5, partie « jeux » : vignettes animées des 21 jeux (images/v5/jeu-*.svg) ; phase 6 : 22 avec Ma maison numérique (qa/p6-maison-check.mjs).
    1. fichiers : une vignette par jeu des deux catégories (v3/jeux.js), aucune en trop ;
    2. chaque fichier : SVG bien formé, scène 320 × 180, poids entre 4 et 14 Ko (non compressé) ;
    3. mouvement : animations et images clés seulement sous @media (prefers-reduced-motion: no-preference), boucle de 4 à 8 s,
@@ -11,7 +11,7 @@
    6. une seule palette, celle du site V3 (encre, ivoire, bleu, vert, ambre, rouge et leurs nuances) ;
    7. catalogue : plus de schémas en traits (VG en ligne, groupes .vg-*), images à la demande, mise en page de l'image,
       cache du service worker ;
-   8. rendu (jsdom, FR et EN) : #jeux-divertissement (13) et #jeux-reflexion (8), une image décorative par carte, aucun SVG en
+   8. rendu (jsdom, FR et EN) : #jeux-divertissement (13) et #jeux-reflexion (9 depuis la phase 6), une image décorative par carte, aucun SVG en
       ligne ; #pratiquer : les deux entrées de jeux ; aucune erreur JS, aucune requête hors du site. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -27,7 +27,7 @@ const famSrc = (JS.match(/const FAM = \{[\s\S]*?\n\};/) || [''])[0];
 const IDS = [...new Set([...famSrc.matchAll(/'(jeu-[a-z-]+)'/g)].map(m => m[1]))];
 const DIR = path.join(ROOT, 'images/v5');
 const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => /^jeu-.*\.svg$/.test(f)) : [];
-ok(IDS.length === 21 && IDS.every(id => files.includes(id + '.svg')) && files.length === 21, `1 une vignette par jeu : ${files.length} fichiers images/v5/jeu-*.svg pour ${IDS.length} jeux ${IDS.filter(id => !files.includes(id + '.svg')).join(', ')}`);
+ok(IDS.length === 22 && IDS.every(id => files.includes(id + '.svg')) && files.length === 22, `1 une vignette par jeu : ${files.length} fichiers images/v5/jeu-*.svg pour ${IDS.length} jeux ${IDS.filter(id => !files.includes(id + '.svg')).join(', ')}`);
 
 /* ---------------------------------------------------------------------- 2 à 6. chaque fichier */
 const PAL = new Set(['#252e42', '#141924', '#171d29', '#1c2333', '#232b3d', '#2c3650', '#3a4663', '#4a5878', '#f7f6f2', '#e6e2d8', '#c8c3b6', '#9a968c',
@@ -133,7 +133,7 @@ async function boot(lang) {
 const ERR = [];
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang), $$ = s => [...B.w.document.querySelectorAll(s)];
-  for (const [r, n] of [['jeux-divertissement', 13], ['jeux-reflexion', 8]]) {
+  for (const [r, n] of [['jeux-divertissement', 13], ['jeux-reflexion', 9]]) {
     await B.go(r, '#main .cc-vg-carte');
     const cards = $$('#main .cc-vg-carte'), badC = [];
     for (const c of cards) {
