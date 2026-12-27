@@ -357,7 +357,14 @@ for (const lang of ['fr', 'en']) {
   ok(S.n === 3 && S.combo === 3 && c1 === 1 && S.score === 60 && S.len === l0 + 66 && txt($('#fx-sc')) === '60' && /3/.test(txt($('#fx-live'))), `4 ${lang} paquets et combo : 3 paquets enchaînés = 10 + 20 + 30 points, ruban allongé, annonce « ${txt($('#fx-live'))} »`);
   const nw = S.walls.length, in0 = S.insetT; eat(); eat(); eat();
   ok(S.wave === 2 && S.insetT === in0 + 16 && S.walls.length === nw + 1 && txt($('#fx-va')) === '2' && /2/.test(txt($('#fx-live'))), `4 ${lang} vague 2 après 6 paquets : l'arène se resserre (${in0} → ${S.insetT} px), un pare-feu de plus, annonce`);
+  /* contrôle stabilisé (27 déc. 2026) : la vague 2 ajoute un pare-feu à une place tirée au hasard (Math.random) et le 4e paquet un
+     bonus tiré au hasard. Le pare-feu croisait parfois la trajectoire de la tête (240 → 342 px, y = 180) pendant la seconde qui suit
+     (environ 1 partie sur 10, à f2724e52 comme sur la branche) : partie finie, puis Espace relançait une partie neuve et les contrôles
+     suivants (bonus, pause, bord, fin) échouaient en cascade. Le bonus au hasard pouvait de même être ramassé (ralenti déjà actif).
+     Les règles ne changent pas : le nouveau pare-feu est rangé comme les autres et le bonus au hasard retiré avant la suite. */
+  S.walls.forEach(x => { x.x0 = 460; x.y0 = 20; x.amp = 0; }); S.bonus = null;
   home(); F.A.tick(120);
+  S.packets.forEach(p => { p.x = 430; p.y = 300; });   /* paquets replacés au hasard pendant le resserrement : rangés dans un coin, hors des trajectoires suivantes */
   const inMid = S.inset > in0; home();
   S.bonus = { x: S.x + 6, y: S.y, kind: 'shield', t: 8 }; F.A.tick(1); const sh = S.shield;
   S.walls.push({ cx: 0, cy: 0, x0: S.x + 10, y0: S.y, ang: Math.PI / 2, rot: 0, L: 60, amp: 0, ax: 0, ay: 1, per: 3, ph: 0, x1: 0, y1: 0, x2: 0, y2: 0 });
