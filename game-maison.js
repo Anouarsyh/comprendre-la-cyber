@@ -46,19 +46,22 @@ const pg = (pts, f, x) => `<path d="${D(pts)}" fill="${f}"${x || ''}/>`;
 /* pavé : faces visibles (dessus, face v+d à gauche, face u+w à droite) */
 const box = (u, v, w, d, h, c, z0, x) => { z0 = z0 || 0; return pg([P(u, v + d, z0 + h), P(u + w, v + d, z0 + h), P(u + w, v + d, z0), P(u, v + d, z0)], c[1], x) + pg([P(u + w, v, z0 + h), P(u + w, v + d, z0 + h), P(u + w, v + d, z0), P(u + w, v, z0)], c[2], x) + pg([P(u, v, z0 + h), P(u + w, v, z0 + h), P(u + w, v + d, z0 + h), P(u, v + d, z0 + h)], c[0], x); };
 const hexa = (u, v, w, d, h, z0, m) => { u -= m; v -= m; w += 2 * m; d += 2 * m; h += m; z0 = Math.max(0, (z0 || 0) - m / 2); return D([P(u, v, z0 + h), P(u + w, v, z0 + h), P(u + w, v, z0), P(u + w, v + d, z0), P(u, v + d, z0), P(u, v + d, z0 + h)]); };
+/* voyant et écran : version éteinte, et version allumée (.mn-on) qui apparaît quand la pièce est réglée ; couleurs en attributs, pas dans la feuille */
+const led = (xy, r) => `<circle cx="${xy[0]}" cy="${xy[1]}" r="${r || 1.3}" fill="${C.bl}"/><circle class="mn-on" cx="${xy[0]}" cy="${xy[1]}" r="${r || 1.3}" fill="${C.g}"/>`;
+const ecran = (pts, f) => pg(pts, f || C.bd) + pg(pts, '#7088DA', ' class="mn-on"');
 const LIGHT = [C.iv2, C.iv3, C.iv4], WOOD = [C.i5, C.i4, C.i3], DARK = [C.i4, C.i3, C.i2];
 const ln = (a, b, s, w, x) => `<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${s}" stroke-width="${w || 1.5}" stroke-linecap="round"${x || ''}/>`;
 /* appareils : emprise [u, v, w, d, h, z0] pour la zone de clic et le repère, et dessin */
 const OB = {
-  box: [6, 128, 18, 22, 6, 16, () => box(4, 122, 22, 34, 16, WOOD) + box(6, 128, 18, 22, 6, LIGHT, 16) + ln(P(8, 131, 22), P(8, 131, 36), C.iv3, 2) + ln(P(8, 146, 22), P(8, 146, 34), C.iv3, 2) + [134, 139, 144].map(v => `<circle cx="${P(24, v, 19)[0]}" cy="${P(24, v, 19)[1]}" r="1.3" class="mn-led"/>`).join('')],
-  tv: [120, 106, 44, 4, 26, 10, () => box(116, 102, 52, 12, 10, WOOD) + box(120, 106, 44, 4, 26, [C.i1, C.i1, C.i2], 10) + pg([P(122, 110, 34), P(162, 110, 34), P(162, 110, 12), P(122, 110, 12)], C.bd, ' class="mn-ecran"')],
-  enceinte: [178, 106, 12, 12, 20, 0, () => { const [cx, cb] = P(184, 112, 0), ct = nb(cb - 20); return `<path d="M${nb(cx - 7.5)} ${cb}V${ct}A7.5 4.3 0 0 1 ${nb(cx + 7.5)} ${ct}V${cb}A7.5 4.3 0 0 1 ${nb(cx - 7.5)} ${cb}Z" fill="${C.iv4}"/><path d="M${nb(cx - 7.5)} ${cb}V${ct}A7.5 4.3 0 0 0 ${cx} ${nb(ct + 4.3)}V${nb(cb + 4.3)}A7.5 4.3 0 0 1 ${nb(cx - 7.5)} ${cb}Z" fill="${C.iv3}"/><ellipse cx="${cx}" cy="${ct}" rx="7.5" ry="4.3" fill="${C.i4}"/><ellipse class="mn-led" cx="${cx}" cy="${ct}" rx="5.2" ry="2.9" fill="none" stroke="${C.bl}" stroke-width="1.6"/>`; }],
-  ordi: [26, 12, 30, 3, 22, 18, () => box(12, 6, 58, 24, 18, WOOD) + box(26, 12, 30, 3, 22, [C.i1, C.i1, C.i2], 18) + pg([P(28, 15, 38), P(54, 15, 38), P(54, 15, 21), P(28, 15, 21)], C.bd, ' class="mn-ecran"') + box(30, 20, 22, 7, 1.5, [C.iv3, C.iv4, C.iv4], 18) + box(32, 38, 18, 16, 10, DARK)],
-  tablette: [148, 44, 14, 18, 2, 12, () => box(120, 12, 52, 66, 12, [C.i4, C.i3, C.i2]) + box(124, 16, 44, 14, 4, LIGHT, 12) + pg([P(120, 40, 12.2), P(172, 40, 12.2), P(172, 78, 12.2), P(120, 78, 12.2)], C.bd, ' opacity=".8"') + box(148, 44, 14, 18, 2, [C.i1, C.i1, C.i2], 12) + pg([P(150, 46, 14.1), P(160, 46, 14.1), P(160, 60, 14.1), P(150, 60, 14.1)], C.b, ' class="mn-ecran"')],
+  box: [6, 128, 18, 22, 6, 16, () => box(4, 122, 22, 34, 16, WOOD) + box(6, 128, 18, 22, 6, LIGHT, 16) + ln(P(8, 131, 22), P(8, 131, 36), C.iv3, 2) + ln(P(8, 146, 22), P(8, 146, 34), C.iv3, 2) + [134, 139, 144].map(v => led(P(24, v, 19), 1.3)).join('')],
+  tv: [120, 106, 44, 4, 26, 10, () => box(116, 102, 52, 12, 10, WOOD) + box(120, 106, 44, 4, 26, [C.i1, C.i1, C.i2], 10) + ecran([P(122, 110, 34), P(162, 110, 34), P(162, 110, 12), P(122, 110, 12)], C.bd)],
+  enceinte: [178, 106, 12, 12, 20, 0, () => { const [cx, cb] = P(184, 112, 0), ct = nb(cb - 20); return `<path d="M${nb(cx - 7.5)} ${cb}V${ct}A7.5 4.3 0 0 1 ${nb(cx + 7.5)} ${ct}V${cb}A7.5 4.3 0 0 1 ${nb(cx - 7.5)} ${cb}Z" fill="${C.iv4}"/><path d="M${nb(cx - 7.5)} ${cb}V${ct}A7.5 4.3 0 0 0 ${cx} ${nb(ct + 4.3)}V${nb(cb + 4.3)}A7.5 4.3 0 0 1 ${nb(cx - 7.5)} ${cb}Z" fill="${C.iv3}"/><ellipse cx="${cx}" cy="${ct}" rx="7.5" ry="4.3" fill="${C.i4}"/><ellipse cx="${cx}" cy="${ct}" rx="5.2" ry="2.9" fill="none" stroke="${C.bl}" stroke-width="1.6"/><ellipse class="mn-on" cx="${cx}" cy="${ct}" rx="5.2" ry="2.9" fill="none" stroke="${C.g}" stroke-width="1.6"/>`; }],
+  ordi: [26, 12, 30, 3, 22, 18, () => box(12, 6, 58, 24, 18, WOOD) + box(26, 12, 30, 3, 22, [C.i1, C.i1, C.i2], 18) + ecran([P(28, 15, 38), P(54, 15, 38), P(54, 15, 21), P(28, 15, 21)], C.bd) + box(30, 20, 22, 7, 1.5, [C.iv3, C.iv4, C.iv4], 18) + box(32, 38, 18, 16, 10, DARK)],
+  tablette: [148, 44, 14, 18, 2, 12, () => box(120, 12, 52, 66, 12, [C.i4, C.i3, C.i2]) + box(124, 16, 44, 14, 4, LIGHT, 12) + pg([P(120, 40, 12.2), P(172, 40, 12.2), P(172, 78, 12.2), P(120, 78, 12.2)], C.bd, ' opacity=".8"') + box(148, 44, 14, 18, 2, [C.i1, C.i1, C.i2], 12) + ecran([P(150, 46, 14.1), P(160, 46, 14.1), P(160, 60, 14.1), P(150, 60, 14.1)], C.b)],
   imprimante: [250, 9, 32, 18, 10, 16, () => box(246, 6, 40, 24, 16, WOOD) + box(250, 9, 32, 18, 10, LIGHT, 16) + pg([P(256, 27, 24), P(276, 27, 24), P(276, 27, 21), P(256, 27, 21)], C.i3) + box(258, 12, 16, 6, 4, [C.iv, C.iv2, C.iv3], 26)],
-  disque: [236, 62, 14, 10, 5, 14, () => box(230, 58, 26, 20, 14, WOOD) + box(236, 62, 14, 10, 5, [C.i4, C.i3, C.i2], 14) + `<circle cx="${P(250, 66, 16.5)[0]}" cy="${P(250, 66, 16.5)[1]}" r="1.3" class="mn-led"/>`],
-  camera: [252, 108, 10, 8, 8, 20, () => box(252, 108, 10, 8, 8, LIGHT, 20) + `<ellipse cx="${P(257, 116, 24)[0]}" cy="${P(257, 116, 24)[1]}" rx="2.8" ry="2.4" fill="${C.i1}"/><circle cx="${P(257, 116, 24)[0]}" cy="${P(257, 116, 24)[1]}" r="1.2" class="mn-led"/>`],
-  prise: [220, 108, 8, 8, 7, 20, () => box(220, 108, 8, 8, 7, LIGHT, 20) + `<circle cx="${P(224, 116, 25)[0]}" cy="${P(224, 116, 25)[1]}" r="1.2" class="mn-led"/>`]
+  disque: [236, 62, 14, 10, 5, 14, () => box(230, 58, 26, 20, 14, WOOD) + box(236, 62, 14, 10, 5, [C.i4, C.i3, C.i2], 14) + led(P(250, 66, 16.5), 1.3)],
+  camera: [252, 108, 10, 8, 8, 20, () => box(252, 108, 10, 8, 8, LIGHT, 20) + `<ellipse cx="${P(257, 116, 24)[0]}" cy="${P(257, 116, 24)[1]}" rx="2.8" ry="2.4" fill="${C.i1}"/>${led(P(257, 116, 24), 1.2)}`],
+  prise: [220, 108, 8, 8, 7, 20, () => box(220, 108, 8, 8, 7, LIGHT, 20) + led(P(224, 116, 25), 1.2)]
 };
 /* décor fixe des pièces (dessiné avant les appareils de la pièce) */
 const DECOR = {
@@ -92,7 +95,7 @@ function house(x, k){
   { const w = [P(0, 112, 18), P(0, 146, 18), P(0, 146, 38), P(0, 112, 38)]; s += `<g class="mn-fen" data-r="entree">${pg(w, C.i1)}${pg(w, C.a, ' class="mn-on"')}${ln(P(0, 129, 18), P(0, 129, 38), C.i3, 1.5)}</g>`; }
   /* pièces, rangée du fond puis rangée de devant, de gauche à droite (ordre du peintre) */
   const obj = o => { const [u, v, w, d, h, z0, draw] = OB[o];
-    return `<g class="mn-obj" data-o="${o}" role="button" tabindex="0" aria-label="${esc(L.O[o] || o)}"><path class="mn-hit" d="${hexa(u, v, w, d, h, z0, 5)}"/>${draw()}${badge(o)}</g>`; };
+    return `<g class="mn-obj" data-o="${o}" role="button" tabindex="0" aria-label="${esc(L.O[o] || o)}"><path class="mn-hit" d="${hexa(u, v, w, d, h, z0, 5)}" fill="${C.bl}" fill-opacity="0" stroke="${C.iv}" stroke-opacity="0" stroke-width="2.2"/>${draw()}${badge(o)}</g>`; };
   ROW.forEach((row, ri) => {
     row.forEach((r, ci) => {
       const [u0, v0] = ROOMXY[r];

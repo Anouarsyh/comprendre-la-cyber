@@ -1,5 +1,6 @@
 /* Jeu « Ma maison numérique » (game-maison.js). Jetons V3 pour l'interface ; la maison est une scène encre (même famille que les
-   vignettes de la phase 5), belle sur fond ivoire comme sur fond sombre. État porté par la forme et le mot (pastille « ! » ou coche,
+   vignettes de la phase 5), belle sur fond ivoire comme sur fond sombre : ses couleurs sont des attributs du SVG, la feuille ne règle
+   que l'opacité (allumé, survol, focus). État porté par la forme et le mot (pastille « ! » ou coche,
    liste des pièces), pas par la seule couleur ; lumière des pièces en fondu sous prefers-reduced-motion: no-preference seulement. */
 .mn{display:grid;gap:18px;max-width:1040px;margin:0 auto}
 .mn-start{display:grid;gap:10px;max-width:68ch}
@@ -10,23 +11,16 @@
 .mn-hud p{margin:0;display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--text-2)}
 .mn-hud b{font-family:var(--font-mono);font-size:17px;color:var(--text);font-variant-numeric:tabular-nums}
 .mn-bord{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
-.mn-scene{margin:0;border-radius:var(--r-jeu);overflow:hidden;background:#141924;box-shadow:0 1px 2px rgba(10,13,20,.18),0 10px 28px -14px rgba(10,13,20,.45)}
+.mn-scene{margin:0;border-radius:var(--r-jeu);overflow:hidden;box-shadow:var(--ombre-2)}
 .mn-maison{display:block;width:100%;height:auto}
-.mn-hit{fill:transparent;stroke:none}
 .mn-obj{cursor:pointer;outline:none}
-.mn-obj:hover .mn-hit,.mn-obj[aria-current] .mn-hit{fill:#93A6EC;fill-opacity:.14;stroke:#93A6EC;stroke-opacity:.6;stroke-width:1.2}
-.mn-obj:focus-visible .mn-hit{fill:#F7F6F2;fill-opacity:.1;stroke:#F7F6F2;stroke-width:2.4;stroke-dasharray:5 3}
+.mn-obj:hover .mn-hit,.mn-obj[aria-current] .mn-hit{fill-opacity:.14;stroke-opacity:.45;stroke-width:1.2}
+.mn-obj:focus-visible .mn-hit{fill-opacity:.1;stroke-opacity:1;stroke-width:2.4;stroke-dasharray:5 3}
 .mn-on{opacity:0}
 .is-on .mn-on{opacity:1}
 .mn-b-ok{display:none}
 .is-ok .mn-b-ok{display:inline}
 .is-ok .mn-b-todo{display:none}
-.mn-led{fill:#93A6EC}
-.mn-led[fill="none"]{fill:none;stroke:#93A6EC}
-.is-on .mn-led{fill:#7BCF9C}
-.is-on .mn-led[fill="none"]{fill:none;stroke:#7BCF9C}
-.is-on .mn-ecran{fill:#7088DA}
-.mn-piece:not(.is-on) .mn-obj:not(.is-ok) .mn-b-todo circle{stroke-width:2}
 .mn-q{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--u-accent);border-radius:var(--r-surface);background:var(--surface)}
 .mn-q h2,.mn-bilan h2,.mn-liste h2{margin:0;font-family:var(--font-texte);font-weight:600;font-size:var(--fs-h3);line-height:var(--lh-h3)}
 .mn-q-s{margin:0;color:var(--text-2)}
@@ -65,7 +59,6 @@
 @media (max-width:860px){.mn-bord{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:no-preference){
   .mn-on{transition:opacity .9s var(--ease-standard)}
-  .mn-led,.mn-ecran{transition:fill .6s var(--ease-standard)}
   .mn-fb:not([hidden]),.mn-ch:not([hidden]){animation:mn-in var(--d-court) var(--ease-sortie) both}
 }
 @keyframes mn-in{from{opacity:0;transform:translateY(6px)}}
