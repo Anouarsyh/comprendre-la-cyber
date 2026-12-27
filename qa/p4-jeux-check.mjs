@@ -224,7 +224,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 8. règles et données intactes */
-const CHANGED = new Set(JSON.parse(process.env.P4J_CHANGED || '[]'));   /* fichiers changés par les priorités 2 et 3, contrôlés à part */
+const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js']);   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus), contrôlés au § 12 */
 {
   const F = fs.readdirSync(ROOT).filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data(-en|-pratique)?\.js|calc-[\w-]+\.js)$/.test(f)).concat(['v2/jeu.js', 'v2/jeu.css', 'v2/fiches.js', 'v2/fiches-fr.js', 'v2/fiches-en.js', 'ui-text.js']);
   const diff = BASEDIR ? F.filter(f => !CHANGED.has(f) && !fs.readFileSync(path.join(ROOT, f)).equals(fs.readFileSync(path.join(BASEDIR, f)))) : [];
@@ -280,6 +280,63 @@ for (const [opt, label] of [[{}, 'souris'], [{ reduce: true }, 'mouvement rédui
   }
   ok(!bad.length, `9 vignettes des catégories (${label}) : ${opt.reduce ? 'aucune scène montée' : 'la scène du jeu se monte au survol (souris) ou au focus, se retire à la sortie, rien au toucher, rien après la route'} ${bad.join(' | ')}`);
   ALL_ERR.push(...B.errors); B.w.close();
+}
+
+/* ====================================================================== 12. priorité 2 : Lumi (niveau bonus, décor) et Faisceau (rendu) */
+if (BASEDIR) {
+  const Bn = await boot(ROOT, 'fr', 'jeu-lumi'), Bo = await boot(BASEDIR, 'fr', 'jeu-lumi');
+  const Cn = Bn.w.CY.LUMI.core, Co = Bo.w.CY.LUMI.core, J = o => JSON.stringify(o);
+  ok(Co.LV.length === 3 && Cn.LV.length === 4 && [0, 1, 2].every(i => J(Cn.LV[i]) === J(Co.LV[i])) && J(Cn.PH) === J(Co.PH) && Cn.TS === Co.TS && Cn.W === Co.W && Cn.H === Co.H,
+    `12 Lumi : niveaux 1 à 3 (cartes, plateformes mobiles, temps de référence) et physique identiques à ${BASE} ; un 4e niveau en plus (${Cn.LV[3].w} colonnes contre ${Math.max(...Co.LV.map(l => l.w))} au plus)`);
+  /* mêmes entrées, mêmes états : 30 s par niveau, entrées pseudo-aléatoires, et une course à droite */
+  const snap = S => J({ p: [S.p.x, S.p.y, S.p.vx, S.p.vy, S.p.on].map(v => typeof v === 'number' ? +v.toFixed(6) : v), score: S.score, lives: S.lives, got: S.got, t: +S.t.toFixed(6), won: S.won, over: S.over, en: S.en.map(e => [+e.x.toFixed(4), e.alive]), keys: S.keys.map(k => k.got), open: S.open, cam: [+S.cam.x.toFixed(4), +S.cam.y.toFixed(4)] });
+  const runL = (C, L, mode) => { let seed = 7 + L * 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); const S = C.make(L), out = [];
+    for (let i = 0; i < 120 * 30 && !S.over && !S.won; i++) { const inp = mode ? { r: true, j: (i % 90) < 30 } : { l: rnd() < .25, r: rnd() < .6, j: rnd() < .35 }; if (mode ? i % 90 === 0 : rnd() < .04) S.p.buf = C.PH.buffer; C.step(S, inp, 1 / 120); C.camera(S, 1 / 120); if (i % 240 === 0) out.push(snap(S)); }
+    out.push(snap(S)); return out.join('\n'); };
+  const same = [0, 1, 2].every(L => runL(Cn, L, 0) === runL(Co, L, 0) && runL(Cn, L, 1) === runL(Co, L, 1));
+  ok(same, '12 Lumi : niveaux 1 à 3 rejoués (30 s au hasard à graine fixe et une course à droite, par niveau) : mêmes positions, scores, vies, clés, parasites et caméra que sur la base');
+  /* niveau 4 atteignable : sauts de 3 cases vers le haut, 4 de côté (méthode de qa/p3-jeux-check.mjs) ; la porte G ne s'ouvre qu'après les trois terminaux */
+  const L4 = Cn.LV[3], rows = L4.map, h = rows.length, wd = L4.w, gg = (c, r) => c < 0 || c >= wd ? '#' : r < 0 || r >= h ? ' ' : (rows[r][c] || ' ');
+  const mpc = new Set(); (L4.mp || []).forEach(([x0, y0, n, dx, dy]) => { const k = Math.max(Math.abs(dx), Math.abs(dy)); for (let s2 = 0; s2 <= k; s2++) for (let i = 0; i < n; i++) mpc.add((x0 + i + Math.round(dx * s2 / k)) + ',' + (y0 + Math.round(dy * s2 / k))); });
+  const gc = rows[0].indexOf('G');   /* la porte va du haut de la carte jusqu'au sol : aucun saut ne la franchit fermée */
+  const reachAll = gate => { const sol = ch => ch === '#' || (ch === 'G' && !gate), floor = (c, r) => sol(gg(c, r)) || gg(c, r) === '=' || mpc.has(c + ',' + r), stand = (c, r) => !sol(gg(c, r)) && gg(c, r) !== '^' && floor(c, r + 1);
+    let start; rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'P') start = [c, r]; }));
+    const seen = new Set([start + '']), q = [start];
+    while (q.length) { const [c, r] = q.shift(), up = gg(c, r) === 'S' ? 6 : 3; for (let dy = -up; dy <= 12; dy++) for (let dx = -5; dx <= 5; dx++) { const u = -dy, lim = u >= 3 ? 3 : u > 0 ? 4 : 4 + Math.floor(Math.max(0, dy) / 2); if (Math.abs(dx) > lim) continue; const c2 = c + dx, r2 = r + dy; if (!gate && gc > Math.min(c, c2) && gc < Math.max(c, c2)) continue; if (stand(c2, r2) && !seen.has(c2 + ',' + r2)) { seen.add(c2 + ',' + r2); q.push([c2, r2]); } } }
+    const R = (c, r) => [0, 1, 2, 3].some(k => seen.has(c + ',' + (r + k))), o = { k: 0, kOk: 0, t: 0, tOk: 0, x: false };
+    rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'k') { o.k++; if (R(c, r)) o.kOk++; } if (ch === 'T') { o.t++; if (R(c, r)) o.tOk++; } if (ch === 'X') o.x = R(c, r); })); return o; };
+  const closed = reachAll(false), open = reachAll(true);
+  ok(gc > 0 && closed.t === 3 && closed.tOk === 3 && !closed.x && open.x && open.kOk === open.k && open.k >= 4 && rows.every(r => r.length <= wd),
+    `12 Lumi niveau 4 atteignable : les 3 terminaux atteignables porte fermée, l'antenne seulement porte ouverte, ${open.kOk}/${open.k} clés`);
+  /* brouilleur : préavis de 1,1 s avant la frappe, colonne seulement ; trois terminaux le neutralisent et ouvrent la porte ; antenne atteinte ensuite */
+  const dt = 1 / 120, TS = Cn.TS, mk = () => { const q = Cn.make(3); q.en.forEach(e => { e.alive = false; }); return q; }, S = mk(), Jm = S.jam; let warnT = 0, struck = false;   /* parasites retirés : on observe le brouilleur seul */
+  S.p.x = 84 * TS; S.p.y = 12 * TS + TS - S.p.h; S.p.on = true;
+  for (let i = 0; i < 120 * 6 && !S.dead; i++) { Cn.step(S, {}, dt); if (Jm.warn > 0) warnT += dt; if (Jm.bolt > 0) { struck = true; break; } }
+  const warnOk = Math.abs(warnT - 1.1) < .02 && struck;
+  const S2 = mk(); S2.p.x = 84 * TS; S2.p.y = 12 * TS + TS - S2.p.h; S2.p.on = true; let dodged = true;
+  for (let i = 0; i < 120 * 12; i++) { Cn.step(S2, {}, dt); if (S2.jam.warn > 0 && S2.jam.warn < .5) { S2.p.x = S2.jam.bx + (S2.jam.bx > 90 * TS ? -60 : 60); } if (S2.dead) { dodged = false; break; } }
+  const S3 = Cn.make(3), hp = []; for (const m of S3.tm) { S3.p.x = m.x + 5; S3.p.y = m.y + TS - S3.p.h; S3.p.vx = S3.p.vy = 0; Cn.step(S3, {}, dt); hp.push(S3.jam.hp); }
+  const g0 = S3.g.indexOf(6), gateOpen = S3.open.g && S3.jam.dead && hp.join() === '2,1,0';
+  S3.p.x = S3.exit.x + 4; S3.p.y = S3.exit.y + TS - S3.p.h; Cn.step(S3, {}, dt);
+  ok(warnOk && dodged && gateOpen && g0 > 0 && S3.won, `12 Lumi brouilleur : préavis ${warnT.toFixed(2)} s avant la frappe (${warnOk}), frappe évitée en quittant la colonne (${dodged}), trois terminaux le neutralisent (${hp.join(' → ')}) et ouvrent la porte (${gateOpen}), antenne atteinte ensuite (${S3.won})`);
+  /* allure lente gardée, record du niveau 4 dans la même clé, textes FR / EN */
+  const tx = rd('game-lumi.js');
+  ok(/\['1', '2', '3', '4'\]/.test(tx) && /data-act="bonus"/.test(tx) && (tx.match(/Le brouilleur \(bonus\)|The jammer \(bonus\)/g) || []).length === 2 && !/new Audio|AudioContext|\.play\(\)/.test(tx) && Bn.$('#lm-pace') && Bn.$('#lm-lvl').options.length === 4,
+    '12 Lumi : record du niveau 4 dans cyber-lumi (même clé, champ « 4 »), niveau bonus proposé après le niveau 3 et dans le choix du niveau, FR et EN, allure lente gardée, jeu muet');
+  /* rendu : décor (dégradé, lueur), en clair, en sombre et en mouvement réduit, sans erreur */
+  const drawOk = []; for (const [th, red] of [['light', false], ['dark', false], ['light', true]]) { const B = await boot(ROOT, 'fr', 'jeu-lumi', { reduce: red, store: { 'cyber-theme': JSON.stringify(th) } }); await sleep(100); const L = B.w.CY.LUMI; L.go(3); await sleep(400); const cx = B.CTX.find(c => c.canvas.id === 'lm-cv'); drawOk.push(!!cx && cx.n > 200 && !B.errors.length); ALL_ERR.push(...B.errors); B.w.close(); }
+  ok(drawOk.every(Boolean), `12 Lumi niveau 4 dessiné en clair, en sombre et en mouvement réduit, sans erreur (${drawOk.join(', ')})`);
+  Bn.w.close(); Bo.w.close();
+  /* Faisceau : rendu seulement, cœur identique (mêmes parties) */
+  const Fn = await boot(ROOT, 'fr', 'jeu-faisceau'), Fo = await boot(BASEDIR, 'fr', 'jeu-faisceau'), Xn = Fn.w.CY.FAISCEAU.core, Xo = Fo.w.CY.FAISCEAU.core;
+  const runF = (C, sd) => { let seed = sd; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); let s2 = sd * 3 + 1; const r2 = () => ((s2 = (s2 * 48271) % 2147483647) / 2147483647); const S = C.make(rnd), out = [];
+    for (let i = 0; i < 120 * 60 && !S.over; i++) { C.step(S, { l: r2() < .3, r: r2() < .3 }, 1 / 120); if (i % 600 === 0) out.push(J({ x: +S.x.toFixed(5), y: +S.y.toFixed(5), a: +S.a.toFixed(5), sc: S.score, n: S.n, w: S.wave, wl: S.walls.length, ins: S.inset })); }
+    out.push(J({ sc: S.score, n: S.n, w: S.wave, over: S.over, cause: S.cause })); return out.join('\n'); };
+  ok([3, 17, 99].every(sd => runF(Xn, sd) === runF(Xo, sd)), '12 Faisceau : trois parties de 60 s à graine fixe rejouées : mêmes trajectoires, scores, vagues et fins que sur la base (cœur inchangé)');
+  const fr = []; for (const [w0, red] of [[480, false], [320, false], [320, true]]) { const B = await boot(ROOT, 'fr', 'jeu-faisceau', { reduce: red, mobile: w0 < 400 }); const cv = B.$('#fx-cv'); Object.defineProperty(cv, 'clientWidth', { value: w0, configurable: true }); B.w.CY.FAISCEAU.A.start(); await sleep(300); const S = B.w.CY.FAISCEAU.state; if (S) { S.n = 5; S.x = 200; S.y = 200; } await sleep(300); const c = B.CTX.find(q => q.canvas.id === 'fx-cv'); fr.push(!!c && c.n > 100 && !B.errors.length); ALL_ERR.push(...B.errors); B.w.close(); }
+  const fx = rd('game-faisceau.js');
+  ok(fr.every(Boolean) && /wv\.at = t/.test(fx) && /zk/.test(fx) && /createRadialGradient/.test(fx), `12 Faisceau : bandeau de vague, pare-feu qui se matérialisent, ruban effilé en trois couches, traits épaissis sur petit écran ; dessiné à 480 et 320 px et en mouvement réduit sans erreur (${fr.join(', ')})`);
+  Fn.w.close(); Fo.w.close();
 }
 
 /* ====================================================================== 11. poids */

@@ -190,7 +190,7 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'jeu-lumi', { store: { 'cyber-lumi': '<b class="pwn">x</b>' } }), { w, d, $, $$, click, key, ptr, frame } = B, FR = lang === 'fr', L = w.CY.LUMI;
   ok(B.net.includes('game-2d.js') && B.net.includes('game-2d.css') && B.net.includes('game-lumi.js') && !B.net.some(u => /game-(faisceau|crise|serpent)|games\.js/.test(u)), `2 ${lang} #jeu-lumi : seuls game-2d.js (+ css) et game-lumi.js chargés`);
   ok(L && txt($('#main h1')) === NAMES[lang][0] && txt($('#lm-bt')) === '—' && !$('#main .pwn'), `3 ${lang} titre « ${txt($('#main h1'))} » ; record piégé refusé (affiché « — », aucun HTML)`);
-  ok($('#lm-stage[role="group"][aria-label][tabindex="0"]') && /(ZQSD|WASD)/.test(txt($('#lm-help'))) && $('#lm-live[aria-live="polite"]') && $$('.g2-lm .g2-b[data-k]').length === 3 && $$('.g2-lm .g2-b').every(b => b.getAttribute('aria-label')) && $('#lm-pause') && $('#lm-pace') && $('#lm-lvl').options.length === 3 && $$('#lm-hud b').length === 6,
+  ok($('#lm-stage[role="group"][aria-label][tabindex="0"]') && /(ZQSD|WASD)/.test(txt($('#lm-help'))) && $('#lm-live[aria-live="polite"]') && $$('.g2-lm .g2-b[data-k]').length === 3 && $$('.g2-lm .g2-b').every(b => b.getAttribute('aria-label')) && $('#lm-pause') && $('#lm-pace') && $('#lm-lvl').options.length === 3 + (w.CY.LUMI.core.LV.length - 3) /* phase 4 (P4-22) : 4e niveau bonus, contrôlé par qa/p4-jeux-check.mjs */ && $$('#lm-hud b').length === 6,
     `3 ${lang} consignes, scène nommée, annonces (aria-live), 3 boutons tactiles nommés, pause, allure, choix du niveau, tableau de bord (${$$('#lm-hud span').map(txt).join(' · ')})`);
   click($('[data-g7-play]')); await sleep(20);
   ok(d.activeElement === $('#lm-go'), `3 ${lang} « ${FR ? 'Jouer' : 'Play'} » : focus sur « ${txt($('#lm-go'))} »`);
@@ -324,7 +324,7 @@ for (const lang of ['fr', 'en']) {
     return { keys, kOk, exit, doors: Object.keys(o).join('') };
   };
   const P = C.LV.map(play);
-  ok(P.every(p => p.exit && p.keys >= 4 && p.kOk === p.keys) && C.LV.every(L => L.map.every(r => r.length <= L.w)) && C.LV.length === 3, `3 jouabilité calculée des 3 niveaux : antenne et clés atteignables (${P.map((p, i) => `niveau ${i + 1} : ${p.kOk}/${p.keys} clés${p.doors ? ', portes ' + p.doors.toUpperCase() : ''}`).join(' ; ')})`);
+  ok(P.every(p => p.exit && p.keys >= 4 && p.kOk === p.keys) && C.LV.every(L => L.map.every(r => r.length <= L.w)) && C.LV.length >= 3 /* phase 4 (P4-22) : niveau bonus en plus, sa porte et ses terminaux contrôlés par qa/p4-jeux-check.mjs */, `3 jouabilité calculée des 3 niveaux : antenne et clés atteignables (${P.map((p, i) => `niveau ${i + 1} : ${p.kOk}/${p.keys} clés${p.doors ? ', portes ' + p.doors.toUpperCase() : ''}`).join(' ; ')})`);
   B.done();
 }
 
