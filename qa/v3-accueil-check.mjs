@@ -154,7 +154,7 @@ for (const lang of ['fr', 'en']) {
   const O = $$('#main [data-ill="apercus"] .cc-card-outil'), J = $$('#main [data-ill="apercus"] .cc-card-jeu');
   const lvOf = c => +(c.querySelector('.cc-niveau') || { dataset: {} }).dataset.n, minOf = c => +(/(\d+) min/.exec(txt(c.querySelector('.cc-meta'))) || [])[1];
   const idOf = c => c.querySelector('h3 a').getAttribute('href').slice(1);
-  ok(O.length === 2 && J.length === 3 && [...O, ...J].every(c => FI[idOf(c)] && FI[idOf(c)].lv === lvOf(c) && FI[idOf(c)].min === minOf(c)) && O.every(c => c.querySelector('.cc-card-outil__apercu svg.cc-ill[aria-hidden="true"]')) && J.every(c => c.querySelector('.cc-card-jeu__decor svg')),
+  ok(O.length === 2 && J.length === 3 && [...O, ...J].every(c => FI[idOf(c)] && FI[idOf(c)].lv === lvOf(c) && FI[idOf(c)].min === minOf(c)) && O.every(c => c.querySelector('.cc-card-outil__apercu > img[src^="images/v5/outil-"][alt=""][loading="lazy"]')) /* phase 5 : aperçu d'outil = vignette animée images/v5 */ && J.every(c => c.querySelector('.cc-card-jeu__decor > img[src^="images/v5/jeu-"][alt=""][loading="lazy"]')) /* phase 5 : décor = vignette animée images/v5 */,
     `2 ${lang} aperçus : ${O.map(idOf).join(', ')} ; ${J.map(idOf).join(', ')} (aperçu ou décor, niveau et durée des fiches F3)`);
   const modes = J.map(c => (c.querySelector('.cc-mode') || { dataset: {} }).dataset.mode);
   ok(['solo', 'duo', 'defi'].every(m => modes.includes(m)) && J.every(c => txt(c.querySelector('.cc-mode'))), `2 ${lang} jeux avec leur mode : ${J.map(c => txt(c.querySelector('.cc-mode'))).join(', ')}`);
@@ -211,15 +211,15 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'pratiquer'), { $, $$, w } = B, CY = w.CY;
   ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau [data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 */ && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (phase 3 : Outils, Labos, Jeux) (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
   const ph = $$('#p-outils .cc-u-phares > li'), gr = $$('#p-outils .cc-u-grille > li');
-  ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu svg')), `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
-  ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu svg.cc-ill') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
+  ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu :is(svg, img.cc-vignette)')) /* phase 5 : vignette animée images/v5/ */, `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
+  ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu :is(svg.cc-ill, img.cc-vignette[alt=""])') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
   /* phase 3 : « Simulations et labos », « Jeux pédagogiques » (un seul jeu) et « Jeux de détente » remplacés par les Labos et les deux grandes
      entrées de jeux (Divertissement, Jeux de réflexion), chacune avec la liste de ses jeux ; détail : qa/p3-nav-check.mjs, section 8 */
   const labs = $$('#p-labos .cc-u-lignes > li').map(li => li.dataset.id);
   ok(labs.join() === 'outil-labo,outil-3d' && labs.every(id => SIM.includes(id) && CY.ROUTES[id]), `4 ${lang} labos : ${labs.join(', ')}`);
   const FUNI = CY.FUN().map(x => x.id), EDU = CY.GAMES().map(x => x.id), ent = $$('#p-jx .cc-p-entree');
   const inE = (k, L) => { const ids = [...ent[k].querySelectorAll('li[data-id]')].map(li => li.dataset.id); return ids.length === L.length && L.every(id => ids.includes(id)); };
-  ok(ent.length === 2 && ent.every(e => e.querySelector('.cc-card-jeu__decor svg') && e.querySelector('.cc-card-jeu__titre a')) && inE(0, FUNI) && inE(1, EDU) && !$('#main #simulations, #main #p-jeux, #main #p-detente'),
+  ok(ent.length === 2 && ent.every(e => e.querySelector('.cc-card-jeu__decor > img[src^="images/v5/jeu-"][alt=""][loading="lazy"]') /* phase 5 */ && e.querySelector('.cc-card-jeu__titre a')) && inE(0, FUNI) && inE(1, EDU) && !$('#main #simulations, #main #p-jeux, #main #p-detente'),
     `4 ${lang} jeux : deux entrées (${ent.map(e => txt(e.querySelector('h3'))).join(', ')}) avec leurs ${FUNI.length} + ${EDU.length} jeux, plus de sections Simulations, Jeux pédagogiques, Jeux de détente`);
   const box = $('#main .cc-u-outils'), lv = box.querySelector('[data-f="lv"]');
   const vis = () => $$('#main li[data-id]:not([hidden])').map(li => li.dataset.id);
@@ -259,7 +259,8 @@ for (const lang of ['fr', 'en']) {
 }
 {
   const SV = ['v3/visuels.js', 'v3/comprendre.js', 'v3/pratiquer.js'].map(rd).join('\n');
-  ok(!/<image\b|<img\b|Gradient|style=|https?:\/\/|xlink:href|<script/i.test(SV), '6 illustrations : SVG au trait, ni image, ni dégradé, ni style en ligne, ni adresse externe, ni script');
+  /* phase 5 : seule image admise, les vignettes animées autonomes du site (images/v5/, même origine, décoratives) */
+  ok(!/<image\b|<img\b(?! src="images\/v5\/)|Gradient|style=|https?:\/\/|xlink:href|<script/i.test(SV), '6 illustrations : SVG au trait ou vignette animée images/v5, ni dégradé, ni style en ligne, ni adresse externe, ni script');
   ok(/class="il-[a-z]/.test(SV) && !/(fill|stroke)="#/.test(SV), '6 couleurs des illustrations par classes et jetons (thème et univers), jamais écrites en dur');
   const iso = [...rd('docs/redesign/AUDIT-V3.md').matchAll(/`images\/<slug>\.svg`/g)].length;
   const left = fs.readdirSync(path.join(ROOT, 'images')).filter(f => f.endsWith('.svg') && f !== 'favicon.svg');

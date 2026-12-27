@@ -19,7 +19,8 @@
       sous mouvement réduit ; rien sur ordinateur
    8. affichage : étapes numérotées, grand verdict, bord de ton du résultat, transitions douces, couleurs forcées, jetons seulement
    9. catalogue, Pratiquer, accueil : une vignette animée par outil (un seul data-m), au survol ou au focus seulement ; fixe sous
-      mouvement réduit
+      mouvement réduit (phase 5, 27 déc. 2026 : #outils et #pratiquer ont désormais une vignette animée images/v5/ par outil,
+      contrôlée par qa/p5-outils-check.mjs ; l'accueil garde ses deux aperçus à un mouvement)
    10. couvertures : 16 articles, 6 fiches, « À la une », 3 dessins d'outil : un seul mouvement (data-m), en attente hors écran
        (data-arme) puis joué à l'apparition (data-vu), rejoué au survol, jamais en boucle ; textes alternatifs et décoratifs inchangés ;
        rien sous mouvement réduit ; pages statiques sans attente
@@ -290,18 +291,23 @@ for (const lang of ['fr', 'en']) {
 const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
 {
   const bad = [];
-  const B = await boot(ROOT, 'fr', 'outils'), per = B.$$('.cc-card-outil__apercu, .cc-o-phare__ap').map(c => c.querySelectorAll('[data-m]').length);
-  /* #outils : l'outil phare et 9 cartes ont une vignette ; les 2 labos sont en lignes, sans vignette (comme à d8a2b9fb) */
+  /* phase 5 (27 déc. 2026) : dans #outils et #pratiquer, la vignette au trait à un seul mouvement est remplacée par une vignette animée
+     (images/v5/<id>.svg, une <img> décorative, contrôlée par qa/p5-outils-check.mjs) ; ici : une vignette par carte, aucun data-m ;
+     l'accueil garde ses deux aperçus à un mouvement */
+  const V5 = c => c.querySelectorAll('img.cc-vignette').length === 1 && !c.querySelector('[data-m]') ? 1 : c.querySelectorAll('[data-m]').length;
+  const B = await boot(ROOT, 'fr', 'outils'), per = B.$$('.cc-card-outil__apercu, .cc-o-phare__ap').map(V5);
+  /* #outils : l'outil phare et 9 cartes ont une vignette ; les 2 labos sont en lignes (phase 5 : avec leur vignette, hors de ce compte) */
   if (per.length !== 10 || per.some(n => n !== 1)) bad.push('#outils ' + per.join(','));
   if (B.$$(':is(.cc-card-outil__apercu, .cc-o-phare__ap) svg:is([data-arme], [data-vu])').length) bad.push('vignettes jouées sans survol');
   B.w.close();
-  const P = await boot(ROOT, 'fr', 'pratiquer'), pc = P.$$('.cc-card-outil__apercu').map(c => c.querySelectorAll('[data-m]').length);
+  const P = await boot(ROOT, 'fr', 'pratiquer'), pc = P.$$('.cc-card-outil__apercu').map(V5);
   if (pc.length < 10 || pc.some(n => n !== 1)) bad.push('#pratiquer ' + pc.join(','));
   P.w.close();
   const vcss = rd('v3/visuels.css');
   if (!/\.v3 :is\(\.cc-card-outil, \.cc-o-phare__in\):is\(:hover, :focus-within\) :is\(\.cc-card-outil__apercu, \.cc-o-phare__ap\) \[data-m\] \{ animation: cc-m-w2 var\(--d-entree\) var\(--ease-sortie\) both; \}/.test(vcss) || !/prefers-reduced-motion: reduce\) \{ \.v3 \[data-m\] \{ animation: none !important; \} \}/.test(vcss) || /infinite/.test(vcss)) bad.push('visuels.css');
   const vs = rd('v3/visuels.js'), ap = (/const APERCU = \{([\s\S]*?)\n\};/.exec(vs) || [])[1] || '';
-  if (MARKS(ap).length !== 2) bad.push('accueil : aperçus');
+  /* phase 5 : les aperçus d'outils de l'accueil sont les vignettes animées images/v5 (contrôlées par qa/p5-outils-check.mjs et v3-accueil-check) */
+  if ((ap.match(/oimg\('outil-[a-z]+'\)/g) || []).length !== 2 && MARKS(ap).length !== 2) bad.push('accueil : aperçus');
   ok(!bad.length, `9 vignettes d'outils (#outils, #pratiquer, accueil) : un seul mouvement chacune, joué au survol ou au focus seulement, une fois, fixe sous mouvement réduit ${bad.join(' | ')}`);
 }
 
@@ -317,7 +323,8 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
   const art = rd('v3/outil-art.js'); if ([...art.matchAll(/^ '(outil-[a-z]+)':'(.*)',?$/gm)].some(f => MARKS(f[2]).length !== 1) || MARKS(art).length !== 3) bad.push('dessins d\'outil');
   /* textes alternatifs, décoratifs : comme à d8a2b9fb, data-m et pathLength retirés */
   const strip = s => s.replace(/ data-m="[a-z]"( pathLength="1")?/g, '').replace(/'il-p" data-m="s'/g, "'il-p'");
-  for (const f of ['v3/couvertures.js', 'memo.js', 'v3/comprendre.js', 'v3/outil-art.js', 'v3/outils.js', 'v3/pratiquer.js', 'v3/visuels.js']) {
+  /* phase 5 : v3/outils.js et v3/pratiquer.js ont perdu leurs aperçus au trait (AP, MINI) pour les vignettes animées : comparés par qa/p5-outils-check.mjs */
+  for (const f of ['v3/couvertures.js', 'memo.js', 'v3/comprendre.js', 'v3/outil-art.js']) {   /* phase 5 : v3/visuels.js a changé ses aperçus pour les vignettes images/v5 */
     const o = gitShow(BASE, f); if (!o) continue;
     let a = rd(f); if (f === 'v3/couvertures.js') a = a.replace("  if (CY.bouge) CY.bouge();\n", '');
     if (f === 'v3/outils.js') a = a.replace(', m) => Array', ') => Array').replace(`\${i === k && m ? ' data-m="s"' : ''}`, '').replace('PAS(5, 3, 124, 16, 30, 1)', 'PAS(5, 3, 124, 16, 30)');

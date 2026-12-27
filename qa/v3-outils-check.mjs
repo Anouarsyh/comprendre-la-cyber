@@ -7,6 +7,8 @@
    2. catalogue #outils FR et EN : un outil phare, une carte par outil avec un aperçu SVG de son résultat (sans image ni texte
       externe), « Vous obtenez », niveau et durée des fiches F3, labos à part avec le lien vers #pratiquer/simulations, recherche
       et filtres par thème et par niveau (compteur annoncé, message quand rien ne correspond)
+      Phase 5 (27 déc. 2026) : l'aperçu au trait est remplacé par la vignette animée images/v5/<id>.svg (<img alt="">) ; le contrôle
+      accepte l'une ou l'autre (vignettes contrôlées par qa/p5-outils-check.mjs).
    3. gabarit sur les 12 outils FR et EN : en-tête (fil d'Ariane, méta, un h1, chapô, intro « À quoi ça sert · Ce que vous obtenez · Vos
       données », repliable et repliée sous 768 px), Essayer (mode simple, action principale, mode d'emploi), Résultat (verdict EN PREMIER, région annoncée, puis
       visualisation, copie, détails), Comprendre le résultat, Que faire maintenant (1 à 3 actions), Contenus liés, mention locale ;
@@ -119,9 +121,9 @@ for (const lang of ['fr', 'en']) {
   const ids = [...ph, ...cards, ...labs].map(l => l.dataset.id);
   if (ids.length !== 12 || TOOLS.some(id => !ids.includes(id))) bad.push(`outils ${ids.length}`);
   for (const li of cards) {
-    const id = li.dataset.id, a = li.querySelector('.cc-card-outil__titre a'), sv = li.querySelector('.cc-card-outil__apercu svg'), f = F(id);
+    const id = li.dataset.id, a = li.querySelector('.cc-card-outil__titre a'), sv = li.querySelector('.cc-card-outil__apercu svg'), f = F(id), vg = li.querySelector('.cc-card-outil__apercu img.cc-vignette') /* phase 5 : vignette animée images/v5/<id>.svg à la place de l'aperçu au trait */;
     if (!a || a.getAttribute('href') !== '#' + id || li.querySelectorAll('a').length !== 1) bad.push(id + ' lien');
-    if (!sv || sv.getAttribute('aria-hidden') !== 'true' || sv.querySelectorAll('rect, path, circle').length < 3 || /<image|href=|https?:/.test(sv.outerHTML)) bad.push(id + ' aperçu');
+    if (vg ? vg.getAttribute('alt') !== '' || vg.getAttribute('src') !== `images/v5/${id}.svg` || sv : !sv || sv.getAttribute('aria-hidden') !== 'true' || sv.querySelectorAll('rect, path, circle').length < 3 || /<image|href=|https?:/.test(sv.outerHTML)) bad.push(id + ' aperçu');
     if (!txt(li.querySelector('.cc-o-obt')).length || !/Vous obtenez|You get/.test(txt(li.querySelector('.cc-o-obt')))) bad.push(id + ' « Vous obtenez »');
     if (!li.querySelector(`.cc-niveau[data-n="${f.lv}"]`) || !txt(li).includes(w.CY.durTxt(id))) bad.push(id + ' niveau ou durée');
   }

@@ -81,3 +81,7 @@
 @keyframes cc-m-x { from { opacity: 0; transform: translateX(-28px); } }
 @keyframes cc-m-u { from { opacity: 0; transform: translateY(16px); } }
 @keyframes cc-m-f { from { transform: scaleY(.05); } }
+/* phase 5 : labos */
+.v3 .cc-u-lab { display: grid; gap: var(--sp-2); }
+.v3 .cc-u-lab__ap { max-inline-size: 320px; }
+@media (min-width: 768px) { .v3 .cc-u-lab { grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: var(--sp-3); } }

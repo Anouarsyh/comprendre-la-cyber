@@ -22,6 +22,8 @@ const dur = id => CY.durTxt(id);
 /* chaque contenu filtrable : <li data-id> ; texte de recherche replié (titre, résumé, thème de la fiche F3) */
 const find = id => { const x = item(id); return pwFold([x.t, x.d, TH()[F(id).th]].join(' ')); };
 const li = (id, html) => `<li data-id="${id}">${html}</li>`;
+/* phase 5 : vignette animée d'outil (images/v5), décorative */
+const vignette = id => /^outil-[a-z0-9]+$/.test(id) ? `<img class="cc-vignette" src="images/v5/${id}.svg" alt="" width="480" height="192" loading="lazy" decoding="async">` : '';
 const vide = () => `<p class="cc-u-vide" hidden>${esc(tx().none)}</p>`;
 const chips = (ids, key, L, lbl) => `<div class="cc-filtres" role="group" aria-label="${esc(lbl)}" data-f="${key}">${L.map(([k, n], i) => `<button type="button" class="cc-filtre" data-v="${k}" aria-pressed="${!i}">${themeIcon(k)}<span>${esc(n)}</span>${k === 'all' ? '' : ` <span class="cc-filtre__n">${ids.filter(id => String(F(id)[key]) === String(k)).length}</span>`}</button>`).join('')}</div>`;
 function bandeau(k, links, art) {
@@ -47,5 +49,5 @@ function init(more) {
   run();
   return run;
 }
-CY.UNIVERS = { P, tx, ill, one, F, TH, dur, li, vide, chips, bandeau, outils, init, SIM: ['outil-labo', 'outil-3d', 'jeu-attaque', 'jeu-triage', 'jeu-fraude', 'jeu-verifier', 'jeu-ia', 'jeu-config'] };
+CY.UNIVERS = { P, tx, ill, one, F, TH, dur, li, vignette, vide, chips, bandeau, outils, init, SIM: ['outil-labo', 'outil-3d', 'jeu-attaque', 'jeu-triage', 'jeu-fraude', 'jeu-verifier', 'jeu-ia', 'jeu-config'] };
 })();

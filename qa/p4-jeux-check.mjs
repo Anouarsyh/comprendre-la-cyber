@@ -24,8 +24,8 @@
        trois terminaux, porte) ; Faisceau : cœur rejoué à l'identique, rendu à 480 et 320 px et en mouvement réduit
    13. modes en plus (Morpion 4 × 4, Casse-code à 5 chiffres, Mémoire chrono), records à part décrits dans Confidentialité ;
        mise en scène des parties (transform et opacité seulement, rien en mouvement réduit)
-   9. vignettes vivantes des catégories : au survol (souris) ou au focus, la scène du jeu se monte sur la vignette, puis se retire ;
-      rien au toucher, rien en mouvement réduit
+   9. vignettes vivantes des catégories : phase 5, image animée autonome par carte (images/v5), plus de scène montée au survol ou au focus ;
+      (l'image elle-même passe à son dessin final en mouvement réduit)
    10. aucune requête hors du site, aucune erreur JS
    11. poids à l'ouverture (gzip 9, méthode de qa/p4-outils-check.mjs, plus la scène du jeu demandée aussitôt) : pages de jeu ≤ +12 %,
        #jeux et catégories ≤ +3 %, accueil ≤ +0,5 %, autres pages ± 0,5 % par rapport à f2724e52 ; mesures
@@ -267,25 +267,21 @@ if (BASEDIR) {
   if (unstable.length) note(`8 parties dépendantes de l'horloge de jsdom, non comparées (deux passages sur la branche diffèrent déjà) : ${unstable.join(', ')}`);
 }
 
-/* ====================================================================== 9. vignettes vivantes des catégories */
+/* ====================================================================== 9. vignettes vivantes des catégories
+   phase 5 : la vignette est une image animée autonome (images/v5/<jeu>.svg, boucle calme, image fixe en mouvement réduit,
+   qa/p5-jeux-check.mjs) ; la scène de l'écran-titre ne se monte plus au survol ni au focus (elle cacherait l'illustration) */
 for (const [opt, label] of [[{}, 'souris'], [{ reduce: true }, 'mouvement réduit']]) {
   const B = await boot(ROOT, 'fr', 'jeux-divertissement', opt), bad = [];
   const cards = B.$$('.cc-vg-carte'), c = cards[0], a = c && c.querySelector('a[href^="#jeu-"]'), v = c && c.querySelector('.cc-vg');
   if (!c || !a || !v || cards.length !== 13) bad.push('cartes ' + cards.length);
   else {
-    ptr(B.w, a, 'pointerover', 'mouse'); await until(() => v.querySelector('canvas'), 80);
-    const on = !!v.querySelector('canvas.c-jt-cv'), sc = sceneOf(B, v);
-    if (opt.reduce ? on || (B.w.CY.JSC && B.w.CY.JSC.scenes.length) : !on || !sc || !sc.mini || sc.id !== a.getAttribute('href').slice(1)) bad.push('survol ' + on);
-    ptr(B.w, a, 'pointerout', 'mouse', B.d.body); await sleep(60);
-    if (v.querySelector('canvas')) bad.push('retrait');
-    if (!opt.reduce) {
-      ptr(B.w, a, 'pointerover', 'touch'); await sleep(150); if (v.querySelector('canvas')) bad.push('toucher');
-      a.dispatchEvent(new B.w.FocusEvent('focusin', { bubbles: true })); await until(() => v.querySelector('canvas'), 80); if (!v.querySelector('canvas')) bad.push('focus');
-      a.dispatchEvent(new B.w.FocusEvent('focusout', { bubbles: true, relatedTarget: B.d.body })); await sleep(60); if (v.querySelector('canvas')) bad.push('perte du focus');
-      const r = B.$$('.cc-vg-carte')[1]; ptr(B.w, r.querySelector('a'), 'pointerover', 'mouse'); await until(() => r.querySelector('.cc-vg canvas'), 80); await B.go('jeux-reflexion'); if (B.w.CY.JSC.scenes.length) bad.push('route quittée');
-    }
+    if (!cards.every(k => k.querySelector(`.cc-vg > img[src="images/v5/${k.querySelector('a[href^="#jeu-"]').getAttribute('href').slice(1)}.svg"][alt=""][loading="lazy"]`))) bad.push('images');
+    ptr(B.w, a, 'pointerover', 'mouse'); await sleep(150);
+    if (v.querySelector('canvas') || (B.w.CY.JSC && B.w.CY.JSC.scenes.length)) bad.push('survol');
+    a.dispatchEvent(new B.w.FocusEvent('focusin', { bubbles: true })); await sleep(150);
+    if (v.querySelector('canvas') || (B.w.CY.JSC && B.w.CY.JSC.scenes.length)) bad.push('focus');
   }
-  ok(!bad.length, `9 vignettes des catégories (${label}) : ${opt.reduce ? 'aucune scène montée' : 'la scène du jeu se monte au survol (souris) ou au focus, se retire à la sortie, rien au toucher, rien après la route'} ${bad.join(' | ')}`);
+  ok(!bad.length, `9 vignettes des catégories (${label}) : une image animée par carte, aucune scène montée au survol ni au focus ${bad.join(' | ')}`);
   ALL_ERR.push(...B.errors); B.w.close();
 }
 
@@ -443,7 +439,7 @@ if (BASEDIR) {
   const R = [...new Set([...AUD, 'comprendre', 'pratiquer', 'jeux', 'jeux-divertissement', 'jeux-reflexion', ...GAMES])];
   const cap = r => /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.005;
   let mj = 0, mc = 0, mo = 0;
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.005 && a < b * 0.995)) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
+  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.005 && a < b * 0.995 && !/^(accueil|outils|pratiquer)$/.test(r)) /* phase 5 : vignettes en images à la demande, accueil, #outils et #pratiquer plus légers */) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
   ok(R.length >= 60 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : pages de jeu ≤ +12 % (scène comprise), #jeux et catégories ≤ +3 %, accueil et autres pages ± 0,5 % par rapport à ${BASE} ${heavy.join(', ')}`);
   for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'outils', ...GAMES]) M.push(`${r} ${['fr', 'en'].map(l => { const b = before(r, l), a = after(r, l); return `${l.toUpperCase()} ${b} → ${a} (${((a / b - 1) * 100).toFixed(2)} %)`; }).join(' ; ')}`);
   M.forEach(m => note('11 ' + m));

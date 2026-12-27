@@ -381,10 +381,10 @@ for (const lang of ['fr', 'en']) {
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'outils'), { w, $, $$ } = B;
   const cards = $$('#main a[href^="#outil-"]').map(a => a.getAttribute('href').slice(1));
-  const imgs = ['outil-hygiene', 'outil-recuperation'].map(id => B.d.querySelector(`#main li[data-id="${id}"] .cc-card-outil__apercu svg`));   /* lot 6 de la V3 : aperçu SVG en ligne, décrit par « Vous obtenez » */
+  const imgs = ['outil-hygiene', 'outil-recuperation'].map(id => B.d.querySelector(`#main li[data-id="${id}"] .cc-card-outil__apercu :is(svg, img.cc-vignette)`));   /* lot 6 de la V3 : aperçu SVG en ligne, décrit par « Vous obtenez » ; phase 5 : vignette animée images/v5/<id>.svg (img alt="") */
   const F = ['outil-hygiene', 'outil-recuperation'].map(id => w.CY.FICHE(id));
   ok(new Set(cards).size === 12 && TOOLS.every(t => cards.includes(t)), `7 ${lang} #outils : 12 outils (${new Set(cards).size})`);
-  ok(F.every(f => f && f.th && f.lv && w.CY.durTxt(f.id)) /* lot 6 de la V3 : le résultat obtenu est le « Vous obtenez » de la carte (v3/outils.js) */ && imgs.every(i => i && i.getAttribute('aria-hidden') === 'true' && txt(i.closest('li').querySelector('.cc-o-obt')).length > 20), `7 ${lang} Score d'hygiène et Plan de récupération : thème, niveau, durée, résultat, aperçu (lot 6 de la V3 : SVG en ligne décrit par « Vous obtenez »)`);
+  ok(F.every(f => f && f.th && f.lv && w.CY.durTxt(f.id)) /* lot 6 de la V3 : le résultat obtenu est le « Vous obtenez » de la carte (v3/outils.js) */ && imgs.every(i => i && (i.localName === 'img' ? i.getAttribute('alt') === '' : i.getAttribute('aria-hidden') === 'true') && txt(i.closest('li').querySelector('.cc-o-obt')).length > 20), `7 ${lang} Score d'hygiène et Plan de récupération : thème, niveau, durée, résultat, aperçu (lot 6 de la V3 : SVG en ligne décrit par « Vous obtenez »)`);
   B.w.close();
 }
 {

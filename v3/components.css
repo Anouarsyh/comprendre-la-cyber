@@ -66,6 +66,7 @@
 .v3 .cc-card-outil { position: relative; display: grid; grid-template-rows: auto 1fr auto; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); overflow: hidden; transition: border-color var(--d-micro) var(--ease-standard), box-shadow var(--d-court) var(--ease-standard); }
 .v3 .cc-card-outil__apercu { padding: var(--sp-2); background: var(--u-teinte); border-block-end: var(--trait) solid var(--line); color: var(--u-accent); }
 .v3 .cc-card-outil__apercu svg { inline-size: 100%; block-size: auto; }
+.v3 .cc-vignette { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-ctl); }
 .v3 .cc-card-outil__corps { display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-3) var(--sp-3) var(--sp-2); }
 .v3 .cc-card-outil__titre { font-size: var(--fs-carte); font-weight: var(--fw-gras); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
 .v3 .cc-card-outil__titre a { color: var(--text); text-decoration: none; }
@@ -79,6 +80,7 @@
 .v3 .cc-card-jeu { position: relative; display: grid; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-jeu); background: var(--u-surface); color: var(--text); isolation: isolate; }
 .v3 .cc-card-jeu__decor { aspect-ratio: 16 / 9; border-radius: calc(var(--r-jeu) - var(--sp-1)); background: var(--surface); color: var(--u-accent); overflow: hidden; transition: transform var(--d-court) var(--ease-sortie); }
 .v3 .cc-card-jeu__decor svg { inline-size: 100%; block-size: 100%; }
+.v3 .cc-card-jeu__decor > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .v3 .cc-card-jeu__titre { font-size: var(--fs-h3); font-weight: var(--fw-fort); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
 .v3 .cc-card-jeu__titre a { color: var(--text); text-decoration: none; }
 .v3 .cc-card-jeu__titre a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-jeu); }

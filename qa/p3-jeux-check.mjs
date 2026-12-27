@@ -140,12 +140,13 @@ for (const lang of ['fr', 'en']) {
     ok(li.length === n && Object.entries(F).every(([k, L]) => L.every(id => li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id && x.dataset.f === k))), `1 ${lang} #${r} : ${n} jeux, chacun dans sa famille`);
     const chips = B.$$('#main .cc-filtres .cc-filtre');
     ok(+txt(chips[0].querySelector('.cc-filtre__n')) === n && chips.slice(1).every((b, i) => +txt(b.querySelector('.cc-filtre__n')) === Object.values(F)[i].length), `1 ${lang} #${r} : compteurs des filtres ${chips.map(txt).join(' · ')}`);
-    for (const x of li) { const s = x.querySelector('.cc-vg svg.cc-ill'); if (s) vgs.add(s.innerHTML); }
+    /* phase 5 : vignette = image animée autonome images/v5/<jeu>.svg (décorative, à la demande), plus un schéma SVG en ligne */
+    for (const x of li) { const s = x.querySelector('.cc-vg > img[src^="images/v5/jeu-"]'); if (s) vgs.add(s.getAttribute('src')); }
     for (const id of NEWR) {
       const c = li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id); if (!c) continue;
-      const s = c.querySelector('.cc-vg svg.cc-ill');
-      ok(s && s.querySelector('[class*="vg-"]') && s.getAttribute('aria-hidden') === 'true' && c.querySelectorAll('a').length === 1 && c.querySelector('.cc-meta') && c.querySelector('.cc-mode') && txt(c.querySelector('h3')) === NAMES[lang][NEWR.indexOf(id)] && txt(c.querySelector('.cc-vg-carte__d')).length > 30,
-        `1 ${lang} carte « ${txt(c.querySelector('h3'))} » : vignette SVG avec groupe animé (${s && s.querySelector('[class*="vg-"]').getAttribute('class')}), un lien, niveau et durée, phrase « ${txt(c.querySelector('.cc-vg-carte__d')).slice(0, 50)}… »`);
+      const s = c.querySelector(`.cc-vg > img[src="images/v5/${id}.svg"]`);
+      ok(s && s.getAttribute('alt') === '' && s.getAttribute('loading') === 'lazy' && !c.querySelector('.cc-vg svg') && c.querySelectorAll('a').length === 1 && c.querySelector('.cc-meta') && c.querySelector('.cc-mode') && txt(c.querySelector('h3')) === NAMES[lang][NEWR.indexOf(id)] && txt(c.querySelector('.cc-vg-carte__d')).length > 30,
+        `1 ${lang} carte « ${txt(c.querySelector('h3'))} » : vignette animée (${s && s.getAttribute('src')}), un lien, niveau et durée, phrase « ${txt(c.querySelector('.cc-vg-carte__d')).slice(0, 50)}… »`);
     }
     if (r === 'jeux-divertissement') { const b = chips.find(c => c.dataset.v === 'reflexes'); B.click(b); await sleep(30); const vis = B.$$('#main .cc-jx-grille > li:not([hidden]) h3 a').map(a => a.getAttribute('href').slice(1)); ok(J(vis) === J(FD.reflexes), `1 ${lang} filtre Réflexes : ${vis.join(', ')}`); }
   }
