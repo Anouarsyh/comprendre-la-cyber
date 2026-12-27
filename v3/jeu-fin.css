@@ -17,6 +17,8 @@
 .v2 .c-hud [data-hk-change="plus"] b { color: var(--succes); }
 .v2 .c-hud [data-hk-change="moins"] b { color: var(--erreur); }
 .v2 .c-hud .prog > div, .v2 .prog.c-hud > div { transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+/* jauges des jeux de réflexion : elles glissent vers leur nouvelle valeur (P4-24) */
+.v2 #g7-zone :is([role="meter"], .cr-j, .cr-bar, .tr-bar) * { transition: width .5s cubic-bezier(.2, .7, .2, 1), transform .5s cubic-bezier(.2, .7, .2, 1), background-color .3s ease-out; }
 /* fin de partie */
 .v2 #g7-end.c-fin-on { animation: c-fin-in .5s cubic-bezier(.2, .7, .2, 1) 1; }
 @keyframes c-fin-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -34,5 +36,5 @@
 .v2 #g7-end.c-fin-on .c-fin-rx li { animation: c-fin-in .4s ease-out both; }
 .v2 #g7-end.c-fin-on .c-fin-rx li:nth-child(2) { animation-delay: .12s; }
 .v2 #g7-end.c-fin-on .c-fin-rx li:nth-child(3) { animation-delay: .24s; }
-@media (prefers-reduced-motion: reduce) { .v2 #g7-end.c-fin-on, .v2 #g7-end.c-fin-on :is(.c-fin-rec, .c-fin-rx li) { animation: none; } .v2 .c-hud * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .v2 #g7-zone :is([role="meter"], .cr-j, .cr-bar, .tr-bar) * { transition: none; } .v2 #g7-end.c-fin-on, .v2 #g7-end.c-fin-on :is(.c-fin-rec, .c-fin-rx li) { animation: none; } .v2 .c-hud * { transition: none !important; } }
 @media (forced-colors: active) { .v2 .c-hud [data-hk-i]::before, .v2 .c-fin-rec::before { color: CanvasText; } .v2 .c-fin-rec, .v2 .c-fin-rx { border-color: CanvasText; } }

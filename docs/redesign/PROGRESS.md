@@ -515,3 +515,24 @@ Budgets tenus : pages d'outil ≤ +5 %, pages de lecture et catalogues ≤ +3 %,
 Les Web Animations ont été vérifiées par un enregistreur dans jsdom (images clés, durées, lecture et pause), pas à l'écran : restent à voir le rythme et la lisibilité réels des 12 mini-animations (clair, sombre, couleurs forcées), la fluidité sur un téléphone d'entrée de gamme, le tracé `pathLength` sur les chemins en plusieurs morceaux, la pastille d'étape et le grand verdict de 360 à 1 440 px, la remontée du résultat sur un vrai téléphone.
 
 **Statut : sur la branche `phase4/outils-anim`, non poussée.**
+
+## Phase 4 — jeux avancés (27 déc. 2026, branche `phase4/jeux-avances`, base `f2724e52`, `?v=202612270200`)
+
+Retour du propriétaire (26 déc.) : des jeux « plus avancés », un « affichage plus agréable », l'animé plutôt que les images fixes. Décisions P4-15 à P4-26.
+
+### Fait
+- **Priorité 1 — gabarit commun des 21 jeux** : écran-titre animé propre à chaque jeu (`v3/jeu-scene.js` + `v3/jsc/<jeu>.js`), « Jouer » qui centre la zone quand elle tient dans l'écran, HUD unifié (classes et attributs seulement), écran de fin animé (score qui compte, record battu, bons réflexes relus par le CISO, Jeu suivant), vignettes vivantes des catégories. Aucun fichier de jeu modifié par cette priorité.
+- **Priorité 2 — Lumi et Faisceau** : décor vivant de Lumi, niveau bonus « Le brouilleur » (mini-boss original, trois terminaux relais) ; ruban, vagues et rendu mobile de Faisceau. Niveaux 1 à 3 et cœur de Faisceau rejoués à l'identique.
+- **Priorité 3 — détente et réflexion** : mise en scène des parties (cas qui se retourne, réponse qui glisse ou tremble, case qui réussit, jauges qui glissent) ; Morpion 4 × 4 « alignez 3 », Casse-code à 5 chiffres, Mémoire chrono, chacun avec son record (clés décrites dans Confidentialité). Serpent : pas de mode en plus (P4-25).
+
+### Poids (gzip 9, à l'ouverture, par rapport à `f2724e52`, scène du jeu comprise)
+- Pages de jeu : +6,5 % à +11,4 % (budget 12 % ; Lumi +11,4 %, Morpion, Casse-code et Mémoire +11,2 %, Faisceau +9,7 %).
+- `#jeux` et catégories : +0,6 % (budget 3 %). Accueil et autres pages : +0,1 % (budget ± 0,5 %).
+- À la demande : `v3/jeu-fin.js` + feuille (HUD, fin, mise en scène) et textes d'une seule langue, au clic sur « Jouer », au premier geste dans la zone ou à la fin.
+
+### Tests
+- `qa/p4-jeux-check.mjs` (nouveau, dans `qa/all.sh`) : chargement, écran-titre et Pause sur les 21 jeux (FR et EN), « Jouer », arrêts, mouvement réduit, HUD, écran de fin et record, 67 fichiers identiques, 34 parties fixes rejouées sur `f2724e52` et la branche, vignettes, Lumi (données, parties rejouées, niveau 4 atteignable, brouilleur), Faisceau (parties rejouées), modes et records, mise en scène, aucune requête ni erreur, budget.
+- Adaptés (commentaires « phase 4, jeux ») : `f2` § 13, `p2-jeux` § 6, `p3-nav` § 11, `p3-jeux` § 3 et § 7 (niveau bonus, budget des pages de jeu), `r7` § 2 et § 9 (trois clés de record).
+
+### Non vérifié (pas de navigateur)
+Voir P4-26.

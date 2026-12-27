@@ -224,26 +224,29 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 8. règles et données intactes */
-const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js']);   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus), contrôlés au § 12 */
+const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js', 'games.js']);   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus, modes en plus), contrôlés aux § 12 et 13 et par les parties fixes ci-dessous */
 {
   const F = fs.readdirSync(ROOT).filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data(-en|-pratique)?\.js|calc-[\w-]+\.js)$/.test(f)).concat(['v2/jeu.js', 'v2/jeu.css', 'v2/fiches.js', 'v2/fiches-fr.js', 'v2/fiches-en.js', 'ui-text.js']);
   const diff = BASEDIR ? F.filter(f => !CHANGED.has(f) && !fs.readFileSync(path.join(ROOT, f)).equals(fs.readFileSync(path.join(BASEDIR, f)))) : [];
   ok(BASEDIR && F.length >= 50 && !diff.length, `8 ${F.length - CHANGED.size} fichiers des jeux (règles, cas, textes, données, gabarit) identiques octet pour octet à ${BASE}${CHANGED.size ? ` (hors ${[...CHANGED].join(', ')}, contrôlés plus bas)` : ''} ${diff.join(', ')}`);
 }
 const TURN = ['jeu-morpion', 'jeu-code', 'jeu-memoire', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits', 'jeu-mots-meles', 'jeu-mot', 'jeu-phishing', 'jeu-config', 'jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude', 'jeu-triage', 'jeu-attaque'];
+const PACE = { 'jeu-morpion': [14, 430], 'jeu-memoire': [16, 870] };
 const norm = s => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\d+(?:[.,]\d+)?\s?(?:s|sec|secondes?|seconds?|min)\b/g, '#t').trim();
 async function bot(dir, id, lang, seed) {
   const B = await boot(dir, lang, id, { seed, store: { 'cyber-serpent': '0' } }), log = [];
   const z = () => B.$('#g7-zone');
-  for (let step = 0; step < 36; step++) {
+  const [NS, WT] = PACE[id] || [36, 35];   /* jeux à minuterie (coup de la machine, cartes qui se retournent) : on attend la fin de chaque geste */
+  for (let step = 0; step < NS; step++) {
     const bt = [...z().querySelectorAll('button:not([disabled]), [role="button"]:not([aria-disabled="true"]), .cfg-line, .mot-k')].filter(b => !b.closest('[hidden]') && !/again|new|rejouer|play again|recommencer|nouvelle|new game/i.test((b.id || '') + ' ' + txt(b)));
     if (!bt.length) break;
-    const b = bt[(step * 7 + seed) % bt.length]; click(B.w, b); await sleep(35);
+    const b = bt[(step * 7 + seed) % bt.length]; click(B.w, b); await sleep(WT);
   }
   await sleep(200);
   const end = B.$('#g7-end-b'), sc = end && end.querySelector('.c-g7-sc b');
   const st = Object.keys(B.w.localStorage).filter(k => /^cyber-/.test(k) && !/^cyber-(lang|theme|menu)$/.test(k)).sort().map(k => k + '=' + B.w.localStorage.getItem(k)).join(';');
-  const out = norm(`${txt(z())} || ${B.$('#g7-end').hidden ? '' : txt(sc) + ' · ' + [...end.querySelectorAll(':scope > p:not([class])')].map(txt).join(' ')} || ${st}`);
+  const zc = z().cloneNode(true); zc.querySelectorAll('.c-len, .o-modes').forEach(e => e.remove()); const mg = zc.querySelector('#m-grid'); if (mg) mg.closest('label').remove();   /* choix de mode ajoutés (P4-25) : hors état comparé */
+  const out = norm(`${txt(zc)} ||${B.$('#g7-end').hidden ? '' : txt(sc) + ' · ' + [...end.querySelectorAll(':scope > p:not([class])')].map(txt).join(' ')} || ${st}`);
   ALL_ERR.push(...B.errors.map(e => id + ' ' + e)); B.w.close();
   return out;
 }
@@ -256,7 +259,7 @@ if (BASEDIR) {
     (a === b ? same : diff).push(`${id} ${lang}`);
     if (a !== b && process.env.P4J_DEBUG) console.log(id, '\n  ', a.slice(0, 400), '\n  ', b.slice(0, 400));
   }
-  ok(!diff.length && same.length >= 24, `8 parties fixes (graine fixe, 36 mêmes gestes) rejouées sur ${BASE} et sur la branche : mêmes états, scores, messages et records sur ${same.length} parties ${diff.join(', ')}`);
+  ok(!diff.length && same.length >= 24, `8 parties fixes (graine fixe, mêmes gestes : 36, ou 14 à 16 attendus jusqu’au bout pour les jeux à minuterie) rejouées sur ${BASE} et sur la branche : mêmes états, scores, messages et records sur ${same.length} parties ${diff.join(', ')}`);
   if (unstable.length) note(`8 parties dépendantes de l'horloge de jsdom, non comparées (deux passages sur la branche diffèrent déjà) : ${unstable.join(', ')}`);
 }
 
@@ -337,6 +340,78 @@ if (BASEDIR) {
   const fx = rd('game-faisceau.js');
   ok(fr.every(Boolean) && /wv\.at = t/.test(fx) && /zk/.test(fx) && /createRadialGradient/.test(fx), `12 Faisceau : bandeau de vague, pare-feu qui se matérialisent, ruban effilé en trois couches, traits épaissis sur petit écran ; dessiné à 480 et 320 px et en mouvement réduit sans erreur (${fr.join(', ')})`);
   Fn.w.close(); Fo.w.close();
+}
+
+/* ====================================================================== 13. priorité 3 : modes en plus, records à part, mise en scène des parties */
+{
+  const B = await boot(ROOT, 'fr', 'jeu-morpion', { seed: 5, store: { 'cyber-morpion': JSON.stringify({ w: 2, d: 1, l: 0 }) } }), w = B.w, bad = [];
+  const gsel = B.$('#m-grid'); gsel.value = '4'; gsel.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(50);
+  const t = B.$('#ttt'), cells = () => [...t.querySelectorAll('button')];
+  if (!t.classList.contains('t4') || cells().length !== 16 || !/4 cases sur 4/.test(t.getAttribute('aria-label')) || !/ligne 1, colonne 4/.test(cells()[3].getAttribute('aria-label'))) bad.push('grille 4 × 4');
+  if (txt(B.$('#m-lv option[value="dur"]')) !== 'Difficile') bad.push('niveau « Difficile » (pas « Imbattable ») en 4 × 4');
+  for (let k = 0; k < 16 && B.$('#g7-end').hidden; k++) { const c = cells().find(b => !b.disabled); if (!c) break; click(w, c); await sleep(450); }
+  const s4 = JSON.parse(w.localStorage.getItem('cyber-morpion-4') || '{}'), s3 = JSON.parse(w.localStorage.getItem('cyber-morpion'));
+  if (B.$('#g7-end').hidden || (s4.w || 0) + (s4.d || 0) + (s4.l || 0) !== 1 || JSON.stringify(s3) !== '{"w":2,"d":1,"l":0}') bad.push(`fin et statistiques à part ${JSON.stringify(s4)} ${JSON.stringify(s3)}`);
+  if (t.querySelectorAll('.win').length && t.querySelectorAll('.win').length !== 3) bad.push('ligne gagnante de 3');
+  gsel.value = '3'; gsel.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(50);
+  if (cells().length !== 9 || t.classList.contains('t4') || txt(B.$('#m-lv option[value="dur"]')) !== 'Imbattable') bad.push('retour au 3 × 3');
+  ok(!bad.length, `13 Morpion 4 × 4 « alignez 3 » : grille et libellés accessibles 4 × 4, partie jusqu'au bout, statistiques dans cyber-morpion-4 (celles du 3 × 3 intactes), retour au 3 × 3 ${bad.join(' | ')}`);
+  ALL_ERR.push(...B.errors); B.w.close();
+}
+{
+  const B = await boot(ROOT, 'en', 'jeu-code', { seed: 9, store: { 'cyber-cassecode': '6', 'cyber-cassecode-5': '7' } }), w = B.w, bad = [];
+  const ls = B.$('#c-len'), inp = B.$('#c-in'), pad = k => click(w, B.$(`#c-pad [data-k="${k}"]`));
+  if (txt(B.$('#c-left')) !== '8' || txt(B.$('#c-best')) !== '6') bad.push('mode 4 par défaut');
+  ls.value = '5'; ls.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(30);
+  if (txt(B.$('#c-left')) !== '10' || inp.maxLength !== 5 || txt(B.$('#c-best')) !== '7') bad.push('mode 5 : 10 essais, record à part');
+  [1, 2, 3, 4].forEach(pad); pad('↵'); await sleep(20); if (txt(B.$('#c-msg')) !== 'Enter 5 different digits.') bad.push('5 chiffres demandés');
+  for (let k = 0; k < 10 && B.$('#g7-end').hidden; k++) { inp.value = ''; ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].slice(k % 5, k % 5 + 5).forEach(pad); pad('↵'); await sleep(10); }
+  const m = /the code was (\d+)/.exec(txt(B.$('#c-msg')) || '');
+  if (!m && /found/i.test(txt(B.$('#c-msg')))) note('13 casse-code 5 : code trouvé par hasard');
+  else if (!m || m[1].length !== 5 || new Set(m[1]).size !== 5 || B.$('#g7-end').hidden) bad.push('10 essais puis fin, code de 5 chiffres différents ' + txt(B.$('#c-msg')));
+  if (w.localStorage.getItem('cyber-cassecode') !== '6') bad.push('record du mode 4 touché');
+  ok(!bad.length, `13 Casse-code à 5 chiffres : 10 essais, saisie de 5 chiffres différents, fin de partie, record lu dans cyber-cassecode-5 (celui du mode 4 intact) ${bad.join(' | ')}`);
+  ALL_ERR.push(...B.errors); B.w.close();
+}
+{
+  const B = await boot(ROOT, 'fr', 'jeu-memoire', { seed: 4, store: { 'cyber-memoire': '20' } }), w = B.w, bad = [];
+  const ms = B.$('#o-mode'); ms.value = 'chrono'; ms.dispatchEvent(new w.Event('change', { bubbles: true })); await sleep(30);
+  if (txt(B.$('#o-tm')) !== '60 s' || txt(B.$('#o-best')) !== '–') bad.push('chrono : 60 s, record à part');
+  /* mémoriser les cartes deux à deux, puis tout apparier */
+  const card = i => B.$(`#memo .mc[data-i="${i}"]`), name = {};
+  for (let i = 0; i < 16; i += 2) { click(w, card(i)); click(w, card(i + 1)); name[i] = card(i).getAttribute('aria-label'); name[i + 1] = card(i + 1).getAttribute('aria-label'); await sleep(name[i] === name[i + 1] ? 20 : 860); }
+  const left = Object.keys(name).map(Number).filter(i => !card(i).classList.contains('ok'));
+  while (left.length) { const a = left.shift(), j = left.findIndex(b => name[b] === name[a]), b = left.splice(j, 1)[0]; click(w, card(a)); click(w, card(b)); await sleep(20); }
+  await sleep(50);
+  const rc = w.localStorage.getItem('cyber-memoire-chrono');
+  if (B.$('#g7-end').hidden || !/^\d+$/.test(rc || '') || +rc > 60 || w.localStorage.getItem('cyber-memoire') !== '20' || !/secondes/.test(txt(B.$('#o-msg')))) bad.push(`fin chrono, record ${rc}`);
+  /* temps écoulé */
+  click(w, B.$('#o-new')); await sleep(30); click(w, card(0)); const t0 = w.Date.now, now = t0.call(w.Date); w.Date.now = () => now + 61000; await sleep(700);
+  if (!/Temps écoulé/.test(txt(B.$('#o-msg'))) || txt(B.$('#o-tm')) !== '0 s') bad.push('temps écoulé ' + txt(B.$('#o-msg')));
+  click(w, card(5)); await sleep(20); if (card(5).classList.contains('up')) bad.push('cartes verrouillées après le temps');
+  w.Date.now = t0;
+  ok(!bad.length, `13 Mémoire chrono : 60 secondes, partie complète, meilleur temps dans cyber-memoire-chrono (record classique intact), temps écoulé : fin et cartes verrouillées ${bad.join(' | ')}`);
+  ALL_ERR.push(...B.errors); B.w.close();
+}
+{
+  const pv = rd('pro.js');
+  ok(['cyber-morpion-4', 'cyber-cassecode-5', 'cyber-memoire-chrono'].every(k => (pv.match(new RegExp(`'${k}': '`, 'g')) || []).length === 2), '13 les trois nouvelles clés de record (cyber-morpion-4, cyber-cassecode-5, cyber-memoire-chrono) décrites dans Confidentialité, en FR et en EN');
+}
+/* mise en scène : réussite, erreur, apparition, carte qui se retourne (transform / opacité seulement) ; rien en mouvement réduit */
+for (const reduce of [false, true]) {
+  const B = await boot(ROOT, 'fr', 'jeu-config', { reduce }), w = B.w;
+  click(w, B.$('[data-g7-play]')); await until(() => w.CY.JFX); await sleep(80);
+  const inZ = a => a.el.closest && a.el.closest('#g7-zone') && !a.el.closest('.c-hud');
+  const a0 = B.A.length; const line = B.$('#g7-zone .cfg-line'); if (line) click(w, line); await sleep(150);
+  const z1 = B.A.slice(a0).filter(inZ), a1 = B.A.length;   /* relevées tout de suite : la réponse est redessinée au cas suivant */
+  const nx = [...B.$$('#g7-zone button')].find(b => /suivant|next/i.test(txt(b))); if (nx) click(w, nx); await sleep(200);
+  const z = [...z1, ...B.A.slice(a1).filter(inZ)];
+  const props = z.every(a => a.k.every(f => Object.keys(f).every(k => ['opacity', 'transform', 'offset'].includes(k))));
+  const flip = z.some(a => a.k.some(f => /rotateY/.test(f.transform || ''))), fb = z.some(a => a.el.matches('.fb'));
+  const B2 = await boot(ROOT, 'fr', 'jeu-morpion', { reduce }); click(B2.w, B2.$('[data-g7-play]')); await until(() => B2.w.CY.JFX); await sleep(60); const b0 = B2.A.length; click(B2.w, B2.$('#ttt button')); await sleep(120);
+  const pop = B2.A.slice(b0).some(a => a.el.matches && a.el.matches('#ttt button'));
+  ok(reduce ? !z.length && !pop : (props && flip && fb && pop), `13 ${reduce ? 'mouvement réduit : aucune animation des parties' : `mise en scène des parties : réponse qui apparaît (${fb}), carte du cas suivant qui se retourne (${flip}), symbole du morpion qui surgit (${pop}), transform et opacité seulement (${props})`}`);
+  ALL_ERR.push(...B.errors, ...B2.errors); B.w.close(); B2.w.close();
 }
 
 /* ====================================================================== 11. poids */

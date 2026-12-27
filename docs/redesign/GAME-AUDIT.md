@@ -1,6 +1,6 @@
 # GAME-AUDIT — audit des 18 jeux et propositions de refonte
 
-24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Game UX & Interaction Designer. Audit : document seulement. **Mise à jour du 25 décembre 2026 : les trois prototypes recommandés sont réalisés en code (Phishing ou pas ?, Trier les failles, Serpent de données) ; voir « Prototypes réalisés » en fin de document.**
+24 décembre 2026. Branche `phase2/cyber-atlas-ays-games`. Rôle : Game UX & Interaction Designer. Audit : document seulement. **Mise à jour du 25 décembre 2026 : les trois prototypes recommandés sont réalisés en code (Phishing ou pas ?, Trier les failles, Serpent de données) ; voir « Prototypes réalisés » en fin de document. Mise à jour du 27 décembre 2026 : gabarit animé commun, Lumi et Faisceau enrichis, modes en plus ; voir « Phase 4 : jeux avancés ».**
 
 Lu pour cet audit : `games.js`, `v2/jeu.js` (gabarit `CY.gpage` / `CY.gend`), chaque `game-*.js` avec ses fichiers `-fr` / `-en` et sa feuille `.css`, `v2/fiches.js` (format, thème, niveau, durée), `data-pratique.js` (`CHAIN`), `v3/pratiquer.js`, `v3/visuels.js`, `v3/univers.js` (liste `SIM`), `docs/redesign/AUDIT-V3.md` § 2.4 et § 3.2.
 
@@ -511,3 +511,19 @@ Demande du propriétaire : des jeux « plus sophistiqués », 2D ou 3D, inspiré
 **Lumi, réglages de jeu.** Vitesse 190 px/s, accélération 1 500 px/s² au sol (950 en l'air), freinage 1 800 ; gravité 1 500 (× 1,35 en chute, × 1,7 bouton relâché) ; saut à 500 px/s (3,4 cases), coupé à 190 px/s au relâchement (1 case) ; temps de grâce 0,1 s ; saut mémorisé 0,12 s ; ressort 700 px/s (6,8 cases) ; parasite écrasé : rebond, plus haut si le saut est tenu. Jouabilité vérifiée par calcul (sauts ≤ 3 cases vers le haut, ≤ 4 de côté) : antenne et 5 clés atteignables à chaque niveau.
 
 **Ce qui n'a pas pu être vu** (pas de navigateur) : le dessin réel du canevas, la sensation des sauts, la fluidité à 60 images/s sur un téléphone d'entrée de gamme, le toucher multitouche sur un vrai écran, la lisibilité des vignettes à l'écran. Prochaine étape du schéma : prototype montré au propriétaire, version complète si le prototype convainc ; « Filtre à briques », « Prisme » et « Chronologie d'une intrusion » restent à faire.
+
+## Phase 4 : jeux avancés (27 déc. 2026)
+
+Retour du propriétaire : des jeux « plus avancés », un affichage « plus agréable », l'animé plutôt que les images fixes. Règle tenue : **aucune règle, donnée de cas, indice, bonne réponse ni calcul de score modifié** ; tout ce qui est nouveau est soit du rendu, soit un niveau ou un mode **en plus**, avec son propre record. Décisions P4-15 à P4-26.
+
+| Ce qui change | Où | Ce qui reste identique (contrôlé) |
+|---|---|---|
+| Écran-titre animé propre à chaque jeu, « Jouer » qui centre la zone, HUD unifié, écran de fin animé (score qui compte, record battu, bons réflexes, Jeu suivant), vignettes vivantes au survol | 21 jeux (`v3/jeu-scene.js`, `v3/jsc/`, `v3/jeu-fin.js`) | les 67 fichiers des jeux à la priorité 1 ; 34 parties fixes rejouées sur `f2724e52` |
+| Mise en scène : cas qui se retourne, réponse qui glisse ou tremble, case qui réussit, jauges qui glissent | jeux de réflexion et jeux au tour par tour | textes, ordre et contenu des cas |
+| Décor vivant (ciel en dégradé, antennes, câbles, lueur, étincelles) ; niveau bonus « Le brouilleur » (mini-boss, trois terminaux relais, porte de la tour) | Lumi | niveaux 1 à 3, physique, barème, fin du niveau 3 ; parties rejouées à l'identique |
+| Ruban effilé en trois couches, vague annoncée dans l'arène, pare-feu qui se matérialisent, traits épaissis sur petit écran | Faisceau | cœur `make` / `step` ; trois parties de 60 s rejouées |
+| Morpion 4 × 4 « alignez 3 », Casse-code à 5 chiffres, Mémoire chrono, chacun avec son record | `games.js` | mode d'origine de chacun, son tirage et son record |
+
+**Originalité.** Le brouilleur, les terminaux relais et la porte de la tour sont inventés pour le site (aucun personnage ni objet repris d'un jeu existant). Le morpion 4 × 4 « alignez 3 » et le code à 5 chiffres sont des variantes classiques du domaine public.
+
+**Restent à faire** (pistes) : un mode en plus pour le Serpent qui ait du sens sans changer sa règle ; les refontes de mécanique proposées plus haut (boîte de réception du phishing complète, journée de Vérifier, journal de l'assistant IA) restent des propositions ; le tout est à regarder dans de vrais navigateurs (P4-26).
