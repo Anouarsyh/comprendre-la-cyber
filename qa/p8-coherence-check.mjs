@@ -251,6 +251,24 @@ for (const lang of ['fr', 'en']) {
   ok(!inl.length, `5 ${js.length} scripts : aucun style en ligne coloré en dur dans le code des pages ${inl.join(', ')}`);
 }
 
+/* ====================================================================== 9. couverture d'article sur téléphone */
+{
+  /* phase 8 : la couverture animée (images/v5/article-<slug>.svg) n'était affichée qu'à partir de 768 px ; elle l'est aussi sur
+     téléphone, sous le chapô, recadrée en 16:9, et revient au 8:5 de la colonne à partir de 768 px */
+  const rules = []; (function walk(list, media) { for (const r of list) { if (r.type === 4) { walk(r.cssRules, r.media.mediaText); continue; } if (r.type === 1 && /\.cc-ar__couv\b/.test(r.selectorText)) rules.push([media, r.selectorText, r.style]); } })(cssom.parse(rd('v3/lire.css')).cssRules, '');
+  const base = rules.filter(([m]) => !m), wide = rules.filter(([m]) => /min-width:\s*768px/.test(m));
+  const hidden = rules.some(([m, , st]) => !/print/.test(m) && st.getPropertyValue('display') === 'none');
+  ok(!hidden && base.some(([, sel, st]) => sel === '.v3 .cc-ar__couv' && st.getPropertyValue('aspect-ratio').replace(/\s/g, '') === '16/9') && base.some(([, sel, st]) => /cc-couv-img/.test(sel) && st.getPropertyValue('object-fit') === 'cover')
+    && wide.some(([, , st]) => st.getPropertyValue('aspect-ratio').replace(/\s/g, '') === '8/5'),
+  `9 couverture d'article jamais masquée à l'écran : 16:9 recadrée sous 768 px, 8:5 au-delà (v3/lire.css)`);
+  const B = await boot('fr', ARTS[0], { wide: false }), c = B.$('#main .cc-ar__couv img.cc-couv-img');
+  const order = c && [...B.$('#main .cc-ar__tete-in').children].map(e => e.className.split(' ')[0]).join();
+  ok(!!c && order === 'cc-stack,cc-ar__couv', `9 téléphone : la couverture suit le titre et le chapô dans l'en-tête de l'article (${order})`);
+  ALL_ERR.push(...B.errors); B.w.close();
+  const st = ARTS.filter(a => !/cc-ar__couv[^>]*>\s*<img class="cc-couv-img"/.test(rd('fr/' + a + '/index.html')) && !/cc-couv-img/.test(rd('fr/' + a + '/index.html')));
+  ok(!st.length, `9 pages statiques des ${ARTS.length} articles : couverture présente (même feuille v3/lire.css) ${st.join(', ')}`);
+}
+
 /* ====================================================================== 8. poids */
 function opener(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;

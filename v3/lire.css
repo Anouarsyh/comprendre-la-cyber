@@ -43,11 +43,12 @@
 .v3 .cc-ar__tete { padding-block: var(--sp-4) var(--sp-5); background: var(--u-teinte); }
 .v3 .cc-ar__tete-in { display: grid; gap: var(--sp-4); align-items: end; margin-block-end: var(--sp-4); }
 .v3 .cc-ar__titre { max-inline-size: 22ch; }
-.v3 .cc-ar__couv { display: none; }
+.v3 .cc-ar__couv { aspect-ratio: 16 / 9; border-radius: var(--r-ctl); }
+.v3 .cc-ar__couv .cc-couv-img { object-fit: cover; }
 .v3 .cc-ar__tete .cc-fiche { border-block-color: var(--line-strong); }
 @media (min-width: 768px) {
   .v3 .cc-ar__tete-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .v3 .cc-ar__couv { display: block; background: transparent; }
+  .v3 .cc-ar__couv { aspect-ratio: 8 / 5; border-radius: 0; background: transparent; }
 }
 .v3 .cc-ar--dossier .cc-ar__titre { max-inline-size: 26ch; }
 
