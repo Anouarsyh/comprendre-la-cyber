@@ -304,7 +304,7 @@ function opener(dir) {
     const after = opener(ROOT), H = rd('index.html');
     const ROUTES = [...new Set([...H.matchAll(/data-routes="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(r => r && !r.endsWith('*')).concat(['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'pratiquer', 'comprendre', 'articles', 'article-reperer-phishing', 'outils', 'aide', 'confidentialite', 'a-propos', 'jeu-serpent', 'jeu-phishing']))].filter(r => r !== ID);
     const heavier = [];
-    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.005) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
+    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * (/^jeu-(cesar|bits)$/.test(r) ? 1.08 : 1.005) /* fusion phase 6 : Roue de César et Bits à bits au plus +8 % (qa/p6-renforts-check.mjs § 5) */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
     ok(!heavier.length, `8 aucune des ${ROUTES.length} pages existantes plus lourde de plus de 0,5 % à l'ouverture qu'à ${BASE} (FR et EN, gzip 9) ${heavier.slice(0, 6).join(', ')}`);
     for (const r of ['accueil', 'jeux', 'jeux-reflexion', 'jeu-crise', 'confidentialite']) note(`8 ${r} ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} o (${((after(r, l) - before(r, l)) / before(r, l) * 100).toFixed(2)} %)`).join(', ')}`);
     note(`8 #${ID} à l'ouverture : FR ${after(ID, 'fr')} o, EN ${after(ID, 'en')} o (référence #jeu-crise : FR ${after('jeu-crise', 'fr')} o)`);

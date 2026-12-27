@@ -144,9 +144,13 @@ if (BASEDIR) {
   }
   for (const id of ['jeu-cesar', 'jeu-bits']) for (const [lang, seed] of [['fr', 3], ['en', 11]]) { const a = await randomBot(ROOT, id, lang, seed), b = await randomBot(BASEDIR, id, lang, seed); (a === b ? same : diff).push(`${id} hasard ${lang}`); }
   ok(!diff.length && same.length === 10, `1 règles d'origine intactes : ${same.length} parties fixes rejouées sur ${BASE} et sur la branche (César : manches complètes avec essai trop tôt et indice ; Bits : 12 cibles Zen et 6 Chrono ; 4 parties au hasard) : mêmes états, scores, messages et records ${diff.join(', ')}`);
-  ok(rd('index.html') === rd('index.html', BASEDIR) && rd('404.html') === rd('404.html', BASEDIR), `1 index.html et 404.html identiques à ${BASE} (CSP, ?v= et balises de chargement inchangés)`);
+  /* fusion phase 6 : la branche « maison » ajoute à index.html ses balises de chargement (contrôlées par qa/p6-maison-check.mjs) ; ses lignes sont retirées avant la comparaison */
+  const unM = h => h.split('\n').filter(x => !/maison/.test(x)).join('\n');
+  ok(unM(rd('index.html')) === unM(rd('index.html', BASEDIR)) && rd('404.html') === rd('404.html', BASEDIR), `1 index.html et 404.html identiques à ${BASE} (CSP, ?v= et balises de chargement inchangés)`);
   const ch = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(Boolean);
-  ok(!ch.some(f => /^supabase\//.test(f)) && ch.every(f => /^(game-(cesar|bits)(-en)?\.(js|css)|pro\.js|qa\/[\w-]+\.(mjs|sh))$/.test(f)), `1 fichiers changés depuis ${BASE} : ${ch.join(', ')} (supabase/ intact, rien d'autre)`);
+  /* fusion phase 6 : fichiers du nouveau jeu « Ma maison numérique » et de son branchement, contrôlés par qa/p6-maison-check.mjs */
+  const MAISON = /^(game-maison[\w-]*\.(js|css)|v3\/jsc\/jeu-maison\.js|images\/v5\/jeu-maison\.svg|index\.html|app\.js|data-en\.js|search\.js|glossaire\.js|v2\/(fiches[\w-]*|jeu)\.js|v3\/(jeux|jeu-fin[\w-]*|jeu-scene)\.js|docs\/.+)$/;
+  ok(!ch.some(f => /^supabase\//.test(f)) && ch.every(f => /^(game-(cesar|bits)(-en)?\.(js|css)|pro\.js|qa\/[\w-]+\.(mjs|sh))$/.test(f) || MAISON.test(f)), `1 fichiers changés depuis ${BASE} : ${ch.join(', ')} (supabase/ intact, rien d'autre)`);
 }
 {
   const S = ['game-cesar.js', 'game-cesar-en.js', 'game-bits.js', 'game-bits-en.js', 'game-cesar.css', 'game-bits.css'].map(f => [f, rd(f).replace(/\/\*[\s\S]*?\*\//g, '')]);
@@ -346,7 +350,7 @@ if (BASEDIR) {
   const GAMES = [...rd('v3/jeu-fin.js').matchAll(/'(jeu-[a-z-]+)'/g)].map(m => m[1]);
   const R = [...new Set([...AUD, 'accueil', 'comprendre', 'pratiquer', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'outils', 'confidentialite', 'contact', 'mentions-legales', ...GAMES])];
   let mo = 0;
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1, cap = /^jeu-(cesar|bits)$/.test(r) ? .08 : .005;
+  for (const r of R) for (const l of ['fr', 'en']) { if (r === 'jeu-maison') continue; /* fusion phase 6 : nouveau jeu, sans page à 404f7da4 (budget dans qa/p6-maison-check.mjs) */ const b = before(r, l), a = after(r, l), x = a / b - 1, cap = /^jeu-(cesar|bits)$/.test(r) ? .08 : .005;
     if (x > cap) heavy.push(`${r} ${l} +${(x * 100).toFixed(2)} %`); if (!/^jeu-(cesar|bits)$/.test(r)) mo = Math.max(mo, x);
     if (/^(jeu-cesar|jeu-bits|accueil|confidentialite|jeux)$/.test(r)) M.push(`${r} ${l.toUpperCase()} ${b} → ${a} o (${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %)`); }
   ok(R.length >= 50 && !heavy.length, `5 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : Roue de César et Bits à bits ≤ +8 %, autres pages ≤ +0,5 % (hausse la plus forte ailleurs : +${(mo * 100).toFixed(2)} %) par rapport à ${BASE} ${heavy.join(', ')}`);
