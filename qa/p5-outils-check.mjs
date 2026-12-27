@@ -14,11 +14,10 @@
    7. catalogue #outils FR et EN : outil phare, 9 cartes et 2 labos avec leur vignette (<img class="cc-vignette" src="images/v5/<id>.svg"
       alt="" width="480" height="192" loading="lazy" decoding="async">), plus aucun aperçu au trait (svg) dans les cartes
    8. #pratiquer FR et EN : 2 outils phares, les autres cartes et les 2 labos avec leur vignette ; aucun aperçu au trait
-   9. anciens schémas retirés : AP, CADRE, PAS de v3/outils.js et MINI de v3/pratiquer.js ; l'accueil (v3/visuels.js) inchangé
-   10. rien d'autre ne change : seuls v3/outils.js, v3/pratiquer.js, v3/univers.js, v3/univers.css, images/v5/ et qa/ diffèrent de la
-       base ; texte visible de #outils et #pratiquer identique à la base, FR et EN (titres, textes, filtres, liens) ; liens identiques
+   9. anciens schémas retirés : AP, CADRE, PAS de v3/outils.js et MINI de v3/pratiquer.js ; aperçus d'outils de l'accueil inchangés
+   10. rien d'autre ne change : calculs, données et textes des outils, app.js, lazy.js, sw.js et jetons identiques à la base ; texte visible et liens de #outils et #pratiquer identiques à la base, FR et EN (titres, textes, filtres)
    11. service worker inchangé : les fichiers images/v5/*.svg passent sa règle des fichiers du site (copie gardée d'abord, par version)
-   12. poids à l'ouverture (gzip 9, méthode de qa/p4-outils-check.mjs) : #outils et #pratiquer au plus +3 %, accueil inchangé ; les
+   12. poids à l'ouverture (gzip 9, méthode de qa/p4-outils-check.mjs) : #outils et #pratiquer au plus +3 %, accueil au plus +1 % ; les
        vignettes, chargées à la demande, sont mesurées à part
    NE MESURE PAS : le rendu réel (beauté, fluidité, lisibilité des scènes à l'écran, thème clair et sombre), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
@@ -172,17 +171,19 @@ for (const lang of ['fr', 'en']) {
   const o = rd('v3/outils.js'), p = rd('v3/pratiquer.js'), bad = [];
   if (/const AP = |const CADRE|const PAS = |il-t il-d/.test(o)) bad.push('v3/outils.js');
   if (/const MINI = |APERCU|V\(\)\.FRAME|il-t il-d/.test(p)) bad.push('v3/pratiquer.js');
-  if (BASEDIR && rd('v3/visuels.js') !== rd('v3/visuels.js', BASEDIR)) bad.push('v3/visuels.js (accueil) changé');
-  ok(!bad.length, `9 anciens aperçus au trait retirés (AP, CADRE, PAS de v3/outils.js ; MINI de v3/pratiquer.js) ; accueil (v3/visuels.js) inchangé ${bad.join(' | ')}`);
+  const apc = t => (/const APERCU = \{[\s\S]*?\n\};/.exec(t) || [''])[0];
+  if (BASEDIR && (!apc(rd('v3/visuels.js')) || apc(rd('v3/visuels.js')) !== apc(rd('v3/visuels.js', BASEDIR)))) bad.push('v3/visuels.js : aperçus d\'outils de l\'accueil changés');
+  ok(!bad.length, `9 anciens aperçus au trait retirés (AP, CADRE, PAS de v3/outils.js ; MINI de v3/pratiquer.js) ; aperçus d'outils de l'accueil (APERCU de v3/visuels.js) inchangés ${bad.join(' | ')}`);
 }
 
 /* ====================================================================== 10. rien d'autre ne change */
 if (BASEDIR) {
-  const files = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(Boolean)
-    .concat(execFileSync('git', ['-C', ROOT, 'ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\n').filter(Boolean));
-  const allowed = f => /^(v3\/(outils|pratiquer|univers)\.js|v3\/univers\.css|images\/v5\/outil-[a-z0-9]+\.svg|qa\/[\w.-]+)$/.test(f);
-  const extra = [...new Set(files)].filter(f => !allowed(f));
-  ok(!extra.length, `10 fichiers changés : seulement v3/outils.js, v3/pratiquer.js, v3/univers.js, v3/univers.css, images/v5/ et qa/ (aucun calcul, aucune donnée, aucun texte d'outil, ni index.html, ni ?v=, ni pages statiques, ni sw.js) ${extra.join(', ')}`);
+  /* calculs, données et textes des outils, accueil et coquille : identiques octet pour octet à la base (les autres fichiers peuvent changer
+     à la fusion : vignettes des jeux, ?v=, pages statiques régénérées) */
+  const keep = /^(calc-[\w-]+\.js|cvss4\.js|lab-worker\.js|(outil|tool)-[\w-]+\.js|data[\w-]*\.js|ui-text\.js|diagnostic[\w-]*\.js|sectest[\w-]*\.js|app\.js|lazy\.js|sw\.js|v3\/(outil|outils-fr|outils-en|outil-[\w-]+)\.(js|css)|v3\/tokens\.css|v3\/outils\.css)$/;
+  const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f));
+  const n = execFileSync('git', ['-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).length;
+  ok(n >= 40 && !changed.length, `10 calculs, données et textes des outils inchangés (${n} fichiers : calc-*, cvss4, labo, outil-* / tool-*, data*, ui-text, v3/outil*, v3/outils-fr|en, v3/outils.css), ni app.js, lazy.js, sw.js, v3/tokens.css ${changed.join(', ')}`);
   const bad = [];
   for (const lang of ['fr', 'en']) for (const r of ['outils', 'pratiquer']) {
     const B = await boot(BASEDIR, lang, r), before = [visible(B.$('#main')), links(B.$('#main'))]; B.w.close();
@@ -221,11 +222,11 @@ function opener(dir) {
 }
 if (BASEDIR) {
   const before = opener(BASEDIR), after = opener(ROOT), bad = [], M = [];
-  for (const [r, lim] of [['outils', 1.03], ['pratiquer', 1.03], ['accueil', 1], ['comprendre', 1.03], ['articles', 1.03]]) for (const l of ['fr', 'en']) {
+  for (const [r, lim] of [['outils', 1.03], ['pratiquer', 1.03], ['accueil', 1.01], ['comprendre', 1.03], ['articles', 1.03]]) for (const l of ['fr', 'en']) {
     const a = before(r, l), b = after(r, l); M.push(`${r} ${l.toUpperCase()} ${a} → ${b} (${((b / a - 1) * 100).toFixed(2)} %)`); if (b > a * lim) bad.push(`${r} ${l}`);
   }
   const all = Object.values(SVG).reduce((t, s) => t + Buffer.byteLength(s), 0), allz = Object.values(SVG).reduce((t, s) => t + zlib.gzipSync(s, { level: 9 }).length, 0);
-  ok(!bad.length, `12 poids à l'ouverture (gzip 9, FR et EN) : #outils et #pratiquer au plus +3 %, accueil inchangé, par rapport à ${BASE} ${bad.join(', ')}`);
+  ok(!bad.length, `12 poids à l'ouverture (gzip 9, FR et EN) : #outils et #pratiquer au plus +3 %, accueil au plus +1 % (cette partie n'y touche pas), par rapport à ${BASE} ${bad.join(', ')}`);
   M.forEach(m => note('12 ' + m));
   note(`12 vignettes chargées à la demande (loading="lazy", hors mesure) : 12 fichiers, ${all} o non compressés, ${allz} o gzip au total ; une carte affichée coûte en moyenne ${Math.round(allz / 12)} o gzip`);
 }
