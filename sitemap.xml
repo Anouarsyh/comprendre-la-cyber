@@ -696,6 +696,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-crise/"/>
   </url>
   <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-maison/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-maison/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-maison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-maison/"/>
+  </url>
+  <url>
+    <loc>https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-maison/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-maison/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/jeu-maison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/jeu-maison/"/>
+  </url>
+  <url>
     <loc>https://anouarsyh.github.io/comprendre-la-cyber/fr/glossaire/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://anouarsyh.github.io/comprendre-la-cyber/fr/glossaire/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://anouarsyh.github.io/comprendre-la-cyber/en/glossaire/"/>
