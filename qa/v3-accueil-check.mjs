@@ -211,8 +211,8 @@ for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'pratiquer'), { $, $$, w } = B, CY = w.CY;
   ok(B.d.documentElement.dataset.univers === 'pratiquer' && $('#main .cc-u-bandeau [data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 */ && $$('#main .cc-u-bandeau nav a.cc-filtre').length === 3, `4 ${lang} bandeau : « ${txt($('#main h1'))} », 3 accès (phase 3 : Outils, Labos, Jeux) (${$$('#main .cc-u-bandeau nav.cc-filtres a').map(txt).join(', ')})`);
   const ph = $$('#p-outils .cc-u-phares > li'), gr = $$('#p-outils .cc-u-grille > li');
-  ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu svg')), `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
-  ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu svg.cc-ill') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
+  ok(ph.map(li => li.dataset.id).join() === 'outil-vulns,outil-hygiene' && ph.every(li => li.querySelector('.cc-card-outil__apercu :is(svg, img.cc-vignette)')) /* phase 5 : vignette animée images/v5/ */, `4 ${lang} outils phares mis en avant : ${ph.map(li => txt(li.querySelector('h3'))).join(' · ')}`);
+  ok(gr.length >= 6 && gr.every(li => li.querySelector('.cc-card-outil__apercu :is(svg.cc-ill, img.cc-vignette[alt=""])') && !SIM.includes(li.dataset.id)), `4 ${lang} autres outils : ${gr.length} cartes avec un aperçu de résultat redessiné`);
   /* phase 3 : « Simulations et labos », « Jeux pédagogiques » (un seul jeu) et « Jeux de détente » remplacés par les Labos et les deux grandes
      entrées de jeux (Divertissement, Jeux de réflexion), chacune avec la liste de ses jeux ; détail : qa/p3-nav-check.mjs, section 8 */
   const labs = $$('#p-labos .cc-u-lignes > li').map(li => li.dataset.id);
