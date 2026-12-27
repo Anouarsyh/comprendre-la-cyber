@@ -162,7 +162,10 @@ for (const lang of ['fr', 'en']) {
   if (pp.length !== 2 || pg.length !== 8 || pl.length !== 2) badP.push(`${pp.length} phares, ${pg.length} cartes, ${pl.length} labos`);
   if (P.$$('#p-outils .cc-card-outil__apercu svg, #p-labos svg.cc-ill').length) badP.push('aperçu au trait restant');
   ok(!badP.length, `8 ${lang} #pratiquer : 2 outils phares, 8 cartes et 2 labos avec leur vignette animée, aucun aperçu au trait ${badP.join(' | ')}`);
-  SNAP['pratiquer-' + lang] = [visible(P.$('#main')), links(P.$('#main'))];
+  /* phase 6 : #pratiquer gagne la carte de Ma maison numérique et ses comptes (9 jeux de réflexion) ; retirés, le reste doit être identique (contrôle adapté) */
+  const m6 = P.$('#main').cloneNode(true); m6.querySelectorAll('[data-id="jeu-maison"]').forEach(n => n.remove()); m6.querySelectorAll('a[href="#jeu-maison"]').forEach(a => (a.closest('li') || a).remove());
+  const r6 = x => x.replace(/(Jeux|Games)(\s*)22(?!\d)/g, (m, a, b) => a + b + '21').replace(/(Débutant|Beginner)(\s*)21(?!\d)/g, (m, a, b) => a + b + '20').replace(/(Réseaux et appareils|Networks and devices)(\s*)9(?!\d)/g, (m, a, b) => a + b + '8').replace(/34 contenus sur 34/g, '33 contenus sur 33').replace(/34 of 34 items/g, '33 of 33 items').replace(/(^|[^\d])9 (jeux|games)/g, (m, a, b) => a + '8 ' + b).replace(/neuf situations/g, 'huit situations').replace(/nine cyber situations/g, 'eight cyber situations');
+  SNAP['pratiquer-' + lang] = [r6(visible(m6)), r6(links(m6))];
   ALL_ERR.push(...P.errors); P.w.close();
 }
 
@@ -187,6 +190,9 @@ const unP8 = a => a.replace("const h = isNF ? '' : here_(), parts", "const h = h
   .replace(/<ul class="nf-links">\$\{\[\.\.\.UNIVS\.map[^\n]*?\.join\(''\)\}<\/ul><\/div>`;/, "<ul class=\"nf-links\">${RUBRICS().map(([k, n, d]) => `<li><a href=\"#${k}\"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href=\"#contact\"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;");
 /* phase 9 (en-têtes V3 des pages du site, 27 déc. 2026) : app.js ne change que l'en-tête des pages À propos, Contact, Mentions légales,
    Confidentialité et introuvable (head, page, phead, about, notFound, export de CY.page) ; ces lignes remises comme à b917e541 */
+/* phase 6 (Ma maison numérique, qa/p6-maison-check.mjs) : app.js et data-en.js gagnent seulement la ligne du jeu dans la liste des jeux et le
+   compte « neuf / nine situations » ; ces lignes retirées */
+const unP6 = a => a.replace(/^UI\.fr\.games\.push\(\['jeu-maison'.*\n/m, '').replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-maison'\)\).*\n/m, '').replace('neuf situations cyber', 'huit situations cyber').replace('nine cyber situations', 'eight cyber situations');
 const unP9 = a => { let old; try { old = execFileSync('git', ['-C', ROOT, 'show', 'b917e541:app.js'], { encoding: 'utf8' }).split('\n'); } catch { return a; }
   const P = ['const head = (', 'const phead = (', 'const about = (', 'const notFound = (', '  $, esc, store, t, D, S, fmt, head'], pick = p => old.find(l => l.startsWith(p));
   return a.split('\n').filter(l => !l.startsWith('/* phase 9 : en-tête V3') && !l.startsWith('const page = (')).map((l, i, L) => {
@@ -200,7 +206,9 @@ if (BASEDIR) {
   const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f))
     /* phase 7 (27 déc. 2026) : app.js ne gagne que l'aide CY.couv (couvertures animées des articles et des fiches, images/v5) et son emploi
        dans la sélection de l'accueil ; ces lignes retirées, il doit rester identique octet pour octet à la base */
-    .filter(f => f !== 'app.js' || unP7(unP8(unP9(rd('app.js')))) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:app.js`], { encoding: 'utf8' }));
+    .filter(f => f !== 'app.js' || unP7(unP8(unP9(unP6(rd('app.js'))))) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:app.js`], { encoding: 'utf8' }))
+    /* phase 6 : data-en.js ne gagne que la ligne anglaise de Ma maison numérique et le compte « nine » ; retirés, il doit rester identique */
+    .filter(f => f !== 'data-en.js' || unP6(rd('data-en.js')) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:data-en.js`], { encoding: 'utf8' }));
   const n = execFileSync('git', ['-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).length;
   ok(n >= 40 && !changed.length, `10 calculs, données et textes des outils inchangés (${n} fichiers : calc-*, cvss4, labo, outil-* / tool-*, data*, ui-text, v3/outil*, v3/outils-fr|en, v3/outils.css), ni app.js, lazy.js, sw.js, v3/tokens.css ${changed.join(', ')}`);
   const bad = [];
@@ -208,7 +216,7 @@ if (BASEDIR) {
     /* phase 8 (cohérence) : même libellé « Ouvrir l’outil » / « Open the tool » sur toutes les cartes d'outil, flèche dessinée (ARR) comme sur les cartes de jeu */
     const B = await boot(BASEDIR, lang, r), before = [visible(B.$('#main')).replace(/(Ouvrir|Open)(?: l’outil| the tool)? → ?/g, (m, v) => v === 'Open' ? 'Open the tool ' : 'Ouvrir l’outil '), links(B.$('#main'))]; B.w.close();
     const after = SNAP[r + '-' + lang];
-    if (before[0] !== after[0]) bad.push(`${lang} #${r} texte`);
+    if (before[0] !== after[0]) { bad.push(`${lang} #${r} texte`); let i = 0; while (before[0][i] === after[0][i]) i++; note(`10 ${lang} #${r} : « …${before[0].slice(Math.max(0, i - 60), i + 60)} » / « …${after[0].slice(Math.max(0, i - 60), i + 60)} »`); }
     if (before[1] !== after[1]) bad.push(`${lang} #${r} liens`);
   }
   ok(!bad.length, `10 texte visible et liens de #outils et #pratiquer identiques à ${BASE}, FR et EN (titres, résumés, « Vous obtenez », « Pour », filtres, labos) ${bad.join(' | ')}`);

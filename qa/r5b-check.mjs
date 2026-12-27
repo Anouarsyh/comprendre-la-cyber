@@ -93,7 +93,8 @@ const SKEL = listOf(rd('glossaire.js'));
     const now = Object.fromEntries(qf.map(s => [s, { fr: NEW.QZ.fr[s], en: NEW.QZ.en[s] }]));
     ok(JSON.stringify(now) === JSON.stringify(Q), `1 quiz : questions, réponses et explications identiques à ${BASE} (FR et EN, même ordre)`);
     const T = listOf(og);
-    const back = SKEL.map(([id, links, opt]) => opt ? [id, links, NEW.GL.fr[id], NEW.GL.en[id], opt] : [id, links, NEW.GL.fr[id], NEW.GL.en[id]]);
+    /* phase 6 : les mots correctif et règle 3-2-1 renvoient aussi vers Ma maison numérique (qa/p6-maison-check.mjs) : lien retiré avant comparaison */
+    const back = SKEL.map(([id, links0, opt]) => { const links = links0.filter(l => l !== 'jeu-maison'); return opt ? [id, links, NEW.GL.fr[id], NEW.GL.en[id], opt] : [id, links, NEW.GL.fr[id], NEW.GL.en[id]]; });
     ok(T && JSON.stringify(back) === JSON.stringify(T), `1 glossaire : noms, autres noms, définitions, liens et options identiques à ${BASE} (FR et EN, même ordre)`);
   } else note(`1 historique git absent : textes non comparés à ${BASE}`);
 }
@@ -236,7 +237,7 @@ for (const L of ['fr', 'en']) {
         const a = m.querySelector('article.art'); return a ? sp([...a.children].filter(x => /^(P|H2|OL|UL|BLOCKQUOTE)$/.test(x.tagName)).map(x => x.textContent).join(' ')) : ''; };
       const artSnap = m => JSON.stringify([bodyTxt(m), quizShown(m.ownerDocument)]);
       const glSnap = m => JSON.stringify([sp((m.querySelector('h1') || {}).textContent || ''), sp((m.querySelector('.gl-note') || {}).textContent || ''),
-        [...m.querySelectorAll('.gl-e')].map(e => [e.id, sp(e.querySelector('dt').textContent), sp(e.querySelector('dd > p:not(.c-gl-th)').textContent), sp((e.querySelector('.gl-also') || {}).textContent || ''), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href')).sort()])]);   /* lot 5 de la V3 : liens rangés en « À lire » puis « En pratique » : on compare l'ensemble des liens */
+        [...m.querySelectorAll('.gl-e')].map(e => [e.id, sp(e.querySelector('dt').textContent), sp(e.querySelector('dd > p:not(.c-gl-th)').textContent), sp((e.querySelector('.gl-also') || {}).textContent || ''), [...e.querySelectorAll('.gl-more a')].map(x => x.getAttribute('href')).filter(h => h !== '#jeu-maison' /* phase 6 : lien vers Ma maison numérique (correctif, règle 3-2-1), qa/p6-maison-check.mjs */).sort()])]);   /* lot 5 de la V3 : liens rangés en « À lire » puis « En pratique » : on compare l'ensemble des liens */
       const idxSnap = P => JSON.stringify(P.filter(x => x[0] === 'glossaire' || /^article-/.test(x[0])));
       const snap = async dir => {
         const B = await boot(dir, L), out = [];

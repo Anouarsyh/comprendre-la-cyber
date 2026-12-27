@@ -137,7 +137,7 @@ const mediaBlock = s => { const i = s.indexOf('@media (prefers-reduced-motion:no
   const P5 = fs.readdirSync(DIR).filter(f => /^(outil|jeu)-.*\.svg$/.test(f)), PAL = new Set(P5.flatMap(f => [...rd(path.join('images/v5', f)).matchAll(/#[0-9A-Fa-f]{6}\b/g)].map(m => m[0].toUpperCase())));
   const NEON = /#(8b7bff|22d3ee|2dd4bf|a78bfa|c4b5fd|a5b4fc|fb7185|fbbf24|0b0f2c|151b4d)/i, bad = [];
   for (const [id, s] of Object.entries(SVG)) { const c = [...s.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map(m => m[0].toUpperCase()).filter(x => !PAL.has(x)); if (c.length || NEON.test(s)) bad.push(`${id} ${[...new Set(c)].join(',')}`); }
-  ok(P5.length === 33 && !bad.length, `6 palette des vignettes de la phase 5 (${PAL.size} couleurs de ${P5.length} fichiers : encre, ivoire, bleu, vert, ambre, rouge de v3/tokens.css et leurs nuances de scène) ; aucune couleur néon ${bad.join(' | ')}`);
+  ok(P5.length === 34 /* phase 6 : + images/v5/jeu-maison.svg (qa/p6-maison-check.mjs) */ && !bad.length, `6 palette des vignettes de la phase 5 (${PAL.size} couleurs de ${P5.length} fichiers : encre, ivoire, bleu, vert, ambre, rouge de v3/tokens.css et leurs nuances de scène) ; aucune couleur néon ${bad.join(' | ')}`);
 }
 ALL_ERR.push(...B0.errors); NET.push(...B0.net); B0.w.close();
 
@@ -188,7 +188,11 @@ for (const lang of ['fr', 'en']) {
 /* ====================================================================== 9 et 10. textes, CSP, fichiers protégés */
 if (BASEDIR) {
   const keep = /^(articles\/.*|data[\w-]*\.js|memo-(fr|en)\.js|quiz[\w-]*\.js|glossaire[\w-]*\.js|SOURCES\.md|sources[\w-]*\.md)$/;
-  const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f));
+  /* phase 6 : data-en.js (liste anglaise et compte « nine ») et glossaire.js (lien « En pratique » des mots correctif et règle 3-2-1) gagnent
+     seulement les lignes de Ma maison numérique : ces ajouts retirés, ils doivent rester identiques (contrôle adapté, qa/p6-maison-check.mjs) */
+  const strip6 = (f, t) => f === 'data-en.js' ? t.replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-maison'\)\).*\n/m, '').replace('nine cyber situations', 'eight cyber situations') : f === 'glossaire.js' ? t.replace(/, 'jeu-maison'\]/g, ']') : t;
+  const show = f => { try { return execFileSync('git', ['-C', ROOT, 'show', `${BASE}:${f}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+  const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).filter(f => !(/^(data-en|glossaire)\.js$/.test(f) && show(f) === strip6(f, rd(f))));
   const n = execFileSync('git', ['-C', ROOT, 'ls-files'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).length;
   ok(n >= 40 && !changed.length, `9 textes des articles, sources et données identiques octet pour octet à ${BASE} (${n} fichiers : articles/fr|en, data*, memo-fr|en, quiz*, glossaire*, sources) ${changed.join(', ')}`);
   const csp = h => (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1];
@@ -226,7 +230,10 @@ if (BASEDIR) {
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   const R = [...new Set([...AUD, 'accueil', 'comprendre', 'articles', 'fiches', 'pratiquer', 'outils', 'jeux', 'glossaire', 'debuter', 'aide', ...SLUGS.map(s => 'article-' + s), ...FICHES])];
   let up = 0, down = 0;
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; up = Math.max(up, x); down = Math.min(down, x); if (a > b * 1.005) heavy.push(`${r} ${l} +${(x * 100).toFixed(2)} %`); }
+  /* phase 6 (27 déc. 2026) : Ma maison numérique ajoute ses balises à la demande et sa ligne de app.js (+0,2 % environ) ; cumulé depuis a13fcfac,
+     une page est admise si elle ne grossit pas de plus de 0,5 % par rapport à 404f7da4 (budget de la phase 6, qa/p6-maison-check.mjs § 8) */
+  let P6 = null; try { const d6 = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'p7-p6-')); execFileSync('bash', ['-c', 'git -C "$1" archive 404f7da4 | tar -x -C "$2"', '_', ROOT, d6], { stdio: ['ignore', 'ignore', 'ignore'] }); if (fs.existsSync(path.join(d6, 'index.html'))) { P6 = opener(d6); process.on('exit', () => { try { fs.rmSync(d6, { recursive: true, force: true }); } catch {} }); } } catch {}
+  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; up = Math.max(up, x); down = Math.min(down, x); if (a > b * 1.005 && !(P6 && a <= P6(r, l) * 1.005)) heavy.push(`${r} ${l} +${(x * 100).toFixed(2)} %`); }
   ok(R.length >= 40 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : aucune page plus lourde de plus de 0,5 % que ${BASE} (hausse la plus forte ${(up * 100).toFixed(2)} %, baisse la plus forte ${(down * 100).toFixed(2)} %) ${heavy.join(', ')}`);
   for (const r of ['accueil', 'comprendre', 'articles', 'fiches', 'article-reperer-phishing', 'fiche-compte-pirate', 'glossaire', 'a-propos']) M.push(`${r} ${['fr', 'en'].map(l => { const b = before(r, l), a = after(r, l); return `${l.toUpperCase()} ${b} → ${a} (${((a / b - 1) * 100).toFixed(2)} %)`; }).join(' ; ')}`);
   M.forEach(m => note('11 ' + m));
