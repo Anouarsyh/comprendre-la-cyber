@@ -297,6 +297,15 @@ for (const lang of ['fr', 'en']) {
   ok(!bad.length, `11 générateur des pages statiques : « ${want.fr.join(' », « ')} » / « ${want.en.join(' », « ')} » et libellé du flux comme l'application ${bad.join(' ; ')}`);
 }
 
+/* ====================================================================== 12. titres des pages de jeu = titres des pages d'outil */
+{
+  const J = rd('v2/jeu.css'), O = rd('v3/outil.css');
+  const h2o = (/\.cc-outil \.c-t6-h2 \{[^}]*font: ([^;]+);/.exec(O) || [])[1], h2j = (/\.v2 \.c-g7-s h2 \{[^}]*font: ([^;]+);/.exec(J) || [])[1];
+  const mob = (/@media \(max-width: 767px\) \{([\s\S]*?)\n\}/.exec(J) || [])[1] || '';
+  ok(/\.v2 \.c-g7-h1 \{[^}]*font-size: var\(--fs-h1\)/.test(J) && !!h2o && h2o === h2j && !/c-g7-s h2[^{]*\{[^}]*font-size/.test(mob) && /\.v2 \.c-g7-h1 \{ font-size: var\(--fs-24\); \}/.test(mob),
+    `12 pages de jeu : h1 à la taille des titres V3 (--fs-h1, comme les outils ; 24 px sous 768 px pour garder « Jouer » dans le premier écran, qa/f7-check.mjs), titres de section « Fin de partie » et « Contenus liés » comme ceux des outils (${h2j})`);
+}
+
 /* ====================================================================== 8. poids */
 function opener(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
