@@ -111,7 +111,7 @@ const UIW = {
 };
 const COLL = {};
 for (const lang of ['fr', 'en']) {
-  const B = await boot(lang, 'accueil'), shell = [], hl = [], crumb = [], th = [], leak = [], tpl = [], acts = new Set(), nfp = [];
+  const B = await boot(lang, 'accueil'), shell = [], hl = [], crumb = [], th = [], leak = [], tpl = [], acts = new Set(), nfp = [], latIco = new Map();
   for (const r of ROUTES) {
     await B.go(r);
     const { d, $, $$ } = B, h = r.split('/')[0], html = d.documentElement, u = html.dataset.univers, nf = !!$('#main .nf-links');
@@ -122,6 +122,8 @@ for (const lang of ['fr', 'en']) {
     if ($$('#foot h2').length !== 4 || !$('#foot a[href="#mentions-legales"]') || !$('#foot a[href="#confidentialite"]')) s.push('pied');
     if ($$('#tabbar .cc-barre-bas__l').length !== 5) s.push('barre du bas');
     if (h === 'accueil' ? !!html.dataset.lat : !(html.dataset.lat && $('#lat'))) s.push('barre latérale');
+    /* pictogrammes de la barre latérale : le même dessin pour la même entrée, quelle que soit la page ouverte avant */
+    if (h !== 'accueil') $$('#lat .cc-lat__l a').forEach(a => { const k = a.getAttribute('href'), v = (a.querySelector('svg') || {}).innerHTML || ''; if (!latIco.has(k)) latIco.set(k, new Map()); const m = latIco.get(k); if (!m.has(v)) m.set(v, r); });
     if ($$('#main h1').length !== 1) s.push('h1 ×' + $$('#main h1').length);
     if ($$('#main .cc-ariane').length !== (h === 'accueil' ? 0 : 1)) s.push('fil d\'Ariane ×' + $$('#main .cc-ariane').length);
     if ($('#main .oops')) s.push('erreur d\'affichage');
@@ -163,6 +165,8 @@ for (const lang of ['fr', 'en']) {
     COLL[lang + r] = 1;
   }
   ok(!shell.length && !B.errors.length, `2 ${lang} ${ROUTES.length} routes : barre du haut, évitement, pied de page, barre du bas, barre latérale (hors accueil), un h1, un fil d'Ariane ${shell.slice(0, 5).join(' ; ')} ${B.errors.slice(0, 3).join(' | ')}`);
+  const icoBad = [...latIco].filter(([, m]) => m.size > 1).map(([k, m]) => `${k} (${[...m.values()].join(' ≠ ')})`), icoNone = [...latIco].filter(([k, m]) => !/\/(enquetes|decisions|simulations)$/.test(k) && m.has('')).map(([k]) => k);
+  ok(latIco.size >= 12 && !icoBad.length && !icoNone.length, `2 ${lang} barre latérale : ${latIco.size} entrées, chacune avec le même pictogramme sur toutes les pages ${icoBad.slice(0, 4).join(' ; ')} ${icoNone.join(', ')}`);
   ok(!hl.length, `2 ${lang} univers posé par theme.js = univers final ; bouton d'univers, Aide, barre du bas et barre latérale marqués selon la page ${hl.slice(0, 6).join(' ; ')}`);
   ok(!crumb.length, `2 ${lang} fil d'Ariane : Accueil puis l'univers de la page, la page en dernier (introuvable : Accueil seul) ${crumb.slice(0, 5).join(' ; ')}`);
   ok(!leak.length, `7 ${lang} aucun libellé d'interface de l'autre langue (coque, fil d'Ariane, boutons, cartes, étiquettes, niveaux, attributs) ${leak.slice(0, 6).join(' ; ')}`);
@@ -177,6 +181,21 @@ for (const lang of ['fr', 'en']) {
   ok(!ext.length, `2 ${lang} aucune requête hors du site ${ext.slice(0, 3).join(', ')}`);
   ALL_ERR.push(...B.errors);
   B.w.close();
+}
+
+/* ====================================================================== 2 bis. barre latérale ouverte directement sur différentes pages */
+{
+  /* le menu est dessiné une fois, à la première page qui n'est pas l'accueil : une visite qui arrive par #articles, par un article ou par
+     le glossaire doit voir les mêmes pictogrammes (avant la phase 8, parcours.js, glossaire.js et memo.js les remplaçaient selon la page) */
+  const ENTRY = ['articles', 'article-sauvegarde-rancongiciel', 'debuter', 'glossaire', FICH[0], 'fiches', 'outils', OUT[0], 'jeux-reflexion', JEU[0], 'aide', 'contact'];
+  const seen = new Map(), bad = new Set();
+  for (const r of ENTRY) {
+    const B = await boot('fr', r);
+    for (let i = 0; i < 80 && !B.$('#lat'); i++) await sleep(25);
+    B.$$('#lat .cc-lat__l a').forEach(a => { const k = a.getAttribute('href'), v = (a.querySelector('svg') || {}).innerHTML || ''; if (!seen.has(k)) seen.set(k, [v, r]); else if (seen.get(k)[0] !== v) bad.add(`${k} (${seen.get(k)[1]} ≠ ${r})`); });
+    ALL_ERR.push(...B.errors); B.w.close();
+  }
+  ok(seen.size >= 12 && !bad.size, `2 barre latérale ouverte directement sur ${ENTRY.length} pages (${ENTRY.slice(0, 4).join(', ')}…) : ${seen.size} entrées, mêmes pictogrammes partout ${[...bad].slice(0, 4).join(' ; ')}`);
 }
 
 /* ====================================================================== 3. affichage identique sur toutes les routes */
