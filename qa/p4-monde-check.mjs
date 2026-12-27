@@ -284,7 +284,7 @@ for (const l of ['fr', 'en']) {
     const row = r => ['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)}`).join(', ');
     ok(['fr', 'en'].every(l => after('accueil', l) <= before('accueil', l) + 6144), `8 accueil à l'ouverture ≤ origin/main + 6 Ko : ${row('accueil')}`);
     /* phase 4, outils animés : les pages d'outil ont leur budget, +5 % par rapport à d8a2b9fb, contrôlé par qa/p4-outils-check.mjs (contrôle adapté) */
-    const heavy = []; for (const r of R.slice(1)) for (const l of ['fr', 'en']) if (after(r, l) > before(r, l) * (/^outil-/.test(r) ? 1.05 : 1.02)) heavy.push(`${r} ${l} +${((after(r, l) / before(r, l) - 1) * 100).toFixed(2)} %`);
+    const heavy = []; for (const r of R.slice(1)) for (const l of ['fr', 'en']) if (!/^jeu-/.test(r) /* phase 4, jeux (P4-21) : pages de jeu au plus +12 % par rapport à f2724e52, contrôlé par qa/p4-jeux-check.mjs */ && after(r, l) > before(r, l) * (/^outil-/.test(r) ? 1.05 : 1.02)) heavy.push(`${r} ${l} +${((after(r, l) / before(r, l) - 1) * 100).toFixed(2)} %`);
     ok(!heavy.length, `8 aucune autre page plus lourde de plus de 2 % à l'ouverture (pages d'outil : 5 %, outils animés) (${R.length - 1} routes, FR et EN) ${heavy.join(', ')}`);
     note('8 ' + ['comprendre', 'pratiquer', 'outils', 'jeux'].map(r => `${r} ${row(r)}`).join(' | '));
   }

@@ -251,7 +251,7 @@ for (const lang of ['fr', 'en']) {
     'sectest.js', 'sectest-fr.js', 'sectest-en.js', 'diagnostic.js', 'diagnostic-fr.js', 'diagnostic-en.js', 'tool-email.js', 'tool-email-fr.js', 'tool-email-en.js', 'tool-radiographie.js', 'tool-radiographie-fr.js', 'tool-radiographie-en.js', 'tool-plan.js', 'tool-plan-fr.js', 'tool-plan-en.js',
     'outil-3d.js', 'outil-3d-fr.js', 'outil-3d-en.js', 'outil-hygiene.js', 'outil-recuperation.js', 'anim-outils.js', 'anim-pros.js', 'games.js', 'tests/prio.test.mjs',
     ...fs.readdirSync(ROOT).filter(f => /^(calc-|game-).*\.js$/.test(f))];
-  const F = [...new Set(T)], changed = F.filter(f => { const o = gitShow(BASE, f); return !o || !fs.existsSync(path.join(ROOT, f)) || !o.equals(fs.readFileSync(path.join(ROOT, f))); });
+  const F = [...new Set(T)].filter(f => !['games.js', 'game-lumi.js', 'game-faisceau.js'].includes(f) /* phase 4, jeux (P4-22, P4-23, P4-25) : rendu, niveau bonus et modes en plus, contrôlés par qa/p4-jeux-check.mjs § 8, 12 et 13 */), changed = F.filter(f => { const o = gitShow(BASE, f); return !o || !fs.existsSync(path.join(ROOT, f)) || !o.equals(fs.readFileSync(path.join(ROOT, f))); });
   ok(BASEDIR && !changed.length, `6 calculs identiques octet pour octet à ${BASE} : ${F.length} fichiers (calc-*, CVSS, labo, 12 outils et leurs textes, données, animations d'outil existantes, jeux) ${changed.join(' ')}`);
 }
 
@@ -372,7 +372,7 @@ if (BASEDIR) {
   const before = opener(BASEDIR), after = opener(ROOT), heavy = [], M = [];
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   const R = [...new Set([...AUD, 'comprendre', 'pratiquer', 'jeux-divertissement', 'jeux-reflexion'])];
-  const cap = r => TOOLS.includes(r) ? 1.05 : r === 'accueil' ? 1.01 : 1.03;
+  const cap = r => /^jeu-/.test(r) ? Infinity /* phase 4, jeux (P4-21) : pages de jeu au plus +12 % par rapport à f2724e52, contrôlé par qa/p4-jeux-check.mjs */ : TOOLS.includes(r) ? 1.05 : r === 'accueil' ? 1.01 : 1.03;
   for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l); if (a > b * cap(r)) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`); }
   let mt = 0, mc = 0;
   for (const r of R) for (const l of ['fr', 'en']) { const x = after(r, l) / before(r, l) - 1; if (TOOLS.includes(r)) mt = Math.max(mt, x); else if (r !== 'accueil') mc = Math.max(mc, x); }

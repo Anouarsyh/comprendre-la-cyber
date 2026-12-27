@@ -531,8 +531,8 @@ Retour du propriétaire (26 déc.) : des jeux « plus avancés », un « afficha
 - À la demande : `v3/jeu-fin.js` + feuille (HUD, fin, mise en scène) et textes d'une seule langue, au clic sur « Jouer », au premier geste dans la zone ou à la fin.
 
 ### Tests
-- `qa/p4-jeux-check.mjs` (nouveau, dans `qa/all.sh`) : chargement, écran-titre et Pause sur les 21 jeux (FR et EN), « Jouer », arrêts, mouvement réduit, HUD, écran de fin et record, 67 fichiers identiques, 34 parties fixes rejouées sur `f2724e52` et la branche, vignettes, Lumi (données, parties rejouées, niveau 4 atteignable, brouilleur), Faisceau (parties rejouées), modes et records, mise en scène, aucune requête ni erreur, budget.
-- Adaptés (commentaires « phase 4, jeux ») : `f2` § 13, `p2-jeux` § 6, `p3-nav` § 11, `p3-jeux` § 3 et § 7 (niveau bonus, budget des pages de jeu), `r7` § 2 et § 9 (trois clés de record).
+- `qa/p4-jeux-check.mjs` (nouveau, dans `qa/all.sh`) : chargement, écran-titre et Pause sur les 21 jeux (FR et EN), « Jouer », arrêts, mouvement réduit, HUD, écran de fin et record, 67 fichiers identiques, une trentaine de parties fixes rejouées sur `f2724e52` et la branche, vignettes, Lumi (données, parties rejouées, niveau 4 atteignable, brouilleur), Faisceau (parties rejouées), modes et records, mise en scène, aucune requête ni erreur, budget.
+- Adaptés (commentaires « phase 4, jeux ») : budgets de `f2` § 13, `p2-jeux` § 6, `p3-nav` § 11, `p3-outils` § 8, `p3-jeux` § 7, `v3-outils` § 10, `p4-monde` § 8, `p4-outils` § 12 (les pages de jeu ont le leur) ; fichiers identiques de `p3-jeux` § 0 et `p4-outils` § 6 (trois fichiers de jeu changés, contrôlés par `p4-jeux`) ; `p3-jeux` § 3 (niveau bonus) ; `r7` § 2 et § 9 (trois clés de record).
 
 ### Non vérifié (pas de navigateur)
 Voir P4-26.

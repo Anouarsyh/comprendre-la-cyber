@@ -18,8 +18,12 @@
       langues, même nombre FR / EN), « Jeu suivant » vers le jeu suivant de la catégorie, « Rejouer » gardé ; record battu signalé
       (role="status") quand la clé de record du jeu change, jamais sinon
    8. règles et données intactes : fichiers des 21 jeux, de leurs textes et données identiques octet pour octet à f2724e52 (sauf les
-      fichiers que les priorités 2 et 3 changent, vérifiés à part) ; parties fixes rejouées (graine fixe, mêmes gestes) sur f2724e52 et
-      sur la branche : mêmes scores, mêmes messages, mêmes records
+      fichiers que les priorités 2 et 3 changent, vérifiés aux § 12 et 13) ; parties fixes rejouées (graine fixe, mêmes gestes) sur
+      f2724e52 et sur la branche : mêmes états, scores, messages et records (les choix de mode ajoutés sont hors de l'état comparé)
+   12. Lumi : niveaux 1 à 3 et physique identiques, parties rejouées identiques, niveau 4 atteignable, brouilleur (préavis, frappe,
+       trois terminaux, porte) ; Faisceau : cœur rejoué à l'identique, rendu à 480 et 320 px et en mouvement réduit
+   13. modes en plus (Morpion 4 × 4, Casse-code à 5 chiffres, Mémoire chrono), records à part décrits dans Confidentialité ;
+       mise en scène des parties (transform et opacité seulement, rien en mouvement réduit)
    9. vignettes vivantes des catégories : au survol (souris) ou au focus, la scène du jeu se monte sur la vignette, puis se retire ;
       rien au toucher, rien en mouvement réduit
    10. aucune requête hors du site, aucune erreur JS

@@ -518,7 +518,7 @@ Retour du propriétaire : des jeux « plus avancés », un affichage « plus agr
 
 | Ce qui change | Où | Ce qui reste identique (contrôlé) |
 |---|---|---|
-| Écran-titre animé propre à chaque jeu, « Jouer » qui centre la zone, HUD unifié, écran de fin animé (score qui compte, record battu, bons réflexes, Jeu suivant), vignettes vivantes au survol | 21 jeux (`v3/jeu-scene.js`, `v3/jsc/`, `v3/jeu-fin.js`) | les 67 fichiers des jeux à la priorité 1 ; 34 parties fixes rejouées sur `f2724e52` |
+| Écran-titre animé propre à chaque jeu, « Jouer » qui centre la zone, HUD unifié, écran de fin animé (score qui compte, record battu, bons réflexes, Jeu suivant), vignettes vivantes au survol | 21 jeux (`v3/jeu-scene.js`, `v3/jsc/`, `v3/jeu-fin.js`) | les 67 fichiers des jeux à la priorité 1 ; une trentaine de parties fixes rejouées sur `f2724e52` |
 | Mise en scène : cas qui se retourne, réponse qui glisse ou tremble, case qui réussit, jauges qui glissent | jeux de réflexion et jeux au tour par tour | textes, ordre et contenu des cas |
 | Décor vivant (ciel en dégradé, antennes, câbles, lueur, étincelles) ; niveau bonus « Le brouilleur » (mini-boss, trois terminaux relais, porte de la tour) | Lumi | niveaux 1 à 3, physique, barème, fin du niveau 3 ; parties rejouées à l'identique |
 | Ruban effilé en trois couches, vague annoncée dans l'arène, pare-feu qui se matérialisent, traits épaissis sur petit écran | Faisceau | cœur `make` / `step` ; trois parties de 60 s rejouées |
