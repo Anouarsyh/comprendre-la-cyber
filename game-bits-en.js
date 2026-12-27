@@ -26,15 +26,15 @@ T: {
   nSet:(p, o) => `Set the /${p} mask: whole bytes are already set (255 for the network part, 0 for the host part). In the ${['first', 'second', 'third', 'fourth'][o]} byte, switch on the bits that still belong to the network part.`,
   nMask:(m, ok) => `Mask: ${m}${ok ? ', correct.' : '.'}`,
   nMaskOk:(p, m) => `/${p} mask set: ${m}.`,
-  nQNet:'What is the network address?', nQHosts:'How many usable hosts can this network have?',
+  nQNet:'What is the network address?', nQHosts:'How many host addresses does this network offer?',
   nGood:'Correct.', nBad:r => `Not quite: the right answer is ${r}.`,
-  nExNet:(a, m, n, p, h, b) => `Network address: keep the ${p} bits of the network part and set the ${h} bits of the host part to 0. That is a logical AND between the address and the mask: ${a} AND ${m} = ${n}. The last address of the block, ${b}, is the broadcast address.`,
-  nExHosts:(p, h, t, u, n, b) => `Host part: 32 − ${p} = ${h} bits, so 2 to the power of ${h} = ${t} addresses. Two are taken out, the network address (${n}) and the broadcast address (${b}): ${u} usable hosts.`,
+  nExNet:(a, m, n, p, h, b) => `Network address: keep the ${p} bits of the network part and set the ${h} bits of the host part to 0. That is a logical AND between the address and the mask: ${a} AND ${m} = ${n}. The last address of this network, ${b}, is the broadcast address.`,
+  nExHosts:(p, h, t, u, n, b) => `Host part: 32 − ${p} = ${h} bits, so 2 to the power of ${h} = ${t} addresses. Two are taken out, the network address (${n}) and the broadcast address (${b}): that leaves ${u} usable host addresses.`,
   nPts:p => `+${p} points.`,
   nNext:'Next exercise', nSee:'See the result',
   nEnd:(s, m, rec) => `Series over: ${s} points out of ${m}.${rec ? ' New record!' : ''}`,
   nScope:'Prefixes /8 to /30 only: /31 (a point-to-point link between two devices) and /32 (a single address) follow other rules and are not offered here.',
-  nEdu:'The addresses in this exercise are fictitious and private: they come from the blocks 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, set aside for internal networks (RFC 1918), and point to no machine on the Internet. Reading a prefix helps you understand a firewall rule such as “allow 192.168.10.0/24”.',
+  nEdu:'The addresses in this exercise are fictitious and private: they are drawn at random from the blocks 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, set aside for internal networks (RFC 1918) and not routed on the Internet. Reading a prefix helps you understand a firewall rule such as “allow 192.168.10.0/24”.',
   nKeys:'Keyboard: Tab moves from one bit to the next, Space or Enter flips it; keys 1 to 8 also flip the bits of the byte to set.'
  }
 };

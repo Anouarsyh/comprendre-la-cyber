@@ -5,7 +5,7 @@ if (!window.CY) return;
 CY.MSX = CY.MSX || {};
 CY.MSX.en = {
  T: {t: 'My digital home', l: 'Six rooms, fifteen settings to fix: tap a device, pick the right setting out of three, and the room lights up. Each good move is explained in one sentence.',
-  ent: 'Welcome to an ordinary home: an internet box, a TV, a smart speaker, the family computer, a tablet, a camera, a printer… Each device still has a risky setting. A room lights up once all its settings are fixed.',
+  ent: 'Welcome to an ordinary home: an internet box (the router), a TV, a smart speaker, the family computer, a tablet, a camera, a printer… Each device still has a risky setting. A room lights up once all its settings are fixed.',
   go: 'Start the tour', note: 'Keyboard: Tab to move from one device to the next, Enter to open it, then keys 1, 2 and 3 to choose. The list of rooms, below the house, gives the same settings as text.',
   plan: 'Plan of the home: tap a device to see its setting', liste: 'The rooms and their settings', hud: 'Your tour',
   n: 'Settings', p: 'Rooms lit', sc: 'Score', tm: 'Time', rec: 'Best', none: '—',
@@ -25,16 +25,16 @@ CY.MSX.en = {
  S: {
   E1: ['Admin password', 'The box’s settings page still opens with the original password.',
    ['Replace it with a long, unique password, different from the Wi-Fi one', 'Keep it: it is printed under the box, easy to find', 'Use the same as the Wi-Fi password, so there is only one to remember'],
-   'Original passwords are often known to scammers, and the box’s one opens all its settings: it must be long, unique and different from the Wi-Fi key.'],
+   'Original passwords are often known to attackers, and the box’s one opens all its settings: it must be long, unique and different from the Wi-Fi key.'],
   E2: ['Remote administration', 'The box’s settings can be reached from the internet, although nobody uses this.',
    ['Turn it off as long as it is not needed', 'Leave it on, just in case', 'Keep it and write its password on the box'],
-   'When on, remote administration exposes the box’s settings page on the internet: turned off, that way in disappears.'],
+   'When on, remote administration exposes the box’s settings page on the internet: turned off, that way in is closed.'],
   E3: ['Guest Wi-Fi', 'Every visitor is given the password of the home’s main Wi-Fi.',
    ['Create a separate Wi-Fi network for guests', 'Remove the Wi-Fi password to keep things simple', 'Keep giving the main password to everyone'],
    'On a separate network, guests get internet access without being able to reach the devices in the home.'],
   S1: ['Microphone and recordings', 'The speaker listens all the time and keeps a history of your requests.',
    ['Mute the microphone when you do not want to be heard, and clean up the history', 'Hide it behind the sofa so it is forgotten', 'Never open the history: it is all automatic'],
-   'A muted microphone records nothing, and the history can be checked and cleared from the user account; keep the speaker in plain sight and tell your guests.'],
+   'Muting the microphone stops you being listened to when you do not want to be, and the history can be checked and cleared from the user account; keep the speaker in plain sight and tell your guests.'],
   S2: ['Installing apps', 'A website offers a “free” movie app to install on the TV.',
    ['Install apps only from the TV’s official store', 'Install the file offered by the website', 'Install the app received through a link in a message'],
    'A file from elsewhere can hide malicious software: install only from the device’s official store.'],
@@ -55,19 +55,19 @@ CY.MSX.en = {
    'Each permission opens access to data: grant only what is needed, and review them from time to time.'],
   K1: ['Camera password', 'The camera still works with the password it came with.',
    ['Replace it with a unique, strong password', 'Keep it: nobody knows about this camera', 'Remove the password'],
-   'An original password may be known to scammers or shared with other devices: change it as soon as you set the camera up.'],
+   'An original password may be known to attackers or shared with other devices: change it as soon as you set the camera up.'],
   K2: ['What the camera films', 'The camera points at the window and the street.',
    ['Film only your own home, and tell the people who work there', 'Film the street to keep an eye on the car', 'Film the childminder all day long without saying so'],
-   'At home, you film only your own home, never the street or the neighbours, and anyone employed in the home must be told.'],
+   'At home, you film only the inside of your own property, never the street or the neighbours’ homes; anyone employed in the home must be told and must not be filmed all the time.'],
   K3: ['Plug network', 'The smart plug shares the main Wi-Fi with the family computer.',
    ['Move it to the guest network or a network kept for connected objects', 'Leave it on the main network: it is only a plug', 'Give it the box’s admin password'],
-   'Connected objects can have flaws: on a separate network, they give no way into the other devices in the home.'],
+   'Connected objects can have flaws: on a separate network, they stay isolated from the other devices in the home.'],
   L1: ['Update', 'The printer has been showing a pending update for months.',
    ['Install it, and turn on automatic updates if the printer allows it', 'Ignore it: it is only a printer', 'Download a patch received through a link in an email'],
    'A connected printer is a device like any other: its updates fix flaws, and they come only from the device itself or the maker’s official website.'],
   L2: ['Backups', 'The backup drive stays plugged into the computer day and night.',
    ['Unplug it after each backup, and check now and then that you can restore a file', 'Leave it plugged in so it is always up to date', 'Keep a single copy, on the computer itself'],
-   'Ransomware that hits the computer can also destroy a backup left plugged in: unplugged, the drive stays intact.']
+   'Ransomware that hits the computer can also destroy a backup left plugged in: unplugged, the drive stays out of its reach.']
  }
 };
 })();

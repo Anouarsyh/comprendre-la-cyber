@@ -76,13 +76,14 @@ const nrm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUp
 const shf = (s, k) => s.replace(/[A-Z]/g, c => AZ[md(AZ.indexOf(c) + k)]);
 const grab = s => [...s.matchAll(/^\s+'([^']+)',?$/gm)].map(m => m[1]);
 const MSGS = { fr: grab(rd('game-cesar.js').split('MSG = {')[1].split(']')[0]).map(nrm), en: grab(rd('game-cesar-en.js').split('MSG:')[1]).map(nrm) };
-/* table source recopiée telle que publiée (Wikipédia en anglais, « Letter frequency », tableau des autres langues, consulté le 27 déc. 2026) :
-   anglais = R. Lewand, Cryptological Mathematics (2000) ; français = corpus de Thomas Tempé, lettres accentuées à part */
+/* tables sources recopiées telles que publiées (consultées le 27 déc. 2026) : anglais = valeurs attribuées à R. Lewand, Cryptological Mathematics (2000),
+   page Wikipédia en anglais « Letter frequency » ; français = Stefan Trost, « Alphabet and Character Frequency: French » (sttmedia.com), lettres accentuées
+   à part (ç et ï publiés « < 0,01 » : comptés 0). Relecture CISO du 27 déc. 2026 : la colonne française de Wikipédia n'était rattachée à aucune source vérifiable. */
 const SRC_EN = { a: 8.167, b: 1.492, c: 2.782, d: 4.253, e: 12.702, f: 2.228, g: 2.015, h: 6.094, i: 6.966, j: 0.153, k: 0.772, l: 4.025, m: 2.406, n: 6.749, o: 7.507, p: 1.929, q: 0.095, r: 5.987, s: 6.327, t: 9.056, u: 2.758, v: 0.978, w: 2.360, x: 0.150, y: 1.974, z: 0.074 };
-const SRC_FR = { a: 7.636, b: 0.901, c: 3.260, d: 3.669, e: 14.715, f: 1.066, g: 0.866, h: 0.937, i: 7.529, j: 0.813, k: 0.074, l: 5.456, m: 2.968, n: 7.095, o: 5.796, p: 2.521, q: 1.362, r: 6.693, s: 7.948, t: 7.244, u: 6.311, v: 1.838, w: 0.049, x: 0.427, y: 0.708, z: 0.326,
-  'à': 0.486, 'â': 0.051, 'œ': 0.018, 'ç': 0.085, 'è': 0.271, 'é': 1.504, 'ê': 0.218, 'ë': 0.008, 'î': 0.045, 'ï': 0.005, 'ô': 0.023, 'ù': 0.058, 'û': 0.060 };
+const SRC_FR = { a: 8.13, b: 0.93, c: 3.15, d: 3.55, e: 15.10, f: 0.96, g: 0.97, h: 1.08, i: 6.94, j: 0.71, k: 0.16, l: 5.68, m: 3.23, n: 6.42, o: 5.27, p: 3.03, q: 0.89, r: 6.43, s: 7.91, t: 7.11, u: 6.05, v: 1.83, w: 0.04, x: 0.42, y: 0.19, z: 0.21,
+  'â': 0.03, 'à': 0.54, 'ç': 0, 'ê': 0.24, 'é': 2.13, 'è': 0.35, 'ë': 0.01, 'î': 0.03, 'ï': 0, 'ô': 0.07, 'œ': 0.01, 'û': 0.05, 'ü': 0.02, 'ù': 0.02 };
 const fold = t => { const o = new Array(26).fill(0); for (const [k, v] of Object.entries(t)) { const b = nrm(k); if (b.length === 1 && AZ.includes(b)) o[AZ.indexOf(b)] += v; } return o; };   /* œ ne se ramène à aucune lettre : laissé de côté, comme dans le jeu */
-const to100 = a => { const t = a.reduce((s, x) => s + x, 0); return a.map(x => 100 * x / t); };   /* la colonne française publiée totalise 101,04 % : chaque langue est ramenée à 100 % */
+const to100 = a => { const t = a.reduce((s, x) => s + x, 0); return a.map(x => 100 * x / t); };   /* la liste française publiée totalise 99,89 % (arrondis) : chaque langue est ramenée à 100 % */
 const REFT = { fr: to100(fold(SRC_FR)), en: to100(fold(SRC_EN)) };
 const fmt1 = (v, l) => v > 0 && v < 0.05 ? null : v.toLocaleString(l === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const cnt = s => { const c = new Array(26).fill(0); for (const ch of s) if (AZ.includes(ch)) c[AZ.indexOf(ch)]++; return c; };
@@ -156,7 +157,7 @@ if (BASEDIR) {
 }
 
 /* ====================================================================== 2. histogramme de César */
-const SRCLINE = { fr: /corpus de Thomas Tempé[\s\S]*R\. Lewand, Cryptological Mathematics \(2000\)[\s\S]*consultée le 27 décembre 2026/, en: /R\. Lewand, Cryptological Mathematics \(2000\)[\s\S]*Thomas Tempé[\s\S]*consulted on 27 December 2026/ };
+const SRCLINE = { fr: /Stefan Trost, « Alphabet and Character Frequency: French »[\s\S]*R\. Lewand, Cryptological Mathematics \(2000\)[\s\S]*consultées le 27 décembre 2026/, en: /R\. Lewand, Cryptological Mathematics \(2000\)[\s\S]*Stefan Trost, “Alphabet and Character Frequency: French”[\s\S]*consulted on 27 December 2026/ };
 for (const [lang, seed, reduce] of [['fr', 5, false], ['en', 8, false], ['fr', 13, true], ['en', 2, true]]) {
   const { B, bad: rb } = await cesarRound(ROOT, lang, seed, { reduce, keep: true }), w = B && B.w, bad = rb ? [rb] : [];
   if (!B) { ok(false, `2 ${lang} manche non jouée ${rb}`); continue; }
@@ -217,7 +218,7 @@ for (const [lang, seed, reduce] of [['fr', 5, false], ['en', 8, false], ['fr', 1
 }
 {
   const css = rd('game-cesar.css'), rm = (/@media \(prefers-reduced-motion:reduce\)\{([^}]*)\}/.exec(css) || [])[1] || '', anim = (/@media \(prefers-reduced-motion:no-preference\)\{([\s\S]*?)\n\}/.exec(css) || [])[1] || '';
-  ok(/\.cz-fq-bars i/.test(rm) && /transition:none/.test(rm) && /transition:transform/.test(anim) && !/transition:(?!transform)[a-z-]+ \./.test(anim) && REFT.fr.indexOf(Math.max(...REFT.fr)) === 4 && REFT.en.indexOf(Math.max(...REFT.en)) === 4 && /to100\(\[8\.173, 0\.901, 3\.345/.test(rd('game-cesar.js')),
+  ok(/\.cz-fq-bars i/.test(rm) && /transition:none/.test(rm) && /transition:transform/.test(anim) && !/transition:(?!transform)[a-z-]+ \./.test(anim) && REFT.fr.indexOf(Math.max(...REFT.fr)) === 4 && REFT.en.indexOf(Math.max(...REFT.en)) === 4 && /to100\(\[8\.70, 0\.93, 3\.15/.test(rd('game-cesar.js')),
     `2 feuille : barres animées en transform seulement, aucune transition en mouvement réduit ; références : E en tête en français (${REFT.fr[4].toFixed(3)} %) et en anglais (${REFT.en[4].toFixed(3)} %), après regroupement des accents et retour à 100 %`);
 }
 

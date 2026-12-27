@@ -50,7 +50,7 @@ const T = {
   and:' et ',
   fqTab:'Voir les chiffres en tableau', fqCap:n => `Fréquence de chaque lettre, en pourcentage : message de ${n} lettres, et français courant.`,
   fqCols:['Lettre', 'Message chiffré', 'Message lu', 'Français courant'], fqLow:'moins de 0,1',
-  fqSrc:'Fréquences de référence : français, corpus de Thomas Tempé (lettres accentuées regroupées avec leur lettre de base, total ramené à 100 %) ; anglais, R. Lewand, Cryptological Mathematics (2000). Valeurs reprises de la page « Letter frequency » de Wikipédia en anglais, consultée le 27 décembre 2026.'
+  fqSrc:'Fréquences de référence : français, Stefan Trost, « Alphabet and Character Frequency: French », sttmedia.com (texte de 2 182 037 caractères, genres littéraires variés ; lettres accentuées regroupées avec leur lettre de base, total ramené à 100 %) ; anglais, valeurs attribuées à R. Lewand, Cryptological Mathematics (2000), reprises de la page « Letter frequency » de Wikipédia en anglais. Pages consultées le 27 décembre 2026.'
  },
  get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.T || this.fr; }
 };
@@ -76,13 +76,14 @@ const MSG = {
  get en(){ const x = CY.ENG && CY.ENG.cesar; return x && x.MSG || this.fr; }
 };
 /* Reference letter frequencies, A to Z, in percent (phase 6, sources in the visible line fqSrc and in the CISO review file):
-   English: R. Lewand, Cryptological Mathematics (MAA, 2000), as tabled on Wikipedia "Letter frequency" (consulted 27 Dec 2026);
-   French: corpus of Thomas Tempé, same Wikipedia table, accented letters added to their base letter (é è ê ë → E, à â → A, ç → C,
-   î ï → I, ô → O, ù û → U ; œ left out), as the game itself drops accents before encrypting; each list is then scaled to a total of 100 %. */
-/* The published French column adds up to 101.04 % (a to z 98.208, accented letters 2.832): once grouped, each language is scaled to 100 %. */
+   English: values credited to R. Lewand, Cryptological Mathematics (MAA, 2000), as tabled on Wikipedia "Letter frequency" (consulted 27 Dec 2026);
+   French (CISO review, 27 Dec 2026): Stefan Trost, "Alphabet and Character Frequency: French" (sttmedia.com)
+   (consulted 27 Dec 2026), accented letters added to their base letter (â à → A, ç → C, é è ê ë → E, î ï → I, ô → O, û ü ù → U ; œ left out;
+   ç and ï are published as "< 0.01" and counted as 0), as the game itself drops accents before encrypting. */
+/* The published French list adds up to 99.89 % (rounding): once grouped, each language is scaled to 100 %. */
 const to100 = a => { const t = a.reduce((s, x) => s + x, 0); return a.map(x => 100 * x / t); };
 const REF = {
- fr: to100([8.173, 0.901, 3.345, 3.669, 16.716, 1.066, 0.866, 0.937, 7.579, 0.813, 0.074, 5.456, 2.968, 7.095, 5.819, 2.521, 1.362, 6.693, 7.948, 7.244, 6.429, 1.838, 0.049, 0.427, 0.708, 0.326]),
+ fr: to100([8.70, 0.93, 3.15, 3.55, 17.83, 0.96, 0.97, 1.08, 6.97, 0.71, 0.16, 5.68, 3.23, 6.42, 5.34, 3.03, 0.89, 6.43, 7.91, 7.11, 6.14, 1.83, 0.04, 0.42, 0.19, 0.21]),
  en: to100([8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772, 4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978, 2.360, 0.150, 1.974, 0.074])
 };
 const g = k => T[L()][k];

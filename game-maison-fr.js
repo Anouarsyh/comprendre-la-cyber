@@ -26,16 +26,16 @@ CY.MSX.fr = {
  S: {
   E1: ['Mot de passe d’administration', 'La page de réglage de la box s’ouvre encore avec le mot de passe d’origine.',
    ['Le remplacer par un mot de passe long et unique, différent de celui du Wi-Fi', 'Le garder : il est imprimé sous la box, on le retrouve facilement', 'Mettre le même que celui du Wi-Fi, pour n’en retenir qu’un'],
-   'Les mots de passe d’origine sont souvent connus des escrocs, et celui de la box ouvre tous ses réglages : il doit être long, unique et différent de la clé Wi-Fi.'],
+   'Les mots de passe d’origine sont souvent connus des cybercriminels, et celui de la box ouvre tous ses réglages : il doit être long, unique et différent de la clé Wi-Fi.'],
   E2: ['Administration à distance', 'Les réglages de la box sont accessibles depuis Internet, alors que personne ne s’en sert.',
    ['La désactiver tant qu’on n’en a pas besoin', 'La laisser activée, au cas où', 'La garder et noter son mot de passe sur la box'],
-   'Activée, l’administration à distance expose la page de réglage de la box sur Internet : désactivée, cette porte d’entrée disparaît.'],
+   'Activée, l’administration à distance expose la page de réglage de la box sur Internet : désactivée, cette porte d’entrée se referme.'],
   E3: ['Wi-Fi des invités', 'Chaque visiteur reçoit le mot de passe du Wi-Fi principal de la maison.',
    ['Créer un réseau Wi-Fi séparé pour les invités', 'Retirer le mot de passe du Wi-Fi pour simplifier', 'Continuer à donner le mot de passe principal à tout le monde'],
    'Sur un réseau à part, les invités ont Internet sans pouvoir atteindre les appareils de la maison.'],
   S1: ['Micro et enregistrements', 'L’enceinte écoute en permanence et garde l’historique de vos demandes.',
    ['Couper le micro quand on ne veut pas être écouté, et faire le tri dans l’historique', 'La cacher derrière le canapé pour qu’on l’oublie', 'Ne jamais ouvrir l’historique : tout est automatique'],
-   'Un micro coupé n’enregistre rien, et l’historique se vérifie et se vide depuis l’espace utilisateur ; laissez l’enceinte bien visible et prévenez vos invités.'],
+   'Couper le micro évite d’être écouté quand on ne le souhaite pas, et l’historique se vérifie et se vide depuis l’espace utilisateur ; laissez l’enceinte bien visible et prévenez vos invités.'],
   S2: ['Installation des applis', 'Un site propose une appli de films « gratuits » à installer sur la télévision.',
    ['N’installer des applis que depuis la boutique officielle de la télévision', 'Installer le fichier proposé par le site', 'Installer l’appli reçue par un lien dans un message'],
    'Un fichier venu d’ailleurs peut cacher un programme malveillant : on n’installe que depuis la boutique officielle de l’appareil.'],
@@ -56,19 +56,19 @@ CY.MSX.fr = {
    'Chaque autorisation ouvre l’accès à des données : on accorde le strict nécessaire, et on refait le point de temps en temps.'],
   K1: ['Mot de passe de la caméra', 'La caméra fonctionne encore avec le mot de passe livré d’origine.',
    ['Le remplacer par un mot de passe unique et robuste', 'Le garder : personne ne connaît cette caméra', 'Supprimer le mot de passe'],
-   'Un mot de passe d’origine peut être connu des escrocs ou partagé par d’autres appareils : changez-le dès l’installation.'],
+   'Un mot de passe d’origine peut être connu des cybercriminels ou commun à d’autres appareils : changez-le dès l’installation.'],
   K2: ['Ce que filme la caméra', 'La caméra est tournée vers la fenêtre et la rue.',
    ['Ne filmer que chez soi, et prévenir les personnes qui travaillent à la maison', 'Filmer la rue pour surveiller la voiture', 'Filmer en continu la personne qui garde les enfants, sans le lui dire'],
-   'Chez soi, on ne filme que son propre logement, jamais la voie publique ni les voisins, et une personne employée à la maison doit en être informée.'],
+   'Chez soi, on ne filme que l’intérieur de sa propriété, jamais la voie publique ni chez les voisins ; une personne employée à la maison doit en être informée et ne pas être filmée en permanence.'],
   K3: ['Réseau de la prise', 'La prise connectée partage le Wi-Fi principal avec l’ordinateur familial.',
    ['La placer sur le réseau invité ou un réseau réservé aux objets connectés', 'La laisser sur le réseau principal : ce n’est qu’une prise', 'Lui donner le mot de passe d’administration de la box'],
-   'Les objets connectés peuvent avoir des failles : sur un réseau à part, ils ne donnent pas accès aux autres appareils de la maison.'],
+   'Les objets connectés peuvent avoir des failles : sur un réseau à part, ils restent isolés des autres appareils de la maison.'],
   L1: ['Mise à jour', 'L’imprimante affiche depuis des mois une mise à jour en attente.',
    ['L’installer, et activer les mises à jour automatiques si l’imprimante le permet', 'L’ignorer : ce n’est qu’une imprimante', 'Télécharger un correctif reçu par un lien dans un e-mail'],
    'Une imprimante connectée est un appareil comme un autre : ses mises à jour corrigent des failles, et elles se prennent seulement depuis l’appareil ou le site officiel du fabricant.'],
   L2: ['Sauvegardes', 'Le disque de sauvegarde reste branché à l’ordinateur jour et nuit.',
    ['Le débrancher après chaque sauvegarde, et vérifier de temps en temps qu’on sait restaurer un fichier', 'Le laisser branché pour qu’il soit toujours à jour', 'Garder une seule copie, sur l’ordinateur lui-même'],
-   'Un rançongiciel qui touche l’ordinateur peut aussi détruire une sauvegarde restée branchée : débranché, le disque reste intact.']
+   'Un rançongiciel qui touche l’ordinateur peut aussi détruire une sauvegarde restée branchée : débranché, le disque reste hors de sa portée.']
  }
 };
 })();

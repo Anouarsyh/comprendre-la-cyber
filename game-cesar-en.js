@@ -34,7 +34,7 @@ T: {
   and:' and ',
   fqTab:'See the figures as a table', fqCap:n => `Frequency of each letter, in percent: message of ${n} letters, and everyday English.`,
   fqCols:['Letter', 'Encrypted message', 'Message read', 'Everyday English'], fqLow:'under 0.1',
-  fqSrc:'Reference frequencies: English, R. Lewand, Cryptological Mathematics (2000); French, corpus by Thomas Tempé (accented letters counted with their base letter, total scaled to 100 %). Values taken from the English Wikipedia page “Letter frequency”, consulted on 27 December 2026.'
+  fqSrc:'Reference frequencies: English, values credited to R. Lewand, Cryptological Mathematics (2000), as given on the English Wikipedia page “Letter frequency”; French, Stefan Trost, “Alphabet and Character Frequency: French”, sttmedia.com (a text of 2,182,037 characters from various literary genres; accented letters counted with their base letter, total scaled to 100 %). Pages consulted on 27 December 2026.'
  },
 MSG: [
   'A long passphrase beats a clever password',
