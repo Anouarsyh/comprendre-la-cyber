@@ -4,18 +4,18 @@
 :is(.co-l,.lg-sum)>li{min-width:0;padding:var(--space-5);border:1px solid var(--divider);border-radius:var(--radius);background:var(--surface)}
 :is(.co-l,.lg-sum) .ico{margin:0;background:var(--surface-elevated)}
 .pc-v a{overflow-wrap:anywhere}
-.co-tips,.lg-body,.gl-note,.mm-how{max-width:var(--measure)}
+.co-tips,.lg-body{max-width:var(--measure)}
 .co-tips ol{margin:0;padding-left:1.2em}
 .pro-mail{display:grid;gap:8px;justify-items:start}
 .pm-show .i{width:18px;height:18px}
 .pm-out{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .pm-out[hidden],.pm-h[hidden]{display:none}
 .pm-addr{display:inline-flex;align-items:center;min-height:44px;font-weight:600;overflow-wrap:anywhere}
-.pm-h,.pm-st,.lg-sum p,.lg-note,.mm-how,.gl-note{margin:0;font-size:var(--fs-small);color:var(--text-secondary)}
+.pm-h,.pm-st,.lg-sum p,.lg-note{margin:0;font-size:var(--fs-small);color:var(--text-secondary)}
 .pm-st{color:var(--success)}
 .pm-st:empty{display:none}
 .lg-mail p{margin:0 0 6px}
-.lg-upd,.gl-count{margin:0 0 var(--space-6);font:500 13px var(--font-lab);color:var(--text-secondary)}
+.lg-upd{margin:0 0 var(--space-6);font:500 13px var(--font-lab);color:var(--text-secondary)}
 .lg-g{display:grid;gap:var(--space-5)}
 .lg-toc{font-size:var(--fs-small)}
 .lg-toc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--divider)}
@@ -41,12 +41,4 @@
 .pk-ask{flex-basis:100%;margin:0;font-size:var(--fs-small)}
 @media(max-width:720px){.pk-t td:first-child{white-space:normal}.pk-t code{overflow-wrap:anywhere}}
 @media(max-width:600px){.pk .scroll-x{overflow:visible}.pk-t.stack td{padding:3px 0;padding-inline-start:8em;border:0}}
-@media screen{
-:root .kicker{font-family:var(--font-lab)}
-:root:not([data-theme=terminal]) .kicker{font-size:var(--fs-lab);letter-spacing:.01em;text-transform:none}
-:root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic){padding:0;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--bg2)}
-:root:not([data-theme=terminal]) :is(.cover,.art-cover,.ph-pic) img{border-radius:0;box-shadow:none;filter:saturate(.45) sepia(.18)}
-.more[href="#articles"]{--o:var(--orient-comprendre)}
-.more[href="#articles"]{color:var(--o);background-image:linear-gradient(var(--o),var(--o))}
-}
 @media print{.pc-check,.pc-side,.pc-mark{display:none!important}.pc-step{break-inside:avoid}}

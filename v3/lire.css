@@ -300,6 +300,7 @@
 .v3 .cc-az__vide { color: var(--text-3); opacity: .55; }
 .v3 .c-gl-n { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
 .v3 .cc-gl__corps { display: grid; gap: var(--sp-6); padding-block-start: var(--sp-5); }
+.v3 .cc-gl__corps .cc-u-vide { margin-block-start: var(--sp-3); padding: var(--sp-3); border: var(--trait) dashed var(--line-strong); border-radius: var(--r-surface); color: var(--text-2); }
 .v3 .cc-gl__g { display: grid; gap: var(--sp-2); scroll-margin-block-start: calc(var(--h-topbar) + 176px); }
 .v3 .cc-gl__g > h2 { padding-block-end: var(--sp-1); border-block-end: var(--trait-fort) solid var(--text); font-size: var(--fs-h1); line-height: 1; }
 .v3 .cc-gl__g > h2:focus { outline: none; }

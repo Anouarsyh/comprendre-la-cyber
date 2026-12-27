@@ -269,6 +269,19 @@ for (const lang of ['fr', 'en']) {
   ok(!st.length, `9 pages statiques des ${ARTS.length} articles : couverture présente (même feuille v3/lire.css) ${st.join(', ')}`);
 }
 
+/* ====================================================================== 10. feuilles chargées à la demande : pas de style qui dépend des pages déjà vues */
+{
+  /* une feuille chargée pour une page reste dans le document : pro.css (Contact, Mentions, Confidentialité) gardait un bloc d'avant
+     la V3 (« :root .kicker », couvertures sépia, liens .more) et des règles de fiches et du glossaire, qui changeaient l'étiquette du quiz,
+     des outils et des jeux après une visite de ces pages. Elle ne doit plus viser que les classes que pro.js écrit (impression à part). */
+  const css = rd('pro.css').replace(/@media print\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, ''), js = rd('pro.js');
+  const cls = [...new Set([...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.([a-z][\w-]*)(?![\w-]*\()/gi)].map(m => m[1]))].filter(k => !/^(css|js)$/.test(k));
+  const foreign = cls.filter(k => !js.includes(k));
+  ok(cls.length > 20 && !foreign.length && !/:root\s*(:not\([^)]*\)\s*)?\.kicker|\.more\[|ph-pic|art-cover/.test(css), `10 pro.css : ${cls.length} classes, toutes écrites par pro.js (plus de règle globale ni de fiche ou de glossaire) ${foreign.join(', ')}`);
+  /* état vide du glossaire : même encadré que dans les univers, qu'on arrive ou non par #comprendre */
+  ok(/\.v3 \.cc-gl__corps \.cc-u-vide \{[^}]*dashed/.test(rd('v3/lire.css')), '10 glossaire : « aucun résultat » stylé par v3/lire.css (avant : seulement si v3/univers.css avait été chargée par une autre page)');
+}
+
 /* ====================================================================== 8. poids */
 function opener(dir) {
   const H = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), gz = f => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
