@@ -10,10 +10,9 @@ const TX = {
 const tx = () => TX[CY.LANG] || TX.fr;
 const ill = (vb, body, alt) => `<svg class="cc-ill" viewBox="0 0 ${vb}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true" focusable="false"'}>${body}</svg>`;
 const FRAME = '<rect class="il-s il-t" x="8" y="8" width="224" height="80" rx="8"/>';
-const APERCU = {
-  'outil-vulns': ill('240 96', FRAME + '<path class="il-t il-d" d="M22 28h60M22 46h90"/><rect class="il-t" x="22" y="58" width="44" height="16" rx="8"/><rect data-m="s" class="il-p" x="72" y="58" width="44" height="16" rx="8"/><rect class="il-f" x="140" y="20" width="80" height="56" rx="6"/><path class="il-a" stroke-width="5" d="M152 40h40"/><path class="il-t il-d" d="M152 58h54"/>'),
-  'outil-hygiene': ill('240 96', FRAME + '<path class="il-t il-d" d="m70 18 30 20-11 36H51L40 38z"/><path data-m="w" pathLength="1" class="il-a" stroke-width="2" d="m70 30 20 13-8 22H58l-6-21z"/><circle class="il-p" cx="128" cy="30" r="4"/><circle class="il-p" cx="128" cy="48" r="4"/><circle class="il-p" cx="128" cy="66" r="4"/><path class="il-t il-d" d="M140 30h76M140 48h60M140 66h68"/>')
-};
+/* phase 5 : aperçus des outils de l'accueil = mêmes vignettes animées que #outils (images/v5/<id>.svg), décoratives, chargées à la demande */
+const oimg = id => `<img class="cc-vignette" src="images/v5/${id}.svg" alt="" width="480" height="192" loading="lazy" decoding="async">`;
+const APERCU = { 'outil-vulns': oimg('outil-vulns'), 'outil-hygiene': oimg('outil-hygiene') };
 /* phase 5 : décors des jeux = petites scènes animées autonomes (images/v5/<jeu>.svg), chargées à la demande et décoratives */
 const jimg = id => `<img src="images/v5/${id}.svg" alt="" width="320" height="180" loading="lazy" decoding="async">`;
 const DECOR = { 'jeu-phishing': jimg('jeu-phishing'), 'jeu-fraude': jimg('jeu-fraude'), 'jeu-mot': jimg('jeu-mot') };
