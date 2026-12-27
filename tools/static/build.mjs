@@ -268,7 +268,7 @@ for (const lang of LANGS) {
       body = clean(art, ctx).outerHTML;
     } else if (k === 'tool' || k === 'game') {
       /* lot F7 : jeux sur le gabarit unique (v2/jeu.js) : en-tête avec la règle du jeu, lisible sans JavaScript ; ni « Jouer » ni zone de jeu */
-      const g7 = scope.querySelector('.c-g7'); if (g7) g7.querySelectorAll('.c-g7-go').forEach(n => n.remove());
+      const g7 = scope.querySelector('.c-g7'); if (g7) g7.querySelectorAll('.c-g7-go, .c-g7-ttl').forEach(n => n.remove());   /* phase 4 : ni écran-titre animé */
       const head = scope.querySelector('.page-h'); const relSec = scope.querySelector('section.related'); const go = scope.querySelector('section.svc-go');
       clean(head, ctx); if (relSec) clean(relSec, ctx); if (go) clean(go, ctx);
       const cta = `<section class="wrap st-cta" aria-label="${esc(h1)}"><div class="st-cta-in"><p>${k === 'tool' ? t.toolNote : t.gameNote}</p><a class="btn" href="../../?lang=${lang}#${id}">${k === 'tool' ? t.openTool : t.openGame} →</a></div></section>`;

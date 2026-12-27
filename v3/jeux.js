@@ -100,5 +100,11 @@ document.addEventListener('click', e => {
 CY.route('jeux', hub);
 CY.route(R.d, () => cat('d'), () => init('d'));
 CY.route(R.r, () => cat('r'), () => init('r'));
+/* phase 4 (P4-20) : au survol (souris) ou au focus, la vignette prend vie avec la scène de l'écran-titre du jeu (v3/jeu-scene.js, à la demande) ; rien en mouvement réduit */
+const vv = on => e => { const c = e.target.closest && e.target.closest('.cc-vg-carte'); if (!c || (e.pointerType && e.pointerType !== 'mouse') || CY.calm() || !window.CYLazy) return;
+  const a = c.querySelector('a[href^="#jeu-"]'), b = c.querySelector('.cc-vg'), r = e.relatedTarget; if (!a || !b || (r && c.contains(r))) return;
+  c._jv = on; if (!on) { if (CY.JSC) CY.JSC.unmini(b); return; }
+  if (!b.querySelector('.c-jt-cv')) CYLazy.need('jscene').then(() => { try { if (c._jv && CY.JSC && c.isConnected && !b.querySelector('.c-jt-cv')) CY.JSC.mini(b, a.getAttribute('href').slice(1)); } catch (e) {} }); };
+[['pointerover', 1], ['focusin', 1], ['pointerout', 0], ['focusout', 0]].forEach(([k, on]) => document.addEventListener(k, vv(!!on), { passive: true }));
 CY.JEUX = { FAM, VG, R, ids };
 })();

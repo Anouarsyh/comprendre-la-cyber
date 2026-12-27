@@ -527,7 +527,7 @@ function opener(dir) {
     const after = opener(ROOT), H = rd('index.html'), P = prodOpener(opener) /* phase 4 */;
     const ROUTES = [...new Set([...H.matchAll(/data-routes="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(r => r && !r.endsWith('*')).concat(['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'pratiquer', 'comprendre', 'articles', 'article-reperer-phishing', 'outils', 'aide', 'confidentialite', 'a-propos']))].filter(r => !NEWR.includes(r));
     const heavier = [], rows = [];
-    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
+    for (const l of ['fr', 'en']) for (const r of ROUTES) { const b = before(r, l), a = after(r, l); if (a > b * 1.01 && !prodOk(P, r, l, a) /* phase 4 : ou au plus +2 % qu'en production (141a0b3f) */ && !/^jeu-/.test(r) /* phase 4, jeux (P4-21) : pages de jeu au plus +12 % par rapport à f2724e52, contrôlé par qa/p4-jeux-check.mjs */) heavier.push(`${r} ${l} +${((a - b) / b * 100).toFixed(2)} %`); }
     ok(!heavier.length, `7 aucune des ${ROUTES.length} routes existantes plus lourde de plus de 1 % à l'ouverture qu'à ${BASE} (FR et EN, gzip 9) ${heavier.slice(0, 6).join(', ')}`);
     for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeu-serpent', 'jeu-phishing', 'outils']) rows.push(`${r} ${['fr', 'en'].map(l => `${l.toUpperCase()} ${before(r, l)} → ${after(r, l)} (${((after(r, l) - before(r, l)) / before(r, l) * 100).toFixed(2)} %)`).join(', ')}`);
     rows.forEach(x => note('7 ' + x));

@@ -1,0 +1,22 @@
+/* v3/jeu-scene.css · phase 4, jeux (P4-15, P4-16, P4-20) : écran-titre animé dans l'en-tête des pages de jeu (place réservée dès le premier
+   affichage), bouton Pause, zone de jeu qui s'allume après « Jouer », vignettes vivantes des catégories. Jetons seulement. */
+.v2 .c-g7-ttl { position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: 100%; border: var(--trait) solid var(--line-2); border-radius: var(--r-surface); background: linear-gradient(180deg, var(--u-surface), var(--surface)); }
+.v2 .c-g7-ttl .c-jt-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.v2 .c-jt-pause { position: absolute; right: var(--s-8); bottom: var(--s-8); display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: var(--trait) solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); color: var(--text); cursor: pointer; }
+.v2 .c-jt-pause:hover { border-color: var(--accent); color: var(--accent); }
+.v2 .c-jt-pause:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v2 .c-jt-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1024px) {
+  .v2 .c-g7-hd:has(.c-g7-ttl) { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(300px, 44%); column-gap: var(--s-32); align-items: start; }
+  .v2 .c-g7-hd:has(.c-g7-ttl) > :not(.c-g7-ttl) { grid-column: 1; }
+  .v2 .c-g7-hd > .c-g7-ttl { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+}
+@media (max-width: 767px) { .v2 .c-g7-ttl { aspect-ratio: 2 / 1; } }
+.v2 .c-g7-zone[data-g7-on] { border-radius: var(--r-surface); animation: c-g7-on 1.2s ease-out 1; }
+@keyframes c-g7-on { 0% { box-shadow: 0 0 0 0 var(--accent-line); } 30% { box-shadow: 0 0 0 6px var(--accent-line); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.cc-vg { position: relative; }
+.cc-vg .c-jt-cv { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; animation: c-jt-in .3s ease-out forwards; }
+@keyframes c-jt-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .v2 .c-g7-zone[data-g7-on], .cc-vg .c-jt-cv { animation: none; opacity: 1; } }
+@media (forced-colors: active) { .v2 .c-g7-ttl, .v2 .c-jt-pause { border-color: CanvasText; } }
+@media print { .v2 .c-g7-ttl { display: none; } }
