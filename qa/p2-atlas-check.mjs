@@ -157,7 +157,7 @@ for (const lang of ['fr', 'en']) {
   ok(s.stage === '3' && s.cur === '3', `4 ${lang} clavier : le focus sur le lien du chapitre 3 en fait l'étape active`);
   ok(B.scrollL.length === scroll0, `4 ${lang} aucun écouteur de défilement ajouté par Cyber Atlas`);
   const det = $('#main .cc-acc-detente'), cards = det ? [...det.querySelectorAll('.cc-card-jeu')] : [];
-  ok(det && cards.map(c => c.querySelector('h3 a').getAttribute('href')).join() === '#jeu-morpion,#jeu-serpent,#jeu-code,#jeu-memoire' && cards.every(c => c.querySelector('.cc-card-jeu__decor svg') && c.querySelector('.cc-niveau'))
+  ok(det && cards.map(c => c.querySelector('h3 a').getAttribute('href')).join() === '#jeu-morpion,#jeu-serpent,#jeu-code,#jeu-memoire' && cards.every(c => c.querySelector(`.cc-card-jeu__decor > img[src="images/v5/${c.querySelector('h3 a').getAttribute('href').slice(1)}.svg"][alt=""][loading="lazy"]`) /* phase 5 : vignettes animées */ && c.querySelector('.cc-niveau'))
     && det.querySelector('a.cc-btn[href="#jeux-divertissement"]') && det.querySelector('a.cc-btn[href="#jeux-reflexion"]') /* phase 3 : vers les deux catégories */ && det.previousElementSibling && det.previousElementSibling.matches('[data-ill="apercus"]'),
     `4 ${lang} accueil : section « ${txt(det && det.querySelector('h3'))} », Morpion, Serpent de données, Casse-code, Mémoire sécurité d'abord, lien « ${txt(det && det.querySelector('a.cc-btn'))} »`);
   await B.go('articles');
