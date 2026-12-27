@@ -35,7 +35,7 @@ function maj(h) {
   if (!html.dataset.lat) return;
   if (!nav || lang !== CY.LANG) build();
   nav.querySelector('.cc-lat__bascule span').textContent = X()[html.dataset.lat === 'rail' ? 3 : 2];
-  const full = location.hash.slice(1) || h, A = [...nav.querySelectorAll('.cc-lat__l a')], ex = A.some(x => x.getAttribute('href') === '#' + full), rub = RUB(h);
+  const full = location.hash.slice(1) || h, A = [...nav.querySelectorAll('.cc-lat__l a')], ex = A.some(x => x.getAttribute('href') === '#' + full), rub = html.dataset.univers === 'transverse' ? '' : RUB(h);
   nav.querySelectorAll('[data-dans]').forEach(p => delete p.dataset.dans);
   A.forEach(x => {
     const r = x.getAttribute('href').slice(1), v = r === full || (!ex && r === h) ? 'page' : r === rub ? 'true' : '';

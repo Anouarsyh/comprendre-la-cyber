@@ -228,7 +228,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 8. règles et données intactes */
-const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js', 'games.js']);   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus, modes en plus), contrôlés aux § 12 et 13 et par les parties fixes ci-dessous */
+const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js', 'games.js', 'v2/jeu.js', 'v2/jeu.css']);   /* phase 8 (cohérence) : gabarit v2/jeu.* aligné sur les outils (en-tête, contenus liés) ; zone de jeu, règles et textes intacts, rejoués ci-dessous et contrôlés par qa/p8-coherence-check.mjs */   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus, modes en plus), contrôlés aux § 12 et 13 et par les parties fixes ci-dessous */
 {
   const F = fs.readdirSync(ROOT).filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data(-en|-pratique)?\.js|calc-[\w-]+\.js)$/.test(f)).concat(['v2/jeu.js', 'v2/jeu.css', 'v2/fiches.js', 'v2/fiches-fr.js', 'v2/fiches-en.js', 'ui-text.js']);
   const diff = BASEDIR ? F.filter(f => !CHANGED.has(f) && !fs.readFileSync(path.join(ROOT, f)).equals(fs.readFileSync(path.join(BASEDIR, f)))) : [];

@@ -316,7 +316,7 @@ function toAnchor(id, instant){
   return true;
 }
 function crumbs(here, upd){
-  const h = here_(), parts = [['#accueil', t('crumbHome')]], uv = univOf(h);
+  const h = isNF ? '' : here_(), parts = [['#accueil', t('crumbHome')]], uv = univOf(h);
   if (UNIVS.includes(uv) && h !== uv) parts.push(['#' + uv, uTx(uv)[0]]);
   const rub = h.startsWith('article-') ? 0 : h.startsWith('outil-') ? 1 : h.startsWith('jeu-') ? 2 : -1;
   if (rub >= 0 || /^jeux-/.test(h)) parts.push(['#' + ['articles','outils','jeux'][rub < 0 ? 2 : rub], t('nav')[rub < 0 ? 2 : rub]]);
@@ -423,7 +423,7 @@ const pwFold = c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') || 
 const about = () => phead(-1, '', t('abK'), t('abNote')) +
   `<div class="wrap pg-b"><h2>${t('abDom')}</h2><ul class="ab-l">${t('abDomL').map(x => `<li>${x}</li>`).join('')}</ul><p><a class="btn-2" href="#contact">${t('contactMe')} <span class="arrow">→</span></a></p></div>`;
 let isNF = false;
-const notFound = () => (isNF = true, '') + head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${RUBRICS().map(([k, n, d]) => `<li><a href="#${k}"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href="#contact"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;
+const notFound = () => (isNF = true, '') + head(t('nfK'), t('nfT'), t('nfL'), 'introuvable') + `<div class="wrap" style="padding-bottom:64px"><div class="btns"><a class="btn glow" href="#accueil">${t('home')} <span class="arrow">→</span></a></div><ul class="nf-links">${[...UNIVS.map(k => { const [n, , L] = uTx(k); return [k, n, L.map(x => x[1]).join(', ')]; }), ['aide', t('nv')[4], t('hHelp')], ['contact', t('coT'), t('coL')]].map(([k, n, d]) => `<li><a href="#${k}"><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join('')}</ul></div>`;
 
 function pager(h){
   const x = item(h); if (!x) return '';
