@@ -1,5 +1,5 @@
 /* v3/bibliotheque.js · Refonte V3, lot 5 : bibliothèque-magazine #articles (une à la une, une sélection, puis le sommaire complet avec
-   recherche et filtres par thème et par niveau) et feuillets #fiches. Socle des filtres : v3/univers.js ; couvertures : v3/couvertures.js ;
+   recherche et filtres par thème et par niveau) et feuillets #fiches. Socle des filtres : v3/univers.js ; couvertures animées : CY.couv (app.js, images/v5/, phase 7) ;
    données : fiches F3 (v2/fiches.js), fiches mémo (memo.js). Styles : v3/lire.css. Le thème choisi est partagé avec les catalogues Outils
    et Jeux (clé existante cyber-nav, comme au lot F3b) ; niveau et recherche restent en mémoire.
    Aucune requête, aucun style en ligne. Décisions V3-25 (article ou dossier selon le niveau) et V3-26. */
@@ -24,7 +24,8 @@ const art = id => D().ARTICLES.find(a => 'article-' + a.slug === id) || {};
 const ordre = () => { const A = D().ARTICLES.map(a => 'article-' + a.slug); return A.slice().sort((p, q) => (art(q).pub || '').localeCompare(art(p).pub || '') || A.indexOf(p) - A.indexOf(q)); };
 const meta = id => `<p class="cc-meta">${lvl(F(id).lv)}<span>${esc(dur(id))}</span>${day(art(id).pub) ? `<span><time datetime="${esc(art(id).pub)}">${esc(day(art(id).pub))}</time></span>` : ''}</p>`;
 const lbl = id => `<p class="cc-label cc-label--univers">${esc(typeOf(id))} · ${esc(TH()[F(id).th] || '')}</p>`;
-const couv = (id, cls) => `<div class="${cls}" data-couv="${esc(id.slice(8))}" aria-hidden="true"></div>`;
+/* phase 7 : couverture animée (CY.couv, images/v5/article-<slug>.svg) dans son emplacement de taille réservée (8:5) */
+const couv = (id, cls) => `<div class="${cls}" data-couv="${esc(id.slice(8))}" aria-hidden="true">${CY.couv(id)}</div>`;
 function articles() {
   const X = tx(), A = ordre(), L = t('uC')[2], une = A[0], seen = new Set([F(une).th]), S = [];
   A.slice(1).forEach(id => { if (S.length < 3 && !seen.has(F(id).th)) { seen.add(F(id).th); S.push(id); } });
@@ -44,7 +45,7 @@ function fiches() {
   return `<div class="v3 cc-u cc-bib cc-bib--fiches" data-univers="comprendre">
 <section class="cc-u-bandeau cc-bib__bandeau"><div class="cc-container cc-container--large cc-stack cc-stack--3">${CY.crumbs(M ? M.title() : L[2][1])}<p class="cc-label cc-label--univers cc-entree">${esc(t('uC')[0])}</p><h1 class="cc-entree cc-d1">${esc(M ? M.title() : L[2][1])}</h1><p class="cc-chapo cc-entree cc-d2">${esc(M ? M.lead() : '')}</p>${CY.lireTabs ? CY.lireTabs('fiches') : ''}</div></section>
 <div class="cc-container cc-container--large cc-u-corps cc-bib__corps">
-<ul class="cc-feuillets" data-reveal>${ids.map((id, i) => { const s = M.sheet(id), f = F(id), a = item(s.art); return `<li><article class="cc-feuillet-carte"><p class="cc-label">${esc(X.fK(i + 1))} · ${esc(TH()[f.th] || '')}</p><div class="cc-feuillet-carte__visuel">${M.coverArt ? M.coverArt(s.slug) : ''}</div><h2 class="cc-feuillet-carte__t"><a href="#${id}">${esc(M.typo(s.t))}</a></h2><p class="cc-feuillet-carte__sub">${esc(M.typo(s.sub))}</p><p class="cc-bib__chapo">${esc(M.typo(one(s.intro)))}</p><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span><span>${esc(X.fPage)}</span></p>${a ? `<p class="cc-feuillet-carte__de">${esc(X.fFrom(a.t))}</p>` : ''}</article></li>`; }).join('')}</ul>
+<ul class="cc-feuillets" data-reveal>${ids.map((id, i) => { const s = M.sheet(id), f = F(id), a = item(s.art); return `<li><article class="cc-feuillet-carte"><p class="cc-label">${esc(X.fK(i + 1))} · ${esc(TH()[f.th] || '')}</p><div class="cc-feuillet-carte__visuel">${CY.couv(id)}</div><h2 class="cc-feuillet-carte__t"><a href="#${id}">${esc(M.typo(s.t))}</a></h2><p class="cc-feuillet-carte__sub">${esc(M.typo(s.sub))}</p><p class="cc-bib__chapo">${esc(M.typo(one(s.intro)))}</p><p class="cc-meta">${lvl(f.lv)}<span>${esc(dur(id))}</span><span>${esc(X.fPage)}</span></p>${a ? `<p class="cc-feuillet-carte__de">${esc(X.fFrom(a.t))}</p>` : ''}</article></li>`; }).join('')}</ul>
 <p class="cc-bib__note">${esc(M ? M.how() : '')}</p>
 </div></div>`;
 }

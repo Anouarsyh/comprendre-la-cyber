@@ -48,8 +48,8 @@
 
 | Asset | Emplacement (route + sélecteur) | Dimensions | Format | Intention | État |
 |---|---|---|---|---|---|
-| 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]` et `#article-<slug>` `[data-couv]` (après l’affichage) | 480 × 300 (emplacement réservé) | SVG en ligne (`v3/couvertures.js`) | Une idée par article (décision V3-26) ; un seul mouvement (`data-m`) joué à l'apparition puis au survol, jamais en boucle (P4-12) | en place (animée, phase 4) |
-| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | SVG en ligne (`memo.js`, `MM_ART`) | Une idée par fiche (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA), sans reprendre la couverture de l'article lié ; un seul mouvement joué à l'apparition puis au survol (P4-12) | en place (visuels 2026-12-25, animée phase 4) |
+| 16 couvertures d'articles | `#articles` `.cc-bib__couv[data-couv="<slug>"]`, `.cc-bib__vignette[data-couv]`, `#article-<slug>` `.cc-ar__couv`, « À la une » de `#comprendre` et sélection de l'accueil | 480 × 300 (emplacement réservé, 8:5) | Image SVG autonome `images/v5/article-<slug>.svg` (`<img class="cc-couv-img" alt="" loading="lazy">`, donnée par `CY.couv` d'app.js) | Phase 7 : une scène concrète par article, famille des vignettes de la phase 5 (fond de scène encre, boucle calme de 8 s, image finale fixe en mouvement réduit, aucun mot) ; contrôle `qa/p7-couvertures-check.mjs` | en place (phase 7, 27 déc. 2026 ; remplace les dessins au trait de `v3/couvertures.js`, retiré) |
+| 6 couvertures de fiches mémo | `#fiches` (cartes de la bibliothèque) et en-tête de `#fiche-<slug>` | 480 × 300 | Image SVG autonome `images/v5/fiche-<slug>.svg` (`CY.couv`) | Phase 7 : le feuillet épinglé dont les cases se cochent, et la situation que la fiche apprend à traiter (faux message, mots de passe, double authentification, sauvegardes, compte piraté, assistant IA) ; retirées à l'impression | en place (phase 7, 27 déc. 2026 ; remplace `MM_ART`) |
 
 ### Concepts
 

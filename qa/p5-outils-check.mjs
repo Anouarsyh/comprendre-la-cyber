@@ -178,11 +178,17 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 10. rien d'autre ne change */
+const unP7 = a => a.replace(/\/\* phase 7 : couverture animée[\s\S]*?\nconst couv = id => [^\n]*\n/, '')
+  .replace(`<div class="cc-card-edito__fig\${fig.startsWith('<img') ? ' cc-card-edito__fig--couv' : ''}">`, '<div class="cc-card-edito__fig">')
+  .replace(", t('typ').article, 'h3', couv(x.id)))", ", t('typ').article))").replace('PLAY, couv, edito,', 'PLAY, edito,');
 if (BASEDIR) {
   /* calculs, données et textes des outils, accueil et coquille : identiques octet pour octet à la base (les autres fichiers peuvent changer
      à la fusion : vignettes des jeux, ?v=, pages statiques régénérées) */
   const keep = /^(calc-[\w-]+\.js|cvss4\.js|lab-worker\.js|(outil|tool)-[\w-]+\.js|data[\w-]*\.js|ui-text\.js|diagnostic[\w-]*\.js|sectest[\w-]*\.js|app\.js|lazy\.js|sw\.js|v3\/(outil|outils-fr|outils-en|outil-[\w-]+)\.(js|css)|v3\/tokens\.css|v3\/outils\.css)$/;
-  const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f));
+  const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f))
+    /* phase 7 (27 déc. 2026) : app.js ne gagne que l'aide CY.couv (couvertures animées des articles et des fiches, images/v5) et son emploi
+       dans la sélection de l'accueil ; ces lignes retirées, il doit rester identique octet pour octet à la base */
+    .filter(f => f !== 'app.js' || unP7(rd('app.js')) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:app.js`], { encoding: 'utf8' }));
   const n = execFileSync('git', ['-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).length;
   ok(n >= 40 && !changed.length, `10 calculs, données et textes des outils inchangés (${n} fichiers : calc-*, cvss4, labo, outil-* / tool-*, data*, ui-text, v3/outil*, v3/outils-fr|en, v3/outils.css), ni app.js, lazy.js, sw.js, v3/tokens.css ${changed.join(', ')}`);
   const bad = [];

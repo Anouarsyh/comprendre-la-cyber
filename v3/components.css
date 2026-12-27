@@ -66,7 +66,8 @@
 .v3 .cc-card-outil { position: relative; display: grid; grid-template-rows: auto 1fr auto; border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); overflow: hidden; transition: border-color var(--d-micro) var(--ease-standard), box-shadow var(--d-court) var(--ease-standard); }
 .v3 .cc-card-outil__apercu { padding: var(--sp-2); background: var(--u-teinte); border-block-end: var(--trait) solid var(--line); color: var(--u-accent); }
 .v3 .cc-card-outil__apercu svg { inline-size: 100%; block-size: auto; }
-.v3 .cc-vignette { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-ctl); }
+.v3 :is(.cc-vignette, .cc-couv-img) { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-ctl); }
+.v3 .cc-card-edito__fig--couv { aspect-ratio: 8 / 5; }
 .v3 .cc-card-outil__corps { display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-3) var(--sp-3) var(--sp-2); }
 .v3 .cc-card-outil__titre { font-size: var(--fs-carte); font-weight: var(--fw-gras); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
 .v3 .cc-card-outil__titre a { color: var(--text); text-decoration: none; }

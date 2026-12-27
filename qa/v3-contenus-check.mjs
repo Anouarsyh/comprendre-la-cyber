@@ -31,6 +31,9 @@
        ni bouton ni champ ni script (sauf données structurées)
    12. aucune erreur JS ; aucune requête hors du site ; ni « AYS », ni prix, ni service, ni employeur dans les fichiers du lot ;
        aucune clé de stockage nouvelle
+   Phase 7 (27 déc. 2026) : les couvertures au trait (v3/couvertures.js, retiré) sont remplacées par les couvertures animées
+      images/v5/article-<slug>.svg, données par CY.couv (app.js) ; les contrôles 1, 3 et 5 attendent ces images (contrôle détaillé :
+      qa/p7-couvertures-check.mjs).
    NE MESURE PAS : le rendu réel (mise en page, polices, couvertures, impression sur papier), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
@@ -72,8 +75,8 @@ ok(corpsTags.length === 32 && ['fr', 'en'].every(l => SLUGS.every(s => { const t
 const aideCorps = corpsTags.filter(x => attr(x.t, 'data-routes').split(' ').includes('aide')).map(x => x.src);
 ok(aideCorps.length === 8 && aideCorps.every(s => /(compte-pirate-premiere-heure|reperer-phishing|faux-conseiller-bancaire|sauvegarde-rancongiciel)\.js$/.test(s)), `1 l'Aide charge les 4 corps qu'elle cite (dans sa langue) : ${aideCorps.filter(s => s.includes('/fr/')).map(s => path.basename(s, '.js')).join(', ')}`);
 ok(/type="text\/x-lazy"/.test(tag('v3/bibliotheque.js')) && attr(tag('v3/bibliotheque.js'), 'data-routes') === 'articles fiches' && attr(tag('v3/bibliotheque.js'), 'data-css') === 'v3/lire.css'
-  && attr(tag('v3/couvertures.js'), 'data-routes') === 'articles' && attr(tag('v3/couvertures.js'), 'data-after') === 'article-*' && attr(tag('v3/univers.js'), 'data-routes').split(' ').includes('articles'),
-  '1 v3/bibliotheque.js (#articles, #fiches) et v3/couvertures.js (avec #articles, après l\'affichage d\'un article) à la demande ; socle des filtres v3/univers.js');
+  && !tag('v3/couvertures.js') && /const couv = id =>/.test(rd('app.js')) /* phase 7 : couvertures animées images/v5 données par CY.couv (app.js), v3/couvertures.js retiré */ && attr(tag('v3/univers.js'), 'data-routes').split(' ').includes('articles'),
+  '1 v3/bibliotheque.js (#articles, #fiches) à la demande, couvertures animées données par CY.couv d\'app.js (phase 7 : plus de v3/couvertures.js) ; socle des filtres v3/univers.js');
 ok(['article.js', 'memo.js', 'glossaire.js', 'parcours.js'].every(s => attr(tag(s), 'data-css') === 'v3/lire.css') && !/v2\/(lire|article|fiche)\.css|pro\.css"[^>]*memo/.test(idx) && !/data-routes="[^"]*\b(articles|fiches)\b[^"]*"[^>]*v2\/catalogue|v2\/catalogue\.js[^>]*data-routes="[^"]*\b(articles|fiches)\b/.test(idx),
   '1 articles, fiches, glossaire et parcours sur v3/lire.css (plus de v2/lire.css, v2/article.css, v2/fiche.css ni pro.css) ; #articles et #fiches hors de v2/catalogue.js');
 const csp = h => (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(h || '') || [])[1];
@@ -176,7 +179,7 @@ for (const lang of ['fr', 'en']) {
     if (txt(body) !== plainOf(a.corps)) bad.texte.push(a.slug);
     if (jumps(m).length) bad.titres.push(a.slug + ' ' + jumps(m)[0]);
     if (m.querySelector('[style]')) bad.style.push(a.slug);
-    const cv = ar.querySelector(`.cc-ar__couv[data-couv="${a.slug}"]`); if (!(cv && cv.querySelector('svg.cc-couv[aria-hidden="true"]'))) bad.couv.push(a.slug);
+    const cv = ar.querySelector(`.cc-ar__couv[data-couv="${a.slug}"]`); if (!(cv && cv.getAttribute('aria-hidden') === 'true' && cv.querySelector(`img.cc-couv-img[alt=""][src="images/v5/article-${a.slug}.svg"]`))) bad.couv.push(a.slug);   /* phase 7 : couverture animée images/v5 */
     const links = [...m.querySelectorAll('a[href^="#"]')].map(x => x.getAttribute('href')).filter(h => h.length > 1 && !routeOk(B, h)); if (links.length) bad.lien.push(a.slug + ' ' + links[0]);
   }
   const n = A.length, nd = A.filter(a => FI['article-' + a.slug].lv > 1).length;
@@ -190,7 +193,7 @@ for (const lang of ['fr', 'en']) {
   ok(!bad.src.length, `3 ${lang} sources : autant que dans le fichier de l'article ${bad.src.join(', ')}`);
   ok(!bad.texte.length, `3 ${lang} texte affiché du corps identique au fichier articles/${lang}/<slug>.js ${bad.texte.join(', ')}`);
   ok(!bad.titres.length && !bad.style.length, `3 ${lang} aucun saut de niveau de titre, aucun attribut style ${[...bad.titres, ...bad.style].join(', ')}`);
-  ok(!bad.couv.length, `3 ${lang} couverture au trait remplie après l'affichage (décorative) ${bad.couv.join(', ')}`);
+  ok(!bad.couv.length, `3 ${lang} couverture animée de l'article dans l'en-tête (images/v5/article-<slug>.svg, décorative) ${bad.couv.join(', ')}`);
   ok(!bad.lien.length, `3 ${lang} chaque lien interne mène à une route existante ${bad.lien.join(', ')}`);
   if (lang === 'fr') globalThis.IDS_FR = ids; else ok(Object.keys(ids).every(s => JSON.stringify(ids[s]) === JSON.stringify(globalThis.IDS_FR[s])), '3 ancres des sections identiques en FR et en EN');
   /* recherche : un mot qui n'est que dans le corps d'un article */
@@ -229,7 +232,7 @@ for (const lang of ['fr', 'en']) {
   ok(une && une.getAttribute('href') === '#article-' + order[0], `5 ${lang} à la une : le plus récent (${order[0]})`);
   ok(sel.length === 3 && new Set([th(order[0]), ...sel.map(th)]).size === 4, `5 ${lang} sélection : 3 articles, chacun sur un autre thème (${sel.join(', ')})`);
   ok(rows.length === 16 && rows.map(r => r.dataset.id.slice(8)).join() === order.join(), `5 ${lang} sommaire complet : 16 articles, du plus récent au plus ancien`);
-  ok(!$$('#main [data-couv]').some(c => !c.querySelector('svg.cc-couv')) && $$('#main [data-couv]').length === 20, `5 ${lang} couvertures au trait remplies (${$$('#main [data-couv]').length})`);
+  ok(!$$('#main [data-couv]').some(c => !c.querySelector(`img.cc-couv-img[alt=""][src="images/v5/article-${c.dataset.couv}.svg"]`)) && $$('#main [data-couv]').length === 20, `5 ${lang} couvertures animées en place, images/v5/article-<slug>.svg (${$$('#main [data-couv]').length})`);   /* phase 7 */
   ok($$('#main .cc-bib__lignes > li, #main .cc-bib__carte, #main .cc-bib__une-in').every(c => c.querySelectorAll('a[href]').length === 1), `5 ${lang} un seul lien par carte`);
   const vis = () => rows.filter(r => !r.hidden);
   const chip = (k, v) => $(`#main .cc-filtres[data-f="${k}"] .cc-filtre[data-v="${v}"]`);
@@ -404,7 +407,7 @@ function opener(dir) {
   ok(!B.net.some(u => !u.startsWith('local ')), `12 aucune requête hors du site ${B.net.filter(u => !u.startsWith('local ')).slice(0, 3).join(', ')}`);
   ALL_ERR.push(...B.errors.map(e => `fr/parcours-routes ${e}`));
   B.w.close();
-  const FILES = ['v3/lire.css', 'v3/bibliotheque.js', 'v3/couvertures.js', 'article.js', 'memo.js', 'glossaire.js', 'parcours.js'];
+  const FILES = ['v3/lire.css', 'v3/bibliotheque.js', 'article.js', 'memo.js', 'glossaire.js', 'parcours.js'];
   const hit = FILES.filter(f => /\bAYS\b|(\d+[,.]\d{2}\s*(\$|€))|\btarifs?\b|\bprix\b|\bprices?\b|\bdevis\b|\bemployeur\b|\bemployer\b|\bmes services\b|\bmy services\b/i.test(rd(f)));
   ok(!hit.length, `12 ni « AYS », ni prix, ni service, ni employeur dans les fichiers du lot ${hit.join(', ')}`);
   /* hors ligne : le service worker garde un corps d'article dès sa première lecture ; s'il manque, l'article le dit au lieu d'afficher une page vide */
