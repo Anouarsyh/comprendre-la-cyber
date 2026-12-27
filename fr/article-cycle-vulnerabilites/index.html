@@ -26,19 +26,19 @@
 <link rel="icon" href="../../images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
-<link rel="stylesheet" href="../../v3/tokens.css?v=202612271500">
-<link rel="stylesheet" href="../../v3/base.css?v=202612271500">
-<link rel="stylesheet" href="../../v3/components.css?v=202612271500">
-<link rel="stylesheet" href="../../v3/coque.css?v=202612271500">
-<link rel="stylesheet" href="../../v3/accueil.css?v=202612271500">
-<link rel="stylesheet" href="../../tokens.css?v=202612271500">
-<link rel="stylesheet" href="../../ui.css?v=202612271500">
-<link rel="stylesheet" href="../../style.css?v=202612271500">
-<link rel="stylesheet" href="../../v2/tokens.css?v=202612271500">
-<link rel="stylesheet" href="../../v2/coque.css?v=202612271500">
-<link rel="stylesheet" href="../../v3/lire.css?v=202612271500">
-<link rel="stylesheet" href="../../static.css?v=202612271500">
-<script src="../../theme.js?v=202612271500"></script>
+<link rel="stylesheet" href="../../v3/tokens.css?v=202612271700">
+<link rel="stylesheet" href="../../v3/base.css?v=202612271700">
+<link rel="stylesheet" href="../../v3/components.css?v=202612271700">
+<link rel="stylesheet" href="../../v3/coque.css?v=202612271700">
+<link rel="stylesheet" href="../../v3/accueil.css?v=202612271700">
+<link rel="stylesheet" href="../../tokens.css?v=202612271700">
+<link rel="stylesheet" href="../../ui.css?v=202612271700">
+<link rel="stylesheet" href="../../style.css?v=202612271700">
+<link rel="stylesheet" href="../../v2/tokens.css?v=202612271700">
+<link rel="stylesheet" href="../../v2/coque.css?v=202612271700">
+<link rel="stylesheet" href="../../v3/lire.css?v=202612271700">
+<link rel="stylesheet" href="../../static.css?v=202612271700">
+<script src="../../theme.js?v=202612271700"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Le cycle de gestion des vulnérabilités, sans jargon","description":"Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle : savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.","inLanguage":"fr","datePublished":"2026-12-15","mainEntityOfPage":"https://anouarsyh.github.io/comprendre-la-cyber/fr/article-cycle-vulnerabilites/","image":"https://anouarsyh.github.io/comprendre-la-cyber/images/og.png","isPartOf":{"@type":"WebSite","name":"Comprendre la cyber","url":"https://anouarsyh.github.io/comprendre-la-cyber/"}}</script>
 </head>
 <body class="static">
@@ -58,7 +58,7 @@
   <header class="c-ar-hd cc-ar__tete"><div class="cc-container cc-container--large"><nav class="crumbs cc-ariane" aria-label="Fil d’Ariane"><ol><li><a href="../../?lang=fr#accueil">Accueil</a></li><li><a href="../comprendre/">Comprendre</a></li><li><a href="../articles/">Articles</a></li><li><span aria-current="page">Le cycle de gestion des vulnérabilités, sans jargon</span></li></ol></nav>
    <div class="cc-ar__tete-in"><div class="cc-stack cc-stack--3"><p class="cc-label cc-label--univers">Dossier · Failles et sites web</p>
    <h1 class="c-ar-h1 cc-ar__titre" id="ar-t">Le cycle de gestion des vulnérabilités, sans jargon</h1><p class="c-ar-chapo chapo cc-chapo">Scanner ne suffit pas. Ce qui protège vraiment, c’est une boucle&nbsp;: savoir ce qu’on possède, trouver les failles, choisir les bonnes, les corriger, vérifier, puis recommencer.</p></div>
-   <div class="cc-ar__couv" data-couv="cycle-vulnerabilites" aria-hidden="true"><svg class="cc-ill cc-couv" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><circle class="il-t il-d" cx="240" cy="150" r="104"></circle><circle class="il-s il-t" cx="240.0" cy="46.0" r="15"></circle><circle class="il-s il-t" cx="330.1" cy="98.0" r="15"></circle><circle class="il-p" data-m="s" cx="330.1" cy="202.0" r="20"></circle><circle class="il-s il-t" cx="240.0" cy="254.0" r="15"></circle><circle class="il-s il-t" cx="149.9" cy="202.0" r="15"></circle><circle class="il-s il-t" cx="149.9" cy="98.0" r="15"></circle><path class="il-a" stroke-width="2" d="m316 62 12 14-18 2"></path><path class="il-t" d="M210 150h60M226 134h28M226 166h28"></path></svg></div></div>
+   <div class="cc-ar__couv" data-couv="cycle-vulnerabilites" aria-hidden="true"><img class="cc-couv-img" src="../../images/v5/article-cycle-vulnerabilites.svg" alt="" width="480" height="300" loading="lazy" decoding="async"></div></div>
    <dl class="cc-fiche c-ar-meta" aria-label="À propos de cet article"><div><dt>Type</dt><dd><span class="c-ar-fmt">Dossier</span></dd></div><div class="c-ar-th"><dt>Thème</dt><dd>Failles et sites web</dd></div><div><dt>Niveau</dt><dd><span class="cc-niveau" data-n="2"><span class="cc-niveau__reperes" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span></dd></div><div><dt>Lecture</dt><dd><span class="art-rt" title="Temps de lecture estimé : 2 minutes">2 min de lecture</span></dd></div><div><dt>Publié le</dt><dd><time datetime="2026-12-15">15 décembre 2026</time></dd></div></dl>
   </div></header>
   <div class="cc-container cc-container--large"><div class="c-ar-lay cc-ar__grille has-toc"><details class="c-ar-toc toc cc-ar__toc"><summary><svg class="c-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span>Dans cet article</span><span class="c-ar-tocn" aria-hidden="true">6</span></summary><nav aria-label="Sommaire de l’article"><ol><li><a href="#s-1-inventaire-on-ne-protege-pas-ce-qu-on-ne-conna" data-to="s-1-inventaire-on-ne-protege-pas-ce-qu-on-ne-conna"><span>1. Inventaire&nbsp;: on ne protège pas ce qu’on ne connaît pas</span></a></li><li><a href="#s-2-decouverte-trouver-les-failles" data-to="s-2-decouverte-trouver-les-failles"><span>2. Découverte&nbsp;: trouver les failles</span></a></li><li><a href="#s-3-priorisation-la-vraie-competence" data-to="s-3-priorisation-la-vraie-competence"><span>3. Priorisation&nbsp;: la vraie compétence</span></a></li><li><a href="#s-4-remediation-corriger-contourner-ou-assumer" data-to="s-4-remediation-corriger-contourner-ou-assumer"><span>4. Remédiation&nbsp;: corriger, contourner ou assumer</span></a></li><li><a href="#s-5-verification-faire-confiance-mais-controler" data-to="s-5-verification-faire-confiance-mais-controler"><span>5. Vérification&nbsp;: faire confiance, mais contrôler</span></a></li><li><a href="#s-6-pilotage-apprendre-de-la-boucle" data-to="s-6-pilotage-apprendre-de-la-boucle"><span>6. Pilotage&nbsp;: apprendre de la boucle</span></a></li></ol></nav></details>

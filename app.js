@@ -361,7 +361,9 @@ function qProp(a){
 }
 const ARR = '<svg class="cc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const lvl = n => n ? `<span class="cc-niveau" data-n="${n}"><span class="cc-niveau__reperes" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('LV')[n - 1])}</span>` : '';
-const edito = (x, n, dur, lbl, hn = 'h3', fig = '') => `<article class="cc-card-edito">${fig ? `<div class="cc-card-edito__fig">${fig}</div>` : ''}<p class="cc-label cc-label--univers">${esc(lbl)}</p><${hn} class="cc-card-edito__titre"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="cc-card-edito__chapo">${esc(x.d)}</p><p class="cc-meta">${lvl(n)}${dur ? `<span>${esc(dur)}</span>` : ''}</p></article>`;
+/* phase 7 : couverture animée (images/v5) */
+const couv = id => /^(article|fiche)-[a-z0-9-]+$/.test(id || '') ? `<img class="cc-couv-img" src="images/v5/${id}.svg" alt="" width="480" height="300" loading="lazy" decoding="async">` : '';
+const edito = (x, n, dur, lbl, hn = 'h3', fig = '') => `<article class="cc-card-edito">${fig ? `<div class="cc-card-edito__fig${fig.startsWith('<img') ? ' cc-card-edito__fig--couv' : ''}">${fig}</div>` : ''}<p class="cc-label cc-label--univers">${esc(lbl)}</p><${hn} class="cc-card-edito__titre"><a href="${x.href}">${esc(x.t)}</a></${hn}><p class="cc-card-edito__chapo">${esc(x.d)}</p><p class="cc-meta">${lvl(n)}${dur ? `<span>${esc(dur)}</span>` : ''}</p></article>`;
 const tete = (id, h, all, href, l) => `<div class="cc-acc-tete"><div class="cc-stack"><h2 id="${id}">${esc(h)}</h2>${l ? `<p class="cc-chapo">${esc(l)}</p>` : ''}</div>${all ? `<a class="cc-btn cc-btn--discret" href="${href}">${esc(all)} ${ARR}</a>` : ''}</div>`;
 /* phase 4 (P4-03) : scène du bandeau */
 const MTX = {
@@ -383,7 +385,7 @@ function home(){
 <section class="cc-section cc-section--creux" aria-labelledby="h-q"><div class="cc-container cc-container--large cc-acc-diag"><div class="cc-stack"><h2 id="h-q">${t('qT')}</h2><p class="cc-chapo">${t('qL')}</p></div>
 <div class="cc-acc-q">${Q.map(([lg, O], i) => `<fieldset><legend>${i + 1}. ${lg}</legend><div>${O.map((o, j) => `<label><input type="radio" name="hq${i}" value="${j}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}
 <div class="cc-acc-q__r" role="status" aria-live="polite"><p>${t('qWait')}</p></div><button type="button" class="cc-btn cc-btn--secondaire" hidden>${t('qReset')}</button></div></div></section>
-<section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${A.find(y => 'article-' + y.slug === x.id).min} ${t('min')}`, t('typ').article)).join('')}</div></section>
+<section class="cc-section cc-container cc-container--large" aria-labelledby="h-s">${tete('h-s', t('sT'), t('sAll'), '#articles')}<div class="cc-grid cc-grid--3" data-reveal>${SEL.map(item).filter(Boolean).map(x => edito(x, 1, `${A.find(y => 'article-' + y.slug === x.id).min} ${t('min')}`, t('typ').article, 'h3', couv(x.id))).join('')}</div></section>
 <section class="cc-section cc-section--univers" data-univers="pratiquer" aria-labelledby="h-p"><div class="cc-container cc-container--large">${tete('h-p', t('prT'), t('pAll'), '#pratiquer', t('prL'))}<div class="cc-acc-apercus" data-ill="apercus"></div></div></section></div>`;
 }
 function homeInit(){
@@ -578,7 +580,7 @@ const mondeBox = (k, alt, cls) => `<div class="cc-monde${cls ? ' ' + cls : ''}" 
 hooks.push(() => monde());
 
 window.CY = {
-  $, esc, store, t, D, S, fmt, head, monde, mondeBox, bouge, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
+  $, esc, store, t, D, S, fmt, head, monde, mondeBox, bouge, univOf, THS, phead, otag, calm, pwFold, icon, svgi, ICONS, UI, ROUTES, render, item, dur, CRACK, COMMON, issueUrl, hooks, pager, readMin: minutes, TOOLS, GAMES, FUN, crumbs, PLAY, couv, edito, tete, lvl, ARR, pcDone, pcGo, PC_IDS,
   PAGES: () => pageSets.flatMap(p => p.f()),
   addPages(f){ inOrder(pageSets, {f}); },
   get LANG(){ return LANG; },

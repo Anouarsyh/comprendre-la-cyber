@@ -21,7 +21,7 @@
    9. catalogue, Pratiquer, accueil : une vignette animée par outil (un seul data-m), au survol ou au focus seulement ; fixe sous
       mouvement réduit (phase 5, 27 déc. 2026 : #outils et #pratiquer ont désormais une vignette animée images/v5/ par outil,
       contrôlée par qa/p5-outils-check.mjs ; l'accueil garde ses deux aperçus à un mouvement)
-   10. couvertures : 16 articles, 6 fiches, « À la une », 3 dessins d'outil : un seul mouvement (data-m), en attente hors écran
+   10. couvertures : 16 articles, 6 fiches, « À la une » (phase 7 : images animées images/v5, plus de dessin au trait) ; 3 dessins d'outil : un seul mouvement (data-m), en attente hors écran
        (data-arme) puis joué à l'apparition (data-vu), rejoué au survol, jamais en boucle ; textes alternatifs et décoratifs inchangés ;
        rien sous mouvement réduit ; pages statiques sans attente
    11. pictogrammes gardés : icônes de thème, de filtres, de titres d'outils et de jeux identiques à d8a2b9fb
@@ -312,30 +312,31 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
 }
 
 /* ====================================================================== 10. couvertures */
+/* phase 7 (27 déc. 2026) : les couvertures au trait à un seul mouvement des 16 articles, des 6 fiches et de « À la une » (v3/couvertures.js,
+   MM_ART de memo.js, UNE_ART de v3/comprendre.js) sont remplacées par des couvertures animées autonomes images/v5/article-<slug>.svg et
+   fiche-<slug>.svg (une <img> décorative donnée par CY.couv d'app.js), contrôlées par qa/p7-couvertures-check.mjs. Ici : plus aucun data-m
+   ni ancien dessin pour elles ; les 3 dessins d'outil gardent leur mouvement unique, en attente hors écran puis joué à l'apparition. */
 {
   const bad = [];
-  const ctx = vm.createContext({ window: {} }); ctx.window.CY = ctx.CY = { hooks: { push() {} } }; vm.runInContext(rd('v3/couvertures.js'), ctx);
-  const C = ctx.CY.COUV; if (C.slugs().length !== 16) bad.push('16 couvertures');
-  for (const s of C.slugs()) { const h = C.svg(s), m = MARKS(h); if (m.length !== 1 || (m[0] === 'w' && !/data-m="w" pathLength="1"/.test(h)) || !/aria-hidden="true"/.test(h)) bad.push('article ' + s); }
-  const memo = rd('memo.js'), mm = (/const MM_ART = \{([\s\S]*?)\n\};/.exec(memo) || [])[1] || '';
-  const fiches = [...mm.matchAll(/^ '([a-z-]+)': '(.*)',?$/gm)]; if (fiches.length !== 6 || fiches.some(f => MARKS(f[2]).length !== 1)) bad.push('fiches');
-  if (MARKS((/const UNE_ART = '([^\n]*)';/.exec(rd('v3/comprendre.js')) || [])[1] || '').length !== 1) bad.push('à la une');
+  if (fs.existsSync(path.join(ROOT, 'v3/couvertures.js'))) bad.push('v3/couvertures.js encore là');
+  if (/MM_ART|data-m=/.test(rd('memo.js')) || /UNE_ART|data-m=/.test(rd('v3/comprendre.js'))) bad.push('anciens dessins de fiches ou de « À la une »');
   const art = rd('v3/outil-art.js'); if ([...art.matchAll(/^ '(outil-[a-z]+)':'(.*)',?$/gm)].some(f => MARKS(f[2]).length !== 1) || MARKS(art).length !== 3) bad.push('dessins d\'outil');
   /* textes alternatifs, décoratifs : comme à d8a2b9fb, data-m et pathLength retirés */
   const strip = s => s.replace(/ data-m="[a-z]"( pathLength="1")?/g, '').replace(/'il-p" data-m="s'/g, "'il-p'");
-  /* phase 5 : v3/outils.js et v3/pratiquer.js ont perdu leurs aperçus au trait (AP, MINI) pour les vignettes animées : comparés par qa/p5-outils-check.mjs */
-  for (const f of ['v3/couvertures.js', 'memo.js', 'v3/comprendre.js', 'v3/outil-art.js']) {   /* phase 5 : v3/visuels.js a changé ses aperçus pour les vignettes images/v5 */
+  for (const f of ['v3/outil-art.js']) {   /* phase 5 : v3/visuels.js a changé ses aperçus pour les vignettes images/v5 ; phase 7 : couvertures en images */
     const o = gitShow(BASE, f); if (!o) continue;
-    let a = rd(f); if (f === 'v3/couvertures.js') a = a.replace("  if (CY.bouge) CY.bouge();\n", '');
-    if (f === 'v3/outils.js') a = a.replace(', m) => Array', ') => Array').replace(`\${i === k && m ? ' data-m="s"' : ''}`, '').replace('PAS(5, 3, 124, 16, 30, 1)', 'PAS(5, 3, 124, 16, 30)');
-    a = strip(a);
-    if (a !== o.toString('utf8')) bad.push(f + ' : autre chose que les mouvements a changé');
+    if (strip(rd(f)) !== o.toString('utf8')) bad.push(f + ' : autre chose que les mouvements a changé');
   }
   for (const f of ['v3/lire.css', 'v3/univers.css', 'v3/visuels.css', 'v3/outil.css']) { const c = rd(f); if (/infinite/.test(c.split('P4-12')[1] || '')) bad.push(f + ' boucle infinie'); }
   const lire = rd('v3/lire.css');
   if (!/\.v3 \[data-arme\] \[data-m\] \{ animation-play-state: paused; \}/.test(lire) || !/\.v3 :is\(article, li\):hover \[data-vu\] \[data-m\], \.v3 \[data-vu\]:hover \[data-m\] \{ animation-name: cc-m-w2; \}/.test(lire) || !/prefers-reduced-motion: reduce\) \{ \.v3 \[data-m\] \{ animation: none !important; \} \}/.test(lire) || !/@media print \{ \.v3 \[data-m\]/.test(lire)) bad.push('lire.css');
-  /* jsdom : en attente hors écran, joué à l'apparition */
-  for (const [r, sel] of [['articles', '.cc-bib__couv svg'], ['fiches', '.cc-mm-art'], ['comprendre', '.cc-u-une svg'], ['article-reperer-phishing', '.cc-ar__couv svg'], ['outil-vulns', '.c-t6-art']]) {
+  /* jsdom : les couvertures sont des images (aucun data-m) ; le dessin d'outil est en attente hors écran, joué à l'apparition */
+  for (const [r, sel] of [['articles', '.cc-bib__couv'], ['fiches', '.cc-feuillet-carte__visuel'], ['comprendre', '.cc-u-une .cc-card-edito__fig'], ['article-reperer-phishing', '.cc-ar__couv']]) {
+    const B = await boot(ROOT, 'fr', r); await sleep(300);
+    const S = B.$$(sel); if (!S.length || S.some(s => s.querySelector('[data-m], svg') || !s.querySelector('img.cc-couv-img[src^="images/v5/"]'))) bad.push(`${r} : couverture`);
+    ALL_ERR.push(...B.errors); B.w.close();
+  }
+  for (const [r, sel] of [['outil-vulns', '.c-t6-art']]) {
     const B = await boot(ROOT, 'fr', r); await sleep(500);
     const S = B.$$(sel).filter(s => s.querySelector('[data-m]'));
     if (!S.length || S.some(s => !s.hasAttribute('data-arme'))) bad.push(`${r} : pas en attente (${S.length})`);
@@ -346,8 +347,9 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
     if (R.$$(sel).some(s => s.hasAttribute('data-arme') || s.hasAttribute('data-vu'))) bad.push(`${r} : mouvement réduit`); R.w.close();
   }
   for (const f of ['fr/articles/index.html', 'en/fiches/index.html', 'fr/comprendre/index.html', 'fr/outil-vulns/index.html']) { const h = rd(f); if (/data-arme|data-vu/.test(h)) bad.push(f + ' : page statique en attente'); }
-  ok(!bad.length, `10 couvertures (16 articles, 6 fiches, « À la une », 3 dessins d'outil) : un seul mouvement chacune, en attente hors écran puis joué à l'apparition, rejoué au survol, jamais en boucle ; décoratives comme avant ; rien sous mouvement réduit ni à l'impression ; pages statiques au dessin final ${bad.join(' | ')}`);
+  ok(!bad.length, `10 couvertures (16 articles, 6 fiches, « À la une ») : images animées images/v5 (phase 7, qa/p7-couvertures-check.mjs), plus de dessin au trait ; 3 dessins d'outil : un seul mouvement chacun, en attente hors écran puis joué à l'apparition, jamais en boucle, rien sous mouvement réduit ; pages statiques au dessin final ${bad.join(' | ')}`);
 }
+
 
 /* ====================================================================== 11. pictogrammes gardés */
 if (BASEDIR) {

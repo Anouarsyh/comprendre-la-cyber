@@ -22,6 +22,8 @@
       des 66 routes plus lourde qu'à fca0d48 ; accueil sous son poids de fca0d48 ; #comprendre ≤ #articles et #pratiquer ≤ #outils de fca0d48
    10. pages statiques : sommaire avec l'accueil V3 (sans questionnaire), comprendre/ et pratiquer/ lisibles sans JS, plan du site
    11. aucune erreur JS ; ni service, ni prix, ni employeur, ni « AYS » ; aucune clé de stockage nouvelle
+   Phase 7 (27 déc. 2026) : « À la une » de #comprendre porte la couverture animée images/v5/article-<slug>.svg (img alt="", CY.couv),
+      plus le dessin au trait décrit (contrôle 3 adapté ; détail dans qa/p7-couvertures-check.mjs).
    Phase 4 (26 déc. 2026, contrôles adaptés, qa/p4-monde-check.mjs) : l'illustration du héros et celles des bandeaux d'univers deviennent
    des scènes animées « monde » ([data-monde], .cc-monde__scene role="img" décrite en FR et EN) ; les tracés (pathLength) qui allaient avec
    ont disparu de v3/visuels.js, la règle .cc-ill .cc-trace reste pour les autres illustrations.
@@ -182,7 +184,7 @@ for (const lang of ['fr', 'en']) {
   ok(B.d.documentElement.dataset.univers === 'comprendre' && $('#main .cc-u-bandeau h1') && $('#main .cc-u-bandeau .cc-ariane a[href="#accueil"]') && $('#main .cc-u-bandeau [data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 : scène animée décrite */,
     `3 ${lang} bandeau : fil d'Ariane, « ${txt($('#main h1'))} », promesse, illustration décrite`);
   const une = $('#main .cc-card-edito--une');
-  ok(une && une.querySelector('.cc-card-edito__fig svg.cc-ill[role="img"]') && /^#article-/.test(une.querySelector('a').getAttribute('href')), `3 ${lang} à la une avec sa couverture : ${une && txt(une.querySelector('h3'))}`);
+  ok(une && une.querySelector(`.cc-card-edito__fig img.cc-couv-img[alt=""][src="images/v5/${une.querySelector('a').getAttribute('href').slice(1)}.svg"]`) /* phase 7 : couverture animée images/v5 (décorative, le titre est à côté) à la place du dessin au trait décrit */ && /^#article-/.test(une.querySelector('a').getAttribute('href')), `3 ${lang} à la une avec sa couverture animée : ${une && txt(une.querySelector('h3'))}`);
   const idx3 = $$('#u-articles .cc-u-index > li'), fi = $$('#u-fiches .cc-u-fiches > li'), gl = $$('#u-glossaire .cc-u-mots a');
   ok(idx3.length === A.length && idx3.every(li => routeOk(B, li.querySelector('a').getAttribute('href')) && li.querySelector('.cc-niveau')), `3 ${lang} articles et dossiers : index numéroté des ${idx3.length} articles (thème, niveau, durée)`);
   ok($('#u-parcours .cc-etapes__barre') && $$('#u-parcours .cc-etapes__barre i').length === 8 && $$('#main .cc-btn--primaire').length === 1 && $('#u-parcours .cc-btn--primaire').getAttribute('href').startsWith('#debuter'),

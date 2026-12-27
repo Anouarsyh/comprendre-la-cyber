@@ -28,7 +28,7 @@
       (l'image elle-même passe à son dessin final en mouvement réduit)
    10. aucune requête hors du site, aucune erreur JS
    11. poids à l'ouverture (gzip 9, méthode de qa/p4-outils-check.mjs, plus la scène du jeu demandée aussitôt) : pages de jeu ≤ +12 %,
-       #jeux et catégories ≤ +3 %, accueil ≤ +0,5 %, autres pages ± 0,5 % par rapport à f2724e52 ; mesures
+       #jeux et catégories ≤ +3 %, accueil et autres pages ≤ +1 % par rapport à f2724e52 (phase 7 : couvertures, ± 0,5 % par rapport à la production dans qa/p7-couvertures-check.mjs) ; mesures
    NE MESURE PAS : le rendu réel (beauté, fluidité, lisibilité des scènes à l'écran), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
@@ -437,10 +437,13 @@ if (BASEDIR) {
   const before = opener(BASEDIR), after = opener(ROOT), heavy = [], M = [];
   const AUD = [...new Set([...rd('docs/redesign/AUDIT-V3.md').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]))].filter(r => r !== 'kit');
   const R = [...new Set([...AUD, 'comprendre', 'pratiquer', 'jeux', 'jeux-divertissement', 'jeux-reflexion', ...GAMES])];
-  const cap = r => /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.005;
+  /* phase 7 (27 déc. 2026) : l'aide CY.couv (couvertures animées des articles et des fiches) entre dans app.js, commun à toutes les pages
+     (+0,2 à +0,3 % par rapport à a13fcfac, contrôlé à ± 0,5 % par qa/p7-couvertures-check.mjs) ; cumulé depuis f2724e52, les autres pages
+     sont admises jusqu'à +1 % ; #articles, les articles, #fiches, les fiches et #comprendre s'allègent (dessins au trait retirés) */
+  const cap = r => /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.01;
   let mj = 0, mc = 0, mo = 0;
-  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.005 && a < b * 0.995 && !/^(accueil|outils|pratiquer)$/.test(r)) /* phase 5 : vignettes en images à la demande, accueil, #outils et #pratiquer plus légers */) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
-  ok(R.length >= 60 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : pages de jeu ≤ +12 % (scène comprise), #jeux et catégories ≤ +3 %, accueil et autres pages ± 0,5 % par rapport à ${BASE} ${heavy.join(', ')}`);
+  for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.01 && a < b * 0.995 && !/^(accueil|outils|pratiquer|comprendre|articles|fiches)$|^(article|fiche)-/.test(r)) /* phase 5 : vignettes en images à la demande, accueil, #outils et #pratiquer plus légers ; phase 7 : couvertures en images, pages de Comprendre plus légères */) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
+  ok(R.length >= 60 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : pages de jeu ≤ +12 % (scène comprise), #jeux et catégories ≤ +3 %, accueil et autres pages au plus +1 % (phase 7 : ± 0,5 % par rapport à la production dans qa/p7-couvertures-check.mjs) par rapport à ${BASE} ${heavy.join(', ')}`);
   for (const r of ['accueil', 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'outils', ...GAMES]) M.push(`${r} ${['fr', 'en'].map(l => { const b = before(r, l), a = after(r, l); return `${l.toUpperCase()} ${b} → ${a} (${((a / b - 1) * 100).toFixed(2)} %)`; }).join(' ; ')}`);
   M.forEach(m => note('11 ' + m));
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;

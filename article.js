@@ -2,7 +2,7 @@
    Pages d'articles : gabarit V3 (lot 5 de la refonte V3 ; styles : v3/lire.css ; règles : docs/redesign/DESIGN-SYSTEM.md § 6.8, DECISIONS V3-24 à V3-27).
    - deux mises en page selon le type (fiche F3, V3-25) : article d'introduction (niveau Débutant : lecture ample) et dossier technique
      (niveaux Intermédiaire et Avancé : plus dense, sommaire numéroté, colonne « Dans ce thème ») ; la fiche mémo est la troisième (memo.js) ;
-   - en-tête : fil d'Ariane, type · thème, titre serif, chapô, couverture au trait (v3/couvertures.js, après l'affichage), fiche d'identité
+   - en-tête : fil d'Ariane, type · thème, titre serif, chapô, couverture animée (CY.couv, images/v5/article-<slug>.svg, phase 7), fiche d'identité
      (type, thème, niveau, temps de lecture, publication, mise à jour seulement si le champ maj existe) ;
    - « Vous saurez répondre à » : les trois questions du quiz de l'article (quiz-fr.js / quiz-en.js), rien d'inventé ;
    - sommaire (colonne collante à droite à partir de 1200 px, bloc repliable au-dessus du texte sinon), progression de lecture discrète
@@ -135,7 +135,7 @@ function view(slug){
   <header class="c-ar-hd cc-ar__tete"><div class="cc-container cc-container--large">${CY.crumbs(a.titre)}
    <div class="cc-ar__tete-in"><div class="cc-stack cc-stack--3"><p class="cc-label cc-label--univers">${esc(typ)}${f && TH[f.th] ? ` · ${esc(TH[f.th])}` : ''}</p>
    <h1 class="c-ar-h1 cc-ar__titre" id="ar-t">${esc(a.titre)}</h1><p class="c-ar-chapo chapo cc-chapo">${esc(a.chapo)}</p></div>
-   <div class="cc-ar__couv" data-couv="${esc(slug)}" aria-hidden="true"></div></div>
+   <div class="cc-ar__couv" data-couv="${esc(slug)}" aria-hidden="true">${CY.couv ? CY.couv(id) : ''}</div></div>
    <dl class="cc-fiche c-ar-meta" aria-label="${esc(s('meta'))}">${meta}</dl>
   </div></header>
   <div class="cc-container cc-container--large"><div class="c-ar-lay cc-ar__grille${toc ? ' has-toc' : ''}${arbre ? ' has-arbre' : ''}">${arbre}${toc}
