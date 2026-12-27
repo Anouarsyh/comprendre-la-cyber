@@ -75,6 +75,7 @@ for (const lang of ['fr', 'en']) {
     const btns = $$('#main :is(button, a[class*="btn"])').filter(b => !b.classList.contains('cc-btn'));
     if (old.length || btns.length) olds.push(`${r} : ${[...old, ...btns.map(b => 'bouton ' + b.className)].slice(0, 4).join(', ')}`);
     /* texte visible, et adresse affichée après le clic sur « Afficher l'adresse » */
+    $$('#main tr').filter(tr => /cyber-bits-masque/.test(tr.textContent)).forEach(tr => tr.remove());   /* phase 6 (renforts) : ligne de la nouvelle clé cyber-bits-masque dans Confidentialité, hors comparaison (contrôlée par qa/p6-renforts-check.mjs § 4) */
     let now = seq(A.$('#main'));
     const show = A.$('#main .pm-show'); if (show) { show.click(); await sleep(20); }
     const nowMail = seq(A.$('#main'));

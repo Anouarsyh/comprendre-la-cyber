@@ -228,7 +228,7 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 8. règles et données intactes */
-const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js', 'games.js', 'v2/jeu.js', 'v2/jeu.css']);   /* phase 8 (cohérence) : gabarit v2/jeu.* aligné sur les outils (en-tête, contenus liés) ; zone de jeu, règles et textes intacts, rejoués ci-dessous et contrôlés par qa/p8-coherence-check.mjs */   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus, modes en plus), contrôlés aux § 12 et 13 et par les parties fixes ci-dessous */
+const CHANGED = new Set(['game-lumi.js', 'game-faisceau.js', 'games.js', 'v2/jeu.js', 'v2/jeu.css', 'game-cesar.js', 'game-cesar-en.js', 'game-cesar.css', 'game-bits.js', 'game-bits-en.js', 'game-bits.css']);   /* phase 6 (renforts) : histogramme de César, exercice « Masque de sous-réseau » de Bits à bits ; parties d'origine rejouées ci-dessous et par qa/p6-renforts-check.mjs § 1 */   /* phase 8 (cohérence) : gabarit v2/jeu.* aligné sur les outils (en-tête, contenus liés) ; zone de jeu, règles et textes intacts, rejoués ci-dessous et contrôlés par qa/p8-coherence-check.mjs */   /* fichiers changés par les priorités 2 et 3 (rendu, niveau bonus, modes en plus), contrôlés aux § 12 et 13 et par les parties fixes ci-dessous */
 {
   const F = fs.readdirSync(ROOT).filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data(-en|-pratique)?\.js|calc-[\w-]+\.js)$/.test(f)).concat(['v2/jeu.js', 'v2/jeu.css', 'v2/fiches.js', 'v2/fiches-fr.js', 'v2/fiches-en.js', 'ui-text.js']);
   const diff = BASEDIR ? F.filter(f => !CHANGED.has(f) && !fs.readFileSync(path.join(ROOT, f)).equals(fs.readFileSync(path.join(BASEDIR, f)))) : [];
@@ -242,14 +242,14 @@ async function bot(dir, id, lang, seed) {
   const z = () => B.$('#g7-zone');
   const [NS, WT] = PACE[id] || [36, 35];   /* jeux à minuterie (coup de la machine, cartes qui se retournent) : on attend la fin de chaque geste */
   for (let step = 0; step < NS; step++) {
-    const bt = [...z().querySelectorAll('button:not([disabled]), [role="button"]:not([aria-disabled="true"]), .cfg-line, .mot-k')].filter(b => !b.closest('[hidden]') && !/again|new|rejouer|play again|recommencer|nouvelle|new game/i.test((b.id || '') + ' ' + txt(b)));
+    const bt = [...z().querySelectorAll('button:not([disabled]), [role="button"]:not([aria-disabled="true"]), .cfg-line, .mot-k')].filter(b => !b.closest('[hidden], .cz-fq') /* phase 6 : boutons de l'histogramme de César, absents de la base */ && !/again|new|rejouer|play again|recommencer|nouvelle|new game/i.test((b.id || '') + ' ' + txt(b)));
     if (!bt.length) break;
     const b = bt[(step * 7 + seed) % bt.length]; click(B.w, b); await sleep(WT);
   }
   await sleep(200);
   const end = B.$('#g7-end-b'), sc = end && end.querySelector('.c-g7-sc b');
   const st = Object.keys(B.w.localStorage).filter(k => /^cyber-/.test(k) && !/^cyber-(lang|theme|menu)$/.test(k)).sort().map(k => k + '=' + B.w.localStorage.getItem(k)).join(';');
-  const zc = z().cloneNode(true); zc.querySelectorAll('.c-len, .o-modes').forEach(e => e.remove()); const mg = zc.querySelector('#m-grid'); if (mg) mg.closest('label').remove();   /* choix de mode ajoutés (P4-25) : hors état comparé */
+  const zc = z().cloneNode(true); zc.querySelectorAll('.c-len, .o-modes, .cz-fq, .bits-kind, #bits-net').forEach(e => e.remove());   /* phase 6 : histogramme de César, choix d'exercice et panneau du masque de Bits à bits, hors état comparé */ const mg = zc.querySelector('#m-grid'); if (mg) mg.closest('label').remove();   /* choix de mode ajoutés (P4-25) : hors état comparé */
   const out = norm(`${txt(zc)} ||${B.$('#g7-end').hidden ? '' : txt(sc) + ' · ' + [...end.querySelectorAll(':scope > p:not([class])')].map(txt).join(' ')} || ${st}`);
   ALL_ERR.push(...B.errors.map(e => id + ' ' + e)); B.w.close();
   return out;
@@ -440,7 +440,7 @@ if (BASEDIR) {
   /* phase 7 (27 déc. 2026) : l'aide CY.couv (couvertures animées des articles et des fiches) entre dans app.js, commun à toutes les pages
      (+0,2 à +0,3 % par rapport à a13fcfac, contrôlé à ± 0,5 % par qa/p7-couvertures-check.mjs) ; cumulé depuis f2724e52, les autres pages
      sont admises jusqu'à +1 % ; #articles, les articles, #fiches, les fiches et #comprendre s'allègent (dessins au trait retirés) */
-  const cap = r => /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.01;
+  const cap = r => /^jeu-(cesar|bits)$/.test(r) ? 1.12 * 1.08 /* phase 6 (renforts) : ces deux pages au plus +8 % de plus par rapport à 404f7da4 (qa/p6-renforts-check.mjs § 5) */ : /^jeu-/.test(r) ? 1.12 : /^jeux/.test(r) ? 1.03 : 1.01;
   let mj = 0, mc = 0, mo = 0;
   for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; if (a > b * cap(r) || (cap(r) === 1.01 && a < b * 0.995 && !/^(accueil|outils|pratiquer|comprendre|articles|fiches)$|^(article|fiche)-/.test(r)) /* phase 5 : vignettes en images à la demande, accueil, #outils et #pratiquer plus légers ; phase 7 : couvertures en images, pages de Comprendre plus légères */) heavy.push(`${r} ${l} ${x >= 0 ? '+' : ''}${(x * 100).toFixed(2)} %`); if (/^jeu-/.test(r)) mj = Math.max(mj, x); else if (/^jeux/.test(r)) mc = Math.max(mc, x); else mo = Math.max(mo, Math.abs(x)); }
   ok(R.length >= 60 && !heavy.length, `11 poids à l'ouverture (gzip 9, FR et EN, ${R.length} routes) : pages de jeu ≤ +12 % (scène comprise), #jeux et catégories ≤ +3 %, accueil et autres pages au plus +1 % (phase 7 : ± 0,5 % par rapport à la production dans qa/p7-couvertures-check.mjs) par rapport à ${BASE} ${heavy.join(', ')}`);
