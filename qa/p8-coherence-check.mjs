@@ -19,6 +19,11 @@
    7. langue : aucun libellé d'interface français sur les pages anglaises, ni anglais sur les pages françaises (coque, fil d'Ariane,
       boutons, cartes, étiquettes et attributs aria-label / title / alt)
    8. poids à l'ouverture (gzip 9, méthode de qa/p7-couvertures-check.mjs) : aucune page plus lourde de plus de 0,5 % que bdb611a
+   9. couverture animée des articles affichée aussi sur téléphone (16:9 sous le chapô), pages statiques comprises
+   10. feuilles chargées à la demande sans effet sur les autres pages : pro.css ne vise que les classes de pro.js ; glossaire stylé seul
+   11. générateur des pages statiques : « Ouvrir l'outil », « Jouer », libellé du flux, comme l'application
+   12. titres des pages de jeu (h1, titres de section) comme ceux des pages d'outil
+   (2 bis : barre latérale ouverte directement sur 12 pages d'arrivée, mêmes pictogrammes)
    NE MESURE PAS : le rendu réel (couleurs à l'écran, mise en page, polices), qui demande un vrai navigateur. */
 import { ROOT } from './site.mjs';
 import { JSDOM, VirtualConsole, ResourceLoader } from 'jsdom';
