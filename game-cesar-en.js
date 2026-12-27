@@ -1,5 +1,5 @@
 /* game-cesar.js : textes anglais (lot F7 : chargés seulement quand le site est en anglais, balise data-lang de index.html ;
-   sans eux, le jeu reprend le français). Repris tels quels de game-cesar.js. */
+   sans eux, le jeu reprend le français). Repris tels quels de game-cesar.js ; phase 6 : textes de l'analyse de fréquence (fq…). */
 if (window.CY) (CY.ENG = CY.ENG || {}).cesar = {
 T: {
   t:'Caesar wheel',
@@ -18,7 +18,23 @@ T: {
   next:'Next message', see:'See the result', again:'Play again',
   endT:'Round over', endS:(s, m) => `Your score: ${s} out of ${m}.`, newBest:'New best score!', bestIs:b => `Your best: ${b}.`,
   edu:'The Caesar cipher has only 25 keys, so a computer tries them all in an instant, whereas modern encryption such as AES has so many keys that no machine could ever test them all.',
-  more:'Read the history of encryption', rules:'Each message is worth up to 100 points, minus a few points per unnecessary turn.'
+  more:'Read the history of encryption', rules:'Each message is worth up to 100 points, minus a few points per unnecessary turn.',
+  fqT:'Why Caesar breaks',
+  fqL:'An attacker does not need the wheel: they count the letters. In any text some letters come back far more often than others, and Caesar shifts them all by the same number of notches.',
+  fqPick:'Message analysed', fqN:(i, t) => `Message ${i}: ${t}`,
+  fqMsg:'Letters of the message', fqRef:'Everyday English', fqCi:'encrypted', fqRd:'read',
+  fqAlign:k => `Shift the bars by ${k} notches`, fqBack:'Back to the encrypted message',
+  fqViewC:'Bars of the encrypted message: its peaks do not fall on those of English.', fqViewR:k => `Bars shifted by ${k} notches: the peaks of the message meet those of English.`,
+  fqE:(x, k) => `In this encrypted message, the most frequent letter is ${x}. In English it is E: trying the shift that turns ${x} into E (${k}) reveals the whole message, without trying all 25 keys.`,
+  fqTieE:(xs, x, k) => `Here ${xs} share the lead, and ${x} reads E: an attacker tries these few shifts, ${k} among them, and reads the message.`,
+  fqNotE:(xs, y) => `Here the most frequent letter, ${xs}, reads ${y}: in a message this short, E is not always in the lead. The longer the encrypted text, the more its bars look like those of English, and the more the shift stands out.`,
+  fqTieNotE:xs => `Here ${xs} share the lead, and none of them reads E: in a message this short, E is not always in the lead. The longer the encrypted text, the more its bars look like those of English, and the more the shift stands out.`,
+  fqRound:(x, n, m) => x === 'E' ? `Across the five messages of this round, read in clear, E does come first: ${n} letters out of ${m}.` : `Across the five messages of this round, read in clear, the most frequent letter is ${x} (${n} letters out of ${m}).`,
+  fqRoundTie:(xs, n, m) => `Across the five messages of this round, read in clear, ${xs} share the lead (${n} letters each out of ${m}).`,
+  and:' and ',
+  fqTab:'See the figures as a table', fqCap:n => `Frequency of each letter, in percent: message of ${n} letters, and everyday English.`,
+  fqCols:['Letter', 'Encrypted message', 'Message read', 'Everyday English'], fqLow:'under 0.1',
+  fqSrc:'Reference frequencies: English, R. Lewand, Cryptological Mathematics (2000); French, corpus by Thomas Tempé (accented letters counted with their base letter, total scaled to 100 %). Values taken from the English Wikipedia page “Letter frequency”, consulted on 27 December 2026.'
  },
 MSG: [
   'A long passphrase beats a clever password',

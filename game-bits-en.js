@@ -1,5 +1,5 @@
 /* game-bits.js : textes anglais (lot F7 : chargés seulement quand le site est en anglais, balise data-lang de index.html ;
-   sans eux, le jeu reprend le français). Repris tels quels de game-bits.js. */
+   sans eux, le jeu reprend le français). Repris tels quels de game-bits.js ; phase 6 : textes de l'exercice « Masque de sous-réseau » (kind, n…). */
 if (window.CY) (CY.ENG = CY.ENG || {}).bits = {
 T: {
   kT:'Bit by bit',
@@ -14,6 +14,27 @@ T: {
   go:'Clock started: 60 seconds.',
   ok:(n, b, nx) => `Solved: ${n} is ${b} in binary. Next target: ${nx}.`,
   left:s => `${s} seconds left.`,
-  over:(n, rec) => `Time is up: ${n} target${n > 1 ? 's' : ''} solved.${rec ? ' New record!' : ''}`
+  over:(n, rec) => `Time is up: ${n} target${n > 1 ? 's' : ''} solved.${rec ? ' New record!' : ''}`,
+  kind:'Exercise', kinds:[['octet','One byte in binary'],['masque','Subnet mask']],
+  nEx:'Exercise', nSc:'Score', nBest:'Mask record',
+  nIntro:'A private, fictitious IPv4 address, its prefix, and the border between the network part and the host part. Set the mask first, then answer the question. Five exercises per series.',
+  nAddr:'Address', nPre:(p, h) => `Prefix /${p}: the first ${p} bits make up the network part, the other ${h} the host part.`,
+  nNet:p => `Network part: ${p} bits`, nHost:h => `Host part: ${h} bits`,
+  nRowA:'Address', nRowM:'Mask',
+  nBoard:o => `The eight bits of the ${['first', 'second', 'third', 'fourth'][o]} byte of the mask, from most to least significant`,
+  nBit:(w, on) => `Mask bit ${w}, ${on ? 'on' : 'off'}`,
+  nSet:(p, o) => `Set the /${p} mask: whole bytes are already set (255 for the network part, 0 for the host part). In the ${['first', 'second', 'third', 'fourth'][o]} byte, switch on the bits that still belong to the network part.`,
+  nMask:(m, ok) => `Mask: ${m}${ok ? ', correct.' : '.'}`,
+  nMaskOk:(p, m) => `/${p} mask set: ${m}.`,
+  nQNet:'What is the network address?', nQHosts:'How many usable hosts can this network have?',
+  nGood:'Correct.', nBad:r => `Not quite: the right answer is ${r}.`,
+  nExNet:(a, m, n, p, h, b) => `Network address: keep the ${p} bits of the network part and set the ${h} bits of the host part to 0. That is a logical AND between the address and the mask: ${a} AND ${m} = ${n}. The last address of the block, ${b}, is the broadcast address.`,
+  nExHosts:(p, h, t, u, n, b) => `Host part: 32 − ${p} = ${h} bits, so 2 to the power of ${h} = ${t} addresses. Two are taken out, the network address (${n}) and the broadcast address (${b}): ${u} usable hosts.`,
+  nPts:p => `+${p} points.`,
+  nNext:'Next exercise', nSee:'See the result',
+  nEnd:(s, m, rec) => `Series over: ${s} points out of ${m}.${rec ? ' New record!' : ''}`,
+  nScope:'Prefixes /8 to /30 only: /31 (a point-to-point link between two devices) and /32 (a single address) follow other rules and are not offered here.',
+  nEdu:'The addresses in this exercise are fictitious and private: they come from the blocks 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, set aside for internal networks (RFC 1918), and point to no machine on the Internet. Reading a prefix helps you understand a firewall rule such as “allow 192.168.10.0/24”.',
+  nKeys:'Keyboard: Tab moves from one bit to the next, Space or Enter flips it; keys 1 to 8 also flip the bits of the byte to set.'
  }
 };

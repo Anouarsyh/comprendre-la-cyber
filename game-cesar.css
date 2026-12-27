@@ -64,6 +64,49 @@
 .cz-list li b{flex:none;color:var(--green)}
 .cz-edu{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--a1);background:var(--panel);border-radius:4px 12px 12px 4px}
 
+/* phase 6 : pourquoi César se casse (histogramme de fréquence en fin de manche) */
+.cz-fq{margin:16px 0 0}
+.cz-fq h3{margin:0 0 6px;font-size:clamp(17px,2.2vw,19px)}
+.cz-fq-l{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.cz-fq-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.cz-fq-pick button{min-width:48px;min-height:44px;padding:0 12px;justify-content:center;font-family:var(--mono)}
+.cz-fq-pick button[aria-pressed=true]{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 14%,var(--card));color:var(--ink)}
+.cz-fq-ct{margin:0 0 12px;font-size:13.5px;letter-spacing:.04em;color:var(--faint);overflow-wrap:anywhere}
+.cz-fq-ch{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:2px;align-items:end;height:150px;padding:8px 6px 0;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.cz-fq-c{display:grid;grid-template-rows:1fr auto;height:100%;min-width:0}
+.cz-fq-bars{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:1px;height:100%}
+.cz-fq-bars i{display:block;flex:1;max-width:9px;height:100%;border-radius:2px 2px 0 0;transform:scaleY(0);transform-origin:50% 100%}
+.cz-fq-m{background:var(--a2)}
+.cz-fq-r{background:color-mix(in srgb,var(--mute) 38%,transparent)}
+.cz-fq-c b{display:block;padding:3px 0 4px;text-align:center;font:600 10.5px/1 var(--mono);color:var(--mute)}
+.cz-fq-c.top .cz-fq-m{background:var(--amber)}
+.cz-fq-c.top b{color:var(--ink);font-weight:800}
+.cz-fq-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}
+.cz-fq-km,.cz-fq-kr{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--a2)}
+.cz-fq-kr{background:color-mix(in srgb,var(--mute) 38%,transparent)}
+.cz-fq-v{margin:10px 0 0;font-size:14px}
+.cz-fq .cz-act{margin-top:10px}
+.cz-fq-s{margin:12px 0 0}
+.cz-fq-t{margin:12px 0 0}
+.cz-fq-t summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.cz-fq-t table{width:100%;border-collapse:collapse;font:500 13px/1.45 var(--mono)}
+.cz-fq-t caption{text-align:left;padding:0 0 6px;color:var(--mute);font-family:inherit}
+.cz-fq-t :is(th,td){padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.cz-fq-t :is(thead th,tbody th){text-align:left}
+.cz-fq-src{margin:10px 0 0;font-size:12.5px}
+@media (prefers-reduced-motion:no-preference){
+  .cz-fq-ch .cz-fq-bars i{transition:transform .55s var(--ease-out)}
+  .cz-fq-ch.grow .cz-fq-bars i{transition-duration:.8s}
+  .cz-fq-ch.grow .cz-fq-c:nth-child(3n+2) i{transition-delay:.06s}
+  .cz-fq-ch.grow .cz-fq-c:nth-child(3n) i{transition-delay:.12s}
+  .cz-fq-ch.grow .cz-fq-r{transition-delay:.2s}
+}
+@media (max-width:420px){
+  .cz-fq-ch{height:120px;padding:6px 3px 0;gap:1px}
+  .cz-fq-c b{font-size:9px}
+}
+:root[data-theme=terminal] .cz-fq-ch{border-radius:6px}
+
 /* thèmes : Jour garde un contraste net, Terminal des angles vifs */
 :root[data-theme=light] .cz-i{fill:color-mix(in srgb,var(--a1) 7%,#fff)}
 :root[data-theme=light] .cz-hub{fill:#fff}
@@ -76,5 +119,5 @@
   .cz-act > *{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
-  .cz-inner,.cz-board{transition:none}
+  .cz-inner,.cz-board,.cz-fq-bars i{transition:none}
 }
