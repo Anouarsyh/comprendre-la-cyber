@@ -5,32 +5,27 @@
 .v2 .c-g7-hd { display: grid; gap: var(--s-16); max-width: var(--lecture-max); margin: var(--s-0) var(--s-0) var(--s-24); padding: var(--s-0); }
 .v2 .c-g7-hd .crumbs { margin: var(--s-0); }
 .v2 .c-g7-hd .crumbs ol { gap: var(--s-8); font-family: var(--font-ui); font-size: var(--fs-13); font-weight: var(--fw-moyen); letter-spacing: normal; color: var(--text-2); }
-.v2 :is(.c-g7-meta, .c-g7-rl) { display: flex; flex-wrap: wrap; gap: var(--s-8); margin: var(--s-0); padding: var(--s-0); list-style: none; }
-.v2 .c-g7-meta li { display: inline-flex; align-items: center; min-height: var(--h-badge); padding: var(--s-0) var(--s-8); border: var(--trait) solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-moyen); color: var(--text-2); }
-.v2 .c-g7-meta .c-g7-fmt { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); font-weight: var(--fw-gras); }
-.v2 .c-g7-h1 { margin: var(--s-0); font-family: var(--font-titre); font-size: var(--fs-32); font-weight: var(--fw-normal); line-height: var(--lh-titre); letter-spacing: normal; text-wrap: balance; }
-.v2 .c-g7-rule { max-width: 34em; margin: var(--s-0); font-size: var(--fs-17); line-height: var(--lh-lecture); color: var(--text-2); }
+.v2 .c-g7-meta { display: flex; flex-wrap: wrap; align-items: center; margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.v2 .c-g7-meta .c-g7-fmt { color: var(--u-accent-texte); font-weight: var(--fw-gras); }
+.v2 .c-g7-h1 { margin: var(--s-0); font-family: var(--font-titre); font-size: var(--fs-h1); font-weight: var(--fw-normal); line-height: var(--lh-titre); letter-spacing: var(--ls-titre); text-wrap: balance; }
+.v2 .c-g7-rule { max-width: 34em; }
 .v2 .c-g7-go, .v2 .c-g7-sc { margin: var(--s-0); }
 .v2 .c-g7-zone { scroll-margin-top: calc(var(--topbar-h) + var(--s-8)); outline: none; }
 .v2 .c-g7-zone > .wrap { max-width: none; margin: var(--s-0); padding: var(--s-0) var(--s-0) var(--s-24); }
 .v2 .c-g7-s { padding: var(--s-32) var(--s-0); border-top: var(--trait) solid var(--line); }
-.v2 .c-g7-s h2 { margin: var(--s-0) var(--s-0) var(--s-16); font-family: var(--font-ui); font-size: var(--fs-24); font-weight: var(--fw-fort); line-height: var(--lh-carte); letter-spacing: normal; outline: none; }
+.v2 .c-g7-s h2 { margin: var(--s-0) var(--s-0) var(--sp-2); font: 400 clamp(1.625rem, 1.45rem + .8vw, 2rem) / var(--lh-titre) var(--font-titre); font-synthesis: none; letter-spacing: normal; outline: none; }
 .v2 .c-g7-sc b { font-size: var(--fs-32); color: var(--accent); }
 .v2 .c-g7-btns { display: flex; flex-wrap: wrap; gap: var(--s-8); }
-.v2 .c-g7-rl { display: grid; gap: var(--s-8); margin-bottom: var(--s-16); }
-.v2 .c-g7-rl li { padding: var(--s-16); border: var(--trait) solid var(--line-2); border-radius: var(--r); background: var(--surface); }
-.v2 .c-g7-rl small { display: block; color: var(--text-2); }
-.v2 :is(.c-g7-rl, .c-g7-s > p) a { color: var(--accent); font-weight: var(--fw-gras); text-underline-offset: 4px; }
-.v2 :is(.c-g7-rl a, .c-g7-zone):focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
+.v2 .c-g7-rl { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin: var(--s-0) var(--s-0) var(--sp-2); padding: var(--s-0); list-style: none; }
+.v2 .c-g7-card { grid-template-rows: none; gap: var(--sp-1); align-content: start; padding: var(--sp-3); }
+.v2 .c-g7-zone:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 .v2 .c-g7-loc { display: flex; align-items: center; gap: var(--s-8); padding: var(--s-16); border-radius: var(--r); background: var(--bg-2); font-size: var(--fs-14); color: var(--text-2); }
 @media (max-width: 767px) {
   .v2.c-g7 { padding: var(--s-16) var(--s-16) var(--s-48); }
   .v2 .c-g7-hd { gap: var(--s-8); margin-bottom: var(--s-16); }
-  .v2 .c-g7-h1, .v2 .c-g7-s h2 { font-size: var(--fs-24); }
-  .v2 .c-g7-rule { font-size: var(--fs-16); line-height: var(--lh-ui); }
+  .v2 .c-g7-h1 { font-size: var(--fs-24); }
   .v2 .c-g7-s { padding: var(--s-24) var(--s-0); }
 }
-@media (forced-colors: active) { .v2 :is(.c-g7-rl li, .c-g7-meta li) { border-color: CanvasText; } }
 @media print { .v2 :is(.c-g7-rel, .c-g7-go) { display: none; } }
 
 /* Pictogramme contextuel à côté du titre : le nom du jeu reste autonome. */

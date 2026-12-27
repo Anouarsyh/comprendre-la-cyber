@@ -72,7 +72,7 @@ ok(!/(offre|tarif|devis|\bprix\b|€|\$\s?\d|\bquote\b|abonnement|subscription|g
   if (!base) note(`0 ${BASE} indisponible : fichiers des jeux existants non comparés`);
   else {
     /* phase 4 : v2/jeu.js et v2/jeu.css ont reçu les pictogrammes du propriétaire (b444e042, en production) : comparés à 141a0b3f (contrôle adapté) */
-    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => f !== 'games.js' /* phase 4, jeux (P4-25) : trois modes en plus ; mode d'origine rejoué à l'identique par qa/p4-jeux-check.mjs § 8 */ && gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
+    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => !/^v2\/jeu\./.test(f) /* phase 8 (cohérence) : le gabarit v2/jeu.js / .css aligne l'en-tête et les contenus liés sur les outils ; règles et textes des jeux inchangés, contrôlé par qa/p8-coherence-check.mjs */ && f !== 'games.js' /* phase 4, jeux (P4-25) : trois modes en plus ; mode d'origine rejoué à l'identique par qa/p4-jeux-check.mjs § 8 */ && gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
     ok(games.length >= 40 && !diff.length, `0 ${games.length} fichiers des jeux existants identiques octet pour octet à ${BASE} (règles et textes inchangés) ${diff.join(', ')}`);
   }
 }

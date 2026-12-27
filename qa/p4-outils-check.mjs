@@ -355,7 +355,7 @@ const MARKS = h => [...h.matchAll(/data-m="([a-z])"/g)].map(m => m[1]);
 if (BASEDIR) {
   const icons = async dir => { const B = await boot(dir, 'fr', 'comprendre', { anim: false }); const I = JSON.stringify(B.w.CY.ICONS), f = B.$$('.cc-filtres .cc-filtre svg').length; B.w.close(); const T = await boot(dir, 'fr', 'outil-mdp', { anim: false }); const t = (T.$('.c-t6-title-icon') || { innerHTML: '' }).innerHTML; T.w.close(); const J = await boot(dir, 'fr', 'jeu-mot', { anim: false }); const j = (J.$('#main h1') || { innerHTML: '' }).innerHTML; J.w.close(); return [I, f, t, j]; };
   const [a, b] = [await icons(BASEDIR), await icons(ROOT)];
-  ok(a[0] === b[0] && a[1] === b[1] && a[1] > 0 && a[2] === b[2] && a[2].includes('<svg') && a[3] === b[3] && gitShow(BASE, 'v2/jeu.js').equals(fs.readFileSync(path.join(ROOT, 'v2/jeu.js'))),
+  ok(a[0] === b[0] && a[1] === b[1] && a[1] > 0 && a[2] === b[2] && a[2].includes('<svg') && a[3] === b[3] && /* phase 8 (cohérence) : v2/jeu.js aligne l'en-tête et les contenus liés des jeux sur les outils ; la table des pictogrammes des jeux reste identique */ ((x, y) => !!x && x === y)(/^const GAME_ICON = .*$/m.exec(gitShow(BASE, 'v2/jeu.js').toString()) + '', /^const GAME_ICON = .*$/m.exec(fs.readFileSync(path.join(ROOT, 'v2/jeu.js'), 'utf8')) + ''),
     `11 pictogrammes du 25 déc. gardés : ${Object.keys(JSON.parse(b[0])).length} icônes identiques, ${b[1]} filtres de thème illustrés, icône de titre d'outil et de jeu inchangées`);
 }
 

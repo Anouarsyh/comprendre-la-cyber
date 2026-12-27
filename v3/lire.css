@@ -43,11 +43,12 @@
 .v3 .cc-ar__tete { padding-block: var(--sp-4) var(--sp-5); background: var(--u-teinte); }
 .v3 .cc-ar__tete-in { display: grid; gap: var(--sp-4); align-items: end; margin-block-end: var(--sp-4); }
 .v3 .cc-ar__titre { max-inline-size: 22ch; }
-.v3 .cc-ar__couv { display: none; }
+.v3 .cc-ar__couv { aspect-ratio: 16 / 9; border-radius: var(--r-ctl); }
+.v3 .cc-ar__couv .cc-couv-img { object-fit: cover; }
 .v3 .cc-ar__tete .cc-fiche { border-block-color: var(--line-strong); }
 @media (min-width: 768px) {
   .v3 .cc-ar__tete-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .v3 .cc-ar__couv { display: block; background: transparent; }
+  .v3 .cc-ar__couv { aspect-ratio: 8 / 5; border-radius: 0; background: transparent; }
 }
 .v3 .cc-ar--dossier .cc-ar__titre { max-inline-size: 26ch; }
 
@@ -299,6 +300,7 @@
 .v3 .cc-az__vide { color: var(--text-3); opacity: .55; }
 .v3 .c-gl-n { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
 .v3 .cc-gl__corps { display: grid; gap: var(--sp-6); padding-block-start: var(--sp-5); }
+.v3 .cc-gl__corps .cc-u-vide { margin-block-start: var(--sp-3); padding: var(--sp-3); border: var(--trait) dashed var(--line-strong); border-radius: var(--r-surface); color: var(--text-2); }
 .v3 .cc-gl__g { display: grid; gap: var(--sp-2); scroll-margin-block-start: calc(var(--h-topbar) + 176px); }
 .v3 .cc-gl__g > h2 { padding-block-end: var(--sp-1); border-block-end: var(--trait-fort) solid var(--text); font-size: var(--fs-h1); line-height: 1; }
 .v3 .cc-gl__g > h2:focus { outline: none; }

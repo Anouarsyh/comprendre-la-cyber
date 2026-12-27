@@ -6,5 +6,5 @@ try {
   if (c[t]) { d.dataset.theme = t; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c[t]; }
   var h = (location.hash.slice(1) || 'accueil').split('/')[0];
   if (!('statique' in d.dataset)) d.dataset.univers = /^(comprendre|articles|fiches|glossaire|debuter)$|^(article|fiche)-./.test(h) ? 'comprendre'
-    : /^(pratiquer|outils|jeux|jeux-pedagogiques|jeux-detente)$|^(outil|jeu)-./.test(h) ? 'pratiquer' : 'transverse';
+    : /^(pratiquer|outils|jeux(-[a-z]+)?)$|^(outil|jeu)-./.test(h) ? 'pratiquer' : 'transverse';
 } catch (e) {}

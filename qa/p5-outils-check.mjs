@@ -181,6 +181,18 @@ for (const lang of ['fr', 'en']) {
 const unP7 = a => a.replace(/\/\* phase 7 : couverture animée[\s\S]*?\nconst couv = id => [^\n]*\n/, '')
   .replace(`<div class="cc-card-edito__fig\${fig.startsWith('<img') ? ' cc-card-edito__fig--couv' : ''}">`, '<div class="cc-card-edito__fig">')
   .replace(", t('typ').article, 'h3', couv(x.id)))", ", t('typ').article))").replace('PLAY, couv, edito,', 'PLAY, edito,');
+/* phase 8 (cohérence, 27 déc. 2026) : page introuvable (fil d'Ariane « Accueil » seul, mêmes rubriques que 404.html) ; ces lignes remises
+   comme avant, app.js doit rester identique à la base */
+const unP8 = a => a.replace("const h = isNF ? '' : here_(), parts", "const h = here_(), parts")
+  .replace(/<ul class="nf-links">\$\{\[\.\.\.UNIVS\.map[^\n]*?\.join\(''\)\}<\/ul><\/div>`;/, "<ul class=\"nf-links\">${RUBRICS().map(([k, n, d]) => `<li><a href=\"#${k}\"><b>${n}</b><small>${d}</small></a></li>`).join('')}<li><a href=\"#contact\"><b>${t('nav')[4]}</b><small>${t('coT')}</small></a></li></ul></div>`;");
+/* phase 9 (en-têtes V3 des pages du site, 27 déc. 2026) : app.js ne change que l'en-tête des pages À propos, Contact, Mentions légales,
+   Confidentialité et introuvable (head, page, phead, about, notFound, export de CY.page) ; ces lignes remises comme à b917e541 */
+const unP9 = a => { let old; try { old = execFileSync('git', ['-C', ROOT, 'show', 'b917e541:app.js'], { encoding: 'utf8' }).split('\n'); } catch { return a; }
+  const P = ['const head = (', 'const phead = (', 'const about = (', 'const notFound = (', '  $, esc, store, t, D, S, fmt, head'], pick = p => old.find(l => l.startsWith(p));
+  return a.split('\n').filter(l => !l.startsWith('/* phase 9 : en-tête V3') && !l.startsWith('const page = (')).map((l, i, L) => {
+    const p = P.find(x => l.startsWith(x)); if (p) return pick(p);
+    if (L[i - 1] && L[i - 1].startsWith('const about = (')) return old[old.findIndex(x => x.startsWith('const about = (')) + 1];
+    return l; }).join('\n'); };
 if (BASEDIR) {
   /* calculs, données et textes des outils, accueil et coquille : identiques octet pour octet à la base (les autres fichiers peuvent changer
      à la fusion : vignettes des jeux, ?v=, pages statiques régénérées) */
@@ -188,12 +200,13 @@ if (BASEDIR) {
   const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f))
     /* phase 7 (27 déc. 2026) : app.js ne gagne que l'aide CY.couv (couvertures animées des articles et des fiches, images/v5) et son emploi
        dans la sélection de l'accueil ; ces lignes retirées, il doit rester identique octet pour octet à la base */
-    .filter(f => f !== 'app.js' || unP7(rd('app.js')) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:app.js`], { encoding: 'utf8' }));
+    .filter(f => f !== 'app.js' || unP7(unP8(unP9(rd('app.js')))) !== execFileSync('git', ['-C', ROOT, 'show', `${BASE}:app.js`], { encoding: 'utf8' }));
   const n = execFileSync('git', ['-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8' }).split('\n').filter(f => keep.test(f)).length;
   ok(n >= 40 && !changed.length, `10 calculs, données et textes des outils inchangés (${n} fichiers : calc-*, cvss4, labo, outil-* / tool-*, data*, ui-text, v3/outil*, v3/outils-fr|en, v3/outils.css), ni app.js, lazy.js, sw.js, v3/tokens.css ${changed.join(', ')}`);
   const bad = [];
   for (const lang of ['fr', 'en']) for (const r of ['outils', 'pratiquer']) {
-    const B = await boot(BASEDIR, lang, r), before = [visible(B.$('#main')), links(B.$('#main'))]; B.w.close();
+    /* phase 8 (cohérence) : même libellé « Ouvrir l’outil » / « Open the tool » sur toutes les cartes d'outil, flèche dessinée (ARR) comme sur les cartes de jeu */
+    const B = await boot(BASEDIR, lang, r), before = [visible(B.$('#main')).replace(/(Ouvrir|Open)(?: l’outil| the tool)? → ?/g, (m, v) => v === 'Open' ? 'Open the tool ' : 'Ouvrir l’outil '), links(B.$('#main'))]; B.w.close();
     const after = SNAP[r + '-' + lang];
     if (before[0] !== after[0]) bad.push(`${lang} #${r} texte`);
     if (before[1] !== after[1]) bad.push(`${lang} #${r} liens`);

@@ -129,7 +129,7 @@ for (const lang of ['fr', 'en']) {
     if (!g) { bad.push(r + ' sans gabarit'); continue; }
     const kids = [...g.children].map(e => e.id || e.className.split(' ')[0]);
     if (kids.join() !== ['c-g7-hd', 'g7-zone', 'g7-end', 'c-g7-s', 'c-g7-loc'].join() && kids.join() !== ['c-g7-hd', 'g7-zone', 'g7-end', 'c-g7-loc'].join()) errs.push('ordre ' + kids.join('/'));
-    const hd = g.querySelector('.c-g7-hd'), meta = [...hd.querySelectorAll('.c-g7-meta li')].map(txt), f = w.CY.FICHE(r);
+    const hd = g.querySelector('.c-g7-hd'), meta = [...hd.querySelectorAll('.c-g7-meta li')].map(li => { const c = li.cloneNode(true); c.querySelectorAll('.sr').forEach(x => x.remove()); return txt(c); }) /* phase 8 : « Niveau : » lu par les lecteurs d'écran seulement, comme sur les outils */, f = w.CY.FICHE(r);
     if (!hd.querySelector('.crumbs') || meta.length < 4 || meta[0] !== w.CY.FMT(r) || !meta.includes(w.CY.t('TH')[f.th]) || !meta.includes(w.CY.LV(f.lv)) || !PL.includes(meta[meta.length - 1])) errs.push('puces ' + meta.join('|'));
     if (m.querySelectorAll('h1').length !== 1 || !hd.querySelector('h1')) errs.push('h1');
     const rule = txt($('#g7-rule')); if (!rule || sentences(rule) > 2 || rule.length > 220) errs.push(`règle (${sentences(rule)} phrases, ${rule.length} signes)`);

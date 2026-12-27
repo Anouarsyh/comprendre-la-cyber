@@ -160,6 +160,17 @@
 .v3 .cc-ariane a { color: var(--text-2); text-decoration-color: transparent; }
 .v3 .cc-ariane a:hover { color: var(--text); text-decoration-color: currentColor; }
 .v3 .cc-ariane [aria-current="page"] { color: var(--text); }
+/* phase 9 : pages du site (À propos, Contact, Mentions légales, Confidentialité, page introuvable, 404.html) : bandeau comme le glossaire */
+.v3 .cc-page__tete { padding-block: var(--sp-4) var(--sp-5); background: var(--u-teinte); }
+.v3 .cc-page__tete .cc-ariane { margin-block-end: var(--sp-1); }
+.v3 .cc-page__corps { padding-block: var(--sp-6) var(--sp-section); }
+.v3 .cc-page__texte { display: grid; gap: var(--sp-3); max-inline-size: var(--mesure); font-size: var(--fs-corps); line-height: var(--lh-corps); }
+.v3 .cc-page__liste { display: grid; gap: var(--sp-1); padding-inline-start: 1.25em; list-style: disc; }
+.v3 .cc-page__liste li::marker { color: var(--text-3); }
+.v3 .nf-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sp-2); }
+.v3 .nf-links a { display: grid; gap: var(--sp-05); block-size: 100%; padding: var(--sp-2) var(--sp-3); border: var(--trait) solid var(--line); border-radius: var(--r-surface); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color var(--d-micro) var(--ease-standard); }
+.v3 .nf-links a:hover { border-color: var(--text); }
+.v3 .nf-links small { font-size: var(--fs-meta); color: var(--text-2); }
 
 .v3 .cc-etapes { display: grid; gap: var(--sp-1); }
 .v3 .cc-etapes__texte { font-size: var(--fs-meta); color: var(--text-2); font-variant-numeric: tabular-nums; }

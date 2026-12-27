@@ -33,15 +33,15 @@ const AYSM = {};             // lang -> monogramme de signature (phase 2), repri
 const T = {
   fr: { site: 'Comprendre la cyber', skip: 'Aller au contenu', nav: 'Rubriques', fLearn: 'Apprendre', fContent: 'Contenus', fSite: 'Le site', home: 'Accueil', articles: 'Articles', outils: 'Outils', jeux: 'Jeux', about: 'À propos', contact: 'Contact', gl: 'Glossaire', pc: 'Débuter', mm: 'Fiches mémo',
         langLbl: 'Langue', other: 'English version', all: 'Tous les contenus', allLead: 'Les articles, les outils et les jeux du site, avec un lien vers chacun. Les outils et les jeux fonctionnent dans votre navigateur.',
-        openTool: 'Ouvrir l’outil', openGame: 'Lancer le jeu', toolNote: 'Cet outil est interactif\u00A0: il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif\u00A0: il se joue dans votre navigateur.',
-        read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles',
+        openTool: 'Ouvrir l’outil', openGame: 'Jouer', toolNote: 'Cet outil est interactif\u00A0: il fonctionne dans votre navigateur, sans rien envoyer.', gameNote: 'Ce jeu est interactif\u00A0: il se joue dans votre navigateur.',
+        read: 'Lire', open: 'Ouvrir', art: 'Article', tool: 'Outil', game: 'Jeu', legal: 'Mentions légales', privacy: 'Confidentialité', feed: 'Flux Atom des articles', fFeed: 'Flux des articles',
         note: 'Contenus personnels, à visée pédagogique. Les exemples cités sont fictifs.', base: 'Fait à la main, sans traceur ni cookie', full: 'Version interactive du site',
         nv: ['Débuter', 'Lire', 'Outils', 'Jeux', 'Aide'], tab: 'Navigation principale',
         u: ['Comprendre', 'Pratiquer'], uL: [['Articles et dossiers', 'Parcours', 'Fiches', 'Glossaire'], ['Outils', 'Divertissement', 'Jeux de réflexion', 'Labos']], bb: ['Accueil', 'Comprendre', 'Pratiquer', 'Jeux', 'Aide'], res: 'Ressources', aide: 'Aide : ça m’arrive maintenant', fAll: 'Tout le contenu', contactMe: 'Me contacter', top: 'Haut de page ↑' },
   en: { site: 'Understanding Cyber', skip: 'Skip to content', nav: 'Sections', fLearn: 'Learn', fContent: 'Content', fSite: 'The site', home: 'Home', articles: 'Articles', outils: 'Tools', jeux: 'Games', about: 'About', contact: 'Contact', gl: 'Glossary', pc: 'Start here', mm: 'Cheat sheets',
         langLbl: 'Language', other: 'Version française', all: 'All content', allLead: 'The site’s articles, tools and games, with a link to each one. The tools and games run in your browser.',
-        openTool: 'Open the tool', openGame: 'Play the game', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
-        read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles',
+        openTool: 'Open the tool', openGame: 'Play', toolNote: 'This tool is interactive: it runs in your browser and sends nothing.', gameNote: 'This game is interactive: you play it in your browser.',
+        read: 'Read', open: 'Open', art: 'Article', tool: 'Tool', game: 'Game', legal: 'Legal notice', privacy: 'Privacy', feed: 'Atom feed of the articles', fFeed: 'Article feed',
         note: 'Personal content, for learning purposes. All examples are fictional.', base: 'Handmade, no trackers, no cookies', full: 'Interactive version of the site',
         nv: ['Start here', 'Read', 'Tools', 'Games', 'Help'], tab: 'Main navigation',
         u: ['Understand', 'Practise'], uL: [['Articles and guides', 'Learning path', 'Cheat sheets', 'Glossary'], ['Tools', 'Just for fun', 'Thinking games', 'Labs']], bb: ['Home', 'Understand', 'Practise', 'Games', 'Help'], res: 'Resources', aide: 'Help: it’s happening to me now', fAll: 'All content', contactMe: 'Contact me', top: 'Back to top ↑' }
@@ -191,7 +191,7 @@ ${body}
 <footer class="cc-pied">
   <div class="cc-container cc-container--large cc-pied__grille">
     <div class="cc-pied__marque"><p class="cc-marque">${t.site} ${AYSM[lang] || ''}</p><p>${t.note}</p></div>
-    ${col('c', t.u[0], UL[0].map((h, i) => [h, t.uL[0][i]]))}${col('p', t.u[1], UL[1].map((h, i) => [h, t.uL[1][i]]))}${col('r', t.res, [[st('aide'), t.aide], [BASE + (lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), t.feed], [d2 || './', t.fAll]])}${col('s', t.fSite, [[spa('a-propos'), t.about], [spa('contact'), t.contactMe], ...(LI ? [[esc(LI), 'LinkedIn']] : [])])}
+    ${col('c', t.u[0], UL[0].map((h, i) => [h, t.uL[0][i]]))}${col('p', t.u[1], UL[1].map((h, i) => [h, t.uL[1][i]]))}${col('r', t.res, [[st('aide'), t.aide], [BASE + (lang === 'fr' ? 'feed.xml' : 'feed-en.xml'), t.fFeed], [d2 || './', t.fAll]])}${col('s', t.fSite, [[spa('a-propos'), t.about], [spa('contact'), t.contactMe], ...(LI ? [[esc(LI), 'LinkedIn']] : [])])}
   </div>
   <div class="cc-container cc-container--large cc-pied__base"><span>${t.base}</span><nav class="cc-pied__legal" aria-label="${t.legal}"><a href="${spa('mentions-legales')}">${t.legal}</a><a href="${spa('confidentialite')}">${t.privacy}</a></nav><a href="#top">${t.top}</a></div>
 </footer>
@@ -337,8 +337,8 @@ for (const lang of LANGS) {
   const body = `<div class="wrap page-h"><div><span class="kicker">${t.site}</span><h1>${t.all}</h1><p class="lead">${t.allLead}</p></div></div>
 ${HOME[lang] || ''}
 ${group('articles', 'art', t.art, t.read)}
-${group('outils', 'tool', t.tool, t.open)}
-${group('jeux', 'game', t.game, t.open)}`;
+${group('outils', 'tool', t.tool, t.openTool)}
+${group('jeux', 'game', t.game, t.openGame)}`;
   const canonical = `${BASE}${lang}/`, alt = `${BASE}${lang === 'fr' ? 'en' : 'fr'}/`;
   write(path.join(ROOT, lang, 'index.html'), page({ lang, depth: 1, id: '', title: `${t.all} · ${t.site}`, desc: t.allLead, body, ld: null, alt, canonical }));
 }

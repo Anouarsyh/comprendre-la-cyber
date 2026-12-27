@@ -428,12 +428,15 @@ for (const lang of ['fr', 'en']) {
     const lv = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1]);
     ok(V.querySelectorAll('h1').length === 1 && lv[0] === 1 && lv.every((n, i) => !i || n <= lv[i - 1] + 1) && !main.querySelector('.oops'), `1 ${lang} #${r} : un seul h1 dans la page, titres sans saut (${lv.join(' ')})`);
     if (F4PAGE(r) || F5PAGE(r)) continue;
-    const ph = main.querySelector('.ph'), kids = ph ? [...ph.children] : [];
-    const o = ORIENT_OF(r), tag = ph && ph.querySelector(':scope > .kick > .otag');
-    ok(ph && ph.matches('.wrap.page-h') && kids[0].matches('nav.crumbs') && kids[1].matches('p.kick') && kids[2].matches('h1') && kids[3] && kids[3].matches('p.lead, p.mm-sub') && txt(ph.querySelector('.lead'))
+    /* phase 9 (27 déc. 2026) : À propos, Contact et les pages légales passent à l'en-tête V3 des autres pages (.v3.cc-page >
+       header.cc-page__tete : fil d'Ariane, étiquette .cc-label, h1, chapô .cc-chapo ; qa/p9-entetes-check.mjs) ; l'étiquette « Le site »
+       reste neutre (.cc-label sans couleur d'univers, au lieu de .otag sans data-o) */
+    const ph = main.querySelector('.cc-page > .cc-page__tete > .cc-container'), kids = ph ? [...ph.children] : [];
+    const o = ORIENT_OF(r), tag = ph && ph.querySelector(':scope > p.cc-label');
+    ok(ph && kids[0].matches('nav.crumbs.cc-ariane') && kids[1].matches('p.cc-label') && kids[2].matches('h1') && kids[3] && kids[3].matches('p.cc-chapo') && txt(kids[3])
       && txt(kids[0].querySelector('[aria-current="page"]')) === txt(kids[2]) && kids[0].querySelector('a[href="#accueil"]'),
       `1 ${lang} #${r} : en-tête commun (fil d'Ariane « ${txt(kids[0])} », surtitre, h1 « ${txt(kids[2])} », chapô)`);
-    ok(tag && txt(tag.querySelector('b')) === W[o] && (tag.getAttribute('data-o') || '') === o && tag.querySelector('i'), `1 ${lang} #${r} : surtitre « ${txt(tag)} » (${o || 'neutre, à l’encre'})`);
+    ok(tag && txt(tag).split(' · ')[0] === W[o] && !o && !tag.matches('.cc-label--univers') && !tag.querySelector('[data-o]'), `1 ${lang} #${r} : surtitre « ${txt(tag)} » (${o || 'neutre, à l’encre'})`);
     if (r.startsWith('fiche-')) ok(kids[0].querySelector('a[href="#fiches"]') && main.querySelector('article.mm-fiche[aria-labelledby="mm-title"] h1#mm-title') && main.querySelector('.mm-top .mm-ph'), `1 ${lang} #${r} : fil d'Ariane par les fiches, fiche dans un article titré par le h1, en-tête imprimé présent`);
     if (r === 'fiches') {
       const cards = $$('.mm-list > li.card');
@@ -449,7 +452,7 @@ for (const lang of ['fr', 'en']) {
     }
     if (r === 'a-propos') {
       const a = main.querySelector('a[href="#contact"]');
-      ok(!main.querySelector('img, .photo') && !(D0.nom && main.textContent.includes(D0.nom)) && a && a.matches('.btn-2') && !a.matches('.glow'), `1 ${lang} #a-propos : ni photo ni nom, lien « ${txt(a)} » secondaire (neutre)`);
+      ok(!main.querySelector('img, .photo') && !(D0.nom && main.textContent.includes(D0.nom)) && a && a.matches('.cc-btn.cc-btn--secondaire') && !a.matches('.cc-btn--primaire'), `1 ${lang} #a-propos : ni photo ni nom, lien « ${txt(a)} » secondaire (neutre)`);
     }
     if (r === 'contact') {
       const li = main.querySelector('a[href*="linkedin.com"]'), user = D0.email.split('@')[0];
@@ -496,9 +499,9 @@ function sig(r, h) {
   else if (r === 'fiches') Object.assign(out, { lead: T(q('.lead')), how: T(q('.mm-how')), cards: qa('.mm-list > li').map(c => [T(c.querySelector('h2')), T(c.querySelector('h2 + p')), T(c.querySelector('.mm-meta, .hc-m')), (c.querySelector('a[href]') || {}).getAttribute('href')]) });
   else if (r.startsWith('fiche-')) Object.assign(out, { sub: T(q('.mm-sub')), intro: T(q('.mm-intro') || q('.ph .lead')), print: T(q('.mm-print')), all: T(q('.mm-act a')), ph: T(q('.mm-ph')),
     blocks: q('.mm-blocks').innerHTML.replace(/ class="mm-items mm-warn"/g, ' class="mm-items"'),   /* lot 0 (23 déc.) : repère d'alerte sur les listes de signaux d'alerte, contenu inchangé */ key: q('.mm-key').innerHTML, pf: T(q('.mm-pf')), moreH: T(q('.mm-more h2')), more: qa('.mm-more li').map(li => [...bare(li.querySelector('a')), T(li.querySelector('.mm-u'))]) });
-  else if (r === 'a-propos') Object.assign(out, { note: T(q('.note') || q('.ph .lead')), dom: T(q('h2')), list: qa('h2 + ul li').map(T), contact: bare(q('a[href="#contact"]')) });
-  else if (r === 'contact') Object.assign(out, { lead: T(q('.lead')), labels: qa('.three h3, .co-l h2').map(T), mail: T(q('.pm-show')), hint: T(q('.pm-h')), li: q('a[href*="linkedin.com"]').outerHTML, tipsH: T(q('.box h3, .co-tips h2')), tips: qa('.box li, .co-tips li').map(T) });
-  else Object.assign(out, { lead: T(q('.lead')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2) pm-show"/g, 'class="pm-show"').replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
+  else if (r === 'a-propos') Object.assign(out, { note: T(q('.note') || q('.ph .lead') || q('.cc-page__tete .cc-chapo')), dom: T(q('h2')), list: qa('h2 + ul li').map(T), contact: bare(q('a[href="#contact"]')) });
+  else if (r === 'contact') Object.assign(out, { lead: T(q('.lead') || q('.cc-page__tete .cc-chapo')), labels: qa('.three h3, .co-l h2').map(T), mail: T(q('.pm-show')), hint: T(q('.pm-h')), li: q('a[href*="linkedin.com"]').outerHTML, tipsH: T(q('.box h3, .co-tips h2')), tips: qa('.box li, .co-tips li').map(T) });
+  else Object.assign(out, { lead: T(q('.lead') || q('.cc-page__tete .cc-chapo')), upd: T(q('.lg-upd')), sum: qa('.lg-sum li').map(li => [T(li.querySelector('h2')), T(li.querySelector('p'))]), toc: q('.lg-toc').innerHTML, secs: qa('.lg-s').map(s => s.innerHTML.replace(/class="(alt|btn-2|cc-btn cc-btn--secondaire) pm-show"/g, 'class="pm-show"').replace(/class="cc-btn cc-btn--secondaire" id="pk-clear"/g, 'class="alt" id="pk-clear"').replace('<div class="pk-b" id="pk-b">', '<div class="btns pk-b" id="pk-b">')   /* phase 9 : boutons V3 (.cc-btn) */.replace(/pm-([oh])-\d+/g, 'pm-$1-N').replace(/Inter, Instrument Serif et JetBrains Mono/g, 'Inter et Instrument Serif').replace(/The Inter, Instrument Serif and JetBrains Mono fonts/g, 'The Inter and Instrument Serif fonts')
       /* lot F2 : la clé cyber-nav (barre latérale repliée, sujet) s'ajoute au tableau, et les thèmes portent leurs nouveaux noms ;
          lot F6 : cyber-hygiene et cyber-recup (seulement si le visiteur le choisit) s'ajoutent, cyber-vulns-injectees n'est plus écrite */
       .replace(/<tr><td[^>]*><code>cyber-(?:nav|hygiene|recup|vulns-injectees|menu|lumi|faisceau|crise|morpion-4|cassecode-5|memoire-chrono)<\/code><\/td>[\s\S]*?<\/tr>/g, '')   /* phase 3 : cyber-menu (barre latérale repliée) ; partie 4 : records des trois nouveaux jeux (qa/p3-jeux-check.mjs) ; phase 4, jeux (P4-25) : records des trois nouveaux modes */.replace(/Affichage choisi \(Clair, Sombre ou Auto\)/g, 'Thème choisi (Clair, Sombre, Auto ou Terminal)').replace(/Chosen display \(Light, Dark or Auto\)/g, 'Chosen theme (Light, Dark, Auto or Terminal)')   /* lot 3 de la V3 : Terminal retiré, « Affichage » */

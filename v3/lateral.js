@@ -5,15 +5,16 @@ if (typeof window === 'undefined' || !window.CY) return;
 const { esc, t, store } = CY, html = document.documentElement;
 const TX = { fr: ['Rubriques du site', 'Passer le menu', 'Replier le menu', 'Déplier le menu', 'Enquêtes', 'Décisions', 'Simulations'],
   en: ['Site sections', 'Skip the menu', 'Collapse the menu', 'Expand the menu', 'Investigations', 'Decisions', 'Simulations'] };
-const I = Object.assign({
+const I = {
   debuter: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5.5a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6H16"/>',
   fiches: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5v2h6v-2m-6.5 5.5 1.5 1.5 3-3m-4.5 8.5h7"/>',
   glossaire: '<path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5M9 12.5l2.25-5.5 2.25 5.5m-3.6-2h2.7"/>',
   'jeux-divertissement': '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.01m7 7h.01M12 12h.01m3.5-3.5h.01m-7 7h.01" stroke-width="2.6"/>',
   'jeux-reflexion': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 9h6m-6 3h4"/>',
   rail: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16m6-10-2 2 2 2"/>'
-}, CY.ICONS, { 'outils/o-labos': CY.ICONS['outil-labo'], pratiquer: CY.ICONS.essayer });
-const ic = k => I[k] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>` : '';
+}, IA = { 'outils/o-labos': 'outil-labo', pratiquer: 'essayer' };
+/* phase 8 : ceux du menu d'abord, CY.ICONS lu au dessin (parcours.js, glossaire.js, memo.js redéfinissent les leurs) */
+const ic = k => { const p = I[k] || CY.ICONS[IA[k] || k]; return p ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>` : ''; };
 const a = (r, n) => `<a href="#${r}">${ic(r)}<span>${esc(n)}</span></a>`;
 const li = (r, n, sub = '') => `<li>${a(r, n)}${sub}</li>`;
 const g = (r, n) => `<p class="cc-lat__g">${a(r, n)}</p>`;
@@ -35,7 +36,7 @@ function maj(h) {
   if (!html.dataset.lat) return;
   if (!nav || lang !== CY.LANG) build();
   nav.querySelector('.cc-lat__bascule span').textContent = X()[html.dataset.lat === 'rail' ? 3 : 2];
-  const full = location.hash.slice(1) || h, A = [...nav.querySelectorAll('.cc-lat__l a')], ex = A.some(x => x.getAttribute('href') === '#' + full), rub = RUB(h);
+  const full = location.hash.slice(1) || h, A = [...nav.querySelectorAll('.cc-lat__l a')], ex = A.some(x => x.getAttribute('href') === '#' + full), rub = html.dataset.univers === 'transverse' ? '' : RUB(h);
   nav.querySelectorAll('[data-dans]').forEach(p => delete p.dataset.dans);
   A.forEach(x => {
     const r = x.getAttribute('href').slice(1), v = r === full || (!ex && r === h) ? 'page' : r === rub ? 'true' : '';
