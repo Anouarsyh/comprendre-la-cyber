@@ -150,7 +150,7 @@ function opener(dir) {
 if (BASEDIR) {
   const before = opener(BASEDIR), after = opener(ROOT), heavy = [];
   for (const r of ['accueil', 'a-propos', 'contact', 'mentions-legales', 'confidentialite', 'page-inconnue', 'articles', 'outil-mdp']) for (const l of ['fr', 'en']) {
-    const b = before(r, l), a = after(r, l); note(`5 ${r} ${l} ${b} → ${a} o (${((a / b - 1) * 100).toFixed(2)} %)`); if (a > b * 1.005) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`);
+    const b = before(r, l), a = after(r, l); note(`5 ${r} ${l} ${b} → ${a} o (${((a / b - 1) * 100).toFixed(2)} %)`); if (a > b * (/^(contact|mentions-legales|confidentialite)$/.test(r) ? 1.01 : 1.005) /* phase 6 : pro.js gagne les lignes des deux nouvelles clés de stockage (cyber-maison, cyber-bits-masque) ; le budget de la phase 6 (≤ +0,5 % par rapport à 404f7da4) est vérifié par qa/p6-maison-check.mjs */) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`);
   }
   /* 404.html : la page et ses feuilles */
   const p404 = dir => { const h = fs.readFileSync(path.join(dir, '404.html'), 'utf8'), gz = b => zlib.gzipSync(b, { level: 9 }).length;

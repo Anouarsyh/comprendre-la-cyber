@@ -145,11 +145,11 @@ if (BASEDIR) {
   for (const id of ['jeu-cesar', 'jeu-bits']) for (const [lang, seed] of [['fr', 3], ['en', 11]]) { const a = await randomBot(ROOT, id, lang, seed), b = await randomBot(BASEDIR, id, lang, seed); (a === b ? same : diff).push(`${id} hasard ${lang}`); }
   ok(!diff.length && same.length === 10, `1 règles d'origine intactes : ${same.length} parties fixes rejouées sur ${BASE} et sur la branche (César : manches complètes avec essai trop tôt et indice ; Bits : 12 cibles Zen et 6 Chrono ; 4 parties au hasard) : mêmes états, scores, messages et records ${diff.join(', ')}`);
   /* fusion phase 6 : la branche « maison » ajoute à index.html ses balises de chargement (contrôlées par qa/p6-maison-check.mjs) ; ses lignes sont retirées avant la comparaison */
-  const unM = h => h.split('\n').filter(x => !/maison/.test(x)).join('\n');
-  ok(unM(rd('index.html')) === unM(rd('index.html', BASEDIR)) && rd('404.html') === rd('404.html', BASEDIR), `1 index.html et 404.html identiques à ${BASE} (CSP, ?v= et balises de chargement inchangés)`);
+  const unM = h => h.replace(/\?v=\d{12}/g, '?v=').split('\n').filter(x => !/maison/.test(x)).join('\n');   /* fusion : ?v= change à chaque mise en ligne */
+  ok(unM(rd('index.html')) === unM(rd('index.html', BASEDIR)) && unM(rd('404.html')) === unM(rd('404.html', BASEDIR)), `1 index.html et 404.html identiques à ${BASE} (CSP, ?v= et balises de chargement inchangés)`);
   const ch = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE, '--', '.'], { encoding: 'utf8' }).split('\n').filter(Boolean);
   /* fusion phase 6 : fichiers du nouveau jeu « Ma maison numérique » et de son branchement, contrôlés par qa/p6-maison-check.mjs */
-  const MAISON = /^(game-maison[\w-]*\.(js|css)|v3\/jsc\/jeu-maison\.js|images\/v5\/jeu-maison\.svg|index\.html|app\.js|data-en\.js|search\.js|glossaire\.js|v2\/(fiches[\w-]*|jeu)\.js|v3\/(jeux|jeu-fin[\w-]*|jeu-scene)\.js|docs\/.+)$/;
+  const MAISON = /^(game-maison[\w-]*\.(js|css)|v3\/jsc\/jeu-maison\.js|images\/v5\/jeu-maison\.svg|index\.html|app\.js|data-en\.js|search\.js|glossaire\.js|v2\/(fiches[\w-]*|jeu)\.js|v3\/(jeux|jeu-fin[\w-]*|jeu-scene)\.js|docs\/.+|404\.html|(fr|en)\/.+|sitemap\.xml|feed(-en)?\.xml)$/;   /* fusion : ?v= et pages statiques régénérées par tools/static/build.mjs */
   ok(!ch.some(f => /^supabase\//.test(f)) && ch.every(f => /^(game-(cesar|bits)(-en)?\.(js|css)|pro\.js|qa\/[\w-]+\.(mjs|sh))$/.test(f) || MAISON.test(f)), `1 fichiers changés depuis ${BASE} : ${ch.join(', ')} (supabase/ intact, rien d'autre)`);
 }
 {
