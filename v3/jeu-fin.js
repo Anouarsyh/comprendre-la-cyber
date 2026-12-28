@@ -6,11 +6,11 @@ if (!window.CY || CY.JFX) return;
 const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), FR = () => CY.LANG !== 'en';
 const TX = {fr: ['Nouveau record !', 'Les bons réflexes', 'Jeu suivant', 'Votre meilleur résultat sur cet appareil.'], en: ['New best!', 'Good habits to keep', 'Next game', 'Your best result on this device.']};
 const u = i => TX[FR() ? 'fr' : 'en'][i];
-const ORD = [['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu', 'jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits', 'jeu-memoire', 'jeu-mots-meles', 'jeu-mot'], ['jeu-phishing', 'jeu-config', 'jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude', 'jeu-triage', 'jeu-attaque']];
+const ORD = [['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu', 'jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits', 'jeu-memoire', 'jeu-mots-meles', 'jeu-mot'], ['jeu-phishing', 'jeu-config', 'jeu-maison', 'jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude', 'jeu-triage', 'jeu-attaque']];
 const next = id => { const L = ORD.find(l => l.includes(id)); return L ? L[(L.indexOf(id) + 1) % L.length] : null; };
 const ez = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
 /* ---------- HUD unifié ---------- */
-const HS = '.g2-hud, .sn-hud, .tally, .ia-hud, #pf-hud, .tr-hud, #p-of, #cr-heure, #cr-jauges, .mot-grid, .prog, .fd-h, .chain, .cfg-game > .small.muted';
+const HS = '.g2-hud, .sn-hud, .mn-hud, .tally, .ia-hud, #pf-hud, .tr-hud, #p-of, #cr-heure, #cr-jauges, .mot-grid, .prog, .fd-h, .chain, .cfg-game > .small.muted';
 const KIND = [['vies', /vies|lives|❤/i], ['record', /record|best|meilleur/i], ['temps', /temps|time|heure|hour|\d\s?s$/i], ['essais', /essai|tries|coups|moves|restant|left/i], ['niveau', /niveau|level|vague|wave|manche|round|jour|day|semaine|week|message|réplique|line|question/i], ['serie', /série|streak|combo/i], ['score', /score|points|résolu|solved|trouvé|found|vous|you|appareils|devices|pts/i]];
 const kind = s => (KIND.find(([, r]) => r.test(s)) || ['autre'])[0];
 const SOLO = '#p-of, #cr-heure, .mot-grid, .prog, .fd-h, .chain, .cfg-game > .small.muted, #cr-jauges';

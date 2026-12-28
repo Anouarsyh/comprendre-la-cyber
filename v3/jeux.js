@@ -20,7 +20,7 @@ const TX = {
 const X = () => TX[CY.LANG] || TX.fr;
 const FAM = {
   d: { reflexes: ['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] },
-  r: { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] }
+  r: { enquetes: ['jeu-phishing', 'jeu-config', 'jeu-maison'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] }
 };
 const ids = c => Object.values(FAM[c]).flat();
 const famOf = (c, id) => Object.keys(FAM[c]).find(k => FAM[c][k].includes(id));

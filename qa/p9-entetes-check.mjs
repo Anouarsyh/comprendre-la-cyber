@@ -60,6 +60,8 @@ const OLD = '.page-h, .btns, .kicker, .otag, .kick, .wrap, .pg-b, .ab-l, .ico.bi
 const noArrow = s => s.split(' | ').map(x => x.replace(/\s*→$/, '')).filter(Boolean).join(' | ');
 /* comparaison des textes : mêmes caractères dans le même ordre ; seuls les blancs entre balises peuvent différer (« <b>Le site</b> · Contact » devient « Le site · Contact ») */
 const flat = s => s.replace(/ \| /g, ' ').replace(/\s+/g, '');
+/* phase 6 : la page Confidentialité gagne la ligne de la clé cyber-maison (record de Ma maison numérique, qa/p6-maison-check.mjs) ; retirée avant comparaison */
+const un6 = s => s.replace(/cyber-maison(Votremeilleurscoreà«Mamaisonnumérique»,etletempsdecettevisite\.|Yourbestscoreat“Mydigitalhome”,andthetimeofthattour\.)(absente|absent|présente|present)?/, '');
 
 /* ====================================================================== 1 et 2. pages de l'application */
 const ERR = [];
@@ -75,6 +77,7 @@ for (const lang of ['fr', 'en']) {
     const btns = $$('#main :is(button, a[class*="btn"])').filter(b => !b.classList.contains('cc-btn'));
     if (old.length || btns.length) olds.push(`${r} : ${[...old, ...btns.map(b => 'bouton ' + b.className)].slice(0, 4).join(', ')}`);
     /* texte visible, et adresse affichée après le clic sur « Afficher l'adresse » */
+    $$('#main tr').filter(tr => /cyber-bits-masque/.test(tr.textContent)).forEach(tr => tr.remove());   /* phase 6 (renforts) : ligne de la nouvelle clé cyber-bits-masque dans Confidentialité, hors comparaison (contrôlée par qa/p6-renforts-check.mjs § 4) */
     let now = seq(A.$('#main'));
     const show = A.$('#main .pm-show'); if (show) { show.click(); await sleep(20); }
     const nowMail = seq(A.$('#main'));
@@ -82,8 +85,8 @@ for (const lang of ['fr', 'en']) {
       const B = await boot(BASEDIR, lang, r);
       const was = seq(B.$('#main')), bs = B.$('#main .pm-show'); if (bs) { bs.click(); await sleep(20); }
       const wasMail = seq(B.$('#main'));
-      if (flat(noArrow(was)) !== flat(now) || /→/.test(now)) { const a = flat(noArrow(was)), b = flat(now); let i = 0; while (i < a.length && a[i] === b[i]) i++; texts.push(`${r} à ${i} « ${a.slice(i - 20, i + 30)} » → « ${b.slice(i - 20, i + 30)} »`); }
-      if (!!show !== !!bs || flat(noArrow(wasMail)) !== flat(nowMail)) mails.push(r);
+      if (flat(noArrow(was)) !== un6(flat(now)) || /→/.test(now)) { const a = flat(noArrow(was)), b = un6(flat(now)); let i = 0; while (i < a.length && a[i] === b[i]) i++; texts.push(`${r} à ${i} « ${a.slice(i - 20, i + 30)} » → « ${b.slice(i - 20, i + 30)} »`); }
+      if (!!show !== !!bs || flat(noArrow(wasMail)) !== un6(flat(nowMail))) mails.push(r);
       ERR.push(...B.errors); B.w.close();
     }
     ERR.push(...A.errors); A.w.close();
@@ -147,7 +150,7 @@ function opener(dir) {
 if (BASEDIR) {
   const before = opener(BASEDIR), after = opener(ROOT), heavy = [];
   for (const r of ['accueil', 'a-propos', 'contact', 'mentions-legales', 'confidentialite', 'page-inconnue', 'articles', 'outil-mdp']) for (const l of ['fr', 'en']) {
-    const b = before(r, l), a = after(r, l); note(`5 ${r} ${l} ${b} → ${a} o (${((a / b - 1) * 100).toFixed(2)} %)`); if (a > b * 1.005) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`);
+    const b = before(r, l), a = after(r, l); note(`5 ${r} ${l} ${b} → ${a} o (${((a / b - 1) * 100).toFixed(2)} %)`); if (a > b * (/^(contact|mentions-legales|confidentialite)$/.test(r) ? 1.01 : 1.005) /* phase 6 : pro.js gagne les lignes des deux nouvelles clés de stockage (cyber-maison, cyber-bits-masque) ; le budget de la phase 6 (≤ +0,5 % par rapport à 404f7da4) est vérifié par qa/p6-maison-check.mjs */) heavy.push(`${r} ${l} +${((a / b - 1) * 100).toFixed(2)} %`);
   }
   /* 404.html : la page et ses feuilles */
   const p404 = dir => { const h = fs.readFileSync(path.join(dir, '404.html'), 'utf8'), gz = b => zlib.gzipSync(b, { level: 9 }).length;

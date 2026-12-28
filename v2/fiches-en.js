@@ -57,7 +57,8 @@ Object.assign(CY.UI.en, {
     'jeu-mot':'word of the day, vocabulary, glossary, guessing',
     'jeu-lumi':'platformer, probe, radio tower, session keys, glitches, firewall',
     'jeu-faisceau':'snake, beam, packets, firewall, combo, arena',
-    'jeu-crise':'ransomware, crisis management, incident response, backup, report'
+    'jeu-crise':'ransomware, crisis management, incident response, backup, report',
+    'jeu-maison':'home, router, internet box, guest Wi-Fi, smart devices, camera, smart speaker, tablet, default password, update, backup'
   },
   fRes:{
     'outil-risques':'5 × 5 matrix and exportable register',

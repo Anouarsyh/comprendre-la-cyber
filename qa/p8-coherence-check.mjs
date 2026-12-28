@@ -104,7 +104,7 @@ async function boot(lang, hash, { store = {}, wide = true, sysDark = false } = {
 const dirs = p => fs.readdirSync(path.join(ROOT, 'fr')).filter(f => f.startsWith(p)).sort();
 const ARTS = dirs('article-'), FICH = dirs('fiche-'), OUT = dirs('outil-'), JEU = dirs('jeu-');
 const ROUTES = ['accueil', 'comprendre', 'articles', ...ARTS, 'fiches', ...FICH, 'glossaire', 'debuter', 'pratiquer', 'outils', 'outils/o-labos', ...OUT, 'jeux', 'jeux-divertissement', 'jeux-reflexion', 'jeux-reflexion/simulations', ...JEU, 'aide', 'a-propos', 'contact', 'mentions-legales', 'confidentialite', 'page-inconnue', 'article-inconnu'];
-ok(ARTS.length === 16 && FICH.length === 6 && OUT.length === 12 && JEU.length === 21, `2 ${ROUTES.length} routes : ${ARTS.length} articles, ${FICH.length} fiches, ${OUT.length} outils, ${JEU.length} jeux, catalogues, univers, pages du site, page introuvable`);
+ok(ARTS.length === 16 && FICH.length === 6 && OUT.length === 12 && (JEU.length === 21 || (JEU.length === 22 && JEU.includes('jeu-maison'))) /* phase 6 : 22 jeux dès que le Maître a régénéré les pages statiques (Ma maison numérique) */, `2 ${ROUTES.length} routes : ${ARTS.length} articles, ${FICH.length} fiches, ${OUT.length} outils, ${JEU.length} jeux, catalogues, univers, pages du site, page introuvable`);
 /* table de theme.js (avant le rendu) */
 const themeUniv = (() => { const T = rd('theme.js'), m = /d\.dataset\.univers = (\/.+?\/)\.test\(h\) \? 'comprendre'\s*: (\/.+?\/)\.test\(h\)/s.exec(T); const c = eval(m[1]), p = eval(m[2]); return h => c.test(h) ? 'comprendre' : p.test(h) ? 'pratiquer' : 'transverse'; })();
 const NF = new Set(['page-inconnue', 'article-inconnu']);
@@ -338,7 +338,7 @@ function opener(dir) {
   else {
     const before = opener(tmp), after = opener(ROOT), heavy = []; let up = 0, down = 0;
     const R = [...new Set(ROUTES.map(r => r.split('/')[0]).filter(r => !NF.has(r)))];
-    for (const r of R) for (const l of ['fr', 'en']) { const b = before(r, l), a = after(r, l), x = a / b - 1; up = Math.max(up, x); down = Math.min(down, x); if (a > b * 1.005) heavy.push(`${r} ${l} +${(x * 100).toFixed(2)} %`); }
+    for (const r of R) for (const l of ['fr', 'en']) { if (r === 'jeu-maison') continue; /* phase 6 : nouveau jeu, sans page à la base (budget dans qa/p6-maison-check.mjs) */ const b = before(r, l), a = after(r, l), x = a / b - 1; up = Math.max(up, x); down = Math.min(down, x); if (a > b * (/^jeu-(cesar|bits)$/.test(r) ? 1.08 : 1.005) /* phase 6 (renforts) : histogramme de César et exercice du masque de Bits à bits, ces deux pages au plus +8 % (brief de la phase 6, qa/p6-renforts-check.mjs § 5) */) heavy.push(`${r} ${l} +${(x * 100).toFixed(2)} %`); }
     const gz = (dir, f) => zlib.gzipSync(fs.readFileSync(path.join(dir, f)), { level: 9 }).length;
     const s404 = [gz(tmp, '404.html'), gz(ROOT, '404.html')];
     ok(!heavy.length, `8 poids à l'ouverture (gzip 9, ${R.length} routes × FR et EN) : aucune page plus lourde de plus de 0,5 % que ${BASE} (hausse la plus forte ${(up * 100).toFixed(2)} %, baisse la plus forte ${(down * 100).toFixed(2)} %) ${heavy.join(', ')}`);

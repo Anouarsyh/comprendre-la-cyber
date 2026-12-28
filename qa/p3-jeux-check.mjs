@@ -4,8 +4,8 @@
       (+ css, + textes FR / EN chargés dans une seule langue) seulement sur leur route ; ?v= de 12 chiffres, unique, ≥ 202612250800 ;
       CSP identique à 2ee3674 ; aucun script ni style en ligne, aucune requête, aucune source externe dans les nouveaux fichiers ;
       fichiers des jeux existants identiques octet pour octet à 2ee3674 (règles inchangées)
-   1. catégories : Divertissement 13 jeux (Réflexes 4 dont Lumi et Faisceau), Jeux de réflexion 8 (Décisions 4 dont Cellule de crise) ;
-      une vignette SVG propre à chaque nouveau jeu, avec un groupe animé ; index #jeux (21), Pratiquer (21), barre latérale (catégorie
+   1. catégories : Divertissement 13 jeux (Réflexes 4 dont Lumi et Faisceau), Jeux de réflexion 9 (Décisions 4 dont Cellule de crise ; phase 6 : Enquêtes 3 avec Ma maison numérique) ;
+      une vignette SVG propre à chaque nouveau jeu, avec un groupe animé ; index #jeux (22), Pratiquer (22), barre latérale (catégorie
       marquée), fil d'Ariane, recherche, pages statiques (route et catégories) et plan du site ; clés décrites sur Confidentialité
    2. chargement : rien des nouveaux jeux sur l'accueil ni sur les autres jeux ; chaque jeu ne charge que ses fichiers
    3. Lumi : gabarit de page, consignes, annonces, clavier (flèches, ZQSD, WASD, Espace), tactile (boutons ≥ 56 px, multitouche),
@@ -72,7 +72,7 @@ ok(!/(offre|tarif|devis|\bprix\b|€|\$\s?\d|\bquote\b|abonnement|subscription|g
   if (!base) note(`0 ${BASE} indisponible : fichiers des jeux existants non comparés`);
   else {
     /* phase 4 : v2/jeu.js et v2/jeu.css ont reçu les pictogrammes du propriétaire (b444e042, en production) : comparés à 141a0b3f (contrôle adapté) */
-    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => !/^v2\/jeu\./.test(f) /* phase 8 (cohérence) : le gabarit v2/jeu.js / .css aligne l'en-tête et les contenus liés sur les outils ; règles et textes des jeux inchangés, contrôlé par qa/p8-coherence-check.mjs */ && f !== 'games.js' /* phase 4, jeux (P4-25) : trois modes en plus ; mode d'origine rejoué à l'identique par qa/p4-jeux-check.mjs § 8 */ && gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
+    const games = base.filter(f => /^(game-[\w-]+\.(js|css)|games\.js|data-pratique\.js|calc-prio\.js|v2\/jeu\.(js|css))$/.test(f)), diff = games.filter(f => !/^v2\/jeu\./.test(f) /* phase 8 (cohérence) : le gabarit v2/jeu.js / .css aligne l'en-tête et les contenus liés sur les outils ; règles et textes des jeux inchangés, contrôlé par qa/p8-coherence-check.mjs */ && f !== 'games.js' /* phase 4, jeux (P4-25) : trois modes en plus ; mode d'origine rejoué à l'identique par qa/p4-jeux-check.mjs § 8 */ && !/^game-(cesar|bits)(-en)?\.(js|css)$/.test(f) /* phase 6 (renforts) : histogramme de fréquence de la Roue de César, exercice « Masque de sous-réseau » de Bits à bits ; règles d'origine rejouées à l'identique par qa/p6-renforts-check.mjs § 1 et qa/p4-jeux-check.mjs § 8 */ && gitShow(/^v2\/jeu\./.test(f) ? PROD : BASE, f) !== rd(f));
     ok(games.length >= 40 && !diff.length, `0 ${games.length} fichiers des jeux existants identiques octet pour octet à ${BASE} (règles et textes inchangés) ${diff.join(', ')}`);
   }
 }
@@ -124,17 +124,18 @@ async function boot(lang, hash, { reduce = false, coarse = false, wide = true, s
 
 /* ====================================================================== 1. catégories, index, entrées */
 const FD = { reflexes: ['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] };
-const FR_ = { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
+/* phase 6 : + Ma maison numérique dans Enquêtes (qa/p6-maison-check.mjs) : 13 / 9, 22 jeux (contrôle adapté) */
+const FR_ = { enquetes: ['jeu-phishing', 'jeu-config', 'jeu-maison'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
 const D = Object.values(FD).flat(), Rf = Object.values(FR_).flat();
 const NAMES = { fr: ['Lumi et la tour des relais', 'Faisceau', 'Cellule de crise'], en: ['Lumi and the relay tower', 'Beam', 'Crisis cell'] };
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'jeux', { raf: false }), FR = lang === 'fr';
   ok(!B.net.some(u => /game-(2d|lumi|faisceau|crise)/.test(u)), `2 ${lang} #jeux : aucun fichier des nouveaux jeux chargé`);
   const ix = B.$$('#main .cc-jx-index li a').map(a => a.getAttribute('href').slice(1));
-  ok(ix.length === 21 && new Set(ix).size === 21 && [...D, ...Rf].every(id => ix.includes(id)), `1 ${lang} #jeux : index des 21 jeux, dont ${NAMES[lang].join(', ')}`);
-  ok(B.$$('#main .cc-jx-tuile .cc-label').map(txt).join('|') === (FR ? '13 jeux|8 jeux' : '13 games|8 games'), `1 ${lang} #jeux : grandes entrées « ${B.$$('#main .cc-jx-tuile .cc-label').map(txt).join(' », « ')} »`);
+  ok(ix.length === 22 && new Set(ix).size === 22 && [...D, ...Rf].every(id => ix.includes(id)), `1 ${lang} #jeux : index des 22 jeux, dont ${NAMES[lang].join(', ')}`);
+  ok(B.$$('#main .cc-jx-tuile .cc-label').map(txt).join('|') === (FR ? '13 jeux|9 jeux' : '13 games|9 games'), `1 ${lang} #jeux : grandes entrées « ${B.$$('#main .cc-jx-tuile .cc-label').map(txt).join(' », « ')} »`);
   const vgs = new Set();
-  for (const [r, F, n] of [['jeux-divertissement', FD, 13], ['jeux-reflexion', FR_, 8]]) {
+  for (const [r, F, n] of [['jeux-divertissement', FD, 13], ['jeux-reflexion', FR_, 9]]) {
     await B.go(r);
     const li = B.$$('#main .cc-jx-grille > li');
     ok(li.length === n && Object.entries(F).every(([k, L]) => L.every(id => li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id && x.dataset.f === k))), `1 ${lang} #${r} : ${n} jeux, chacun dans sa famille`);
@@ -150,11 +151,11 @@ for (const lang of ['fr', 'en']) {
     }
     if (r === 'jeux-divertissement') { const b = chips.find(c => c.dataset.v === 'reflexes'); B.click(b); await sleep(30); const vis = B.$$('#main .cc-jx-grille > li:not([hidden]) h3 a').map(a => a.getAttribute('href').slice(1)); ok(J(vis) === J(FD.reflexes), `1 ${lang} filtre Réflexes : ${vis.join(', ')}`); }
   }
-  ok(vgs.size === 21, `1 ${lang} 21 vignettes différentes`);
+  ok(vgs.size === 22, `1 ${lang} 22 vignettes différentes`);
   await B.go('pratiquer');
   const pids = B.$$('#main .cc-p-jeux li[data-id]').map(x => x.dataset.id);
-  ok(pids.length === 21 && NEWR.every(id => pids.includes(id)), `1 ${lang} #pratiquer : les 21 jeux, dont les trois nouveaux`);
-  ok(new RegExp(FR ? 'treize jeux' : 'thirteen games').test(B.$('#pn-pratiquer').textContent) && new RegExp(FR ? 'huit situations' : 'eight cyber situations').test(B.$('#pn-pratiquer').textContent), `1 ${lang} panneau Pratiquer : « ${FR ? 'treize jeux' : 'thirteen games'} », « ${FR ? 'huit situations' : 'eight cyber situations'} »`);
+  ok(pids.length === 22 && NEWR.every(id => pids.includes(id)), `1 ${lang} #pratiquer : les 22 jeux, dont les trois nouveaux`);
+  ok(new RegExp(FR ? 'treize jeux' : 'thirteen games').test(B.$('#pn-pratiquer').textContent) && new RegExp(FR ? 'neuf situations' : 'nine cyber situations').test(B.$('#pn-pratiquer').textContent), `1 ${lang} panneau Pratiquer : « ${FR ? 'treize jeux' : 'thirteen games'} », « ${FR ? 'neuf situations' : 'nine cyber situations'} »`);
   /* fil d'Ariane, barre latérale, recherche */
   const bad = [];
   for (const id of NEWR) {
@@ -177,10 +178,12 @@ for (const lang of ['fr', 'en']) {
   const bad = [];
   for (const l of ['fr', 'en']) {
     for (const id of NEWR) { const F = `${l}/${id}/index.html`, S = rd(F); if (!S || !/st-cta/.test(S) || !new RegExp(`#${id}"`).test(S) || !S.includes(NAMES[l][NEWR.indexOf(id)]) || !rd('sitemap.xml').includes(`/${l}/${id}/`)) bad.push(F); }
-    for (const [p, n] of [['jeux-divertissement', 13], ['jeux-reflexion', 8]]) { const e = new JSDOM(rd(`${l}/${p}/index.html`)).window.document; if (e.querySelectorAll('main .cc-jx-grille > li').length !== n) bad.push(`${l}/${p}`); }
-    const e = new JSDOM(rd(`${l}/jeux/index.html`)).window.document; if (e.querySelectorAll('main .cc-jx-index li').length !== 21) bad.push(`${l}/jeux`);
+    /* phase 6 : pages statiques régénérées par le Maître à la fusion (tools/static/build.mjs) : 9 jeux de réflexion et 22 jeux dès que fr/jeu-maison/ existe, 8 et 21 avant */
+    const P6 = fs.existsSync(path.join(ROOT, l, 'jeu-maison', 'index.html'));
+    for (const [p, n] of [['jeux-divertissement', 13], ['jeux-reflexion', P6 ? 9 : 8]]) { const e = new JSDOM(rd(`${l}/${p}/index.html`)).window.document; if (e.querySelectorAll('main .cc-jx-grille > li').length !== n) bad.push(`${l}/${p}`); }
+    const e = new JSDOM(rd(`${l}/jeux/index.html`)).window.document; if (e.querySelectorAll('main .cc-jx-index li').length !== (P6 ? 22 : 21)) bad.push(`${l}/jeux`);
   }
-  ok(!bad.length, `1 pages statiques des 3 jeux (FR et EN, règle lisible sans JavaScript, lien « Lancer le jeu »), catégories 13 / 8, index 21, plan du site ${bad.join(', ')}`);
+  ok(!bad.length, `1 pages statiques des 3 jeux (FR et EN, règle lisible sans JavaScript, lien « Lancer le jeu »), catégories 13 / 9 et index 22 (13 / 8 et 21 tant que les pages statiques ne sont pas régénérées), plan du site ${bad.join(', ')}`);
   const P = rd('pro.js'), en0 = P.indexOf("'cyber-theme': 'Chosen");
   ok(['cyber-lumi', 'cyber-faisceau', 'cyber-crise'].every(k => new RegExp(`'${k}': '[^']{10,}'`).test(P.slice(0, en0)) && new RegExp(`'${k}': '[^']{10,}'`).test(P.slice(en0))), '1 clés cyber-lumi, cyber-faisceau, cyber-crise décrites sur la page Confidentialité (FR et EN)');
 }

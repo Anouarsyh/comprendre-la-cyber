@@ -57,7 +57,8 @@ Object.assign(CY.UI.fr, {
     'jeu-mot':'mot du jour, vocabulaire, glossaire, devinette',
     'jeu-lumi':'plateforme, sonde, tour radio, clés de session, parasites, pare-feu',
     'jeu-faisceau':'serpent, faisceau, paquets, pare-feu, combo, arène',
-    'jeu-crise':'rançongiciel, ransomware, gestion de crise, réponse à incident, sauvegarde, plainte'
+    'jeu-crise':'rançongiciel, ransomware, gestion de crise, réponse à incident, sauvegarde, plainte',
+    'jeu-maison':'maison, box, routeur, Wi-Fi invité, objets connectés, caméra connectée, enceinte connectée, prise connectée, tablette, mot de passe par défaut, mise à jour, sauvegarde'
   },
   fRes:{
     'outil-risques':'Matrice 5 × 5 et registre exportable',

@@ -156,9 +156,10 @@ for (const lang of ['fr', 'en']) {
 }
 
 /* ====================================================================== 5 à 8. barre du bas, alias, jeux */
-/* partie 4 (nouveaux jeux) : Lumi et Faisceau dans Réflexes, Cellule de crise dans Décisions ; 13 / 8, 21 jeux (contrôle adapté) */
+/* partie 4 (nouveaux jeux) : Lumi et Faisceau dans Réflexes, Cellule de crise dans Décisions ; 13 / 8, 21 jeux (contrôle adapté) ;
+   phase 6 : Ma maison numérique dans Enquêtes : 13 / 9, 22 jeux (qa/p6-maison-check.mjs, contrôle adapté) */
 const FAM_D = { reflexes: ['jeu-lumi', 'jeu-faisceau', 'jeu-serpent', 'jeu-parefeu'], logique: ['jeu-morpion', 'jeu-code', 'jeu-cablage', 'jeu-pixels', 'jeu-cesar', 'jeu-bits'], memoire: ['jeu-memoire', 'jeu-mots-meles', 'jeu-mot'] };
-const FAM_R = { enquetes: ['jeu-phishing', 'jeu-config'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
+const FAM_R = { enquetes: ['jeu-phishing', 'jeu-config', 'jeu-maison'], decisions: ['jeu-crise', 'jeu-verifier', 'jeu-ia', 'jeu-fraude'], simulations: ['jeu-triage', 'jeu-attaque'] };
 const D = Object.values(FAM_D).flat(), Rf = Object.values(FAM_R).flat();
 for (const lang of ['fr', 'en']) {
   const B = await boot(lang, 'jeu-morpion'), FR = lang === 'fr';
@@ -180,11 +181,11 @@ for (const lang of ['fr', 'en']) {
   ok(T2.length === 2 && T2.every(t => t.querySelector('[data-monde] .cc-monde__scene[role="img"][aria-label]') /* phase 4 : tuile animée décrite (qa/p4-monde-check.mjs) */ && t.querySelectorAll('a').length === 1 && t.querySelector('h2 a')) && T2.map(t => t.querySelector('h2 a').getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion',
     `7 ${lang} #jeux : 2 grandes tuiles illustrées (${T2.map(t => txt(t.querySelector('h2'))).join(', ')}), un seul lien chacune`);
   const ix = B.$$('#main .cc-jx-index li a').map(a => a.getAttribute('href').slice(1));
-  ok(ix.length === 21 && new Set(ix).size === 21 && [...D, ...Rf].every(id => ix.includes(id)), `7 ${lang} #jeux : index des 21 jeux (tout jeu à 2 clics ou 2 touches depuis la barre du bas)`);
+  ok(ix.length === 22 && new Set(ix).size === 22 && [...D, ...Rf].every(id => ix.includes(id)), `7 ${lang} #jeux : index des 22 jeux (tout jeu à 2 clics ou 2 touches depuis la barre du bas)`);
   ok(B.$('#main .cc-ariane a[href="#pratiquer"]') && B.$('#main h1') && txt(B.$('#main h1')) === (FR ? 'Jeux' : 'Games'), `7 ${lang} #jeux : fil d'Ariane Accueil › Pratiquer › ${txt(B.$('#main h1'))}`);
   /* catégories */
   const VGS = new Set(), badV = [];
-  for (const [r, F, n] of [['jeux-divertissement', FAM_D, 13], ['jeux-reflexion', FAM_R, 8]]) {
+  for (const [r, F, n] of [['jeux-divertissement', FAM_D, 13], ['jeux-reflexion', FAM_R, 9]]) {
     await B.go(r);
     const li = B.$$('#main .cc-jx-grille > li'), got = li.map(x => x.querySelector('h3 a').getAttribute('href').slice(1));
     ok(li.length === n && Object.entries(F).every(([k, L]) => L.every(id => li.find(x => x.querySelector('h3 a').getAttribute('href') === '#' + id && x.dataset.f === k))), `7 ${lang} #${r} : ${n} jeux, chacun dans sa famille (${Object.keys(F).join(', ')})`);
@@ -207,7 +208,7 @@ for (const lang of ['fr', 'en']) {
     ok(B.$$('#main .cc-jx-grille > li[hidden]').length === 0 && B.w.location.hash === `#${r}`, `7 ${lang} #${r} : « ${txt(chips[0])} » rend toute la liste`);
     ok(B.$('#main .cc-jx-autre a[href="#' + (r === 'jeux-divertissement' ? 'jeux-reflexion' : 'jeux-divertissement') + '"]'), `7 ${lang} #${r} : lien vers l'autre catégorie`);
   }
-  ok(!badV.length && VGS.size === 21, `7 ${lang} une vignette animée par jeu (${VGS.size} différentes, images/v5), un seul lien, niveau, durée, mode ${badV.join(', ')}`);
+  ok(!badV.length && VGS.size === 22, `7 ${lang} une vignette animée par jeu (${VGS.size} différentes, images/v5), un seul lien, niveau, durée, mode ${badV.join(', ')}`);
   /* fil d'Ariane et format */
   const badB = [];
   for (const id of [...D.slice(0, 3), ...Rf.slice(0, 3), 'jeu-attaque']) {
@@ -220,8 +221,8 @@ for (const lang of ['fr', 'en']) {
   /* 8. entrées */
   await B.go('pratiquer');
   const pids = B.$$('#main .cc-p-jeux li[data-id]').map(x => x.dataset.id);
-  ok(B.$$('#main .cc-p-entree h3 a').map(a => a.getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion' && pids.length === 21 && !B.$('#main #p-detente, #main #p-jeux, #main #simulations') && B.$('#main #p-labos') && !/p[ée]dagogiques|Learning games/i.test(txt(B.$('#main'))),
-    `8 ${lang} #pratiquer : deux entrées (Divertissement, Jeux de réflexion) avec leurs 21 jeux, Labos à part, plus de « Jeux pédagogiques »`);
+  ok(B.$$('#main .cc-p-entree h3 a').map(a => a.getAttribute('href')).join() === '#jeux-divertissement,#jeux-reflexion' && pids.length === 22 && !B.$('#main #p-detente, #main #p-jeux, #main #simulations') && B.$('#main #p-labos') && !/p[ée]dagogiques|Learning games/i.test(txt(B.$('#main'))),
+    `8 ${lang} #pratiquer : deux entrées (Divertissement, Jeux de réflexion) avec leurs 22 jeux, Labos à part, plus de « Jeux pédagogiques »`);
   const pp = B.$$('#pn-pratiquer .cc-panneau__item').map(a => a.getAttribute('href')), tr = B.$$('#tiroir a').map(a => a.getAttribute('href')), ft = B.$$('#foot-cols a').map(a => a.getAttribute('href'));
   ok(['#jeux-divertissement', '#jeux-reflexion'].every(h => pp.includes(h) && tr.includes(h) && ft.includes(h)) && pp.length === 4, `8 ${lang} panneau Pratiquer de l'en-tête, tiroir et pied de page : ${B.$$('#pn-pratiquer .cc-panneau__item strong').map(txt).join(' · ')}`);
   await B.go('accueil');
@@ -329,9 +330,9 @@ function opener(dir) {
     const F = `${l}/${p}/index.html`;
     if (!fs.existsSync(path.join(ROOT, F))) { bad.push(F + ' absente'); continue; }
     const S = rd(F), e = new JSDOM(S).window.document, scripts = [...e.querySelectorAll('script')].filter(s => !/theme\.js\?v=/.test(s.getAttribute('src') || '') && s.type !== 'application/ld+json');
-    const n = e.querySelectorAll('main .cc-jx-grille > li').length;
+    const n = e.querySelectorAll('main .cc-jx-grille > li').length, P6 = fs.existsSync(path.join(ROOT, l, 'jeu-maison', 'index.html'));
     if (e.documentElement.dataset.univers !== 'pratiquer' || e.querySelectorAll('main h1').length !== 1 || scripts.length || !/v3\/jeux\.css/.test(S) || e.querySelector('main button')
-      || (p === 'jeux' ? e.querySelectorAll('main .cc-jx-tuile').length !== 2 || e.querySelectorAll('main .cc-jx-index li').length !== 21 : n !== (p === 'jeux-divertissement' ? 13 : 8))
+      || (p === 'jeux' ? e.querySelectorAll('main .cc-jx-tuile').length !== 2 || e.querySelectorAll('main .cc-jx-index li').length !== (P6 ? 22 : 21) : n !== (p === 'jeux-divertissement' ? 13 : P6 ? 9 : 8))   /* phase 6 : 22 jeux, 9 de réflexion, dès que le Maître a régénéré les pages statiques (fr/jeu-maison/ présent) */
       || e.querySelectorAll('.cc-barre-bas__l').length !== 5) bad.push(F);
   }
   const sm = rd('sitemap.xml');

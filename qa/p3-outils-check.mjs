@@ -259,8 +259,8 @@ for (const lang of ['fr', 'en']) {
   /* phase 4, outils animés (qa/p4-outils-check.mjs) : v3/outil-plus.js gagne seulement le bloc « résultat animé » (P4-10) ; ce bloc retiré,
      il doit rester identique à d248be2 (contrôle adapté) */
   const strip4 = (f, b) => f === 'v3/outil-plus.js' ? Buffer.from(b.toString('utf8').replace(/\/\* phase 4 \(P4-10\)[\s\S]*?(?=\/\* animations d'agrément)/, ''))
-    : f === 'v2/fiches.js' ? Buffer.from(b.toString('utf8').replace(/^jeu-(lumi|faisceau|crise) .*\n/gm, ''))
-    : f === 'data-en.js' ? Buffer.from(b.toString('utf8').replace(/^EN_UI\.fun\.push\(\['jeu-lumi'.*\n/m, '').replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-crise'\)\).*\n/m, '').replace('thirteen games', 'eleven games').replace('eight cyber situations', 'seven cyber situations')) : b;
+    : f === 'v2/fiches.js' ? Buffer.from(b.toString('utf8').replace(/^jeu-(lumi|faisceau|crise|maison) .*\n/gm, ''))   /* phase 6 : + la ligne de Ma maison numérique (qa/p6-maison-check.mjs) */
+    : f === 'data-en.js' ? Buffer.from(b.toString('utf8').replace(/^EN_UI\.fun\.push\(\['jeu-lumi'.*\n/m, '').replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-maison'\)\).*\n/m, '').replace('nine cyber situations', 'eight cyber situations')   /* phase 6 : liste anglaise et compte (nine) de Ma maison numérique */.replace(/^if \(typeof UI_TEXT !== 'undefined' && !UI_TEXT\.en\.games\.some\(x => x\[0\] === 'jeu-crise'\)\).*\n/m, '').replace('thirteen games', 'eleven games').replace('eight cyber situations', 'seven cyber situations')) : b;
   const changed = FILES.filter(f => { const o = gitShow(BASE, f); return !o || !o.equals(strip4(f, fs.readFileSync(path.join(ROOT, f)))); });
   ok(BASEDIR && !changed.length, `5 calculs identiques octet pour octet à ${BASE} : ${FILES.length} fichiers des outils (cœurs de calcul, interfaces, textes, exemples, fiches, données) inchangés ${changed.join(' ')}`);
 }
